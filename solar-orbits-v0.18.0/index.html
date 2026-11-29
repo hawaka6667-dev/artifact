@@ -129,14 +129,14 @@ h4.ct{color:var(--ac);margin:14px 0 6px;font-size:14px;font-weight:600}
   <button id="ab" data-i="lib"></button>
 </div>
 <script>
-const R=Math.PI/180,AU=149597870.7,LY=63241.077,VER="0.17.4";
+const R=Math.PI/180,AU=149597870.7,LY=63241.077,VER="0.18.0";
 // ---------- orbital data (J2000, heliocentric) ----------
 const L=[
 ["Mercury","水星",0.3871,0.2056,7.005,48.331,29.124,217,"p"],["Venus","金星",0.7233,0.0068,3.395,76.680,54.884,245,"p"],["Earth","地球",1.0,0.0167,0,0,102.937,345,"p"],["Mars","火星",1.5237,0.0934,1.850,49.558,286.502,249,"p"],
 ["Ceres","谷神星",2.767,0.0758,10.594,80.305,73.597,354,"d"],["Jupiter","木星",5.2026,0.0485,1.303,100.464,273.867,240,"p"],["Saturn","土星",9.5549,0.0555,2.489,113.665,339.392,230,"p"],["Uranus","天王星",19.2184,0.0464,0.773,74.006,96.999,338,"p"],["Neptune","海王星",30.11,0.0095,1.770,131.784,276.336,314,"p"],
 ["Pluto","冥王星",39.482,0.2488,17.14,110.299,113.834,258,"d"],["Haumea","妊神星",43.13,0.1951,28.22,121.9,239.0,120,"d"],["Makemake","鸟神星",45.43,0.1613,28.98,79.4,294.8,25,"d"],["Quaoar","创神星",43.69,0.0406,7.99,188.8,147.5,236,"d"],["Eris","阋神星",67.78,0.4407,43.87,35.95,151.64,340,"d"],
 ["Sedna","赛德娜",506.8,0.8496,11.93,144.5,311.35,null,"d",358.5],["Gonggong","共工星",67.5,0.5,30.7,336.8,206.6,null,"d",110],["Orcus","亡神星",39.17,0.227,20.59,268.4,73.7,null,"d",110],
-["Vesta","灶神星",2.362,0.0887,7.14,103.8,151.2,null,"a",120],["Pallas","智神星",2.77,0.231,34.8,173.0,310.0,null,"a",250],["Hygiea","健神星",3.14,0.117,3.83,283.2,312.3,null,"a",40],["Eros","爱神星",1.458,0.223,10.83,304.3,178.9,null,"a",300],["Itokawa","丝川小行星",1.324,.2801,1.622,69.08,162.8,null,"a",200],["Bennu","贝努",1.1264,.2037,6.035,2.061,66.22,null,"a",90],["Ryugu","龙宫",1.1896,.1902,5.884,251.6,211.4,null,"a",30],["Donaldjohanson","唐纳德约翰逊",2.38,.187,4.43,263,213,null,"a",148],["2015 TB145","2015 TB145（万圣节小行星）",2.1007,.86002,39.69,37.698,121.744,null,"a",100],["2024 ON","2024 ON",2.387,.579,7.63,172.234,185.547,null,"a",7.2],["Didymos","迪蒂莫斯（双子星）",1.6442,.38385,3.4079,73.196,319.32,null,"a",338.07],
+["Vesta","灶神星",2.362,0.0887,7.14,103.8,151.2,null,"a",120],["Pallas","智神星",2.77,0.231,34.8,173.0,310.0,null,"a",250],["Hygiea","健神星",3.14,0.117,3.83,283.2,312.3,null,"a",40],["Eros","爱神星",1.458,0.223,10.83,304.3,178.9,null,"a",300],["Itokawa","丝川小行星",1.324,.2801,1.622,69.08,162.8,null,"a",200],["Bennu","贝努",1.1264,.2037,6.035,2.061,66.22,null,"a",90],["Atira","阿提拉",.7411,.3224,25.62,103.1,253.2,null,"a",40],["Kamoʻoalewa","卡莫奥阿莱瓦（2016 HO3）",1.0012,.1030,7.79,66.1,305.7,null,"a",150],["Cruithne","克鲁特恩",.9977,.5148,19.81,126.3,43.9,null,"a",260],["Chelyabinsk meteoroid","车里雅宾斯克陨石（撞击前轨道）",1.72,.571,4.0,326.5,107.7,null,"a",330],["Ryugu","龙宫",1.1896,.1902,5.884,251.6,211.4,null,"a",30],["Donaldjohanson","唐纳德约翰逊",2.38,.187,4.43,263,213,null,"a",148],["2015 TB145","2015 TB145（万圣节小行星）",2.1007,.86002,39.69,37.698,121.744,null,"a",100],["2024 ON","2024 ON",2.387,.579,7.63,172.234,185.547,null,"a",7.2],["Didymos","迪蒂莫斯（双子星）",1.6442,.38385,3.4079,73.196,319.32,null,"a",338.07],
 ["Halley","哈雷彗星",17.834,0.96714,162.26,58.42,111.33,null,"c",191],["Encke","恩克彗星",2.2154,0.8483,11.78,334.57,186.55,null,"c",330],["67P/C-G","丘留莫夫-格拉西缅科",3.463,0.641,7.04,50.14,12.78,null,"c",280],["Hale-Bopp","海尔-波普",177,0.9951,89.43,282.47,130.59,null,"c",4.4],["Swift-Tuttle","斯威夫特-塔特尔",26.09,0.9632,113.45,139.38,152.98,null,"c",92],["Tempel-Tuttle","坦普尔-塔特尔",10.34,0.9055,162.49,235.26,172.5,null,"c",304],["Tempel 1","坦普尔 1 号",3.12,0.5126,10.47,68.9,179.1,null,"c",308],["Wild 2","怀尔德 2 号",3.44,0.54,3.24,136.1,41.7,null,"c",219],["Borrelly","博雷利",3.59,0.6,30.3,75.4,353.3,null,"c",250],["Giacobini-Zinner","贾科比尼-津纳",3.52,0.71,32,195.4,172.5,null,"c",93]
 ].map(r=>({n:r[0],z:r[1],a:r[2],e:r[3],i:r[4],O:r[5],w:r[6],lon:r[7],t:r[8],m0:r[9],k:'b',wm:1,kids:[],ma:0}));
 const MAJD=new Set(["Ceres","Pluto","Eris","Haumea","Makemake"]);
@@ -281,6 +281,17 @@ const eqPole=eqv(0,90),satPole=eqv(40.59,83.54);
  m.p=[L2m[0]+q[0],L2m[1]+q[1],L2m[2]+q[2]];m.orb=ring(g,L2m);earth.kids.push(m);moons.push(m);
  const pl=tiltPlane(eqPole,63.4,1.1),m2={n:"Queqiao-2",z:"鹊桥二号",alias:"Queqiao-2",a:9837/AU,km:9837,e:.803,i:pl.i,O:pl.O,w:0,per:1.01,par:mo,k:'m',t:'v',wm:1,dy:12,al:.9,ph:false},p2=at(m2,kep(.9,m2.e));
  m2.p=[mo.p[0]+p2[0],mo.p[1]+p2[1],mo.p[2]+p2[2]];m2.orb=ring(m2,mo.p);(mo.kids=mo.kids||[]).push(m2);moons.push(m2)}
+// added missions: NEAR Shoemaker (Eros), OSIRIS-REx (Bennu), Lucy, NEO Surveyor, STEREO-A/B (all schematic)
+{const E=earth.p,aE=Math.atan2(E[1],E[0]),mk=(n,z,al,par,aa,km,per,ii,ee)=>{const pb=L.find(b=>b.n==par);if(!pb)return;const m={n,z,alias:al,a:aa/AU,km:aa,e:ee,i:ii,O:40,w:0,per,par:pb,k:'m',t:'v',wm:1,dy:12,al:.9,ph:false},p=at(m,kep(1.1,ee));m.p=[pb.p[0]+p[0],pb.p[1]+p[1],pb.p[2]+p[2]];m.orb=ring(m,pb.p);(pb.kids=pb.kids||[]).push(m);moons.push(m)};
+ mk("NEAR Shoemaker","NEAR 舒梅克号","Near Earth Asteroid Rendezvous","Eros",35,35,.71,35,.02);
+ mk("OSIRIS-REx","欧西里斯-REx 号","OSIRIS-REx","Bennu",1.2,1.2,1.37,55,.02);
+ const hp=(n,z,al,r,ang,zz)=>{const o=new Float64Array(6),p=[r*Math.cos(ang),r*Math.sin(ang),zz];o.set(p.map(x=>x*.985));o.set(p,3);L.push({n,z,alias:al,t:'v',k:'b',wm:1,kids:[],ma:0,a:r,e:.02,i:.1,al:.9,esc:1,p,orb:o})},ring2=(r)=>{const n=96,o=new Float64Array((n+1)*3);for(let k=0;k<=n;k++){const f=k/n*2*Math.PI;o[k*3]=r*Math.cos(f);o[k*3+1]=r*Math.sin(f)}return o};
+ hp("STEREO-A","STEREO-A","STEREO Ahead",.965,aE+.646,0);hp("STEREO-B","STEREO-B","STEREO Behind",1.04,aE-1.222,0);
+ L.filter(b=>b.n=="STEREO-A"||b.n=="STEREO-B").forEach(b=>b.orb=ring2(b.a));
+ const J=L.find(b=>b.n=="Jupiter"),aJ=J?Math.atan2(J.p[1],J.p[0]):0;hp("Lucy","露西号（Lucy）","Lucy mission",4.3,aJ+.9,0);
+ const rd=unit3(E),L1=E.map((x,i)=>x-1.5e6/AU*rd[i]),g={a:2.5e5/AU,e:0,i:Math.acos(rd[2])/R,O:Math.atan2(rd[0],-rd[1])/R,w:0},q=at(g,4.2),
+ m={n:"NEO Surveyor",z:"NEO Surveyor（计划中）",alias:"Near-Earth Object Surveyor (planned)",a:1.5e6/AU,km:1.5e6,e:0,i:0,O:0,w:0,per:365.25,par:earth,k:'m',t:'v',wm:1,dy:-6,al:.9,ph:false,nk:1};
+ m.p=[L1[0]+q[0],L1[1]+q[1],L1[2]+q[2]];m.orb=ring(g,L1);earth.kids.push(m);moons.push(m)}
 L.unshift(sun);const ALL=L.concat(moons);ALL.forEach(b=>{if(!byN[b.n])byN[b.n]=b});
 // ---------- information library ----------
 // ax = semi-axes in km (a>=b>=c); ct 'm' measured / 'e' estimate; cl override: sph|near|ell|irr; P orbital period (yr) for self-check
@@ -299,6 +310,16 @@ Pallas:{ax:[284,266,224],ct:"e",e:"希腊智慧女神雅典娜的别名 Pallas�
 Hygiea:{cl:"near",ct:"e",e:"希腊健康女神许癸厄亚（Hygieia）。",h:"1849 年德加斯帕里斯发现；2019 年 SPHERE 观测显示其近似球形，直径约 434 km。",c:[]},
 Itokawa:{ax:[.268,.147,.104],cl:"irr",ct:"m",e:"以日本火箭之父糸川英夫命名。",h:"隼鸟号（Hayabusa）2005 年探访并于 2010 年带回样品，是首个被取样返回的小行星；由两块碎石堆体“粘合”成的接触双小行星，形似花生或仰泳的水獭。",x:"约 535 × 294 × 209 m"},
 "2015 TB145":{ax:[.325,.325,.325],cl:"irr",ct:"e",e:"按发现时间编号的临时编号；因 2015 年万圣节前后飞掠被称为“万圣节小行星”。",h:"2015 年 10 月 31 日飞掠地球约 1.27 个地月距离；雷达图像上有两个大凹坑，像一颗骷髅头。直径约 650 m。可能是已耗尽挥发物的彗星核。",x:"形状为雷达图像的示意（凹坑位置为示意）"},
+"Atira":{ax:[2.4,2.4,2.4],cl:"sph",ct:"e",e:"取自波尼人（Pawnee）神话中的大地母亲 Atira。",h:"2003 年由 LINEAR 巡天发现；轨道完全位于地球轨道之内（远日点小于地球近日点），成为“阿提拉型”近地小行星的原型，这类小行星从地面很难发现。",x:"直径约 4.8 km；图中相位为示意"},
+"Kamoʻoalewa":{ax:[.035,.035,.035],cl:"irr",ct:"e",e:"夏威夷语，大意为“摇摆的天体”。",h:"2016 年由泛星计划（Pan-STARRS）发现，编号 469219；是地球的准卫星，光谱与月球样品相近，可能是月球的碎块。中国天问二号于 2025 年 5 月发射，计划探访并采样返回。",x:"直径约 40–100 m；图中相位为示意"},
+"Cruithne":{ax:[2.5,2.5,2.5],cl:"irr",ct:"e",e:"取自传说中苏格兰皮克特人的祖先 Cruithne。",h:"1986 年发现；与地球公转周期相同，沿相对地球的马蹄形轨道运行，常被称为“地球的第二颗卫星”，但并不真正绕地球转。",x:"直径约 5 km；图中相位为示意"},
+"Chelyabinsk meteoroid":{ax:[.0095,.0095,.0095],cl:"sph",ct:"e",e:"以 2013 年坠落地点俄罗斯车里雅宾斯克命名。",h:"2013-02-15 一颗约 19 m 的小行星在车里雅宾斯克上空爆炸，能量约相当于数十万吨 TNT，冲击波震碎大量窗户并造成上千人受伤；它撞击前沿阿波罗型轨道运行。",x:"该天体已不存在；图中是撞击前轨道，相位为示意"},
+"NEAR Shoemaker":{ct:"e",e:"Near Earth Asteroid Rendezvous（近地小行星会合）的缩写，后为纪念行星地质学家尤金·舒梅克而加上其名。",h:"1996-02-17 发射；2000-02 进入爱神星轨道，是首个环绕小行星的探测器；2001-02-12 在爱神星软着陆，成为首个在小行星上着陆的探测器，之后又传回约两周的数据。",x:"任务已结束；图中表示它环绕爱神星时的示意轨道"},
+"OSIRIS-REx":{ct:"e",e:"Origins, Spectral Interpretation, Resource Identification, Security – Regolith Explorer 的缩写；Osiris 也是古埃及的冥界之神。",h:"2016-09-08 发射；2018 年底抵达贝努；2020-10 采样；2023-09-24 样品舱返回地球。探测器随后转入 OSIRIS-APEX 扩展任务，计划 2029 年探访阿波菲斯。",x:"图中表示它环绕贝努时的示意轨道，探测器现已离开"},
+"Lucy":{ct:"e",e:"以发现于埃塞俄比亚的古人类化石“露西”命名；化石又得名于披头士的歌曲。",h:"2021-10-16 发射；2025-04-20 飞掠主带小行星 Donaldjohanson；计划 2027 年起依次探访木星特洛伊小行星（Eurybates 等），用来追溯太阳系早期的物质。",x:"位置与路径为按任务时间表推算的示意"},
+"NEO Surveyor":{ct:"e",e:"Near-Earth Object Surveyor（近地天体巡天者）。",h:"NASA 的红外太空望远镜，用来搜寻地面难以发现的近地小行星，目标是找出直径 140 m 以上的大部分近地天体；计划最早 2027 年发射，运行于日地 L1 点附近。",x:"计划中，尚未发射；图中位置仅为预定位置示意"},
+"STEREO-A":{ct:"e",e:"STEREO 是 Solar TErrestrial RElations Observatory（日地关系观测台）的缩写；A 代表 Ahead（在地球前方）。",h:"2006-10-26 与 STEREO-B 一同发射；沿略小于地球的轨道漂移，从两个角度观测太阳，首次实现对日冕物质抛射的立体成像；至今仍在工作。",x:"相位按其漂移速度推算，是示意"},
+"STEREO-B":{ct:"e",e:"STEREO 是 Solar TErrestrial RElations Observatory（日地关系观测台）的缩写；B 代表 Behind（在地球后方）。",h:"2006-10-26 与 STEREO-A 一同发射；沿略大于地球的轨道向后漂移。2014 年 10 月起与地面失联，后来多次尝试联络未果。",x:"已失联；图中位置按其漂移速度推算，是示意"},
 Bennu:{ax:[.2465,.2465,.2290],cl:"irr",ct:"m",e:"取自古埃及神话中的灵鸟 Bennu。",h:"OSIRIS-REx 2020 年取样、2023 年送回样品；陀螺状，赤道隆起由自转加快（YORP 效应）使碎石向赤道聚集形成；表面布满巨石。",x:"平均直径约 490 m"},
 Ryugu:{ax:[.502,.502,.436],cl:"irr",ct:"m",e:"日语“龍宮”，出自浦岛太郎传说中的海底龙宫。",h:"隼鸟 2 号 2018 年到达、2020 年送回样品；陀螺状，赤道隆起明显，碎石堆结构，表面很暗。",x:"平均直径约 900 m"},
 Donaldjohanson:{ax:[4,1.75,1.75],cl:"irr",ct:"m",e:"以发现“露西”化石的古人类学家唐纳德·约翰逊命名。",h:"露西号 2025 年 4 月近距离飞掠；由两个天体碰撞融合而成，中间有狭窄的颈部，像两个嵌套的冰淇淋甜筒。",x:"长约 8 km（形状为示意）"},

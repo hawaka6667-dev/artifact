@@ -78,18 +78,19 @@ button:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{out
 #grid.l,#grid.l.c{grid-template-columns:1fr;gap:6px}#grid.l .card{display:grid;grid-template-columns:var(--lw,96px) 1fr;column-gap:14px;align-items:center;text-align:left;padding:6px}#grid.l .card canvas{grid-row:1/3;aspect-ratio:1/1}#grid.l .card .t{margin:0;font-size:15px;display:block;-webkit-line-clamp:unset}#grid.l .card .f{display:-webkit-box!important;padding:0}
 .sbar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;margin:12px -14px -40px;background:var(--nav);border-top:1px solid var(--ln);font-size:13px;color:var(--mu);z-index:3}
 .zs{display:flex;align-items:center;gap:8px}.zs .sp{width:10px}.zs button{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:8px;min-width:30px;height:26px;cursor:pointer;font-size:14px;line-height:1;padding:0 6px}.zs button[aria-pressed="true"]{background:var(--ac);color:var(--acx)}.zs input[type=range]{width:150px;padding:0;margin:0;border:0;background:none;accent-color:var(--ac);border-radius:0}
+.rbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.rs{position:relative;flex:1}.rs input{width:100%;box-sizing:border-box}.rr{display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--ln);border-radius:12px;z-index:6;max-height:300px;overflow:auto}.ri{padding:7px 14px;cursor:pointer;font-size:14px}.ri:hover{background:var(--bg)}
 </style>
 </head>
 <body>
 <header class="nav"><b class="brand" data-i="title"></b>
- <nav><a href="#viewer" data-v="viewer" data-i="nv"></a><a href="#library" data-v="library" data-i="nl"></a><a href="#builder" data-v="builder"><span data-i="nb"></span><span class="tag">deferred</span></a><a href="#quality" data-v="quality" data-i="nq"></a></nav>
+ <nav><a href="#library" data-v="library" data-i="nl"></a><a href="#viewer" data-v="viewer" data-i="nv"></a><a href="#builder" data-v="builder"><span data-i="nb"></span><span class="tag">deferred</span></a><a href="#quality" data-v="quality" data-i="nq"></a></nav>
  <div class="right"><div class="lang" role="group" aria-label="Language"><button data-l="zh">中文</button><button data-l="en">English</button></div><button class="ic" id="th">◐</button></div>
 </header>
 <main>
-<section id="v-viewer" class="view on"><p class="sub" data-i="sub"></p>
+<section id="v-viewer" class="view"><div class="rbar"><button id="rb" class="mini" data-i="back"></button><div class="rs"><input id="rq" type="search" autocomplete="off"><div id="rr" class="rr"></div></div><button id="rn" class="mini" data-i="rnd"></button></div><p class="sub" data-i="sub"></p>
  <div class="vgrid"><div class="vmain"><div class="stage"><canvas id="cv"></canvas><button class="arr l" id="prev">‹</button><button class="arr r" id="next">›</button><div class="zm"><button id="zi">+</button><button id="zo">−</button><button id="zr">⟲</button><button id="zs">◎</button><button id="zmv">✥</button></div><div id="cap"></div></div>
  <div class="row"><div class="lg" id="lg"></div><span id="pos"></span><button id="hb" class="mini"></button></div><p class="hint" data-i="drag"></p></div><div class="box info" id="info"></div></div></section>
-<section id="v-library" class="view"><div class="kh"><h2><span data-i="nl"></span><small id="cnt"></small></h2><input id="q" type="search"><label class="sw"><input type="checkbox" id="sh"><span data-i="sh"></span></label><label class="sw" style="display:none"><input type="checkbox" id="cp"><span data-i="cp"></span></label><div class="chips"><button data-f="all"></button><button data-f="c"></button><button data-f="n"></button><button data-f="el"></button><button data-f="aa"></button><button data-f="vit"></button><button data-f="hm"></button><button data-f="ot"></button><button data-f="ph"></button><button data-f="h"></button></div></div><div id="grid"></div><div class="sbar"><span id="stat"></span><div class="zs"><button id="vg" aria-label="Grid">▦</button><button id="vl" aria-label="List">☰</button><span class="sp"></span><button id="tm" aria-label="Smaller">−</button><input type="range" id="tz" min="72" max="360" step="4" aria-label="Thumbnail size"><button id="tp" aria-label="Larger">+</button></div></div></section>
+<section id="v-library" class="view"><div class="kh"><h2><span data-i="nl"></span><small id="cnt"></small></h2><input id="q" type="search"><label class="sw"><input type="checkbox" id="sh"><span data-i="sh"></span></label><label class="sw" style="display:none"><input type="checkbox" id="cp"><span data-i="cp"></span></label><div class="chips"><button data-f="all"></button><button data-f="c"></button><button data-f="n"></button><button data-f="el"></button><button data-f="aa"></button><button data-f="vit"></button><button data-f="hm"></button><button data-f="iso"></button><button data-f="ot"></button><button data-f="ph"></button><button data-f="h"></button></div></div><div id="grid"></div><div class="sbar"><span id="stat"></span><div class="zs"><button id="vg" aria-label="Grid">▦</button><button id="vl" aria-label="List">☰</button><span class="sp"></span><button id="tm" aria-label="Smaller">−</button><input type="range" id="tz" min="72" max="360" step="4" aria-label="Thumbnail size"><button id="tp" aria-label="Larger">+</button></div></div></section>
 <section id="v-builder" class="view"><div class="box defer"><h2><span data-i="nb"></span><span class="tag">deferred</span></h2><p class="sub" data-i="bd"></p>
  <ul><li data-i="b1"></li><li data-i="b2"></li><li data-i="b3"></li></ul>
  <div class="pal" aria-hidden="true"><i style="background:#e8877b">H</i><i style="background:#e6c35c">C</i><i style="background:#96bf6c">N</i><i style="background:#8fb0e6">O</i></div></div></section>
@@ -97,8 +98,8 @@ button:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{out
 </main>
 <script>
 const EL={H:{c:'#e8877b',r:.26,v:1,z:'氢',e:'Hydrogen'},C:{c:'#e6c35c',r:.38,v:4,z:'碳',e:'Carbon'},N:{c:'#96bf6c',r:.36,v:3,z:'氮',e:'Nitrogen'},O:{c:'#8fb0e6',r:.35,v:2,z:'氧',e:'Oxygen'},P:{c:'#e0975f',r:.42,v:5,z:'磷',e:'Phosphorus'},S:{c:'#c3a6d6',r:.42,v:2,z:'硫',e:'Sulfur'},K:{c:'#d996a8',r:.45,v:1,z:'钾',e:'Potassium'},Cl:{c:'#6fc3b0',r:.42,v:1,z:'氯',e:'Chlorine'}};
-const T={zh:{title:'分子知识库',nv:'3D 浏览',nl:'知识库',nb:'搭建器',sub:'3D 查看分子结构，查阅名称、分子式和趣闻。',drag:'拖动旋转；按住 Shift 拖动、右键拖动、双指拖动或点 ✥ 按钮可以移动模型；滚轮或双指缩放；左右箭头切换分子。',bd:'自己搭建分子并收藏到知识库的功能，已推迟，当前版本不可用。',b1:'放置原子，自由连接单键、双键、三键',b2:'价键填满后自动识别分子',b3:'把搭好的分子收藏进知识库',q:'搜索名称、分子式、趣闻',all:'全部',c:'含碳',n:'无碳',h:'已隐藏',el:'元素',aa:'氨基酸',vit:'维生素',hm:'激素与神经递质',ot:'其他',ph:'占位',nq:'质量监控',cp:'紧凑',sh:'显示已隐藏的分子',hide:'隐藏',unhide:'取消隐藏',det:'详细信息',fo:'分子式',mm:'摩尔质量',na:'原子数',bn:'键数（单 / 双 / 三）',none:'没有匹配的条目',prev:'上一个',next:'下一个',zin:'放大',zout:'缩小',zrs:'重置视图',zs:'切换玻璃 / 平面质感',zmv:'移动 / 旋转模式',th:'切换明暗'},
-en:{title:'Molecule Library',nv:'3D Viewer',nl:'Library',nb:'Builder',sub:'View molecules in 3D, with names, formulas and trivia.',drag:'Drag to rotate; Shift-drag, right-drag, two-finger drag or the ✥ button moves the model; scroll or pinch to zoom; arrows switch molecules.',bd:'Building your own molecules and saving them to the library is deferred and not available in this version.',b1:'Place atoms and connect them with single, double or triple bonds',b2:'Recognize the molecule once all valences are filled',b3:'Save finished molecules into the library',q:'Search name, formula, trivia',all:'All',c:'Carbon',n:'No carbon',h:'Hidden',el:'Elements',aa:'Amino acids',vit:'Vitamins',hm:'Hormones & transmitters',ot:'Others',ph:'Placeholders',nq:'Quality',cp:'Compact',sh:'Show hidden molecules',hide:'Hide',unhide:'Unhide',det:'Details',fo:'Formula',mm:'Molar mass',na:'Atoms',bn:'Bonds (1 / 2 / 3)',none:'No matches',prev:'Previous',next:'Next',zin:'Zoom in',zout:'Zoom out',zrs:'Reset view',zs:'Toggle glass / flat look',zmv:'Move / rotate mode',th:'Toggle light or dark'}};
+const T={zh:{title:'分子知识库',nv:'阅读器',back:'← 知识库',rnd:'随机',rsq:'搜索并跳转…',nl:'知识库',nb:'搭建器',sub:'阅读器：一次读一个条目的 3D 结构、详细信息和趣闻。从知识库选条目，或在上方搜索、随机跳转。',drag:'拖动旋转；按住 Shift 拖动、右键拖动、双指拖动或点 ✥ 按钮可以移动模型；滚轮或双指缩放；左右箭头切换分子。',bd:'自己搭建分子并收藏到知识库的功能，已推迟，当前版本不可用。',b1:'放置原子，自由连接单键、双键、三键',b2:'价键填满后自动识别分子',b3:'把搭好的分子收藏进知识库',q:'搜索名称、分子式、趣闻',all:'全部',c:'含碳',n:'无碳',h:'已隐藏',el:'元素',aa:'氨基酸',vit:'维生素',hm:'激素与神经递质',ot:'其他',iso:'同位素',ph:'占位',nq:'质量监控',cp:'紧凑',sh:'显示已隐藏的分子',hide:'隐藏',unhide:'取消隐藏',det:'详细信息',fo:'分子式',mm:'摩尔质量',na:'原子数',bn:'键数（单 / 双 / 三）',none:'没有匹配的条目',prev:'上一个',next:'下一个',zin:'放大',zout:'缩小',zrs:'重置视图',zs:'切换玻璃 / 平面质感',zmv:'移动 / 旋转模式',th:'切换明暗'},
+en:{title:'Molecule Library',nv:'Reader',back:'← Library',rnd:'Random',rsq:'Search and jump…',nl:'Library',nb:'Builder',sub:'View molecules in 3D, with names, formulas and trivia.',drag:'Drag to rotate; Shift-drag, right-drag, two-finger drag or the ✥ button moves the model; scroll or pinch to zoom; arrows switch molecules.',bd:'Building your own molecules and saving them to the library is deferred and not available in this version.',b1:'Place atoms and connect them with single, double or triple bonds',b2:'Recognize the molecule once all valences are filled',b3:'Save finished molecules into the library',q:'Search name, formula, trivia',all:'All',c:'Carbon',n:'No carbon',h:'Hidden',el:'Elements',aa:'Amino acids',vit:'Vitamins',hm:'Hormones & transmitters',ot:'Others',iso:'Isotopes',ph:'Placeholders',nq:'Quality',cp:'Compact',sh:'Show hidden molecules',hide:'Hide',unhide:'Unhide',det:'Details',fo:'Formula',mm:'Molar mass',na:'Atoms',bn:'Bonds (1 / 2 / 3)',none:'No matches',prev:'Previous',next:'Next',zin:'Zoom in',zout:'Zoom out',zrs:'Reset view',zs:'Toggle glass / flat look',zmv:'Move / rotate mode',th:'Toggle light or dark'}};
 const SRC=[
 ['HH','氢气','Hydrogen','氢是宇宙中含量最多的元素。','Hydrogen is the most abundant element in the universe.'],
 ['O','水','Water','地球表面约 71% 被水覆盖。','Water covers about 71% of Earth’s surface.'],
@@ -151,8 +152,8 @@ const SRC=[
 ['O=C1NC(=O)C=CN1C2OC(COP(=O)(O)O)C(O)C2O','RNA（片段：尿苷酸 UMP）','RNA (fragment: uridine monophosphate, UMP)','RNA（核糖核酸）负责把 DNA 的信息转成蛋白质。这里画的是它的一个基本单元，由磷酸、核糖和碱基（此处为尿嘧啶）组成。','RNA (ribonucleic acid) turns the information in DNA into proteins. Drawn here is one building block: a phosphate, ribose and a base (uracil).'],
 ['C1=CC=C2C(=C1)C3=CC(CCCCCCCC)=CC=C3S2','沥青（示意片段：含硫芳香核 + 烷基链）','Asphalt / bitumen (schematic fragment: sulfur-containing aromatic core + alkyl chain)','沥青是原油蒸馏后剩下的最重的部分，不是单一分子，而是成千上万种烃类以及含硫、氮、氧的化合物的混合物。这里只画了一个示意片段：含硫的芳香环核心加一条烷基链。','Asphalt (bitumen) is the heaviest residue left after crude oil is distilled. It is not one molecule but a mixture of thousands of hydrocarbons and sulfur-, nitrogen- and oxygen-containing compounds. Only a schematic fragment is drawn: a sulfur-containing aromatic core with an alkyl chain.']];
 function parse(s){const A=[],B=[],st=[],ring={},nh=new Set();let prev=-1,ord=1;
- for(const tk of s.match(/\[[A-Z][a-z]?\]|[A-Z][a-z]?|[=#()]|\d/g)){
-  const br=tk[0]=='[',ch=br?tk.slice(1,-1):tk;
+ for(const tk of s.match(/\[\d*[A-Z][a-z]?\]|[A-Z][a-z]?|[=#()]|\d/g)){
+  const br=tk[0]=='[';let ch=br?tk.slice(1,-1):tk;const mi=ch.match(/^(\d+)([A-Z][a-z]?)$/);if(mi)ch=mi[2]+mi[1];
   if(EL[ch]){A.push(ch);const k=A.length-1;if(br)nh.add(k);if(prev>=0)B.push([prev,k,ord]);prev=k;ord=1}
   else if(ch=='=')ord=2;else if(ch=='#')ord=3;
   else if(ch=='(')st.push(prev);else if(ch==')')prev=st.pop();
@@ -283,7 +284,7 @@ AAX.forEach(a=>{SRC.push(a);XF[a[0]]=[[AAN[0]],[AAN[1]]]});
 OTX.forEach(o=>{SRC.push(o.slice(0,5));XF[o[0]]=[o[5],o[6]]});
 const AAS=new Set(['NCC(=O)O','CC(N)C(=O)O',...AAX.map(a=>a[0])]);
 const VIT=new Set(['OCC(O)C1OC(=O)C(O)=C1O',...OTX.slice(11).map(o=>o[0])]);
-const isEl=m=>new Set(m.g.A).size==1;
+const isEl=m=>new Set(m.g.A).size==1&&!ISO.has(m.s);
 let compact=true;try{compact=localStorage.getItem('mol-compact')!='0'}catch(e){}
 let tsz=128,vm='g';try{tsz=+localStorage.getItem('mol-tsz')||128;vm=localStorage.getItem('mol-vm')||'g'}catch(e){}
 function applyCls(){const g=$('#grid');tsz=Math.max(72,Math.min(360,tsz));compact=tsz<200;g.style.setProperty('--tw',tsz+'px');g.style.setProperty('--lw',Math.max(64,Math.round(tsz*.9))+'px');g.className=(vm=='l'?'l ':'')+(compact?'c':'')+(tsz<96?' xs':'');$('#tz').value=tsz;$('#vg').setAttribute('aria-pressed',vm=='g');$('#vl').setAttribute('aria-pressed',vm=='l');try{localStorage.setItem('mol-tsz',tsz);localStorage.setItem('mol-vm',vm)}catch(e){}}
@@ -315,8 +316,17 @@ PHX.forEach(p=>VIT.add(p[0]));
 const VAL={H:[1],C:[4],N:[3,5],O:[2,4],P:[5],S:[2,6],K:[1],Na:[1],Cl:[1],F:[1],Br:[1]};
 const SCHEM=new Set(['N#CC1=CC=CC=C1N','C1=CC=C2C(=C1)C3=CC(CCCCCCCC)=CC=C3S2',COAL,'[Na]Cl','KON(=O)=O','KC#N','CC1=CN(C2CC(O)C(COP(=O)(O)O)O2)C(=O)NC1=O','O=C1NC(=O)C=CN1C2OC(COP(=O)(O)O)C(O)C2O']);
 const REF={'Hydrogen':2.016,'Water':18.015,'Oxygen':31.998,'Nitrogen':28.014,'Carbon dioxide':44.009,'Ammonia':17.031,'Methane':16.043,'Urea':60.056,'Methanol':32.042,'Ethanol':46.069,'Hydrogen peroxide':34.014,'Sulfuric acid':98.079,'Nitric acid':63.012,'Ozone':47.998,'Benzene':78.114,'Naphthalene':128.174,'Toluene':92.141,'Phenol':94.113,'Propane':44.097,'Cyclohexanone':98.145,'Diethyl ether':74.123,'Glucose':180.156,'Aspirin':180.158,'Adenine':135.13,'Uracil':112.087,'Glycine':75.067,'Alanine':89.094,'Tryptophan':204.228,'Serotonin':176.215,'Dopamine':153.181,'Adrenaline (epinephrine)':183.204,'Oxytocin':1007.19,'Melatonin':232.28,'Cortisol':362.46,'Testosterone':288.42,'Estradiol':272.38,'Sodium chloride (NaCl)':58.44,'Penicillin G (antibiotic)':334.39,'Vitamin C (ascorbic acid)':176.124,'Trinitrotoluene (TNT)':227.131,'ATP (adenosine triphosphate)':507.18,'Vitamin B7 (biotin)':244.31,'Vitamin B3 (niacin)':123.11,'Vitamin B6 (pyridoxine)':169.18,'Vitamin B5 (pantothenic acid)':219.23,'Vitamin B2 (riboflavin)':376.36,'Glutathione (tripeptide)':307.32,'Aspartame (dipeptide sweetener)':294.31,'Glycylglycine (dipeptide)':132.12};
-const inFlt=m=>flt=='h'?isH(m):vis(m)&&(m.ph?(flt=='all'||flt=='ph'||(flt=='vit'&&VIT.has(m.s))):(flt=='all'||(flt=='el'?isEl(m):flt=='aa'?AAS.has(m.s):flt=='vit'?VIT.has(m.s):flt=='ph'?false:flt=='hm'?HORM.has(m.s):flt=='ot'?!(isEl(m)||AAS.has(m.s)||VIT.has(m.s)||HORM.has(m.s)):(flt=='c')==m.g.A.includes('C'))));
+const inFlt=m=>flt=='h'?isH(m):vis(m)&&(m.ph?(flt=='all'||flt=='ph'||(flt=='vit'&&VIT.has(m.s))):(flt=='all'||(flt=='el'?isEl(m):flt=='aa'?AAS.has(m.s):flt=='vit'?VIT.has(m.s):flt=='ph'?false:flt=='iso'?ISO.has(m.s):flt=='hm'?HORM.has(m.s):flt=='ot'?!(isEl(m)||AAS.has(m.s)||VIT.has(m.s)||HORM.has(m.s)||ISO.has(m.s)):(flt=='c')==m.g.A.includes('C'))));
 function drawPh(x,W,H,dark){const w=W*.56,h=H*.4,l=(W-w)/2,t=(H-h)/2-H*.02;x.setLineDash([6,5]);x.lineWidth=1.5;x.strokeStyle=dark?'rgba(255,255,255,.4)':'rgba(70,80,90,.45)';x.strokeRect(l,t,w,h);x.setLineDash([]);x.fillStyle=dark?'rgba(255,255,255,.6)':'rgba(60,66,72,.6)';x.textAlign='center';x.textBaseline='middle';x.font=`600 ${Math.max(11,W/17)}px system-ui,sans-serif`;x.fillText('placeholder',W/2,t+h/2-W*.025);x.font=`${Math.max(10,W/27)}px system-ui,sans-serif`;x.fillText(lang=='zh'?'结构尚未建模':'not modelled yet',W/2,t+h/2+W*.045)}
+EL.C13={c:'#e6c35c',r:.4,v:0,z:'碳-13',e:'Carbon-13',sym:'¹³C'};EL.N15={c:'#96bf6c',r:.37,v:0,z:'氮-15',e:'Nitrogen-15',sym:'¹⁵N'};MASS.C13=13.00335;MASS.N15=15.00011;
+FM['[13C]']='<sup>13</sup>C';FM['[15N]']='<sup>15</sup>N';FM['O=[13C]=O']='<sup>13</sup>CO<sub>2</sub>';FM['N#[15N]']='<sup>14</sup>N<sup>15</sup>N';
+const ISOX=[
+['[13C]','碳-13（δ¹³C）','Carbon-13 (δ¹³C)','碳-13 是碳的稳定同位素，约占自然界碳的 1.1%。δ¹³C 表示样品的 ¹³C/¹²C 比值相对标准（VPDB）的偏差，单位是千分之一（‰）。','Carbon-13 is a stable isotope making up about 1.1% of natural carbon. δ¹³C is the deviation of a sample’s ¹³C/¹²C ratio from a standard (VPDB), in parts per thousand (‰).',['δ = (R样品 ÷ R标准 − 1) × 1000‰，其中 R 是重同位素与轻同位素的比值。','光合作用更偏爱较轻的 ¹²C：C₃ 植物的 δ¹³C 约 −27‰，C₄ 植物约 −13‰，所以能区分两类植物对食物的贡献。','大气 CO₂ 的 δ¹³C 约 −8‰；燃烧化石燃料放出的 CO₂ 偏“轻”，使它逐年变得更负（休斯效应）。','考古学家常测骨胶原的 δ¹³C 和 δ¹⁵N，来推断古人的饮食。','这里画的是单个原子：¹³C 比 ¹²C 多一个中子，化学性质几乎相同。'],['δ = (R_sample ÷ R_standard − 1) × 1000‰, where R is the ratio of the heavy to the light isotope.','Photosynthesis prefers the lighter ¹²C: C₃ plants have δ¹³C near −27‰ and C₄ plants near −13‰, so the two can be told apart in a diet.','Atmospheric CO₂ has δ¹³C near −8‰; CO₂ from burning fossil fuels is “lighter”, making it more negative each year (the Suess effect).','Archaeologists often measure δ¹³C and δ¹⁵N in bone collagen to infer ancient diets.','A single atom is drawn: ¹³C has one more neutron than ¹²C and almost identical chemistry.']],
+['[15N]','氮-15（δ¹⁵N）','Nitrogen-15 (δ¹⁵N)','氮-15 是氮的稳定同位素，约占自然界氮的 0.37%。δ¹⁵N 表示 ¹⁵N/¹⁴N 比值相对大气氮气（定义为 0‰）的偏差。','Nitrogen-15 is a stable isotope making up about 0.37% of natural nitrogen. δ¹⁵N is the deviation of a sample’s ¹⁵N/¹⁴N ratio from atmospheric N₂, which is defined as 0‰.',['食物链每上升一个营养级，δ¹⁵N 大约升高 3 到 4‰，所以能用来判断动物在食物链中的位置。','海洋食物网的 δ¹⁵N 通常比陆地的高，可帮助区分海产和陆地食物。','人工合成氮肥的 δ¹⁵N 接近 0‰，粪肥和污水则明显偏高，可用来追踪水体中硝酸盐的来源。','这里画的是单个原子：¹⁵N 比 ¹⁴N 多一个中子。'],['Each step up a food chain raises δ¹⁵N by roughly 3 to 4‰, so it shows an animal’s trophic position.','Marine food webs usually have higher δ¹⁵N than terrestrial ones, which helps tell seafood from land foods.','Synthetic fertilizer has δ¹⁵N near 0‰, while manure and sewage are clearly higher, which helps trace the sources of nitrate in water.','A single atom is drawn: ¹⁵N has one more neutron than ¹⁴N.']],
+['O=[13C]=O','二氧化碳-13（¹³CO₂）','Carbon dioxide-13C (¹³CO₂)','δ¹³C 常用同位素比质谱仪（IRMS）测量：先把样品转化成 CO₂ 气体，再比较质量数 45 和 44 的离子流。','δ¹³C is usually measured by isotope-ratio mass spectrometry (IRMS): the sample is converted to CO₂ gas and the ion currents at mass 45 and 44 are compared.',['测量时还要修正含 ¹⁷O 的 CO₂ 带来的干扰。','这里画的是 ¹³C 取代了普通碳的二氧化碳，二氧化碳本身是线形分子。'],['The measurement must also be corrected for interference from CO₂ containing ¹⁷O.','Drawn here is carbon dioxide with ¹³C in place of ordinary carbon; CO₂ itself is a linear molecule.']],
+['N#[15N]','氮气（¹⁴N¹⁵N）','Nitrogen gas (¹⁴N¹⁵N)','δ¹⁵N 通常把样品转化成氮气 N₂ 再测量，比较质量数 29（¹⁴N¹⁵N）和 28（¹⁴N¹⁴N）的离子流。','δ¹⁵N is usually measured by converting the sample to N₂ gas and comparing the ion currents at mass 29 (¹⁴N¹⁵N) and 28 (¹⁴N¹⁴N).',['大气中的氮气是 δ¹⁵N 的国际标准，所以大气的 δ¹⁵N 就是 0‰。','自然界中约 99.3% 的氮分子是 ¹⁴N¹⁴N，¹⁴N¹⁵N 很少。'],['Atmospheric N₂ is the international standard for δ¹⁵N, so air has a δ¹⁵N of 0‰.','About 99.3% of natural nitrogen molecules are ¹⁴N¹⁴N; ¹⁴N¹⁵N is rare.']]];
+ISOX.forEach(o=>{SRC.push(o.slice(0,5));XF[o[0]]=[o[5],o[6]]});
+const ISO=new Set(ISOX.map(o=>o[0]));
 const LIB=SRC.map(([s,z,e,zf,ef])=>{const g=parse(s),x=XF[s]||[[],[]];const o={z,e,zf,ef,zfs:[zf,...x[0]],efs:[ef,...x[1]],g,f:FM[s]||formula(g.A),s};let c;const lz=()=>c||(c=lay3(g));Object.defineProperty(o,'P',{get:()=>lz().P,enumerable:true});Object.defineProperty(o,'ext',{get:()=>lz().ext,enumerable:true});return o});
 PHX.forEach(([s,z,e,f,mass,zl,el])=>LIB.push({z,e,zf:zl[0],ef:el[0],zfs:zl,efs:el,g:{A:[],B:[]},f,s,P:[],ext:1.6,ph:1,mass}));
 const visIdx=()=>LIB.map((m,i)=>i).filter(i=>vis(LIB[i]));
@@ -326,6 +336,7 @@ const REQG=[
 ['vit','B 族维生素','B vitamins',['Vitamin B1','Vitamin B2','Vitamin B3','Vitamin B5','Vitamin B6','Vitamin B7','Vitamin B9','Vitamin B12']],
 ['hm','激素与神经递质','Hormones and neurotransmitters',['Serotonin','Dopamine','Adrenaline','Oxytocin','Melatonin','Cortisol','Testosterone','Estradiol']],
 ['ma','材料与无机物','Materials and inorganics',['Coal','Sodium chloride','Asphalt','Trinitrotoluene']],
+['iso','稳定同位素 δ¹³C 与 δ¹⁵N','Stable isotopes δ¹³C and δ¹⁵N',['Carbon-13','Nitrogen-15','Carbon dioxide-13C','Nitrogen gas']],
 ['cl','有机物类别代表','Compound-class examples',['Propane','Propene','Propyne','Diethyl ether','Cyclohexanone','Toluene','Glycylglycine']]];
 function audit(m){
  const L=(id,lv,zh,en)=>({id,lv,zh,en});
@@ -376,7 +387,7 @@ const VIEWS=['viewer','library','builder','quality'];let style='glass';try{style
 let lang='zh',cur=6,flt='all',q='',ry=.6,rx=.35,drag=null,view='viewer';
 try{lang=localStorage.getItem('mol-lang')||(/^zh/i.test(navigator.language)?'zh':'en');const th=localStorage.getItem('mol-theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
 const $=s=>document.querySelector(s),cv=$('#cv'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const nm=m=>lang=='zh'?m.z:m.e,ft=m=>lang=='zh'?m.zf:m.ef,plain=h=>h.replace(/<\/?sub>/g,'');
+const nm=m=>lang=='zh'?m.z:m.e,ft=m=>lang=='zh'?m.zf:m.ef,plain=h=>h.replace(/<\/?su[bp]>/g,'');
 
 function size(c){const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,w,h]}
 const BOK=[[.1,.78,.09],[.9,.2,.07],[.8,.84,.12],[.16,.18,.05],[.52,.93,.04],[.62,.08,.045]];
@@ -407,7 +418,7 @@ function glassItems(x,items,m,U,dark){
    g=x.createRadialGradient(a.x+r*.35,a.y+r*.42,0,a.x+r*.35,a.y+r*.42,r*.6);g.addColorStop(0,'rgba(255,255,255,.5)');g.addColorStop(1,'rgba(255,255,255,0)');
    x.beginPath();x.arc(a.x,a.y,r*.96,0,7);x.fillStyle=g;x.fill();
    x.save();x.translate(a.x-r*.36,a.y-r*.43);x.rotate(-.7);x.beginPath();x.ellipse(0,0,r*.3,r*.14,0,0,7);x.fillStyle='rgba(255,255,255,.92)';x.fill();x.restore();
-   x.fillStyle=dark?'rgba(255,255,255,.75)':'rgba(40,45,50,.55)';x.font=`600 ${r*.75}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(a.e,a.x,a.y+r*.05)}}}
+   x.fillStyle=dark?'rgba(255,255,255,.75)':'rgba(40,45,50,.55)';x.font=`600 ${r*.75}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(EL[a.e].sym||a.e,a.x,a.y+r*.05)}}}
 function draw(c,m,ry,rx,cyf,zm=1,pn=[0,0]){
  const[x,W,H]=size(c);if(!W)return;const P=PAL[dk()?'dark':'light'];
  x.clearRect(0,0,W,H);if(style=='glass')glassBg(x,W,H,dk(),c===cv);else{x.fillStyle=P.bg;x.fillRect(0,0,W,H)}
@@ -423,8 +434,8 @@ function draw(c,m,ry,rx,cyf,zm=1,pn=[0,0]){
    for(const f of off){const ox=-uy*f*U,oy=ux*f*U;x.beginPath();x.moveTo(p.x+ux*p.r*.75+ox,p.y+uy*p.r*.75+oy);x.lineTo(r.x-ux*r.r*.75+ox,r.y-uy*r.r*.75+oy);x.stroke()}}
   else{const a=it.a;x.beginPath();x.arc(a.x,a.y,a.r,0,7);x.fillStyle=EL[a.e].c;x.fill();x.lineWidth=ew;x.strokeStyle=P.edge;x.stroke();
    x.beginPath();x.arc(a.x-a.r*.3,a.y-a.r*.32,a.r*.42,0,7);x.fillStyle=P.hi;x.fill();
-   x.fillStyle='#3a372d';x.font=`600 ${a.r*.9}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(a.e,a.x,a.y+a.r*.05)}}}
-function legend(){$('#lg').innerHTML=[...new Set(LIB[cur].g.A)].map(e=>`<span><i style="background:${EL[e].c}">${e}</i>${lang=='zh'?EL[e].z:EL[e].e}</span>`).join('')}
+   x.fillStyle='#3a372d';x.font=`600 ${a.r*.9}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(EL[a.e].sym||a.e,a.x,a.y+a.r*.05)}}}
+function legend(){$('#lg').innerHTML=[...new Set(LIB[cur].g.A)].map(e=>`<span><i style="background:${EL[e].c}">${EL[e].sym||e}</i>${lang=='zh'?EL[e].z:EL[e].e}</span>`).join('')}
 function info(){const m=LIB[cur],T2=T[lang],A=m.g.A,B=m.g.B,bc=[1,2,3].map(o=>B.filter(b=>b[2]==o).length);
  $('#info').innerHTML=`<h2>${nm(m)}: ${m.f}</h2><dl class="kv"><div><dt>${T2.mm}</dt><dd>${(m.ph?m.mass:A.reduce((s,e)=>s+MASS[e],0)).toFixed(2)} g/mol</dd></div><div><dt>${T2.na}</dt><dd>${m.ph?'—':A.length}</dd></div><div><dt>${T2.bn}</dt><dd>${m.ph?'—':bc.join(' / ')}</dd></div></dl><ul class="facts">${(lang=='zh'?m.zfs:m.efs).map(x=>`<li>${x}</li>`).join('')}</ul>`}
 function caption(){const m=LIB[cur];$('#cap').innerHTML=`<div class="t">${nm(m)}: ${m.f}</div><div class="f clamp">${ft(m)}</div>`;const V=visIdx(),r=V.indexOf(cur);$('#pos').textContent=r<0?T[lang].h:(r+1)+' / '+V.length;$('#hb').textContent=isH(LIB[cur])?T[lang].unhide:T[lang].hide;info();legend()}
@@ -434,13 +445,13 @@ function grid(){const s=q.trim().toLowerCase();
  $('#grid').innerHTML=L.map(([m,i])=>`<article class="card${i==cur?' on':''}${m.ph?' ph':''}" data-k="${i}" tabindex="0"><button class="eye" data-e="${i}">${isH(m)?T[lang].unhide:T[lang].hide}</button><canvas data-k="${i}"></canvas><div class="t">${nm(m)}: ${m.f}</div><div class="f clamp">${ft(m)}</div></article>`).join('')||`<p class="sub">${T[lang].none}</p>`;
  applyCls();$('#cnt').textContent=L.length+' / '+(flt=='h'?L.length:visIdx().length);stat(L.length);thumbs()}
 function applyLang(){const t=T[lang];document.documentElement.lang=lang;document.title=t.title;
- document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);$('#q').placeholder=t.q;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);$('#q').placeholder=t.q;$('#rq').placeholder=t.rsq;
  $('#prev').setAttribute('aria-label',t.prev);$('#zi').setAttribute('aria-label',t.zin);$('#zo').setAttribute('aria-label',t.zout);$('#zr').setAttribute('aria-label',t.zrs);$('#zs').setAttribute('aria-label',t.zs);$('#zmv').setAttribute('aria-label',t.zmv);$('#next').setAttribute('aria-label',t.next);$('#th').setAttribute('aria-label',t.th);
  document.querySelectorAll('[data-f]').forEach(b=>{b.textContent=t[b.dataset.f];b.setAttribute('aria-pressed',b.dataset.f==flt)});
  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
  
  caption();grid();if(view=='quality')renderQ()}
-function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='viewer';view=v;
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='library';view=v;
  VIEWS.forEach(n=>$('#v-'+n).classList.toggle('on',n==v));
  document.querySelectorAll('[data-v]').forEach(a=>a.dataset.v==v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v=='library')thumbs();if(v=='quality')renderQ();scrollTo(0,0)}
@@ -469,6 +480,15 @@ $('#grid').onkeydown=e=>{if(e.key=='Enter'){const c=e.target.closest('[data-k]')
 addEventListener('hashchange',route);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(thumbs,150)});
 (function loop(){if(view=='viewer'){if(!ptrs.size&&!reduce)ry+=.006;draw(cv,LIB[cur],ry,rx,.44,zm,pan)}requestAnimationFrame(loop)})();
+function rsearch(){const s=$('#rq').value.trim().toLowerCase(),r=$('#rr');if(!s){r.innerHTML='';r.style.display='none';return}
+ const nmx=m=>(m.z+m.e).toLowerCase().includes(s);
+ const L=LIB.map((m,i)=>[m,i]).filter(([m])=>vis(m)&&(m.z+m.e+m.zfs.join()+m.efs.join()+plain(m.f)).toLowerCase().includes(s)).sort((a,b)=>nmx(b[0])-nmx(a[0])).slice(0,8);
+ r.innerHTML=L.map(([m,i])=>`<div class="ri" data-k="${i}">${nm(m)} <span class="mu">${m.f}</span></div>`).join('')||`<div class="ri mu">${T[lang].none}</div>`;r.style.display='block'}
+function rgo(k){pick(k);$('#rq').value='';rsearch()}
+$('#rq').oninput=rsearch;$('#rq').onkeydown=e=>{if(e.key=='Enter'){const f=$('#rr').querySelector('[data-k]');if(f)rgo(+f.dataset.k)}else if(e.key=='Escape'){$('#rq').value='';rsearch()}};
+$('#rr').onclick=e=>{const c=e.target.closest('[data-k]');if(c)rgo(+c.dataset.k)};
+$('#rn').onclick=()=>{const V=visIdx().filter(i=>i!=cur&&!LIB[i].ph);pick(V[Math.floor(Math.random()*V.length)])};
+$('#rb').onclick=()=>{location.hash='library'};
 let zr=0;function zq(){applyCls();cancelAnimationFrame(zr);zr=requestAnimationFrame(thumbs)}
 $('#tz').oninput=e=>{tsz=+e.target.value;zq()};$('#tm').onclick=()=>{tsz-=24;zq()};$('#tp').onclick=()=>{tsz+=24;zq()};$('#vg').onclick=()=>{vm='g';zq()};$('#vl').onclick=()=>{vm='l';zq()};
 $('#grid').addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();tsz-=Math.sign(e.deltaY)*16;zq()}},{passive:false});

@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>Selenographic Globe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* Layout: one dark observation stage beside a ruled instrument rail, then plain reference sections below. Survey-sheet look: square corners, hairlines, mono data. */
+:root{
+  --bg:#e7eaeb; --panel:#f3f5f5; --fg:#14181b; --muted:#56616a; --rule:#b4bdc1;
+  --accent:#b8400b; --accent-fg:#fff; --soft:#dde2e4;
+  --stage:#0a0c0f; --stage-fg:#e4eaed; --stage-accent:#ff9a5c; --stage-rule:#2a3238;
+  --sans:"IBM Plex Sans","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --cond:"IBM Plex Sans Condensed","IBM Plex Sans","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:"IBM Plex Mono","SFMono-Regular",Menlo,Consolas,"PingFang SC","Noto Sans SC",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1214; --panel:#161a1d; --fg:#e2e8ea; --muted:#8c979d; --rule:#2c3438;
+  --accent:#ff9a5c; --accent-fg:#14181b; --soft:#1e2428; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1214; --panel:#161a1d; --fg:#e2e8ea; --muted:#8c979d; --rule:#2c3438;
+  --accent:#ff9a5c; --accent-fg:#14181b; --soft:#1e2428; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.6 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 56px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--cond);font-weight:600;margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08}
+h2{font-size:22px;line-height:1.2}
+h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-family:var(--mono);font-weight:500;color:var(--muted)}
+p{margin:0}
+.lede{max-width:62ch;color:var(--muted);margin-top:10px}
+header.top{padding-top:44px}
+
+/* language switch, floats at the top */
+.lang{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(12px,env(safe-area-inset-right,0px));
+  display:flex;border:1px solid var(--rule);background:var(--panel)}
+.lang button{font:500 12px/1 var(--mono);padding:9px 12px;border:0;background:transparent;color:var(--fg);cursor:pointer;letter-spacing:.06em}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.lang button+button{border-left:1px solid var(--rule)}
+button:focus-visible,input:focus-visible,canvas:focus-visible,svg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* workbench */
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:16px;align-items:start}
+.stage{position:relative;background:var(--stage);border:1px solid var(--stage-rule);overflow:hidden;
+  height:clamp(400px,74vh,740px);touch-action:none;user-select:none;-webkit-user-select:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lbl{position:absolute;left:0;top:0;width:0;height:0}
+.lbl.off{display:none}
+.lbl .t{position:absolute;white-space:nowrap;color:var(--stage-fg);text-shadow:0 0 3px #000,0 0 3px #000,0 0 6px #000}
+.k-mare .t{left:0;top:0;transform:translate(-50%,-50%);font:600 10.5px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:#cfdce2;cursor:pointer;pointer-events:auto}
+.k-grid .t{left:0;top:0;transform:translate(-50%,-50%);font:400 9.5px/1 var(--mono);color:#8da3ad}
+.k-oct .t{left:0;top:0;transform:translate(-50%,-50%);font:600 20px/1 var(--cond);color:var(--stage-accent);opacity:.9}
+.lbl .p{position:absolute;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border:1.5px solid var(--stage-accent);background:rgba(10,12,15,.55);cursor:pointer;pointer-events:auto}
+.k-crater .p,.k-basin .p{border-radius:50%}
+.k-basin .p{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-width:2px}
+.k-mountain .p{border:0;background:var(--stage-accent);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.k-landing .p{border:0;background:var(--stage-accent);transform:rotate(45deg);width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
+.k-crater .t,.k-basin .t,.k-mountain .t,.k-landing .t{left:11px;top:0;transform:translateY(-50%);font:500 11px/1 var(--mono);cursor:pointer;pointer-events:auto}
+.lbl.nt .t{opacity:0}
+.lbl:hover,.lbl.sel{z-index:5}
+.lbl:hover .t,.lbl.sel .t{opacity:1}
+.lbl.sel .p{background:var(--stage-accent)}
+.lbl.sel .t{color:var(--stage-accent)}
+.hud{position:absolute;left:12px;top:12px;font:400 11px/1.6 var(--mono);color:#9fb1b9;pointer-events:none}
+.hud b{color:var(--stage-fg);font-weight:500}
+.hint{position:absolute;right:12px;bottom:10px;font:400 10.5px/1.4 var(--mono);color:#6f8089;pointer-events:none;text-align:right;max-width:46%}
+.card{position:absolute;left:10px;bottom:10px;width:min(348px,calc(100% - 20px));background:#0d1013;border:1px solid var(--stage-rule);border-top:2px solid var(--stage-accent);color:var(--stage-fg);padding:12px 14px 13px}
+.card[hidden]{display:none}
+.card h2{font-size:20px;color:#fff}
+.card .sub{font:400 12px/1.4 var(--mono);color:#9fb1b9;margin-top:2px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:10px 0 0;font:400 12px/1.5 var(--mono)}
+.card dt{color:#7e909a}
+.card dd{margin:0}
+.card p{font-size:13px;line-height:1.5;margin-top:10px;color:#cdd7dc}
+.card .x{position:absolute;right:6px;top:6px;border:0;background:transparent;color:#9fb1b9;font:500 18px/1 var(--mono);width:30px;height:30px;cursor:pointer}
+.card .x:hover{color:#fff}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;color:#9fb1b9;padding:24px;text-align:center;font:400 13px/1.6 var(--mono)}
+
+/* rail */
+.rail{border:1px solid var(--rule);background:var(--panel)}
+.grp{padding:14px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
+.grp:first-child{border-top:0}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.btn{font:500 12px/1 var(--mono);padding:9px 10px;border:1px solid var(--rule);background:transparent;color:var(--fg);cursor:pointer}
+.btn:hover{border-color:var(--fg)}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.chk{display:flex;gap:9px;align-items:center;font-size:13px;cursor:pointer;min-height:26px}
+.chk input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.rd{font:400 12px/1.5 var(--mono);color:var(--muted)}
+.rd b{color:var(--fg);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.flist{max-height:236px;overflow:auto;border:1px solid var(--rule);background:var(--bg);padding:2px 10px 8px}
+.flist h4{margin:10px 0 4px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flist button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--fg);font:400 13px/1.3 var(--sans);padding:5px 4px;cursor:pointer}
+.flist button:hover,.flist button[aria-current="true"]{background:var(--soft);color:var(--accent)}
+.flist button small{font:400 11px var(--mono);color:var(--muted);margin-left:6px}
+
+/* sections */
+section{display:flex;flex-direction:column;gap:16px}
+.sechead{display:flex;flex-direction:column;gap:6px;border-top:2px solid var(--fg);padding-top:12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border:1px solid var(--rule);background:var(--panel)}
+.fig{padding:16px 16px 18px;border-left:1px solid var(--rule);min-width:0}
+.fig:first-child{border-left:0}
+.fig .n{font:500 30px/1.1 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent)}
+.fig .l{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;align-items:start}
+.prose{display:flex;flex-direction:column;gap:12px;max-width:66ch}
+.prose p{color:var(--fg)}
+.tbl{border:1px solid var(--rule);background:var(--panel);overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%;font-size:13.5px}
+.tbl th,.tbl td{padding:10px 12px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
+.tbl tr:first-child th,.tbl tr:first-child td{border-top:0}
+.tbl th{font:500 12px/1.5 var(--mono);white-space:nowrap;color:var(--accent)}
+.dialbox{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:20px;align-items:center;border:1px solid var(--rule);background:var(--panel);padding:16px}
+.dialbox svg{width:100%;height:auto;display:block;touch-action:none;cursor:pointer}
+.dialbox .ctl{display:flex;flex-direction:column;gap:12px;min-width:0}
+.big{font:500 40px/1 var(--mono);color:var(--accent)}
+.tl{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:36px}
+.tl li{break-inside:avoid;display:grid;grid-template-columns:104px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--rule)}
+.tl .y{font:500 12px/1.6 var(--mono);color:var(--accent);font-variant-numeric:tabular-nums}
+.tl .d{font-size:14px;line-height:1.5}
+.src{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.src a{color:var(--fg);text-underline-offset:3px}
+@media (max-width:900px){
+  .bench{grid-template-columns:minmax(0,1fr)}
+  .stage{height:clamp(380px,68vh,560px)}
+  .hint{display:none}
+  .dialbox{grid-template-columns:minmax(0,1fr)}
+  .dialbox svg{max-width:300px;margin:0 auto}
+  .fig{border-left:0;border-top:1px solid var(--rule)}
+  .fig:first-child{border-top:0}
+  header.top{padding-top:52px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" id="lz" aria-pressed="true">中文</button>
+  <button type="button" id="le" aria-pressed="false">EN</button>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <h1 data-i18n="title">月面地理球仪</h1>
+    <p class="lede" data-i18n="lede"></p>
+  </header>
+
+  <div class="bench">
+    <div class="stage" id="stage">
+      <canvas id="gl" tabindex="0" data-i18n-aria="canvasLabel"></canvas>
+      <div class="labels" id="labels"></div>
+      <div class="hud" id="hud"></div>
+      <div class="hint" data-i18n="hint"></div>
+      <div class="card" id="card" hidden>
+        <button type="button" class="x" id="cardx" aria-label="Close">×</button>
+        <h2 id="cName"></h2>
+        <div class="sub" id="cSub"></div>
+        <dl id="cDl"></dl>
+        <p id="cNote"></p>
+      </div>
+    </div>
+
+    <aside class="rail">
+      <div class="grp">
+        <h3 data-i18n="viewH">视角</h3>
+        <div class="row">
+          <button type="button" class="btn" id="vEarth" aria-pressed="true" data-i18n="vEarth">地球视角</button>
+          <button type="button" class="btn" id="vNear" data-i18n="vNear">正面</button>
+          <button type="button" class="btn" id="vFar" data-i18n="vFar">背面</button>
+          <button type="button" class="btn" id="vN" data-i18n="vN">北极</button>
+          <button type="button" class="btn" id="vS" data-i18n="vS">南极</button>
+        </div>
+        <div class="rd" id="libRd"></div>
+      </div>
+      <div class="grp">
+        <h3 data-i18n="phaseH">月相</h3>
+        <input type="range" id="age" min="0" max="29.5" step="0.1" value="11" data-i18n-aria="ageLabel">
+        <div class="rd" id="ageRd"></div>
+        <div class="row">
+          <button type="button" class="btn" id="play" aria-pressed="false" data-i18n="play">播放</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="lFull"><span data-i18n="lFull">全亮（忽略月相）</span></label>
+      </div>
+      <div class="grp">
+        <h3 data-i18n="layersH">图层</h3>
+        <label class="chk"><input type="checkbox" id="lGrid" checked><span data-i18n="lGrid">经纬网（30°）</span></label>
+        <label class="chk"><input type="checkbox" id="lOct"><span data-i18n="lOct">Riccioli 八分区</span></label>
+        <label class="chk"><input type="checkbox" id="lMare" checked><span data-i18n="lMare">月海</span></label>
+        <label class="chk"><input type="checkbox" id="lCrater" checked><span data-i18n="lCrater">环形山与盆地</span></label>
+        <label class="chk"><input type="checkbox" id="lMtn" checked><span data-i18n="lMtn">山脉</span></label>
+        <label class="chk"><input type="checkbox" id="lLand" checked><span data-i18n="lLand">着陆点</span></label>
+        <label class="chk"><input type="checkbox" id="lRelief" checked><span data-i18n="lRelief">起伏明暗（由图像推算）</span></label>
+      </div>
+      <div class="grp">
+        <h3 data-i18n="featH">地名</h3>
+        <div class="flist" id="flist"></div>
+      </div>
+    </aside>
+  </div>
+
+  <section>
+    <div class="sechead"><h2 data-i18n="s1h">基本数字</h2></div>
+    <div class="figs" id="figs"></div>
+    <div class="two">
+      <div class="prose">
+        <p data-i18n="s1p1"></p>
+        <p data-i18n="s1p2"></p>
+      </div>
+      <div class="prose">
+        <p data-i18n="s1p3"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2 data-i18n="s2h">命名体系</h2></div>
+    <div class="two">
+      <div class="prose">
+        <p data-i18n="s2p1"></p>
+        <p data-i18n="s2p2"></p>
+        <p data-i18n="s2p3"></p>
+      </div>
+      <div class="tbl"><table id="octTbl"></table></div>
+    </div>
+    <div class="sechead" style="border-top:0;padding-top:8px"><h3 data-i18n="dialH">卫星坑字母（Whitaker 钟面法）</h3></div>
+    <div class="dialbox">
+      <svg id="dial" viewBox="-140 -140 280 280" role="img" tabindex="0" data-i18n-aria="dialLabel"></svg>
+      <div class="ctl">
+        <p data-i18n="dialP" style="color:var(--muted);font-size:14px"></p>
+        <input type="range" id="brg" min="0" max="359" step="1" value="180" data-i18n-aria="brgLabel">
+        <div class="rd" id="brgRd"></div>
+        <div class="big" id="brgBig">M</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2 data-i18n="s3h">测绘简史</h2></div>
+    <ol class="tl" id="tl"></ol>
+  </section>
+
+  <section>
+    <div class="sechead"><h2 data-i18n="s4h">来源与说明</h2></div>
+    <div class="src" id="src"></div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var D2R=Math.PI/180, SYN=29.53;
+
+/* ---------- language-neutral data ---------- */
+// t: mare | basin | crater | mountain | landing ; d: km (diameter, or length for mountains)
+var FEATURES=[
+ {id:'imbrium',t:'mare',la:'Mare Imbrium',lat:32.8,lon:-15.6,d:1123},
+ {id:'serenitatis',t:'mare',la:'Mare Serenitatis',lat:28.0,lon:17.5,d:707},
+ {id:'tranquillitatis',t:'mare',la:'Mare Tranquillitatis',lat:8.5,lon:31.4,d:873},
+ {id:'crisium',t:'mare',la:'Mare Crisium',lat:17.0,lon:59.1,d:418},
+ {id:'fecunditatis',t:'mare',la:'Mare Fecunditatis',lat:-7.8,lon:51.3,d:909},
+ {id:'nectaris',t:'mare',la:'Mare Nectaris',lat:-15.2,lon:35.5,d:333},
+ {id:'nubium',t:'mare',la:'Mare Nubium',lat:-21.3,lon:-16.6,d:715},
+ {id:'frigoris',t:'mare',la:'Mare Frigoris',lat:56.0,lon:-1.4,d:1596},
+ {id:'humorum',t:'mare',la:'Mare Humorum',lat:-24.4,lon:-38.6,d:389},
+ {id:'procellarum',t:'mare',la:'Oceanus Procellarum',lat:18.4,lon:-57.4,d:2500},
+ {id:'orientale',t:'mare',la:'Mare Orientale',lat:-19.4,lon:-92.8,d:327},
+ {id:'smythii',t:'mare',la:'Mare Smythii',lat:1.3,lon:87.5,d:373},
+ {id:'vaporum',t:'mare',la:'Mare Vaporum',lat:13.3,lon:3.6,d:245},
+ {id:'moscoviense',t:'mare',la:'Mare Moscoviense',lat:27.3,lon:147.9,d:277},
+ {id:'spa',t:'basin',la:'South Pole–Aitken',lat:-53,lon:-169,d:2500},
+ {id:'apollob',t:'basin',la:'Apollo',lat:-36.1,lon:-151.8,d:492},
+ {id:'hertzsprung',t:'basin',la:'Hertzsprung',lat:2.6,lon:-128.7,d:591},
+ {id:'tycho',t:'crater',la:'Tycho',lat:-43.3,lon:-11.4,d:85},
+ {id:'copernicus',t:'crater',la:'Copernicus',lat:9.6,lon:-20.1,d:96},
+ {id:'kepler',t:'crater',la:'Kepler',lat:8.1,lon:-38.0,d:32},
+ {id:'plato',t:'crater',la:'Plato',lat:51.6,lon:-9.3,d:101},
+ {id:'clavius',t:'crater',la:'Clavius',lat:-58.8,lon:-14.4,d:225},
+ {id:'aristarchus',t:'crater',la:'Aristarchus',lat:23.7,lon:-47.4,d:40},
+ {id:'grimaldi',t:'crater',la:'Grimaldi',lat:-5.2,lon:-68.3,d:172},
+ {id:'riccioli',t:'crater',la:'Riccioli',lat:-3.3,lon:-74.6,d:146},
+ {id:'hevelius',t:'crater',la:'Hevelius',lat:2.2,lon:-67.6,d:118},
+ {id:'galilaei',t:'crater',la:'Galilaei',lat:10.5,lon:-62.7,d:15},
+ {id:'langrenus',t:'crater',la:'Langrenus',lat:-8.9,lon:61.1,d:132},
+ {id:'petavius',t:'crater',la:'Petavius',lat:-25.1,lon:60.4,d:177},
+ {id:'archimedes',t:'crater',la:'Archimedes',lat:29.7,lon:-4.0,d:83},
+ {id:'ptolemaeus',t:'crater',la:'Ptolemaeus',lat:-9.3,lon:-1.8,d:153},
+ {id:'aristoteles',t:'crater',la:'Aristoteles',lat:50.2,lon:17.4,d:87},
+ {id:'eudoxus',t:'crater',la:'Eudoxus',lat:44.3,lon:16.3,d:67},
+ {id:'posidonius',t:'crater',la:'Posidonius',lat:31.8,lon:29.9,d:95},
+ {id:'tsiolkovskiy',t:'crater',la:'Tsiolkovskiy',lat:-20.4,lon:129.1,d:185},
+ {id:'vonkarman',t:'crater',la:'Von Kármán',lat:-44.8,lon:175.9,d:186},
+ {id:'apenninus',t:'mountain',la:'Montes Apenninus',lat:18.9,lon:-3.7,d:600},
+ {id:'caucasus',t:'mountain',la:'Montes Caucasus',lat:38.4,lon:10.6,d:520},
+ {id:'a11',t:'landing',la:'Apollo 11',lat:0.67,lon:23.47},
+ {id:'a12',t:'landing',la:'Apollo 12',lat:-3.01,lon:-23.42},
+ {id:'a14',t:'landing',la:'Apollo 14',lat:-3.65,lon:-17.47},
+ {id:'a15',t:'landing',la:'Apollo 15',lat:26.13,lon:3.63},
+ {id:'a16',t:'landing',la:'Apollo 16',lat:-8.97,lon:15.50},
+ {id:'a17',t:'landing',la:'Apollo 17',lat:20.19,lon:30.77},
+ {id:'change4',t:'landing',la:"Chang’e 4",lat:-45.46,lon:177.59}
+];
+var BYID={}; FEATURES.forEach(function(f){BYID[f.id]=f});
+var LAYER={mare:'lMare',basin:'lCrater',crater:'lCrater',mountain:'lMtn',landing:'lLand'};
+var TIMES=[
+ ['3330–2790 BC','knowth'],['c. 450 BC','democ'],['c. 1500','leo'],['c. 1603','gilbert'],['1609','tele'],
+ ['1645','langren'],['1647','hevelius'],['1651','riccioli'],['1750','meyer'],['1779','schroter'],
+ ['1834','madler'],['1840','draper'],['1919','iau19'],['1935','iau35'],['1959','luna3'],
+ ['1961–68','probes'],['1970–73','lunokhod'],['1994','clementine'],['2009–','lro']
+];
+var LETTERS='ABCDEFGHJKLMNPQRSTUVWXYZ'.split('');
+
+/* ---------- per-language dictionaries ---------- */
+var UI={
+zh:{
+ title:'月面地理球仪',
+ lede:'依据 Wikipedia 条目 “Selenography”建模：月面坐标、Riccioli 命名体系与测绘史。拖动旋转，滚轮或双指缩放，点击地名查看。',
+ canvasLabel:'可旋转的月球三维模型',
+ hint:'拖动旋转 · 滚轮缩放 · 方向键微调',
+ viewH:'视角',vEarth:'地球视角',vNear:'正面',vFar:'背面',vN:'北极',vS:'南极',
+ phaseH:'月相',ageLabel:'月龄',play:'播放',pause:'暂停',lFull:'全亮（忽略月相）',
+ layersH:'图层',lGrid:'经纬网（30°）',lOct:'Riccioli 八分区',lMare:'月海',lCrater:'环形山与盆地',lMtn:'山脉',lLand:'着陆点',lRelief:'起伏明暗（由图像推算）',
+ featH:'地名',
+ gMare:'月海',gBasin:'盆地',gCrater:'环形山',gMountain:'山脉',gLanding:'着陆点',
+ tMare:'月海',tBasin:'撞击盆地',tCrater:'环形山',tMountain:'山脉',tLanding:'着陆点',
+ coords:'坐标',diam:'直径',len:'长度',type:'类型',
+ cursor:'光标',off:'不在月面上',subEarth:'月面对地点',
+ lib:'示意天平动：经度 {a}°，纬度 {b}°',libOff:'自由视角（点击“地球视角”回到对地点）',
+ age:'月龄 {a} 天 · {b}',
+ ph:['新月','蛾眉月（盈）','上弦月','盈凸月','满月','亏凸月','下弦月','蛾眉月（亏）'],
+ s1h:'基本数字',
+ fig1:'名义月球半径，LRO 的 LOLA 数字高程模型所用',
+ fig2:'远侧平均高程比近侧高',
+ fig3:'平均月壳厚度，远侧平均约厚 15 km',
+ fig4:'1935 年经 IAU 投票确认的 Riccioli 体系地名数',
+ s1p1:'月球没有平均海平面，因此没有垂直基准面。LOLA 数字高程模型采用 1737.4 km 的名义半径作参考；GRAIL 双星则用重力测出了月球的“大地水准面”（selenoid）。',
+ s1p2:'月面最显著的地形是远侧的南极—艾特肯盆地，那里是全月最低处；最高处在它的东北方，可能是斜撞击抛出物的厚层堆积。',
+ s1p3:'Imbrium、Serenitatis、Crisium、Smythii、Orientale 等大型撞击盆地同样地势偏低，盆缘隆起。有些极区至今成像不佳，不少地貌的位置，例如环形山深度，仍有数公里的不确定度。',
+ s2h:'命名体系',
+ s2p1:'1651 年，耶稣会士 Riccioli 在《新天文学大成》（Almagestum novum）中确立了沿用至今的拉丁命名体系，插图出自 Grimaldi。月海按气候与心境命名：危海（Crisium）、澄海（Serenitatis）、丰富海（Fecunditatis）、雨海（Imbrium）、云海（Nubium）、冷海（Frigoris）；高地则取相反的名字，如“不育之地”“热之地”“生命之地”，后来的地图已不再使用。',
+ s2p2:'他把可见的月面分成 8 个八分区，用罗马数字 I–VIII 编号：I 在西北，顺时针依次推进，VI 在南方，包含 Clavius 与 Tycho。勾选“Riccioli 八分区”可在球面上看到这些分界；这里按平均天平动的对地面绘制，分界在以对地点为中心、方位为 22.5° + 45°k 的大圆上。',
+ s2p3:'1935 年 IAU 投票确认 Riccioli 的约 600 个地名为正式名称。1960 年代起 IAU 扩充名单，新地名只授予已故科学家；苏联探测器拍到背面后，许多新地貌以苏联科学家和工程师命名。',
+ oct0:'八分区',oct1:'方位（以对地点盘面为准）',oct2:'命名主题',
+ o1:'I · II · III',o1d:'西北 · 北 · 东北',o1t:'古希腊人名，如 Plato、Atlas、Archimedes',
+ o2:'IV · V · VI',o2d:'东 · 东南 · 南（靠中部）',o2t:'古罗马人名，如 Julius Caesar、Tacitus、Taruntius',
+ o3:'偏南半部',o3d:'南半部',o3t:'中世纪欧洲与阿拉伯地区的学者、作家与哲学家',
+ o4:'V–VII 外缘与整个 VIII',o4d:'西南 · 西 等',o4t:'Riccioli 的同时代人；VIII 中有 Copernicus、Kepler、Galileo',
+ dialH:'卫星坑字母（Whitaker 钟面法）',
+ dialP:'主坑周围的小坑用一个字母标注。Whitaker 在 1966 年为背面制定的做法：以主坑为中心，把整圈分成 24 份，像 24 小时钟面一样顺时针给每份一个字母，从 1 点钟方向的 A 开始，省去 I 和 O，正好 24 个字母。拖动圆盘或滑块试试。',
+ dialLabel:'24 个字母的钟面，指针指向小坑相对主坑的方位',brgLabel:'相对主坑的方位角',
+ brg:'方位 {a}°（自北顺时针） · 取最近的 15° 扇区',
+ N:'正北',E:'正东',S:'正南',W:'正西',
+ dialMid:'主坑',
+ s3h:'测绘简史',
+ s4h:'来源与说明',
+ srcMain:'文字与数据：Wikipedia, “Selenography”（含 LOLA 半径、高程差、月壳厚度、命名史与测绘史）。',
+ srcLola:'LOLA 数字高程模型：USGS Astropedia, Moon LRO LOLA Elevation Model 118m v1。',
+ srcTex:'表面贴图：three.js 示例仓库 moon_1024.jpg，分辨率 1024×512，赤道处约 10 km 每像素，只含反照率。球面的起伏明暗由图像亮度推算，并不是 LOLA 地形。',
+ srcFeat:'地名的坐标与直径取自常见的 IAU/USGS 地名表并作了取整，约有零点几度的误差，不在 Wikipedia 该条目内。月相与天平动为示意模型：月龄决定日下点经度，天平动振幅取约 7.9°（经度）与 6.7°（纬度）。',
+ srcImg:'点击标签或列表里的名字，可飞到该处。'
+},
+en:{
+ title:'Selenographic Globe',
+ lede:'Modelled from the Wikipedia article “Selenography”: lunar coordinates, Riccioli’s naming system and the history of mapping. Drag to rotate, scroll or pinch to zoom, tap a name to inspect it.',
+ canvasLabel:'Rotatable 3D model of the Moon',
+ hint:'Drag to rotate · scroll to zoom · arrow keys nudge',
+ viewH:'View',vEarth:'Earth view',vNear:'Near side',vFar:'Far side',vN:'North pole',vS:'South pole',
+ phaseH:'Phase',ageLabel:'Lunar age',play:'Play',pause:'Pause',lFull:'Full illumination',
+ layersH:'Layers',lGrid:'Graticule (30°)',lOct:'Riccioli octants',lMare:'Maria',lCrater:'Craters & basins',lMtn:'Mountains',lLand:'Landing sites',lRelief:'Relief shading (image-derived)',
+ featH:'Features',
+ gMare:'Maria',gBasin:'Basins',gCrater:'Craters',gMountain:'Mountain ranges',gLanding:'Landing sites',
+ tMare:'Mare',tBasin:'Impact basin',tCrater:'Crater',tMountain:'Mountain range',tLanding:'Landing site',
+ coords:'Coordinates',diam:'Diameter',len:'Length',type:'Type',
+ cursor:'Cursor',off:'off the disc',subEarth:'Sub-Earth point',
+ lib:'Illustrative libration: lon {a}°, lat {b}°',libOff:'Free view (press “Earth view” to return to the sub-Earth point)',
+ age:'Age {a} d · {b}',
+ ph:['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'],
+ s1h:'Key figures',
+ fig1:'Nominal lunar radius used by the LRO LOLA elevation model',
+ fig2:'Far side stands higher than the near side, on average',
+ fig3:'Mean crust thickness; the far side is about 15 km thicker',
+ fig4:'Names in Riccioli’s system, made official by an IAU vote in 1935',
+ s1p1:'The Moon has no mean sea level, so there is no vertical datum. The LOLA elevation model references a nominal radius of 1,737.4 km, and the twin GRAIL satellites measured the Moon’s geoid, the selenoid, from gravity.',
+ s1p2:'The most visible topographic feature is the far-side South Pole–Aitken basin, the lowest ground on the Moon. The highest ground lies just northeast of it and may be thick ejecta from an oblique impact.',
+ s1p3:'Other large basins, such as Imbrium, Serenitatis, Crisium, Smythii and Orientale, are also low with raised rims. Some polar regions are still poorly imaged, and the position of many features, crater depths for instance, is uncertain by several kilometres.',
+ s2h:'Naming',
+ s2p1:'In 1651 the Jesuit Giambattista Riccioli set out the Latin nomenclature still used today in his Almagestum novum, illustrated by Francesco Grimaldi. Seas took the names of weather and moods: Crisium (crises), Serenitatis (serenity), Fecunditatis (fertility), Imbrium (rain), Nubium (clouds), Frigoris (cold). The lands between were given opposite names such as sterility, heat and life; later maps dropped them.',
+ s2p2:'He divided the visible disc into eight octants numbered I–VIII. Octant I is the northwest and the numbers run clockwise, so VI lies to the south and holds Clavius and Tycho. Turn on “Riccioli octants” to see the boundaries. They are drawn for the Earth-facing disc at mean libration, as great circles through the sub-Earth point at bearings 22.5° + 45°k.',
+ s2p3:'In 1935 an IAU vote made Riccioli’s roughly 600 names official. From the 1960s the IAU extended the list, limiting new names to deceased scientists. After Soviet probes photographed the far side, many of its features were named for Soviet scientists and engineers.',
+ oct0:'Octants',oct1:'Direction on the disc',oct2:'Naming theme',
+ o1:'I · II · III',o1d:'NW · N · NE',o1t:'Ancient Greek names, such as Plato, Atlas, Archimedes',
+ o2:'IV · V · VI',o2d:'E · SE · S, toward the middle',o2t:'Ancient Roman names, such as Julius Caesar, Tacitus, Taruntius',
+ o3:'Southern half',o3d:'S',o3t:'Scholars, writers and philosophers of medieval Europe and Arabic regions',
+ o4:'Outer V–VII and all of VIII',o4d:'SW · W and the limb',o4t:'Riccioli’s contemporaries; VIII holds Copernicus, Kepler and Galileo',
+ dialH:'Satellite crater letters (Whitaker’s clock)',
+ dialP:'A small crater beside a major one gets a single letter. For the far side, Whitaker (1966) split the full circle around the major crater into 24 parts, like a 24-hour clock. Each part clockwise gets a letter, starting with A at 1 o’clock and skipping I and O, which leaves exactly 24. Drag the dial or the slider.',
+ dialLabel:'Clock face of 24 letters; the pointer shows a satellite crater’s direction from its major crater',brgLabel:'Bearing from the major crater',
+ brg:'Bearing {a}° clockwise from north · nearest 15° sector',
+ N:'due north',E:'due east',S:'due south',W:'due west',
+ dialMid:'major crater',
+ s3h:'A short history of mapping',
+ s4h:'Sources and notes',
+ srcMain:'Text and figures: Wikipedia, “Selenography” (LOLA radius, elevation offset, crust thickness, naming and mapping history).',
+ srcLola:'LOLA elevation model: USGS Astropedia, Moon LRO LOLA Elevation Model 118m v1.',
+ srcTex:'Surface texture: moon_1024.jpg from the three.js examples repository, 1024×512, about 10 km per pixel at the equator, albedo only. The relief shading is derived from image brightness and is not LOLA topography.',
+ srcFeat:'Feature coordinates and sizes are rounded values from the usual IAU/USGS gazetteer, good to a few tenths of a degree, and are not part of the Wikipedia article. Phase and libration are illustrative: lunar age sets the subsolar longitude, and libration amplitudes are about 7.9° (longitude) and 6.7° (latitude).',
+ srcImg:'Click a label or a list entry to fly to it.'
+}};
+
+var FT={
+zh:{
+ imbrium:{n:'雨海',g:'',note:'Riccioli 取名“雨之海”。大型撞击盆地之一，地势低、盆缘隆起。'},
+ serenitatis:{n:'澄海',note:'意为“宁静之海”，Riccioli 命名。大型撞击盆地之一，地势偏低。'},
+ tranquillitatis:{n:'静海'},
+ crisium:{n:'危海',note:'意为“危机之海”，Riccioli 命名。大型撞击盆地之一，地势偏低，盆缘隆起。'},
+ fecunditatis:{n:'丰富海',note:'意为“丰饶之海”，Riccioli 命名。'},
+ nectaris:{n:'酒海',note:'周围的许多环形山沿用 Van Langren 的做法，以天主教圣徒命名（后来的地图去掉了 “St.”）。'},
+ nubium:{n:'云海',note:'意为“云之海”，Riccioli 命名。'},
+ frigoris:{n:'冷海',note:'意为“寒冷之海”，Riccioli 命名。'},
+ humorum:{n:'湿海'},
+ procellarum:{n:'风暴洋',note:'GRAIL 重力梯度显示这里有古老的矩形裂谷构造。'},
+ orientale:{n:'东海',note:'多环盆地，外环约 930 km。属于低地势、盆缘隆起的大型盆地之列。'},
+ smythii:{n:'史密斯海',note:'大型撞击盆地之一，地势偏低。'},
+ vaporum:{n:'汽海'},
+ moscoviense:{n:'莫斯科海',note:'背面少数的月海。1959 年苏联 Luna 3 首次拍到背面之后，许多背面地貌以苏联科学家和工程师命名。'},
+ spa:{n:'南极—艾特肯盆地',note:'背面最显著的地形，全月最低处，深约 8 km。最高处在它的东北方。位置为盆地大致中心。'},
+ apollob:{n:'阿波罗盆地'},
+ hertzsprung:{n:'赫茨普龙盆地'},
+ tycho:{n:'第谷',note:'Riccioli 第六八分区，在南方，与 Clavius 同属该区。'},
+ copernicus:{n:'哥白尼',note:'位于第八八分区。Riccioli 把 Copernicus、Kepler、Galileo 安置在远离“古人”的西缘。'},
+ kepler:{n:'开普勒',note:'位于第八八分区。'},
+ plato:{n:'柏拉图',note:'八分区 I–III 的地名以古希腊人物为主，Plato 是其中之一。'},
+ clavius:{n:'克拉维乌斯',note:'位于第六八分区，在南方。'},
+ aristarchus:{n:'阿里斯塔克'},
+ grimaldi:{n:'格里马尔迪',note:'以 Francesco Grimaldi 命名，他为 Riccioli 的《新天文学大成》绘制了月面图。'},
+ riccioli:{n:'里乔利',note:'以确立拉丁命名体系的 Giambattista Riccioli 命名。'},
+ hevelius:{n:'赫维留',note:'以 Johannes Hevelius 命名，他在 1647 年出版了第一部月面图集《Selenographia》。'},
+ galilaei:{n:'伽利略',note:'位于第八八分区。'},
+ langrenus:{n:'朗格伦',note:'以 Michael van Langren 命名，他在 1645 年做了第一批望远镜月面命名。'},
+ petavius:{n:'佩塔维乌斯'},
+ archimedes:{n:'阿基米德',note:'古希腊人名，属于八分区 I–III 的命名风格。'},
+ ptolemaeus:{n:'托勒密'},
+ aristoteles:{n:'亚里士多德'},
+ eudoxus:{n:'欧多克斯'},
+ posidonius:{n:'波西多尼'},
+ tsiolkovskiy:{n:'齐奥尔科夫斯基',note:'背面。背面地貌被拍到后，许多以苏联科学家命名。'},
+ vonkarman:{n:'冯·卡门',note:'嫦娥四号 2019 年 1 月着陆于其内部。'},
+ apenninus:{n:'亚平宁山脉'},
+ caucasus:{n:'高加索山脉'},
+ a11:{n:'阿波罗 11 号',note:'1969 年 7 月，静海。'},
+ a12:{n:'阿波罗 12 号',note:'1969 年 11 月，风暴洋。'},
+ a14:{n:'阿波罗 14 号',note:'1971 年 2 月。'},
+ a15:{n:'阿波罗 15 号',note:'1971 年 7 月，亚平宁山脉脚下。'},
+ a16:{n:'阿波罗 16 号',note:'1972 年 4 月，月面高地。'},
+ a17:{n:'阿波罗 17 号',note:'1972 年 12 月，澄海东缘。'},
+ change4:{n:'嫦娥四号',note:'2019 年 1 月，首次在月球背面软着陆，位于冯·卡门环形山内。'}
+},
+en:{
+ imbrium:{g:'Sea of Rains',note:'One of the large impact basins with low ground and a raised rim.'},
+ serenitatis:{g:'Sea of Serenity',note:'Riccioli’s name. One of the large basins, low-lying.'},
+ tranquillitatis:{g:'Sea of Tranquillity'},
+ crisium:{g:'Sea of Crises',note:'Riccioli’s name. One of the large basins, low-lying with a raised rim.'},
+ fecunditatis:{g:'Sea of Fertility',note:'Riccioli’s name.'},
+ nectaris:{g:'Sea of Nectar',note:'Many craters around it were named for Catholic saints after Van Langren; later maps dropped the “St.”.'},
+ nubium:{g:'Sea of Clouds',note:'Riccioli’s name.'},
+ frigoris:{g:'Sea of Cold',note:'Riccioli’s name.'},
+ humorum:{g:'Sea of Moisture'},
+ procellarum:{g:'Ocean of Storms',note:'GRAIL gravity gradients show an ancient rectangular rift-valley structure here.'},
+ orientale:{g:'Eastern Sea',note:'Multi-ring basin with an outer ring of about 930 km. Listed among the large basins with low ground and raised rims.'},
+ smythii:{g:'Smyth’s Sea',note:'One of the large impact basins, low-lying.'},
+ vaporum:{g:'Sea of Vapours'},
+ moscoviense:{g:'Sea of Moscow',note:'One of the few maria on the far side. After Luna 3 photographed the far side in 1959, many of its features were named for Soviet scientists and engineers.'},
+ spa:{g:'',note:'The most visible topographic feature, and the lowest ground on the Moon, roughly 8 km deep. The highest ground lies just to its northeast. Position is the approximate basin centre.'},
+ apollob:{g:''},
+ hertzsprung:{g:''},
+ tycho:{note:'In Riccioli’s Octant VI, the south, together with Clavius.'},
+ copernicus:{note:'In Octant VIII. Riccioli placed Copernicus, Kepler and Galileo on the west limb, far from the “ancients”.'},
+ kepler:{note:'In Octant VIII.'},
+ plato:{note:'Octants I–III were named mostly for ancient Greeks, and Plato is one of them.'},
+ clavius:{note:'In Octant VI, the south.'},
+ aristarchus:{},
+ grimaldi:{note:'Named for Francesco Grimaldi, who drew the lunar illustrations in Riccioli’s Almagestum novum.'},
+ riccioli:{note:'Named for Giambattista Riccioli, author of the Latin nomenclature.'},
+ hevelius:{note:'Named for Johannes Hevelius, whose Selenographia (1647) was the first lunar atlas.'},
+ galilaei:{note:'In Octant VIII.'},
+ langrenus:{note:'Named for Michael van Langren, who made the first telescopic lunar names in 1645.'},
+ petavius:{},
+ archimedes:{note:'An ancient Greek name, in the style of Octants I–III.'},
+ ptolemaeus:{},
+ aristoteles:{},
+ eudoxus:{},
+ posidonius:{},
+ tsiolkovskiy:{note:'Far side. After the far side was photographed, many features were named for Soviet scientists.'},
+ vonkarman:{note:'Chang’e 4 landed inside it in January 2019.'},
+ apenninus:{},
+ caucasus:{},
+ a11:{note:'July 1969, Mare Tranquillitatis.'},
+ a12:{note:'November 1969, Oceanus Procellarum.'},
+ a14:{note:'February 1971.'},
+ a15:{note:'July 1971, at the foot of the Apennines.'},
+ a16:{note:'April 1972, lunar highlands.'},
+ a17:{note:'December 1972, eastern edge of Mare Serenitatis.'},
+ change4:{note:'January 2019. First soft landing on the far side, inside Von Kármán crater.'}
+}};
+
+var TL={
+zh:{knowth:'爱尔兰 Knowth 墓穴中的刻画，已知最早的月亮图像。',democ:'德谟克利特认为月面的斑纹来自“高山与深谷”。',leo:'达·芬奇绘制并注记了若干月面草图。',gilbert:'Gilbert 作第一幅肉眼月面图，标出约十几处地貌。',tele:'Harriot 与伽利略用望远镜画月。',langren:'Van Langren 依望远镜观测给月面地貌命名。',hevelius:'Hevelius 出版第一部月面图集《Selenographia》。',riccioli:'Riccioli 与 Grimaldi 的《新天文学大成》，其命名体系沿用至今。',meyer:'Johann Meyer 给出第一套可靠的月面坐标。',schroter:'Schröter 开始系统测量月面地形，1791 年出版详图。',madler:'Beer 与 Mädler 发表首幅大型月面图，共四幅。',draper:'Draper 拍下月亮的银版照片，摄影进入天文学。',iau19:'IAU 取得月面地貌命名的权威。',iau35:'IAU 投票确认 Riccioli 体系的约 600 个地名。',luna3:'苏联 Luna 3 传回第一批背面照片。',probes:'美国 Ranger、Lunar Orbiter、Surveyor 先后拍摄月面。',lunokhod:'Lunokhod 1、2 号月球车行驶近 50 km。',clementine:'Clementine 得到第一幅近全球月面地形图与多光谱影像。',lro:'激光测高与立体影像分析；LRO LOLA 数字高程模型，GRAIL 测得月球大地水准面。'},
+en:{knowth:'Carving in a passage grave at Knowth, Ireland: the oldest known picture of the Moon.',democ:'Democritus attributes the Moon’s markings to “lofty mountains and hollow valleys”.',leo:'Leonardo da Vinci makes and annotates some sketches of the Moon.',gilbert:'William Gilbert draws the first naked-eye map, naming about a dozen features.',tele:'Harriot and Galileo draw the Moon through the telescope.',langren:'Michael van Langren names lunar features from telescopic observation.',hevelius:'Hevelius publishes Selenographia, the first lunar atlas.',riccioli:'Riccioli and Grimaldi publish Almagestum novum; its nomenclature is still in use.',meyer:'Johann Meyer produces the first reliable set of lunar coordinates.',schroter:'Schröter begins systematic measurement of lunar topography; detailed map in 1791.',madler:'Beer and Mädler publish the first large lunar map, in four sheets.',draper:'Draper takes a daguerreotype of the Moon and brings photography to astronomy.',iau19:'The IAU assumes authority for naming lunar features.',iau35:'An IAU vote makes Riccioli’s roughly 600 names official.',luna3:'Soviet Luna 3 returns the first photographs of the far side.',probes:'Ranger, Lunar Orbiter and Surveyor photograph the surface.',lunokhod:'Lunokhod 1 and 2 traverse almost 50 km of the surface.',clementine:'Clementine yields the first nearly global topographic map and multispectral images.',lro:'Laser altimetry and stereo analysis: the LRO LOLA elevation model, and GRAIL’s selenoid.'}
+};
+
+/* ---------- state ---------- */
+var lang='zh';
+try{var sv=localStorage.getItem('selenoLang'); if(sv==='en'||sv==='zh')lang=sv; else if(!/^zh/i.test(navigator.language||'zh'))lang='en';}catch(e){}
+var view={lat:0,lon:0,dist:4.8};
+var age=11, playing=false, lock=true, anim=null, sel=null;
+var layers={};
+var vel={lat:0,lon:0};
+
+/* ---------- helpers ---------- */
+function ll(lat,lon,r){r=r||1;var a=lat*D2R,b=lon*D2R;return new THREE.Vector3(r*Math.cos(a)*Math.cos(b),r*Math.sin(a),-r*Math.cos(a)*Math.sin(b))}
+function wrap(l){l=((l+180)%360+360)%360-180;return l}
+function fmtLat(v){return Math.abs(v).toFixed(1)+'°'+(v>=0?'N':'S')}
+function fmtLon(v){v=wrap(v);return Math.abs(v).toFixed(1)+'°'+(v>=0?'E':'W')}
+function fmt(s,o){return s.replace(/\{(\w)\}/g,function(m,k){return o[k]})}
+function t(k){return UI[lang][k]}
+function nameOf(f){return lang==='zh'?((FT.zh[f.id]||{}).n||f.la):f.la}
+function libLon(a){return 7.9*Math.sin(2*Math.PI*a/27.554)}
+function libLat(a){return 6.7*Math.sin(2*Math.PI*a/27.212)}
+function textW(s){var w=0;for(var i=0;i<s.length;i++)w+=s.charCodeAt(i)>255?11.5:6.4;return w}
+
+/* ---------- three.js scene ---------- */
+var stage=$('stage'), canvas=$('gl'), labelsEl=$('labels');
+var renderer,scene,camera,moon,sun,amb,relief=0.012,glOK=true,W=1,H=1;
+try{
+  renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  renderer.setClearColor(0x0a0c0f,1);
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(30,1,0.1,200);
+  var tex=new THREE.TextureLoader().load('moon_1024.jpg',function(){},undefined,function(){});
+  tex.encoding=THREE.sRGBEncoding;
+  tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  var mat=new THREE.MeshStandardMaterial({map:tex,bumpMap:tex,bumpScale:relief,roughness:1,metalness:0,color:0xffffff});
+  moon=new THREE.Mesh(new THREE.SphereGeometry(1,160,80),mat);
+  scene.add(moon);
+  sun=new THREE.DirectionalLight(0xffffff,2.0); scene.add(sun);
+  amb=new THREE.AmbientLight(0x8fa0b8,0.05); scene.add(amb);
+  // stars
+  var sp=[];for(var i=0;i<900;i++){var u=Math.random()*2-1,a=Math.random()*6.2832,r=Math.sqrt(1-u*u);sp.push(40*r*Math.cos(a),40*u,40*r*Math.sin(a))}
+  var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+  scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xb9c6d0,size:1.3,sizeAttenuation:false,transparent:true,opacity:.7})));
+  // graticule
+  var grid=new THREE.Group(); scene.add(grid);
+  function line(pts,mat2){var g=new THREE.BufferGeometry().setFromPoints(pts);var l=new THREE.Line(g,mat2);return l}
+  var mGrid=new THREE.LineBasicMaterial({color:0x8fa3ad,transparent:true,opacity:.32});
+  var mKey=new THREE.LineBasicMaterial({color:0xff9a5c,transparent:true,opacity:.75});
+  for(var lo=-180;lo<180;lo+=30){var p=[];for(var la=-90;la<=90;la+=3)p.push(ll(la,lo,1.002));grid.add(line(p,lo===0?mKey:mGrid))}
+  [-60,-30,0,30,60].forEach(function(la){var p=[];for(var lo2=-180;lo2<=180;lo2+=3)p.push(ll(la,lo2,1.002));grid.add(line(p,la===0?mKey:mGrid))});
+  // octants: great circles through the sub-Earth point
+  var oct=new THREE.Group(); scene.add(oct);
+  var mOct=new THREE.LineDashedMaterial({color:0xffb27f,transparent:true,opacity:.9,dashSize:.03,gapSize:.02});
+  function bearPt(d,b){var dr=d*D2R,br=b*D2R;return new THREE.Vector3(Math.cos(dr),Math.sin(dr)*Math.cos(br),-Math.sin(dr)*Math.sin(br)).multiplyScalar(1.003)}
+  for(var k=0;k<8;k++){var b=22.5+45*k,p2=[];for(var d=0;d<=90;d+=2)p2.push(bearPt(d,b));var ln=line(p2,mOct);ln.computeLineDistances();oct.add(ln)}
+  scene.userData={grid:grid,oct:oct};
+}catch(err){
+  glOK=false;
+  var m=document.createElement('div');m.className='nogl';m.textContent='WebGL is not available in this browser.';stage.appendChild(m);
+}
+
+/* ---------- labels ---------- */
+var labs=[];
+function mkLabel(o){
+  var el=document.createElement('div');el.className='lbl k-'+o.kind+' off';
+  var inner=(o.kind==='mare'||o.kind==='grid'||o.kind==='oct')?'<span class="t"></span>':'<span class="p"></span><span class="t"></span>';
+  el.innerHTML=inner;labelsEl.appendChild(el);
+  o.el=el;o.tEl=el.querySelector('.t');o.n=o.v.clone().normalize();o.w=0;labs.push(o);
+  if(o.fid){var go=function(ev){ev.stopPropagation();select(o.fid,true)};var p=el.querySelector('.p');if(p)p.addEventListener('click',go);o.tEl.addEventListener('click',go)}
+  return o;
+}
+FEATURES.forEach(function(f){
+  var prio=({mare:1000,basin:800,crater:300,mountain:200,landing:100})[f.t]+(f.d||0)/100;
+  mkLabel({kind:f.t,layer:LAYER[f.t],v:ll(f.lat,f.lon),fid:f.id,prio:prio});
+});
+var octRoman=['II','III','IV','V','VI','VII','VIII','I']; // bearing 0,45,...,315
+for(var q=0;q<8;q++){mkLabel({kind:'oct',layer:'lOct',v:bearPt0(62,45*q),txt:octRoman[q],prio:0})}
+function bearPt0(d,b){var dr=d*D2R,br=b*D2R;return new THREE.Vector3(Math.cos(dr),Math.sin(dr)*Math.cos(br),-Math.sin(dr)*Math.sin(br))}
+[-150,-120,-90,-60,-30,0,30,60,90,120,150,180].forEach(function(lo){mkLabel({kind:'grid',layer:'lGrid',v:ll(0,lo),txt:(lo===0?'0°':(Math.abs(lo)+'°'+(lo>0?'E':'W'))),prio:0,off:-0})});
+[-60,-30,30,60].forEach(function(la){mkLabel({kind:'grid',layer:'lGrid',v:ll(la,0),txt:Math.abs(la)+'°'+(la>0?'N':'S'),prio:0})});
+// grid labels for equator sit just above the equator line: nudge via text offset
+labs.forEach(function(o){if(o.kind==='grid'&&o.v.y===0)o.dy=-8});
+labs.sort(function(a,b){return b.prio-a.prio});
+
+function refreshLabelText(){
+  labs.forEach(function(o){
+    var s;
+    if(o.fid)s=nameOf(BYID[o.fid]);else s=o.txt;
+    o.tEl.textContent=s;o.w=textW(s);
+  });
+}
+
+/* ---------- UI text ---------- */
+function applyLang(){
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(UI[lang][k]!==undefined)el.textContent=UI[lang][k]});
+  document.querySelectorAll('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',UI[lang][el.getAttribute('data-i18n-aria')])});
+  $('lz').setAttribute('aria-pressed',String(lang==='zh'));$('le').setAttribute('aria-pressed',String(lang==='en'));
+  $('play').textContent=playing?t('pause'):t('play');
+  refreshLabelText();buildList();buildFigs();buildOct();buildTimeline();buildSources();updateReadouts();dialUpdate();
+  if(sel)showCard(sel);
+}
+function buildFigs(){
+  var F=[['1737.4 km','fig1'],['+1.9 km','fig2'],['50 ± 15 km','fig3'],['600','fig4']];
+  $('figs').innerHTML=F.map(function(f){return '<div class="fig"><div class="n">'+f[0]+'</div><div class="l">'+t(f[1])+'</div></div>'}).join('');
+}
+function buildOct(){
+  var rows=[['o1','o1d','o1t'],['o2','o2d','o2t'],['o3','o3d','o3t'],['o4','o4d','o4t']];
+  $('octTbl').innerHTML='<tr><th>'+t('oct0')+'</th><th>'+t('oct1')+'</th><th>'+t('oct2')+'</th></tr>'+rows.map(function(r){return '<tr><th>'+t(r[0])+'</th><td>'+t(r[1])+'</td><td>'+t(r[2])+'</td></tr>'}).join('');
+}
+function buildTimeline(){
+  $('tl').innerHTML=TIMES.map(function(r){return '<li><span class="y">'+r[0]+'</span><span class="d">'+TL[lang][r[1]]+'</span></li>'}).join('');
+}
+function buildSources(){
+  $('src').innerHTML=
+   '<p>'+t('srcMain')+' <a href="https://en.wikipedia.org/wiki/Selenography" target="_blank" rel="noopener">en.wikipedia.org/wiki/Selenography</a></p>'+
+   '<p>'+t('srcLola')+' <a href="https://astrogeology.usgs.gov/search/details/Moon/LRO/LOLA/Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014/cub" target="_blank" rel="noopener">astrogeology.usgs.gov</a></p>'+
+   '<p>'+t('srcTex')+'</p><p>'+t('srcFeat')+'</p>';
+}
+function buildList(){
+  var groups=[['mare','gMare'],['basin','gBasin'],['crater','gCrater'],['mountain','gMountain'],['landing','gLanding']];
+  var html='';
+  groups.forEach(function(g){
+    html+='<h4>'+t(g[1])+'</h4>';
+    FEATURES.filter(function(f){return f.t===g[0]}).forEach(function(f){
+      var n=nameOf(f),sub=(lang==='zh'&&n!==f.la)?'<small>'+f.la+'</small>':'';
+      html+='<button type="button" data-id="'+f.id+'"'+(sel===f.id?' aria-current="true"':'')+'>'+n+sub+'</button>';
+    });
+  });
+  var fl=$('flist');fl.innerHTML=html;
+  fl.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){select(b.getAttribute('data-id'),true)})});
+}
+function phaseName(a){
+  var b=[1.85,5.54,9.23,12.92,16.61,20.3,24,27.68],i=0;
+  for(i=0;i<b.length;i++)if(a<b[i])break;
+  if(i>=8)i=0;
+  // index mapping: 0 new,1 wax cres,2 FQ,3 wax gib,4 full,5 wan gib,6 LQ,7 wan cres
+  return t('ph')[i];
+}
+function updateReadouts(){
+  $('ageRd').innerHTML='<b>'+fmt(t('age'),{a:age.toFixed(1),b:phaseName(age)})+'</b>';
+  $('libRd').textContent=lock?fmt(t('lib'),{a:(libLon(age)>=0?'+':'')+libLon(age).toFixed(1),b:(libLat(age)>=0?'+':'')+libLat(age).toFixed(1)}):t('libOff');
+  $('vEarth').setAttribute('aria-pressed',String(lock));
+}
+var cursorTxt='';
+function hud(){
+  $('hud').innerHTML='<div>'+t('subEarth')+' <b>'+fmtLat(lock?libLat(age):0)+' '+fmtLon(lock?libLon(age):0)+'</b></div>'+
+    '<div>'+(lang==='zh'?'视线中心':'Centre')+' <b>'+fmtLat(view.lat)+' '+fmtLon(view.lon)+'</b></div>'+
+    '<div>'+t('cursor')+' <b>'+(cursorTxt||'—')+'</b></div>';
+}
+
+/* ---------- selection card ---------- */
+function showCard(id){
+  var f=BYID[id],ft=FT[lang][id]||{};
+  var big=(lang==='zh')?nameOf(f):f.la;
+  $('cName').textContent=big;
+  var sub=(lang==='zh')?f.la:(ft.g||'');
+  $('cSub').textContent=sub;$('cSub').hidden=!sub;
+  var typeKey=({mare:'tMare',basin:'tBasin',crater:'tCrater',mountain:'tMountain',landing:'tLanding'})[f.t];
+  var dl='<dt>'+t('type')+'</dt><dd>'+t(typeKey)+'</dd><dt>'+t('coords')+'</dt><dd>'+fmtLat(f.lat)+' '+fmtLon(f.lon)+'</dd>';
+  if(f.d)dl+='<dt>'+(f.t==='mountain'?t('len'):t('diam'))+'</dt><dd>~'+f.d.toLocaleString('en-US')+' km</dd>';
+  $('cDl').innerHTML=dl;
+  $('cNote').textContent=ft.note||'';$('cNote').hidden=!ft.note;
+  $('card').hidden=false;
+}
+function select(id,fly){
+  sel=id;
+  labs.forEach(function(o){o.el.classList.toggle('sel',o.fid===id)});
+  document.querySelectorAll('#flist button').forEach(function(b){if(b.getAttribute('data-id')===id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+  showCard(id);
+  if(fly){var f=BYID[id];lock=false;flyTo(f.lat,f.lon,Math.min(view.dist,f.t==='mare'||f.t==='basin'?4.0:3.2));updateReadouts()}
+}
+$('cardx').addEventListener('click',function(){sel=null;$('card').hidden=true;labs.forEach(function(o){o.el.classList.remove('sel')});document.querySelectorAll('#flist button').forEach(function(b){b.removeAttribute('aria-current')})});
+
+/* ---------- camera ---------- */
+function flyTo(lat,lon,dist,done){
+  var d=((lon-view.lon+540)%360+360)%360-180;
+  anim={t0:performance.now(),dur:850,f:{lat:view.lat,lon:view.lon,dist:view.dist},to:{lat:lat,lon:view.lon+d,dist:dist},done:done};
+  vel.lat=vel.lon=0;
+}
+function clampView(){view.lat=Math.max(-88,Math.min(88,view.lat));view.dist=Math.max(1.55,Math.min(8,view.dist));view.lon=wrap(view.lon)}
+function degPerPx(){return 57.3*Math.tan(camera.fov/2*D2R)*Math.sqrt(Math.max(.2,view.dist*view.dist-1))/(H/2)}
+var ptrs={},nptr=0,pinch0=0,moved=0,hoverX=-1,hoverY=-1;
+canvas.addEventListener('pointerdown',function(e){
+  try{canvas.setPointerCapture(e.pointerId)}catch(x){}
+  ptrs[e.pointerId]={x:e.clientX,y:e.clientY};nptr=Object.keys(ptrs).length;moved=0;vel.lat=vel.lon=0;
+  if(nptr===2){var k=Object.keys(ptrs);pinch0=Math.hypot(ptrs[k[0]].x-ptrs[k[1]].x,ptrs[k[0]].y-ptrs[k[1]].y)}
+});
+var lastMoveT=0;
+canvas.addEventListener('pointermove',function(e){
+  var p=ptrs[e.pointerId];
+  if(!p){hoverX=e.clientX;hoverY=e.clientY;probe(e.clientX,e.clientY);return}
+  var dx=e.clientX-p.x,dy=e.clientY-p.y;
+  if(nptr===1){
+    moved+=Math.abs(dx)+Math.abs(dy);
+    if(moved>3){
+      if(anim)anim=null;
+      if(lock){lock=false;updateReadouts()}
+      var k=degPerPx(),now=performance.now(),dt=Math.max(8,now-lastMoveT)/1000;lastMoveT=now;
+      view.lon-=dx*k;view.lat+=dy*k;vel.lon=-dx*k/dt;vel.lat=dy*k/dt;clampView();
+    }
+  }else if(nptr===2){
+    ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ks=Object.keys(ptrs),dd=Math.hypot(ptrs[ks[0]].x-ptrs[ks[1]].x,ptrs[ks[0]].y-ptrs[ks[1]].y);
+    if(pinch0>0){view.dist*=pinch0/dd;clampView()}pinch0=dd;vel.lat=vel.lon=0;return;
+  }
+  ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+});
+function endPtr(e){delete ptrs[e.pointerId];nptr=Object.keys(ptrs).length;pinch0=0;
+  if(performance.now()-lastMoveT>90){vel.lat=vel.lon=0}}
+canvas.addEventListener('pointerup',endPtr);canvas.addEventListener('pointercancel',endPtr);
+canvas.addEventListener('pointerleave',function(){cursorTxt='';hoverX=-1});
+canvas.addEventListener('wheel',function(e){e.preventDefault();view.dist*=Math.exp(e.deltaY*0.0012);clampView();if(anim)anim=null},{passive:false});
+canvas.addEventListener('keydown',function(e){
+  var s=3*(view.dist/4.8),h=true;
+  if(e.key==='ArrowLeft')view.lon-=s;else if(e.key==='ArrowRight')view.lon+=s;
+  else if(e.key==='ArrowUp')view.lat+=s;else if(e.key==='ArrowDown')view.lat-=s;
+  else if(e.key==='+'||e.key==='=')view.dist/=1.12;else if(e.key==='-')view.dist*=1.12;else h=false;
+  if(h){e.preventDefault();lock=false;anim=null;clampView();updateReadouts()}
+});
+var ray=glOK?new THREE.Raycaster():null,ndc=new THREE.Vector2();
+function probe(cx,cy){
+  if(!glOK)return;
+  var r=canvas.getBoundingClientRect();ndc.set(((cx-r.left)/r.width)*2-1,-((cy-r.top)/r.height)*2+1);
+  ray.setFromCamera(ndc,camera);var h=ray.intersectObject(moon);
+  if(h.length){var p=h[0].point.clone().normalize();cursorTxt=fmtLat(Math.asin(p.y)/D2R)+' '+fmtLon(Math.atan2(-p.z,p.x)/D2R)}else cursorTxt=t('off');
+}
+
+/* ---------- controls ---------- */
+function go(lat,lon,dist){lock=false;flyTo(lat,lon,dist||4.8);updateReadouts()}
+$('vEarth').addEventListener('click',function(){lock=false;flyTo(libLat(age),libLon(age),4.8,function(){lock=true;updateReadouts()});updateReadouts()});
+$('vNear').addEventListener('click',function(){go(0,0)});
+$('vFar').addEventListener('click',function(){go(0,180)});
+$('vN').addEventListener('click',function(){go(88,view.lon,3.6)});
+$('vS').addEventListener('click',function(){go(-88,view.lon,3.6)});
+$('age').addEventListener('input',function(){age=parseFloat(this.value);updateReadouts()});
+$('play').addEventListener('click',function(){playing=!playing;this.setAttribute('aria-pressed',String(playing));this.textContent=playing?t('pause'):t('play')});
+['lGrid','lOct','lMare','lCrater','lMtn','lLand','lFull','lRelief'].forEach(function(id){
+  var c=$(id);layers[id]=c.checked;c.addEventListener('change',function(){layers[id]=c.checked})
+});
+$('lz').addEventListener('click',function(){setLang('zh')});
+$('le').addEventListener('click',function(){setLang('en')});
+function setLang(l){lang=l;try{localStorage.setItem('selenoLang',l)}catch(e){}applyLang()}
+
+/* ---------- Whitaker dial ---------- */
+var NS='http://www.w3.org/2000/svg',dial=$('dial'),brg=180,dialLetterEls=[];
+function se(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e}
+(function buildDial(){
+  dial.appendChild(se('circle',{cx:0,cy:0,r:128,fill:'none',stroke:'var(--rule)','stroke-width':1}));
+  dial.appendChild(se('circle',{cx:0,cy:0,r:74,fill:'none',stroke:'var(--rule)','stroke-width':1}));
+  for(var i=0;i<24;i++){
+    var b=15*(i+1)*D2R,s=Math.sin(b),c=-Math.cos(b),bb=b-7.5*D2R;
+    dial.appendChild(se('line',{x1:74*Math.sin(bb),y1:-74*Math.cos(bb),x2:128*Math.sin(bb),y2:-128*Math.cos(bb),stroke:'var(--rule)','stroke-width':1}));
+    var hl=se('circle',{cx:101*s,cy:101*c,r:14,fill:'var(--accent)',opacity:0});dial.appendChild(hl);
+    var tx=se('text',{x:101*s,y:101*c+5,'text-anchor':'middle','font-size':14,'font-family':'IBM Plex Mono, monospace',fill:'var(--fg)','font-weight':500},LETTERS[i]);dial.appendChild(tx);
+    dialLetterEls.push({hl:hl,tx:tx});
+  }
+  dial.appendChild(se('text',{x:0,y:-134+0,'text-anchor':'middle','font-size':0,fill:'none'},''));
+  var ptr=se('line',{id:'dptr',x1:0,y1:0,x2:0,y2:-72,stroke:'var(--accent)','stroke-width':2.5,'stroke-linecap':'butt'});dial.appendChild(ptr);
+  dial.appendChild(se('circle',{cx:0,cy:0,r:30,fill:'var(--bg)',stroke:'var(--fg)','stroke-width':1.5}));
+  var mid=se('text',{id:'dmid','text-anchor':'middle','font-size':10,'font-family':'IBM Plex Mono, monospace',fill:'var(--muted)',x:0,y:3},'');dial.appendChild(mid);
+  var dragging=false;
+  function setFromEvent(e){var r=dial.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*280-140,y=(e.clientY-r.top)/r.height*280-140;brg=Math.round((Math.atan2(x,-y)/D2R+360)%360)%360;$('brg').value=brg;dialUpdate()}
+  dial.addEventListener('pointerdown',function(e){dragging=true;try{dial.setPointerCapture(e.pointerId)}catch(x){}setFromEvent(e)});
+  dial.addEventListener('pointermove',function(e){if(dragging)setFromEvent(e)});
+  dial.addEventListener('pointerup',function(){dragging=false});dial.addEventListener('pointercancel',function(){dragging=false});
+  dial.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowUp'){brg=(brg+15)%360}else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){brg=(brg+345)%360}else return;e.preventDefault();$('brg').value=brg;dialUpdate()});
+  $('brg').addEventListener('input',function(){brg=parseInt(this.value,10);dialUpdate()});
+})();
+function dialUpdate(){
+  var n=Math.round(brg/15)%24;if(n===0)n=24;var idx=n-1;
+  dialLetterEls.forEach(function(o,i){o.hl.setAttribute('opacity',i===idx?1:0);o.tx.setAttribute('fill',i===idx?'var(--accent-fg)':'var(--fg)')});
+  var p=$('dptr');p.setAttribute('x2',72*Math.sin(brg*D2R));p.setAttribute('y2',-72*Math.cos(brg*D2R));
+  $('dmid').textContent=t('dialMid');
+  var card=({0:'N',90:'E',180:'S',270:'W'})[brg];
+  $('brgRd').textContent=fmt(t('brg'),{a:brg})+(card?' · '+t(card):'');
+  $('brgBig').textContent=LETTERS[idx];
+}
+
+/* ---------- frame loop ---------- */
+function resize(){
+  var r=stage.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);
+  if(glOK){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(W,H,false);camera.aspect=W/H;
+    // keep the disc fully visible on narrow stages
+    camera.fov=W/H<0.9?30*(0.9/(W/H)):30;camera.updateProjectionMatrix()}
+}
+window.addEventListener('resize',resize);
+if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);
+
+var last=performance.now(),tmp=new THREE.Vector3(),camDir=new THREE.Vector3();
+function frame(now){
+  var dt=Math.min(.05,(now-last)/1000);last=now;
+  if(playing){age=(age+dt*1.5)%SYN;$('age').value=Math.min(29.5,age).toFixed(1);updateReadouts()}
+  if(anim){
+    var u=Math.min(1,(now-anim.t0)/anim.dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    view.lat=anim.f.lat+(anim.to.lat-anim.f.lat)*e;view.lon=anim.f.lon+(anim.to.lon-anim.f.lon)*e;view.dist=anim.f.dist+(anim.to.dist-anim.f.dist)*e;
+    if(u>=1){var dn=anim.done;anim=null;if(dn)dn()}
+  }else if(lock){view.lat=libLat(age);view.lon=libLon(age)}
+  else if(Math.abs(vel.lon)+Math.abs(vel.lat)>1&&nptr===0){view.lon+=vel.lon*dt;view.lat+=vel.lat*dt;var dc=Math.exp(-3.2*dt);vel.lon*=dc;vel.lat*=dc}
+  clampView();
+  if(glOK){
+    camera.position.copy(ll(view.lat,view.lon,view.dist));camera.up.set(0,1,0);camera.lookAt(0,0,0);
+    camera.updateMatrixWorld();
+    var full=layers.lFull;
+    if(full){tmp.copy(camera.position).normalize();tmp.add(new THREE.Vector3(.35,.45,0)).normalize();sun.position.copy(tmp).multiplyScalar(10);sun.intensity=1.7;amb.intensity=.35}
+    else{var sl=180-(age/SYN)*360;sun.position.copy(ll(0,sl,10));sun.intensity=2.1;amb.intensity=.05}
+    moon.material.bumpScale=layers.lRelief?relief:0;
+    scene.userData.grid.visible=!!layers.lGrid;scene.userData.oct.visible=!!layers.lOct;
+    renderer.render(scene,camera);
+    placeLabels();
+  }
+  hud();
+  requestAnimationFrame(frame);
+}
+function placeLabels(){
+  camDir.copy(camera.position).normalize();
+  var horizon=1/view.dist+0.035,placed=[];
+  for(var i=0;i<labs.length;i++){
+    var o=labs[i],dp=o.n.dot(camDir),on=!!layers[o.layer];
+    if(!on||dp<horizon){o.el.classList.add('off');continue}
+    tmp.copy(o.n).multiplyScalar(1.004).project(camera);
+    var x=(tmp.x*.5+.5)*W,y=(-tmp.y*.5+.5)*H+(o.dy||0);
+    o.el.classList.remove('off');
+    o.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+    o.el.style.opacity=Math.max(0,Math.min(1,(dp-horizon)/0.14)).toFixed(2);
+    if(o.kind==='grid'||o.kind==='oct')continue;
+    var w=o.w+(o.kind==='mare'?8:16),h=15,l=o.kind==='mare'?x-w/2:x-6,top=y-h/2,hit=false;
+    if(o.fid!==sel){for(var j=0;j<placed.length;j++){var p=placed[j];if(l<p[0]+p[2]&&l+w>p[0]&&top<p[1]+p[3]&&top+h>p[1]){hit=true;break}}}
+    o.el.classList.toggle('nt',hit);
+    if(!hit)placed.push([l,top,w,h]);
+  }
+}
+
+/* ---------- boot ---------- */
+resize();applyLang();updateReadouts();
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>

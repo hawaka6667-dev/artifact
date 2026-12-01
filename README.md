@@ -21,6 +21,7 @@ One folder per artifact, named `<slug>-v<version>`. Each folder holds the page a
 | `fixed-clock-sky-v1/` | 每日同一钟点：星座与月球运动模拟器 Fixed-Clock Sky & Lunar Motion: top-down orbital view (fixed-clock vs. inertial frame), ecliptic solstices/equinoxes, and sky chart vs. map orientation (east-left vs. east-right) | 1 | 50.4 KB |
 | `lagrange-points-v3/` | 限制性三体问题与拉格朗日点 Lagrange Points (CR3BP): dark night-chart UI with depth-style potential bands, 0.5x–5x speed, wheel/pinch zoom and pan, favorites plus 7 built-in orbits (Lyapunov, DRO, lunar loops, Trojan tadpoles, binary S/P-type) | 3 | 87.8 KB |
 | `retrograde-motion-v1/` | 行星视逆行天体力学模拟器 Apparent Retrograde Motion: ecliptic north pole top-down view and geocentric sky projection for Mars (opposition) and Venus (inferior conjunction), with sightline fan, velocity vectors, and S-loop trail | 1 | 49.6 KB |
+| `selenographic-globe-v1/` | 月面地理球仪 Selenographic Globe: rotatable 3D Moon from the Wikipedia Selenography article; graticule, Riccioli octants, 45 named maria / craters / mountains / landing sites, phase and libration, Whitaker crater-letter dial, naming and mapping history, zh/EN | 1 | 58.9 KB |
 
 ## Rights
 

@@ -603,7 +603,8 @@ const BACT = {
   mabs: { shape: 'rod', gram: 'af', L: 4.2, W: 0.95, capsule: 0.16, capsCol: 0xf2b8a8, seed: 14 },
   faecalis: { shape: 'coccus', gram: 'pos', W: 1.2, arr: 'diplo', seed: 15 },
   hirae: { shape: 'coccus', gram: 'pos', W: 1.1, arr: 'chain', seed: 16 },
-  saureus: { shape: 'coccus', gram: 'pos', W: 1.15, arr: 'cluster', seed: 17 }
+  saureus: { shape: 'coccus', gram: 'pos', W: 1.15, arr: 'cluster', seed: 17 },
+  tersicoccus: { shape: 'coccus', gram: 'pos', W: 1.1, seed: 18 }
 };
 Object.keys(BACT).forEach(k => { MODELS[k] = () => makeBact(BACT[k]); });
 /* ---------- cytomegalovirus ---------- */
@@ -815,6 +816,7 @@ const LOCALES = {
       rabies: { name: 'Rabies virus', desc: 'A bullet-shaped enveloped virus in the rhabdovirus family. The surface glycoprotein G binds host cells, and the virus travels up peripheral nerves to the central nervous system. Once symptoms appear it is almost always fatal, but prompt vaccination after exposure prevents disease.' },
       cmv: { name: 'Cytomegalovirus (HCMV)', desc: 'Human cytomegalovirus (human herpesvirus 5) is an enveloped virus about 150–200 nm across. Inside an icosahedral capsid sits roughly 235 kb of double-stranded DNA, the largest genome of any human herpesvirus. A layer of tegument proteins lies between the capsid and a glycoprotein-studded envelope. It stays latent for life and usually causes no symptoms in healthy people, but it can pass to a fetus during pregnancy and is a major risk after organ transplants and in immunodeficiency.' },
       phage: { name: 'Bacteriophage T4', desc: 'A virus that infects Escherichia coli. The icosahedral head holds about 169 kb of double-stranded DNA, the contractile tail sheath works like a syringe to inject it, and six long tail fibers recognize and grip the host.' },
+      tersicoccus: { name: 'Tersicoccus phoenicis', desc: 'A Gram-positive coccus first isolated in 2013 from the cleanroom where NASA assembled the Phoenix Mars lander, and later found in an ESA cleanroom too. It survives low-nutrient, heavily cleaned surfaces, which makes it a planetary-protection concern.' },
       saureus: { name: 'Staphylococcus aureus', desc: 'A Gram-positive coccus that divides in several planes, so cells pile up in grape-like clusters. It lives on skin and in the nose, and can cause skin infections and enterotoxin food poisoning. Methicillin-resistant MRSA is a long-standing hospital problem.' },
       faecalis: { name: 'Enterococcus faecalis', desc: 'A Gram-positive coccus found in pairs or short chains. It is a normal gut resident, but in hospitals it can cause urinary tract infections and endocarditis, and vancomycin-resistant strains (VRE) are hard to treat.' },
       hirae: { name: 'Enterococcus hirae', desc: 'Another enterococcus, arranged in short chains. It is common in the gut of poultry and other animals, and causes human infection less often than E. faecalis.' },
@@ -923,6 +925,7 @@ const LOCALES = {
       rabies: { name: '狂犬病毒', desc: '子弹形的包膜病毒，属于弹状病毒科。表面糖蛋白 G 负责结合并进入宿主细胞，病毒沿周围神经逆行进入中枢神经系统。出现症状后几乎总是致命，暴露后及时接种疫苗可以预防发病。' },
       cmv: { name: '巨细胞病毒（HCMV）', desc: '人类巨细胞病毒（人类疱疹病毒 5 型）是有包膜的病毒，直径约 150–200 nm。二十面体衣壳里是约 235 kb 的双链 DNA，是已知人类疱疹病毒里基因组最大的；衣壳外有一层被膜蛋白，再外面是带糖蛋白刺突的包膜。感染后终身潜伏，健康人多半没有症状，但孕期感染可传给胎儿，也是器官移植和免疫缺陷患者的重要风险。' },
       phage: { name: '噬菌体（T4）', desc: '专门感染大肠杆菌的病毒。二十面体的头部装着约 169 kb 的双链 DNA，收缩的尾鞘像注射器一样把 DNA 打进细菌，六条长尾丝负责识别并附着在宿主表面。' },
+      tersicoccus: { name: '凤凰城微球菌（Tersicoccus phoenicis）', desc: '革兰阳性球菌，2013 年首次从 NASA 组装凤凰号火星着陆器的洁净室中分离，后来在欧空局的洁净室也找到。它能在贫营养、反复清洁的表面存活，是行星保护要关注的对象。' },
       saureus: { name: '金黄色葡萄球菌', desc: '革兰阳性球菌，向多个平面分裂，所以聚成葡萄串状。常见于皮肤和鼻腔，可引起皮肤感染和肠毒素食物中毒，耐甲氧西林的 MRSA 是医院里的老问题。' },
       faecalis: { name: '粪肠球菌', desc: '革兰阳性球菌，常成对或排成短链。本是肠道正常菌群，但在医院里可引起尿路感染和心内膜炎，耐万古霉素的 VRE 很难治疗。' },
       hirae: { name: '海氏肠球菌', desc: '肠球菌的一种，排成短链。常见于家禽和其他动物的肠道，对人的感染比粪肠球菌少见。' },
@@ -970,6 +973,7 @@ const DATA = [
   { id: 'cmv', um: 0.2, sz: '150–200 nm', k: 'virus', sci: 'Human betaherpesvirus 5', parts: [['#e3b5d4', 'envelope'], ['#6f5de0', 'glyco'], ['#f5d98a', 'tegument'], ['#7c6cf0', 'capsid'], ['#f2a65a', 'penton'], ['#d0486e', 'dsdna']] },
   { id: 'phage', um: 0.2, sz: '≈ 200 nm', k: 'virus', sci: 'Tequatrovirus T4', parts: [['#7c6cf0', 'head'], ['#e0607e', 'dna_base'], ['#9a8cf5', 'sheath'], ['#b7acff', 'long_fibers'], ['#e0a24a', 'pins']] },
   { id: 'saureus', um: 1, sz: '≈ 1 µm', k: 'bac', sci: 'Staphylococcus aureus', parts: bp('pos', [], true) },
+  { id: 'tersicoccus', um: 1.1, sz: '≈ 1 µm', k: 'bac', sci: 'Tersicoccus phoenicis', parts: bp('pos', [], true) },
   { id: 'faecalis', um: 1.02, sz: '0.6–2 µm', k: 'bac', sci: 'Enterococcus faecalis', parts: bp('pos', [], true) },
   { id: 'hirae', um: 1.05, sz: '0.6–2 µm', k: 'bac', sci: 'Enterococcus hirae', parts: bp('pos', [], true) },
   { id: 'listeria', um: 1.5, sz: '1–2 µm', k: 'bac', sci: 'Listeria monocytogenes', parts: bp('pos', [P_FL]) },
@@ -1009,7 +1013,7 @@ const ASSESS = {
   /* per specimen: [model fidelity 1-5, issue key or null] */
   spec: {
     polio: [4, null], flu: [4, null], rabies: [4, null], cmv: [3, 'cmv'], phage: [4, null],
-    saureus: [3, 'template'], faecalis: [3, 'template'], hirae: [3, 'template'], listeria: [3, 'template'], pseudomonas: [3, 'template'], burkholderia: [3, 'template'],
+    saureus: [3, 'template'], tersicoccus: [3, 'template'], faecalis: [3, 'template'], hirae: [3, 'template'], listeria: [3, 'template'], pseudomonas: [3, 'template'], burkholderia: [3, 'template'],
     klebsiella: [3, 'template'], ecoli: [3, 'template'], shig_dys: [3, 'template'], shig_son: [3, 'template'], platelet: [3, null], cronobacter: [3, 'template'],
     mabs: [3, 'template'], hpylori: [3, 'template'], salmonella: [3, 'template'], s_ent: [3, 'template'], s_typh: [3, 'template'], candida: [3, null],
     rbc: [4, null], wbc: [3, null], sperm: [3, 'compressed'], egg: [3, null], onion: [3, null], mite: [3, 'insect'], mosquito: [4, 'insect'], culex: [4, 'insect'], fly: [3, 'insect']

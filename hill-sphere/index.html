@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>希尔球模拟 Hill Sphere</title>
+<style>
+:root{--bg:#f6f6f3;--fg:#1b1b1f;--mut:#666;--card:#fff;--line:#d8d8d2;--acc:#2a6fdb;--ok:#1f9d55;--bad:#d64545;--cv:#0d1020;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101216;--fg:#e8e8ea;--mut:#9a9aa3;--card:#1a1d24;--line:#2d313b;--acc:#6aa5ff;--ok:#4cc88a;--bad:#ff7070;--cv:#06070c}}
+:root[data-theme="dark"]{--bg:#101216;--fg:#e8e8ea;--mut:#9a9aa3;--card:#1a1d24;--line:#2d313b;--acc:#6aa5ff;--ok:#4cc88a;--bad:#ff7070;--cv:#06070c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 2px}h2{font-size:16px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+canvas{width:100%;aspect-ratio:1/1;max-height:560px;background:var(--cv);border-radius:10px;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.leg span{display:inline-block;margin-right:14px;font-size:13px;color:var(--mut)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.bar b{width:44px;font-weight:600}.bar i{display:block;height:14px;border-radius:4px;background:var(--acc);min-width:2px}
+.bar em{font-style:normal;color:var(--mut);white-space:nowrap}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+p{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>希尔球模拟 Hill Sphere</h1>
+<p class="sub">为什么水星、金星没有卫星，而木星、土星有上百颗？第一步：引力疆域大小。</p>
+
+<div class="card">
+<h2>1. 希尔球半径对比（对数刻度）</h2>
+<div id="bars"></div>
+<p class="sub" style="margin-top:8px">R<sub>H</sub> ≈ a(1−e)·(m / 3M☉)<sup>1/3</sup>。顺行卫星长期稳定区约 0.3–0.4 R<sub>H</sub>，逆行可达约 0.5 R<sub>H</sub>。</p>
+<div class="tb"><table id="tbl"></table></div>
+</div>
+
+<div class="card">
+<h2>2. 希尔方程模拟：行星参考系中的试验粒子</h2>
+<p class="sub">1 个单位 = 1 R<sub>H</sub>。24 个粒子从 0.1–0.9 R<sub>H</sub> 的圆轨道出发，受行星引力 + 太阳潮汐力 + 科里奥利力。</p>
+<div class="row" id="pl"></div>
+<canvas id="cv" width="800" height="800"></canvas>
+<div class="row">
+<button id="pro" class="on">顺行</button><button id="ret">逆行</button>
+<button id="rst">重置</button><button id="pz">暂停</button>
+</div>
+<div class="leg"><span><i class="dot" style="background:var(--ok)"></i>仍被束缚</span><span><i class="dot" style="background:var(--bad)"></i>已逃逸 / 撞击</span><span>虚线圆 = 0.4 R<sub>H</sub>（顺行稳定上限）、0.5 R<sub>H</sub>（逆行）、1 R<sub>H</sub></span></div>
+<p id="info"></p>
+</div>
+</main>
+<script>
+const P=[
+{n:"水星",a:0.39,rh:17.5e4,c:"#a8a29e"},
+{n:"金星",a:0.72,rh:101e4,c:"#e0b36a"},
+{n:"地球",a:1.0,rh:150e4,c:"#4a90d9"},
+{n:"木星",a:5.2,rh:5300e4,c:"#d9a066"},
+{n:"土星",a:9.5,rh:6500e4,c:"#e6cf8f"}];
+const fmt=v=>v>=1e4?(v/1e4).toFixed(v>=1e6?0:1)+" 万 km":v+" km";
+// bars (log)
+const bars=document.getElementById("bars"),lg=x=>Math.log10(x);
+P.forEach(p=>{const w=(lg(p.rh)-4.5)/(8-4.5)*100;
+bars.insertAdjacentHTML("beforeend",`<div class="bar"><b>${p.n}</b><i style="width:${w}%"></i><em>${fmt(p.rh)}</em></div>`)});
+document.getElementById("tbl").innerHTML="<tr><th>行星</th><th>日距 AU</th><th>R<sub>H</sub></th><th>顺行稳定区(0.4)</th><th>逆行(0.5)</th></tr>"+
+P.map(p=>`<tr><td>${p.n}</td><td>${p.a}</td><td>${fmt(p.rh)}</td><td>${fmt(p.rh*.4)}</td><td>${fmt(p.rh*.5)}</td></tr>`).join("");
+// sim
+const cv=document.getElementById("cv"),g=cv.getContext("2d"),N=24,GM=3,n=1;
+let sel=3,dir=1,paused=false,ps,t;
+const pl=document.getElementById("pl");
+P.forEach((p,i)=>{const b=document.createElement("button");b.textContent=p.n;b.onclick=()=>{sel=i;[...pl.children].forEach((x,j)=>x.classList.toggle("on",j==i));upd()};if(i==sel)b.className="on";pl.appendChild(b)});
+function reset(){t=0;ps=[];for(let i=0;i<N;i++){const r=.1+.8*i/(N-1),th=i*2.399;
+const v=dir*Math.sqrt(GM/r)-n*r;
+ps.push({x:r*Math.cos(th),y:r*Math.sin(th),vx:-v*Math.sin(th),vy:v*Math.cos(th),r0:r,dead:false,tr:[]})}upd()}
+function acc(x,y,vx,vy){const r3=Math.pow(x*x+y*y,1.5)+1e-6;
+return[2*n*vy+3*n*n*x-GM*x/r3,-2*n*vx-GM*y/r3]}
+function step(p,h){const f=(s)=>{const a=acc(s[0],s[1],s[2],s[3]);return[s[2],s[3],a[0],a[1]]};
+let s=[p.x,p.y,p.vx,p.vy],k1=f(s),k2=f(s.map((v,i)=>v+h/2*k1[i])),k3=f(s.map((v,i)=>v+h/2*k2[i])),k4=f(s.map((v,i)=>v+h*k3[i]));
+s=s.map((v,i)=>v+h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));[p.x,p.y,p.vx,p.vy]=s}
+function upd(){const p=P[sel],lim=dir>0?.4:.5;
+const bound=ps.filter(q=>!q.dead).length;
+document.getElementById("info").innerHTML=`<b>${p.n}</b>：R<sub>H</sub> ≈ ${fmt(p.rh)}，${dir>0?"顺行":"逆行"}稳定区约 ${fmt(p.rh*lim)}。当前仍被束缚粒子：<b>${bound}/${N}</b>（t = ${(t/(2*Math.PI)).toFixed(1)} 个参考系周期）。`}
+function draw(){const W=cv.width,S=W/2/1.6,c=W/2;g.clearRect(0,0,W,W);
+g.setLineDash([6,6]);g.lineWidth=1.5;
+[[.4,"#4cc88a"],[.5,"#e0b36a"],[1,"#6aa5ff"]].forEach(([r,col])=>{g.strokeStyle=col;g.beginPath();g.arc(c,c,r*S,0,7);g.stroke()});
+g.setLineDash([]);g.fillStyle="#9aa";g.font="22px sans-serif";
+g.fillText("0.4",c+.4*S*.72,c-.4*S*.72);g.fillText("1 R_H",c+S*.72,c-S*.72-6);
+ps.forEach(q=>{g.strokeStyle=q.dead?"rgba(255,112,112,.35)":"rgba(76,200,138,.45)";g.lineWidth=1.2;g.beginPath();
+q.tr.forEach((a,i)=>i?g.lineTo(c+a[0]*S,c+a[1]*S):g.moveTo(c+a[0]*S,c+a[1]*S));g.stroke();
+g.fillStyle=q.dead?"#ff7070":"#4cc88a";g.beginPath();g.arc(c+q.x*S,c+q.y*S,q.dead?3:5,0,7);g.fill()});
+g.fillStyle=P[sel].c;g.beginPath();g.arc(c,c,13,0,7);g.fill();
+g.fillStyle="#cfd3e0";g.font="24px sans-serif";g.fillText("☀ 太阳方向 ←→ 太阳潮汐沿 x 轴",16,W-16)}
+function loop(){if(!paused){for(let k=0;k<12;k++){ps.forEach(q=>{step(q,.003);const r=Math.hypot(q.x,q.y);if(r>1.3||r<.02)q.dead=true;if(r>4||r<.02){q.vx=q.vy=0}});t+=.003}
+ps.forEach(q=>{if(Math.hypot(q.x,q.y)<=3){q.tr.push([q.x,q.y]);if(q.tr.length>260)q.tr.shift()}});upd()}
+draw();requestAnimationFrame(loop)}
+const $=id=>document.getElementById(id);
+$("pro").onclick=()=>{dir=1;$("pro").classList.add("on");$("ret").classList.remove("on");reset()};
+$("ret").onclick=()=>{dir=-1;$("ret").classList.add("on");$("pro").classList.remove("on");reset()};
+$("rst").onclick=reset;$("pz").onclick=e=>{paused=!paused;e.target.textContent=paused?"继续":"暂停"};
+reset();loop();
+</script>
+</body>
+</html>

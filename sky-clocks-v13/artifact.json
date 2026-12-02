@@ -1,7 +1,0 @@
-{
-  "title": "四重天文钟",
-  "slug": "sky-clocks",
-  "url": "https://claude.ai/artifact/3fT18199Xg9VFhyYBgffpX",
-  "version": 13,
-  "note": "Authoring source (no doctype skeleton; wrap in <!DOCTYPE html><html><head>…</head><body>…</body></html> before publishing). v13: scale ring shrunk inward, 9.5 px per Jupiter radius, Callisto hand and orbit overflow the ring. v12: Galilean dial and Earth-view strip share one true scale (was compressed, which flipped east-west order). v11: Galilean moons clock restyled to match the other dials (tick ring with orbital longitude, hands with end dots, polar-view Jupiter). v10: redesigned Galilean moons clock (banded Jupiter, numbered beads, orbit trails, near/far shading, ruler strip). v9: Earth and the Moon bead are both lit on the Sun-facing half (so Earth phase and Moon phase are complementary). v8 adds the Galilean moons clock (Meeus E5 theory), the lit-half-outward lunar bead, and fixes the lunar caption (south-pole view). Merges v6 (Jupiter) with the v7 bead edit."
-}

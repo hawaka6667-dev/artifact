@@ -910,12 +910,12 @@ function buildSky(){
 const GSC=9.5,GRP=[5.90569,9.39657,14.98832,26.36273].map(r=>r*GSC),GPER=['1.77d','3.55d','7.15d','16.69d'],GCOL=['--io','--eu','--ga','--ca'],GK=['io','eu','ga','ca'];
 function buildGal(){
   let s='';
-  for(let a=0;a<360;a+=5){const th=a,sc=th%30===0?'tk2':(th%10===0?'tk':'tk');s+=line(th%30===0?164:(th%10===0?168:171),176,180-th,sc);}
-  s+=`<circle r="176" class="rg"/><circle r="164" class="rg"/>`;
-  for(let th=30;th<360;th+=30){if(th===180)continue;const p=pt(190,180-th);s+=`<text class="num" x="${f2(p[0])}" y="${f2(p[1])}">${th}°</text>`;}
+  for(let a=0;a<360;a+=5){const th=a,sc=th%30===0?'tk2':(th%10===0?'tk':'tk');s+=line(th%30===0?200:(th%10===0?204:207),212,180-th,sc);}
+  s+=`<circle r="212" class="rg"/><circle r="200" class="rg"/>`;
+  for(let th=30;th<360;th+=30){if(th===180)continue;const p=pt(226,180-th);s+=`<text class="num" x="${f2(p[0])}" y="${f2(p[1])}">${th}°</text>`;}
   GRP.forEach((r,i)=>{const p=pt(r,-34);s+=`<circle r="${r}" fill="none" stroke="var(${GCOL[i]})" stroke-opacity=".6" stroke-width="1" stroke-dasharray="2 3"/><text class="rn" x="${f2(p[0])}" y="${f2(p[1])}" style="fill:var(${GCOL[i]})">${['I','II','III','IV'][i]} · ${GPER[i]}</text>`;});
   s+=`<circle r="${f2(GSC)}" fill="var(--jupiter)"/><circle r="${f2(GSC*.62)}" fill="none" stroke="var(--panel)" stroke-width=".8" opacity=".6"/><circle r="${f2(GSC*.3)}" fill="none" stroke="var(--panel)" stroke-width=".8" opacity=".6"/>`;
-  s+=`<text class="lab" x="0" y="208" data-i18n="glEarth"></text><text class="lab" x="0" y="-204" data-i18n="glFar"></text>`;
+  s+=`<text class="lab" x="0" y="186" data-i18n="glEarth"></text><text class="lab" x="0" y="-182" data-i18n="glFar"></text>`;
   $('glStatic').innerHTML=s;
   let g='<line x1="-244" y1="0" x2="244" y2="0" stroke="var(--line)"/>';
   for(let k=-27;k<=27;k++){if(!k)continue;const x=k*GSC,big=k%10===0;g+=`<line class="${big?'tk2':'tk'}" x1="${x}" y1="${big?-6:-3}" x2="${x}" y2="${big?6:3}"/>`+(big?`<text class="lab" x="${x}" y="20">${Math.abs(k)}</text>`:'');}

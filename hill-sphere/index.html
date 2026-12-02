@@ -14,7 +14,7 @@ main{max-width:860px;margin:0 auto;padding:16px}
 h1{font-size:22px;margin:8px 0 2px}h2{font-size:16px;margin:0 0 8px}
 .sub{color:var(--mut);margin:0 0 14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
-canvas{width:min(100%,560px);aspect-ratio:1/1;margin:0 auto;background:var(--cv);border-radius:10px;display:block}
+canvas.gr{width:100%;aspect-ratio:5/3;max-width:none;margin:0 auto 10px}canvas{width:min(100%,560px);aspect-ratio:1/1;margin:0 auto;background:var(--cv);border-radius:10px;display:block}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
 button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
@@ -25,6 +25,7 @@ button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .bar em{font-style:normal;color:var(--mut);white-space:nowrap}
 .tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
 td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.eq{font:16px/1.9 'Cambria Math','STIX Two Math',Georgia,serif;background:var(--bg);border-radius:8px;padding:6px 12px;margin:6px 0;overflow-x:auto;white-space:nowrap}.eq small{font:12px sans-serif;color:var(--mut);margin-left:8px}input[type=range]{width:200px;vertical-align:middle}
 p{margin:6px 0}
 </style>
 </head>
@@ -32,6 +33,17 @@ p{margin:6px 0}
 <main>
 <h1>希尔球模拟 Hill Sphere</h1>
 <p class="sub">为什么水星、金星没有卫星，而木星、土星有上百颗？第一步：引力疆域大小。</p>
+
+<div class="card">
+<h2>公式</h2>
+<div class="eq">R<sub>H</sub> ≈ a(1−e)·(m / 3M<sub>☉</sub>)<sup>1/3</sup><small>希尔半径（a 日距，m 行星质量，M☉ 恒星质量）</small></div>
+<div class="eq">r<sub>顺行</sub> ≲ 0.4 R<sub>H</sub>，r<sub>逆行</sub> ≲ 0.5 R<sub>H</sub><small>三体摄动下的长期稳定区</small></div>
+<div class="eq">x'' − 2n·y' − 3n²·x = −μx / r³<br>y'' + 2n·x' = −μy / r³<small>希尔方程（行星参考系；n 为行星公转角速度，μ = Gm）</small></div>
+<div class="eq">R<sub>H</sub> = (μ / 3n²)<sup>1/3</sup>；模拟取 n = 1，μ = 3，故 R<sub>H</sub> = 1</div>
+<div class="eq">U(x) = −(3/2)·n²·x² − μ/|x|，E = ½v² + U<small>沿 x 轴的有效势；L1、L2 在 x = ±R<sub>H</sub>，E 高于鞍点即可逃逸</small></div>
+<div class="eq">τ<sub>潮汐</sub> ∝ a⁻³<small>太阳潮汐力矩随日距的变化</small></div>
+<div class="eq">da<sub>卫星</sub>/dt ∝ sign(ω<sub>自转</sub> − n<sub>公转</sub>)<small>ω &gt; n 向外推（月球）；ω &lt; n 向内坠（水星、金星）</small></div>
+</div>
 
 <div class="card">
 <h2>1. 希尔球半径对比（对数刻度）</h2>
@@ -44,6 +56,7 @@ p{margin:6px 0}
 <h2>2. 希尔方程模拟：行星参考系中的试验粒子</h2>
 <p class="sub">1 个单位 = 1 R<sub>H</sub>。24 个粒子从 0.1–0.9 R<sub>H</sub> 的圆轨道出发，受行星引力 + 太阳潮汐力 + 科里奥利力。</p>
 <div class="row" id="pl"></div>
+<div class="row"><label>🌙 月亮轨道半径 <input id="mr" type="range" min="0.05" max="1" step="0.01" value="0.26"></label><span class="sub" style="margin:0">（地月 ≈ 0.26 R<sub>H</sub>，白点为月亮，左侧金色为恒星）</span></div>
 <canvas id="cv" width="800" height="800"></canvas>
 <div class="row">
 <button id="pro" class="on">顺行</button><button id="ret">逆行</button>
@@ -51,6 +64,12 @@ p{margin:6px 0}
 </div>
 <div class="leg"><span><i class="dot" style="background:var(--ok)"></i>仍被束缚</span><span><i class="dot" style="background:var(--bad)"></i>已逃逸 / 撞击</span><span>虚线圆 = 0.4 R<sub>H</sub>（顺行稳定上限）、0.5 R<sub>H</sub>（逆行）、1 R<sub>H</sub></span></div>
 <p id="info"></p>
+</div>
+<div class="card">
+<h2>3. 函数图</h2>
+<p class="sub">① 希尔半径随日距 a 变化（含各行星与月球轨道）</p><canvas class="gr" id="g1" width="800" height="480"></canvas>
+<p class="sub">② 希尔问题的有效势 U(x)（月亮与稳定区位置）</p><canvas class="gr" id="g2" width="800" height="480"></canvas>
+<p class="sub">③ 太阳潮汐力矩 τ ∝ a⁻³（相对地球）</p><canvas class="gr" id="g3" width="800" height="480"></canvas>
 </div>
 </main>
 <script>
@@ -72,17 +91,17 @@ const cv=document.getElementById("cv"),g=cv.getContext("2d"),N=24,GM=3,n=1;
 let sel=3,dir=1,paused=false,ps,t;
 const pl=document.getElementById("pl");
 P.forEach((p,i)=>{const b=document.createElement("button");b.textContent=p.n;b.onclick=()=>{sel=i;[...pl.children].forEach((x,j)=>x.classList.toggle("on",j==i));upd()};if(i==sel)b.className="on";pl.appendChild(b)});
-function reset(){t=0;ps=[];for(let i=0;i<N;i++){const r=.1+.8*i/(N-1),th=i*2.399;
+function reset(){t=0;ps=[];for(let i=0;i<=N;i++){const mn=i==N,r=mn?+$("mr").value:.1+.8*i/(N-1),th=mn?0:i*2.399;
 const v=dir*Math.sqrt(GM/r)-n*r;
-ps.push({x:r*Math.cos(th),y:r*Math.sin(th),vx:-v*Math.sin(th),vy:v*Math.cos(th),r0:r,dead:false,tr:[]})}upd()}
+ps.push({x:r*Math.cos(th),y:r*Math.sin(th),vx:-v*Math.sin(th),vy:v*Math.cos(th),r0:r,moon:mn,dead:false,tr:[]})}upd()}
 function acc(x,y,vx,vy){const r3=Math.pow(x*x+y*y,1.5)+1e-6;
 return[2*n*vy+3*n*n*x-GM*x/r3,-2*n*vx-GM*y/r3]}
 function step(p,h){const f=(s)=>{const a=acc(s[0],s[1],s[2],s[3]);return[s[2],s[3],a[0],a[1]]};
 let s=[p.x,p.y,p.vx,p.vy],k1=f(s),k2=f(s.map((v,i)=>v+h/2*k1[i])),k3=f(s.map((v,i)=>v+h/2*k2[i])),k4=f(s.map((v,i)=>v+h*k3[i]));
 s=s.map((v,i)=>v+h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));[p.x,p.y,p.vx,p.vy]=s}
 function upd(){const p=P[sel],lim=dir>0?.4:.5;
-const bound=ps.filter(q=>!q.dead).length;
-document.getElementById("info").innerHTML=`<b>${p.n}</b>：R<sub>H</sub> ≈ ${fmt(p.rh)}，${dir>0?"顺行":"逆行"}稳定区约 ${fmt(p.rh*lim)}。当前仍被束缚粒子：<b>${bound}/${N}</b>（t = ${(t/(2*Math.PI)).toFixed(1)} 个参考系周期）。`}
+const bound=ps.filter(q=>!q.dead&&!q.moon).length,mo=ps.find(q=>q.moon),ms=mo&&!mo.dead?"仍被束缚":"已逃逸/撞击";
+document.getElementById("info").innerHTML=`<b>${p.n}</b>：R<sub>H</sub> ≈ ${fmt(p.rh)}，${dir>0?"顺行":"逆行"}稳定区约 ${fmt(p.rh*lim)}。当前仍被束缚粒子：<b>${bound}/${N}</b>（t = ${(t/(2*Math.PI)).toFixed(1)} 个参考系周期）。月亮（${(+$("mr").value).toFixed(2)} R<sub>H</sub> ≈ ${fmt(p.rh*$("mr").value)}）：<b>${ms}</b>。`}
 function draw(){const W=cv.width,S=W/2/1.6,c=W/2;g.clearRect(0,0,W,W);
 g.setLineDash([6,6]);g.lineWidth=1.5;
 [[.4,"#4cc88a"],[.5,"#e0b36a"],[1,"#6aa5ff"]].forEach(([r,col])=>{g.strokeStyle=col;g.beginPath();g.arc(c,c,r*S,0,7);g.stroke()});
@@ -90,9 +109,9 @@ g.setLineDash([]);g.fillStyle="#9aa";g.font="22px sans-serif";
 g.fillText("0.4",c+.4*S*.72,c-.4*S*.72);g.fillText("1 R_H",c+S*.72,c-S*.72-6);
 ps.forEach(q=>{g.strokeStyle=q.dead?"rgba(255,112,112,.35)":"rgba(76,200,138,.45)";g.lineWidth=1.2;g.beginPath();
 q.tr.forEach((a,i)=>i?g.lineTo(c+a[0]*S,c+a[1]*S):g.moveTo(c+a[0]*S,c+a[1]*S));g.stroke();
-g.fillStyle=q.dead?"#ff7070":"#4cc88a";g.beginPath();g.arc(c+q.x*S,c+q.y*S,q.dead?3:5,0,7);g.fill()});
+g.fillStyle=q.moon?"#fff":(q.dead?"#ff7070":"#4cc88a");g.beginPath();g.arc(c+q.x*S,c+q.y*S,q.moon?9:(q.dead?3:5),0,7);g.fill();if(q.moon){g.font="22px sans-serif";g.fillText(q.dead?"月(逃逸)":"月",c+q.x*S+12,c+q.y*S-8)}});
 g.fillStyle=P[sel].c;g.beginPath();g.arc(c,c,13,0,7);g.fill();
-g.fillStyle="#cfd3e0";g.font="24px sans-serif";g.fillText("☀ 太阳方向 ←→ 太阳潮汐沿 x 轴",16,W-16)}
+const gr=g.createRadialGradient(0,c,10,0,c,110);gr.addColorStop(0,"#fff6c0");gr.addColorStop(.3,"#ffc940");gr.addColorStop(1,"rgba(255,160,0,0)");g.fillStyle=gr;g.beginPath();g.arc(0,c,110,0,7);g.fill();g.fillStyle="#cfd3e0";g.font="22px sans-serif";g.fillText("☀ 恒星（−x 方向，远处）",16,c-120);g.fillText("太阳潮汐沿 x 轴拉伸",16,W-16)}
 function loop(){if(!paused){for(let k=0;k<12;k++){ps.forEach(q=>{step(q,.003);const r=Math.hypot(q.x,q.y);if(r>1.3||r<.02)q.dead=true;if(r>4||r<.02){q.vx=q.vy=0}});t+=.003}
 ps.forEach(q=>{if(Math.hypot(q.x,q.y)<=3){q.tr.push([q.x,q.y]);if(q.tr.length>260)q.tr.shift()}});upd()}
 draw();requestAnimationFrame(loop)}
@@ -100,7 +119,37 @@ const $=id=>document.getElementById(id);
 $("pro").onclick=()=>{dir=1;$("pro").classList.add("on");$("ret").classList.remove("on");reset()};
 $("ret").onclick=()=>{dir=-1;$("ret").classList.add("on");$("pro").classList.remove("on");reset()};
 $("rst").onclick=reset;$("pz").onclick=e=>{paused=!paused;e.target.textContent=paused?"继续":"暂停"};
-reset();loop();
+$("mr").oninput=reset;reset();loop();
+function plot(id,o){const c=$(id),g=c.getContext("2d"),W=c.width,H=c.height,L=70,R=16,T=14,B=48;
+const tx=v=>o.lx?Math.log10(v):v,ty=v=>o.ly?Math.log10(v):v;
+const X=v=>L+(tx(v)-tx(o.x[0]))/(tx(o.x[1])-tx(o.x[0]))*(W-L-R),Y=v=>H-B-(ty(v)-ty(o.y[0]))/(ty(o.y[1])-ty(o.y[0]))*(H-T-B);
+g.fillStyle="#0d1020";g.fillRect(0,0,W,H);g.font="16px sans-serif";g.lineWidth=1;
+g.strokeStyle="#252a3a";o.xt.forEach(v=>{g.beginPath();g.moveTo(X(v),T);g.lineTo(X(v),H-B);g.stroke()});o.yt.forEach(v=>{g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-R,Y(v));g.stroke()});
+g.strokeStyle="#3a4054";g.strokeRect(L,T,W-L-R,H-T-B);g.fillStyle="#9aa3b8";
+g.textAlign="center";o.xt.forEach(v=>g.fillText(o.xf?o.xf(v):v,X(v),H-B+20));g.fillText(o.xl,(L+W-R)/2,H-8);
+g.textAlign="right";o.yt.forEach(v=>g.fillText(o.yf?o.yf(v):v,L-6,Y(v)+5));
+g.save();g.translate(16,(T+H-B)/2);g.rotate(-Math.PI/2);g.textAlign="center";g.fillText(o.yl,0,0);g.restore();
+g.save();g.beginPath();g.rect(L,T,W-L-R,H-T-B);g.clip();
+(o.vl||[]).forEach(v=>{g.strokeStyle=v[1];g.setLineDash([6,5]);g.beginPath();g.moveTo(X(v[0]),T);g.lineTo(X(v[0]),H-B);g.stroke();g.fillStyle=v[1];g.textAlign="left";g.fillText(v[2],X(v[0])+5,T+(v[3]||18))});
+(o.hl||[]).forEach(v=>{g.strokeStyle=v[1];g.setLineDash([6,5]);g.beginPath();g.moveTo(L,Y(v[0]));g.lineTo(W-R,Y(v[0]));g.stroke();g.fillStyle=v[1];g.textAlign="right";g.fillText(v[2],W-R-6,Y(v[0])-6)});
+o.curves.forEach(k=>{g.strokeStyle=k.c;g.lineWidth=2;g.setLineDash(k.d?[6,5]:[]);g.beginPath();let f=1;for(let i=0;i<=400;i++){const u=tx(o.x[0])+(tx(o.x[1])-tx(o.x[0]))*i/400,x=o.lx?Math.pow(10,u):u,y=k.f(x);if(!isFinite(y))continue;f?g.moveTo(X(x),Y(y)):g.lineTo(X(x),Y(y));f=0}g.stroke()});
+g.restore();g.setLineDash([]);
+(o.pts||[]).forEach(p=>{g.fillStyle=p.c;g.beginPath();g.arc(X(p.x),Y(p.y),5,0,7);g.fill();g.fillStyle="#e8e8ea";g.textAlign="left";g.fillText(p.t,X(p.x)+8,Y(p.y)-7)});
+g.textAlign="left";o.curves.forEach((k,i)=>{if(!k.n)return;g.fillStyle=k.c;g.fillText("— "+k.n,L+10,T+22+i*20)})}
+function graphs(){const AU=1.496e8,rh=(m)=>a=>a*AU*Math.cbrt(m/3/333000),ex=v=>v.toExponential(0).replace("e+","e");
+plot("g1",{lx:1,ly:1,x:[.3,10],y:[1e5,1e8],xt:[.3,.5,1,2,5,10],yt:[1e5,1e6,1e7,1e8],yf:ex,xl:"日距 a（AU）",yl:"希尔半径 R_H（km）",
+curves:P.map((p,i)=>({n:p.n,c:p.c,f:rh([.055,.815,1,317.8,95.2][i])})),
+hl:[[384400,"#ffffff","月球轨道 38.4 万 km"]],
+pts:P.map((p,i)=>({x:p.a,y:rh([.055,.815,1,317.8,95.2][i])(p.a),c:p.c,t:p.n}))});
+const U=x=>-1.5*x*x-3/Math.abs(x);
+plot("g2",{x:[-2,2],y:[-14,-3],xt:[-2,-1,0,1,2],yt:[-12,-9,-6,-3],xl:"x / R_H（行星在 0，恒星在 −x 远方）",yl:"U(x)",
+curves:[{n:"U(x) = −1.5x² − 3/|x|",c:"#6aa5ff",f:U}],
+vl:[[-1,"#e0b36a","L1"],[1,"#e0b36a","L2"],[.256,"#ffffff","月亮",40],[-.256,"#ffffff",""],[.4,"#4cc88a","0.4",62],[-.4,"#4cc88a",""]],
+hl:[[-4.5,"#ff7070","鞍点能量：高于此即可逃逸"]]});
+plot("g3",{lx:1,ly:1,x:[.3,6],y:[.003,30],xt:[.3,.5,1,2,5],yt:[.01,.1,1,10],xl:"日距 a（AU）",yl:"相对潮汐力矩 τ（地球 = 1）",
+curves:[{n:"τ ∝ a⁻³",c:"#e0b36a",f:a=>Math.pow(a,-3)}],
+pts:[[.39,"水星"],[.72,"金星"],[1,"地球"],[5.2,"木星"]].map(([a,t],i)=>({x:a,y:Math.pow(a,-3),c:P[[0,1,2,3][i]].c,t:t+" "+Math.pow(a,-3).toPrecision(2)}))})}
+graphs();
 </script>
 </body>
 </html>

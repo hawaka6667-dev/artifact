@@ -1,7 +1,0 @@
-{
-  "title": "四重天文钟",
-  "slug": "sky-clocks",
-  "url": "https://claude.ai/artifact/3fT18199Xg9VFhyYBgffpX",
-  "version": 10,
-  "note": "Authoring source (no doctype skeleton; wrap in <!DOCTYPE html><html><head>…</head><body>…</body></html> before publishing). v10: redesigned Galilean moons clock (banded Jupiter, numbered beads, orbit trails, near/far shading, ruler strip). v9: Earth and the Moon bead are both lit on the Sun-facing half (so Earth phase and Moon phase are complementary). v8 adds the Galilean moons clock (Meeus E5 theory), the lit-half-outward lunar bead, and fixes the lunar caption (south-pole view). Merges v6 (Jupiter) with the v7 bead edit."
-}

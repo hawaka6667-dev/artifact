@@ -1,12 +1,12 @@
 <meta charset="utf-8">
-<title>三重天文钟</title>
+<title>四重天文钟</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&display=swap">
 <style>
-/* Layout: parameter strip on top, then three instrument cards in a wrapping grid; each card = dial + readout. Look: cyanotype star chart (blueprint paper, indigo ink, one copper/gold sun). */
+/* Layout: parameter strip on top, then four instrument cards in a wrapping grid; each card = dial + readout. Look: cyanotype star chart (blueprint paper, indigo ink, one copper/gold sun). */
 :root{
   --bg:#e8eef3; --panel:#f5f8fa; --ink:#13283b; --ink2:#506478; --line:#b4c3cf; --faint:#d5dfe7;
-  --sun:#c26a14; --lit:#fbf6e2; --dark:#3a556f; --sign:#0d7773; --earth:#2f6f9a; --autumn:#a4452c; --saturn:#6a4c9c; --jupiter:#9b5a3c;
+  --sun:#c26a14; --lit:#fbf6e2; --dark:#3a556f; --sign:#0d7773; --earth:#2f6f9a; --autumn:#a4452c; --saturn:#6a4c9c; --jupiter:#9b5a3c; --io:#a07a0c; --eu:#2f7f9f; --ga:#5a8a3c; --ca:#b0467a;
   --tint-a:rgba(19,40,59,.10); --tint-b:rgba(19,40,59,.035); --day:rgba(194,106,20,.30);
   --display:'Newsreader',Georgia,'Songti SC','Noto Serif SC',serif;
   --sans:'IBM Plex Sans','PingFang SC','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif;
@@ -15,14 +15,14 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#09131d; --panel:#0e1c2a; --ink:#dce8f1; --ink2:#8ea6b9; --line:#2a4054; --faint:#182a3b;
-    --sun:#f2b650; --lit:#eef3f7; --dark:#1b2f43; --sign:#52d3c7; --earth:#5aa6d8; --autumn:#e08a63; --saturn:#b8a0f2; --jupiter:#d99a7f;
+    --sun:#f2b650; --lit:#eef3f7; --dark:#1b2f43; --sign:#52d3c7; --earth:#5aa6d8; --autumn:#e08a63; --saturn:#b8a0f2; --jupiter:#d99a7f; --io:#e6c84f; --eu:#7fcbe8; --ga:#a6cf86; --ca:#e58bb7;
     --tint-a:rgba(220,232,241,.09); --tint-b:rgba(220,232,241,.03); --day:rgba(242,182,80,.24);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#09131d; --panel:#0e1c2a; --ink:#dce8f1; --ink2:#8ea6b9; --line:#2a4054; --faint:#182a3b;
-  --sun:#f2b650; --lit:#eef3f7; --dark:#1b2f43; --sign:#52d3c7; --earth:#5aa6d8; --autumn:#e08a63; --saturn:#b8a0f2; --jupiter:#d99a7f;
+  --sun:#f2b650; --lit:#eef3f7; --dark:#1b2f43; --sign:#52d3c7; --earth:#5aa6d8; --autumn:#e08a63; --saturn:#b8a0f2; --jupiter:#d99a7f; --io:#e6c84f; --eu:#7fcbe8; --ga:#a6cf86; --ca:#e58bb7;
   --tint-a:rgba(220,232,241,.09); --tint-b:rgba(220,232,241,.03); --day:rgba(242,182,80,.24);
   color-scheme:dark;
 }
@@ -82,6 +82,7 @@ dl.rd dt{color:var(--ink2)}
 dl.rd dd{margin:0;text-align:right;font:500 13px var(--mono);font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
 .moonrow{display:flex;align-items:center;gap:14px}
 .moonrow svg{width:64px;flex:none}
+#rd4 dt::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:-1px;background:var(--c)}
 footer{color:var(--ink2);font-size:12px;display:grid;gap:4px;max-width:90ch}
 footer p{margin:0}
 /* dial styling */
@@ -94,6 +95,7 @@ footer p{margin:0}
 .zn{font:500 9px var(--sans);fill:var(--ink2);text-anchor:middle;dominant-baseline:central}
 .lab{font:500 9px var(--mono);fill:var(--ink2);text-anchor:middle;letter-spacing:.08em}
 .sname{font:500 16px var(--display);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.rn{font:500 10px var(--mono);text-anchor:middle;dominant-baseline:central}
 .sdate{font:400 9px var(--mono);fill:var(--ink2);text-anchor:middle;dominant-baseline:central}
 </style>
 
@@ -170,7 +172,7 @@ footer p{margin:0}
         <g id="mnHand"><line x1="0" y1="-14" x2="0" y2="-188" stroke="var(--ink)" stroke-width="2.4"/><circle cy="-190" r="3.5" fill="var(--ink)"/></g>
         <g id="mnBead">
           <circle r="13" fill="var(--dark)" stroke="var(--ink2)" stroke-width="1"/>
-          <path id="mnBeadLit" fill="var(--lit)"/>
+          <path d="M-13,0A13,13 0 0 1 13,0Z" fill="var(--lit)"/>
           <circle r="13" fill="none" stroke="var(--ink2)" stroke-width="1"/>
         </g>
       </svg>
@@ -203,6 +205,25 @@ footer p{margin:0}
         <circle r="7" fill="var(--ink)" stroke="var(--panel)" stroke-width="2"/>
       </svg>
       <dl class="rd" id="rd3"></dl>
+    </article>
+
+    <article class="clock">
+      <div class="head"><h2 data-i18n="h2_4"></h2></div>
+      <p class="cap" data-i18n="cap4"></p>
+      <svg viewBox="-262 -262 524 524" role="img" data-i18n-aria="aria4">
+        <g id="glStatic"></g>
+        <g id="glH0"><line x1="0" y1="-24" x2="0" y2="-62" stroke="var(--io)" stroke-width="1.6"/><circle cy="-62" r="8" fill="var(--io)" stroke="var(--panel)" stroke-width="2"/></g>
+        <g id="glH1"><line x1="0" y1="-24" x2="0" y2="-104" stroke="var(--eu)" stroke-width="1.6"/><circle cy="-104" r="8" fill="var(--eu)" stroke="var(--panel)" stroke-width="2"/></g>
+        <g id="glH2"><line x1="0" y1="-24" x2="0" y2="-150" stroke="var(--ga)" stroke-width="1.6"/><circle cy="-150" r="9.5" fill="var(--ga)" stroke="var(--panel)" stroke-width="2"/></g>
+        <g id="glH3"><line x1="0" y1="-24" x2="0" y2="-200" stroke="var(--ca)" stroke-width="1.6"/><circle cy="-200" r="9.5" fill="var(--ca)" stroke="var(--panel)" stroke-width="2"/></g>
+      </svg>
+      <svg viewBox="-262 -30 524 60" role="img" data-i18n-aria="aria4b">
+        <g id="gsStatic"></g>
+        <g id="gsB0"><circle r="4.6" fill="var(--io)"/></g><g id="gsB1"><circle r="4.6" fill="var(--eu)"/></g><g id="gsB2"><circle r="5.4" fill="var(--ga)"/></g><g id="gsB3"><circle r="5.4" fill="var(--ca)"/></g>
+        <g id="gsJ"><circle r="9" fill="var(--jupiter)"/><path d="M-8.7,-3.2H8.7M-8.2,3.6H8.2" stroke="var(--panel)" stroke-width="1.2" opacity=".7"/></g>
+        <g id="gsF0"><circle r="4.6" fill="var(--io)" stroke="var(--panel)" stroke-width="1"/></g><g id="gsF1"><circle r="4.6" fill="var(--eu)" stroke="var(--panel)" stroke-width="1"/></g><g id="gsF2"><circle r="5.4" fill="var(--ga)" stroke="var(--panel)" stroke-width="1"/></g><g id="gsF3"><circle r="5.4" fill="var(--ca)" stroke="var(--panel)" stroke-width="1"/></g>
+      </svg>
+      <dl class="rd" id="rd4"></dl>
     </article>
   </main>
 
@@ -282,6 +303,330 @@ function geoPos(EL,JD){
   return{lon,lat:Math.atan2(z,Math.hypot(x,y))*R2D,dist:Math.sqrt(x*x+y*y+z*z)};
 }
 const saturnPos=JD=>geoPos(EL_SAT,JD),jupiterPos=JD=>geoPos(EL_JUP,JD);
+/* Galilean moons: Meeus, Astronomical Algorithms ch.44, theory E5 (series after J. Meeus; port of the MIT-licensed "astronomia" jupitermoons).
+   Jupiter and Earth from the page's JPL elements. X west +, Y north +, Z away from Earth + (Jupiter radii) */
+const MOON_K=[17295,21819,27558,36548];
+function galilean(JD){
+  const jde=JD+69/86400,p=Math.PI/180;
+  const Tc=jde=>(jde-2451545)/36525,prec=jde=>1.396971*Tc(jde)+0.0003086*Tc(jde)**2;
+  const ea=helioXYZ(EL_EMB,Tc(jde));
+  let De=5,tau=0.0057755183*De,lam0=0,be0=0;
+  for(let i=0;i<3;i++){
+    const jp=helioXYZ(EL_JUP,Tc(jde-tau)),x=jp[0]-ea[0],y=jp[1]-ea[1],z=jp[2]-ea[2];
+    De=Math.sqrt(x*x+y*y+z*z);tau=0.0057755183*De;
+    lam0=Math.atan2(y,x)+prec(jde)*p;be0=Math.atan(z/Math.hypot(x,y));
+  }
+  const t=jde-2443000.5-tau;
+  const l1 = 106.07719 * p + 203.48895579 * p * t
+  const l2 = 175.73161 * p + 101.374724735 * p * t
+  const l3 = 120.55883 * p + 50.317609207 * p * t
+  const l4 = 84.44459 * p + 21.571071177 * p * t
+  const pi1 = 97.0881 * p + 0.16138586 * p * t
+  const pi2 = 154.8663 * p + 0.04726307 * p * t
+  const pi3 = 188.184 * p + 0.00712734 * p * t
+  const pi4 = 335.2868 * p + 0.00184 * p * t
+  const om1 = 312.3346 * p - 0.13279386 * p * t
+  const om2 = 100.4411 * p - 0.03263064 * p * t
+  const om3 = 119.1942 * p - 0.00717703 * p * t
+  const om4 = 322.6186 * p - 0.00175934 * p * t
+  const Gam =
+    0.33033 * p * Math.sin(163.679 * p + 0.0010512 * p * t) +
+    0.03439 * p * Math.sin(34.486 * p - 0.0161731 * p * t)
+  const Fl = 199.6766 * p + 0.1737919 * p * t
+  let ps = 316.5182 * p - 0.00000208 * p * t
+  const G = 30.23756 * p + 0.0830925701 * p * t + Gam
+  const G2 = 31.97853 * p + 0.0334597339 * p * t
+  const PI = 13.469942 * p
+
+  const S1 =
+    0.47259 * p * Math.sin(2 * (l1 - l2)) +
+    -0.03478 * p * Math.sin(pi3 - pi4) +
+    0.01081 * p * Math.sin(l2 - 2 * l3 + pi3) +
+    0.00738 * p * Math.sin(Fl) +
+    0.00713 * p * Math.sin(l2 - 2 * l3 + pi2) +
+    -0.00674 * p * Math.sin(pi1 + pi3 - 2 * PI - 2 * G) +
+    0.00666 * p * Math.sin(l2 - 2 * l3 + pi4) +
+    0.00445 * p * Math.sin(l1 - pi3) +
+    -0.00354 * p * Math.sin(l1 - l2) +
+    -0.00317 * p * Math.sin(2 * ps - 2 * PI) +
+    0.00265 * p * Math.sin(l1 - pi4) +
+    -0.00186 * p * Math.sin(G) +
+    0.00162 * p * Math.sin(pi2 - pi3) +
+    0.00158 * p * Math.sin(4 * (l1 - l2)) +
+    -0.00155 * p * Math.sin(l1 - l3) +
+    -0.00138 * p * Math.sin(ps + om3 - 2 * PI - 2 * G) +
+    -0.00115 * p * Math.sin(2 * (l1 - 2 * l2 + om2)) +
+    0.00089 * p * Math.sin(pi2 - pi4) +
+    0.00085 * p * Math.sin(l1 + pi3 - 2 * PI - 2 * G) +
+    0.00083 * p * Math.sin(om2 - om3) +
+    0.00053 * p * Math.sin(ps - om2)
+  const S2 =
+    1.06476 * p * Math.sin(2 * (l2 - l3)) +
+    0.04256 * p * Math.sin(l1 - 2 * l2 + pi3) +
+    0.03581 * p * Math.sin(l2 - pi3) +
+    0.02395 * p * Math.sin(l1 - 2 * l2 + pi4) +
+    0.01984 * p * Math.sin(l2 - pi4) +
+    -0.01778 * p * Math.sin(Fl) +
+    0.01654 * p * Math.sin(l2 - pi2) +
+    0.01334 * p * Math.sin(l2 - 2 * l3 + pi2) +
+    0.01294 * p * Math.sin(pi3 - pi4) +
+    -0.01142 * p * Math.sin(l2 - l3) +
+    -0.01057 * p * Math.sin(G) +
+    -0.00775 * p * Math.sin(2 * (ps - PI)) +
+    0.00524 * p * Math.sin(2 * (l1 - l2)) +
+    -0.0046 * p * Math.sin(l1 - l3) +
+    0.00316 * p * Math.sin(ps - 2 * G + om3 - 2 * PI) +
+    -0.00203 * p * Math.sin(pi1 + pi3 - 2 * PI - 2 * G) +
+    0.00146 * p * Math.sin(ps - om3) +
+    -0.00145 * p * Math.sin(2 * G) +
+    0.00125 * p * Math.sin(ps - om4) +
+    -0.00115 * p * Math.sin(l1 - 2 * l3 + pi3) +
+    -0.00094 * p * Math.sin(2 * (l2 - om2)) +
+    0.00086 * p * Math.sin(2 * (l1 - 2 * l2 + om2)) +
+    -0.00086 * p * Math.sin(5 * G2 - 2 * G + 52.225 * p) +
+    -0.00078 * p * Math.sin(l2 - l4) +
+    -0.00064 * p * Math.sin(3 * l3 - 7 * l4 + 4 * pi4) +
+    0.00064 * p * Math.sin(pi1 - pi4) +
+    -0.00063 * p * Math.sin(l1 - 2 * l3 + pi4) +
+    0.00058 * p * Math.sin(om3 - om4) +
+    0.00056 * p * Math.sin(2 * (ps - PI - G)) +
+    0.00056 * p * Math.sin(2 * (l2 - l4)) +
+    0.00055 * p * Math.sin(2 * (l1 - l3)) +
+    0.00052 * p * Math.sin(3 * l3 - 7 * l4 + pi3 + 3 * pi4) +
+    -0.00043 * p * Math.sin(l1 - pi3) +
+    0.00041 * p * Math.sin(5 * (l2 - l3)) +
+    0.00041 * p * Math.sin(pi4 - PI) +
+    0.00032 * p * Math.sin(om2 - om3) +
+    0.00032 * p * Math.sin(2 * (l3 - G - PI))
+  const S3 =
+    0.1649 * p * Math.sin(l3 - pi3) +
+    0.09081 * p * Math.sin(l3 - pi4) +
+    -0.06907 * p * Math.sin(l2 - l3) +
+    0.03784 * p * Math.sin(pi3 - pi4) +
+    0.01846 * p * Math.sin(2 * (l3 - l4)) +
+    -0.0134 * p * Math.sin(G) +
+    -0.01014 * p * Math.sin(2 * (ps - PI)) +
+    0.00704 * p * Math.sin(l2 - 2 * l3 + pi3) +
+    -0.0062 * p * Math.sin(l2 - 2 * l3 + pi2) +
+    -0.00541 * p * Math.sin(l3 - l4) +
+    0.00381 * p * Math.sin(l2 - 2 * l3 + pi4) +
+    0.00235 * p * Math.sin(ps - om3) +
+    0.00198 * p * Math.sin(ps - om4) +
+    0.00176 * p * Math.sin(Fl) +
+    0.0013 * p * Math.sin(3 * (l3 - l4)) +
+    0.00125 * p * Math.sin(l1 - l3) +
+    -0.00119 * p * Math.sin(5 * G2 - 2 * G + 52.225 * p) +
+    0.00109 * p * Math.sin(l1 - l2) +
+    -0.001 * p * Math.sin(3 * l3 - 7 * l4 + 4 * pi4) +
+    0.00091 * p * Math.sin(om3 - om4) +
+    0.0008 * p * Math.sin(3 * l3 - 7 * l4 + pi3 + 3 * pi4) +
+    -0.00075 * p * Math.sin(2 * l2 - 3 * l3 + pi3) +
+    0.00072 * p * Math.sin(pi1 + pi3 - 2 * PI - 2 * G) +
+    0.00069 * p * Math.sin(pi4 - PI) +
+    -0.00058 * p * Math.sin(2 * l3 - 3 * l4 + pi4) +
+    -0.00057 * p * Math.sin(l3 - 2 * l4 + pi4) +
+    0.00056 * p * Math.sin(l3 + pi3 - 2 * PI - 2 * G) +
+    -0.00052 * p * Math.sin(l2 - 2 * l3 + pi1) +
+    -0.0005 * p * Math.sin(pi2 - pi3) +
+    0.00048 * p * Math.sin(l3 - 2 * l4 + pi3) +
+    -0.00045 * p * Math.sin(2 * l2 - 3 * l3 + pi4) +
+    -0.00041 * p * Math.sin(pi2 - pi4) +
+    -0.00038 * p * Math.sin(2 * G) +
+    -0.00037 * p * Math.sin(pi3 - pi4 + om3 - om4) +
+    -0.00032 * p * Math.sin(3 * l3 - 7 * l4 + 2 * pi3 + 2 * pi4) +
+    0.0003 * p * Math.sin(4 * (l3 - l4)) +
+    0.00029 * p * Math.sin(l3 + pi4 - 2 * PI - 2 * G) +
+    -0.00028 * p * Math.sin(om3 + ps - 2 * PI - 2 * G) +
+    0.00026 * p * Math.sin(l3 - PI - G) +
+    0.00024 * p * Math.sin(l2 - 3 * l3 + 2 * l4) +
+    0.00021 * p * Math.sin(2 * (l3 - PI - G)) +
+    -0.00021 * p * Math.sin(l3 - pi2) +
+    0.00017 * p * Math.sin(2 * (l3 - pi3))
+  const S4 =
+    0.84287 * p * Math.sin(l4 - pi4) +
+    0.03431 * p * Math.sin(pi4 - pi3) +
+    -0.03305 * p * Math.sin(2 * (ps - PI)) +
+    -0.03211 * p * Math.sin(G) +
+    -0.01862 * p * Math.sin(l4 - pi3) +
+    0.01186 * p * Math.sin(ps - om4) +
+    0.00623 * p * Math.sin(l4 + pi4 - 2 * G - 2 * PI) +
+    0.00387 * p * Math.sin(2 * (l4 - pi4)) +
+    -0.00284 * p * Math.sin(5 * G2 - 2 * G + 52.225 * p) +
+    -0.00234 * p * Math.sin(2 * (ps - pi4)) +
+    -0.00223 * p * Math.sin(l3 - l4) +
+    -0.00208 * p * Math.sin(l4 - PI) +
+    0.00178 * p * Math.sin(ps + om4 - 2 * pi4) +
+    0.00134 * p * Math.sin(pi4 - PI) +
+    0.00125 * p * Math.sin(2 * (l4 - G - PI)) +
+    -0.00117 * p * Math.sin(2 * G) +
+    -0.00112 * p * Math.sin(2 * (l3 - l4)) +
+    0.00107 * p * Math.sin(3 * l3 - 7 * l4 + 4 * pi4) +
+    0.00102 * p * Math.sin(l4 - G - PI) +
+    0.00096 * p * Math.sin(2 * l4 - ps - om4) +
+    0.00087 * p * Math.sin(2 * (ps - om4)) +
+    -0.00085 * p * Math.sin(3 * l3 - 7 * l4 + pi3 + 3 * pi4) +
+    0.00085 * p * Math.sin(l3 - 2 * l4 + pi4) +
+    -0.00081 * p * Math.sin(2 * (l4 - ps)) +
+    0.00071 * p * Math.sin(l4 + pi4 - 2 * PI - 3 * G) +
+    0.00061 * p * Math.sin(l1 - l4) +
+    -0.00056 * p * Math.sin(ps - om3) +
+    -0.00054 * p * Math.sin(l3 - 2 * l4 + pi3) +
+    0.00051 * p * Math.sin(l2 - l4) +
+    0.00042 * p * Math.sin(2 * (ps - G - PI)) +
+    0.00039 * p * Math.sin(2 * (pi4 - om4)) +
+    0.00036 * p * Math.sin(ps + PI - pi4 - om4) +
+    0.00035 * p * Math.sin(2 * G2 - G + 188.37 * p) +
+    -0.00035 * p * Math.sin(l4 - pi4 + 2 * PI - 2 * ps) +
+    -0.00032 * p * Math.sin(l4 + pi4 - 2 * PI - G) +
+    0.0003 * p * Math.sin(2 * G2 - 2 * G + 149.15 * p) +
+    0.00029 * p * Math.sin(3 * l3 - 7 * l4 + 2 * pi3 + 2 * pi4) +
+    0.00028 * p * Math.sin(l4 - pi4 + 2 * ps - 2 * PI) +
+    -0.00028 * p * Math.sin(2 * (l4 - om4)) +
+    -0.00027 * p * Math.sin(pi3 - pi4 + om3 - om4) +
+    -0.00026 * p * Math.sin(5 * G2 - 3 * G + 188.37 * p) +
+    0.00025 * p * Math.sin(om4 - om3) +
+    -0.00025 * p * Math.sin(l2 - 3 * l3 + 2 * l4) +
+    -0.00023 * p * Math.sin(3 * (l3 - l4)) +
+    0.00021 * p * Math.sin(2 * l4 - 2 * PI - 3 * G) +
+    -0.00021 * p * Math.sin(2 * l3 - 3 * l4 + pi4) +
+    0.00019 * p * Math.sin(l4 - pi4 - G) +
+    -0.00019 * p * Math.sin(2 * l4 - pi3 - pi4) +
+    -0.00018 * p * Math.sin(l4 - pi4 + G) +
+    -0.00016 * p * Math.sin(l4 + pi3 - 2 * PI - 2 * G)
+  const L1 = l1 + S1
+  const L2 = l2 + S2
+  const L3 = l3 + S3
+  const L4 = l4 + S4
+
+
+const Bs=[
+      Math.atan(
+        0.0006393 * Math.sin(L1 - om1) +
+          0.0001825 * Math.sin(L1 - om2) +
+          0.0000329 * Math.sin(L1 - om3) +
+          -0.0000311 * Math.sin(L1 - ps) +
+          0.0000093 * Math.sin(L1 - om4) +
+          0.0000075 * Math.sin(3 * L1 - 4 * l2 - 1.9927 * S1 + om2) +
+          0.0000046 * Math.sin(L1 + ps - 2 * PI - 2 * G)
+      ),
+      Math.atan(
+        0.0081004 * Math.sin(L2 - om2) +
+          0.0004512 * Math.sin(L2 - om3) +
+          -0.0003284 * Math.sin(L2 - ps) +
+          0.000116 * Math.sin(L2 - om4) +
+          0.0000272 * Math.sin(l1 - 2 * l3 + 1.0146 * S2 + om2) +
+          -0.0000144 * Math.sin(L2 - om1) +
+          0.0000143 * Math.sin(L2 + ps - 2 * PI - 2 * G) +
+          0.0000035 * Math.sin(L2 - ps + G) +
+          -0.0000028 * Math.sin(l1 - 2 * l3 + 1.0146 * S2 + om3)
+      ),
+      Math.atan(
+        0.0032402 * Math.sin(L3 - om3) +
+          -0.0016911 * Math.sin(L3 - ps) +
+          0.0006847 * Math.sin(L3 - om4) +
+          -0.0002797 * Math.sin(L3 - om2) +
+          0.0000321 * Math.sin(L3 + ps - 2 * PI - 2 * G) +
+          0.0000051 * Math.sin(L3 - ps + G) +
+          -0.0000045 * Math.sin(L3 - ps - G) +
+          -0.0000045 * Math.sin(L3 + ps - 2 * PI) +
+          0.0000037 * Math.sin(L3 + ps - 2 * PI - 3 * G) +
+          0.000003 * Math.sin(2 * l2 - 3 * L3 + 4.03 * S3 + om2) +
+          -0.0000021 * Math.sin(2 * l2 - 3 * L3 + 4.03 * S3 + om3)
+      ),
+      Math.atan(
+        -0.0076579 * Math.sin(L4 - ps) +
+          0.0044134 * Math.sin(L4 - om4) +
+          -0.0005112 * Math.sin(L4 - om3) +
+          0.0000773 * Math.sin(L4 + ps - 2 * PI - 2 * G) +
+          0.0000104 * Math.sin(L4 - ps + G) +
+          -0.0000102 * Math.sin(L4 - ps - G) +
+          0.0000088 * Math.sin(L4 + ps - 2 * PI - 3 * G) +
+          -0.0000038 * Math.sin(L4 + ps - 2 * PI - G)
+      )
+    ]
+const Rs=[
+      5.90569 *
+        (1 +
+          -0.0041339 * Math.cos(2 * (l1 - l2)) +
+          -0.0000387 * Math.cos(l1 - pi3) +
+          -0.0000214 * Math.cos(l1 - pi4) +
+          0.000017 * Math.cos(l1 - l2) +
+          -0.0000131 * Math.cos(4 * (l1 - l2)) +
+          0.0000106 * Math.cos(l1 - l3) +
+          -0.0000066 * Math.cos(l1 + pi3 - 2 * PI - 2 * G)),
+      9.39657 *
+        (1 +
+          0.0093848 * Math.cos(l1 - l2) +
+          -0.0003116 * Math.cos(l2 - pi3) +
+          -0.0001744 * Math.cos(l2 - pi4) +
+          -0.0001442 * Math.cos(l2 - pi2) +
+          0.0000553 * Math.cos(l2 - l3) +
+          0.0000523 * Math.cos(l1 - l3) +
+          -0.000029 * Math.cos(2 * (l1 - l2)) +
+          0.0000164 * Math.cos(2 * (l2 - om2)) +
+          0.0000107 * Math.cos(l1 - 2 * l3 + pi3) +
+          -0.0000102 * Math.cos(l2 - pi1) +
+          -0.0000091 * Math.cos(2 * (l1 - l3))),
+      14.98832 *
+        (1 +
+          -0.0014388 * Math.cos(l3 - pi3) +
+          -0.0007917 * Math.cos(l3 - pi4) +
+          0.0006342 * Math.cos(l2 - l3) +
+          -0.0001761 * Math.cos(2 * (l3 - l4)) +
+          0.0000294 * Math.cos(l3 - l4) +
+          -0.0000156 * Math.cos(3 * (l3 - l4)) +
+          0.0000156 * Math.cos(l1 - l3) +
+          -0.0000153 * Math.cos(l1 - l2) +
+          0.000007 * Math.cos(2 * l2 - 3 * l3 + pi3) +
+          -0.0000051 * Math.cos(l3 + pi3 - 2 * PI - 2 * G)),
+      26.36273 *
+        (1 +
+          -0.0073546 * Math.cos(l4 - pi4) +
+          0.0001621 * Math.cos(l4 - pi3) +
+          0.0000974 * Math.cos(l3 - l4) +
+          -0.0000543 * Math.cos(l4 + pi4 - 2 * PI - 2 * G) +
+          -0.0000271 * Math.cos(2 * (l4 - pi4)) +
+          0.0000182 * Math.cos(l4 - PI) +
+          0.0000177 * Math.cos(2 * (l3 - l4)) +
+          -0.0000167 * Math.cos(2 * l4 - ps - om4) +
+          0.0000167 * Math.cos(ps - om4) +
+          -0.0000155 * Math.cos(2 * (l4 - PI - G)) +
+          0.0000142 * Math.cos(2 * (l4 - ps)) +
+          0.0000105 * Math.cos(l1 - l4) +
+          0.0000092 * Math.cos(l2 - l4) +
+          -0.0000089 * Math.cos(l4 - PI - G) +
+          -0.0000062 * Math.cos(l4 + pi4 - 2 * PI - 3 * G) +
+          0.0000048 * Math.cos(2 * (l4 - om4)))
+    ]
+
+  const P=(1.3966626*p+0.0003088*p*((jde-2433282.423)/36525))*((jde-2433282.423)/36525);
+  const L=[L1,L2,L3,L4].map(v=>v+P);ps+=P;
+  const T1900=(jde-2415020)/36525,I=3.120262*p+0.0006*p*T1900;
+  const T=Tc(jde),Om=(100.464407+1.0209774*T+0.00040315*T*T+0.000000404*T**3)*p,inc=(1.303267-0.0054965*T+0.00000466*T*T-0.000000002*T**3)*p;
+  const X=[],Y=[],Z=[];
+  for(let i=0;i<4;i++){X[i]=Rs[i]*Math.cos(L[i]-ps)*Math.cos(Bs[i]);Y[i]=Rs[i]*Math.sin(L[i]-ps)*Math.cos(Bs[i]);Z[i]=Rs[i]*Math.sin(Bs[i]);}
+  X[4]=0;Y[4]=0;Z[4]=1;
+  const sI=Math.sin(I),cI=Math.cos(I),sO=Math.sin(Om),cO=Math.cos(Om),sP=Math.sin(ps-Om),cP=Math.cos(ps-Om),si=Math.sin(inc),ci=Math.cos(inc);
+  const sl=Math.sin(lam0),cl=Math.cos(lam0),sb=Math.sin(be0),cb=Math.cos(be0);
+  const Aa=[],Bb=[],Cc=[];
+  for(let i=0;i<5;i++){
+    let a=X[i],b=Y[i]*cI-Z[i]*sI,c=Y[i]*sI+Z[i]*cI,a0;
+    a0=a*cP-b*sP;b=a*sP+b*cP;a=a0;
+    const b0=b*ci-c*si;c=b*si+c*ci;b=b0;
+    a0=a*cO-b*sO;b=a*sO+b*cO;a=a0;
+    a0=a*sl-b*cl;b=a*cl+b*sl;a=a0;
+    Aa[i]=a;Bb[i]=c*sb+b*cb;Cc[i]=c*cb-b*sb;
+  }
+  const D=Math.atan2(Aa[4],Cc[4]),sD=Math.sin(D),cD=Math.cos(D);
+  const moons=[];
+  for(let i=0;i<4;i++){
+    let x=Aa[i]*cD-Cc[i]*sD;const y=Aa[i]*sD+Cc[i]*cD,z=Bb[i],d=x/Rs[i];
+    x+=Math.abs(z)/MOON_K[i]*Math.sqrt(Math.max(0,1-d*d));
+    const W=De/(De+z/2095);
+    moons.push({X:x*W,Y:y*W,Z:z,r:Rs[i],L:norm(L[i]*R2D)});
+  }
+  return{dist:De,moons};
+}
 /*MATH-END*/
 
 /* ---------- localization ---------- */
@@ -290,7 +635,7 @@ try{const s=localStorage.getItem('skyclocks-lang');if(s==='zh'||s==='en')lang=s;
 const MON_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const I18N={
   zh:{
-    title:'三重天文钟',eyebrow:'天文钟',h1:'三重天文钟',paramAria:'时间与地点参数',
+    title:'四重天文钟',eyebrow:'天文钟',h1:'四重天文钟',paramAria:'时间与地点参数',
     city:'城市',lat:'纬度（°N）',lon:'经度（°E）',date:'日期',time:'时间',off:'UTC 偏移（小时）',speed:'走时速度',
     sp1:'实时 ×1',sp0:'暂停',sp60:'1 分钟/秒',sp3600:'1 小时/秒',sp86400:'1 天/秒',sp2629800:'1 个月/秒',
     bNow:'回到现在',bHm:'−1 小时',bHp:'+1 小时',bDm:'−1 天',bDp:'+1 天',bMm:'−1 个月',bMp:'+1 个月',
@@ -308,11 +653,18 @@ const I18N={
     monLabel:m=>`${m+1}月`,
     signFmt:(name,d,m)=>`${name}宫 ${d}°${m}′`,
     h2_2:'月相轨道钟',
-    cap2:'从北极上方俯视：地球在中心，太阳在正上方。针指向月亮，小月亮画的是从圆心的地球看到的样子，外环是八个月相。一圈是一个朔望月，29.53 天。',
+    cap2:'从南极上方俯视（月亮顺时针转）：地球在中心，太阳在正上方。针指向月亮，小月亮亮的一半朝外；外环是八个月相，高亮的图标是当前月相。一圈是一个朔望月，29.53 天。',
     aria2:'月相轨道钟：针指向外环月相，一圈 29.53 天',
     rd2_age:'月龄',rd2_illum:'受照比例',rd2_phase:'月相',rd2_elong:'月日黄经差',
     rd2_nNew:'下次新月',rd2_nFirst:'下次上弦',rd2_nFull:'下次满月',rd2_nLast:'下次下弦',
     ageFmt:(a,p)=>`${a} / ${p} 天`,
+    h2_4:'伽利略卫星钟',
+    cap4:'从木星北极上方俯视，木星在中心，地球在正下方。四根针各指一颗卫星，逆时针转，转一圈分别是 1.77、3.55、7.15 和 16.69 天；木卫一、二、三的周期比接近 4 : 2 : 1（拉普拉斯共振）。下方横条是地球上看到的样子，沿木星赤道展开，西在右、东在左，圆点在木星前面时画在盘面之上。轨道圈的间距为方便看图做了压缩。',
+    aria4:'伽利略卫星钟：木星在中心，四根针指向木卫一至木卫四',
+    aria4b:'地球上看到的木星和四颗伽利略卫星，西在右、东在左',
+    glEarth:'▼ 地球方向',glW:'西 →',glE:'← 东',
+    rd4_io:'木卫一 Io（1.77 天）',rd4_eu:'木卫二 Europa（3.55 天）',rd4_ga:'木卫三 Ganymede（7.15 天）',rd4_ca:'木卫四 Callisto（16.69 天）',rd4_gdia:'木星视直径',
+    galFmt:(X,Z)=>{const a=Math.abs(X),side=X>0?'西':'东',fb=Z<0?'前':'后';return `${side} ${a.toFixed(1)} Rj · ${fb}${a<1?(Z<0?'（凌木星）':'（被遮挡）'):''}`;},
     h2_3:'24 小时天空钟',
     cap3:'12 点在上，0 点在下。长针（金）指太阳，中针（空心）指月亮，短针（青）指上升点所在的宫。外环的十二宫随恒星时转动。最外缘带环的紫色标记是土星，虚线连到圆心。带条纹的褐色圆点是木星。',
     aria3:'24 小时天空钟：长针指太阳，中针指月亮，短针指上升星座，外缘标记为土星和木星',
@@ -321,11 +673,11 @@ const I18N={
     rd3_jup:'木星时（褐色标记）',rd3_jpos:'木星所在宫位',rd3_jalt:'木星高度',rd3_jd:'木星距地球',
     rd3_salt:'太阳高度',rd3_malt:'月亮高度',rd3_rs:'日出 / 日落（真太阳时）',
     polarNight:'极夜',polarDay:'极昼',
-    foot1:'算法：太阳取低精度黄经公式（约 0.01°），月亮取 Almanac 低精度级数（约 0.3°，未做视差修正），土星和木星取 JPL 的开普勒近似根数（各约 0.2°）。时角、高度、上升点由地方恒星时和经纬度算出。',
+    foot1:'算法：太阳取低精度黄经公式（约 0.01°），月亮取 Almanac 低精度级数（约 0.3°，未做视差修正），土星和木星取 JPL 的开普勒近似根数（各约 0.2°），伽利略卫星用 Meeus 的 E5 理论（卫星位置约 0.03 个木星半径，木星位置误差另计）。时角、高度、上升点由地方恒星时和经纬度算出。',
     foot2:'十二宫指回归黄道的十二个 30° 分区，与天空中的星座边界不同。月相周期取朔望月 29.53 天，恒星月为 27.32 天。'
   },
   en:{
-    title:'Three Sky Clocks',eyebrow:'Astronomical clocks',h1:'Three Sky Clocks',paramAria:'Time and place parameters',
+    title:'Four Sky Clocks',eyebrow:'Astronomical clocks',h1:'Four Sky Clocks',paramAria:'Time and place parameters',
     city:'City',lat:'Latitude (°N)',lon:'Longitude (°E)',date:'Date',time:'Time',off:'UTC offset (h)',speed:'Speed',
     sp1:'Real time ×1',sp0:'Paused',sp60:'1 min per sec',sp3600:'1 hour per sec',sp86400:'1 day per sec',sp2629800:'1 month per sec',
     bNow:'Now',bHm:'−1 hour',bHp:'+1 hour',bDm:'−1 day',bDp:'+1 day',bMm:'−1 month',bMp:'+1 month',
@@ -343,11 +695,18 @@ const I18N={
     monLabel:m=>MON_EN[m],
     signFmt:(name,d,m)=>`${name} ${d}°${m}′`,
     h2_2:'Lunar Orbit Clock',
-    cap2:'Seen from above the north pole: Earth at the centre, the Sun straight up. The hand points to the Moon, drawn as it looks from Earth at the centre, and the outer ring shows eight phases. One turn is one synodic month, 29.53 days.',
+    cap2:'Seen from above the south pole (the Moon runs clockwise): Earth at the centre, the Sun straight up. The hand points to the Moon, whose bright half faces outward; the outer ring shows eight phases and the highlighted icon is the current one. One turn is one synodic month, 29.53 days.',
     aria2:'Lunar orbit clock: the hand points to a phase on the outer ring; one turn is 29.53 days',
     rd2_age:'Moon age',rd2_illum:'Illuminated',rd2_phase:'Phase',rd2_elong:'Moon–Sun elongation',
     rd2_nNew:'Next new moon',rd2_nFirst:'Next first quarter',rd2_nFull:'Next full moon',rd2_nLast:'Next last quarter',
     ageFmt:(a,p)=>`${a} / ${p} days`,
+    h2_4:'Galilean Moons Clock',
+    cap4:'Seen from above Jupiter\'s north pole, with Jupiter at the centre and Earth straight down. Each hand points to one moon and turns counter-clockwise, once in 1.77, 3.55, 7.15 and 16.69 days; Io, Europa and Ganymede are locked near 4 : 2 : 1 (the Laplace resonance). The strip below is the view from Earth along Jupiter\'s equator, west on the right and east on the left; a moon in front of Jupiter is drawn over the disc. Orbit spacing is compressed to fit.',
+    aria4:'Galilean moons clock: Jupiter at the centre, four hands point to Io, Europa, Ganymede and Callisto',
+    aria4b:'Jupiter and the four Galilean moons as seen from Earth, west on the right and east on the left',
+    glEarth:'▼ toward Earth',glW:'W →',glE:'← E',
+    rd4_io:'Io (1.77 d)',rd4_eu:'Europa (3.55 d)',rd4_ga:'Ganymede (7.15 d)',rd4_ca:'Callisto (16.69 d)',rd4_gdia:'Jupiter angular size',
+    galFmt:(X,Z)=>{const a=Math.abs(X),side=X>0?'W':'E',fb=Z<0?'in front':'behind';return `${side} ${a.toFixed(1)} Rj · ${fb}${a<1?(Z<0?' (transit)':' (occulted)'):''}`;},
     h2_3:'24-Hour Sky Clock',
     cap3:'Noon is at the top and midnight at the bottom. The long gold hand is the Sun, the hollow-tipped middle hand is the Moon, and the short teal hand points to the sign now rising. The outer zodiac ring turns with sidereal time. The violet ringed marker on the outer rim is Saturn, joined to the centre by a dashed line. The striped clay-brown dot is Jupiter.',
     aria3:'24-hour sky clock: the long hand is the Sun, the middle hand the Moon, the short hand the rising sign, and the rim markers are Saturn and Jupiter',
@@ -356,7 +715,7 @@ const I18N={
     rd3_jup:'Jupiter time (clay-brown marker)',rd3_jpos:'Jupiter sign',rd3_jalt:'Jupiter altitude',rd3_jd:'Jupiter distance',
     rd3_salt:'Sun altitude',rd3_malt:'Moon altitude',rd3_rs:'Sunrise / sunset (solar time)',
     polarNight:'Polar night',polarDay:'Midnight sun',
-    foot1:'Algorithms: the Sun uses a low-precision longitude formula (about 0.01°); the Moon uses the Astronomical Almanac low-precision series (about 0.3°, no parallax correction); Saturn and Jupiter use the JPL approximate Keplerian elements (about 0.2° each). Hour angles, altitudes and the Ascendant come from local sidereal time and your latitude and longitude.',
+    foot1:'Algorithms: the Sun uses a low-precision longitude formula (about 0.01°); the Moon uses the Astronomical Almanac low-precision series (about 0.3°, no parallax correction); Saturn and Jupiter use the JPL approximate Keplerian elements (about 0.2° each); the Galilean moons use the E5 theory of Meeus (about 0.03 Jupiter radius). Hour angles, altitudes and the Ascendant come from local sidereal time and your latitude and longitude.',
     foot2:'The twelve signs are the twelve 30° divisions of the tropical zodiac, not the constellation boundaries seen in the sky. The lunar period is the synodic month, 29.53 days; the sidereal month is 27.32 days.'
   }
 };
@@ -546,6 +905,23 @@ function buildSky(){
   glyphEls=[];nameEls=[];
   for(let i=0;i<12;i++){glyphEls.push($('skg'+i));nameEls.push($('skn'+i));}
 }
+/* ---------- clock 4: Galilean moons ---------- */
+const GRP=[62,104,150,200],GCOL=['--io','--eu','--ga','--ca'],GK=['io','eu','ga','ca'],GSC=9;
+function buildGal(){
+  let s='';
+  for(let a=0;a<360;a+=30)s+=line(a%90?218:214,226,a,a%90?'tk':'tk2');
+  GRP.forEach((r,i)=>{const p=pt(r,-38);s+=`<circle r="${r}" fill="none" stroke="var(${GCOL[i]})" stroke-opacity=".5" stroke-dasharray="2 4"/><text class="rn" x="${f2(p[0])}" y="${f2(p[1])}" style="fill:var(${GCOL[i]})">${['I','II','III','IV'][i]}</text>`;});
+  s+=`<circle r="24" fill="var(--jupiter)"/><path d="M-23,-8H23M-21.5,9H21.5" stroke="var(--panel)" stroke-width="2" opacity=".6"/><circle r="24" fill="none" stroke="var(--ink2)"/>`;
+  s+=`<path d="M0,238L-6,248L6,248Z" fill="var(--earth)"/><text class="lab" x="0" y="259" data-i18n="glEarth"></text>`;
+  $('glStatic').innerHTML=s;
+  let g='<line x1="-244" y1="0" x2="244" y2="0" stroke="var(--line)"/>';
+  for(let k=-20;k<=20;k+=10){const x=k*GSC;g+=`<line class="tk" x1="${x}" y1="-4" x2="${x}" y2="4"/>`+(k?`<text class="lab" x="${x}" y="19">${Math.abs(k)}</text>`:'');}
+  g+=`<text class="lab" x="-236" y="-18" data-i18n="glE"></text><text class="lab" x="236" y="-18" data-i18n="glW"></text>`;
+  $('gsStatic').innerHTML=g;
+}
+const rd4=mkRd('rd4',['io','eu','ga','ca','gdia']);
+GK.forEach((k,i)=>{const dt=$('rd4-'+k).previousElementSibling;if(dt&&dt.style&&dt.style.setProperty)dt.style.setProperty('--c',`var(${GCOL[i]})`);});
+const glH=[0,1,2,3].map(i=>$('glH'+i)),gsB=[0,1,2,3].map(i=>$('gsB'+i)),gsF=[0,1,2,3].map(i=>$('gsF'+i));
 const rd3=mkRd('rd3',['solar','lunar','asc','mc','lst','salt','malt','rs','sat','satpos','satalt','satd','jup','jpos','jalt','jd']);
 
 /* ---------- render ---------- */
@@ -590,7 +966,7 @@ function render(now){
   /* clock 2 */
   const D=norm(mo.lon-sun.lon),phs=D/360;
   setA($('mnHand'),'transform',`rotate(${f2(D)})`);
-  const bp=pt(95,D);setA($('mnBead'),'transform',`translate(${f2(bp[0])},${f2(bp[1])})`);setA($('mnBeadLit'),'d',moonPath(13,phs));
+  const bp=pt(95,D);setA($('mnBead'),'transform',`translate(${f2(bp[0])},${f2(bp[1])}) rotate(${f2(D)})`);
   const idx=Math.floor(((D+22.5)%360)/45);
   for(let i=0;i<8;i++)setA($('mph'+i),'opacity',i===idx?'1':'0');
   setA($('mnBig'),'d',moonPath(26,phs));
@@ -639,6 +1015,17 @@ function render(now){
   const jEq=eclToEq(jup.lon,jup.lat,eps),Hj=norm(LST-jEq.ra);
   setA($('hJup'),'transform',`rotate(${f2(Hj)})`);const jq=pt(250,Hj);setA($('jupIcon'),'transform',`translate(${f2(jq[0])},${f2(jq[1])})`);
   setT(rd3.jup,hms(Hj/15+12));setT(rd3.jpos,t('satFmt',signStr(jup.lon),dJ<0));setT(rd3.jalt,altOf(jEq.dec,Hj,st.lat).toFixed(1)+'°');setT(rd3.jd,jup.dist.toFixed(2)+' AU');
+
+  /* clock 4 */
+  const gal=galilean(JD);
+  gal.moons.forEach((m,i)=>{
+    setA(glH[i],'transform',`rotate(${f2(Math.atan2(m.X,m.Z)*R2D)})`);
+    const tr=`translate(${f2(m.X*GSC)},${f2(-m.Y*GSC)})`,fr=m.Z<0;
+    setA(gsB[i],'transform',tr);setA(gsF[i],'transform',tr);
+    setA(gsB[i],'display',fr?'none':'inline');setA(gsF[i],'display',fr?'inline':'none');
+    setT(rd4[GK[i]],t('galFmt',m.X,m.Z));
+  });
+  setT(rd4.gdia,(197.15/gal.dist).toFixed(1)+'″');
 
   syncInputs(off);
 }
@@ -722,7 +1109,7 @@ $('bM+').addEventListener('click',()=>bumpMonth(1));
 $('exag').addEventListener('input',()=>{st.exag=+$('exag').value;$('exagv').textContent='×'+st.exag;});
 
 /* ---------- start ---------- */
-buildMoon();buildSky();putLatLon();applyLang();
+buildMoon();buildSky();buildGal();putLatLon();applyLang();
 let last=performance.now();
 function frame(now){
   const dt=now-last;last=now;

@@ -31,6 +31,8 @@ for(const L of ['zh','en']){
   console.log('---',L);
   for(const k of ['rd1-date','rd1-doy','rd1-sign','rd1-dev','rd2-age','rd2-phase','rd2-nFull','rd3-asc','rd3-mc','rd3-rs']) console.log(k,'=',out(k));
 }
+for(const k of ['rd4-io','rd4-eu','rd4-ga','rd4-ca','rd4-gdia'])console.log(k,'=',out(k));
+if(!/Rj/.test(out('rd4-io')))throw new Error('moon readout missing');
 // polar + custom lat checks
 ctx.__st.lat=78;ctx.__st.utc=Date.UTC(2026,5,21,12,0,0);ctx.__render(5000);console.log('polar',out('rd3-rs'));
 ctx.__st.utc=Date.UTC(2026,11,21,12,0,0);ctx.__render(9000);console.log('polar winter',out('rd3-rs'));
@@ -55,6 +57,7 @@ for(const L of ['zh','en']){
 {
   langBtns.find(b=>b.dataset.lang==='en').click();
   ctx.__st.utc=Date.UTC(2026,10,14,6,0,0);ctx.__render(90000);
-  const d=cache['mnBeadLit']._attrs.d;
-  console.log('bead path set:',/^M0,-13A13,13/.test(d)?'ok':'FAIL',d);
+  const tr=cache['mnBead']._attrs.transform,hand=cache['mnHand']._attrs.transform;
+  const rb=+tr.match(/rotate\((-?[\d.]+)\)/)[1],rh=+hand.match(/rotate\((-?[\d.]+)\)/)[1];
+  console.log('bead rotate matches hand:',Math.abs(rb-rh)<0.01?'ok':'FAIL',rb,rh);
 }

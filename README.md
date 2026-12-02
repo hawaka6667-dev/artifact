@@ -8,7 +8,7 @@ One folder per artifact, named `<slug>-v<version>`. Each folder holds the page a
 
 | Folder | Artifact | Version | File size |
 | --- | --- | --- | --- |
-| `sky-clocks-v12/` | 四重天文钟: eccentric, lunar, 24-hour sky and Galilean moons clocks; Jupiter (岁星) and Saturn markers, Io/Europa/Ganymede/Callisto from Meeus E5 theory with an Earth-view strip; Earth and Moon both sun-lit on the lunar clock | 12 | 67.0 KB |
+| `sky-clocks-v13/` | 四重天文钟: eccentric, lunar, 24-hour sky and Galilean moons clocks; Jupiter (岁星) and Saturn markers, Io/Europa/Ganymede/Callisto from Meeus E5 theory with an Earth-view strip; Earth and Moon both sun-lit on the lunar clock | 13 | 67.1 KB |
 | `maze-lab-v1794460546-92df/` | Maze Lab: 10 generators, 9 solvers, structure metrics | version id `1794460546-92df` | 63.4 KB |
 | `star-globe-v1.12.0/` | 星图球 Star Globe: 3D celestial globe with IAU constellation boundaries (jigsaw), constellation art, etymology and history for all 102 stars and 88 constellations, ecliptic and lunar orbit, bilingual lookup | 1.12.0 | 552.5 KB |
 | `globe-painter-v3/` | 上色地球仪 Globe Painter: rotatable, see-through world globe; paint any country with adjustable opacity | 3 | 18.1 KB |

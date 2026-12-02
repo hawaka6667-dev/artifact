@@ -213,16 +213,15 @@ footer p{margin:0}
       <p class="cap" data-i18n="cap4"></p>
       <svg viewBox="-262 -262 524 524" role="img" data-i18n-aria="aria4">
         <g id="glStatic"></g>
-        <g id="glH0"><line x1="0" y1="-14" x2="0" y2="-62" stroke="var(--io)" stroke-width="1.8"/><circle cy="-62" r="5" fill="var(--io)" stroke="var(--panel)" stroke-width="1.5"/></g>
-        <g id="glH1"><line x1="0" y1="-14" x2="0" y2="-104" stroke="var(--eu)" stroke-width="1.8"/><circle cy="-104" r="5" fill="var(--eu)" stroke="var(--panel)" stroke-width="1.5"/></g>
-        <g id="glH2"><line x1="0" y1="-14" x2="0" y2="-150" stroke="var(--ga)" stroke-width="1.8"/><circle cy="-150" r="6.5" fill="var(--ga)" stroke="var(--panel)" stroke-width="1.5"/></g>
-        <g id="glH3"><line x1="0" y1="-14" x2="0" y2="-196" stroke="var(--ca)" stroke-width="1.8"/><circle cy="-196" r="6.5" fill="var(--ca)" stroke="var(--panel)" stroke-width="1.5"/></g>
-        <circle r="5" fill="var(--ink)" stroke="var(--panel)" stroke-width="2"/>
-      </svg>
+        <g id="glH0"><line id="glL0" x1="0" y1="-9" x2="0" y2="-50" stroke="var(--io)" stroke-width="1.8"/><circle id="glC0" cy="-50" r="5" fill="var(--io)" stroke="var(--panel)" stroke-width="1.5"/></g>
+        <g id="glH1"><line id="glL1" x1="0" y1="-9" x2="0" y2="-50" stroke="var(--eu)" stroke-width="1.8"/><circle id="glC1" cy="-50" r="5" fill="var(--eu)" stroke="var(--panel)" stroke-width="1.5"/></g>
+        <g id="glH2"><line id="glL2" x1="0" y1="-9" x2="0" y2="-50" stroke="var(--ga)" stroke-width="1.8"/><circle id="glC2" cy="-50" r="6.5" fill="var(--ga)" stroke="var(--panel)" stroke-width="1.5"/></g>
+        <g id="glH3"><line id="glL3" x1="0" y1="-9" x2="0" y2="-50" stroke="var(--ca)" stroke-width="1.8"/><circle id="glC3" cy="-50" r="6.5" fill="var(--ca)" stroke="var(--panel)" stroke-width="1.5"/></g>
+        </svg>
       <svg viewBox="-262 -40 524 80" role="img" data-i18n-aria="aria4b">
         <g id="gsStatic"></g>
         <g id="gsB0"><circle r="5" fill="var(--io)"/></g><g id="gsB1"><circle r="5" fill="var(--eu)"/></g><g id="gsB2"><circle r="6" fill="var(--ga)"/></g><g id="gsB3"><circle r="6" fill="var(--ca)"/></g>
-        <g id="gsJ"><circle r="9" fill="var(--jupiter)"/><path d="M-8.7,-3.2H8.7M-8.2,3.6H8.2" stroke="var(--panel)" stroke-width="1.2" opacity=".7"/></g>
+        <g id="gsJ"><circle r="7.6" fill="var(--jupiter)"/><path d="M-7.3,-2.7H7.3M-6.9,3H6.9" stroke="var(--panel)" stroke-width="1" opacity=".7"/></g>
         <g id="gsF0"><circle r="5" fill="var(--io)" stroke="var(--panel)" stroke-width="1.2"/></g><g id="gsF1"><circle r="5" fill="var(--eu)" stroke="var(--panel)" stroke-width="1.2"/></g><g id="gsF2"><circle r="6" fill="var(--ga)" stroke="var(--panel)" stroke-width="1.2"/></g><g id="gsF3"><circle r="6" fill="var(--ca)" stroke="var(--panel)" stroke-width="1.2"/></g>
       </svg>
       <dl class="rd" id="rd4"></dl>
@@ -661,7 +660,7 @@ const I18N={
     rd2_nNew:'下次新月',rd2_nFirst:'下次上弦',rd2_nFull:'下次满月',rd2_nLast:'下次下弦',
     ageFmt:(a,p)=>`${a} / ${p} 天`,
     h2_4:'伽利略卫星钟',
-    cap4:'从木星北极上方俯视，木星在中心，地球在正下方；外圈刻度是轨道经度，0° 是下合（卫星在地球和木星之间）。四根针各指一颗卫星，逆时针转，转一圈分别是 1.77、3.55、7.15 和 16.69 天；木卫一、二、三的周期比接近 4 : 2 : 1（拉普拉斯共振）。下方横条是地球上看到的样子，沿木星赤道展开，西在右、东在左，圆点在木星前面时画在盘面之上。轨道圈的间距为方便看图做了压缩。',
+    cap4:'从木星北极上方俯视，木星在中心，地球在正下方；外圈刻度是轨道经度，0° 是下合（卫星在地球和木星之间）。四根针各指一颗卫星，逆时针转，转一圈分别是 1.77、3.55、7.15 和 16.69 天；木卫一、二、三的周期比接近 4 : 2 : 1（拉普拉斯共振）。下方横条是地球上看到的样子，沿木星赤道展开，西在右、东在左，圆点在木星前面时画在盘面之上。两个图同一比例（每 Rj 同样长），圆点在竖直方向对齐。',
     aria4:'伽利略卫星钟：木星在中心，四根针指向木卫一至木卫四',
     aria4b:'地球上看到的木星和四颗伽利略卫星，西在右、东在左',
     glEarth:'▼ 地球方向 · 0°',glFar:'▲ 木星后方 · 180°',glW:'西 →',glE:'← 东',
@@ -703,7 +702,7 @@ const I18N={
     rd2_nNew:'Next new moon',rd2_nFirst:'Next first quarter',rd2_nFull:'Next full moon',rd2_nLast:'Next last quarter',
     ageFmt:(a,p)=>`${a} / ${p} days`,
     h2_4:'Galilean Moons Clock',
-    cap4:'Seen from above Jupiter\'s north pole, with Jupiter at the centre and Earth straight down; the outer scale is orbital longitude, 0° at inferior conjunction (the moon between Earth and Jupiter). Each hand points to one moon and turns counter-clockwise, once in 1.77, 3.55, 7.15 and 16.69 days; Io, Europa and Ganymede are locked near 4 : 2 : 1 (the Laplace resonance). The strip below is the view from Earth along Jupiter\'s equator, west on the right and east on the left; a moon in front of Jupiter is drawn over the disc. Orbit spacing is compressed to fit.',
+    cap4:'Seen from above Jupiter\'s north pole, with Jupiter at the centre and Earth straight down; the outer scale is orbital longitude, 0° at inferior conjunction (the moon between Earth and Jupiter). Each hand points to one moon and turns counter-clockwise, once in 1.77, 3.55, 7.15 and 16.69 days; Io, Europa and Ganymede are locked near 4 : 2 : 1 (the Laplace resonance). The strip below is the view from Earth along Jupiter\'s equator, west on the right and east on the left; a moon in front of Jupiter is drawn over the disc. Both views share one scale, so a moon sits at the same horizontal position in each.',
     aria4:'Galilean moons clock: Jupiter at the centre, four hands point to Io, Europa, Ganymede and Callisto',
     aria4b:'Jupiter and the four Galilean moons as seen from Earth, west on the right and east on the left',
     glEarth:'▼ toward Earth · 0°',glFar:'▲ behind Jupiter · 180°',glW:'W →',glE:'← E',
@@ -908,14 +907,14 @@ function buildSky(){
   for(let i=0;i<12;i++){glyphEls.push($('skg'+i));nameEls.push($('skn'+i));}
 }
 /* ---------- clock 4: Galilean moons ---------- */
-const GRP=[62,104,150,200],GPER=['1.77d','3.55d','7.15d','16.69d'],GCOL=['--io','--eu','--ga','--ca'],GK=['io','eu','ga','ca'],GSC=9;
+const GSC=200/26.36273,GRP=[5.90569,9.39657,14.98832,26.36273].map(r=>r*GSC),GPER=['1.77d','3.55d','7.15d','16.69d'],GCOL=['--io','--eu','--ga','--ca'],GK=['io','eu','ga','ca'];
 function buildGal(){
   let s='';
   for(let a=0;a<360;a+=5){const th=a,sc=th%30===0?'tk2':(th%10===0?'tk':'tk');s+=line(th%30===0?212:(th%10===0?216:219),224,180-th,sc);}
   s+=`<circle r="224" class="rg"/><circle r="212" class="rg"/>`;
   for(let th=30;th<360;th+=30){if(th===180)continue;const p=pt(240,180-th);s+=`<text class="num" x="${f2(p[0])}" y="${f2(p[1])}">${th}°</text>`;}
   GRP.forEach((r,i)=>{const p=pt(r,-34);s+=`<circle r="${r}" fill="none" stroke="var(${GCOL[i]})" stroke-opacity=".6" stroke-width="1" stroke-dasharray="2 3"/><text class="rn" x="${f2(p[0])}" y="${f2(p[1])}" style="fill:var(${GCOL[i]})">${['I','II','III','IV'][i]} · ${GPER[i]}</text>`;});
-  s+=`<circle r="26" fill="var(--jupiter)" fill-opacity=".9"/><circle r="17" fill="none" stroke="var(--panel)" stroke-width=".9" opacity=".6"/><circle r="9" fill="none" stroke="var(--panel)" stroke-width=".9" opacity=".6"/><circle r="26" fill="none" stroke="var(--ink2)"/>`;
+  s+=`<circle r="${f2(GSC)}" fill="var(--jupiter)"/><circle r="${f2(GSC*.62)}" fill="none" stroke="var(--panel)" stroke-width=".8" opacity=".6"/><circle r="${f2(GSC*.3)}" fill="none" stroke="var(--panel)" stroke-width=".8" opacity=".6"/>`;
   s+=`<text class="lab" x="0" y="257" data-i18n="glEarth"></text><text class="lab" x="0" y="-247" data-i18n="glFar"></text>`;
   $('glStatic').innerHTML=s;
   let g='<line x1="-244" y1="0" x2="244" y2="0" stroke="var(--line)"/>';
@@ -1023,7 +1022,9 @@ function render(now){
   /* clock 4 */
   const gal=galilean(JD);
   gal.moons.forEach((m,i)=>{
+    const rho=Math.hypot(m.X,m.Z)*GSC;
     setA(glH[i],'transform',`rotate(${f2(Math.atan2(m.X,m.Z)*R2D)})`);
+    setA($('glL'+i),'y2',f2(-rho));setA($('glC'+i),'cy',f2(-rho));
     const tr=`translate(${f2(m.X*GSC)},${f2(-m.Y*GSC)})`,fr=m.Z<0;
     setA(gsB[i],'transform',tr);setA(gsF[i],'transform',tr);
     setA(gsB[i],'display',fr?'none':'inline');setA(gsF[i],'display',fr?'inline':'none');

@@ -57,7 +57,6 @@ for(const L of ['zh','en']){
 {
   langBtns.find(b=>b.dataset.lang==='en').click();
   ctx.__st.utc=Date.UTC(2026,10,14,6,0,0);ctx.__render(90000);
-  const tr=cache['mnBead']._attrs.transform,hand=cache['mnHand']._attrs.transform;
-  const rb=+tr.match(/rotate\((-?[\d.]+)\)/)[1],rh=+hand.match(/rotate\((-?[\d.]+)\)/)[1];
-  console.log('bead rotate matches hand:',Math.abs(rb-rh)<0.01?'ok':'FAIL',rb,rh);
+  const tr=cache['mnBead']._attrs.transform;
+  console.log('bead stays sun-facing (no rotate):',/rotate/.test(tr)?'FAIL':'ok',tr);
 }

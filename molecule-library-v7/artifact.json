@@ -1,7 +1,0 @@
-{
-  "title": "分子知识库 Molecule Library",
-  "slug": "molecule-library",
-  "version": 7,
-  "note": "Self-contained 3D molecule library: 128 entries incl. stable isotopes (δ13C, δ15N); library-first layout with a reader that has search and random jump; Bridge-style size slider, quality monitor page, glass/flat styles, bilingual trivia.",
-  "url": "https://claude.ai/artifact/C4sVgi61AypjiTTnAM8FA4"
-}

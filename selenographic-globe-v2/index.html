@@ -106,6 +106,11 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .flist button:hover,.flist button[aria-current="true"]{background:var(--soft);color:var(--accent)}
 .flist button small{font:400 11px var(--mono);color:var(--muted);margin-left:6px}
 
+.rl{display:flex;flex-direction:column;gap:4px;font:400 12px/1.4 var(--mono);color:var(--muted)}
+.eclbox{display:flex;flex-direction:column;gap:12px}
+input:disabled,.btn:disabled{opacity:.4;cursor:not-allowed}
+.chk input:disabled+span{opacity:.5}
+
 /* sections */
 section{display:flex;flex-direction:column;gap:16px}
 .sechead{display:flex;flex-direction:column;gap:6px;border-top:2px solid var(--fg);padding-top:12px}
@@ -193,6 +198,18 @@ section{display:flex;flex-direction:column;gap:16px}
         <label class="chk"><input type="checkbox" id="lFull"><span data-i18n="lFull">全亮（忽略月相）</span></label>
       </div>
       <div class="grp">
+        <h3 data-i18n="eclH">月食</h3>
+        <label class="chk"><input type="checkbox" id="lEcl"><span data-i18n="eclOn">开启月食模拟</span></label>
+        <div class="eclbox" id="eclBox" hidden>
+          <label class="rl"><span data-i18n="eclT">进程</span><input type="range" id="eT" min="0" max="1" step="0.001" value="0.5"></label>
+          <label class="rl"><span data-i18n="eclB">影轴偏移（月球半径）</span><input type="range" id="eB" min="-3.5" max="3.5" step="0.05" value="0.3"></label>
+          <label class="rl"><span data-i18n="eclL">大气（Danjon L）</span><input type="range" id="eL" min="0" max="4" step="0.1" value="2"></label>
+          <div class="rd" id="eclRd"></div>
+          <div class="row"><button type="button" class="btn" id="eplay" aria-pressed="false" data-i18n="play">播放</button></div>
+          <p class="rd" data-i18n="eclHint"></p>
+        </div>
+      </div>
+      <div class="grp">
         <h3 data-i18n="layersH">图层</h3>
         <label class="chk"><input type="checkbox" id="lGrid" checked><span data-i18n="lGrid">经纬网（30°）</span></label>
         <label class="chk"><input type="checkbox" id="lOct"><span data-i18n="lOct">Riccioli 八分区</span></label>
@@ -200,6 +217,7 @@ section{display:flex;flex-direction:column;gap:16px}
         <label class="chk"><input type="checkbox" id="lCrater" checked><span data-i18n="lCrater">环形山与盆地</span></label>
         <label class="chk"><input type="checkbox" id="lMtn" checked><span data-i18n="lMtn">山脉</span></label>
         <label class="chk"><input type="checkbox" id="lLand" checked><span data-i18n="lLand">着陆点</span></label>
+        <label class="chk"><input type="checkbox" id="lTint" checked><span data-i18n="lTint">照片色调（取自你的满月截图）</span></label>
         <label class="chk"><input type="checkbox" id="lRelief" checked><span data-i18n="lRelief">起伏明暗（由图像推算）</span></label>
       </div>
       <div class="grp">
@@ -262,6 +280,7 @@ section{display:flex;flex-direction:column;gap:16px}
 "use strict";
 var $=function(id){return document.getElementById(id)};
 var D2R=Math.PI/180, SYN=29.53;
+var EU=2.65, EP=4.71, ESPD=1.97; // Earth's umbra / penumbra radius at the Moon, in Moon radii; shadow speed in Moon radii per hour
 
 /* ---------- language-neutral data ---------- */
 // t: mare | basin | crater | mountain | landing ; d: km (diameter, or length for mountains)
@@ -302,6 +321,9 @@ var FEATURES=[
  {id:'posidonius',t:'crater',la:'Posidonius',lat:31.8,lon:29.9,d:95},
  {id:'tsiolkovskiy',t:'crater',la:'Tsiolkovskiy',lat:-20.4,lon:129.1,d:185},
  {id:'vonkarman',t:'crater',la:'Von Kármán',lat:-44.8,lon:175.9,d:186},
+ {id:'eratosthenes',t:'crater',la:'Eratosthenes',lat:14.47,lon:-11.32,d:59},
+ {id:'anaxagoras',t:'crater',la:'Anaxagoras',lat:73.48,lon:-10.17,d:52},
+ {id:'shackleton',t:'crater',la:'Shackleton',lat:-89.67,lon:129.78,d:21},
  {id:'apenninus',t:'mountain',la:'Montes Apenninus',lat:18.9,lon:-3.7,d:600},
  {id:'caucasus',t:'mountain',la:'Montes Caucasus',lat:38.4,lon:10.6,d:520},
  {id:'a11',t:'landing',la:'Apollo 11',lat:0.67,lon:23.47},
@@ -331,7 +353,10 @@ zh:{
  hint:'拖动旋转 · 滚轮缩放 · 方向键微调',
  viewH:'视角',vEarth:'地球视角',vNear:'正面',vFar:'背面',vN:'北极',vS:'南极',
  phaseH:'月相',ageLabel:'月龄',play:'播放',pause:'暂停',lFull:'全亮（忽略月相）',
- layersH:'图层',lGrid:'经纬网（30°）',lOct:'Riccioli 八分区',lMare:'月海',lCrater:'环形山与盆地',lMtn:'山脉',lLand:'着陆点',lRelief:'起伏明暗（由图像推算）',
+ layersH:'图层',lGrid:'经纬网（30°）',lOct:'Riccioli 八分区',lMare:'月海',lCrater:'环形山与盆地',lMtn:'山脉',lLand:'着陆点',lRelief:'起伏明暗（由图像推算）',lTint:'照片色调（取自你的满月截图）',
+ eclH:'月食',eclOn:'开启月食模拟',eclT:'进程（半影初亏 → 复圆）',eclB:'影轴偏移（月球半径）',eclL:'大气（Danjon L）',
+ eclHint:'开启后月相固定为满月。月球从天球东侧（画面左侧）进入地球的阴影；L 越大，大气折射进本影的光越多，月面越亮。',
+ eclPh:['影外','进入半影','半影食','月偏食','月全食'],eclAt:'初亏后 {a}',
  featH:'地名',
  gMare:'月海',gBasin:'盆地',gCrater:'环形山',gMountain:'山脉',gLanding:'着陆点',
  tMare:'月海',tBasin:'撞击盆地',tCrater:'环形山',tMountain:'山脉',tLanding:'着陆点',
@@ -367,8 +392,9 @@ zh:{
  s4h:'来源与说明',
  srcMain:'文字与数据：Wikipedia, “Selenography”（含 LOLA 半径、高程差、月壳厚度、命名史与测绘史）。',
  srcLola:'LOLA 数字高程模型：USGS Astropedia, Moon LRO LOLA Elevation Model 118m v1。',
- srcTex:'表面贴图：three.js 示例仓库 moon_1024.jpg，分辨率 1024×512，赤道处约 10 km 每像素，只含反照率。球面的起伏明暗由图像亮度推算，并不是 LOLA 地形。',
+ srcTex:'表面贴图：three.js 示例仓库 moon_1024.jpg，分辨率 1024×512，赤道处约 10 km 每像素，只含反照率。球面的起伏明暗由图像亮度推算，并不是 LOLA 地形。两极附近的贴图被等距柱状投影拉伸，那里的起伏明暗已淡出。',
  srcFeat:'地名的坐标与直径取自常见的 IAU/USGS 地名表并作了取整，约有零点几度的误差，不在 Wikipedia 该条目内。月相与天平动为示意模型：月龄决定日下点经度，天平动振幅取约 7.9°（经度）与 6.7°（纬度）。',
+ srcColor:'色调与月食：满月的颜色来自你的截图。按亮度把贴图与照片逐级匹配，得到一张 256 级色表，所以贴图的灰度被染成照片里的黄色；这种偏黄与月亮高度和相机白平衡有关，月面本身接近灰褐色。月食按几何计算：月球距离处地球本影半径约 2.65 个月球半径、半影约 4.71 个，月球相对阴影约每小时走 2 个月球半径；本影内的铜红色和边缘的青绿色是示意，亮度由 Danjon L 控制。',
  srcImg:'点击标签或列表里的名字，可飞到该处。'
 },
 en:{
@@ -378,7 +404,10 @@ en:{
  hint:'Drag to rotate · scroll to zoom · arrow keys nudge',
  viewH:'View',vEarth:'Earth view',vNear:'Near side',vFar:'Far side',vN:'North pole',vS:'South pole',
  phaseH:'Phase',ageLabel:'Lunar age',play:'Play',pause:'Pause',lFull:'Full illumination',
- layersH:'Layers',lGrid:'Graticule (30°)',lOct:'Riccioli octants',lMare:'Maria',lCrater:'Craters & basins',lMtn:'Mountains',lLand:'Landing sites',lRelief:'Relief shading (image-derived)',
+ layersH:'Layers',lGrid:'Graticule (30°)',lOct:'Riccioli octants',lMare:'Maria',lCrater:'Craters & basins',lMtn:'Mountains',lLand:'Landing sites',lRelief:'Relief shading (image-derived)',lTint:'Photo colour (from your full-moon screenshot)',
+ eclH:'Lunar eclipse',eclOn:'Eclipse mode',eclT:'Progress (first to last penumbral contact)',eclB:'Shadow offset (Moon radii)',eclL:'Atmosphere (Danjon L)',
+ eclHint:'Phase is fixed at full moon. The Moon enters Earth’s shadow from its celestial-east limb (the left side of the disc). A higher L means more refracted light reaches the umbra and the Moon is brighter.',
+ eclPh:['Outside the shadow','Entering the penumbra','Penumbral','Partial (umbral)','Total'],eclAt:'{a} after first contact',
  featH:'Features',
  gMare:'Maria',gBasin:'Basins',gCrater:'Craters',gMountain:'Mountain ranges',gLanding:'Landing sites',
  tMare:'Mare',tBasin:'Impact basin',tCrater:'Crater',tMountain:'Mountain range',tLanding:'Landing site',
@@ -414,8 +443,9 @@ en:{
  s4h:'Sources and notes',
  srcMain:'Text and figures: Wikipedia, “Selenography” (LOLA radius, elevation offset, crust thickness, naming and mapping history).',
  srcLola:'LOLA elevation model: USGS Astropedia, Moon LRO LOLA Elevation Model 118m v1.',
- srcTex:'Surface texture: moon_1024.jpg from the three.js examples repository, 1024×512, about 10 km per pixel at the equator, albedo only. The relief shading is derived from image brightness and is not LOLA topography.',
+ srcTex:'Surface texture: moon_1024.jpg from the three.js examples repository, 1024×512, about 10 km per pixel at the equator, albedo only. The relief shading is derived from image brightness and is not LOLA topography. Near the poles the equirectangular texture is stretched, so the relief shading fades out there.',
  srcFeat:'Feature coordinates and sizes are rounded values from the usual IAU/USGS gazetteer, good to a few tenths of a degree, and are not part of the Wikipedia article. Phase and libration are illustrative: lunar age sets the subsolar longitude, and libration amplitudes are about 7.9° (longitude) and 6.7° (latitude).',
+ srcColor:'Colour and eclipse: the full-moon colour comes from your screenshot. Texture tones are matched to the photo level by level into a 256-entry colour table, so the grey texture takes on the photo’s yellow. That cast depends on the Moon’s altitude and the camera’s white balance; the surface itself is a grey-brown. The eclipse is geometric: at the Moon’s distance Earth’s umbra has a radius of about 2.65 Moon radii and the penumbra about 4.71, and the Moon crosses the shadow at about 2 Moon radii per hour. The copper red inside the umbra and the turquoise fringe at its edge are illustrative, with brightness set by Danjon L.',
  srcImg:'Click a label or a list entry to fly to it.'
 }};
 
@@ -457,6 +487,9 @@ zh:{
  posidonius:{n:'波西多尼'},
  tsiolkovskiy:{n:'齐奥尔科夫斯基',note:'背面。背面地貌被拍到后，许多以苏联科学家命名。'},
  vonkarman:{n:'冯·卡门',note:'嫦娥四号 2019 年 1 月着陆于其内部。'},
+ eratosthenes:{n:'埃拉托色尼',note:'位于雨海与暑湾（Sinus Aestuum）的交界，是亚平宁山脉的西端。哥白尼的辐射纹盖在它上面，说明它更老。月球地质年代的“埃拉托色尼纪”以它命名，它本身约 32 亿年前形成。'},
+ anaxagoras:{n:'阿那克萨哥拉',note:'靠近北极，叠在较老的 Goldschmidt 环形山上。辐射纹未被风化，延伸超过 900 km，南面可达柏拉图，属哥白尼纪。内部明亮，近满月时很显眼。'},
+ shackleton:{n:'沙克尔顿',note:'位于南极，深约 4.2 km。坑底永久处于阴影中，约 88–90 K，可能封存水冰；边缘一个月里约有 80–90% 的时间有日照。1994 年 IAU 以南极探险家 Ernest Shackleton 命名。'},
  apenninus:{n:'亚平宁山脉'},
  caucasus:{n:'高加索山脉'},
  a11:{n:'阿波罗 11 号',note:'1969 年 7 月，静海。'},
@@ -504,6 +537,9 @@ en:{
  posidonius:{},
  tsiolkovskiy:{note:'Far side. After the far side was photographed, many features were named for Soviet scientists.'},
  vonkarman:{note:'Chang’e 4 landed inside it in January 2019.'},
+ eratosthenes:{note:'On the boundary of Mare Imbrium and Sinus Aestuum, at the western end of the Montes Apenninus. Rays from Copernicus overlie it, so it is the older of the two. The Eratosthenian period of the lunar timescale is named for it; the crater itself formed about 3.2 billion years ago.'},
+ anaxagoras:{note:'Near the north pole, lying across the older crater Goldschmidt. Its rays are unweathered and reach over 900 km, as far as Plato, which makes it Copernican in age. Its bright interior stands out near full moon.'},
+ shackleton:{note:'At the south pole, 4.2 km deep. The floor is permanently shadowed (about 88–90 K) and may trap water ice, while the rim is sunlit 80–90% of the time. The IAU named it in 1994 for the Antarctic explorer Ernest Shackleton.'},
  apenninus:{},
  caucasus:{},
  a11:{note:'July 1969, Mare Tranquillitatis.'},
@@ -527,6 +563,8 @@ var view={lat:0,lon:0,dist:4.8};
 var age=11, playing=false, lock=true, anim=null, sel=null;
 var layers={};
 var vel={lat:0,lon:0};
+var ecl={on:false,t:0.5,b:0.3,L:2,play:false};
+var LUT_B64='gW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9KgW9Kgm9KgnBKgnBKgnBLgnBLgnBLg3FLg3FMg3FMg3FMhHJMhHJMhHJNhHJNhXNNhXNNhXNNhXNNhnRNhnROhnROhnROh3VOh3VOh3VOiHVOiHZOiHZOiXZPiXZPiXdPiXdPindPindPinhPi3hPi3hPi3hQjHlQjHlQjHlQjHlQjXpQjXpQjXpRjnpRjntRjntRjntRj3tRj3xSj3xSkHxSkHxSkH1SkX1SkX1TkX1Tkn5Tkn5Tk35Tk39Uk39UlH9UlIBUlYBUlYBVlYFVloFVloFVl4JVl4JWmIJWmINWmYNWmYRWmoRXmoVXm4VXm4ZXnIZYnYdYnYhYnohZn4lZn4paoIpaoYtaooxboo1bo41cpI5cpY9dppBdp5FeqJJfqZNfqpRgq5VhrJZirphjr5lksJplsZtms51ntJ5otqBpt6FquaNruqRtu6Vuvadvvqhwv6lxwKtywaxzwq10xK51xa92xrB3x7F4yLJ5ybN6yrR7yrV8y7Z9zLd+zbd+zrh/zrmAz7qB0LqB0LuC0byD0ryE0r2E076F1L6F1L+G1cCH1sCH1sGI18GJ18KJ2MOK2cOL2cSL2sWM2sWN28aN3MeO3MeP3ciP3smQ3smR38qR4MuS4MuT4cyU4s2U4s2V486W5M+X5dCY5dCY5tGZ59Ka6NKb6NOc6dSc6tSd6tWe69ae7Naf7Neg7dig7tih7tmi79mi79qj8Nqj8Nuk8duk8tyl8tym892m892n9N6n9N+o9d+o9eCp9uCp9uGq9+Gq9+Kr+OKr+OOs+OOs+eSt+eSt+uWu+uWu+uau++av++ev++ew/Oiw/Oix/Omy/Oqy/Oqz/eu0/ey0/e21/e22/e62/e63/e+3/e+4/e+4/e+4/fC4/fC5/vC5/vC5/vC5/vC5/vC5/vC5/vC5/vC5';
 
 /* ---------- helpers ---------- */
 function ll(lat,lon,r){r=r||1;var a=lat*D2R,b=lon*D2R;return new THREE.Vector3(r*Math.cos(a)*Math.cos(b),r*Math.sin(a),-r*Math.cos(a)*Math.sin(b))}
@@ -552,7 +590,53 @@ try{
   var tex=new THREE.TextureLoader().load('moon_1024.jpg',function(){},undefined,function(){});
   tex.encoding=THREE.sRGBEncoding;
   tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  var lutTex=(function(){var s=atob(LUT_B64),a=new Uint8Array(256*4);for(var i=0;i<256;i++){a[i*4]=s.charCodeAt(i*3);a[i*4+1]=s.charCodeAt(i*3+1);a[i*4+2]=s.charCodeAt(i*3+2);a[i*4+3]=255}
+    var d=new THREE.DataTexture(a,256,1,THREE.RGBAFormat);d.minFilter=d.magFilter=THREE.LinearFilter;d.generateMipmaps=false;d.needsUpdate=true;return d})();
+  var UN={uLut:{value:lutTex},uTint:{value:1},uEcl:{value:0},uE:{value:new THREE.Vector3(1,0,0)},uC:{value:new THREE.Vector2(0,0.3)},
+    uU:{value:EU},uP:{value:EP},uL:{value:2},uSunI:{value:1},uAmb:{value:0.045}};
   var mat=new THREE.MeshStandardMaterial({map:tex,bumpMap:tex,bumpScale:relief,roughness:1,metalness:0,color:0xffffff});
+  mat.customProgramCacheKey=function(){return 'moon-ecl-1'};
+  mat.onBeforeCompile=function(sh){
+    for(var k in UN)sh.uniforms[k]=UN[k];
+    sh.vertexShader=sh.vertexShader
+      .replace('#include <common>','#include <common>\nvarying vec3 vObjPos;')
+      .replace('#include <begin_vertex>','#include <begin_vertex>\nvObjPos=position;');
+    sh.fragmentShader=sh.fragmentShader
+      .replace('#include <common>','#include <common>\nvarying vec3 vObjPos;\nuniform sampler2D uLut;uniform float uTint,uEcl,uU,uP,uL,uSunI,uAmb;uniform vec3 uE;uniform vec2 uC;')
+      .replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nvec3 nBase=normal;')
+      .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(mix(nBase,normal,1.0-smoothstep(0.95,0.99,abs(normalize(vObjPos).y))));')
+      .replace('#include <map_fragment>','#include <map_fragment>\n'+
+        'float gS=pow(clamp(diffuseColor.r,0.0,1.0),1.0/2.2);\n'+
+        'vec3 lutC=pow(texture2D(uLut,vec2(gS*0.99+0.005,0.5)).rgb,vec3(2.2));\n'+
+        'diffuseColor.rgb=mix(diffuseColor.rgb,lutC,uTint);')
+      .replace('#include <tonemapping_fragment>',[
+        '{',
+        ' vec3 Ls=normalize(directionalLights[0].direction);',
+        ' float mu0=max(dot(normal,Ls),0.0);',
+        ' float mu=max(dot(normal,normalize(vViewPosition)),0.0);',
+        ' float ls=min(2.0*mu0/(mu0+mu+0.03),1.3);',
+        ' vec3 light=vec3(1.0);',
+        ' if(uEcl>0.5){',
+        '  vec3 p=normalize(vObjPos);',
+        '  vec3 e=normalize(uE);',
+        '  vec3 ax=normalize(cross(vec3(0.0,1.0,0.0),e));',
+        '  vec3 ay=cross(e,ax);',
+        '  float d=length(vec2(dot(p,ax),dot(p,ay))-uC);',
+        '  float t=clamp((d-uU)/(uP-uU),0.0,1.0);',
+        '  float pen=smoothstep(0.0,1.0,t);',
+        '  vec3 penTint=mix(vec3(1.0,0.62,0.38),vec3(1.0),smoothstep(0.0,0.5,t));',
+        '  float edgeB=mix(0.05,0.5,uL/4.0);',
+        '  float prof=mix(0.22,1.0,smoothstep(0.0,uU,d));',
+        '  vec3 um=vec3(1.0,0.30,0.09)*edgeB*prof;',
+        '  float fr=exp(-pow((d-(uU-0.10))/0.12,2.0));',
+        '  um+=vec3(0.18,0.62,0.72)*fr*edgeB*0.55;',
+        '  float wu=1.0-pen;',
+        '  light=pen*penTint+um*wu;',
+        ' }',
+        ' gl_FragColor.rgb=diffuseColor.rgb*(ls*uSunI*light+uAmb);',
+        '}',
+        '#include <tonemapping_fragment>'].join('\n'));
+  };
   moon=new THREE.Mesh(new THREE.SphereGeometry(1,160,80),mat);
   scene.add(moon);
   sun=new THREE.DirectionalLight(0xffffff,2.0); scene.add(sun);
@@ -616,8 +700,8 @@ function applyLang(){
   document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(UI[lang][k]!==undefined)el.textContent=UI[lang][k]});
   document.querySelectorAll('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',UI[lang][el.getAttribute('data-i18n-aria')])});
   $('lz').setAttribute('aria-pressed',String(lang==='zh'));$('le').setAttribute('aria-pressed',String(lang==='en'));
-  $('play').textContent=playing?t('pause'):t('play');
-  refreshLabelText();buildList();buildFigs();buildOct();buildTimeline();buildSources();updateReadouts();dialUpdate();
+  $('play').textContent=playing?t('pause'):t('play');$('eplay').textContent=ecl.play?t('pause'):t('play');
+  refreshLabelText();buildList();buildFigs();buildOct();buildTimeline();buildSources();updateReadouts();dialUpdate();if(ecl.on)updateEcl();
   if(sel)showCard(sel);
 }
 function buildFigs(){
@@ -635,7 +719,7 @@ function buildSources(){
   $('src').innerHTML=
    '<p>'+t('srcMain')+' <a href="https://en.wikipedia.org/wiki/Selenography" target="_blank" rel="noopener">en.wikipedia.org/wiki/Selenography</a></p>'+
    '<p>'+t('srcLola')+' <a href="https://astrogeology.usgs.gov/search/details/Moon/LRO/LOLA/Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014/cub" target="_blank" rel="noopener">astrogeology.usgs.gov</a></p>'+
-   '<p>'+t('srcTex')+'</p><p>'+t('srcFeat')+'</p>';
+   '<p>'+t('srcTex')+'</p><p>'+t('srcColor')+'</p><p>'+t('srcFeat')+'</p>';
 }
 function buildList(){
   var groups=[['mare','gMare'],['basin','gBasin'],['crater','gCrater'],['mountain','gMountain'],['landing','gLanding']];
@@ -663,6 +747,25 @@ function updateReadouts(){
   $('vEarth').setAttribute('aria-pressed',String(lock));
 }
 var cursorTxt='';
+function eclCalc(){
+  var span=EP+1,b=ecl.b,hh=Math.sqrt(Math.max(0,span*span-b*b)),x=(ecl.t*2-1)*hh,dc=Math.hypot(x,b);
+  var ph=dc>span+1e-6?0:(dc>EP-1?1:(dc>EU+1?2:(dc>EU-1?3:4)));
+  return {x:x,b:b,ph:ph,hrs:ecl.t*2*hh/ESPD};
+}
+function updateEcl(){
+  var g=eclCalc(),hh=Math.floor(g.hrs),mm=Math.round((g.hrs-hh)*60);if(mm===60){hh++;mm=0}
+  $('eclRd').innerHTML='<b>'+t('eclPh')[g.ph]+'</b> \u00b7 '+fmt(t('eclAt'),{a:hh+':'+(mm<10?'0':'')+mm})+' \u00b7 L = '+ecl.L.toFixed(1);
+}
+function setEcl(on){
+  ecl.on=on;$('eclBox').hidden=!on;$('age').disabled=on;$('lFull').disabled=on;$('play').disabled=on;
+  if(on){
+    playing=false;$('play').setAttribute('aria-pressed','false');$('play').textContent=t('play');
+    age=14.77;$('age').value=age;lock=false;
+    flyTo(libLat(age),libLon(age),4.8,function(){lock=true;updateReadouts()});
+    updateEcl();
+  }else{ecl.play=false;$('eplay').setAttribute('aria-pressed','false');$('eplay').textContent=t('play')}
+  updateReadouts();
+}
 function hud(){
   $('hud').innerHTML='<div>'+t('subEarth')+' <b>'+fmtLat(lock?libLat(age):0)+' '+fmtLon(lock?libLon(age):0)+'</b></div>'+
     '<div>'+(lang==='zh'?'视线中心':'Centre')+' <b>'+fmtLat(view.lat)+' '+fmtLon(view.lon)+'</b></div>'+
@@ -755,7 +858,12 @@ $('vN').addEventListener('click',function(){go(88,view.lon,3.6)});
 $('vS').addEventListener('click',function(){go(-88,view.lon,3.6)});
 $('age').addEventListener('input',function(){age=parseFloat(this.value);updateReadouts()});
 $('play').addEventListener('click',function(){playing=!playing;this.setAttribute('aria-pressed',String(playing));this.textContent=playing?t('pause'):t('play')});
-['lGrid','lOct','lMare','lCrater','lMtn','lLand','lFull','lRelief'].forEach(function(id){
+$('lEcl').addEventListener('change',function(){setEcl(this.checked)});
+$('eT').addEventListener('input',function(){ecl.t=parseFloat(this.value);ecl.play=false;$('eplay').setAttribute('aria-pressed','false');$('eplay').textContent=t('play')});
+$('eB').addEventListener('input',function(){ecl.b=parseFloat(this.value)});
+$('eL').addEventListener('input',function(){ecl.L=parseFloat(this.value)});
+$('eplay').addEventListener('click',function(){ecl.play=!ecl.play;this.setAttribute('aria-pressed',String(ecl.play));this.textContent=ecl.play?t('pause'):t('play')});
+['lGrid','lOct','lMare','lCrater','lMtn','lLand','lFull','lRelief','lTint'].forEach(function(id){
   var c=$(id);layers[id]=c.checked;c.addEventListener('change',function(){layers[id]=c.checked})
 });
 $('lz').addEventListener('click',function(){setLang('zh')});
@@ -810,6 +918,7 @@ if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);
 var last=performance.now(),tmp=new THREE.Vector3(),camDir=new THREE.Vector3();
 function frame(now){
   var dt=Math.min(.05,(now-last)/1000);last=now;
+  if(ecl.on&&ecl.play){ecl.t=(ecl.t+dt/22)%1;$('eT').value=ecl.t.toFixed(3)}
   if(playing){age=(age+dt*1.5)%SYN;$('age').value=Math.min(29.5,age).toFixed(1);updateReadouts()}
   if(anim){
     var u=Math.min(1,(now-anim.t0)/anim.dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
@@ -821,14 +930,17 @@ function frame(now){
   if(glOK){
     camera.position.copy(ll(view.lat,view.lon,view.dist));camera.up.set(0,1,0);camera.lookAt(0,0,0);
     camera.updateMatrixWorld();
-    var full=layers.lFull;
-    if(full){tmp.copy(camera.position).normalize();tmp.add(new THREE.Vector3(.35,.45,0)).normalize();sun.position.copy(tmp).multiplyScalar(10);sun.intensity=1.7;amb.intensity=.35}
-    else{var sl=180-(age/SYN)*360;sun.position.copy(ll(0,sl,10));sun.intensity=2.1;amb.intensity=.05}
+    var full=layers.lFull&&!ecl.on, eg=eclCalc();
+    UN.uEcl.value=ecl.on?1:0;UN.uC.value.set(eg.x,eg.b);UN.uL.value=ecl.L;UN.uTint.value=layers.lTint?1:0;
+    if(ecl.on){var ev=ll(libLat(age),libLon(age),1);UN.uE.value.copy(ev);sun.position.copy(ev).multiplyScalar(10);UN.uAmb.value=0;UN.uSunI.value=1}
+    else if(full){tmp.copy(camera.position).normalize();tmp.add(new THREE.Vector3(.35,.45,0)).normalize();sun.position.copy(tmp).multiplyScalar(10);UN.uAmb.value=0;UN.uSunI.value=1}
+    else{var sl=180-(age/SYN)*360;sun.position.copy(ll(0,sl,10));UN.uAmb.value=.045;UN.uSunI.value=1}
     moon.material.bumpScale=layers.lRelief?relief:0;
     scene.userData.grid.visible=!!layers.lGrid;scene.userData.oct.visible=!!layers.lOct;
     renderer.render(scene,camera);
     placeLabels();
   }
+  if(ecl.on)updateEcl();
   hud();
   requestAnimationFrame(frame);
 }

@@ -1,0 +1,7 @@
+{
+  "title": "月面地理球仪 Selenographic Globe",
+  "slug": "selenographic-globe",
+  "url": "https://claude.ai/artifact/6ByywymT6TNVTmMdS86zpx",
+  "version": 2,
+  "note": "v2 adds Eratosthenes, Anaxagoras and Shackleton; a photo-matched full-moon colour (256-entry LUT built from a user screenshot); and a lunar eclipse mode (Earth's penumbra/umbra, Danjon L). Page is wrapped in a doctype/head skeleton so it runs directly on GitHub Pages. It loads moon_1024.jpg from the same folder and three.js r128 from cdnjs. Relief shading is derived from image brightness, not LOLA topography."
+}

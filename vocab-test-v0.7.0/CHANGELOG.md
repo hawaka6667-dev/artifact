@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.0 (2026-12-03)
+- Center Stage 1 study card cleanly on desktop and group word + `英/美` IPA + speaker controls together without left-right split void.
+- Remove Stage 1 category spoiler (`Claude · Cooking`, `IAU星座`) and display up to 5 untranslated English examples per page (`换一批`) with strict proper-noun/noise filtering (`Julienne Stroeve`, etc.) and curated context backfills.
+- Rework Stage 2 desktop layout into a 2-column grid (left: definitions/etymology/star links/10-dict hub; right: bilingual examples) and remove bottom sticky overlap.
+- Add Chinese contrast highlighting (`<mark>`) on target Chinese glosses in Stage 2 bilingual example translations.
+
 ## v0.6.1 (2026-12-03)
 - Collapse top book/cycle/settings UI into a single compact 38px header bar + `⚙` popover.
 - Remove inner scrollbars from Stage 1 examples and Stage 2 panels so example sentences display cleanly without cramped scrolling.

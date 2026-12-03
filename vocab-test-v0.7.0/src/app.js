@@ -61,10 +61,10 @@ let starDirection = 'star-to-bayer';
 let currentCard = null;
 let stage = 'recall'; // 'recall' | 'detail'
 let stage1ExampleIdx = 0;
-let activeLexTab = 'examples';
+let activeLexTab = 'dictsenses';
 let lastAction = null;
 let sessionOverrideQueue = null;
-let intradayQueue = []; // cards marked fuzzy/forgot re-appear within current session
+let intradayQueue = [];
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -100,6 +100,42 @@ function highlightTarget(sentence, target) {
   return safe.replace(new RegExp(`\\b(${escWord}[a-z]*)\\b`, 'gi'), '<mark>$1</mark>');
 }
 
+function extractChineseTokens(card, lex) {
+  const rawPieces = [
+    card.zh || '',
+    ...(lex.ec || []).map((s) => s.tran || ''),
+    ...(lex.collins || []).map((s) => s.tran || ''),
+  ];
+  const tokens = new Set();
+  for (const piece of rawPieces) {
+    // Strip parenthetical explanations first, then split on Chinese punctuation
+    const cleaned = piece.replace(/（[^）]*）|\([^)]*\)/g, ' ');
+    for (const seg of cleaned.split(/[；，。、/·\s:：；;!?！？【】\[\]]+/)) {
+      const zhOnly = seg.replace(/[^\u4e00-\u9fff]/g, '');
+      if (zhOnly.length >= 2 && zhOnly.length <= 8) {
+        tokens.add(zhOnly);
+      }
+      // Extract meaningful 2-char sub-stems for longer compound glosses (e.g. "切成细丝" -> "切成", "细丝", "切丝")
+      if (zhOnly.length >= 3) {
+        tokens.add(zhOnly.slice(-2));
+        tokens.add(zhOnly.slice(0, 2));
+        if (zhOnly.includes('切') && zhOnly.includes('丝')) tokens.add('切丝');
+      }
+    }
+  }
+  return Array.from(tokens).sort((a, b) => b.length - a.length).slice(0, 18);
+}
+
+function highlightChinese(zhSentence, card, lex) {
+  let out = escapeHtml(zhSentence);
+  const tokens = extractChineseTokens(card, lex);
+  const matched = tokens.filter((tok) => out.includes(tok));
+  if (!matched.length) return out;
+
+  const esc = matched.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  return out.replace(new RegExp(`(${esc})`, 'g'), '<mark>$1</mark>');
+}
+
 function buildContextFallbackExamples(card) {
   if (card.kind === 'constellation') {
     const stars = card.stars?.length ? ` containing ${card.stars.map((s) => `${s.word} (${s.bayerShort})`).slice(0, 3).join(', ')}` : '';
@@ -110,7 +146,7 @@ function buildContextFallbackExamples(card) {
         zh: `今晚我们可以定位${card.zh}（缩写 ${card.abbr}）。`,
       },
       {
-        source: '拉丁属格语境',
+        source: '属格命名',
         en: `Bright stars inside ${card.word} carry the Latin genitive ${card.genitive} in Bayer designations.`,
         zh: `${card.zh}内的亮星在拜耳命名法中使用属格 ${card.genitive}。`,
       },
@@ -119,12 +155,12 @@ function buildContextFallbackExamples(card) {
   if (card.kind === 'star') {
     return [
       {
-        source: '天文观测语境',
+        source: '天文观测',
         en: `${card.word} shines at apparent magnitude ${card.mag} within ${card.constellation}.`,
         zh: `${card.zh}在${card.constellationZh}中以视星等 ${card.mag} 闪耀。`,
       },
       {
-        source: '拜耳命名语境',
+        source: '拜耳编目',
         en: `Astronomers catalog ${card.word} as ${card.bayerFull} (${card.bayerShort}).`,
         zh: `天文学家将${card.zh}编目为 ${card.bayerFull}（${card.bayerShort}）。`,
       },
@@ -133,14 +169,14 @@ function buildContextFallbackExamples(card) {
   if (card.kind === 'claude-verb') {
     return [
       {
-        source: 'Claude 终端语境',
+        source: 'Claude 终端',
         en: `The terminal status "${card.spinnerForm}..." indicates the agent is beginning to ${card.word}.`,
         zh: `终端状态 "${card.spinnerForm}..." 表示正在执行（${card.zh}）。`,
       },
       {
-        source: '用法语境',
-        en: `In this playful coding context, to ${card.word} fits the "${card.category}" theme (${card.note || card.zh}).`,
-        zh: `在该编程语境中，${card.word} 属于“${card.category}”主题（${card.zh}）。`,
+        source: '词义语境',
+        en: `In this playful coding context, to ${card.word} expresses "${card.zh}" (${card.note || card.category}).`,
+        zh: `在该语境中，${card.word} 表示“${card.zh}”。`,
       },
     ];
   }
@@ -222,8 +258,9 @@ function refreshQueueAndCard(keepCurrent = false) {
   } else {
     sessionOverrideQueue = null;
     if (!keepCurrent || !currentCard) {
-      // Interleave intraday fuzzy/forgot re-queue cards back into active session
-      const scopedIntraday = intradayQueue.filter((item) => item.countdown <= 0 && item.book === activeBook && (activeRun === 'all' || item.run === Number(activeRun)));
+      const scopedIntraday = intradayQueue.filter(
+        (item) => item.countdown <= 0 && item.book === activeBook && (activeRun === 'all' || item.run === Number(activeRun))
+      );
       if (scopedIntraday.length > 0) {
         const picked = scopedIntraday[0];
         intradayQueue = intradayQueue.filter((item) => item !== picked);
@@ -240,7 +277,7 @@ function refreshQueueAndCard(keepCurrent = false) {
 function renderDetailPanels(card) {
   const lex = getLex(card);
 
-  // Core compact 1-box meaning
+  // Core compact meaning
   const domainTag =
     card.kind === 'constellation'
       ? `${card.zh} · ${card.meaning}（gen. ${card.genitive}, ${card.abbr}）`
@@ -251,7 +288,7 @@ function renderDetailPanels(card) {
       : `${card.zh}（${card.catalogType || ''} · ${card.host || ''}）`;
 
   const ecLines = (lex.ec || [])
-    .slice(0, 2)
+    .slice(0, 3)
     .map((s) => `<div class="sense-line"><span class="sense-pos">${escapeHtml(s.pos || '释义')}</span><span>${escapeHtml(s.tran)}</span></div>`)
     .join('');
 
@@ -276,7 +313,7 @@ function renderDetailPanels(card) {
     wfsEl.innerHTML = '';
   }
 
-  // Tab 1: Examples
+  // Right Column: Bilingual Examples WITH Chinese Contrast Highlight
   const examples = getAllExamples(card);
   $('#tab-cnt-examples').textContent = String(examples.length);
   const exPanel = $('#panel-examples');
@@ -287,16 +324,16 @@ function renderDetailPanels(card) {
     item.innerHTML = `
       <div class="example-top">
         <div class="example-en">${highlightTarget(ex.en, card.word)}</div>
-        <button type="button" class="sent-speak-btn" title="朗读例句">🔊</button>
+        <button type="button" class="sent-speak-btn" title="英音朗读例句">🔊</button>
       </div>
-      ${ex.zh ? `<div class="example-zh">${escapeHtml(ex.zh)}</div>` : ''}
+      ${ex.zh ? `<div class="example-zh">${highlightChinese(ex.zh, card, lex)}</div>` : ''}
       <div class="example-src">${escapeHtml(ex.source)}</div>
     `;
     item.querySelector('.sent-speak-btn').addEventListener('click', () => speakSentence(ex.en, state.voiceMode || 'uk-neural'));
     exPanel.appendChild(item);
   }
 
-  // Tab 2: Collins & English-English Senses
+  // Left Tab 1: Collins & English-English Senses
   const dsPanel = $('#panel-dictsenses');
   const dsBlocks = [];
   if (lex.collins?.length) {
@@ -319,7 +356,7 @@ function renderDetailPanels(card) {
     ? dsBlocks.join('')
     : `<div class="detail-item"><div class="detail-val">暂无本地双解记录，可切至「十大词典」直达牛津/韦氏/朗文查看。</div></div>`;
 
-  // Tab 3: Etymology & Word Family
+  // Left Tab 2: Etymology & Word Family
   const etymPanel = $('#panel-etym');
   const etymParts = [];
   if (lex.etym?.length) {
@@ -367,7 +404,7 @@ function renderDetailPanels(card) {
     ? etymParts.join('')
     : `<div class="detail-item"><div class="detail-val">暂无本地词源记录，可切至「十大词典」查看 Etymonline。</div></div>`;
 
-  // Tab 4: Context Link
+  // Left Tab 3: Context Link
   const ctxPanel = $('#panel-context');
   ctxPanel.innerHTML = '';
   const grid = document.createElement('div');
@@ -432,7 +469,7 @@ function renderDetailPanels(card) {
   }
   ctxPanel.appendChild(grid);
 
-  // Tab 5: 10 External Dictionaries
+  // Left Tab 4: 10 External Dictionaries
   $('#panel-dicts').innerHTML = `<div class="dict-grid">${EXTERNAL_DICTS.map(
     (d) => `<a class="dict-link" href="${d.url(card.word)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(d.name)}</span><small>${escapeHtml(d.sub)} ↗</small></a>`
   ).join('')}</div>`;
@@ -460,18 +497,24 @@ function renderCurrentCard() {
   const showIpaFront = $('#toggle-ipa-front').checked;
   const reverseStarMode = card.kind === 'star' && activeBook === 'astro' && activeRun === '2' && starDirection === 'bayer-to-star';
 
+  // Stage 1: NO category spoiler! Only show broad book/run tag + exam tags on Stage 2
   const tags = [];
   if (card.kind === 'constellation') tags.push(`<span class="badge">一周目 · 星座</span>`);
-  else if (card.kind === 'star') tags.push(`<span class="badge">二周目 · ${card.category === 'Navigational' ? '航海星' : '亮星'}</span>`);
-  else if (card.kind === 'claude-verb') tags.push(`<span class="badge">Claude · ${escapeHtml(card.category)}</span>`);
-  else tags.push(`<span class="badge">三周目 · ${escapeHtml(card.group || '天体')}</span>`);
-
-  if (lex.star) tags.push(`<span class="badge badge-amber">柯林斯 ★×${escapeHtml(lex.star)}</span>`);
-  for (const exTag of (lex.exams || []).slice(0, 4)) {
-    tags.push(`<span class="badge badge-sky">${escapeHtml(exTag)}</span>`);
+  else if (card.kind === 'star') tags.push(`<span class="badge">二周目 · 恒星</span>`);
+  else if (card.kind === 'claude-verb') {
+    tags.push(`<span class="badge">${stage === 'detail' ? `Claude · ${escapeHtml(card.category)}` : 'Claude 补充词'}</span>`);
+  } else {
+    tags.push(`<span class="badge">三周目 · ${stage === 'detail' ? escapeHtml(card.group || '天体') : '天体'}</span>`);
   }
-  if (stage === 'detail' && card.mag && card.mag !== '—') {
-    tags.push(`<span class="badge badge-amber">mag ${escapeHtml(card.mag)}</span>`);
+
+  if (stage === 'detail') {
+    if (lex.star) tags.push(`<span class="badge badge-amber">柯林斯 ★×${escapeHtml(lex.star)}</span>`);
+    for (const exTag of (lex.exams || []).slice(0, 4)) {
+      tags.push(`<span class="badge badge-sky">${escapeHtml(exTag)}</span>`);
+    }
+    if (card.mag && card.mag !== '—') {
+      tags.push(`<span class="badge badge-amber">mag ${escapeHtml(card.mag)}</span>`);
+    }
   }
   $('#card-tags').innerHTML = tags.join('');
 
@@ -510,14 +553,14 @@ function renderCurrentCard() {
   const ukIpa = lex.ukphone ? `/${lex.ukphone}/` : card.ipa || '—';
   const showIpa = (showIpaFront && !reverseStarMode) || stage === 'detail';
   $('#phonetic-bar').classList.toggle('hidden', !showIpa);
-  $('#ipa-us').textContent = usIpa;
   $('#ipa-uk').textContent = ukIpa;
+  $('#ipa-us').textContent = usIpa;
   $('#card-respell').textContent = card.respell ? `(${card.respell})` : '';
 
   const exBox = $('#stage1-example-box');
   if (stage === 'recall') {
     const examples = getAllExamples(card);
-    const pageSize = 3;
+    const pageSize = 5;
     const totalPages = Math.max(1, Math.ceil(examples.length / pageSize));
     const pageIdx = stage1ExampleIdx % totalPages;
     const slice = examples.slice(pageIdx * pageSize, pageIdx * pageSize + pageSize);
@@ -525,7 +568,7 @@ function renderCurrentCard() {
 
     exBox.innerHTML = `
       <div class="stage1-ex-head">
-        <span>语境例句 (${slice.length} / 共 ${examples.length} 条 · 不带翻译，选后揭示中文)</span>
+        <span>语境例句 (${slice.length} / 共 ${examples.length} 条 · 不带翻译，选后揭示中英对照)</span>
         ${totalPages > 1 ? `<button type="button" class="sent-speak-btn" data-ex-next="1" title="换一批例句">↻ 换一批 (${pageIdx + 1}/${totalPages})</button>` : ''}
       </div>
     `;
@@ -605,7 +648,7 @@ function inspectCardById(cardId) {
   currentCard = target;
   stage = 'detail';
   stage1ExampleIdx = 0;
-  activeLexTab = 'examples';
+  activeLexTab = 'dictsenses';
   renderCurrentCard();
   if ($('#toggle-autoplay').checked) playCardAudio(target, 'uk');
 }
@@ -617,7 +660,6 @@ function submitRecall(rating) {
   lastAction = { cardId: reviewedId, prevProgress: prev };
   $('#btn-undo').disabled = false;
 
-  // Decrement countdowns on existing intraday cards, then schedule/remove current card
   for (const item of intradayQueue) item.countdown = Math.max(0, item.countdown - 1);
   intradayQueue = intradayQueue.filter((item) => item.id !== reviewedId);
   if (rating === 'forgot') {
@@ -637,7 +679,7 @@ function submitRecall(rating) {
   }
 
   stage = 'detail';
-  activeLexTab = 'examples';
+  activeLexTab = 'dictsenses';
   renderCurrentCard();
   if ($('#toggle-autoplay').checked) playCardAudio(currentCard, 'uk');
 }
@@ -645,7 +687,7 @@ function submitRecall(rating) {
 function advanceNextWord() {
   stage = 'recall';
   stage1ExampleIdx = 0;
-  activeLexTab = 'examples';
+  activeLexTab = 'dictsenses';
   currentCard = null;
   refreshQueueAndCard(false);
   if (currentCard && $('#toggle-autoplay').checked && !(activeBook === 'astro' && activeRun === '2' && starDirection === 'bayer-to-star')) {
@@ -712,14 +754,14 @@ function renderDeckList() {
     const row = document.createElement('div');
     row.className = 'deck-row';
 
-    const ipaStr = lex.usphone ? `/${lex.usphone}/` : card.ipa || '';
+    const ipaStr = lex.ukphone ? `/${lex.ukphone}/` : card.ipa || '';
     let subText = '';
     if (card.kind === 'constellation') {
       subText = `${card.zh} · gen. ${card.genitive} (${card.abbr}) · ${card.stars?.length || 0}颗亮星`;
     } else if (card.kind === 'star') {
       subText = `${card.zh} · ${card.bayerShort} (${card.bayerFull}) · mag ${card.mag}`;
     } else if (card.kind === 'claude-verb') {
-      subText = `${card.zh} · ${card.spinnerForm}… · 例句 ${lex.examples?.length || 1} 条`;
+      subText = `${card.zh} · ${card.spinnerForm}… · 例句 ${getAllExamples(card).length} 条`;
     } else {
       subText = `${card.zh} · ${card.catalogType || ''} · mag ${card.mag || '—'}`;
     }
@@ -860,7 +902,7 @@ function bindEvents() {
     sessionOverrideQueue = null;
     stage = 'recall';
     stage1ExampleIdx = 0;
-    activeLexTab = 'examples';
+    activeLexTab = 'dictsenses';
     currentCard = null;
     refreshQueueAndCard(false);
     if (activeView === 'deck') {
@@ -875,7 +917,7 @@ function bindEvents() {
     sessionOverrideQueue = null;
     stage = 'recall';
     stage1ExampleIdx = 0;
-    activeLexTab = 'examples';
+    activeLexTab = 'dictsenses';
     currentCard = null;
     refreshQueueAndCard(false);
   });
@@ -938,7 +980,7 @@ function bindEvents() {
     sessionOverrideQueue = activeRun === 'all' ? [...cards] : cards.filter((c) => c.run === Number(activeRun));
     stage = 'recall';
     stage1ExampleIdx = 0;
-    activeLexTab = 'examples';
+    activeLexTab = 'dictsenses';
     currentCard = null;
     refreshQueueAndCard(false);
   });

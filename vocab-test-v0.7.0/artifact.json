@@ -1,0 +1,6 @@
+{
+  "title": "VocabTest Prototype · 天文星辰 & Claude 动词",
+  "slug": "vocab-test",
+  "version": "0.7.0",
+  "note": "Centered Stage 1 multi-example recall, proper-noun/noise filter, Wikipedia astro backfill (2,157 examples), 2-col Stage 2 layout without dock overlap, Chinese <mark> contrast highlights, British female default voice, and 10-dict hub."
+}

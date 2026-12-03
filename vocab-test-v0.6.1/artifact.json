@@ -1,6 +1,0 @@
-{
-  "title": "VocabTest Prototype · 天文星辰 & Claude 动词",
-  "slug": "vocab-test",
-  "version": "0.6.1",
-  "note": "Compact single-row header + settings popover, scrollbar-free Stage 1 multi-example recall & Stage 2 Word Object, 257 astronomy entries + 35 Claude spinner verbs, 1,981 multi-dictionary examples, British female default voice, and 10-dictionary hub."
-}

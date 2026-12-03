@@ -1,0 +1,6 @@
+{
+  "title": "VocabTest Prototype · 天文星辰 & Claude 动词",
+  "slug": "vocab-test",
+  "version": "0.9.1",
+  "note": "Confirm-then-grade two-stage UX (Stage 1 single reveal button Space -> Stage 2 full open dictionary sections + bottom 4 grade buttons 1-4), clean normal-weight underline on ZH glosses, cleaned Claude ZH POS definitions, and authentic dictionary sources only."
+}

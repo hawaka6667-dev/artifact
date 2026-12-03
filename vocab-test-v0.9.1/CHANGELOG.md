@@ -1,6 +1,12 @@
 # Changelog
 
-## v0.9.0 (2026-12-03 · WIP Visual Check)
+## v0.9.1 (2026-12-03)
+- Confirm-then-grade order fixed strictly per user spec: Stage 1 shows Word + IPA + untranslated examples + single `确认回忆 · 查看释义 Space` button; Stage 2 reveals Core Meaning + FULL open dictionary info (ALL bilingual examples without 4-item pagination, Collins/WordNet, Etymology/Collocations, External 10-Dict links) + anchored bottom `认识 1` / `模糊 2` / `忘记 3` / `斩 4` buttons with zero empty mid-screen void.
+- Clean Claude & core Chinese meanings (`build_claude_deck.py`): replace sloppy joke/meta parentheticals (`（趣味/科幻造词）`, `终端形态`, `（米尔沃基机场...）`) with clean POS + accurate definitions, strip human-name homograph clauses from Youdao EC senses.
+- Remove fake dictionary sources (`AI 造词`, `IAU 星座百科`, `拜耳星图`, etc.) and remove the unwanted `星图联动` tab completely; keep real dictionary sources (`Collins`, `Bing`, `Cambridge`, `Youdao`, `iCIBA`, `Dict.cn`, `Wikipedia`) with honest `语境参考`/`天文参考` labels only when real corpora have `<3` hits.
+- Change Chinese contrast gloss mark (`.example-zh mark`) from italic/bold back to plain crisp underline only (`font-weight: normal; font-style: normal; text-decoration: underline`).
+
+## v0.9.0 (2026-12-03)
 - Abstract top navigation, book/run/Bayer selectors, `⚙` audio settings, daily/memory telemetry, `↩`, and card badges into a single slim `canvas-topbar` integrated at the top layer of `.main-canvas` instead of a width-eating side column.
 - Remove fixed container width caps (`max-width: none; width: 100%`) across `.app-shell`, `.main-canvas`, and `.study-stage-wrap` so the card expands across the full viewport width.
 - Compact typography (`18–21px` horizontal `.word-hero`, `12.5px` EN examples, `11.5px` ZH translations, `11px` controls) and merge fragmented micro-bars (Word + Respell + Subprompt + IPA on one row, inline source tags, inline `wfs` chips in `#core-meaning`, unified `星图 & 词典` tab).

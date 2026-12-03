@@ -64,6 +64,11 @@
             <input type="checkbox" id="toggle-fast-know" />
             <span>直过</span>
           </label>
+          <select id="voice-mode-select" class="voice-select" title="选择英音女声音源">
+            <option value="uk-neural">英音女声 · 神经声 (默认)</option>
+            <option value="uk-dict">英音女声 · 词典库 (Youdao UK)</option>
+            <option value="uk-google">英音女声 · Google UK</option>
+          </select>
           <div id="star-direction-wrap" class="seg-switch hidden" aria-label="Star Drill Direction">
             <button class="seg-btn active" data-dir="star-to-bayer">星名→拜耳</button>
             <button class="seg-btn" data-dir="bayer-to-star">拜耳→星名</button>
@@ -87,11 +92,11 @@
             <div class="hero-main">
               <h2 id="card-prompt" class="card-word">Andromeda</h2>
               <div id="phonetic-bar" class="phonetic-bar">
-                <button id="btn-speak-us" class="phone-btn" type="button" title="美音 (R)">
-                  <span class="phone-tag">美</span><span id="ipa-us" class="ipa-text">/ænˈdrɑːmədə/</span><span>🔊</span>
-                </button>
-                <button id="btn-speak-uk" class="phone-btn" type="button" title="英音 (E)">
+                <button id="btn-speak-uk" class="phone-btn phone-btn-primary" type="button" title="英音女声朗读 (R)">
                   <span class="phone-tag">英</span><span id="ipa-uk" class="ipa-text">/ænˈdrɒmɪdə/</span><span>🔊</span>
+                </button>
+                <button id="btn-speak-us" class="phone-btn" type="button" title="美音朗读 (E)">
+                  <span class="phone-tag">美</span><span id="ipa-us" class="ipa-text">/ænˈdrɑːmədə/</span><span>🔊</span>
                 </button>
                 <span id="card-respell" class="respell-text"></span>
               </div>

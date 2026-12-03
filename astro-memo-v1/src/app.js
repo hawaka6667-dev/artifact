@@ -11,7 +11,7 @@ import {
   saveState,
   todayKey,
 } from './srs.js';
-import { speakTerm, speakViaTTS } from './speech.js';
+import { speakSentence, speakTerm } from './speech.js';
 
 const BOOKS = {
   astro: {
@@ -258,7 +258,7 @@ function renderDetailPanels(card) {
       ${ex.zh ? `<div class="example-zh">${escapeHtml(ex.zh)}</div>` : ''}
       <div class="example-src">${escapeHtml(ex.source)}</div>
     `;
-    item.querySelector('.sent-speak-btn').addEventListener('click', () => speakViaTTS(ex.en));
+    item.querySelector('.sent-speak-btn').addEventListener('click', () => speakSentence(ex.en, state.voiceMode || 'uk-neural'));
     exPanel.appendChild(item);
   }
 
@@ -509,6 +509,11 @@ function renderCurrentCard() {
   }
 }
 
+function playCardAudio(card, accent = 'uk') {
+  if (!card) return;
+  speakTerm(card.word, card.respell, accent, state.usePhoneticHintSpeech, state.voiceMode || 'uk-neural');
+}
+
 function inspectCardById(cardId) {
   const target = findCardById(cardId);
   if (!target) return;
@@ -524,9 +529,7 @@ function inspectCardById(cardId) {
   hintShown = false;
   activeLexTab = 'examples';
   renderCurrentCard();
-  if ($('#toggle-autoplay').checked) {
-    speakTerm(target.word, target.respell, 'us', state.usePhoneticHintSpeech);
-  }
+  if ($('#toggle-autoplay').checked) playCardAudio(target, 'uk');
 }
 
 function submitRecall(rating) {
@@ -550,9 +553,7 @@ function submitRecall(rating) {
   hintShown = false;
   activeLexTab = 'examples';
   renderCurrentCard();
-  if ($('#toggle-autoplay').checked) {
-    speakTerm(currentCard.word, currentCard.respell, 'us', state.usePhoneticHintSpeech);
-  }
+  if ($('#toggle-autoplay').checked) playCardAudio(currentCard, 'uk');
 }
 
 function advanceNextWord() {
@@ -562,7 +563,7 @@ function advanceNextWord() {
   currentCard = null;
   refreshQueueAndCard(false);
   if (currentCard && $('#toggle-autoplay').checked && !(activeBook === 'astro' && activeRun === '2' && starDirection === 'bayer-to-star')) {
-    speakTerm(currentCard.word, currentCard.respell, 'us', state.usePhoneticHintSpeech);
+    playCardAudio(currentCard, 'uk');
   }
 }
 
@@ -653,9 +654,7 @@ function renderDeckList() {
         <button class="ghost-btn" type="button" data-action="study">精学</button>
       </div>
     `;
-    row.querySelector('[data-action="speak"]').addEventListener('click', () => {
-      speakTerm(card.word, card.respell, 'us', state.usePhoneticHintSpeech);
-    });
+    row.querySelector('[data-action="speak"]').addEventListener('click', () => playCardAudio(card, 'uk'));
     row.querySelector('[data-action="study"]').addEventListener('click', () => inspectCardById(card.id));
     frag.appendChild(row);
   }
@@ -814,13 +813,14 @@ function bindEvents() {
     state.autoPlayAudio = e.target.checked;
     saveState(state);
   });
+  $('#voice-mode-select').addEventListener('change', (e) => {
+    state.voiceMode = e.target.value;
+    saveState(state);
+    if (currentCard) playCardAudio(currentCard, 'uk');
+  });
 
-  $('#btn-speak-us').addEventListener('click', () => {
-    if (currentCard) speakTerm(currentCard.word, currentCard.respell, 'us', state.usePhoneticHintSpeech);
-  });
-  $('#btn-speak-uk').addEventListener('click', () => {
-    if (currentCard) speakTerm(currentCard.word, currentCard.respell, 'uk', state.usePhoneticHintSpeech);
-  });
+  $('#btn-speak-uk').addEventListener('click', () => playCardAudio(currentCard, 'uk'));
+  $('#btn-speak-us').addEventListener('click', () => playCardAudio(currentCard, 'us'));
 
   $('[data-action="know"]').addEventListener('click', () => submitRecall('know'));
   $('[data-action="forgot"]').addEventListener('click', () => submitRecall('forgot'));
@@ -901,9 +901,9 @@ function bindEvents() {
     if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;
 
     if (e.key === 'r' || e.key === 'R') {
-      if (currentCard) speakTerm(currentCard.word, currentCard.respell, 'us', state.usePhoneticHintSpeech);
+      playCardAudio(currentCard, 'uk');
     } else if (e.key === 'e' || e.key === 'E') {
-      if (currentCard) speakTerm(currentCard.word, currentCard.respell, 'uk', state.usePhoneticHintSpeech);
+      playCardAudio(currentCard, 'us');
     } else if (e.key === 'z' || e.key === 'Z') {
       undoLastGrade();
     } else if (stage === 'recall') {
@@ -932,6 +932,7 @@ function bindEvents() {
 
 function init() {
   $('#toggle-autoplay').checked = state.autoPlayAudio;
+  $('#voice-mode-select').value = state.voiceMode || 'uk-neural';
   bindEvents();
   syncDeckFilterLabels();
   refreshQueueAndCard(false);

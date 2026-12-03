@@ -20,6 +20,7 @@ export function createDefaultState() {
     dailyGoal: 30,
     autoPlayAudio: true,
     usePhoneticHintSpeech: true,
+    voiceMode: 'uk-neural',
     progress: {},
     customCards: [],
     dailyLogs: {},

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.6.1 (2026-12-03)
+- Collapse top book/cycle/settings UI into a single compact 38px header bar + `⚙` popover.
+- Remove inner scrollbars from Stage 1 examples and Stage 2 panels so example sentences display cleanly without cramped scrolling.
+
 ## v0.6.0 (2026-12-03)
 - Enrich 292 active words with 1,981 multi-source examples from Bing, iCIBA, Collins, Cambridge, Dict.cn, Youdao, and BBC/WSJ/Forbes.
 - Render up to 3 untranslated English examples simultaneously on Stage 1 (with `↻` batch rotation and per-sentence UK audio) and full 12-example bilingual list in Stage 2.

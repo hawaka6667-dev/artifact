@@ -194,16 +194,15 @@ function updateRunPills() {
   const cfg = BOOKS[activeBook];
 
   $('#total-count-badge').textContent = String(allCardsAllBooks().length);
-  $$('.book-pill').forEach((b) => b.classList.toggle('active', b.dataset.book === activeBook));
-  for (const r of ['1', '2', '3', 'all']) {
-    $(`#run-title-${r}`).textContent = cfg.runs[r];
-  }
-  $('#run-meta-1').textContent = `${stats[1].mastered + stats[1].learning}/${stats[1].total}`;
-  $('#run-meta-2').textContent = `${stats[2].mastered + stats[2].learning}/${stats[2].total}`;
-  $('#run-meta-3').textContent = `${stats[3].mastered + stats[3].learning}/${stats[3].total}`;
-  $('#run-meta-all').textContent = `${stats.all.mastered + stats.all.learning}/${stats.all.total}`;
+  $('#book-select').value = activeBook;
 
-  $$('.run-pill').forEach((pill) => pill.classList.toggle('active', pill.dataset.run === activeRun));
+  const runOpts = $('#run-select').options;
+  runOpts[0].textContent = `${cfg.runs[1]} (${stats[1].mastered + stats[1].learning}/${stats[1].total})`;
+  runOpts[1].textContent = `${cfg.runs[2]} (${stats[2].mastered + stats[2].learning}/${stats[2].total})`;
+  runOpts[2].textContent = `${cfg.runs[3]} (${stats[3].mastered + stats[3].learning}/${stats[3].total})`;
+  runOpts[3].textContent = `${cfg.runs.all} (${stats.all.mastered + stats.all.learning}/${stats.all.total})`;
+  $('#run-select').value = activeRun;
+
   $('#star-direction-wrap').classList.toggle('hidden', !(activeBook === 'astro' && activeRun === '2'));
 }
 
@@ -853,37 +852,38 @@ function bindEvents() {
     btn.addEventListener('click', () => switchView(btn.dataset.view))
   );
 
-  $$('.book-pill').forEach((pill) =>
-    pill.addEventListener('click', () => {
-      activeBook = pill.dataset.book;
-      state.activeBook = activeBook;
-      saveState(state);
-      activeRun = '1';
-      sessionOverrideQueue = null;
-      stage = 'recall';
-      stage1ExampleIdx = 0;
-      activeLexTab = 'examples';
-      currentCard = null;
-      refreshQueueAndCard(false);
-      if (activeView === 'deck') {
-        syncDeckFilterLabels();
-        renderDeckList();
-      }
-      if (activeView === 'stats') renderStats();
-    })
-  );
+  $('#book-select').addEventListener('change', (e) => {
+    activeBook = e.target.value;
+    state.activeBook = activeBook;
+    saveState(state);
+    activeRun = '1';
+    sessionOverrideQueue = null;
+    stage = 'recall';
+    stage1ExampleIdx = 0;
+    activeLexTab = 'examples';
+    currentCard = null;
+    refreshQueueAndCard(false);
+    if (activeView === 'deck') {
+      syncDeckFilterLabels();
+      renderDeckList();
+    }
+    if (activeView === 'stats') renderStats();
+  });
 
-  $$('.run-pill').forEach((pill) =>
-    pill.addEventListener('click', () => {
-      activeRun = pill.dataset.run;
-      sessionOverrideQueue = null;
-      stage = 'recall';
-      stage1ExampleIdx = 0;
-      activeLexTab = 'examples';
-      currentCard = null;
-      refreshQueueAndCard(false);
-    })
-  );
+  $('#run-select').addEventListener('change', (e) => {
+    activeRun = e.target.value;
+    sessionOverrideQueue = null;
+    stage = 'recall';
+    stage1ExampleIdx = 0;
+    activeLexTab = 'examples';
+    currentCard = null;
+    refreshQueueAndCard(false);
+  });
+
+  document.addEventListener('click', (e) => {
+    const pop = $('#settings-pop');
+    if (pop?.open && !pop.contains(e.target)) pop.open = false;
+  });
 
   $$('#star-direction-wrap .seg-btn').forEach((btn) =>
     btn.addEventListener('click', () => {

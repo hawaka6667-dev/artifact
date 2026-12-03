@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.8.0 (2026-12-03)
+- Redesign study workspace back into a calm, centered single-column reading flow (`740px` max width) matching real vocabulary apps: Stage 1 (hero + 3 concise untranslated examples) fits comfortably inside a `1280x800` viewport without scrolling; Stage 2 opens core Chinese meaning followed by `双语例句` (default tab), `柯林斯 / 英英`, `词源 / 同根`, `星图联动`, and `十大词典`.
+- Eliminate severe lexicon pollution: require exact target-word match inside every example (removing Youdao fuzzy-fallback errors such as `Libra -> Thank you`, `Cassiopeia -> U-turn`, `Coma Berenices -> A dove cooed`, `fiddle-faddle -> salient`), strip HTML `& 1 &` artifacts, filter medical/horoscope/biblical/APU homographs on astronomy entries, remove human-name matches (`Claude`, `Julienne Stroeve`), and backfill bilingual Chinese translations for Wikipedia examples.
+- Fix dark-mode `<mark>` styling inside `.example-zh` (`rgba(245, 158, 11, 0.22)` / `#fde68a`) instead of glaring default neon `#ffff00`.
+- Fix malignant SRS & UI bugs: rescue stranded `intradayQueue` forgot/fuzzy cards when the main queue hits zero, eliminate `改判忘记` / `Key 4` double-counting and corrupted `dailyLogs`, persist `showIpaFront` and `fastKnow` toggles in `localStorage`, add auto-fallback to Youdao UK female audio when browser lacks native `en-GB` voices, and guard `reset`, JSON import errors, and button `Enter` double-triggers.
+
 ## v0.7.0 (2026-12-03)
 - Center Stage 1 study card cleanly on desktop and group word + `英/美` IPA + speaker controls together without left-right split void.
 - Remove Stage 1 category spoiler (`Claude · Cooking`, `IAU星座`) and display up to 5 untranslated English examples per page (`换一批`) with strict proper-noun/noise filtering (`Julienne Stroeve`, etc.) and curated context backfills.

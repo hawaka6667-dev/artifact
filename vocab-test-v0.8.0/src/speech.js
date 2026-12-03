@@ -1,9 +1,10 @@
 /**
  * British-English-default female voice engine.
  * Modes:
- *   - 'uk-dict'   : Youdao UK studio MP3 (type=1) + British Female Neural/Desktop TTS fallback & sentences
- *   - 'uk-neural' : Browser British Female Neural/Desktop TTS (Sonia/Libby/Google UK Female/Susan/Hazel)
- *   - 'uk-google' : Google Translate en-GB female MP3 + British Female TTS fallback
+ *   - 'uk-neural' : Prefers Edge/Chrome British Female Neural TTS (Sonia/Libby/Google UK Female/Hazel) and
+ *                   automatically falls back to Youdao UK studio MP3 ('type=1') if no en-GB female voice is loaded.
+ *   - 'uk-dict'   : Pure Youdao UK studio MP3 (type=1) + British female TTS fallback & sentence reader
+ *   - 'uk-google' : Google Translate en-GB female MP3 + British female TTS fallback
  */
 
 let activeAudio = null;
@@ -14,7 +15,7 @@ function getVoicesSafe() {
   return window.speechSynthesis.getVoices() || [];
 }
 
-export function pickFemaleVoice(accent = 'uk') {
+export function pickFemaleVoice(accent = 'uk', strictLocale = false) {
   const voices = getVoicesSafe();
   if (!voices.length) return null;
 
@@ -29,30 +30,29 @@ export function pickFemaleVoice(accent = 'uk') {
       const hit = voices.find(pred);
       if (hit) return hit;
     }
+    return strictLocale ? null : voices.find((v) => /^en/i.test(v.lang) && !MALE_RE.test(v.name)) || null;
   }
 
-  // British Female priority (Edge Natural Online -> Chrome Google UK Female -> macOS -> Windows Susan/Hazel)
   const ukPriority = [
     (v) => /en[-_]GB/i.test(v.lang) && /sonia/i.test(v.name),
     (v) => /en[-_]GB/i.test(v.lang) && /libby|maisie/i.test(v.name),
     (v) => /google uk english female/i.test(v.name),
     (v) => /en[-_]GB/i.test(v.lang) && /natural|online/i.test(v.name) && !MALE_RE.test(v.name),
     (v) => /en[-_]GB/i.test(v.lang) && /serena|kate|martha|stephanie|fiona/i.test(v.name),
-    (v) => /en[-_]GB/i.test(v.lang) && /susan/i.test(v.name),
-    (v) => /en[-_]GB/i.test(v.lang) && /hazel/i.test(v.name),
+    (v) => /en[-_]GB/i.test(v.lang) && /susan|hazel/i.test(v.name),
     (v) => /en[-_]GB/i.test(v.lang) && !MALE_RE.test(v.name),
-    (v) => /^en/i.test(v.lang) && !MALE_RE.test(v.name),
   ];
   for (const pred of ukPriority) {
     const hit = voices.find(pred);
     if (hit) return hit;
   }
-  return voices[0];
+  if (strictLocale) return null;
+  return voices.find((v) => /^en/i.test(v.lang) && !MALE_RE.test(v.name)) || voices[0];
 }
 
 export function describeActiveUkVoice() {
-  const v = pickFemaleVoice('uk');
-  return v ? `${v.name} (${v.lang})` : '默认英音';
+  const ukVoice = pickFemaleVoice('uk', true);
+  return ukVoice ? `${ukVoice.name}` : 'Youdao UK 真人女声 (无本地神经声自动回退)';
 }
 
 export function speakViaTTS(text, accent = 'uk') {
@@ -60,15 +60,15 @@ export function speakViaTTS(text, accent = 'uk') {
   try {
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    const voice = pickFemaleVoice(accent);
+    const voice = pickFemaleVoice(accent, false);
     if (voice) {
       utter.voice = voice;
       utter.lang = voice.lang;
     } else {
       utter.lang = accent === 'us' ? 'en-US' : 'en-GB';
     }
-    utter.rate = 0.9;
-    utter.pitch = 1.02;
+    utter.rate = 0.92;
+    utter.pitch = 1.03;
     window.speechSynthesis.speak(utter);
     return true;
   } catch {
@@ -99,15 +99,20 @@ function playAudioUrl(url, onFail) {
 /**
  * Pronounce headword using selected voiceMode, defaulting to British Female ('uk').
  */
-export function speakTerm(word, respellHint = '', accent = 'uk', useHint = true, voiceMode = 'uk-dict') {
+export function speakTerm(word, respellHint = '', accent = 'uk', useHint = true, voiceMode = 'uk-neural') {
   const clean = (word || '').replace(/\*$/, '').trim();
   if (!clean) return;
 
-  const ttsFallback = () => speakViaTTS(useHint && respellHint ? respellHint : clean, accent);
+  const ttsText = useHint && respellHint ? respellHint : clean;
+  const ttsFallback = () => speakViaTTS(ttsText, accent);
 
   if (voiceMode === 'uk-neural') {
-    ttsFallback();
-    return;
+    const nativeFemale = pickFemaleVoice(accent, true);
+    if (nativeFemale) {
+      speakViaTTS(ttsText, accent);
+      return;
+    }
+    // Fall back to Youdao UK/US studio audio instead of a non-UK robotic voice
   }
 
   if (voiceMode === 'uk-google' && accent === 'uk') {
@@ -116,16 +121,15 @@ export function speakTerm(word, respellHint = '', accent = 'uk', useHint = true,
     return;
   }
 
-  // Default 'uk-dict': Youdao UK (type=1) / US (type=2) MP3 with British female TTS fallback
   const type = accent === 'us' ? 2 : 1;
   const ydUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${type}`;
   playAudioUrl(ydUrl, ttsFallback);
 }
 
 /**
- * Pronounce full sentence (Google UK MP3 when in uk-google mode, otherwise British female TTS).
+ * Pronounce full sentence in British English female audio.
  */
-export function speakSentence(sentence, voiceMode = 'uk-dict') {
+export function speakSentence(sentence, voiceMode = 'uk-neural') {
   const clean = (sentence || '').trim();
   if (!clean) return;
   if (voiceMode === 'uk-google') {
@@ -133,11 +137,18 @@ export function speakSentence(sentence, voiceMode = 'uk-dict') {
     playAudioUrl(gUrl, () => speakViaTTS(clean, 'uk'));
     return;
   }
+  const ukVoice = pickFemaleVoice('uk', true);
+  if (!ukVoice && clean.length < 180) {
+    const ydUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=1`;
+    playAudioUrl(ydUrl, () => speakViaTTS(clean, 'uk'));
+    return;
+  }
   speakViaTTS(clean, 'uk');
 }
 
 if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => {
-    pickFemaleVoice('uk');
+    pickFemaleVoice('uk', true);
+    window.dispatchEvent(new Event('vocabtest-voices-updated'));
   };
 }

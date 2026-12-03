@@ -18,10 +18,13 @@ export function todayKey(ts = Date.now()) {
 
 export function createDefaultState() {
   return {
-    version: 2,
+    version: 3,
     appVersion: APP_VERSION,
+    activeBook: 'astro',
     dailyGoal: 30,
+    showIpaFront: true,
     autoPlayAudio: true,
+    fastKnow: false,
     usePhoneticHintSpeech: true,
     voiceMode: 'uk-neural',
     progress: {},
@@ -35,7 +38,14 @@ export function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
     if (!raw) return createDefaultState();
     const parsed = JSON.parse(raw);
-    return { ...createDefaultState(), ...parsed };
+    return {
+      ...createDefaultState(),
+      ...parsed,
+      progress: parsed?.progress && typeof parsed.progress === 'object' ? parsed.progress : {},
+      customCards: Array.isArray(parsed?.customCards) ? parsed.customCards : [],
+      dailyLogs: parsed?.dailyLogs && typeof parsed.dailyLogs === 'object' ? parsed.dailyLogs : {},
+      appVersion: APP_VERSION,
+    };
   } catch {
     return createDefaultState();
   }
@@ -60,9 +70,6 @@ export function getCardProgress(state, cardId) {
   );
 }
 
-/**
- * Compute next interval (in days, fractional for intraday steps) and updated SRS fields.
- */
 export function computeNextProgress(prev, rating, now = Date.now()) {
   const DAY_MS = 86400_000;
   let { reps, intervalDays, ease, lapses } = prev;
@@ -72,11 +79,11 @@ export function computeNextProgress(prev, rating, now = Date.now()) {
     reps = 0;
     lapses += 1;
     ease = Math.max(1.3, ease - 0.2);
-    intervalDays = 10 / 1440; // ~10 minutes in session / intraday
+    intervalDays = 10 / 1440;
   } else if (rating === 'fuzzy') {
     ease = Math.max(1.3, ease - 0.08);
     if (reps === 0) {
-      intervalDays = 0.5; // 12 hours
+      intervalDays = 0.5;
       reps = 1;
     } else {
       intervalDays = Math.max(1, Math.round(intervalDays * 1.2 * 10) / 10);
@@ -119,8 +126,7 @@ export function formatIntervalLabel(days) {
   if (days < 1) {
     return `${Math.round(days * 24)}小时后`;
   }
-  const rounded = Math.round(days);
-  return `${rounded}天后`;
+  return `${Math.round(days)}天后`;
 }
 
 export function previewIntervals(prev) {
@@ -132,15 +138,17 @@ export function previewIntervals(prev) {
   };
 }
 
-export function applyReview(state, cardId, rating, now = Date.now()) {
-  const prev = getCardProgress(state, cardId);
+export function applyReview(state, cardId, rating, now = Date.now(), baseOverride = null) {
+  const prev = baseOverride ? { ...baseOverride.prevProgress } : getCardProgress(state, cardId);
+  const key = baseOverride?.dayKey || todayKey(now);
+  const prevLogSnapshot = baseOverride?.prevLog ? { ...baseOverride.prevLog } : { ...(state.dailyLogs[key] || { reviewed: 0, newLearned: 0, forgot: 0, fuzzy: 0, know: 0 }) };
+
   const wasNew = prev.status === 'new';
   const next = computeNextProgress(prev, rating, now);
 
   state.progress[cardId] = next;
 
-  const key = todayKey(now);
-  const log = state.dailyLogs[key] || { reviewed: 0, newLearned: 0, forgot: 0, fuzzy: 0, know: 0 };
+  const log = { ...prevLogSnapshot };
   log.reviewed += 1;
   if (wasNew) log.newLearned += 1;
   if (rating === 'forgot') log.forgot += 1;
@@ -149,7 +157,21 @@ export function applyReview(state, cardId, rating, now = Date.now()) {
   state.dailyLogs[key] = log;
 
   saveState(state);
-  return { prev, next };
+  return { prev, prevLogSnapshot, dayKey: key, next };
+}
+
+export function restoreReviewSnapshot(state, cardId, snapshot) {
+  if (!snapshot) return;
+  const { prevProgress, prevLog, dayKey } = snapshot;
+  if (prevProgress.status === 'new' && prevProgress.reps === 0 && prevProgress.lapses === 0) {
+    delete state.progress[cardId];
+  } else {
+    state.progress[cardId] = { ...prevProgress };
+  }
+  if (dayKey && prevLog) {
+    state.dailyLogs[dayKey] = { ...prevLog };
+  }
+  saveState(state);
 }
 
 export function buildStudyQueue(cards, state, runFilter, now = Date.now()) {

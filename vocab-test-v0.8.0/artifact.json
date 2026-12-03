@@ -1,0 +1,6 @@
+{
+  "title": "VocabTest Prototype · 天文星辰 & Claude 动词",
+  "slug": "vocab-test",
+  "version": "0.8.0",
+  "note": "Focused single-column study flow (740px), dark-mode Chinese <mark> contrast highlights, 15 Youdao fuzzy-headword fixes, domain/homograph filtering (1,510 examples, 292/292 coverage, 0 missing zh), intraday end-of-round rescue, atomic regrade/undo, and British female voice fallback."
+}

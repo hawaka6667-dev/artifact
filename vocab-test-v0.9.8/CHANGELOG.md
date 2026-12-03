@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.9.8 (2026-12-03)
+- Add explicit `HACK` badge (`.hack-tag`) next to `VocabTest` in the topbar, document title, and Artifact gallery entry (`VocabTest [HACK]`).
+
 ## v0.9.7 (2026-12-03)
 - Move automatic Example #1 playback cleanly to Stage 2 reveal (`下一层再读例句`): Stage 1 reads only the headword (`withExample: false`), and confirming to Stage 2 (`Space` / click) automatically plays Example #1 (`playFirstExample()`, or Word + Example #1 if initial load audio awaited first user gesture).
 

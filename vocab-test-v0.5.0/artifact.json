@@ -1,6 +1,0 @@
-{
-  "title": "VocabTest Prototype · 天文星辰 & Claude 动词",
-  "slug": "vocab-test",
-  "version": "0.5.0",
-  "note": "Compact single-viewport two-stage spaced-repetition vocabulary test prototype with 257 astronomy entries (88 IAU constellations, 90 Bayer/mag stars, 79 celestial objects) and 35 Claude Code spinner verbs, featuring British female default pronunciation, untranslated Stage 1 example recall, intraday re-queuing, Collins/EC/WordNet senses, etymology, and a 10-dictionary hub."
-}

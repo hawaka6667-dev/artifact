@@ -1,0 +1,6 @@
+{
+  "title": "VocabTest Prototype · 天文星辰 & Claude 动词",
+  "slug": "vocab-test",
+  "version": "0.6.0",
+  "note": "Compact single-viewport two-stage spaced-repetition vocabulary test prototype with 257 astronomy entries and 35 Claude Code spinner verbs, featuring 1,981 multi-source dictionary examples (Bing, iCIBA, Collins, Cambridge, Dict.cn, Youdao, BBC/WSJ), up to 3 untranslated Stage 1 examples simultaneously, British female default audio, intraday re-queue, and 10-dictionary hub."
+}

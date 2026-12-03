@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.6.0 (2026-12-03)
+- Enrich 292 active words with 1,981 multi-source examples from Bing, iCIBA, Collins, Cambridge, Dict.cn, Youdao, and BBC/WSJ/Forbes.
+- Render up to 3 untranslated English examples simultaneously on Stage 1 (with `↻` batch rotation and per-sentence UK audio) and full 12-example bilingual list in Stage 2.
+
 ## v0.5.0 (2026-12-03)
 - Restore authentic Stage 1 untranslated English example recall + intraday re-queueing for Fuzzy/Forgot cards.
 - Add SemVer version management (`src/version.js`), UI version badge, and Git release tags.

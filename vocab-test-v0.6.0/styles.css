@@ -282,11 +282,29 @@ html, body {
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 8px 11px;
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 225px;
+  overflow-y: auto;
+}
+
+.stage1-ex-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.stage1-ex-row {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(147, 164, 189, 0.16);
 }
 
 .stage1-ex-body {
@@ -302,10 +320,12 @@ html, body {
   padding: 0 3px;
 }
 
-.stage1-ex-meta {
-  margin-top: 3px;
+.stage1-src-pill {
+  display: inline-block;
   font-size: 10px;
-  color: var(--muted);
+  color: var(--sky);
+  margin-right: 6px;
+  font-weight: 600;
 }
 
 .stage1-ex-actions {

@@ -100,40 +100,65 @@ function highlightTarget(sentence, target) {
   return safe.replace(new RegExp(`\\b(${escWord}[a-z]*)\\b`, 'gi'), '<mark>$1</mark>');
 }
 
-function buildContextFallbackExample(card) {
+function buildContextFallbackExamples(card) {
   if (card.kind === 'constellation') {
     const stars = card.stars?.length ? ` containing ${card.stars.map((s) => `${s.word} (${s.bayerShort})`).slice(0, 3).join(', ')}` : '';
-    return {
-      source: '语境例句',
-      en: `Tonight we can locate ${card.word} (abbr. ${card.abbr}, gen. ${card.genitive})${stars}.`,
-      zh: `今晚我们可以定位${card.zh}（缩写 ${card.abbr}，属格 ${card.genitive}）。`,
-    };
+    return [
+      {
+        source: '天文语境',
+        en: `Tonight we can locate the constellation ${card.word} (abbr. ${card.abbr})${stars}.`,
+        zh: `今晚我们可以定位${card.zh}（缩写 ${card.abbr}）。`,
+      },
+      {
+        source: '拉丁属格语境',
+        en: `Bright stars inside ${card.word} carry the Latin genitive ${card.genitive} in Bayer designations.`,
+        zh: `${card.zh}内的亮星在拜耳命名法中使用属格 ${card.genitive}。`,
+      },
+    ];
   }
   if (card.kind === 'star') {
-    return {
-      source: '语境例句',
-      en: `${card.word}, designated ${card.bayerFull} (${card.bayerShort}), shines at magnitude ${card.mag} in ${card.constellation}.`,
-      zh: `${card.zh}（${card.bayerFull} / ${card.bayerShort}）位于${card.constellationZh}，视星等 ${card.mag}。`,
-    };
+    return [
+      {
+        source: '天文观测语境',
+        en: `${card.word} shines at apparent magnitude ${card.mag} within ${card.constellation}.`,
+        zh: `${card.zh}在${card.constellationZh}中以视星等 ${card.mag} 闪耀。`,
+      },
+      {
+        source: '拜耳命名语境',
+        en: `Astronomers catalog ${card.word} as ${card.bayerFull} (${card.bayerShort}).`,
+        zh: `天文学家将${card.zh}编目为 ${card.bayerFull}（${card.bayerShort}）。`,
+      },
+    ];
   }
   if (card.kind === 'claude-verb') {
-    return {
-      source: '语境例句',
-      en: `The terminal status "${card.spinnerForm}..." indicates the agent is beginning to ${card.word}.`,
-      zh: `终端状态 "${card.spinnerForm}..." 表示正在执行（${card.zh}）。`,
-    };
+    return [
+      {
+        source: 'Claude 终端语境',
+        en: `The terminal status "${card.spinnerForm}..." indicates the agent is beginning to ${card.word}.`,
+        zh: `终端状态 "${card.spinnerForm}..." 表示正在执行（${card.zh}）。`,
+      },
+      {
+        source: '用法语境',
+        en: `In this playful coding context, to ${card.word} fits the "${card.category}" theme (${card.note || card.zh}).`,
+        zh: `在该编程语境中，${card.word} 属于“${card.category}”主题（${card.zh}）。`,
+      },
+    ];
   }
-  return {
-    source: '语境例句',
-    en: `${card.word} (${card.catalogType || 'celestial object'}) is cataloged in ${card.host || 'the sky'} at magnitude ${card.mag || '—'}.`,
-    zh: `${card.zh}（${card.catalogType || ''}）位于 ${card.host || ''}，视星等 ${card.mag || '—'}。`,
-  };
+  return [
+    {
+      source: '天文语境',
+      en: `${card.word} (${card.catalogType || 'celestial object'}) is cataloged in ${card.host || 'the sky'} at magnitude ${card.mag || '—'}.`,
+      zh: `${card.zh}（${card.catalogType || ''}）位于 ${card.host || ''}，视星等 ${card.mag || '—'}。`,
+    },
+  ];
 }
 
 function getAllExamples(card) {
   const lex = getLex(card);
   const realExamples = Array.isArray(lex.examples) ? lex.examples : [];
-  return realExamples.length ? realExamples : [buildContextFallbackExample(card)];
+  if (realExamples.length >= 2) return realExamples;
+  const fallbacks = buildContextFallbackExamples(card);
+  return [...realExamples, ...fallbacks];
 }
 
 function switchView(viewName) {
@@ -493,27 +518,41 @@ function renderCurrentCard() {
   const exBox = $('#stage1-example-box');
   if (stage === 'recall') {
     const examples = getAllExamples(card);
-    const idx = stage1ExampleIdx % examples.length;
-    const ex = examples[idx];
-    // Never reveal the English star name in reverse Bayer->Star recall, and never show Chinese on Stage 1
-    const rawSentence = ex.en || '';
-    const displayHtml = reverseStarMode
-      ? escapeHtml(rawSentence).replace(new RegExp(`\\b(${card.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[a-z]*)\\b`, 'gi'), '<mark>______</mark>')
-      : highlightTarget(rawSentence, card.word);
+    const pageSize = 3;
+    const totalPages = Math.max(1, Math.ceil(examples.length / pageSize));
+    const pageIdx = stage1ExampleIdx % totalPages;
+    const slice = examples.slice(pageIdx * pageSize, pageIdx * pageSize + pageSize);
+    const wordRegex = new RegExp(`\\b(${card.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[a-z]*)\\b`, 'gi');
 
     exBox.innerHTML = `
-      <div class="stage1-ex-body">
-        <div>${displayHtml}</div>
-        <div class="stage1-ex-meta">语境例句 (${escapeHtml(ex.source)}${examples.length > 1 ? ` · ${idx + 1}/${examples.length}` : ''}) · 选中释义后显示中文</div>
-      </div>
-      <div class="stage1-ex-actions">
-        <button type="button" class="sent-speak-btn" data-ex-speak="1" title="英音朗读例句">🔊</button>
-        ${examples.length > 1 ? `<button type="button" class="sent-speak-btn" data-ex-next="1" title="换一句例句">↻</button>` : ''}
+      <div class="stage1-ex-head">
+        <span>语境例句 (${slice.length} / 共 ${examples.length} 条 · 不带翻译，选后揭示中文)</span>
+        ${totalPages > 1 ? `<button type="button" class="sent-speak-btn" data-ex-next="1" title="换一批例句">↻ 换一批 (${pageIdx + 1}/${totalPages})</button>` : ''}
       </div>
     `;
-    exBox.querySelector('[data-ex-speak]').addEventListener('click', () => {
-      speakSentence(reverseStarMode ? rawSentence.replace(new RegExp(`\\b${card.word}\\b`, 'gi'), 'blank') : rawSentence, state.voiceMode || 'uk-neural');
-    });
+
+    for (const ex of slice) {
+      const rawSentence = ex.en || '';
+      const displayHtml = reverseStarMode
+        ? escapeHtml(rawSentence).replace(wordRegex, '<mark>______</mark>')
+        : highlightTarget(rawSentence, card.word);
+
+      const row = document.createElement('div');
+      row.className = 'stage1-ex-row';
+      row.innerHTML = `
+        <div class="stage1-ex-body">
+          <span class="stage1-src-pill">[${escapeHtml(ex.source)}]</span>${displayHtml}
+        </div>
+        <div class="stage1-ex-actions">
+          <button type="button" class="sent-speak-btn" title="英音朗读例句">🔊</button>
+        </div>
+      `;
+      row.querySelector('.sent-speak-btn').addEventListener('click', () => {
+        speakSentence(reverseStarMode ? rawSentence.replace(wordRegex, 'blank') : rawSentence, state.voiceMode || 'uk-neural');
+      });
+      exBox.appendChild(row);
+    }
+
     const nextBtn = exBox.querySelector('[data-ex-next]');
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {

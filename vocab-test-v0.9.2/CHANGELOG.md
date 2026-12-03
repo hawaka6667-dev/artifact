@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.2 (2026-12-03)
+- Remove Stage 1 `换一批` example pagination completely: render all available examples immediately in a full-width 2-column desktop grid.
+- Eliminate vertical page scrollbars (`scrollbar-width: none` / compact desktop multi-column layout fitting full cards inside `100vh`): merge 4-char standalone example source lines (`有道双语`, `必应 Bing`, `柯林斯 Collins`) inline onto the translation line, pair dictionary senses and etymology/phrases side-by-side (`stage2-two-col`), and pack external 10-dict links onto one horizontal bar.
+- Remove redundant shallow `zh` summary and trivial `card.note` lines when real Youdao `ec` senses exist (`claude-verb` shows authoritative EC senses directly, falling back to clean `zh` only when EC is absent).
+
 ## v0.9.1 (2026-12-03)
 - Confirm-then-grade order fixed strictly per user spec: Stage 1 shows Word + IPA + untranslated examples + single `确认回忆 · 查看释义 Space` button; Stage 2 reveals Core Meaning + FULL open dictionary info (ALL bilingual examples without 4-item pagination, Collins/WordNet, Etymology/Collocations, External 10-Dict links) + anchored bottom `认识 1` / `模糊 2` / `忘记 3` / `斩 4` buttons with zero empty mid-screen void.
 - Clean Claude & core Chinese meanings (`build_claude_deck.py`): replace sloppy joke/meta parentheticals (`（趣味/科幻造词）`, `终端形态`, `（米尔沃基机场...）`) with clean POS + accurate definitions, strip human-name homograph clauses from Youdao EC senses.

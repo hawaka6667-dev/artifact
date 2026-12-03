@@ -1,0 +1,6 @@
+{
+  "title": "VocabTest Prototype · 天文星辰 & Claude 动词",
+  "slug": "vocab-test",
+  "version": "0.9.2",
+  "note": "Zero-scroll full-width multi-column grid across Stage 1 & Stage 2, Stage 1 pagination removed (all examples visible), 4-char source tags merged inline, and redundant Claude zh summaries omitted when authoritative Youdao EC exists."
+}

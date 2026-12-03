@@ -22,7 +22,7 @@ One folder per artifact, named `<slug>-v<version>`. Each folder holds the page a
 | `lagrange-points-v3/` | 限制性三体问题与拉格朗日点 Lagrange Points (CR3BP): dark night-chart UI with depth-style potential bands, 0.5x–5x speed, wheel/pinch zoom and pan, favorites plus 7 built-in orbits (Lyapunov, DRO, lunar loops, Trojan tadpoles, binary S/P-type) | 3 | 87.8 KB |
 | `retrograde-motion-v1/` | 行星视逆行天体力学模拟器 Apparent Retrograde Motion: ecliptic north pole top-down view and geocentric sky projection for Mars (opposition) and Venus (inferior conjunction), with sightline fan, velocity vectors, and S-loop trail | 1 | 49.6 KB |
 | `selenographic-globe-v3/` | 月面地理球仪 Selenographic Globe: rotatable 3D Moon from the Wikipedia Selenography article; graticule, Riccioli octants, 48 named features, phase and libration, full-moon colour from atmospheric extinction at a chosen Moon altitude, physically computed lunar eclipse (penumbra, umbra lit by refracted sunlight, Danjon L, magnitude drop), Whitaker crater-letter dial, naming and mapping history, zh/EN | 3 | 86.7 KB |
-| `vocab-test-v0.9.1/` | VocabTest Prototype · 天文星辰 & Claude 动词: confirm-then-grade two-stage UX (`Space` reveal -> `1/2/3/4` grade), open full Stage 2 dictionary sections & all bilingual examples, crisp non-italic underline ZH contrast glosses, cleaned Claude ZH POS definitions, and authentic dictionary sources only | 0.9.1 | 893 KB |
+| `vocab-test-v0.9.2/` | VocabTest Prototype · 天文星辰 & Claude 动词: zero-scroll full-width multi-column grid across Stage 1 & Stage 2, Stage 1 pagination removed (all examples shown), inline source tags, and redundant Claude `zh` summaries omitted when Youdao EC senses exist | 0.9.2 | 881 KB |
 
 ## Rights
 

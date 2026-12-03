@@ -48,7 +48,7 @@ const EXTERNAL_DICTS = [
   { name: '金山词霸', sub: 'iCIBA', url: (w) => `https://www.iciba.com/word?w=${encodeURIComponent(w)}` },
   { name: '有道词典', sub: 'Youdao', url: (w) => `https://dict.youdao.com/result?word=${encodeURIComponent(w)}&lang=en` },
   { name: '海词词典', sub: 'Dict.cn', url: (w) => `https://dict.cn/${encodeURIComponent(w)}` },
-  { name: '韦氏词典', sub: 'Merriam-Webster', url: (w) => `https://www.merriam-webster.com/dictionary/${encodeURIComponent(w)}` },
+  { name: '韦氏词典', sub: 'Merriam', url: (w) => `https://www.merriam-webster.com/dictionary/${encodeURIComponent(w)}` },
   { name: '朗文词典', sub: 'Longman', url: (w) => `https://www.ldoceonline.com/dictionary/${encodeURIComponent(w.toLowerCase().replace(/\s+/g, '-'))}` },
 ];
 
@@ -62,7 +62,6 @@ let activeRun = '1';
 let starDirection = 'star-to-bayer';
 let currentCard = null;
 let stage = 'recall'; // 'recall' (confirm Space) | 'detail' (grade 1/2/3/4)
-let stage1ExampleIdx = 0;
 let lastAction = null;
 let sessionOverrideQueue = null;
 let intradayQueue = [];
@@ -288,15 +287,16 @@ function refreshQueueAndCard(keepCurrent = false) {
 
 function renderStage2Full(card) {
   const lex = getLex(card);
+  const hasEc = Boolean(lex.ec?.length);
 
-  // 1. Clean Core Meaning (POS + crisp ZH + real dictionary senses; zero meta clutter)
+  // 1. Clean Core Meaning: prioritize real dictionary EC senses; never stack redundant AI gloss/notes above EC
   const metaSub =
     card.kind === 'constellation'
       ? `${card.meaning} · 属格 ${card.genitive} · 缩写 ${card.abbr}`
       : card.kind === 'star'
       ? `${card.bayerShort} (${card.bayerFull}) · ${card.constellationZh} · 视星等 ${card.mag}`
       : card.kind === 'claude-verb'
-      ? card.note || ''
+      ? ''
       : `${card.catalogType || ''} · ${card.host || ''}${card.mag && card.mag !== '—' ? ` · mag ${card.mag}` : ''}`;
 
   const ecLines = (lex.ec || [])
@@ -312,16 +312,21 @@ function renderStage2Full(card) {
     ? `<div class="wfs-inline">${wfsItems.map((w) => `<span class="wf-chip">${escapeHtml(w.name)}: <strong>${escapeHtml(w.value)}</strong></span>`).join('')}</div>`
     : '';
 
+  const showTopZh = !(card.kind === 'claude-verb' && hasEc);
   $('#core-meaning').innerHTML = `
-    <div class="core-top-line">
-      <span class="core-zh-main">${escapeHtml(card.zh)}</span>
-      ${metaSub ? `<span class="core-meta-sub">${escapeHtml(metaSub)}</span>` : ''}
-    </div>
+    ${
+      showTopZh || metaSub
+        ? `<div class="core-top-line">
+            ${showTopZh ? `<span class="core-zh-main">${escapeHtml(card.zh)}</span>` : ''}
+            ${metaSub ? `<span class="core-meta-sub">${escapeHtml(metaSub)}</span>` : ''}
+          </div>`
+        : ''
+    }
     ${ecLines ? `<div class="core-ec-list">${ecLines}</div>` : ''}
     ${wfsHtml}
   `;
 
-  // 2. Full Bilingual Examples (ALL examples visible immediately — zero pagination truncation)
+  // 2. Full Bilingual Examples (ALL examples visible in 2-col desktop grid; source inlined — no standalone 4-char row)
   const examples = getAllExamples(card);
   const exWrap = $('#stage2-examples-wrap');
   exWrap.innerHTML = `<div class="section-heading"><span>双语例句 (${examples.length})</span></div>`;
@@ -330,13 +335,13 @@ function renderStage2Full(card) {
   for (const ex of examples) {
     const item = document.createElement('div');
     item.className = 'example-card';
+    const inlineSrc = `<span class="example-src-inline">${escapeHtml(ex.source)}</span>`;
     item.innerHTML = `
       <div class="example-top">
-        <div class="example-en">${escapeHtml(ex.en)}</div>
+        <div class="example-en">${escapeHtml(ex.en)}${!ex.zh ? ` ${inlineSrc}` : ''}</div>
         <button type="button" class="sent-speak-btn" title="英音朗读例句">🔊</button>
       </div>
-      ${ex.zh ? `<div class="example-zh">${highlightChinese(ex.zh, card, lex)}</div>` : ''}
-      <div class="example-src">${escapeHtml(ex.source)}</div>
+      ${ex.zh ? `<div class="example-zh">${highlightChinese(ex.zh, card, lex)} ${inlineSrc}</div>` : ''}
     `;
     item.querySelector('.sent-speak-btn').addEventListener('click', () => speakSentence(ex.en, state.voiceMode || 'uk-neural'));
     exList.appendChild(item);
@@ -354,11 +359,12 @@ function renderStage2Full(card) {
       </div>
     `);
   }
-  if (lex.ee?.length) {
+  const cleanEe = (lex.ee || []).filter((s) => s.tran && !/https?:\/\//i.test(s.tran));
+  if (cleanEe.length) {
     dsBlocks.push(`
       <div class="detail-item">
         <div class="detail-label">英英释义 (WordNet / Wiktionary)</div>
-        ${lex.ee.map((s) => `<div class="sense-line"><span class="sense-pos">${escapeHtml(s.pos || '')}</span><span>${escapeHtml(s.tran)}</span></div>`).join('')}
+        ${cleanEe.map((s) => `<div class="sense-line"><span class="sense-pos">${escapeHtml(s.pos || '')}</span><span>${escapeHtml(s.tran)}</span></div>`).join('')}
       </div>
     `);
   }
@@ -395,7 +401,7 @@ function renderStage2Full(card) {
     etymParts.push(`
       <div class="detail-item">
         <div class="detail-label">常用搭配</div>
-        <div class="detail-val">${lex.phrases.map((p) => `<strong>${escapeHtml(p.phrase)}</strong> — ${escapeHtml(p.tran)}`).join('<br>')}</div>
+        <div class="detail-val">${lex.phrases.map((p) => `<strong>${escapeHtml(p.phrase)}</strong> — ${escapeHtml(p.tran)}`).join(' · ')}</div>
       </div>
     `);
   }
@@ -403,7 +409,7 @@ function renderStage2Full(card) {
     etymParts.push(`
       <div class="detail-item">
         <div class="detail-label">近义辨析</div>
-        <div class="detail-val">${lex.discriminate.map((d) => `<strong>${escapeHtml(d.word)}</strong>: ${escapeHtml(d.usage)}`).join('<br>')}</div>
+        <div class="detail-val">${lex.discriminate.map((d) => `<strong>${escapeHtml(d.word)}</strong>: ${escapeHtml(d.usage)}`).join(' · ')}</div>
       </div>
     `);
   }
@@ -415,11 +421,14 @@ function renderStage2Full(card) {
     etymWrap.innerHTML = '';
   }
 
-  // 5. External Authoritative Dictionaries
+  const twoCol = $('#stage2-two-col');
+  twoCol.classList.toggle('hidden', dsBlocks.length === 0 && etymParts.length === 0);
+  twoCol.classList.toggle('single-col', !(dsBlocks.length && etymParts.length));
+
+  // 5. Compact 1-Strip External Authoritative Dictionaries
   const extWrap = $('#stage2-external-wrap');
   extWrap.innerHTML = `
-    <div class="section-heading"><span>权威外部词典检索</span></div>
-    <div class="dict-grid">${EXTERNAL_DICTS.map(
+    <div class="dict-grid" aria-label="权威外部词典检索">${EXTERNAL_DICTS.map(
       (d) => `<a class="dict-link" href="${d.url(card.word)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(d.name)}</span><small>${escapeHtml(d.sub)} ↗</small></a>`
     ).join('')}</div>
   `;
@@ -496,20 +505,17 @@ function renderCurrentCard() {
   const exBox = $('#stage1-example-box');
   if (stage === 'recall') {
     const examples = getAllExamples(card);
-    const pageSize = 5;
-    const totalPages = Math.max(1, Math.ceil(examples.length / pageSize));
-    const pageIdx = stage1ExampleIdx % totalPages;
-    const slice = examples.slice(pageIdx * pageSize, pageIdx * pageSize + pageSize);
     const wordRegex = buildTargetRegex(card.word);
 
     exBox.innerHTML = `
       <div class="stage1-ex-head">
-        <span>语境回想 (${slice.length}/${examples.length} · 确认后揭示释义与对照)</span>
-        ${totalPages > 1 ? `<button type="button" class="sent-speak-btn" data-ex-next="1">↻ 换一批 (${pageIdx + 1}/${totalPages})</button>` : ''}
+        <span>语境回想 (${examples.length} 条 · 确认后揭示释义与对照)</span>
       </div>
+      <div class="stage1-ex-grid"></div>
     `;
+    const grid = exBox.querySelector('.stage1-ex-grid');
 
-    for (const ex of slice) {
+    for (const ex of examples) {
       const rawSentence = ex.en || '';
       const displayHtml = reverseStarMode
         ? escapeHtml(rawSentence).replace(wordRegex, '<mark>______</mark>')
@@ -518,21 +524,13 @@ function renderCurrentCard() {
       const row = document.createElement('div');
       row.className = 'stage1-ex-row';
       row.innerHTML = `
-        <div class="stage1-ex-body">${displayHtml}<span class="stage1-src-inline">— ${escapeHtml(ex.source)}</span></div>
+        <div class="stage1-ex-body">${displayHtml}<span class="stage1-src-inline">${escapeHtml(ex.source)}</span></div>
         <button type="button" class="sent-speak-btn" title="英音朗读例句">🔊</button>
       `;
       row.querySelector('.sent-speak-btn').addEventListener('click', () => {
         speakSentence(reverseStarMode ? rawSentence.replace(wordRegex, 'blank') : rawSentence, state.voiceMode || 'uk-neural');
       });
-      exBox.appendChild(row);
-    }
-
-    const nextBtn = exBox.querySelector('[data-ex-next]');
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        stage1ExampleIdx += 1;
-        renderCurrentCard();
-      });
+      grid.appendChild(row);
     }
     exBox.classList.remove('hidden');
   } else {
@@ -578,7 +576,6 @@ function inspectCardById(cardId) {
   switchView('study');
   currentCard = target;
   stage = 'detail';
-  stage1ExampleIdx = 0;
   renderCurrentCard();
   if (state.autoPlayAudio) playCardAudio(target, 'uk');
 }
@@ -619,7 +616,6 @@ function gradeAndAdvance(rating) {
 
 function advanceNextWord() {
   stage = 'recall';
-  stage1ExampleIdx = 0;
   currentCard = null;
   refreshQueueAndCard(false);
   if (currentCard && state.autoPlayAudio && !(activeBook === 'astro' && activeRun === '2' && starDirection === 'bayer-to-star')) {
@@ -636,7 +632,6 @@ function undoLastGrade() {
   $('#btn-undo').disabled = true;
   currentCard = findCardById(snap.cardId);
   stage = 'recall';
-  stage1ExampleIdx = 0;
   refreshQueueAndCard(true);
 }
 
@@ -831,7 +826,6 @@ function bindEvents() {
     activeRun = '1';
     sessionOverrideQueue = null;
     stage = 'recall';
-    stage1ExampleIdx = 0;
     currentCard = null;
     refreshQueueAndCard(false);
     if (activeView === 'deck') {
@@ -845,7 +839,6 @@ function bindEvents() {
     activeRun = e.target.value;
     sessionOverrideQueue = null;
     stage = 'recall';
-    stage1ExampleIdx = 0;
     currentCard = null;
     refreshQueueAndCard(false);
   });
@@ -860,7 +853,6 @@ function bindEvents() {
       starDirection = btn.dataset.dir;
       $$('#star-direction-wrap .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
       stage = 'recall';
-      stage1ExampleIdx = 0;
       renderCurrentCard();
     })
   );
@@ -897,7 +889,6 @@ function bindEvents() {
     const cards = activeBookCards();
     sessionOverrideQueue = activeRun === 'all' ? [...cards] : cards.filter((c) => c.run === Number(activeRun));
     stage = 'recall';
-    stage1ExampleIdx = 0;
     currentCard = null;
     refreshQueueAndCard(false);
   });

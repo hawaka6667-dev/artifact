@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.9 (2026-12-03)
+- Consolidate font scaling and secondary UI controls inside the **`⚙ 设置`** menu (`#settings-pop`):
+  - Add real-time reading font size controls (`#font-size-range` `12px–19px`, `A-`/`A+`/reset) scaling headword, definitions, and bilingual examples live.
+  - Move external dictionaries (`词典 ▾`), topbar badge tags (`#card-tags`), example source badges (`toggle-ex-source`), phonetic respell (`toggle-respell`), bottom etymology/inflections (`toggle-stage2-meta`), and example-header autoplay toggle cleanly into `⚙ 设置` for a zero-clutter study workspace.
+
 ## v0.9.8 (2026-12-03)
 - Add explicit `HACK` badge (`.hack-tag`) next to `VocabTest` in the topbar, document title, and Artifact gallery entry (`VocabTest [HACK]`).
 

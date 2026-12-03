@@ -10,6 +10,10 @@
   --sky: #38bdf8;
   --amber: #f59e0b;
   --rose: #f43f5e;
+  --ex-en-size: 14.5px;
+  --ex-zh-size: 13px;
+  --def-size: 14px;
+  --word-hero-size: 22px;
 }
 
 * {
@@ -167,20 +171,51 @@ html, body {
   position: absolute;
   left: 0;
   top: calc(100% + 5px);
-  width: min(230px, calc(100vw - 24px));
+  width: min(310px, calc(100vw - 24px));
+  max-height: 82vh;
+  overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 9px 11px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  padding: 10px 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
   z-index: 40;
   display: grid;
   gap: 6px;
 }
 
-.pop-dict-menu {
-  width: min(320px, calc(100vw - 24px));
-  padding: 8px;
+.pop-section-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--sky);
+  letter-spacing: 0.2px;
+}
+
+.pop-font-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pop-font-row input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.pop-font-val {
+  font-family: ui-monospace, monospace;
+  font-size: 10.5px;
+  color: var(--text);
+  min-width: 40px;
+  text-align: right;
+}
+
+.pop-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 2px 0;
 }
 
 .pop-row { display: flex; align-items: center; gap: 6px; font-size: 11px; cursor: pointer; }
@@ -256,7 +291,7 @@ html, body {
 
 .card-word {
   margin: 0;
-  font-size: clamp(18px, 1.6vw, 21px);
+  font-size: var(--word-hero-size);
   font-weight: 700;
   letter-spacing: 0.2px;
   word-break: break-word;
@@ -335,7 +370,7 @@ html, body {
 }
 
 .stage1-ex-body {
-  font-size: 14.5px;
+  font-size: var(--ex-en-size);
   line-height: 1.44;
   color: var(--text);
   min-width: 0;
@@ -402,7 +437,7 @@ html, body {
 
 .core-meta-sub { font-size: 11px; color: var(--muted); }
 .core-ec-list { display: flex; flex-direction: column; gap: 4px; }
-.sense-line { display: flex; gap: 8px; align-items: baseline; font-size: 14px; line-height: 1.46; }
+.sense-line { display: flex; gap: 8px; align-items: baseline; font-size: var(--def-size); line-height: 1.46; }
 .sense-pos {
   font-family: ui-monospace, monospace;
   font-size: 11px;
@@ -412,8 +447,8 @@ html, body {
   flex-shrink: 0;
 }
 .sense-pair { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
-.sense-zh { font-size: 14px; font-weight: 600; color: var(--text); }
-.sense-en { font-size: 13px; color: #b7c4d8; }
+.sense-zh { font-size: var(--def-size); font-weight: 600; color: var(--text); }
+.sense-en { font-size: var(--ex-zh-size); color: #b7c4d8; }
 
 .wfs-inline {
   display: flex;
@@ -481,8 +516,8 @@ html, body {
 }
 
 .example-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.example-en { font-size: 14.5px; line-height: 1.44; color: #f1f5fc; overflow-wrap: anywhere; }
-.example-zh { margin-top: 2px; font-size: 13px; line-height: 1.4; color: #b7c4d8; overflow-wrap: anywhere; }
+.example-en { font-size: var(--ex-en-size); line-height: 1.44; color: #f1f5fc; overflow-wrap: anywhere; }
+.example-zh { margin-top: 2px; font-size: var(--ex-zh-size); line-height: 1.4; color: #b7c4d8; overflow-wrap: anywhere; }
 .example-zh mark {
   background: transparent;
   color: var(--text);

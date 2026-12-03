@@ -1,0 +1,6 @@
+{
+  "title": "VocabTest [HACK] · 天文星辰 & Claude 动词",
+  "slug": "vocab-test",
+  "version": "0.9.9",
+  "note": "Move live reading font scaling (`12-19px`), display toggles (respell/sources/meta/tags), voice picker, and external dictionaries cleanly into the Settings (`⚙ 设置`) popover."
+}

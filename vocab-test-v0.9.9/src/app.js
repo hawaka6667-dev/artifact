@@ -377,14 +377,13 @@ function renderStage2Full(card) {
     <div class="core-ec-list">${sensesHtml}</div>
   `;
 
-  // 2. Full Bilingual Examples in Single Reading Column (source badge on EN line only; zero Context noise)
+  // 2. Full Bilingual Examples in Single Reading Column (source badge on EN line only when showExSource is enabled)
   const examples = getAllExamples(card);
   const exWrap = $('#stage2-examples-wrap');
   exWrap.innerHTML = `
     <div class="section-heading">
       <span>双语例句 (${examples.length})</span>
       <span class="ex-head-tools">
-        <button type="button" class="mini-tool-btn ${state.autoPlayExample ? 'active' : ''}" data-toggle-auto-ex="1" title="切换切词后自动朗读第一条例句">自动例句 ${state.autoPlayExample ? '✓' : '✕'}</button>
         <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="朗读第一条例句 (S)">🔊 读例句 <kbd>S</kbd></button>
       </span>
     </div>
@@ -395,7 +394,7 @@ function renderStage2Full(card) {
     const item = document.createElement('div');
     item.className = 'example-card';
     item.dataset.exIdx = String(idx);
-    const srcLabel = cleanDisplaySource(ex.source);
+    const srcLabel = state.showExSource ? cleanDisplaySource(ex.source) : '';
     const inlineSrc = srcLabel ? ` <span class="example-src-inline">${escapeHtml(srcLabel)}</span>` : '';
     item.innerHTML = `
       <div class="example-top">
@@ -459,7 +458,7 @@ function renderStage2Full(card) {
       </div>
     `);
   }
-  if (metaCards.length) {
+  if (state.showMetaPanel && metaCards.length) {
     metaWrap.classList.remove('hidden');
     metaWrap.innerHTML = metaCards.join('');
   } else {
@@ -502,7 +501,8 @@ function renderCurrentCard() {
       tags.push(`<span class="badge badge-sky">${escapeHtml(exTag)}</span>`);
     }
   }
-  $('#card-tags').innerHTML = tags.join('');
+  $('#card-tags').innerHTML = state.showCardTags ? tags.join('') : '';
+  $('#card-tags').classList.toggle('hidden', !state.showCardTags);
 
   const memPct = prog.status === 'mastered' ? 100 : prog.status === 'new' ? 0 : Math.min(95, Math.round(prog.reps * 22 + 15));
   $('#card-status-text').textContent = prog.status === 'new' ? '新词' : prog.status === 'mastered' ? '已牢记' : `记忆度 ${memPct}%`;
@@ -541,7 +541,7 @@ function renderCurrentCard() {
   $('#phonetic-bar').classList.toggle('hidden', !showIpa);
   $('#ipa-uk').textContent = ukIpa;
   $('#ipa-us').textContent = usIpa;
-  $('#card-respell').textContent = card.respell ? `(${card.respell})` : '';
+  $('#card-respell').textContent = state.showRespell && card.respell ? `(${card.respell})` : '';
 
   const exBox = $('#stage1-example-box');
   if (stage === 'recall') {
@@ -552,7 +552,6 @@ function renderCurrentCard() {
       <div class="stage1-ex-head">
         <span>语境回想 (${examples.length} 条 · 确认后揭示释义与对照)</span>
         <span class="ex-head-tools">
-          <button type="button" class="mini-tool-btn ${state.autoPlayExample ? 'active' : ''}" data-toggle-auto-ex="1" title="切换切词后自动朗读第一条例句">自动例句 ${state.autoPlayExample ? '✓' : '✕'}</button>
           <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="朗读第一条例句 (S)">🔊 读例句 <kbd>S</kbd></button>
         </span>
       </div>
@@ -567,7 +566,7 @@ function renderCurrentCard() {
         : escapeHtml(rawSentence);
       const speakable = reverseStarMode ? rawSentence.replace(wordRegex, 'blank') : rawSentence;
 
-      const srcLabel = cleanDisplaySource(ex.source);
+      const srcLabel = state.showExSource ? cleanDisplaySource(ex.source) : '';
       const row = document.createElement('div');
       row.className = 'stage1-ex-row';
       row.dataset.exIdx = String(idx);
@@ -649,18 +648,22 @@ function playFirstExample() {
   playExampleRow($(selector), text, examples[0].source);
 }
 
+function applyFontSize(px) {
+  const clamped = Math.min(19, Math.max(12, Number(px) || 14.5));
+  const root = document.documentElement.style;
+  root.setProperty('--ex-en-size', `${clamped}px`);
+  root.setProperty('--ex-zh-size', `${Math.max(11, clamped - 1.5)}px`);
+  root.setProperty('--def-size', `${Math.max(12, clamped - 0.5)}px`);
+  root.setProperty('--word-hero-size', `${Math.round(clamped * 1.55)}px`);
+  const rangeEl = $('#font-size-range');
+  const valEl = $('#font-size-val');
+  if (rangeEl) rangeEl.value = String(clamped);
+  if (valEl) valEl.textContent = `${clamped}px`;
+  return clamped;
+}
+
 function bindExampleHeadTools(rootEl) {
   rootEl.querySelector('[data-speak-ex1]')?.addEventListener('click', playFirstExample);
-  rootEl.querySelector('[data-toggle-auto-ex]')?.addEventListener('click', () => {
-    state.autoPlayExample = !state.autoPlayExample;
-    saveState(state);
-    const cb = $('#toggle-autoplay-example');
-    if (cb) cb.checked = Boolean(state.autoPlayExample);
-    $$('[data-toggle-auto-ex]').forEach((btn) => {
-      btn.classList.toggle('active', Boolean(state.autoPlayExample));
-      btn.textContent = `自动例句 ${state.autoPlayExample ? '✓' : '✕'}`;
-    });
-  });
 }
 
 function playCardAudio(card, accent = 'uk', onDone = null, onBlocked = null) {
@@ -994,10 +997,8 @@ function bindEvents() {
   });
 
   document.addEventListener('click', (e) => {
-    for (const id of ['#settings-pop', '#dict-pop']) {
-      const pop = $(id);
-      if (pop?.open && !pop.contains(e.target)) pop.open = false;
-    }
+    const pop = $('#settings-pop');
+    if (pop?.open && !pop.contains(e.target)) pop.open = false;
   });
 
   $$('#star-direction-wrap .seg-btn').forEach((btn) =>
@@ -1009,8 +1010,45 @@ function bindEvents() {
     })
   );
 
+  $('#font-size-range').addEventListener('input', (e) => {
+    state.fontSize = applyFontSize(e.target.value);
+    saveState(state);
+  });
+  $('#btn-font-dec').addEventListener('click', () => {
+    state.fontSize = applyFontSize((state.fontSize || 14.5) - 0.5);
+    saveState(state);
+  });
+  $('#btn-font-inc').addEventListener('click', () => {
+    state.fontSize = applyFontSize((state.fontSize || 14.5) + 0.5);
+    saveState(state);
+  });
+  $('#btn-font-reset').addEventListener('click', () => {
+    state.fontSize = applyFontSize(14.5);
+    saveState(state);
+  });
+
   $('#toggle-ipa-front').addEventListener('change', (e) => {
     state.showIpaFront = e.target.checked;
+    saveState(state);
+    renderCurrentCard();
+  });
+  $('#toggle-respell').addEventListener('change', (e) => {
+    state.showRespell = e.target.checked;
+    saveState(state);
+    renderCurrentCard();
+  });
+  $('#toggle-ex-source').addEventListener('change', (e) => {
+    state.showExSource = e.target.checked;
+    saveState(state);
+    renderCurrentCard();
+  });
+  $('#toggle-stage2-meta').addEventListener('change', (e) => {
+    state.showMetaPanel = e.target.checked;
+    saveState(state);
+    renderCurrentCard();
+  });
+  $('#toggle-card-tags').addEventListener('change', (e) => {
+    state.showCardTags = e.target.checked;
     saveState(state);
     renderCurrentCard();
   });
@@ -1021,10 +1059,6 @@ function bindEvents() {
   $('#toggle-autoplay-example').addEventListener('change', (e) => {
     state.autoPlayExample = e.target.checked;
     saveState(state);
-    $$('[data-toggle-auto-ex]').forEach((btn) => {
-      btn.classList.toggle('active', Boolean(state.autoPlayExample));
-      btn.textContent = `自动例句 ${state.autoPlayExample ? '✓' : '✕'}`;
-    });
   });
   $('#voice-mode-select').addEventListener('change', (e) => {
     state.voiceMode = e.target.value;
@@ -1139,7 +1173,12 @@ function bindEvents() {
 
 function init() {
   $('#app-version-badge').textContent = `v${APP_VERSION}`;
+  applyFontSize(state.fontSize || 14.5);
   $('#toggle-ipa-front').checked = Boolean(state.showIpaFront);
+  $('#toggle-respell').checked = state.showRespell !== false;
+  $('#toggle-ex-source').checked = state.showExSource !== false;
+  $('#toggle-stage2-meta').checked = state.showMetaPanel !== false;
+  $('#toggle-card-tags').checked = Boolean(state.showCardTags);
   $('#toggle-autoplay').checked = Boolean(state.autoPlayAudio);
   $('#toggle-autoplay-example').checked = Boolean(state.autoPlayExample);
   $('#voice-mode-select').value = state.voiceMode || 'uk-neural';

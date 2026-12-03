@@ -1,6 +1,7 @@
 import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
+import { APP_VERSION } from './version.js';
 import {
   applyReview,
   buildStudyQueue,
@@ -968,6 +969,7 @@ function bindEvents() {
 }
 
 function init() {
+  $('#app-version-badge').textContent = `v${APP_VERSION}`;
   $('#toggle-autoplay').checked = state.autoPlayAudio;
   $('#voice-mode-select').value = state.voiceMode || 'uk-neural';
   bindEvents();

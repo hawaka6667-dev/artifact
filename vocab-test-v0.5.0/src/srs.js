@@ -3,6 +3,8 @@
  * Grades: 'forgot' (1), 'fuzzy' (2), 'know' (3), 'master' (4).
  */
 
+import { APP_VERSION } from './version.js';
+
 const STORAGE_KEY = 'vocab_test_proto_v1';
 const LEGACY_KEY = 'astro_memo_state_v1';
 
@@ -17,6 +19,7 @@ export function todayKey(ts = Date.now()) {
 export function createDefaultState() {
   return {
     version: 2,
+    appVersion: APP_VERSION,
     dailyGoal: 30,
     autoPlayAudio: true,
     usePhoneticHintSpeech: true,

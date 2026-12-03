@@ -1,0 +1,6 @@
+{
+  "title": "希尔球 Hill Sphere",
+  "slug": "hill-sphere",
+  "version": 1,
+  "note": "Hill sphere radius comparison XY plot (stars, planets, moons), Hill-equation test-particle simulation, KaTeX formulas, zh/en switch."
+}

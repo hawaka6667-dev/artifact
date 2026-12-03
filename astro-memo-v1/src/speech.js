@@ -1,9 +1,9 @@
 /**
- * Browser Web Speech pronunciation helper with phonetic respelling fallback
- * for Latin/Arabic constellation & star names.
+ * Real dictionary MP3 pronunciation (Youdao dictvoice US/UK) with Web Speech API fallback.
  */
 
 let cachedVoice = null;
+let activeAudio = null;
 
 function pickEnglishVoice() {
   if (!('speechSynthesis' in window)) return null;
@@ -19,22 +19,52 @@ function pickEnglishVoice() {
   return cachedVoice;
 }
 
-export function speakTerm(word, respellHint = '', useHint = true) {
+export function speakViaTTS(text) {
   if (!('speechSynthesis' in window)) return false;
   try {
     window.speechSynthesis.cancel();
-    // Web Speech reads Latin/Arabic astronomy words far better with respelling hint when available
-    const spoken = useHint && respellHint ? respellHint : word;
-    const utter = new SpeechSynthesisUtterance(spoken);
+    const utter = new SpeechSynthesisUtterance(text);
     const voice = pickEnglishVoice();
     if (voice) utter.voice = voice;
     utter.lang = 'en-US';
-    utter.rate = 0.88;
-    utter.pitch = 1.0;
+    utter.rate = 0.9;
     window.speechSynthesis.speak(utter);
     return true;
   } catch {
     return false;
+  }
+}
+
+/**
+ * Play US (type=2) or UK (type=1) audio via Youdao dictvoice, falling back to TTS if playback fails.
+ */
+export function speakTerm(word, respellHint = '', accent = 'us', useHint = true) {
+  const clean = (word || '').replace(/\*$/, '').trim();
+  if (!clean) return;
+
+  if (activeAudio) {
+    try {
+      activeAudio.pause();
+      activeAudio = null;
+    } catch {
+      // ignore
+    }
+  }
+
+  const type = accent === 'uk' ? 1 : 2;
+  const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${type}`;
+
+  try {
+    const audio = new Audio(url);
+    activeAudio = audio;
+    const fallback = () => speakViaTTS(useHint && respellHint ? respellHint : clean);
+    audio.addEventListener('error', fallback, { once: true });
+    const p = audio.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(fallback);
+    }
+  } catch {
+    speakViaTTS(useHint && respellHint ? respellHint : clean);
   }
 }
 

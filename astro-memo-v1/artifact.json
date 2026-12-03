@@ -2,5 +2,5 @@
   "title": "AstroMemo 天文星辰 & Claude 动词词书",
   "slug": "astro-memo",
   "version": 1,
-  "note": "MaiMemo-style spaced-repetition vocabulary app with 257 astronomy entries (88 IAU constellations, 90 Bayer/mag stars, 79 celestial objects) and 187 Claude Code spinner verbs, featuring curated IPA phonetics, Web Speech pronunciation, cycle drills, and retention curve."
+  "note": "MaiMemo-style two-stage spaced-repetition app with 257 astronomy entries (88 IAU constellations, 90 Bayer/mag stars, 79 celestial objects) and 35 MaiMemo-missing Claude Code spinner verbs, featuring real US/UK audio, Collins/EC/WordNet senses, etymology, bilingual examples, and a 10-dictionary hub."
 }

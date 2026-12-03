@@ -22,7 +22,7 @@ One folder per artifact, named `<slug>-v<version>`. Each folder holds the page a
 | `lagrange-points-v3/` | 限制性三体问题与拉格朗日点 Lagrange Points (CR3BP): dark night-chart UI with depth-style potential bands, 0.5x–5x speed, wheel/pinch zoom and pan, favorites plus 7 built-in orbits (Lyapunov, DRO, lunar loops, Trojan tadpoles, binary S/P-type) | 3 | 87.8 KB |
 | `retrograde-motion-v1/` | 行星视逆行天体力学模拟器 Apparent Retrograde Motion: ecliptic north pole top-down view and geocentric sky projection for Mars (opposition) and Venus (inferior conjunction), with sightline fan, velocity vectors, and S-loop trail | 1 | 49.6 KB |
 | `selenographic-globe-v2/` | 月面地理球仪 Selenographic Globe: rotatable 3D Moon from the Wikipedia Selenography article; graticule, Riccioli octants, 48 named maria / craters / mountains / landing sites, phase and libration, photo-matched full-moon colour, lunar eclipse mode (penumbra, umbra, Danjon L), Whitaker crater-letter dial, naming and mapping history, zh/EN | 2 | 70.3 KB |
-| `astro-memo-v1/` | AstroMemo 天文星辰 & Claude 动词词书: MaiMemo-style spaced-repetition app with 257 astronomy entries (88 IAU constellations, 90 Bayer/mag stars, 79 celestial objects) and 187 Claude Code spinner verbs, with IPA phonetics, Web Speech pronunciation, cycle drills, and retention curve | 1 | 240.8 KB |
+| `astro-memo-v1/` | AstroMemo 天文星辰 & Claude 动词词书: MaiMemo-style two-stage spaced-repetition app with 257 astronomy entries (88 IAU constellations, 90 Bayer/mag stars, 79 celestial objects) and 35 MaiMemo-missing Claude Code spinner verbs, with real US/UK audio, Collins/EC/WordNet senses, etymology, bilingual examples, and 10-dictionary hub | 1 | 1.1 MB |
 
 ## Rights
 

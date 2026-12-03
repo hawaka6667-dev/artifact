@@ -739,6 +739,8 @@ function revealAnswer() {
   renderCurrentCard();
   if (unlockedNow) {
     playStudyAudioSequence(currentCard, { withExample: true });
+  } else if (state.autoPlayExample) {
+    playFirstExample();
   } else if (state.autoPlayAudio) {
     playCardAudio(currentCard, 'uk');
   }
@@ -766,7 +768,7 @@ function advanceNextWord() {
   stage = 'recall';
   currentCard = null;
   refreshQueueAndCard(false);
-  playStudyAudioSequence(currentCard, { withExample: true });
+  playStudyAudioSequence(currentCard, { withExample: false });
 }
 
 function undoLastGrade() {
@@ -974,7 +976,7 @@ function bindEvents() {
     stage = 'recall';
     currentCard = null;
     refreshQueueAndCard(false);
-    playStudyAudioSequence(currentCard, { withExample: true });
+    playStudyAudioSequence(currentCard, { withExample: false });
     if (activeView === 'deck') {
       syncDeckFilterLabels();
       renderDeckList();
@@ -988,7 +990,7 @@ function bindEvents() {
     stage = 'recall';
     currentCard = null;
     refreshQueueAndCard(false);
-    playStudyAudioSequence(currentCard, { withExample: true });
+    playStudyAudioSequence(currentCard, { withExample: false });
   });
 
   document.addEventListener('click', (e) => {
@@ -1048,7 +1050,7 @@ function bindEvents() {
     stage = 'recall';
     currentCard = null;
     refreshQueueAndCard(false);
-    playStudyAudioSequence(currentCard, { withExample: true });
+    playStudyAudioSequence(currentCard, { withExample: false });
   });
 
   $('#deck-search').addEventListener('input', renderDeckList);
@@ -1145,7 +1147,7 @@ function init() {
   bindEvents();
   syncDeckFilterLabels();
   refreshQueueAndCard(false);
-  playStudyAudioSequence(currentCard, { withExample: true });
+  playStudyAudioSequence(currentCard, { withExample: false });
 }
 
 init();

@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.9.7 (2026-12-03)
+- Move automatic Example #1 playback cleanly to Stage 2 reveal (`下一层再读例句`): Stage 1 reads only the headword (`withExample: false`), and confirming to Stage 2 (`Space` / click) automatically plays Example #1 (`playFirstExample()`, or Word + Example #1 if initial load audio awaited first user gesture).
+
 ## v0.9.6 (2026-12-03)
 - Eliminate remaining speech failures (`发音有bug`) across Chrome/Edge in China and worldwide by bundling 442 studio `Microsoft Sonia` (`en-GB-SoniaNeural`) and `Microsoft Jenny` (`en-US-JennyNeural`) MP3 files (`audio/` + `data/audio_manifest.js`) covering 100% of Youdao-uncovered headwords (`prestidigitate`, `quantumize`, `Alpheratz`, `Camelopardalis`, etc.) and every card's auto-played Example #1.
 - Fix `pickFemaleVoice()` voice ranking so local Windows voices (`Microsoft Hazel Desktop` / `Microsoft Zira Desktop`, `localService: true`) always precede remote `Google UK/US English` voices (which stall silently without firing `onstart`/`onerror` behind GFW), and handle `not-allowed` TTS events cleanly via `onBlocked` gesture unlock.

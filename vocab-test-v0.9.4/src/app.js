@@ -148,12 +148,12 @@ function buildContextFallbackExamples(card) {
     const stars = card.stars?.length ? ` containing ${card.stars.map((s) => `${s.word} (${s.bayerShort})`).slice(0, 3).join(', ')}` : '';
     return [
       {
-        source: '天文参考',
+        source: 'Astro Ref',
         en: `Tonight astronomers can locate the constellation ${card.word} (abbr. ${card.abbr})${stars}.`,
         zh: `今晚天文学家可以观测${card.zh}（缩写 ${card.abbr}）。`,
       },
       {
-        source: '天文参考',
+        source: 'Astro Ref',
         en: `Bright stars inside ${card.word} carry the Latin genitive ${card.genitive} in Bayer designations.`,
         zh: `${card.zh}内的亮星在拜耳命名法中使用属格 ${card.genitive}。`,
       },
@@ -162,12 +162,12 @@ function buildContextFallbackExamples(card) {
   if (card.kind === 'star') {
     return [
       {
-        source: '天文参考',
+        source: 'Astro Ref',
         en: `${card.word} shines at apparent magnitude ${card.mag} within the constellation ${card.constellation}.`,
         zh: `${card.zh}在${card.constellationZh}中以视星等 ${card.mag} 闪耀。`,
       },
       {
-        source: '天文参考',
+        source: 'Astro Ref',
         en: `Astronomers catalog ${card.word} as ${card.bayerFull} (${card.bayerShort}).`,
         zh: `天文学家将${card.zh}编目为 ${card.bayerFull}（${card.bayerShort}）。`,
       },
@@ -176,15 +176,15 @@ function buildContextFallbackExamples(card) {
   if (card.kind === 'claude-verb') {
     return [
       {
-        source: '语境参考',
-        en: `In this context, to ${card.word} means to perform the action described as "${card.zh}".`,
+        source: 'Context',
+        en: `In this context, to ${card.word} means to ${(card.en || card.zh || '').replace(/^To\s+/i, '')}`,
         zh: `在该语境中，${card.word} 表示“${card.zh}”。`,
       },
     ];
   }
   return [
     {
-      source: '天文参考',
+      source: 'Astro Ref',
       en: `${card.word} (${card.catalogType || 'celestial object'}) is cataloged in ${card.host || 'the sky'} at magnitude ${card.mag || '—'}.`,
       zh: `${card.zh}（${card.catalogType || ''}）位于 ${card.host || ''}，视星等 ${card.mag || '—'}。`,
     },
@@ -286,48 +286,91 @@ function refreshQueueAndCard(keepCurrent = false) {
   renderCurrentCard();
 }
 
+function splitCollinsBilingual(tran) {
+  const raw = String(tran || '').trim();
+  const m = raw.match(/^(.*?)\s+([\u4e00-\u9fff（《「【].*)$/);
+  if (m && /[A-Za-z]{2,}/.test(m[1])) {
+    return { en: m[1].trim(), zh: m[2].trim() };
+  }
+  return { en: '', zh: raw };
+}
+
+function buildUnifiedMeaningRows(card, lex) {
+  const cleanEe = (lex.ee || []).filter((s) => s.tran && !/https?:\/\//i.test(s.tran));
+  const rows = [];
+
+  if (lex.collins?.length) {
+    for (const s of lex.collins.slice(0, 3)) {
+      const { en, zh } = splitCollinsBilingual(s.tran);
+      rows.push({ pos: s.pos || 'n.', zh, en });
+    }
+    return rows;
+  }
+
+  if (lex.ec?.length || cleanEe.length) {
+    const ecList = lex.ec || [];
+    const maxLen = Math.min(3, Math.max(ecList.length, Math.min(2, cleanEe.length)));
+    for (let i = 0; i < maxLen; i++) {
+      const ec = ecList[i];
+      const ee = cleanEe[i] || cleanEe[0] || null;
+      rows.push({
+        pos: ec?.pos || ee?.pos || '',
+        zh: ec?.tran || (i === 0 ? card.zh : ''),
+        en: ee?.tran || '',
+      });
+    }
+    return rows;
+  }
+
+  const fallbackEn =
+    card.en ||
+    (card.kind === 'constellation'
+      ? `Constellation (${card.meaning}), genitive ${card.genitive}, abbr. ${card.abbr}`
+      : card.kind === 'star'
+      ? `Star designated ${card.bayerFull} (${card.bayerShort}) in ${card.constellation}, magnitude ${card.mag}`
+      : card.kind === 'object'
+      ? `${card.catalogType || 'Celestial object'} in ${card.host || 'the sky'}${card.mag && card.mag !== '—' ? `, mag ${card.mag}` : ''}`
+      : '');
+  rows.push({ pos: '', zh: card.zh || '', en: fallbackEn });
+  return rows;
+}
+
 function renderStage2Full(card) {
   const lex = getLex(card);
-  const hasEc = Boolean(lex.ec?.length);
 
-  // 1. Clean Core Meaning: prioritize real dictionary EC senses; never stack redundant AI gloss/notes above EC
+  // 1. Single Unified ZH-EN Bilingual Definition (replaces redundant zh + separate 词典详释 split)
   const metaSub =
     card.kind === 'constellation'
-      ? `${card.meaning} · 属格 ${card.genitive} · 缩写 ${card.abbr}`
+      ? `${card.zh} · ${card.meaning} · gen. ${card.genitive} · ${card.abbr}`
       : card.kind === 'star'
-      ? `${card.bayerShort} (${card.bayerFull}) · ${card.constellationZh} · 视星等 ${card.mag}`
-      : card.kind === 'claude-verb'
-      ? ''
-      : `${card.catalogType || ''} · ${card.host || ''}${card.mag && card.mag !== '—' ? ` · mag ${card.mag}` : ''}`;
+      ? `${card.zh} · ${card.bayerShort} (${card.bayerFull}) · ${card.constellation} · mag ${card.mag}`
+      : card.kind === 'object'
+      ? `${card.zh} · ${card.catalogType || ''} · ${card.host || ''}`
+      : '';
 
-  const ecLines = (lex.ec || [])
-    .slice(0, 4)
-    .map((s) => `<div class="sense-line"><span class="sense-pos">${escapeHtml(s.pos || '释义')}</span><span>${escapeHtml(s.tran)}</span></div>`)
+  const rows = buildUnifiedMeaningRows(card, lex);
+  const sensesHtml = rows
+    .map(
+      (r) => `
+      <div class="sense-line">
+        ${r.pos ? `<span class="sense-pos">${escapeHtml(r.pos)}</span>` : ''}
+        <span class="sense-pair">
+          ${r.zh ? `<span class="sense-zh">${escapeHtml(r.zh)}</span>` : ''}
+          ${r.en ? `<span class="sense-en">${escapeHtml(r.en)}</span>` : ''}
+        </span>
+      </div>`
+    )
     .join('');
 
-  const wfsItems = [...(lex.wfs || [])];
-  if (card.kind === 'constellation') {
-    wfsItems.unshift({ name: '属格', value: `${card.genitive} ${card.genitiveIpa || ''}` });
-  }
-  const wfsHtml = wfsItems.length
-    ? `<div class="wfs-inline">${wfsItems.map((w) => `<span class="wf-chip">${escapeHtml(w.name)}: <strong>${escapeHtml(w.value)}</strong></span>`).join('')}</div>`
-    : '';
-
-  const showTopZh = !(card.kind === 'claude-verb' && hasEc);
   $('#core-meaning').innerHTML = `
-    ${
-      showTopZh || metaSub
-        ? `<div class="core-top-line">
-            ${showTopZh ? `<span class="core-zh-main">${escapeHtml(card.zh)}</span>` : ''}
-            ${metaSub ? `<span class="core-meta-sub">${escapeHtml(metaSub)}</span>` : ''}
-          </div>`
-        : ''
-    }
-    ${ecLines ? `<div class="core-ec-list">${ecLines}</div>` : ''}
-    ${wfsHtml}
+    <div class="core-head-row">
+      <span class="core-kicker">双解释义 · Bilingual${lex.star ? ` · Collins ★×${escapeHtml(lex.star)}` : ''}</span>
+      ${metaSub ? `<span class="core-meta-sub">${escapeHtml(metaSub)}</span>` : ''}
+    </div>
+    <div class="core-ec-list">${sensesHtml}</div>
   `;
 
-  // 2. Full Bilingual Examples (ALL examples visible in 2-col desktop grid; source inlined — no standalone 4-char row)
+  // 2. Full Bilingual Examples in Single Reading Column (zero truncation, pure EN source labels)
   const examples = getAllExamples(card);
   const exWrap = $('#stage2-examples-wrap');
   exWrap.innerHTML = `
@@ -359,35 +402,23 @@ function renderStage2Full(card) {
   exWrap.appendChild(exList);
   bindExampleHeadTools(exWrap);
 
-  // 3. Open Collins + WordNet / Wiktionary Senses
-  const dsWrap = $('#stage2-dictsenses-wrap');
-  const dsBlocks = [];
-  if (lex.collins?.length) {
-    dsBlocks.push(`
-      <div class="detail-item">
-        <div class="detail-label">柯林斯英汉双解 (Collins${lex.star ? ` · ★×${lex.star}` : ''})</div>
-        ${lex.collins.map((s) => `<div class="sense-line"><span class="sense-pos">${escapeHtml(s.pos || 'n.')}</span><span>${escapeHtml(s.tran)}</span></div>`).join('')}
-      </div>
-    `);
+  // 3. Right Reference Rail: Inflections (wfs), Etymology, Word Family, Collocations, External Dicts
+  const wfsItems = [...(lex.wfs || [])];
+  if (card.kind === 'constellation') {
+    wfsItems.unshift({ name: '属格', value: `${card.genitive} ${card.genitiveIpa || ''}`.trim() });
   }
-  const cleanEe = (lex.ee || []).filter((s) => s.tran && !/https?:\/\//i.test(s.tran));
-  if (cleanEe.length) {
-    dsBlocks.push(`
-      <div class="detail-item">
-        <div class="detail-label">英英释义 (WordNet / Wiktionary)</div>
-        ${cleanEe.map((s) => `<div class="sense-line"><span class="sense-pos">${escapeHtml(s.pos || '')}</span><span>${escapeHtml(s.tran)}</span></div>`).join('')}
-      </div>
-    `);
-  }
-  if (dsBlocks.length) {
-    dsWrap.classList.remove('hidden');
-    dsWrap.innerHTML = `<div class="section-heading"><span>词典详释</span></div>${dsBlocks.join('')}`;
+  const wfsWrap = $('#stage2-wfs-wrap');
+  if (wfsItems.length) {
+    wfsWrap.classList.remove('hidden');
+    wfsWrap.innerHTML = `
+      <div class="section-heading"><span>词形变化</span></div>
+      <div class="wfs-inline">${wfsItems.map((w) => `<span class="wf-chip">${escapeHtml(w.name)}: <strong>${escapeHtml(w.value)}</strong></span>`).join('')}</div>
+    `;
   } else {
-    dsWrap.classList.add('hidden');
-    dsWrap.innerHTML = '';
+    wfsWrap.classList.add('hidden');
+    wfsWrap.innerHTML = '';
   }
 
-  // 4. Open Etymology, Word Family & Phrases
   const etymWrap = $('#stage2-etym-wrap');
   const etymParts = [];
   if (lex.etym?.length) {
@@ -432,14 +463,10 @@ function renderStage2Full(card) {
     etymWrap.innerHTML = '';
   }
 
-  const twoCol = $('#stage2-two-col');
-  twoCol.classList.toggle('hidden', dsBlocks.length === 0 && etymParts.length === 0);
-  twoCol.classList.toggle('single-col', !(dsBlocks.length && etymParts.length));
-
-  // 5. Compact 1-Strip External Authoritative Dictionaries
   const extWrap = $('#stage2-external-wrap');
   extWrap.innerHTML = `
-    <div class="dict-grid" aria-label="权威外部词典检索">${EXTERNAL_DICTS.map(
+    <div class="section-heading"><span>外部词典</span></div>
+    <div class="dict-grid" aria-label="外部词典检索">${EXTERNAL_DICTS.map(
       (d) => `<a class="dict-link" href="${d.url(card.word)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(d.name)}</span><small>${escapeHtml(d.sub)} ↗</small></a>`
     ).join('')}</div>
   `;
@@ -988,7 +1015,6 @@ function bindEvents() {
   $('#stage2-actions [data-action="know"]').addEventListener('click', () => gradeAndAdvance('know'));
   $('#stage2-actions [data-action="fuzzy"]').addEventListener('click', () => gradeAndAdvance('fuzzy'));
   $('#stage2-actions [data-action="forgot"]').addEventListener('click', () => gradeAndAdvance('forgot'));
-  $('#stage2-actions [data-action="master"]').addEventListener('click', () => gradeAndAdvance('master'));
 
   $('#btn-undo').addEventListener('click', undoLastGrade);
   $('#btn-study-again').addEventListener('click', () => {
@@ -1080,7 +1106,6 @@ function bindEvents() {
       if (e.key === '1') gradeAndAdvance('know');
       else if (e.key === '2') gradeAndAdvance('fuzzy');
       else if (e.key === '3') gradeAndAdvance('forgot');
-      else if (e.key === '4') gradeAndAdvance('master');
     }
   });
 }

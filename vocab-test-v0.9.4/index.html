@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VocabTest v0.9.4 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="main-canvas">
+      <!-- Slim Canvas Top-Layer Left Toolbar -->
+      <header class="canvas-topbar" aria-label="Workspace Controls">
+        <div class="canvas-top-left">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <strong class="brand-name">VocabTest</strong>
+          <span id="app-version-badge" class="proto-tag">v0.9.4</span>
+
+          <select id="book-select" class="top-select" aria-label="选择词书">
+            <option value="astro">天文星辰 (257)</option>
+            <option value="claude">Claude 补充词 (35)</option>
+          </select>
+
+          <select id="run-select" class="top-select" aria-label="选择周目">
+            <option value="1">一周目 · 88星座 (0/88)</option>
+            <option value="2">二周目 · 恒星拜耳 (0/90)</option>
+            <option value="3">三周目 · 其他天体 (0/79)</option>
+            <option value="all">全库 (0/257)</option>
+          </select>
+
+          <div id="star-direction-wrap" class="seg-switch hidden" aria-label="Star Drill Direction">
+            <button class="seg-btn active" data-dir="star-to-bayer">星名→拜耳</button>
+            <button class="seg-btn" data-dir="bayer-to-star">拜耳→星名</button>
+          </div>
+
+          <nav class="nav-tabs" aria-label="Main Navigation">
+            <button class="nav-btn active" data-view="study">背词</button>
+            <button class="nav-btn" data-view="deck">词库 (<span id="total-count-badge">292</span>)</button>
+            <button class="nav-btn" data-view="stats">统计</button>
+            <button class="nav-btn" data-view="import">导入</button>
+          </nav>
+
+          <details class="settings-pop" id="settings-pop">
+            <summary class="nav-btn" title="发音与背词设置">⚙</summary>
+            <div class="pop-menu">
+              <label class="pop-row"><input type="checkbox" id="toggle-ipa-front" checked /> 正面显示音标</label>
+              <label class="pop-row"><input type="checkbox" id="toggle-autoplay" checked /> 切词自动读单词</label>
+              <label class="pop-row"><input type="checkbox" id="toggle-autoplay-example" checked /> 切词自动读例句</label>
+              <div class="pop-field">
+                <span>英音女声音源</span>
+                <select id="voice-mode-select">
+                  <option value="uk-neural">神经女声 + 词典英音</option>
+                  <option value="uk-dict">纯词典英音 (Youdao)</option>
+                  <option value="uk-google">Google UK 女声</option>
+                </select>
+                <small id="active-uk-voice-label" class="pop-hint">英音女声就绪</small>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="canvas-top-right">
+          <div class="head-tags" id="card-tags"></div>
+          <span class="meter-label">今日 <strong id="today-reviewed">0</strong>/<span id="today-goal">30</span> · 复<strong id="queue-due-count">0</strong>/新<strong id="queue-new-count">0</strong></span>
+          <button id="btn-undo" class="ghost-btn" title="撤销上次评分 (Z)" disabled>↩</button>
+          <div class="memory-meter">
+            <span id="card-status-text">新词</span>
+            <div class="mem-track"><div id="card-mem-fill" class="mem-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW 1: STUDY -->
+      <main id="view-study" class="view view-study active">
+        <div class="study-stage-wrap">
+          <article id="flashcard" class="flashcard">
+            <div class="word-hero">
+              <div class="word-title-row">
+                <h2 id="card-prompt" class="card-word">Andromeda</h2>
+                <span id="card-respell" class="respell-text"></span>
+                <span id="card-subprompt" class="card-subprompt hidden"></span>
+              </div>
+              <div id="phonetic-bar" class="phonetic-bar">
+                <button id="btn-speak-uk" class="phone-btn phone-btn-primary" type="button" title="英音朗读 (R)">
+                  <span class="phone-tag">英</span><span id="ipa-uk" class="ipa-text">/ænˈdrɒmɪdə/</span><span>🔊</span>
+                </button>
+                <button id="btn-speak-us" class="phone-btn" type="button" title="美音朗读 (E)">
+                  <span class="phone-tag">美</span><span id="ipa-us" class="ipa-text">/ænˈdrɑːmədə/</span><span>🔊</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Stage 1: Untranslated English Context -->
+            <div id="stage1-example-box" class="stage1-example hidden"></div>
+
+            <!-- Stage 2: Left Main Reading Flow (Unified ZH-EN Meaning + 1-Col Examples) | Right Reference Sidebar -->
+            <div id="card-detail" class="word-detail hidden">
+              <div class="stage2-main-col">
+                <div class="core-meaning" id="core-meaning"></div>
+                <div id="stage2-examples-wrap" class="detail-section"></div>
+              </div>
+              <aside id="stage2-ref-col" class="stage2-ref-col">
+                <div id="stage2-wfs-wrap" class="detail-section hidden"></div>
+                <div id="stage2-etym-wrap" class="detail-section hidden"></div>
+                <div id="stage2-external-wrap" class="detail-section"></div>
+              </aside>
+            </div>
+          </article>
+
+          <div id="empty-queue" class="empty-queue hidden">
+            <h3>本轮待学队列已清空 ✦</h3>
+            <p>当前周目暂无到期词条，可切换周目、词书，或提前复习。</p>
+            <button id="btn-study-again" class="primary-btn">提前复习本轮词条</button>
+          </div>
+
+          <!-- Stage 1: 1 Confirm Button -> Stage 2: Strictly 3 Grade Buttons (认识 / 模糊 / 不认识) -->
+          <footer class="action-dock" id="action-dock">
+            <div id="stage1-actions" class="stage1-confirm">
+              <button id="btn-reveal-answer" type="button" class="reveal-big-btn">确认回忆 · 查看释义 <kbd>Space</kbd></button>
+            </div>
+
+            <div id="stage2-actions" class="stage2-grade-grid hidden">
+              <button class="grade-btn grade-know" data-action="know" type="button">
+                <span class="g-label" id="know-btn-label">认识 <kbd>1</kbd></span>
+                <span class="g-next" id="next-know">1天后</span>
+              </button>
+              <button class="grade-btn grade-fuzzy" data-action="fuzzy" type="button">
+                <span class="g-label" id="fuzzy-btn-label">模糊 <kbd>2</kbd></span>
+                <span class="g-next" id="next-fuzzy">本轮再记</span>
+              </button>
+              <button class="grade-btn grade-forgot" data-action="forgot" type="button">
+                <span class="g-label" id="forgot-btn-label">不认识 <kbd>3</kbd></span>
+                <span class="g-next" id="next-forgot">马上重记</span>
+              </button>
+            </div>
+          </footer>
+        </div>
+      </main>
+
+      <!-- VIEW 2: DECK BROWSER -->
+      <main id="view-deck" class="view">
+        <section class="deck-toolbar">
+          <input id="deck-search" type="search" placeholder="搜索单词、音标、中文释义或例句..." />
+          <select id="deck-filter-run" aria-label="Filter by Run">
+            <option value="all">全部周目</option>
+            <option value="1">一周目</option>
+            <option value="2">二周目</option>
+            <option value="3">三周目</option>
+          </select>
+          <select id="deck-filter-status" aria-label="Filter by Mastery">
+            <option value="all">全部状态</option>
+            <option value="new">未学</option>
+            <option value="learning">学习中</option>
+            <option value="mastered">已掌握</option>
+          </select>
+        </section>
+        <div id="deck-list" class="deck-list"></div>
+      </main>
+
+      <!-- VIEW 3: STATS & MEMORY CURVE -->
+      <main id="view-stats" class="view">
+        <section class="stats-cards" id="stats-summary"></section>
+        <section class="curve-panel">
+          <div class="panel-head">
+            <h3>记忆留存与周目进度</h3>
+            <div class="goal-picker">
+              <label for="daily-goal-select">每日目标：</label>
+              <select id="daily-goal-select">
+                <option value="20">20 词/天</option>
+                <option value="30" selected>30 词/天</option>
+                <option value="50">50 词/天</option>
+                <option value="88">88 词/天</option>
+              </select>
+            </div>
+          </div>
+          <div id="run-progress-bars" class="progress-stack"></div>
+          <div class="svg-wrap">
+            <svg id="retention-svg" viewBox="0 0 640 190" role="img" aria-label="Retention Curve"></svg>
+          </div>
+        </section>
+      </main>
+
+      <!-- VIEW 4: IMPORT / BACKUP -->
+      <main id="view-import" class="view">
+        <section class="import-grid">
+          <div class="panel-card">
+            <h3>批量导入自建词条 (TSV / 纯文本)</h3>
+            <p class="muted">支持 <code>单词\t释义</code> 或纯文本按行粘贴（自动加入当前词书）。</p>
+            <textarea id="import-textarea" rows="7" placeholder="示例：&#10;nebula	[天文] 星云"></textarea>
+            <div class="btn-row">
+              <button id="btn-import-paste" class="primary-btn">解析并导入</button>
+              <span id="import-feedback" class="feedback-msg"></span>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>本地进度备份</h3>
+            <p class="muted">学习进度与自建词条保存在浏览器 <code>localStorage</code>，可随时导出 JSON 或重置。</p>
+            <div class="btn-row">
+              <button id="btn-export-json" class="secondary-btn">导出进度 (.json)</button>
+              <label class="secondary-btn file-label">
+                导入 JSON
+                <input id="input-import-json" type="file" accept="application/json" hidden />
+              </label>
+              <button id="btn-reset-progress" class="danger-btn">清空记录</button>
+            </div>
+            <p id="backup-feedback" class="feedback-msg" style="margin-top:8px"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

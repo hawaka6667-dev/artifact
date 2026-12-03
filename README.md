@@ -22,7 +22,7 @@ One folder per artifact, named `<slug>-v<version>`. Each folder holds the page a
 | `lagrange-points-v3/` | 限制性三体问题与拉格朗日点 Lagrange Points (CR3BP): dark night-chart UI with depth-style potential bands, 0.5x–5x speed, wheel/pinch zoom and pan, favorites plus 7 built-in orbits (Lyapunov, DRO, lunar loops, Trojan tadpoles, binary S/P-type) | 3 | 87.8 KB |
 | `retrograde-motion-v1/` | 行星视逆行天体力学模拟器 Apparent Retrograde Motion: ecliptic north pole top-down view and geocentric sky projection for Mars (opposition) and Venus (inferior conjunction), with sightline fan, velocity vectors, and S-loop trail | 1 | 49.6 KB |
 | `selenographic-globe-v3/` | 月面地理球仪 Selenographic Globe: rotatable 3D Moon from the Wikipedia Selenography article; graticule, Riccioli octants, 48 named features, phase and libration, full-moon colour from atmospheric extinction at a chosen Moon altitude, physically computed lunar eclipse (penumbra, umbra lit by refracted sunlight, Danjon L, magnitude drop), Whitaker crater-letter dial, naming and mapping history, zh/EN | 3 | 86.7 KB |
-| `vocab-test-v0.9.3/` | VocabTest Prototype · 天文星辰 & Claude 动词: fixed TTS pronunciation (stopped passing phonetic respell hints, added Chrome GC/timeout guards), auto-play sentence reading chain (`自动例句 ✓` + `S`), zero-scroll multi-col grid, no Stage 1 pagination, inline source tags, and clean EC core senses | 0.9.3 | 894 KB |
+| `vocab-test-v0.9.4/` | VocabTest Prototype · 天文星辰 & Claude 动词: 3-grade study flow (`认识 1` / `模糊 2` / `不认识 3`, no 4th `斩`), single-column `14.5px` examples keeping 100% of sentences with zero vertical page scrollbar, single unified `ZH–EN` bilingual definition card replacing `zh` + `详释`, pure English source badges, and verified TTS + example autoplay | 0.9.4 | 901 KB |
 
 ## Rights
 

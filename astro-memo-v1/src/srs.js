@@ -1,9 +1,10 @@
 /**
- * MaiMemo-inspired Spaced Repetition System (SRS) & persistence store.
+ * Spaced Repetition System (SRS) & localStorage persistence store.
  * Grades: 'forgot' (1), 'fuzzy' (2), 'know' (3), 'master' (4).
  */
 
-const STORAGE_KEY = 'astro_memo_state_v1';
+const STORAGE_KEY = 'vocab_test_proto_v1';
+const LEGACY_KEY = 'astro_memo_state_v1';
 
 export function todayKey(ts = Date.now()) {
   const d = new Date(ts);
@@ -15,20 +16,19 @@ export function todayKey(ts = Date.now()) {
 
 export function createDefaultState() {
   return {
-    version: 1,
+    version: 2,
     dailyGoal: 30,
     autoPlayAudio: true,
     usePhoneticHintSpeech: true,
-    progress: {}, // cardId -> { reps, intervalDays, ease, lapses, dueAt, status, lastRating, updatedAt }
-    notes: {},    // cardId -> custom user mnemonic note
-    customCards: [], // user-imported extra cards
-    dailyLogs: {}, // YYYY-MM-DD -> { reviewed, newLearned, forgot, fuzzy, know }
+    progress: {},
+    customCards: [],
+    dailyLogs: {},
   };
 }
 
 export function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
     if (!raw) return createDefaultState();
     const parsed = JSON.parse(raw);
     return { ...createDefaultState(), ...parsed };

@@ -5,11 +5,15 @@ import { APP_VERSION } from './version.js';
 import {
   applyReview,
   buildStudyQueue,
+  computeDiagnostics,
   computeRunStats,
   createDefaultState,
+  formatIntervalLabel,
   getCardProgress,
+  getIntradayEntry,
   loadState,
-  previewIntervals,
+  pickNextStudyCard,
+  previewButtonHints,
   restoreReviewSnapshot,
   saveState,
   todayKey,
@@ -66,7 +70,7 @@ let lastAction = null;
 let autoExampleTimer = null;
 let pendingAudioUnlock = false;
 let sessionOverrideQueue = null;
-let intradayQueue = [];
+let lastGradedId = null;
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -214,6 +218,7 @@ function switchView(viewName) {
     renderDeckList();
   }
   if (viewName === 'stats') renderStats();
+  if (viewName === 'ref') renderRefView();
 }
 
 function syncDeckFilterLabels() {
@@ -244,49 +249,24 @@ function updateRunPills() {
   $('#star-direction-wrap').classList.toggle('hidden', !(activeBook === 'astro' && activeRun === '2'));
 }
 
-function pickFromIntradayQueue(allowPositiveCountdown = false) {
-  const scoped = intradayQueue.filter(
-    (item) => item.book === activeBook && (activeRun === 'all' || item.run === Number(activeRun))
-  );
-  if (!scoped.length) return null;
-  const ready = scoped.filter((item) => item.countdown <= 0);
-  const picked = ready.length
-    ? ready[0]
-    : allowPositiveCountdown
-    ? [...scoped].sort((a, b) => a.countdown - b.countdown)[0]
-    : null;
-  if (!picked) return null;
-  intradayQueue = intradayQueue.filter((item) => item !== picked);
-  return findCardById(picked.id);
-}
-
 function refreshQueueAndCard(keepCurrent = false) {
   updateRunPills();
   const cards = activeBookCards();
-  const { dueCards, newCards, queue } = buildStudyQueue(cards, state, activeRun);
+  const { card: pickedCard, queueData } = pickNextStudyCard(cards, state, activeBook, activeRun, lastGradedId);
   const log = state.dailyLogs[todayKey()] || { reviewed: 0 };
 
-  const intradayCount = intradayQueue.filter(
-    (item) => item.book === activeBook && (activeRun === 'all' || item.run === Number(activeRun))
-  ).length;
-  $('#today-reviewed').textContent = String(log.reviewed);
+  $('#today-reviewed').textContent = String(log.reviewed || 0);
   $('#today-goal').textContent = String(state.dailyGoal);
-  $('#queue-due-count').textContent = String(dueCards.length + intradayCount);
-  $('#queue-new-count').textContent = String(newCards.length);
+  $('#queue-due-count').textContent = String(queueData.dueCards.length);
+  $('#queue-consolidate-count').textContent = String(queueData.consolidating.length);
+  $('#queue-new-count').textContent = String(queueData.newCards.length);
 
   if (sessionOverrideQueue && sessionOverrideQueue.length > 0) {
     if (!keepCurrent || !currentCard) currentCard = sessionOverrideQueue[0];
   } else {
     sessionOverrideQueue = null;
     if (!keepCurrent || !currentCard) {
-      const readyIntraday = pickFromIntradayQueue(false);
-      if (readyIntraday) {
-        currentCard = readyIntraday;
-      } else if (queue.length > 0) {
-        currentCard = queue[0];
-      } else {
-        currentCard = pickFromIntradayQueue(true);
-      }
+      currentCard = pickedCard;
     }
   }
 
@@ -504,9 +484,28 @@ function renderCurrentCard() {
   $('#card-tags').innerHTML = state.showCardTags ? tags.join('') : '';
   $('#card-tags').classList.toggle('hidden', !state.showCardTags);
 
+  const intradayEntry = getIntradayEntry(state, card.id);
   const memPct = prog.status === 'mastered' ? 100 : prog.status === 'new' ? 0 : Math.min(95, Math.round(prog.reps * 22 + 15));
-  $('#card-status-text').textContent = prog.status === 'new' ? '新词' : prog.status === 'mastered' ? '已牢记' : `记忆度 ${memPct}%`;
+  $('#card-status-text').textContent = intradayEntry
+    ? `巩固中 (${intradayEntry.passesDone}/${intradayEntry.passesRequired})`
+    : prog.status === 'new'
+    ? '新词'
+    : prog.status === 'mastered'
+    ? '已牢记'
+    : `记忆度 ${memPct}%`;
   $('#card-mem-fill').style.width = `${memPct}%`;
+
+  const consPill = $('#card-consolidate-pill');
+  if (consPill) {
+    if (intradayEntry) {
+      const modeName = intradayEntry.mode === 'forgot' ? '忘记重背' : '模糊巩固';
+      consPill.textContent = `${modeName} · 认识 ${intradayEntry.passesDone}/${intradayEntry.passesRequired}`;
+      consPill.className = `consolidate-pill ${intradayEntry.mode === 'forgot' ? 'consolidate-forgot' : 'consolidate-fuzzy'}`;
+    } else {
+      consPill.className = 'consolidate-pill hidden';
+      consPill.textContent = '';
+    }
+  }
 
   if (reverseStarMode) {
     $('#card-prompt').textContent = `${card.bayerShort} · ${card.bayerFull}`;
@@ -594,14 +593,14 @@ function renderCurrentCard() {
   $('#stage2-actions').classList.toggle('hidden', stage !== 'detail');
 
   if (stage === 'detail') {
-    const nextMap = previewIntervals(prog);
-    const isNew = prog.status === 'new';
+    const hints = previewButtonHints(prog, intradayEntry);
+    const isFreshFirst = prog.status === 'new' && !intradayEntry;
     $('#know-btn-label').innerHTML = `认识 <kbd>1</kbd>`;
-    $('#fuzzy-btn-label').innerHTML = `${isNew ? '不确定' : '模糊'} <kbd>2</kbd>`;
-    $('#forgot-btn-label').innerHTML = `${isNew ? '不认识' : '忘记'} <kbd>3</kbd>`;
-    $('#next-know').textContent = nextMap.know;
-    $('#next-fuzzy').textContent = '本轮再记';
-    $('#next-forgot').textContent = '马上重记';
+    $('#fuzzy-btn-label').innerHTML = `${isFreshFirst ? '不确定' : '模糊'} <kbd>2</kbd>`;
+    $('#forgot-btn-label').innerHTML = `${isFreshFirst ? '不认识' : '忘记'} <kbd>3</kbd>`;
+    $('#next-know').textContent = hints.know;
+    $('#next-fuzzy').textContent = hints.fuzzy;
+    $('#next-forgot').textContent = hints.forgot;
   }
 }
 
@@ -726,15 +725,6 @@ function inspectCardById(cardId) {
   playStudyAudioSequence(target, { withExample: true });
 }
 
-function enqueueIntraday(card, rating) {
-  intradayQueue = intradayQueue.filter((item) => item.id !== card.id);
-  if (rating === 'forgot') {
-    intradayQueue.push({ id: card.id, book: card.book || activeBook, run: card.run, countdown: 1 });
-  } else if (rating === 'fuzzy') {
-    intradayQueue.push({ id: card.id, book: card.book || activeBook, run: card.run, countdown: 3 });
-  }
-}
-
 function revealAnswer() {
   if (!currentCard || stage === 'detail') return;
   const unlockedNow = pendingAudioUnlock;
@@ -752,16 +742,28 @@ function revealAnswer() {
 function gradeAndAdvance(rating) {
   if (!currentCard) return;
   const reviewedId = currentCard.id;
-  const { prev, prevLogSnapshot, dayKey } = applyReview(state, reviewedId, rating);
-  lastAction = { cardId: reviewedId, prevProgress: prev, prevLog: prevLogSnapshot, dayKey };
+  const { prev, prevLogSnapshot, prevIntradaySnapshot, dayKey } = applyReview(
+    state,
+    currentCard,
+    rating,
+    Date.now(),
+    { book: activeBook, runFilter: activeRun }
+  );
+  lastAction = {
+    cardId: reviewedId,
+    prevProgress: prev,
+    prevLog: prevLogSnapshot,
+    prevIntraday: prevIntradaySnapshot,
+    dayKey,
+  };
+  lastGradedId = reviewedId;
   $('#btn-undo').disabled = false;
-
-  for (const item of intradayQueue) item.countdown = Math.max(0, item.countdown - 1);
-  enqueueIntraday(currentCard, rating);
 
   if (sessionOverrideQueue) {
     sessionOverrideQueue = sessionOverrideQueue.filter((c) => c.id !== reviewedId);
-    if (rating === 'forgot' || rating === 'fuzzy') sessionOverrideQueue.push(currentCard);
+    if (getIntradayEntry(state, reviewedId)) {
+      sessionOverrideQueue.push(currentCard);
+    }
   }
 
   advanceNextWord();
@@ -778,8 +780,8 @@ function undoLastGrade() {
   if (!lastAction) return;
   const snap = lastAction;
   restoreReviewSnapshot(state, snap.cardId, snap);
-  intradayQueue = intradayQueue.filter((item) => item.id !== snap.cardId);
   lastAction = null;
+  lastGradedId = null;
   $('#btn-undo').disabled = true;
   currentCard = findCardById(snap.cardId);
   stage = 'recall';
@@ -869,10 +871,10 @@ function renderStats() {
   const stats = computeRunStats(bookCards, state);
   const allStats = computeRunStats(allCardsAllBooks(), state);
   const cfg = BOOKS[activeBook];
-  const log = state.dailyLogs[todayKey()] || { reviewed: 0 };
+  const log = state.dailyLogs[todayKey()] || { reviewed: 0, consolidationTaps: 0, graduated: 0 };
 
   $('#stats-summary').innerHTML = `
-    <div class="stat-card"><div class="stat-num">${log.reviewed}</div><div class="stat-lbl">今日已背诵</div></div>
+    <div class="stat-card"><div class="stat-num">${log.reviewed || 0}</div><div class="stat-lbl">今日已背单词 (巩固 ${log.consolidationTaps || 0} 次)</div></div>
     <div class="stat-card"><div class="stat-num">${stats.all.learning + stats.all.mastered}/${stats.all.total}</div><div class="stat-lbl">${escapeHtml(cfg.name)} 已激活</div></div>
     <div class="stat-card"><div class="stat-num">${allStats.all.mastered}/${allStats.all.total}</div><div class="stat-lbl">全站总牢记 (≥14天)</div></div>
     <div class="stat-card"><div class="stat-num">${stats.all.dueNow}</div><div class="stat-lbl">当前词书到期</div></div>
@@ -963,6 +965,171 @@ function handleImportText() {
 function syncVoiceLabel() {
   const el = $('#active-uk-voice-label');
   if (el) el.textContent = `当前: ${describeActiveUkVoice()}`;
+}
+
+function buildFeedbackMarkdown() {
+  const all = allCardsAllBooks();
+  const diag = computeDiagnostics(all, state);
+  const notes = state.feedbackNotes || [];
+  const lines = [
+    `# VocabTest [HACK] v${APP_VERSION} 自我反馈与诊断报告 (${todayKey()})`,
+    '',
+    `- 今日学习: ${diag.log.reviewed || 0} 词 (巩固回想 ${diag.log.consolidationTaps || 0} 次, 巩固结业 ${diag.log.graduated || 0} 词)`,
+    `- 今日初见识别率: ${diag.knowRate === null ? '—' : `${diag.knowRate}%`}`,
+    `- 累计遗忘 (Lapses): ${diag.totalLapses} | 当前待巩固: ${diag.activeIntradayCount} 词`,
+    '',
+    '## 高频遗忘 / 模糊词 Top',
+    ...(diag.hardCards.length
+      ? diag.hardCards.map(
+          ({ card, prog }) =>
+            `- **${card.word}** (${card.zh || ''}) · 遗忘 ${prog.lapses} 次 · ease ${prog.ease.toFixed(2)} · 下次 ${formatIntervalLabel(prog.intervalDays || 1)}`
+        )
+      : ['- 暂无高难词条']),
+    '',
+    '## 自我反馈与改进建议',
+    ...(notes.length
+      ? notes.map(
+          (n) =>
+            `- [${n.done ? 'x' : ' '}] **[${n.category} · ${n.severity}]**${n.word ? ` \`${n.word}\`` : ''} (${n.dayKey}): ${n.text}`
+        )
+      : ['- 暂无手动记录建议']),
+  ];
+  return lines.join('\n');
+}
+
+function renderRefView() {
+  const all = allCardsAllBooks();
+  const diag = computeDiagnostics(all, state);
+
+  $('#ref-diag-cards').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${diag.knowRate === null ? '—' : `${diag.knowRate}%`}</div><div class="stat-lbl">今日初见认识率</div></div>
+    <div class="stat-card"><div class="stat-num">${diag.activeIntradayCount}</div><div class="stat-lbl">当前待巩固词数</div></div>
+    <div class="stat-card"><div class="stat-num">${diag.totalLapses}</div><div class="stat-lbl">累计遗忘次数</div></div>
+    <div class="stat-card"><div class="stat-num">${(state.feedbackNotes || []).filter((n) => !n.done).length}</div><div class="stat-lbl">待处理建议数</div></div>
+  `;
+
+  const weakWrap = $('#ref-weak-wrap');
+  const practiceBtn = $('#btn-practice-weak');
+  if (practiceBtn) practiceBtn.disabled = diag.hardCards.length === 0;
+
+  if (!diag.hardCards.length) {
+    weakWrap.innerHTML = '<div class="muted" style="margin-top:8px">暂无高频遗忘/模糊词，背词过程中点击「模糊 / 忘记」会自动沉淀到这里。</div>';
+  } else {
+    weakWrap.innerHTML = `
+      <div class="detail-label" style="margin-top:8px">高频易错 / 模糊热点词（点击跳转精学）</div>
+      <div class="weak-pills">
+        ${diag.hardCards
+          .map(
+            ({ card, prog }) =>
+              `<button type="button" class="weak-pill" data-card-id="${escapeHtml(card.id)}">
+                <strong>${escapeHtml(card.word)}</strong>
+                <span>忘${prog.lapses} · ${escapeHtml(prog.lastRating === 'forgot' ? '忘' : prog.lastRating === 'fuzzy' ? '模' : `${Math.round(prog.intervalDays)}d`)}</span>
+              </button>`
+          )
+          .join('')}
+      </div>
+    `;
+    weakWrap.querySelectorAll('.weak-pill').forEach((btn) =>
+      btn.addEventListener('click', () => inspectCardById(btn.dataset.cardId))
+    );
+  }
+
+  const fbList = $('#fb-list');
+  const notes = state.feedbackNotes || [];
+  if (!notes.length) {
+    fbList.innerHTML = '<div class="muted" style="margin-top:8px">暂无自建反馈记录，使用上方表单随时记下任何体验手感问题。</div>';
+  } else {
+    fbList.innerHTML = notes
+      .map(
+        (item) => `
+      <div class="fb-item ${item.done ? 'fb-done' : ''}" data-fb-id="${escapeHtml(item.id)}">
+        <div class="fb-item-head">
+          <div class="fb-item-tags">
+            <span class="badge">${escapeHtml(item.category)}</span>
+            <span class="badge ${item.severity === 'Bug' ? 'badge-rose' : item.severity === '顺畅' ? 'badge-emerald' : 'badge-amber'}">${escapeHtml(item.severity)}</span>
+            ${item.word ? `<button type="button" class="fb-word-link" data-word="${escapeHtml(item.word)}">${escapeHtml(item.word)}</button>` : ''}
+            <span class="muted">${escapeHtml(item.dayKey)}</span>
+          </div>
+          <div class="fb-item-ops">
+            <button type="button" class="ghost-btn" data-op="toggle">${item.done ? '重开' : '已解决'}</button>
+            <button type="button" class="ghost-btn" data-op="del">删除</button>
+          </div>
+        </div>
+        <div class="fb-item-body">${escapeHtml(item.text)}</div>
+      </div>`
+      )
+      .join('');
+
+    fbList.querySelectorAll('.fb-word-link').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const w = btn.dataset.word?.toLowerCase();
+        const found = all.find((c) => c.word.toLowerCase() === w);
+        if (found) inspectCardById(found.id);
+      })
+    );
+    fbList.querySelectorAll('[data-op="toggle"]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const id = btn.closest('.fb-item').dataset.fbId;
+        const target = (state.feedbackNotes || []).find((n) => n.id === id);
+        if (target) {
+          target.done = !target.done;
+          saveState(state);
+          renderRefView();
+        }
+      })
+    );
+    fbList.querySelectorAll('[data-op="del"]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const id = btn.closest('.fb-item').dataset.fbId;
+        state.feedbackNotes = (state.feedbackNotes || []).filter((n) => n.id !== id);
+        saveState(state);
+        renderRefView();
+      })
+    );
+  }
+
+  $('#ref-spec-content').innerHTML = `
+    <div class="ref-card">
+      <h4>1. 墨墨风格 · 当日巩固与长期调度分离规则</h4>
+      <table class="ref-table">
+        <thead><tr><th>点击时机</th><th>认识 (1)</th><th>模糊 / 不确定 (2)</th><th>忘记 / 不认识 (3)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>当日初次判定</strong><br/><span class="muted">(决定长期天数)</span></td>
+            <td>当日结束；<br/>间隔 <code>1d → 3d → I×E</code> (<code>≥14d</code> 牢记)</td>
+            <td>锁定短期复习 (<code>1d</code> 或原间隔 <code>×0.65</code>)；入巩固队列 <strong>隔 3 词</strong> 再现，需认识 2 次</td>
+            <td>锁定 <code>1天后</code> 重检 + <code>lapses+1</code>；入巩固队列 <strong>隔 1 词</strong> 快现，需认识 2 次</td>
+          </tr>
+          <tr>
+            <td><strong>当日巩固队列中</strong><br/><span class="muted">(仅调当日间距)</span></td>
+            <td>第1次通过 → <strong>隔 4/6 词</strong>再检；<br/>第2次通过 → <strong>当日巩固完成</strong></td>
+            <td>重置巩固计数 (<code>0/2</code>)，<strong>隔 3 词</strong> 再现；不二次破坏长期天数</td>
+            <td>重置巩固计数 (<code>0/2</code>)，降为急巩固 <strong>隔 1 词</strong> 快现；不重复累计遗忘</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:6px">所有巩固队列持久化于浏览器 <code>localStorage</code>（切换周目/刷新不丢失），<code>↩ 撤销 (Z)</code> 完整回滚进度、当日计数与队列快照。</p>
+    </div>
+
+    <div class="ref-card">
+      <h4>2. 键盘快捷键与语音流程</h4>
+      <div class="ref-kv-grid">
+        <div><kbd>Space</kbd> / <kbd>Enter</kbd><span>确认回忆，进入释义与对照并自动播第 1 条例句</span></div>
+        <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>认识 / 模糊 / 忘记 评分推进</span></div>
+        <div><kbd>R</kbd> / <kbd>E</kbd><span>英音 (Sonia) / 美音 (Jenny) 读单词</span></div>
+        <div><kbd>S</kbd> / <kbd>Z</kbd><span>重播第 1 条例句 / 撤销上一次评分</span></div>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <h4>3. 词库与发音语料架构 (v${escapeHtml(APP_VERSION)})</h4>
+      <ul class="ref-ul">
+        <li><strong>双词库总计 292 词</strong>：天文星辰 <code>257</code>（88 星座 / 90 恒星含拜耳双向 / 79 天体）+ Claude 补充词 <code>35</code>（烹饪科幻 / 动作工程 / 幽默俚语）+ 自定义 TSV 导入。</li>
+        <li><strong>离线级高清语音兜底</strong>：预置 <code>442</code> 条 Microsoft Sonia/Jenny MP3 → 有道词典音 → 本地 Windows 女声 → 音近提示，断网与 GFW 下零阻塞。</li>
+        <li><strong>双语精简版式</strong>：全宽单列例句流，<code>双解释义 (ZH–EN)</code> 优先顺序 <code>Collins → Youdao EC+EE → Context</code>；外部权威词典与字号调节收纳于顶栏 <code>⚙ 设置</code>。</li>
+      </ul>
+    </div>
+  `;
 }
 
 function bindEvents() {
@@ -1081,10 +1248,75 @@ function bindEvents() {
   $('#btn-study-again').addEventListener('click', () => {
     const cards = activeBookCards();
     sessionOverrideQueue = activeRun === 'all' ? [...cards] : cards.filter((c) => c.run === Number(activeRun));
+    lastGradedId = null;
     stage = 'recall';
     currentCard = null;
     refreshQueueAndCard(false);
     playStudyAudioSequence(currentCard, { withExample: false });
+  });
+
+  $('#btn-practice-weak').addEventListener('click', () => {
+    const diag = computeDiagnostics(allCardsAllBooks(), state);
+    if (!diag.hardCards.length) return;
+    sessionOverrideQueue = diag.hardCards.map((x) => x.card);
+    lastGradedId = null;
+    switchView('study');
+    stage = 'recall';
+    currentCard = null;
+    refreshQueueAndCard(false);
+    playStudyAudioSequence(currentCard, { withExample: false });
+  });
+
+  $('#btn-fill-current-word').addEventListener('click', () => {
+    if (currentCard) {
+      $('#fb-word').value = currentCard.word;
+      $('#fb-note').focus();
+    } else {
+      $('#fb-status-msg').textContent = '当前背词区无选中词条。';
+    }
+  });
+
+  $('#btn-fb-save').addEventListener('click', () => {
+    const text = $('#fb-note').value.trim();
+    const msg = $('#fb-status-msg');
+    if (!text) {
+      msg.textContent = '请先填写反馈或建议内容。';
+      return;
+    }
+    const entry = {
+      id: `fb:${Date.now()}:${Math.random().toString(36).slice(2, 6)}`,
+      category: $('#fb-category').value,
+      severity: $('#fb-severity').value,
+      word: $('#fb-word').value.trim(),
+      text,
+      dayKey: todayKey(),
+      done: false,
+    };
+    state.feedbackNotes = [entry, ...(state.feedbackNotes || [])];
+    saveState(state);
+    $('#fb-note').value = '';
+    msg.textContent = '已保存到本地反馈列表。';
+    renderRefView();
+  });
+
+  $('#btn-fb-copy').addEventListener('click', async () => {
+    const md = buildFeedbackMarkdown();
+    try {
+      await navigator.clipboard.writeText(md);
+      $('#fb-status-msg').textContent = '已复制 Markdown 报告到剪贴板。';
+    } catch {
+      $('#fb-status-msg').textContent = '剪贴板受限，请改用「导出 .md」。';
+    }
+  });
+
+  $('#btn-fb-export').addEventListener('click', () => {
+    const md = buildFeedbackMarkdown();
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `vocab-test-feedback-${todayKey()}.md`;
+    a.click();
+    $('#fb-status-msg').textContent = '已导出 Markdown 报告。';
   });
 
   $('#deck-search').addEventListener('input', renderDeckList);
@@ -1114,9 +1346,9 @@ function bindEvents() {
       const parsed = JSON.parse(await file.text());
       Object.assign(state, createDefaultState(), parsed);
       saveState(state);
-      intradayQueue = [];
       sessionOverrideQueue = null;
       lastAction = null;
+      lastGradedId = null;
       currentCard = null;
       $('#btn-undo').disabled = true;
       refreshQueueAndCard(false);
@@ -1132,9 +1364,10 @@ function bindEvents() {
     if (!window.confirm('确认清空全部背词学习记录？')) return;
     state.progress = {};
     state.dailyLogs = {};
-    intradayQueue = [];
+    state.intraday = [];
     sessionOverrideQueue = null;
     lastAction = null;
+    lastGradedId = null;
     currentCard = null;
     stage = 'recall';
     $('#btn-undo').disabled = true;

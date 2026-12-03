@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.10.0 (2026-12-03)
+- Redesign **`模糊` (`fuzzy`) and `忘记` (`forgot`) SRS consolidation flow** aligned with **MaiMemo (墨墨背单词)**:
+  - Separate **first-encounter long-term scheduling** from **intraday queue repetition**: clicking `模糊`/`忘记` during intraday consolidation only updates intraday card-gap spacing (`passesDone` toward 2 required clean passes; `gap = 1 / 3 / 4 / 6`), never corrupting `reps`, inflating `intervalDays` (`×0.65` instead of erroneous `×1.2`), or double-counting daily word goals.
+  - Persist `state.intraday` queue across reloads/run switches in `localStorage`, add immediate-repeat guard (`lastGradedId`), full snapshot `↩ 撤销 (Z)` rollback (`progress + dailyLogs + intraday`), and live UI feedback (`#card-consolidate-pill` + dynamic Stage 2 button sublabels + `固` queue counter).
+- Add dedicated **`反馈 · Ref` view module** (`#view-ref`):
+  - **Self-Feedback & Diagnostics**: real-time lapse/hard-word hotspots (clickable to inspect or launch one-click **`抽背易错词`** sprint), persistent structured improvement notes (`localStorage` + backup JSON), and one-click Markdown report copy/export.
+  - **System Reference (`Ref`)**: concise MaiMemo-aligned intraday/long-term rule table, keyboard shortcut legend, and deck/corpus/TTS specification.
+
 ## v0.9.9 (2026-12-03)
 - Consolidate font scaling and secondary UI controls inside the **`⚙ 设置`** menu (`#settings-pop`):
   - Add real-time reading font size controls (`#font-size-range` `12px–19px`, `A-`/`A+`/reset) scaling headword, definitions, and bilingual examples live.

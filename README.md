@@ -22,7 +22,7 @@ One folder per artifact, named `<slug>-v<version>`. Each folder holds the page a
 | `lagrange-points-v3/` | 限制性三体问题与拉格朗日点 Lagrange Points (CR3BP): dark night-chart UI with depth-style potential bands, 0.5x–5x speed, wheel/pinch zoom and pan, favorites plus 7 built-in orbits (Lyapunov, DRO, lunar loops, Trojan tadpoles, binary S/P-type) | 3 | 87.8 KB |
 | `retrograde-motion-v1/` | 行星视逆行天体力学模拟器 Apparent Retrograde Motion: ecliptic north pole top-down view and geocentric sky projection for Mars (opposition) and Venus (inferior conjunction), with sightline fan, velocity vectors, and S-loop trail | 1 | 49.6 KB |
 | `selenographic-globe-v3/` | 月面地理球仪 Selenographic Globe: rotatable 3D Moon from the Wikipedia Selenography article; graticule, Riccioli octants, 48 named features, phase and libration, full-moon colour from atmospheric extinction at a chosen Moon altitude, physically computed lunar eclipse (penumbra, umbra lit by refracted sunlight, Danjon L, magnitude drop), Whitaker crater-letter dial, naming and mapping history, zh/EN | 3 | 86.7 KB |
-| `vocab-test-v0.9.9/` | VocabTest [HACK] · 天文星辰 & Claude 动词: font scaling (`12-19px`), display toggles (respell/sources/meta/tags), voice selector & 10 external dictionaries consolidated into `⚙ 设置`; Stage 1 word-only -> Stage 2 auto-plays Example #1 via 442 Sonia/Jenny MP3s, 100% full-width 1-col layout, unified `ZH–EN` card, 3-grade flow | 0.9.9 | 12.0 MB |
+| `vocab-test-v0.10.0/` | VocabTest [HACK] · 天文星辰 & Claude 动词: MaiMemo-aligned `模糊`/`忘记` intraday consolidation queue (`gap = 1/3/4/6`, 2 clean passes persisted in `localStorage` without corrupting long-term `reps` or daily word goal) + `反馈 · Ref` self-feedback, diagnostics & system spec view | 0.10.0 | 12.0 MB |
 
 ## Rights
 

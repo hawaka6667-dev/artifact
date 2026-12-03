@@ -102,7 +102,7 @@
               </div>
             </div>
             <p id="card-subprompt" class="card-subprompt hidden"></p>
-            <div id="recall-hint-box" class="recall-hint hidden"></div>
+            <div id="stage1-example-box" class="stage1-example hidden"></div>
           </div>
 
           <!-- Stage 2: Compact Word Object -->
@@ -136,16 +136,16 @@
       <footer class="action-dock" id="action-dock">
         <div id="stage1-actions" class="stage1-grid">
           <button class="grade-btn grade-know" data-action="know">
-            <span class="g-label">认识 <kbd>1</kbd></span>
+            <span class="g-label" id="know-btn-label">认识 <kbd>1</kbd></span>
             <span class="g-next" id="next-know">1天后</span>
           </button>
-          <button class="grade-btn grade-fuzzy" data-action="hint-or-fuzzy">
-            <span class="g-label" id="fuzzy-btn-label">提示 / 模糊 <kbd>2</kbd></span>
-            <span class="g-next" id="next-fuzzy">例句线索</span>
+          <button class="grade-btn grade-fuzzy" data-action="fuzzy">
+            <span class="g-label" id="fuzzy-btn-label">模糊 <kbd>2</kbd></span>
+            <span class="g-next" id="next-fuzzy">本轮再记</span>
           </button>
           <button class="grade-btn grade-forgot" data-action="forgot">
-            <span class="g-label">忘记 <kbd>3</kbd></span>
-            <span class="g-next" id="next-forgot">10分钟后</span>
+            <span class="g-label" id="forgot-btn-label">忘记 <kbd>3</kbd></span>
+            <span class="g-next" id="next-forgot">马上重记</span>
           </button>
         </div>
 

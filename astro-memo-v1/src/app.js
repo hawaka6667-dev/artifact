@@ -59,10 +59,11 @@ let activeRun = '1';
 let starDirection = 'star-to-bayer';
 let currentCard = null;
 let stage = 'recall'; // 'recall' | 'detail'
-let hintShown = false;
+let stage1ExampleIdx = 0;
 let activeLexTab = 'examples';
 let lastAction = null;
 let sessionOverrideQueue = null;
+let intradayQueue = []; // cards marked fuzzy/forgot re-appear within current session
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -195,8 +196,16 @@ function refreshQueueAndCard(keepCurrent = false) {
     if (!keepCurrent || !currentCard) currentCard = sessionOverrideQueue[0];
   } else {
     sessionOverrideQueue = null;
-    if (!keepCurrent || !currentCard || !queue.some((c) => c.id === currentCard.id)) {
-      currentCard = queue[0] || null;
+    if (!keepCurrent || !currentCard) {
+      // Interleave intraday fuzzy/forgot re-queue cards back into active session
+      const scopedIntraday = intradayQueue.filter((item) => item.countdown <= 0 && item.book === activeBook && (activeRun === 'all' || item.run === Number(activeRun)));
+      if (scopedIntraday.length > 0) {
+        const picked = scopedIntraday[0];
+        intradayQueue = intradayQueue.filter((item) => item !== picked);
+        currentCard = findCardById(picked.id) || queue[0] || null;
+      } else {
+        currentCard = queue[0] || null;
+      }
     }
   }
 
@@ -480,14 +489,41 @@ function renderCurrentCard() {
   $('#ipa-uk').textContent = ukIpa;
   $('#card-respell').textContent = card.respell ? `(${card.respell})` : '';
 
-  const hintBox = $('#recall-hint-box');
-  if (stage === 'recall' && hintShown) {
-    const firstEx = getAllExamples(card)[0];
-    hintBox.innerHTML = `<strong>例句线索：</strong>${highlightTarget(firstEx.en, card.word)}`;
-    hintBox.classList.remove('hidden');
+  const exBox = $('#stage1-example-box');
+  if (stage === 'recall') {
+    const examples = getAllExamples(card);
+    const idx = stage1ExampleIdx % examples.length;
+    const ex = examples[idx];
+    // Never reveal the English star name in reverse Bayer->Star recall, and never show Chinese on Stage 1
+    const rawSentence = ex.en || '';
+    const displayHtml = reverseStarMode
+      ? escapeHtml(rawSentence).replace(new RegExp(`\\b(${card.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[a-z]*)\\b`, 'gi'), '<mark>______</mark>')
+      : highlightTarget(rawSentence, card.word);
+
+    exBox.innerHTML = `
+      <div class="stage1-ex-body">
+        <div>${displayHtml}</div>
+        <div class="stage1-ex-meta">语境例句 (${escapeHtml(ex.source)}${examples.length > 1 ? ` · ${idx + 1}/${examples.length}` : ''}) · 选中释义后显示中文</div>
+      </div>
+      <div class="stage1-ex-actions">
+        <button type="button" class="sent-speak-btn" data-ex-speak="1" title="英音朗读例句">🔊</button>
+        ${examples.length > 1 ? `<button type="button" class="sent-speak-btn" data-ex-next="1" title="换一句例句">↻</button>` : ''}
+      </div>
+    `;
+    exBox.querySelector('[data-ex-speak]').addEventListener('click', () => {
+      speakSentence(reverseStarMode ? rawSentence.replace(new RegExp(`\\b${card.word}\\b`, 'gi'), 'blank') : rawSentence, state.voiceMode || 'uk-neural');
+    });
+    const nextBtn = exBox.querySelector('[data-ex-next]');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        stage1ExampleIdx += 1;
+        renderCurrentCard();
+      });
+    }
+    exBox.classList.remove('hidden');
   } else {
-    hintBox.classList.add('hidden');
-    hintBox.innerHTML = '';
+    exBox.classList.add('hidden');
+    exBox.innerHTML = '';
   }
 
   const detailEl = $('#card-detail');
@@ -502,10 +538,13 @@ function renderCurrentCard() {
 
   if (stage === 'recall') {
     const nextMap = previewIntervals(prog);
+    const isNew = prog.status === 'new';
+    $('#know-btn-label').innerHTML = `认识 <kbd>1</kbd>`;
+    $('#fuzzy-btn-label').innerHTML = `${isNew ? '不确定' : '模糊'} <kbd>2</kbd>`;
+    $('#forgot-btn-label').innerHTML = `${isNew ? '不认识' : '忘记'} <kbd>3</kbd>`;
     $('#next-know').textContent = nextMap.know;
-    $('#next-forgot').textContent = nextMap.forgot;
-    $('#fuzzy-btn-label').innerHTML = hintShown ? `模糊确认 <kbd>2</kbd>` : `提示 / 模糊 <kbd>2</kbd>`;
-    $('#next-fuzzy').textContent = hintShown ? nextMap.fuzzy : '例句线索';
+    $('#next-fuzzy').textContent = '本轮再记';
+    $('#next-forgot').textContent = '马上重记';
   }
 }
 
@@ -526,7 +565,7 @@ function inspectCardById(cardId) {
   switchView('study');
   currentCard = target;
   stage = 'detail';
-  hintShown = false;
+  stage1ExampleIdx = 0;
   activeLexTab = 'examples';
   renderCurrentCard();
   if ($('#toggle-autoplay').checked) playCardAudio(target, 'uk');
@@ -539,9 +578,18 @@ function submitRecall(rating) {
   lastAction = { cardId: reviewedId, prevProgress: prev };
   $('#btn-undo').disabled = false;
 
+  // Decrement countdowns on existing intraday cards, then schedule/remove current card
+  for (const item of intradayQueue) item.countdown = Math.max(0, item.countdown - 1);
+  intradayQueue = intradayQueue.filter((item) => item.id !== reviewedId);
+  if (rating === 'forgot') {
+    intradayQueue.push({ id: reviewedId, book: currentCard.book || activeBook, run: currentCard.run, countdown: 1 });
+  } else if (rating === 'fuzzy') {
+    intradayQueue.push({ id: reviewedId, book: currentCard.book || activeBook, run: currentCard.run, countdown: 3 });
+  }
+
   if (sessionOverrideQueue) {
     sessionOverrideQueue = sessionOverrideQueue.filter((c) => c.id !== reviewedId);
-    if (rating === 'forgot') sessionOverrideQueue.push(currentCard);
+    if (rating === 'forgot' || rating === 'fuzzy') sessionOverrideQueue.push(currentCard);
   }
 
   if (rating === 'know' && $('#toggle-fast-know').checked) {
@@ -550,7 +598,6 @@ function submitRecall(rating) {
   }
 
   stage = 'detail';
-  hintShown = false;
   activeLexTab = 'examples';
   renderCurrentCard();
   if ($('#toggle-autoplay').checked) playCardAudio(currentCard, 'uk');
@@ -558,7 +605,7 @@ function submitRecall(rating) {
 
 function advanceNextWord() {
   stage = 'recall';
-  hintShown = false;
+  stage1ExampleIdx = 0;
   activeLexTab = 'examples';
   currentCard = null;
   refreshQueueAndCard(false);
@@ -580,7 +627,7 @@ function undoLastGrade() {
   $('#btn-undo').disabled = true;
   currentCard = findCardById(cardId);
   stage = 'recall';
-  hintShown = false;
+  stage1ExampleIdx = 0;
   refreshQueueAndCard(true);
 }
 
@@ -774,7 +821,7 @@ function bindEvents() {
       activeRun = '1';
       sessionOverrideQueue = null;
       stage = 'recall';
-      hintShown = false;
+      stage1ExampleIdx = 0;
       activeLexTab = 'examples';
       currentCard = null;
       refreshQueueAndCard(false);
@@ -791,7 +838,7 @@ function bindEvents() {
       activeRun = pill.dataset.run;
       sessionOverrideQueue = null;
       stage = 'recall';
-      hintShown = false;
+      stage1ExampleIdx = 0;
       activeLexTab = 'examples';
       currentCard = null;
       refreshQueueAndCard(false);
@@ -803,7 +850,7 @@ function bindEvents() {
       starDirection = btn.dataset.dir;
       $$('#star-direction-wrap .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
       stage = 'recall';
-      hintShown = false;
+      stage1ExampleIdx = 0;
       renderCurrentCard();
     })
   );
@@ -823,25 +870,21 @@ function bindEvents() {
   $('#btn-speak-us').addEventListener('click', () => playCardAudio(currentCard, 'us'));
 
   $('[data-action="know"]').addEventListener('click', () => submitRecall('know'));
+  $('[data-action="fuzzy"]').addEventListener('click', () => submitRecall('fuzzy'));
   $('[data-action="forgot"]').addEventListener('click', () => submitRecall('forgot'));
-  $('[data-action="hint-or-fuzzy"]').addEventListener('click', () => {
-    if (!hintShown) {
-      hintShown = true;
-      renderCurrentCard();
-    } else {
-      submitRecall('fuzzy');
-    }
-  });
 
   $('#btn-next-word').addEventListener('click', advanceNextWord);
   $('#btn-regrade-forgot').addEventListener('click', () => {
     if (!currentCard) return;
     applyReview(state, currentCard.id, 'forgot');
+    intradayQueue = intradayQueue.filter((item) => item.id !== currentCard.id);
+    intradayQueue.push({ id: currentCard.id, book: currentCard.book || activeBook, run: currentCard.run, countdown: 1 });
     advanceNextWord();
   });
   $('#btn-master-word').addEventListener('click', () => {
     if (!currentCard) return;
     applyReview(state, currentCard.id, 'master');
+    intradayQueue = intradayQueue.filter((item) => item.id !== currentCard.id);
     advanceNextWord();
   });
 
@@ -854,7 +897,7 @@ function bindEvents() {
     const cards = activeBookCards();
     sessionOverrideQueue = activeRun === 'all' ? [...cards] : cards.filter((c) => c.run === Number(activeRun));
     stage = 'recall';
-    hintShown = false;
+    stage1ExampleIdx = 0;
     activeLexTab = 'examples';
     currentCard = null;
     refreshQueueAndCard(false);
@@ -908,14 +951,8 @@ function bindEvents() {
       undoLastGrade();
     } else if (stage === 'recall') {
       if (e.key === '1') submitRecall('know');
-      else if (e.key === '2') {
-        if (!hintShown) {
-          hintShown = true;
-          renderCurrentCard();
-        } else {
-          submitRecall('fuzzy');
-        }
-      } else if (e.key === '3') submitRecall('forgot');
+      else if (e.key === '2') submitRecall('fuzzy');
+      else if (e.key === '3') submitRecall('forgot');
     } else if (stage === 'detail') {
       if (e.code === 'Space' || e.key === 'Enter') {
         e.preventDefault();

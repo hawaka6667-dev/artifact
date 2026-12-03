@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.9.0 (2026-12-03 · WIP Visual Check)
+- Abstract top navigation, book/run/Bayer selectors, `⚙` audio settings, daily/memory telemetry, `↩`, and card badges into a single slim `canvas-topbar` integrated at the top layer of `.main-canvas` instead of a width-eating side column.
+- Remove fixed container width caps (`max-width: none; width: 100%`) across `.app-shell`, `.main-canvas`, and `.study-stage-wrap` so the card expands across the full viewport width.
+- Compact typography (`18–21px` horizontal `.word-hero`, `12.5px` EN examples, `11.5px` ZH translations, `11px` controls) and merge fragmented micro-bars (Word + Respell + Subprompt + IPA on one row, inline source tags, inline `wfs` chips in `#core-meaning`, unified `星图 & 词典` tab).
+- Remove redundant EN target `<mark>` boxes in Stage 1/Stage 2 sentences and restyle `.example-zh mark` with subtle italic bold + underline.
+- Restore proper two-stage order: Stage 1 displays Word + IPA + unboxed EN examples + `[认识 1 | 模糊/不确定 2 | 忘记/不认识 3]`; Stage 2 reveals Core Meaning + bilingual examples + `[改判忘记 | 斩 · 牢记 4 | 下一个词 Space]`.
+
 ## v0.8.0 (2026-12-03)
 - Redesign study workspace back into a calm, centered single-column reading flow (`740px` max width) matching real vocabulary apps: Stage 1 (hero + 3 concise untranslated examples) fits comfortably inside a `1280x800` viewport without scrolling; Stage 2 opens core Chinese meaning followed by `双语例句` (default tab), `柯林斯 / 英英`, `词源 / 同根`, `星图联动`, and `十大词典`.
 - Eliminate severe lexicon pollution: require exact target-word match inside every example (removing Youdao fuzzy-fallback errors such as `Libra -> Thank you`, `Cassiopeia -> U-turn`, `Coma Berenices -> A dove cooed`, `fiddle-faddle -> salient`), strip HTML `& 1 &` artifacts, filter medical/horoscope/biblical/APU homographs on astronomy entries, remove human-name matches (`Claude`, `Julienne Stroeve`), and backfill bilingual Chinese translations for Wikipedia examples.

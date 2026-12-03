@@ -113,11 +113,6 @@ function buildTargetRegex(word) {
   return new RegExp(`\\b(${flex}[a-z]*|${stem}(?:s|es|ed|d|ing|ingly|ation))\\b`, 'gi');
 }
 
-function highlightTarget(sentence, target) {
-  const safe = escapeHtml(sentence);
-  return safe.replace(buildTargetRegex(target), '<mark>$1</mark>');
-}
-
 function extractChineseTokens(card, lex) {
   const rawPieces = [
     card.zh || '',
@@ -337,7 +332,7 @@ function renderStage2Examples(card, lex) {
     item.className = 'example-card';
     item.innerHTML = `
       <div class="example-top">
-        <div class="example-en">${highlightTarget(ex.en, card.word)}</div>
+        <div class="example-en">${escapeHtml(ex.en)}</div>
         <button type="button" class="sent-speak-btn" title="英音朗读例句">🔊</button>
       </div>
       ${ex.zh ? `<div class="example-zh">${highlightChinese(ex.zh, card, lex)}</div>` : ''}
@@ -365,26 +360,22 @@ function renderDetailPanels(card) {
     .map((s) => `<div class="sense-line"><span class="sense-pos">${escapeHtml(s.pos || '释义')}</span><span>${escapeHtml(s.tran)}</span></div>`)
     .join('');
 
-  $('#core-meaning').innerHTML = `
-    <div class="core-zh-main">${escapeHtml(card.zh)}</div>
-    <div class="core-meta-sub">${escapeHtml(metaSub)}</div>
-    ${ecLines ? `<div style="margin-top:8px">${ecLines}</div>` : ''}
-  `;
-
-  const wfsEl = $('#wfs-strip');
   const wfsItems = [...(lex.wfs || [])];
   if (card.kind === 'constellation') {
     wfsItems.unshift({ name: '属格', value: `${card.genitive} ${card.genitiveIpa || ''}` });
   }
-  if (wfsItems.length) {
-    wfsEl.classList.remove('hidden');
-    wfsEl.innerHTML = wfsItems
-      .map((w) => `<span class="wf-chip">${escapeHtml(w.name)}: <strong>${escapeHtml(w.value)}</strong></span>`)
-      .join('');
-  } else {
-    wfsEl.classList.add('hidden');
-    wfsEl.innerHTML = '';
-  }
+  const wfsHtml = wfsItems.length
+    ? `<div class="wfs-inline">${wfsItems.map((w) => `<span class="wf-chip">${escapeHtml(w.name)}: <strong>${escapeHtml(w.value)}</strong></span>`).join('')}</div>`
+    : '';
+
+  $('#core-meaning').innerHTML = `
+    <div class="core-top-line">
+      <span class="core-zh-main">${escapeHtml(card.zh)}</span>
+      <span class="core-meta-sub">${escapeHtml(metaSub)}</span>
+    </div>
+    ${ecLines ? `<div class="core-ec-list">${ecLines}</div>` : ''}
+    ${wfsHtml}
+  `;
 
   renderStage2Examples(card, lex);
 
@@ -408,7 +399,7 @@ function renderDetailPanels(card) {
   }
   dsPanel.innerHTML = dsBlocks.length
     ? dsBlocks.join('')
-    : `<div class="detail-item"><div class="detail-val">暂无本地双解记录，可切至「十大词典」直达牛津/韦氏/朗文查看。</div></div>`;
+    : `<div class="detail-item"><div class="detail-val">暂无本地双解记录，可切至「星图 &amp; 词典」直达牛津/韦氏/朗文查看。</div></div>`;
 
   const etymPanel = $('#panel-etym');
   const etymParts = [];
@@ -455,7 +446,7 @@ function renderDetailPanels(card) {
   }
   etymPanel.innerHTML = etymParts.length
     ? etymParts.join('')
-    : `<div class="detail-item"><div class="detail-val">暂无本地词源记录，可切至「十大词典」查看 Etymonline。</div></div>`;
+    : `<div class="detail-item"><div class="detail-val">暂无本地词源记录，可切至「星图 &amp; 词典」查看 Etymonline。</div></div>`;
 
   const ctxPanel = $('#panel-context');
   ctxPanel.innerHTML = '';
@@ -519,11 +510,16 @@ function renderDetailPanels(card) {
     b2.innerHTML = `<div class="detail-label">天区 &amp; 星等</div><div class="detail-val">${escapeHtml(card.host || '—')} · mag ${escapeHtml(card.mag || '—')}</div>`;
     grid.append(b1, b2);
   }
+  const dictsBlock = document.createElement('div');
+  dictsBlock.className = 'detail-item';
+  dictsBlock.innerHTML = `
+    <div class="detail-label">十大词典外部直达</div>
+    <div class="dict-grid">${EXTERNAL_DICTS.map(
+      (d) => `<a class="dict-link" href="${d.url(card.word)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(d.name)}</span><small>${escapeHtml(d.sub)} ↗</small></a>`
+    ).join('')}</div>
+  `;
+  grid.appendChild(dictsBlock);
   ctxPanel.appendChild(grid);
-
-  $('#panel-dicts').innerHTML = `<div class="dict-grid">${EXTERNAL_DICTS.map(
-    (d) => `<a class="dict-link" href="${d.url(card.word)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(d.name)}</span><small>${escapeHtml(d.sub)} ↗</small></a>`
-  ).join('')}</div>`;
 }
 
 function renderCurrentCard() {
@@ -627,16 +623,13 @@ function renderCurrentCard() {
       const rawSentence = ex.en || '';
       const displayHtml = reverseStarMode
         ? escapeHtml(rawSentence).replace(wordRegex, '<mark>______</mark>')
-        : highlightTarget(rawSentence, card.word);
+        : escapeHtml(rawSentence);
 
       const row = document.createElement('div');
       row.className = 'stage1-ex-row';
       row.innerHTML = `
-        <div class="stage1-ex-body">${displayHtml}</div>
-        <div class="stage1-ex-actions">
-          <span class="stage1-src-tag">${escapeHtml(ex.source)}</span>
-          <button type="button" class="sent-speak-btn" title="英音朗读例句">🔊</button>
-        </div>
+        <div class="stage1-ex-body">${displayHtml}<span class="stage1-src-inline">— ${escapeHtml(ex.source)}</span></div>
+        <button type="button" class="sent-speak-btn" title="英音朗读例句">🔊</button>
       `;
       row.querySelector('.sent-speak-btn').addEventListener('click', () => {
         speakSentence(reverseStarMode ? rawSentence.replace(wordRegex, 'blank') : rawSentence, state.voiceMode || 'uk-neural');
@@ -1056,9 +1049,9 @@ function bindEvents() {
   $('#btn-speak-uk').addEventListener('click', () => playCardAudio(currentCard, 'uk'));
   $('#btn-speak-us').addEventListener('click', () => playCardAudio(currentCard, 'us'));
 
-  $('[data-action="know"]').addEventListener('click', () => submitRecall('know'));
-  $('[data-action="fuzzy"]').addEventListener('click', () => submitRecall('fuzzy'));
-  $('[data-action="forgot"]').addEventListener('click', () => submitRecall('forgot'));
+  $('#stage1-actions [data-action="know"]').addEventListener('click', () => submitRecall('know'));
+  $('#stage1-actions [data-action="fuzzy"]').addEventListener('click', () => submitRecall('fuzzy'));
+  $('#stage1-actions [data-action="forgot"]').addEventListener('click', () => submitRecall('forgot'));
 
   $('#btn-next-word').addEventListener('click', advanceNextWord);
   $('#btn-regrade-forgot').addEventListener('click', regradeCurrentForgot);

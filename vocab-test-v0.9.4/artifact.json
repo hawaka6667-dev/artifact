@@ -1,6 +1,0 @@
-{
-  "title": "VocabTest Prototype · 天文星辰 & Claude 动词",
-  "slug": "vocab-test",
-  "version": "0.9.4",
-  "note": "3-button grading bar (no 斩), single-column 14.5px readable examples keeping 100% of sentences with zero vertical page scrollbar, single unified ZH-EN definition block replacing separate zh + 详释 split, pure English source tags, and v0.9.3 speech/example autoplay preserved."
-}

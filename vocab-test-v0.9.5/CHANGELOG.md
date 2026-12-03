@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.5 (2026-12-03)
+- Fix source attribution placement & synthetic labels: remove bogus `"Context"` / `"Astro Ref"` labels cleanly (`""` hidden) and render real dictionary source badges (`Bing`, `Youdao`, `iCIBA`, `Collins`, `Cambridge`, `Dict.cn`, `Wikipedia`) only at the end of English sentences — never after Chinese translations.
+- Remove Stage 2 right reference sidebar (`#stage2-ref-col`) so the reading card reclaims **100% full canvas width**; move external dictionaries (`Bing`, `Collins`, `Cambridge`, `Oxford`, `Etymonline`, `iCIBA`, `Youdao`, `Dict.cn`, `Merriam`, `Longman`) into a clean topbar `词典 ▾` popover (`#dict-pop`).
+- Fix remaining Chrome/Windows TTS bugs in `src/speech.js`: enforce strict English-only voice selection (never falling back to `zh-CN`/`de-DE` `voices[0]` or re-selecting banned Google remote voices), delay `speechSynthesis.speak()` cleanly (`30ms`) after `cancel()` to prevent Windows Chromium silent utterance drops, cache failed audio URLs to eliminate HTTP 500 latency on neologisms (`prestidigitate`, `quantumize`), and skip pointless MP3 fetches for non-Youdao sentences.
+
 ## v0.9.4 (2026-12-03)
 - Remove the unrequested 4th `"斩 · 牢记 4"` button and `Key 4` shortcut completely, restoring the clean 3-button grading bar (`认识 1` / `模糊 2` / `不认识 3`).
 - Restore single-column (`1fr`) example reading flow across Stage 1 & Stage 2 with comfortable study typography (`14.5px` EN sentences, `13px` ZH translations, `14px` unified definitions), preserving 100% of examples with zero truncation and zero vertical page scrollbar via a Stage 2 left-reading / right-reference split on desktop.

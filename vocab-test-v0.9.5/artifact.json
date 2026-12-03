@@ -1,0 +1,6 @@
+{
+  "title": "VocabTest Prototype · 天文星辰 & Claude 动词",
+  "slug": "vocab-test",
+  "version": "0.9.5",
+  "note": "100% full-width reading flow via topbar dict popover (`词典 ▾`), real dictionary source tags attached to EN lines only (no fake Context badges on ZH), strictly 3 grading buttons, single-column 14.5px examples, unified ZH-EN core block, zero page scrollbar, and hardened Chrome/Windows TTS + initial autoplay unlock."
+}

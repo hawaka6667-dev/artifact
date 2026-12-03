@@ -64,6 +64,7 @@ let currentCard = null;
 let stage = 'recall'; // 'recall' (confirm Space) | 'detail' (grade 1/2/3/4)
 let lastAction = null;
 let autoExampleTimer = null;
+let pendingAudioUnlock = false;
 let sessionOverrideQueue = null;
 let intradayQueue = [];
 
@@ -148,12 +149,12 @@ function buildContextFallbackExamples(card) {
     const stars = card.stars?.length ? ` containing ${card.stars.map((s) => `${s.word} (${s.bayerShort})`).slice(0, 3).join(', ')}` : '';
     return [
       {
-        source: 'Astro Ref',
+        source: '',
         en: `Tonight astronomers can locate the constellation ${card.word} (abbr. ${card.abbr})${stars}.`,
         zh: `今晚天文学家可以观测${card.zh}（缩写 ${card.abbr}）。`,
       },
       {
-        source: 'Astro Ref',
+        source: '',
         en: `Bright stars inside ${card.word} carry the Latin genitive ${card.genitive} in Bayer designations.`,
         zh: `${card.zh}内的亮星在拜耳命名法中使用属格 ${card.genitive}。`,
       },
@@ -162,12 +163,12 @@ function buildContextFallbackExamples(card) {
   if (card.kind === 'star') {
     return [
       {
-        source: 'Astro Ref',
+        source: '',
         en: `${card.word} shines at apparent magnitude ${card.mag} within the constellation ${card.constellation}.`,
         zh: `${card.zh}在${card.constellationZh}中以视星等 ${card.mag} 闪耀。`,
       },
       {
-        source: 'Astro Ref',
+        source: '',
         en: `Astronomers catalog ${card.word} as ${card.bayerFull} (${card.bayerShort}).`,
         zh: `天文学家将${card.zh}编目为 ${card.bayerFull}（${card.bayerShort}）。`,
       },
@@ -176,7 +177,7 @@ function buildContextFallbackExamples(card) {
   if (card.kind === 'claude-verb') {
     return [
       {
-        source: 'Context',
+        source: '',
         en: `In this context, to ${card.word} means to ${(card.en || card.zh || '').replace(/^To\s+/i, '')}`,
         zh: `在该语境中，${card.word} 表示“${card.zh}”。`,
       },
@@ -184,11 +185,17 @@ function buildContextFallbackExamples(card) {
   }
   return [
     {
-      source: 'Astro Ref',
+      source: '',
       en: `${card.word} (${card.catalogType || 'celestial object'}) is cataloged in ${card.host || 'the sky'} at magnitude ${card.mag || '—'}.`,
       zh: `${card.zh}（${card.catalogType || ''}）位于 ${card.host || ''}，视星等 ${card.mag || '—'}。`,
     },
   ];
+}
+
+function cleanDisplaySource(src) {
+  const s = String(src || '').trim();
+  if (!s || /^(Context|Astro Ref|Dict|Corpus|语境参考|天文参考)$/i.test(s)) return '';
+  return s;
 }
 
 function getAllExamples(card) {
@@ -370,7 +377,7 @@ function renderStage2Full(card) {
     <div class="core-ec-list">${sensesHtml}</div>
   `;
 
-  // 2. Full Bilingual Examples in Single Reading Column (zero truncation, pure EN source labels)
+  // 2. Full Bilingual Examples in Single Reading Column (source badge on EN line only; zero Context noise)
   const examples = getAllExamples(card);
   const exWrap = $('#stage2-examples-wrap');
   exWrap.innerHTML = `
@@ -388,43 +395,40 @@ function renderStage2Full(card) {
     const item = document.createElement('div');
     item.className = 'example-card';
     item.dataset.exIdx = String(idx);
-    const inlineSrc = `<span class="example-src-inline">${escapeHtml(ex.source)}</span>`;
+    const srcLabel = cleanDisplaySource(ex.source);
+    const inlineSrc = srcLabel ? ` <span class="example-src-inline">${escapeHtml(srcLabel)}</span>` : '';
     item.innerHTML = `
       <div class="example-top">
-        <div class="example-en">${escapeHtml(ex.en)}${!ex.zh ? ` ${inlineSrc}` : ''}</div>
+        <div class="example-en">${escapeHtml(ex.en)}${inlineSrc}</div>
         <button type="button" class="sent-speak-btn" title="英音朗读例句">🔊</button>
       </div>
-      ${ex.zh ? `<div class="example-zh">${highlightChinese(ex.zh, card, lex)} ${inlineSrc}</div>` : ''}
+      ${ex.zh ? `<div class="example-zh">${highlightChinese(ex.zh, card, lex)}</div>` : ''}
     `;
-    item.querySelector('.sent-speak-btn').addEventListener('click', () => playExampleRow(item, ex.en));
+    item.querySelector('.sent-speak-btn').addEventListener('click', () => playExampleRow(item, ex.en, ex.source));
     exList.appendChild(item);
   });
   exWrap.appendChild(exList);
   bindExampleHeadTools(exWrap);
 
-  // 3. Right Reference Rail: Inflections (wfs), Etymology, Word Family, Collocations, External Dicts
+  // 3. Compact Full-Width Bottom Meta (wfs, Etymology, Word Family, Phrases) — external dicts stay cleanly in topbar popover
+  const metaWrap = $('#stage2-meta-wrap');
+  const metaCards = [];
   const wfsItems = [...(lex.wfs || [])];
   if (card.kind === 'constellation') {
     wfsItems.unshift({ name: '属格', value: `${card.genitive} ${card.genitiveIpa || ''}`.trim() });
   }
-  const wfsWrap = $('#stage2-wfs-wrap');
   if (wfsItems.length) {
-    wfsWrap.classList.remove('hidden');
-    wfsWrap.innerHTML = `
-      <div class="section-heading"><span>词形变化</span></div>
-      <div class="wfs-inline">${wfsItems.map((w) => `<span class="wf-chip">${escapeHtml(w.name)}: <strong>${escapeHtml(w.value)}</strong></span>`).join('')}</div>
-    `;
-  } else {
-    wfsWrap.classList.add('hidden');
-    wfsWrap.innerHTML = '';
+    metaCards.push(`
+      <div class="detail-item">
+        <div class="detail-label">词形变化</div>
+        <div class="wfs-inline">${wfsItems.map((w) => `<span class="wf-chip">${escapeHtml(w.name)}: <strong>${escapeHtml(w.value)}</strong></span>`).join('')}</div>
+      </div>
+    `);
   }
-
-  const etymWrap = $('#stage2-etym-wrap');
-  const etymParts = [];
   if (lex.etym?.length) {
     for (const et of lex.etym) {
-      etymParts.push(`
-        <div class="detail-item">
+      metaCards.push(`
+        <div class="detail-item detail-item-wide">
           <div class="detail-label">词源 (${escapeHtml(et.source)})</div>
           <div class="detail-val">${escapeHtml(et.text)}</div>
         </div>
@@ -432,7 +436,7 @@ function renderStage2Full(card) {
     }
   }
   if (lex.rel?.length) {
-    etymParts.push(`
+    metaCards.push(`
       <div class="detail-item">
         <div class="detail-label">同根词族</div>
         <div class="detail-val">${lex.rel.map((r) => `<strong>${escapeHtml(r.word)}</strong> (${escapeHtml(r.pos)} ${escapeHtml(r.tran)})`).join(' · ')}</div>
@@ -440,7 +444,7 @@ function renderStage2Full(card) {
     `);
   }
   if (lex.phrases?.length) {
-    etymParts.push(`
+    metaCards.push(`
       <div class="detail-item">
         <div class="detail-label">常用搭配</div>
         <div class="detail-val">${lex.phrases.map((p) => `<strong>${escapeHtml(p.phrase)}</strong> — ${escapeHtml(p.tran)}`).join(' · ')}</div>
@@ -448,28 +452,20 @@ function renderStage2Full(card) {
     `);
   }
   if (lex.discriminate?.length) {
-    etymParts.push(`
+    metaCards.push(`
       <div class="detail-item">
         <div class="detail-label">近义辨析</div>
         <div class="detail-val">${lex.discriminate.map((d) => `<strong>${escapeHtml(d.word)}</strong>: ${escapeHtml(d.usage)}`).join(' · ')}</div>
       </div>
     `);
   }
-  if (etymParts.length) {
-    etymWrap.classList.remove('hidden');
-    etymWrap.innerHTML = `<div class="section-heading"><span>词源与搭配</span></div>${etymParts.join('')}`;
+  if (metaCards.length) {
+    metaWrap.classList.remove('hidden');
+    metaWrap.innerHTML = metaCards.join('');
   } else {
-    etymWrap.classList.add('hidden');
-    etymWrap.innerHTML = '';
+    metaWrap.classList.add('hidden');
+    metaWrap.innerHTML = '';
   }
-
-  const extWrap = $('#stage2-external-wrap');
-  extWrap.innerHTML = `
-    <div class="section-heading"><span>外部词典</span></div>
-    <div class="dict-grid" aria-label="外部词典检索">${EXTERNAL_DICTS.map(
-      (d) => `<a class="dict-link" href="${d.url(card.word)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(d.name)}</span><small>${escapeHtml(d.sub)} ↗</small></a>`
-    ).join('')}</div>
-  `;
 }
 
 function renderCurrentCard() {
@@ -532,6 +528,13 @@ function renderCurrentCard() {
     }
   }
 
+  const dictPopGrid = $('#dict-pop-grid');
+  if (dictPopGrid) {
+    dictPopGrid.innerHTML = EXTERNAL_DICTS.map(
+      (d) => `<a class="dict-link" href="${d.url(card.word)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(d.name)}</span><small>${escapeHtml(d.sub)} ↗</small></a>`
+    ).join('');
+  }
+
   const usIpa = lex.usphone ? `/${lex.usphone}/` : card.ipa || '—';
   const ukIpa = lex.ukphone ? `/${lex.ukphone}/` : card.ipa || '—';
   const showIpa = (showIpaFront && !reverseStarMode) || stage === 'detail';
@@ -564,14 +567,15 @@ function renderCurrentCard() {
         : escapeHtml(rawSentence);
       const speakable = reverseStarMode ? rawSentence.replace(wordRegex, 'blank') : rawSentence;
 
+      const srcLabel = cleanDisplaySource(ex.source);
       const row = document.createElement('div');
       row.className = 'stage1-ex-row';
       row.dataset.exIdx = String(idx);
       row.innerHTML = `
-        <div class="stage1-ex-body">${displayHtml}<span class="stage1-src-inline">${escapeHtml(ex.source)}</span></div>
+        <div class="stage1-ex-body">${displayHtml}${srcLabel ? `<span class="stage1-src-inline">${escapeHtml(srcLabel)}</span>` : ''}</div>
         <button type="button" class="sent-speak-btn" title="英音朗读例句">🔊</button>
       `;
-      row.querySelector('.sent-speak-btn').addEventListener('click', () => playExampleRow(row, speakable));
+      row.querySelector('.sent-speak-btn').addEventListener('click', () => playExampleRow(row, speakable, ex.source));
       grid.appendChild(row);
     });
     bindExampleHeadTools(exBox);
@@ -610,13 +614,18 @@ function clearAudioTimers() {
   $$('.playing').forEach((el) => el.classList.remove('playing'));
 }
 
-function playExampleRow(rowEl, text) {
+function playExampleRow(rowEl, text, source = '') {
   clearAudioTimers();
   if (rowEl) rowEl.classList.add('playing');
   const seqAtStart = getAudioSequence() + 1;
-  speakSentence(text, state.voiceMode || 'uk-neural', () => {
-    if (rowEl && getAudioSequence() === seqAtStart) rowEl.classList.remove('playing');
-  });
+  speakSentence(
+    text,
+    state.voiceMode || 'uk-neural',
+    () => {
+      if (rowEl && getAudioSequence() === seqAtStart) rowEl.classList.remove('playing');
+    },
+    { preferAudio: source === 'Youdao' }
+  );
 }
 
 function playFirstExample() {
@@ -632,7 +641,7 @@ function playFirstExample() {
   const raw = examples[0].en || '';
   const text = reverseHidden ? raw.replace(buildTargetRegex(currentCard.word), 'blank') : raw;
   const selector = stage === 'detail' ? '#stage2-examples-wrap [data-ex-idx="0"]' : '#stage1-example-box [data-ex-idx="0"]';
-  playExampleRow($(selector), text);
+  playExampleRow($(selector), text, examples[0].source);
 }
 
 function bindExampleHeadTools(rootEl) {
@@ -649,15 +658,16 @@ function bindExampleHeadTools(rootEl) {
   });
 }
 
-function playCardAudio(card, accent = 'uk', onDone = null) {
+function playCardAudio(card, accent = 'uk', onDone = null, onBlocked = null) {
   if (!card) return;
   clearAudioTimers();
-  speakTerm(card.word, '', accent, false, state.voiceMode || 'uk-neural', onDone);
+  speakTerm(card.word, '', accent, false, state.voiceMode || 'uk-neural', onDone, onBlocked);
 }
 
 function playStudyAudioSequence(card, { withExample = true } = {}) {
   clearAudioTimers();
   stopAllAudio();
+  pendingAudioUnlock = false;
   if (!card) return;
   const reverseHidden =
     card.kind === 'star' &&
@@ -682,7 +692,10 @@ function playStudyAudioSequence(card, { withExample = true } = {}) {
               }
             }, 240);
           }
-        : null
+        : null,
+      () => {
+        pendingAudioUnlock = true;
+      }
     );
   } else if (shouldExample) {
     playFirstExample();
@@ -716,9 +729,14 @@ function enqueueIntraday(card, rating) {
 
 function revealAnswer() {
   if (!currentCard || stage === 'detail') return;
+  const unlockedNow = pendingAudioUnlock;
   stage = 'detail';
   renderCurrentCard();
-  if (state.autoPlayAudio) playCardAudio(currentCard, 'uk');
+  if (unlockedNow) {
+    playStudyAudioSequence(currentCard, { withExample: true });
+  } else if (state.autoPlayAudio) {
+    playCardAudio(currentCard, 'uk');
+  }
 }
 
 function gradeAndAdvance(rating) {
@@ -969,8 +987,10 @@ function bindEvents() {
   });
 
   document.addEventListener('click', (e) => {
-    const pop = $('#settings-pop');
-    if (pop?.open && !pop.contains(e.target)) pop.open = false;
+    for (const id of ['#settings-pop', '#dict-pop']) {
+      const pop = $(id);
+      if (pop?.open && !pop.contains(e.target)) pop.open = false;
+    }
   });
 
   $$('#star-direction-wrap .seg-btn').forEach((btn) =>
@@ -1120,6 +1140,7 @@ function init() {
   bindEvents();
   syncDeckFilterLabels();
   refreshQueueAndCard(false);
+  playStudyAudioSequence(currentCard, { withExample: true });
 }
 
 init();

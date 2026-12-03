@@ -167,6 +167,11 @@ html, body {
   gap: 6px;
 }
 
+.pop-dict-menu {
+  width: min(320px, calc(100vw - 24px));
+  padding: 8px;
+}
+
 .pop-row { display: flex; align-items: center; gap: 6px; font-size: 11px; cursor: pointer; }
 .pop-field { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; color: var(--muted); }
 .pop-hint { color: var(--sky); font-size: 10px; line-height: 1.25; }
@@ -343,20 +348,22 @@ html, body {
   white-space: nowrap;
 }
 
-/* Stage 2: Left Single-Column Reading Flow (Unified ZH-EN + All Examples) | Right Reference Sidebar */
+/* Stage 2: 100% Full-Width Single-Column Reading Flow (Unified ZH-EN + All Examples + Compact Meta) */
 .word-detail {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  align-items: start;
-}
-
-.stage2-main-col,
-.stage2-ref-col {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
+}
+
+.stage2-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 6px;
+}
+
+.detail-item-wide {
+  grid-column: span 2;
 }
 
 .core-meaning {
@@ -517,16 +524,8 @@ html, body {
 .dict-link:hover { border-color: var(--sky); color: var(--sky); }
 .dict-link small { color: var(--muted); font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-@media (min-width: 1080px) {
-  .word-detail {
-    grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr);
-    gap: 12px;
-  }
-  .stage2-ref-col {
-    max-height: calc(100vh - 155px);
-    overflow-y: auto;
-    scrollbar-width: none;
-  }
+@media (max-width: 720px) {
+  .detail-item-wide { grid-column: auto; }
 }
 
 /* Action Dock anchored cleanly at bottom without mid-page gap */

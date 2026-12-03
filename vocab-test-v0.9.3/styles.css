@@ -419,6 +419,34 @@ html, body {
   align-items: start;
 }
 
+.ex-head-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mini-tool-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 10px;
+  cursor: pointer;
+}
+.mini-tool-btn:hover { border-color: var(--sky); color: var(--text); }
+.mini-tool-btn.active {
+  background: var(--accent-soft);
+  border-color: rgba(16, 185, 129, 0.55);
+  color: var(--accent);
+}
+
+.stage1-ex-row.playing,
+.example-card.playing {
+  border-color: rgba(56, 189, 248, 0.72);
+  box-shadow: inset 2px 0 0 var(--sky);
+}
+
 .example-card, .detail-item {
   background: var(--surface-2);
   border: 1px solid var(--border);

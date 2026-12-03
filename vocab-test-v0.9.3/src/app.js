@@ -14,7 +14,7 @@ import {
   saveState,
   todayKey,
 } from './srs.js';
-import { describeActiveUkVoice, speakSentence, speakTerm } from './speech.js';
+import { describeActiveUkVoice, getAudioSequence, speakSentence, speakTerm, stopAllAudio } from './speech.js';
 
 const BOOKS = {
   astro: {
@@ -63,6 +63,7 @@ let starDirection = 'star-to-bayer';
 let currentCard = null;
 let stage = 'recall'; // 'recall' (confirm Space) | 'detail' (grade 1/2/3/4)
 let lastAction = null;
+let autoExampleTimer = null;
 let sessionOverrideQueue = null;
 let intradayQueue = [];
 
@@ -329,12 +330,21 @@ function renderStage2Full(card) {
   // 2. Full Bilingual Examples (ALL examples visible in 2-col desktop grid; source inlined — no standalone 4-char row)
   const examples = getAllExamples(card);
   const exWrap = $('#stage2-examples-wrap');
-  exWrap.innerHTML = `<div class="section-heading"><span>双语例句 (${examples.length})</span></div>`;
+  exWrap.innerHTML = `
+    <div class="section-heading">
+      <span>双语例句 (${examples.length})</span>
+      <span class="ex-head-tools">
+        <button type="button" class="mini-tool-btn ${state.autoPlayExample ? 'active' : ''}" data-toggle-auto-ex="1" title="切换切词后自动朗读第一条例句">自动例句 ${state.autoPlayExample ? '✓' : '✕'}</button>
+        <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="朗读第一条例句 (S)">🔊 读例句 <kbd>S</kbd></button>
+      </span>
+    </div>
+  `;
   const exList = document.createElement('div');
   exList.className = 'examples-list';
-  for (const ex of examples) {
+  examples.forEach((ex, idx) => {
     const item = document.createElement('div');
     item.className = 'example-card';
+    item.dataset.exIdx = String(idx);
     const inlineSrc = `<span class="example-src-inline">${escapeHtml(ex.source)}</span>`;
     item.innerHTML = `
       <div class="example-top">
@@ -343,10 +353,11 @@ function renderStage2Full(card) {
       </div>
       ${ex.zh ? `<div class="example-zh">${highlightChinese(ex.zh, card, lex)} ${inlineSrc}</div>` : ''}
     `;
-    item.querySelector('.sent-speak-btn').addEventListener('click', () => speakSentence(ex.en, state.voiceMode || 'uk-neural'));
+    item.querySelector('.sent-speak-btn').addEventListener('click', () => playExampleRow(item, ex.en));
     exList.appendChild(item);
-  }
+  });
   exWrap.appendChild(exList);
+  bindExampleHeadTools(exWrap);
 
   // 3. Open Collins + WordNet / Wiktionary Senses
   const dsWrap = $('#stage2-dictsenses-wrap');
@@ -510,28 +521,33 @@ function renderCurrentCard() {
     exBox.innerHTML = `
       <div class="stage1-ex-head">
         <span>语境回想 (${examples.length} 条 · 确认后揭示释义与对照)</span>
+        <span class="ex-head-tools">
+          <button type="button" class="mini-tool-btn ${state.autoPlayExample ? 'active' : ''}" data-toggle-auto-ex="1" title="切换切词后自动朗读第一条例句">自动例句 ${state.autoPlayExample ? '✓' : '✕'}</button>
+          <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="朗读第一条例句 (S)">🔊 读例句 <kbd>S</kbd></button>
+        </span>
       </div>
       <div class="stage1-ex-grid"></div>
     `;
     const grid = exBox.querySelector('.stage1-ex-grid');
 
-    for (const ex of examples) {
+    examples.forEach((ex, idx) => {
       const rawSentence = ex.en || '';
       const displayHtml = reverseStarMode
         ? escapeHtml(rawSentence).replace(wordRegex, '<mark>______</mark>')
         : escapeHtml(rawSentence);
+      const speakable = reverseStarMode ? rawSentence.replace(wordRegex, 'blank') : rawSentence;
 
       const row = document.createElement('div');
       row.className = 'stage1-ex-row';
+      row.dataset.exIdx = String(idx);
       row.innerHTML = `
         <div class="stage1-ex-body">${displayHtml}<span class="stage1-src-inline">${escapeHtml(ex.source)}</span></div>
         <button type="button" class="sent-speak-btn" title="英音朗读例句">🔊</button>
       `;
-      row.querySelector('.sent-speak-btn').addEventListener('click', () => {
-        speakSentence(reverseStarMode ? rawSentence.replace(wordRegex, 'blank') : rawSentence, state.voiceMode || 'uk-neural');
-      });
+      row.querySelector('.sent-speak-btn').addEventListener('click', () => playExampleRow(row, speakable));
       grid.appendChild(row);
-    }
+    });
+    bindExampleHeadTools(exBox);
     exBox.classList.remove('hidden');
   } else {
     exBox.classList.add('hidden');
@@ -559,9 +575,91 @@ function renderCurrentCard() {
   }
 }
 
-function playCardAudio(card, accent = 'uk') {
+function clearAudioTimers() {
+  if (autoExampleTimer) {
+    clearTimeout(autoExampleTimer);
+    autoExampleTimer = null;
+  }
+  $$('.playing').forEach((el) => el.classList.remove('playing'));
+}
+
+function playExampleRow(rowEl, text) {
+  clearAudioTimers();
+  if (rowEl) rowEl.classList.add('playing');
+  const seqAtStart = getAudioSequence() + 1;
+  speakSentence(text, state.voiceMode || 'uk-neural', () => {
+    if (rowEl && getAudioSequence() === seqAtStart) rowEl.classList.remove('playing');
+  });
+}
+
+function playFirstExample() {
+  if (!currentCard) return;
+  const examples = getAllExamples(currentCard);
+  if (!examples.length) return;
+  const reverseHidden =
+    currentCard.kind === 'star' &&
+    activeBook === 'astro' &&
+    activeRun === '2' &&
+    starDirection === 'bayer-to-star' &&
+    stage === 'recall';
+  const raw = examples[0].en || '';
+  const text = reverseHidden ? raw.replace(buildTargetRegex(currentCard.word), 'blank') : raw;
+  const selector = stage === 'detail' ? '#stage2-examples-wrap [data-ex-idx="0"]' : '#stage1-example-box [data-ex-idx="0"]';
+  playExampleRow($(selector), text);
+}
+
+function bindExampleHeadTools(rootEl) {
+  rootEl.querySelector('[data-speak-ex1]')?.addEventListener('click', playFirstExample);
+  rootEl.querySelector('[data-toggle-auto-ex]')?.addEventListener('click', () => {
+    state.autoPlayExample = !state.autoPlayExample;
+    saveState(state);
+    const cb = $('#toggle-autoplay-example');
+    if (cb) cb.checked = Boolean(state.autoPlayExample);
+    $$('[data-toggle-auto-ex]').forEach((btn) => {
+      btn.classList.toggle('active', Boolean(state.autoPlayExample));
+      btn.textContent = `自动例句 ${state.autoPlayExample ? '✓' : '✕'}`;
+    });
+  });
+}
+
+function playCardAudio(card, accent = 'uk', onDone = null) {
   if (!card) return;
-  speakTerm(card.word, card.respell, accent, state.usePhoneticHintSpeech, state.voiceMode || 'uk-neural');
+  clearAudioTimers();
+  speakTerm(card.word, '', accent, false, state.voiceMode || 'uk-neural', onDone);
+}
+
+function playStudyAudioSequence(card, { withExample = true } = {}) {
+  clearAudioTimers();
+  stopAllAudio();
+  if (!card) return;
+  const reverseHidden =
+    card.kind === 'star' &&
+    activeBook === 'astro' &&
+    activeRun === '2' &&
+    starDirection === 'bayer-to-star' &&
+    stage === 'recall';
+  if (reverseHidden) return;
+
+  const shouldExample = Boolean(withExample && state.autoPlayExample && getAllExamples(card).length);
+  if (state.autoPlayAudio) {
+    playCardAudio(
+      card,
+      'uk',
+      shouldExample
+        ? () => {
+            if (!currentCard || currentCard.id !== card.id) return;
+            const seqNow = getAudioSequence();
+            autoExampleTimer = setTimeout(() => {
+              if (currentCard?.id === card.id && getAudioSequence() === seqNow && state.autoPlayExample) {
+                playFirstExample();
+              }
+            }, 240);
+          }
+        : null
+    );
+  } else if (shouldExample) {
+    playFirstExample();
+  }
 }
 
 function inspectCardById(cardId) {
@@ -577,7 +675,7 @@ function inspectCardById(cardId) {
   currentCard = target;
   stage = 'detail';
   renderCurrentCard();
-  if (state.autoPlayAudio) playCardAudio(target, 'uk');
+  playStudyAudioSequence(target, { withExample: true });
 }
 
 function enqueueIntraday(card, rating) {
@@ -618,9 +716,7 @@ function advanceNextWord() {
   stage = 'recall';
   currentCard = null;
   refreshQueueAndCard(false);
-  if (currentCard && state.autoPlayAudio && !(activeBook === 'astro' && activeRun === '2' && starDirection === 'bayer-to-star')) {
-    playCardAudio(currentCard, 'uk');
-  }
+  playStudyAudioSequence(currentCard, { withExample: true });
 }
 
 function undoLastGrade() {
@@ -828,6 +924,7 @@ function bindEvents() {
     stage = 'recall';
     currentCard = null;
     refreshQueueAndCard(false);
+    playStudyAudioSequence(currentCard, { withExample: true });
     if (activeView === 'deck') {
       syncDeckFilterLabels();
       renderDeckList();
@@ -841,6 +938,7 @@ function bindEvents() {
     stage = 'recall';
     currentCard = null;
     refreshQueueAndCard(false);
+    playStudyAudioSequence(currentCard, { withExample: true });
   });
 
   document.addEventListener('click', (e) => {
@@ -865,6 +963,14 @@ function bindEvents() {
   $('#toggle-autoplay').addEventListener('change', (e) => {
     state.autoPlayAudio = e.target.checked;
     saveState(state);
+  });
+  $('#toggle-autoplay-example').addEventListener('change', (e) => {
+    state.autoPlayExample = e.target.checked;
+    saveState(state);
+    $$('[data-toggle-auto-ex]').forEach((btn) => {
+      btn.classList.toggle('active', Boolean(state.autoPlayExample));
+      btn.textContent = `自动例句 ${state.autoPlayExample ? '✓' : '✕'}`;
+    });
   });
   $('#voice-mode-select').addEventListener('change', (e) => {
     state.voiceMode = e.target.value;
@@ -891,6 +997,7 @@ function bindEvents() {
     stage = 'recall';
     currentCard = null;
     refreshQueueAndCard(false);
+    playStudyAudioSequence(currentCard, { withExample: true });
   });
 
   $('#deck-search').addEventListener('input', renderDeckList);
@@ -960,6 +1067,8 @@ function bindEvents() {
       playCardAudio(currentCard, 'uk');
     } else if (e.key === 'e' || e.key === 'E') {
       playCardAudio(currentCard, 'us');
+    } else if (e.key === 's' || e.key === 'S') {
+      playFirstExample();
     } else if (e.key === 'z' || e.key === 'Z') {
       undoLastGrade();
     } else if (stage === 'recall') {
@@ -980,6 +1089,7 @@ function init() {
   $('#app-version-badge').textContent = `v${APP_VERSION}`;
   $('#toggle-ipa-front').checked = Boolean(state.showIpaFront);
   $('#toggle-autoplay').checked = Boolean(state.autoPlayAudio);
+  $('#toggle-autoplay-example').checked = Boolean(state.autoPlayExample);
   $('#voice-mode-select').value = state.voiceMode || 'uk-neural';
   syncVoiceLabel();
   bindEvents();

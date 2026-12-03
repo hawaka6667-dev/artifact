@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.3 (2026-12-03)
+- Fix word pronunciation bug in `src/speech.js` & `src/srs.js`: stop passing broken respell hints (`"HY pur spays"`, `"an DROM ih duh"`) to TTS (`usePhoneticHintSpeech: false`); always pronounce actual English spelling, protect `SpeechSynthesisUtterance` from Chrome GC, add 900ms watchdog against GFW-stalled Google remote TTS, and exclude offline robotic Hazel voices from strict neural checks so Youdao UK studio MP3 runs cleanly when Edge/macOS neural voices aren't loaded.
+- Add automatic example sentence playback (`autoPlayExample: true`): advancing to any card automatically speaks the headword and then reads Example #1 after a short natural pause, with subtle `.playing` highlight, inline `自动例句 ✓/✕` + `🔊 读例句 S` controls, and clean `stopAllAudio()` sequence cancellation on rapid card switches.
+
 ## v0.9.2 (2026-12-03)
 - Remove Stage 1 `换一批` example pagination completely: render all available examples immediately in a full-width 2-column desktop grid.
 - Eliminate vertical page scrollbars (`scrollbar-width: none` / compact desktop multi-column layout fitting full cards inside `100vh`): merge 4-char standalone example source lines (`有道双语`, `必应 Bing`, `柯林斯 Collins`) inline onto the translation line, pair dictionary senses and etymology/phrases side-by-side (`stage2-two-col`), and pack external 10-dict links onto one horizontal bar.

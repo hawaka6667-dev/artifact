@@ -1,0 +1,6 @@
+{
+  "title": "VocabTest Prototype · 天文星辰 & Claude 动词",
+  "slug": "vocab-test",
+  "version": "0.9.3",
+  "note": "Fix word pronunciation bug (stop feeding phonetic respell hints to TTS, guard Chrome utterance GC & blocked remote Google TTS), and add auto-play sentence reading chain (`自动例句 ✓` + `S` hotkey) after word pronunciation."
+}

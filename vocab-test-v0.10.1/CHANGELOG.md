@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.10.1 (2026-12-04)
+- Upgrade previous-word navigation (`返回前一个单词`) without touching the bottom 3-grade action dock (`#stage2-actions`):
+  - Replace the single-step `↩` icon in topbar `.canvas-top-right` (`#btn-undo`) with a crisp **`← 上一词`** control backed by a 30-step `actionHistory` snapshot stack (`ArrowLeft` / `Z`).
+  - Returning to a previous word lands cleanly on its Stage 2 detail card (preserving `sessionOverrideQueue`, `progress`, `intraday`, and `dailyLogs` rollback) so you can inspect or immediately re-grade.
+
 ## v0.10.0 (2026-12-03)
 - Redesign **`模糊` (`fuzzy`) and `忘记` (`forgot`) SRS consolidation flow** aligned with **MaiMemo (墨墨背单词)**:
   - Separate **first-encounter long-term scheduling** from **intraday queue repetition**: clicking `模糊`/`忘记` during intraday consolidation only updates intraday card-gap spacing (`passesDone` toward 2 required clean passes; `gap = 1 / 3 / 4 / 6`), never corrupting `reps`, inflating `intervalDays` (`×0.65` instead of erroneous `×1.2`), or double-counting daily word goals.

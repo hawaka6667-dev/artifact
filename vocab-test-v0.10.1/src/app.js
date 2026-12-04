@@ -65,8 +65,8 @@ let activeView = 'study';
 let activeRun = '1';
 let starDirection = 'star-to-bayer';
 let currentCard = null;
-let stage = 'recall'; // 'recall' (confirm Space) | 'detail' (grade 1/2/3/4)
-let lastAction = null;
+let stage = 'recall'; // 'recall' (confirm Space) | 'detail' (grade 1/2/3)
+let actionHistory = [];
 let autoExampleTimer = null;
 let pendingAudioUnlock = false;
 let sessionOverrideQueue = null;
@@ -739,9 +739,19 @@ function revealAnswer() {
   }
 }
 
+function syncPrevWordButton() {
+  const btn = $('#btn-undo');
+  if (!btn) return;
+  const top = actionHistory[actionHistory.length - 1];
+  btn.disabled = !top;
+  btn.title = top ? `返回前一个单词: ${top.word} (← / Z)` : '暂无前一个单词';
+}
+
 function gradeAndAdvance(rating) {
   if (!currentCard) return;
   const reviewedId = currentCard.id;
+  const prevOverride = sessionOverrideQueue ? [...sessionOverrideQueue] : null;
+  const prevLastGraded = lastGradedId;
   const { prev, prevLogSnapshot, prevIntradaySnapshot, dayKey } = applyReview(
     state,
     currentCard,
@@ -749,15 +759,21 @@ function gradeAndAdvance(rating) {
     Date.now(),
     { book: activeBook, runFilter: activeRun }
   );
-  lastAction = {
+  actionHistory.push({
     cardId: reviewedId,
+    word: currentCard.word,
+    book: activeBook,
+    run: activeRun,
     prevProgress: prev,
     prevLog: prevLogSnapshot,
     prevIntraday: prevIntradaySnapshot,
+    prevOverrideQueue: prevOverride,
+    prevLastGradedId: prevLastGraded,
     dayKey,
-  };
+  });
+  if (actionHistory.length > 30) actionHistory.shift();
   lastGradedId = reviewedId;
-  $('#btn-undo').disabled = false;
+  syncPrevWordButton();
 
   if (sessionOverrideQueue) {
     sessionOverrideQueue = sessionOverrideQueue.filter((c) => c.id !== reviewedId);
@@ -777,15 +793,25 @@ function advanceNextWord() {
 }
 
 function undoLastGrade() {
-  if (!lastAction) return;
-  const snap = lastAction;
+  if (!actionHistory.length) return;
+  const snap = actionHistory.pop();
   restoreReviewSnapshot(state, snap.cardId, snap);
-  lastAction = null;
-  lastGradedId = null;
-  $('#btn-undo').disabled = true;
+  if (snap.book && snap.book !== activeBook) {
+    activeBook = snap.book;
+    state.activeBook = activeBook;
+    saveState(state);
+    syncDeckFilterLabels();
+  }
+  if (snap.run !== undefined) {
+    activeRun = snap.run;
+  }
+  sessionOverrideQueue = snap.prevOverrideQueue ? [...snap.prevOverrideQueue] : null;
+  lastGradedId = snap.prevLastGradedId ?? null;
+  syncPrevWordButton();
   currentCard = findCardById(snap.cardId);
-  stage = 'recall';
+  stage = 'detail';
   refreshQueueAndCard(true);
+  playStudyAudioSequence(currentCard, { withExample: false });
 }
 
 function renderDeckList() {
@@ -1108,7 +1134,7 @@ function renderRefView() {
           </tr>
         </tbody>
       </table>
-      <p class="muted" style="margin-top:6px">所有巩固队列持久化于浏览器 <code>localStorage</code>（切换周目/刷新不丢失），<code>↩ 撤销 (Z)</code> 完整回滚进度、当日计数与队列快照。</p>
+      <p class="muted" style="margin-top:6px">所有巩固队列持久化于浏览器 <code>localStorage</code>（切换周目/刷新不丢失），顶栏 <code>← 上一词 (← / Z)</code> 支持连续多步返回前一个单词并完整回滚快照。</p>
     </div>
 
     <div class="ref-card">
@@ -1117,7 +1143,7 @@ function renderRefView() {
         <div><kbd>Space</kbd> / <kbd>Enter</kbd><span>确认回忆，进入释义与对照并自动播第 1 条例句</span></div>
         <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>认识 / 模糊 / 忘记 评分推进</span></div>
         <div><kbd>R</kbd> / <kbd>E</kbd><span>英音 (Sonia) / 美音 (Jenny) 读单词</span></div>
-        <div><kbd>S</kbd> / <kbd>Z</kbd><span>重播第 1 条例句 / 撤销上一次评分</span></div>
+        <div><kbd>S</kbd> / <kbd>←</kbd> <kbd>Z</kbd><span>重播第 1 条例句 / 返回前一个单词</span></div>
       </div>
     </div>
 
@@ -1347,10 +1373,10 @@ function bindEvents() {
       Object.assign(state, createDefaultState(), parsed);
       saveState(state);
       sessionOverrideQueue = null;
-      lastAction = null;
+      actionHistory = [];
       lastGradedId = null;
       currentCard = null;
-      $('#btn-undo').disabled = true;
+      syncPrevWordButton();
       refreshQueueAndCard(false);
       renderStats();
       fb.textContent = '已恢复本地备份进度。';
@@ -1366,11 +1392,11 @@ function bindEvents() {
     state.dailyLogs = {};
     state.intraday = [];
     sessionOverrideQueue = null;
-    lastAction = null;
+    actionHistory = [];
     lastGradedId = null;
     currentCard = null;
     stage = 'recall';
-    $('#btn-undo').disabled = true;
+    syncPrevWordButton();
     saveState(state);
     refreshQueueAndCard(false);
     renderStats();
@@ -1389,7 +1415,7 @@ function bindEvents() {
       playCardAudio(currentCard, 'us');
     } else if (e.key === 's' || e.key === 'S') {
       playFirstExample();
-    } else if (e.key === 'z' || e.key === 'Z') {
+    } else if (e.key === 'z' || e.key === 'Z' || e.key === 'ArrowLeft') {
       undoLastGrade();
     } else if (stage === 'recall') {
       if (e.code === 'Space' || e.key === 'Enter') {
@@ -1418,6 +1444,7 @@ function init() {
   syncVoiceLabel();
   bindEvents();
   syncDeckFilterLabels();
+  syncPrevWordButton();
   refreshQueueAndCard(false);
   playStudyAudioSequence(currentCard, { withExample: false });
 }

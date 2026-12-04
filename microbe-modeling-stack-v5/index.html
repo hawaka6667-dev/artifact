@@ -8,7 +8,7 @@
   --h: #4a3f9e; --e: #d8456b; --sel: #f1e8fa; --on-h: #ffffff;
   --good: #1f8f5a; --warn: #b7791f; --bad: #c0392b;
   --stage-a: #f9e6ee; --stage-b: #e9e1f5;
-  --k-virus: #6f5de0; --k-bac: #1f8f80; --k-animal: #d8456b; --k-plant: #4a9a35; --k-fungi: #b8860b; --k-arthro: #8a6244;
+  --k-virus: #6f5de0; --k-bac: #1f8f80; --k-animal: #d8456b; --k-plant: #4a9a35; --k-fungi: #b8860b; --k-arthro: #8a6244; --k-organelle: #c4501f; --k-molecule: #2f7fc4; --k-device: #5d6b82;
   --display: 'Space Grotesk', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --body: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
@@ -19,7 +19,7 @@
     --h: #a79bff; --e: #ff7a9c; --sel: #2a2045; --on-h: #130f1f;
     --good: #5fd39a; --warn: #e8b84a; --bad: #ff7a7a;
     --stage-a: #2e1c40; --stage-b: #120d22;
-    --k-virus: #a99dff; --k-bac: #5fd3c3; --k-animal: #ff7a9c; --k-plant: #93d67c; --k-fungi: #e8b84a; --k-arthro: #d0a27a;
+    --k-virus: #a99dff; --k-bac: #5fd3c3; --k-animal: #ff7a9c; --k-plant: #93d67c; --k-fungi: #e8b84a; --k-arthro: #d0a27a; --k-organelle: #ff9a5c; --k-molecule: #6bb8ff; --k-device: #aab3c2;
     color-scheme: dark;
   }
 }
@@ -28,7 +28,7 @@
   --h: #a79bff; --e: #ff7a9c; --sel: #2a2045; --on-h: #130f1f;
   --good: #5fd39a; --warn: #e8b84a; --bad: #ff7a7a;
   --stage-a: #2e1c40; --stage-b: #120d22;
-  --k-virus: #a99dff; --k-bac: #5fd3c3; --k-animal: #ff7a9c; --k-plant: #93d67c; --k-fungi: #e8b84a; --k-arthro: #d0a27a;
+  --k-virus: #a99dff; --k-bac: #5fd3c3; --k-animal: #ff7a9c; --k-plant: #93d67c; --k-fungi: #e8b84a; --k-arthro: #d0a27a; --k-organelle: #ff9a5c; --k-molecule: #6bb8ff; --k-device: #aab3c2;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -211,7 +211,7 @@ ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
       <aside class="stack panel" data-i18n-aria="ui.stack.heading">
         <h2 data-i18n="ui.stack.heading"></h2>
         <div class="ruler" aria-hidden="true">
-          <span style="left:0">10 nm</span><span style="left:16.67%">0.1 µm</span><span style="left:33.33%">1 µm</span><span style="left:50%">10 µm</span><span style="left:66.67%">100 µm</span><span style="left:83.33%">1 mm</span><span style="left:100%">10 mm</span>
+          <span style="left:0.0%">0.1 nm</span><span style="left:12.5%">1 nm</span><span style="left:25.0%">10 nm</span><span style="left:37.5%">0.1 µm</span><span style="left:50.0%">1 µm</span><span style="left:62.5%">10 µm</span><span style="left:75.0%">100 µm</span><span style="left:87.5%">1 mm</span><span style="left:100.0%">10 mm</span>
         </div>
         <ul id="list"></ul>
       </aside>
@@ -736,6 +736,88 @@ MODELS.fly = () => {
   [-1, 1].forEach(s => g.add(wingPivot(4.4, 1.5, 4, V3(0, 0.85, s * 0.45), s, Math.PI + s * 0.3, 0.18)));
   return { obj: g, tick: null, fit: body, target: 3.0 };
 };
+
+/* ---------- sub-cellular and molecular scale ---------- */
+const Y_AXIS = V3(0, 1, 0);
+function stick(a, b, r, m) {
+  const d = b.clone().sub(a), mesh = new T.Mesh(new T.CylinderGeometry(r, r, d.length(), 8), m);
+  mesh.position.copy(a).add(b).multiplyScalar(0.5);
+  mesh.quaternion.setFromUnitVectors(Y_AXIS, d.clone().normalize());
+  return mesh;
+}
+
+/* mitochondrion: two membranes, lamellar cristae folding in from alternate sides, matrix granules, mtDNA rings */
+MODELS.mito = () => {
+  const g = new T.Group(), A = 1.7, B = 0.8;
+  const outer = sphere(1, glass(0xf2a07a, 0.26), 0, 0, 0, A, B, B);
+  const inner = sphere(1, glass(0xe0724a, 0.3), 0, 0, 0, A - 0.1, B - 0.1, B - 0.1);
+  const matrix = sphere(1, glass(0xffe3b0, 0.22), 0, 0, 0, A - 0.2, B - 0.2, B - 0.2);
+  g.add(outer, inner, matrix);
+  const fold = mat(0xd9552f, { roughness: 0.55 });
+  for (let i = 0; i < 9; i++) {
+    const x = -1.3 + i * 0.325, k = Math.sqrt(Math.max(0.02, 1 - Math.pow(x / (A - 0.12), 2))), r = (B - 0.12) * k;
+    const half = new T.Mesh(new T.CylinderGeometry(r, r, 0.045, 28, 1, false, 0, Math.PI), fold); // half disc
+    half.rotation.z = Math.PI / 2;                                                                   // axis along x
+    half.rotation.x = i % 2 ? Math.PI : 0;                                                           // alternate up / down
+    half.position.set(x, 0, 0);
+    half.scale.set(1, 1, 0.78);
+    g.add(half);
+  }
+  const R = rng(31);
+  g.add(dots(ball(70, 1, R, A - 0.3, B - 0.3, B - 0.3), 0.034, mat(0xb88a3a), R));                     // matrix ribosomes and granules
+  [[-0.5, 0.18, 0.22], [0.55, -0.2, -0.2]].forEach((p, i) => {
+    const ring = new T.Mesh(new T.TorusGeometry(0.1, 0.018, 8, 24), mat(0x6f5de0));
+    ring.position.set(p[0], p[1], p[2]); ring.rotation.set(i * 1.1, 0.7, 0.3); g.add(ring);          // circular mtDNA
+  });
+  return { obj: g, tick: null };
+};
+
+/* FinFET: three fins, two gates, epitaxial source/drain and a 13.5 nm EUV wave above; 1 unit = 13.5 nm */
+MODELS.euv = () => {
+  const g = new T.Group();
+  g.add(new T.Mesh(new T.BoxGeometry(9, 0.5, 7.6), mat(0x3c465c, { roughness: 0.8 })).translateY(-0.25));   // silicon / oxide substrate
+  const finM = mat(0x5a78b0, { roughness: 0.45 }), gateM = mat(0x8e96a8, { metalness: 0.6, roughness: 0.45 });
+  [-2, 0, 2].forEach(z => g.add(new T.Mesh(new T.BoxGeometry(8.2, 3, 0.5), finM).translateY(1.5).translateZ(z)));  // fins
+  [-2.4, 2.4].forEach(x => {
+    g.add(new T.Mesh(new T.BoxGeometry(1.3, 3.5, 6.6), glass(0xe0b040, 0.55)).translateX(x).translateY(1.75));      // gate oxide + high-k
+    g.add(new T.Mesh(new T.BoxGeometry(0.9, 3.7, 6.7), gateM).translateX(x).translateY(1.85));                      // metal gate
+  });
+  const epi = mat(0x2f8f66, { roughness: 0.6 });
+  [-2, 0, 2].forEach(z => [-0.1].forEach(x => g.add(new T.Mesh(new T.BoxGeometry(2.6, 1.2, 1.1), epi).translateX(x).translateY(2.6).translateZ(z))));
+  const pts = []; for (let i = 0; i <= 160; i++) { const x = -4.4 + i * 8.8 / 160; pts.push(V3(x, 6.2 + 0.55 * Math.sin(x * 2 * Math.PI), -0.5)); } // lambda = 1 unit = 13.5 nm
+  g.add(tube(pts, 0.05, mat(0xb57cff, { emissive: 0x6a3cc2, emissiveIntensity: 0.6 }), 400, 6));
+  for (let i = 0; i < 4; i++) g.add(stick(V3(-3 + i * 2, 5.4, -0.5), V3(-3 + i * 2, 4.4, -0.5), 0.03, mat(0xb57cff, { transparent: true, opacity: 0.55 })));
+  return { obj: g, tick: null };
+};
+
+/* B-DNA: two sugar-phosphate backbones, 10.5 base pairs per 3.4 nm turn, unequal major/minor grooves; 1 unit = 1 nm */
+MODELS.dna = () => {
+  const g = new T.Group(), turns = 3, N = Math.round(turns * 10.5), H = turns * 3.4, rad = 1.0, off = 2.2;
+  const bb = mat(0x7a6cf0, { roughness: 0.4 }), bb2 = mat(0x9f93ff, { roughness: 0.4 });
+  const col = { A: 0xe0607e, T: 0x4a8fe0, G: 0x3fb06a, C: 0xf2a65a };
+  const pos = (t, ph) => V3(Math.cos(t * turns * Math.PI * 2 + ph) * rad, t * H - H / 2, Math.sin(t * turns * Math.PI * 2 + ph) * rad);
+  const sA = [], sB = [];
+  for (let i = 0; i <= 200; i++) { const t = i / 200; sA.push(pos(t, 0)); sB.push(pos(t, off)); }
+  g.add(tube(sA, 0.17, bb, 240, 8)); g.add(tube(sB, 0.17, bb2, 240, 8));
+  const R = rng(5), pairs = [['A', 'T'], ['T', 'A'], ['G', 'C'], ['C', 'G']];
+  for (let i = 0; i < N; i++) {
+    const t = (i + 0.5) / N, a = pos(t, 0), b = pos(t, off), mid = a.clone().add(b).multiplyScalar(0.5), pr = pairs[Math.floor(R() * 4)];
+    g.add(stick(a, mid, 0.09, mat(col[pr[0]])), stick(mid, b, 0.09, mat(col[pr[1]])));
+  }
+  return { obj: g, tick: null };
+};
+
+/* water: O–H 0.0958 nm, H–O–H 104.5 degrees, space-filling with van der Waals radii; 1 unit = 1 nm */
+MODELS.water = () => {
+  const g = new T.Group(), d = 0.0958, half = 104.5 / 2 * Math.PI / 180;
+  g.add(sphere(0.13, mat(0xd83a3a, { roughness: 0.35 })));
+  [-1, 1].forEach(s => {
+    const h = V3(s * d * Math.sin(half), d * Math.cos(half), 0);
+    g.add(sphere(0.085, mat(0xdfe3ee, { roughness: 0.4 }), h.x, h.y, h.z));
+  });
+  [-1, 1].forEach(s => g.add(stick(V3(0, 0, 0), V3(s * d * Math.sin(half), d * Math.cos(half), 0), 0.03, mat(0x9aa3b8))));
+  return { obj: g, tick: null, target: 2.4 };
+};
 /* ---------- locales: one dictionary per language, same key tree ---------- */
 const LOCALES = {
   en: {
@@ -760,6 +842,7 @@ const LOCALES = {
         },
         limits_title: 'Known limits',
         limits: {
+          nano: 'The molecule and chip models are schematic: DNA base order is random, the water molecule shows only atoms and bonds, and the FinFET is a simplified single-device sketch, not a process layout.',
           sizes: 'Sizes are typical ranges written from memory and not yet cited.',
           template: 'Every bacterium is built from one shared rod, coccus or spiral template.',
           scalebar: 'Scale bars measure the longest side of the body. Flagella, tails and legs are left out, and some are shortened.',
@@ -783,9 +866,9 @@ const LOCALES = {
         pri: { high: 'High priority', mid: 'Medium', low: 'Low' }, effort: 'Effort',
         spec_title: 'Per-specimen self-rating', col_name: 'Specimen', col_fid: 'Model fidelity', col_issue: 'Known issue', col_size: 'Size source',
         size_src: 'Typical range, not cited', no_issue: '–',
-        issue: { template: 'Shared bacterial template', compressed: 'Tail is shortened for display', insect: 'Legs simplified, no scales', cmv: 'Simplified capsid' },
+        issue: { nano: 'Schematic', template: 'Shared bacterial template', compressed: 'Tail is shortened for display', insect: 'Legs simplified, no scales', cmv: 'Simplified capsid' },
         log_title: 'Change log',
-        log: { 4: 'Added the northern house mosquito. Both mosquitoes were rebuilt from a China CDC reference photograph: the Asian tiger mosquito has a white median stripe, banded hind legs, wings folded over the abdomen and a head-down stance; the house mosquito is brown and unbanded.', 3: 'Mosquito checked against a written description of Aedes aegypti: white lyre markings and scutellum, pale clypeus and pedicel, white-tipped palps, dark proboscis, banded hind tarsi ending in a white segment, pale knee spots. Not yet traced from photographs.', 1: 'First version: 28 specimens, log-scale stack, 3D stage with cutaway, two languages.', 2: 'Added cytomegalovirus, mosquito and housefly; a live scale bar; panning; a floating language switch with separate locale dictionaries; this self-assessment and the monitor page. The mosquito model was rebuilt with a tapered banded abdomen, banded legs and feathery antennae.' }
+        log: { 5: 'Added the mitochondrion, the water molecule, the DNA double helix and an EUV-lithography FinFET. The stack now spans 0.1 nm to 10 mm, so the ruler, the scale bar and the stack positions were rescaled; Tersicoccus phoenicis was added as well.', 4: 'Added the northern house mosquito. Both mosquitoes were rebuilt from a China CDC reference photograph: the Asian tiger mosquito has a white median stripe, banded hind legs, wings folded over the abdomen and a head-down stance; the house mosquito is brown and unbanded.', 3: 'Mosquito checked against a written description of Aedes aegypti: white lyre markings and scutellum, pale clypeus and pedicel, white-tipped palps, dark proboscis, banded hind tarsi ending in a white segment, pale knee spots. Not yet traced from photographs.', 1: 'First version: 28 specimens, log-scale stack, 3D stage with cutaway, two languages.', 2: 'Added cytomegalovirus, mosquito and housefly; a live scale bar; panning; a floating language switch with separate locale dictionaries; this self-assessment and the monitor page. The mosquito model was rebuilt with a tapered banded abdomen, banded legs and feathery antennae.' }
       },
       mon: {
         title: 'Monitor', intro: 'How this page is running in your browser, and whether every model still builds.',
@@ -797,8 +880,12 @@ const LOCALES = {
         cover: 'Coverage by type'
       }
     },
-    kind: { virus: 'Virus', bac: 'Bacterium', animal: 'Animal cell', plant: 'Plant cell', fungi: 'Fungus', arthro: 'Arthropod' },
+    kind: { virus: 'Virus', bac: 'Bacterium', animal: 'Animal cell', plant: 'Plant cell', fungi: 'Fungus', arthro: 'Arthropod', organelle: 'Organelle', molecule: 'Molecule', device: 'Device' },
     part: {
+      oxygen: 'Oxygen atom (δ−)', hydrogen: 'Hydrogen atoms (δ+, 104.5°)',
+      backbone: 'Sugar-phosphate backbones', base_at: 'Base pairs, A–T (2 H-bonds)', base_gc: 'Base pairs, G–C (3 H-bonds)',
+      fin: 'Silicon fins', gate: 'Metal gates', oxide: 'Gate oxide (high-k)', epi: 'Epitaxial source / drain', euv_wave: 'EUV light, λ = 13.5 nm', substrate: 'Substrate',
+      outer_mem: 'Outer membrane', inner_mem: 'Inner membrane', cristae: 'Cristae (ATP synthase sites)', matrix_mito: 'Matrix', mtdna: 'Circular mtDNA',
       wall_neg: 'Outer membrane + wall', wall_pos: 'Cell wall (thick peptidoglycan)', wall_af: 'Waxy wall (mycolic acids)', cyto: 'Cytoplasm',
       nucleoid: 'Nucleoid (circular DNA)', ribo: 'Ribosomes', flagella: 'Flagella', fimbriae: 'Fimbriae', ndl: 'Type III secretion needles', capsule: 'Capsule', waxy: 'Outer waxy layer',
       capsid: 'Protein capsid', five_fold: 'Five-fold vertices (12)', rna: 'RNA genome', envelope: 'Lipid envelope', ha: 'Hemagglutinin (HA)', na: 'Neuraminidase (NA)', rnp8: '8 RNA segments (RNPs)',
@@ -817,6 +904,10 @@ const LOCALES = {
       cmv: { name: 'Cytomegalovirus (HCMV)', desc: 'Human cytomegalovirus (human herpesvirus 5) is an enveloped virus about 150–200 nm across. Inside an icosahedral capsid sits roughly 235 kb of double-stranded DNA, the largest genome of any human herpesvirus. A layer of tegument proteins lies between the capsid and a glycoprotein-studded envelope. It stays latent for life and usually causes no symptoms in healthy people, but it can pass to a fetus during pregnancy and is a major risk after organ transplants and in immunodeficiency.' },
       phage: { name: 'Bacteriophage T4', desc: 'A virus that infects Escherichia coli. The icosahedral head holds about 169 kb of double-stranded DNA, the contractile tail sheath works like a syringe to inject it, and six long tail fibers recognize and grip the host.' },
       tersicoccus: { name: 'Tersicoccus phoenicis', desc: 'A Gram-positive coccus first isolated in 2013 from the cleanroom where NASA assembled the Phoenix Mars lander, and later found in an ESA cleanroom too. It survives low-nutrient, heavily cleaned surfaces, which makes it a planetary-protection concern.' },
+      water: { name: 'Water molecule', desc: 'Two hydrogens bonded to one oxygen at 104.5°, with an O–H bond of 0.0958 nm. The bent shape makes it polar, so molecules link by hydrogen bonds. The shape here is the van der Waals envelope, about 0.4 nm across.' },
+      dna: { name: 'DNA double helix', desc: 'B-form DNA is about 2 nm wide and turns once every 3.4 nm, with roughly 10.5 base pairs per turn. Two antiparallel sugar-phosphate backbones wrap a core of A–T and G–C pairs, leaving a wide major groove and a narrow minor groove. Three turns are shown, with random base order.' },
+      euv: { name: 'EUV lithography node (FinFET)', desc: 'Extreme-ultraviolet light of 13.5 nm prints the finest layers of chips. Shown is a FinFET: three silicon fins wrapped by metal gates over high-k oxide, with the EUV wave drawn above at 13.5 nm wavelength. Node names such as 3 nm are marketing labels, not a length of any feature; real fin pitch is roughly 25–30 nm.' },
+      mito: { name: 'Mitochondrion', desc: 'The organelle that makes most of a cell\'s ATP. A smooth outer membrane encloses an inner membrane folded into cristae, where the respiratory chain and ATP synthase sit. The matrix holds its own small circular DNA and ribosomes. Typically 0.5–10 µm long, here drawn as one rod.' },
       saureus: { name: 'Staphylococcus aureus', desc: 'A Gram-positive coccus that divides in several planes, so cells pile up in grape-like clusters. It lives on skin and in the nose, and can cause skin infections and enterotoxin food poisoning. Methicillin-resistant MRSA is a long-standing hospital problem.' },
       faecalis: { name: 'Enterococcus faecalis', desc: 'A Gram-positive coccus found in pairs or short chains. It is a normal gut resident, but in hospitals it can cause urinary tract infections and endocarditis, and vancomycin-resistant strains (VRE) are hard to treat.' },
       hirae: { name: 'Enterococcus hirae', desc: 'Another enterococcus, arranged in short chains. It is common in the gut of poultry and other animals, and causes human infection less often than E. faecalis.' },
@@ -869,6 +960,7 @@ const LOCALES = {
         },
         limits_title: '已知局限',
         limits: {
+          nano: '分子和芯片的模型都是示意：DNA 碱基顺序随机，水分子只画了原子和键，FinFET 是简化的单个器件草图，不是工艺版图。',
           sizes: '尺寸是凭记忆写的典型范围，还没有引用来源。',
           template: '所有细菌都由同一套杆状、球状或螺旋模板生成。',
           scalebar: '比例尺量的是躯体最长的一边，不含鞭毛、尾部和足，其中一些还被缩短了。',
@@ -892,9 +984,9 @@ const LOCALES = {
         pri: { high: '高优先级', mid: '中', low: '低' }, effort: '工作量',
         spec_title: '各样本自评', col_name: '样本', col_fid: '模型保真度', col_issue: '已知问题', col_size: '尺寸来源',
         size_src: '典型范围，未引用', no_issue: '–',
-        issue: { template: '共用细菌模板', compressed: '尾部为显示而缩短', insect: '足已简化，无鳞片', cmv: '衣壳已简化' },
+        issue: { nano: '示意性模型', template: '共用细菌模板', compressed: '尾部为显示而缩短', insect: '足已简化，无鳞片', cmv: '衣壳已简化' },
         log_title: '更新记录',
-        log: { 4: '新增淡色库蚊。两种蚊子都对照中国疾控中心的一张参考照片重做：白纹伊蚊有白色胸背纵纹、黑白相间的后足、折叠在腹部上方的翅和头低尾高的姿态；淡色库蚊为棕褐色、无白环。', 3: '蚊子对照埃及伊蚊的文字描述做了核对：白色琴形斑纹和小盾片、浅色唇基和梗节、白尖的须、深色的喙、带白环且末节几乎全白的后足跗节、浅色膝斑。还没有对照照片描摹。', 1: '第一版：28 个样本、对数尺度栈、带剖面的 3D 视窗、中英两种语言。', 2: '新增巨细胞病毒、蚊子和家蝇；实时比例尺；平移；顶部浮动的语言切换，并把 locale 拆成独立字典；加入这一页自评和监控页。蚊子模型重做：腹部变细并带白色环带，足有环纹，触角带细毛。' }
+        log: { 5: '新增线粒体、水分子、DNA 双螺旋和极紫外光刻的 FinFET。栈的范围扩大到 0.1 nm 至 10 mm，所以标尺、比例尺和各标本的位置都重新换算；同时加入了 Tersicoccus phoenicis。', 4: '新增淡色库蚊。两种蚊子都对照中国疾控中心的一张参考照片重做：白纹伊蚊有白色胸背纵纹、黑白相间的后足、折叠在腹部上方的翅和头低尾高的姿态；淡色库蚊为棕褐色、无白环。', 3: '蚊子对照埃及伊蚊的文字描述做了核对：白色琴形斑纹和小盾片、浅色唇基和梗节、白尖的须、深色的喙、带白环且末节几乎全白的后足跗节、浅色膝斑。还没有对照照片描摹。', 1: '第一版：28 个样本、对数尺度栈、带剖面的 3D 视窗、中英两种语言。', 2: '新增巨细胞病毒、蚊子和家蝇；实时比例尺；平移；顶部浮动的语言切换，并把 locale 拆成独立字典；加入这一页自评和监控页。蚊子模型重做：腹部变细并带白色环带，足有环纹，触角带细毛。' }
       },
       mon: {
         title: '监控', intro: '页面在你的浏览器里运行得怎么样，以及每个模型是否还能正常生成。',
@@ -906,8 +998,12 @@ const LOCALES = {
         cover: '各类别数量'
       }
     },
-    kind: { virus: '病毒', bac: '细菌', animal: '动物细胞', plant: '植物细胞', fungi: '真菌', arthro: '节肢动物' },
+    kind: { virus: '病毒', bac: '细菌', animal: '动物细胞', plant: '植物细胞', fungi: '真菌', arthro: '节肢动物', organelle: '细胞器', molecule: '分子', device: '器件' },
     part: {
+      oxygen: '氧原子（δ−）', hydrogen: '氢原子（δ+，键角 104.5°）',
+      backbone: '糖–磷酸骨架', base_at: '碱基对 A–T（2 个氢键）', base_gc: '碱基对 G–C（3 个氢键）',
+      fin: '硅鳍片', gate: '金属栅极', oxide: '栅氧化层（高 k）', epi: '外延源 / 漏极', euv_wave: '极紫外光，λ = 13.5 nm', substrate: '衬底',
+      outer_mem: '外膜', inner_mem: '内膜', cristae: '嵴（ATP 合酶所在）', matrix_mito: '基质', mtdna: '环状线粒体 DNA',
       wall_neg: '外膜 + 细胞壁', wall_pos: '细胞壁（厚肽聚糖层）', wall_af: '蜡质细胞壁（分枝菌酸）', cyto: '细胞质',
       nucleoid: '拟核（环状 DNA）', ribo: '核糖体', flagella: '鞭毛', fimbriae: '菌毛', ndl: 'III 型分泌系统针', capsule: '荚膜', waxy: '外层蜡质',
       capsid: '蛋白衣壳', five_fold: '五重轴顶点（12 个）', rna: 'RNA 基因组', envelope: '脂质包膜', ha: '血凝素 HA', na: '神经氨酸酶 NA', rnp8: '8 段 RNA 核糖核蛋白',
@@ -926,6 +1022,10 @@ const LOCALES = {
       cmv: { name: '巨细胞病毒（HCMV）', desc: '人类巨细胞病毒（人类疱疹病毒 5 型）是有包膜的病毒，直径约 150–200 nm。二十面体衣壳里是约 235 kb 的双链 DNA，是已知人类疱疹病毒里基因组最大的；衣壳外有一层被膜蛋白，再外面是带糖蛋白刺突的包膜。感染后终身潜伏，健康人多半没有症状，但孕期感染可传给胎儿，也是器官移植和免疫缺陷患者的重要风险。' },
       phage: { name: '噬菌体（T4）', desc: '专门感染大肠杆菌的病毒。二十面体的头部装着约 169 kb 的双链 DNA，收缩的尾鞘像注射器一样把 DNA 打进细菌，六条长尾丝负责识别并附着在宿主表面。' },
       tersicoccus: { name: '凤凰城微球菌（Tersicoccus phoenicis）', desc: '革兰阳性球菌，2013 年首次从 NASA 组装凤凰号火星着陆器的洁净室中分离，后来在欧空局的洁净室也找到。它能在贫营养、反复清洁的表面存活，是行星保护要关注的对象。' },
+      water: { name: '水分子', desc: '一个氧原子连两个氢原子，键角 104.5°，O–H 键长 0.0958 nm。弯曲的形状让它带极性，分子之间靠氢键相连。这里画的是范德华包络，宽约 0.4 nm。' },
+      dna: { name: 'DNA 双螺旋', desc: 'B 型 DNA 直径约 2 nm，每 3.4 nm 转一圈，每圈约 10.5 个碱基对。两条反向平行的糖–磷酸骨架包着 A–T 和 G–C 碱基对，留下宽的大沟和窄的小沟。图中是三圈，碱基顺序随机。' },
+      euv: { name: '极紫外光刻节点（FinFET）', desc: '13.5 nm 的极紫外光用来刻最精细的芯片层。图中是一个 FinFET：三条硅鳍片被金属栅极裹住，中间隔着高 k 栅氧化层，上方画出波长 13.5 nm 的 EUV 光波。3 nm 之类的“节点”是营销名称，并不对应任何真实结构的长度，实际鳍片间距大约 25–30 nm。' },
+      mito: { name: '线粒体', desc: '细胞里产生大部分 ATP 的细胞器。光滑的外膜里面是折叠成嵴的内膜，呼吸链和 ATP 合酶就在嵴上。基质里有自己的小环状 DNA 和核糖体。长度一般 0.5–10 µm，这里画成一根杆状。' },
       saureus: { name: '金黄色葡萄球菌', desc: '革兰阳性球菌，向多个平面分裂，所以聚成葡萄串状。常见于皮肤和鼻腔，可引起皮肤感染和肠毒素食物中毒，耐甲氧西林的 MRSA 是医院里的老问题。' },
       faecalis: { name: '粪肠球菌', desc: '革兰阳性球菌，常成对或排成短链。本是肠道正常菌群，但在医院里可引起尿路感染和心内膜炎，耐万古霉素的 VRE 很难治疗。' },
       hirae: { name: '海氏肠球菌', desc: '肠球菌的一种，排成短链。常见于家禽和其他动物的肠道，对人的感染比粪肠球菌少见。' },
@@ -958,7 +1058,7 @@ const LOCALES = {
 };
 /* ---------- specimen data: language-neutral (text lives in LOCALES.sp / LOCALES.part) ---------- */
 /* um = length of the model's longest body side in micrometres, used for the stack position and the scale bar */
-const KIND_COLOR = { virus: '--k-virus', bac: '--k-bac', animal: '--k-animal', plant: '--k-plant', fungi: '--k-fungi', arthro: '--k-arthro' };
+const KIND_COLOR = { organelle: '--k-organelle', molecule: '--k-molecule', device: '--k-device', virus: '--k-virus', bac: '--k-bac', animal: '--k-animal', plant: '--k-plant', fungi: '--k-fungi', arthro: '--k-arthro' };
 const GN = '#e8849f', GP = '#7a5cc7', AF = '#c0392b';
 const P_FL = ['#8f7fd0', 'flagella'], P_FIM = ['#b8a9cc', 'fimbriae'], P_NDL = ['#2d2470', 'ndl'], P_CAP = ['#cfe8e0', 'capsule'];
 const bp = (gram, extra, cocci) => [
@@ -967,6 +1067,10 @@ const bp = (gram, extra, cocci) => [
 ].concat(cocci ? [] : [['#e0a24a', 'ribo']]).concat(extra || []);
 
 const DATA = [
+  { id: 'water', um: 0.0004, sz: '≈ 0.4 nm', k: 'molecule', sci: 'H₂O', parts: [['#d83a3a', 'oxygen'], ['#dfe3ee', 'hydrogen']] },
+  { id: 'dna', um: 0.0102, sz: '⌀ 2 nm · 3.4 nm', k: 'molecule', sci: 'B-DNA', parts: [['#7a6cf0', 'backbone'], ['#e0607e', 'base_at'], ['#3fb06a', 'base_gc']] },
+  { id: 'euv', um: 0.1, sz: 'λ 13.5 nm', k: 'device', parts: [['#9fb4d6', 'fin'], ['#c9ced8', 'gate'], ['#f0d98a', 'oxide'], ['#4fb58a', 'epi'], ['#b57cff', 'euv_wave'], ['#56627a', 'substrate']] },
+  { id: 'mito', um: 1.5, sz: '0.5–10 µm', k: 'organelle', parts: [['#f2a07a', 'outer_mem'], ['#e0724a', 'inner_mem'], ['#d9552f', 'cristae'], ['#ffe3b0', 'matrix_mito'], ['#6f5de0', 'mtdna']] },
   { id: 'polio', um: 0.03, sz: '≈ 30 nm', k: 'virus', sci: 'Enterovirus C', parts: [['#a89cff', 'capsid'], ['#e0607e', 'five_fold'], ['#5a2d82', 'rna']] },
   { id: 'flu', um: 0.1, sz: '80–120 nm', k: 'virus', sci: 'Alphainfluenzavirus influenzae', parts: [['#f0b0c8', 'envelope'], ['#6f5de0', 'ha'], ['#e0a24a', 'na'], ['#e0607e', 'rnp8']] },
   { id: 'rabies', um: 0.18, sz: '≈ 180 × 75 nm', k: 'virus', sci: 'Lyssavirus rabies', parts: [['#d8b4f8', 'envelope'], ['#6f5de0', 'glyco_g'], ['#e8cdf5', 'matrix'], ['#e0607e', 'helical_rnp']] },
@@ -1004,14 +1108,15 @@ const DATA = [
 
 /* ---------- self-assessment: author-maintained, language-neutral (text lives in LOCALES.ui.rv) ---------- */
 const ASSESS = {
-  version: 4, updated: '2026-11-26',
+  version: 5, updated: '2026-12-04',
   /* static scores in percent; fidelity is computed from the per-specimen ratings below */
   dims: [{ k: 'rigor', v: 55 }, { k: 'complete', v: 75 }, { k: 'fidelity', v: null }, { k: 'interact', v: 80 }, { k: 'i18n', v: 85 }, { k: 'a11y', v: 55 }],
-  limits: ['sizes', 'template', 'scalebar', 'cmv', 'mosq', 'insects', 'colors', 'cutaway'],
+  limits: ['sizes', 'template', 'scalebar', 'cmv', 'mosq', 'insects', 'colors', 'cutaway', 'nano'],
   next: [{ id: 'photoref', p: 'high', e: 'M' }, { id: 'refs', p: 'high', e: 'M' }, { id: 'hover', p: 'high', e: 'M' }, { id: 'compare', p: 'mid', e: 'M' }, { id: 'stain', p: 'mid', e: 'S' }, { id: 'shapes', p: 'mid', e: 'L' }, { id: 'quiz', p: 'low', e: 'M' }, { id: 'glb', p: 'low', e: 'S' }],
-  log: [4, 3, 2, 1],
+  log: [5, 4, 3, 2, 1],
   /* per specimen: [model fidelity 1-5, issue key or null] */
   spec: {
+    water: [3, 'nano'], dna: [3, 'nano'], euv: [2, 'nano'], mito: [3, null],
     polio: [4, null], flu: [4, null], rabies: [4, null], cmv: [3, 'cmv'], phage: [4, null],
     saureus: [3, 'template'], tersicoccus: [3, 'template'], faecalis: [3, 'template'], hirae: [3, 'template'], listeria: [3, 'template'], pseudomonas: [3, 'template'], burkholderia: [3, 'template'],
     klebsiella: [3, 'template'], ecoli: [3, 'template'], shig_dys: [3, 'template'], shig_son: [3, 'template'], platelet: [3, null], cronobacter: [3, 'template'],
@@ -1051,7 +1156,7 @@ const ASSESS = {
 
   /* ---- list, info ---- */
   const list = $('list');
-  const posPct = um => Math.max(1.5, Math.min(98.5, (Math.log10(um) + 2) / 6 * 100));
+  const posPct = um => Math.max(1.5, Math.min(98.5, (Math.log10(um) + 4) / 8 * 100));
   function drawList() {
     list.innerHTML = byUm.map(d => '<li><button class="item" type="button" data-id="' + d.id + '" aria-current="' + (!!cur && cur.id === d.id) + '" style="--kc:var(' + KIND_COLOR[d.k] + ')">' +
       '<span class="row"><span class="nm">' + esc(spName(d.id)) + '</span><span class="sz">' + esc(d.sz) + '</span></span>' +
@@ -1130,8 +1235,8 @@ const ASSESS = {
   }
 
   /* ---- scale bar: world units per µm from the normalised model, pixels per world unit from the camera ---- */
-  const NICE = []; for (let e = -3; e <= 4; e++) [1, 2, 5].forEach(m => NICE.push(+(m * Math.pow(10, e)).toPrecision(3)));
-  const fmtLen = um => (um < 1 ? Math.round(um * 1000) + ' nm' : um >= 1000 ? (um / 1000) + ' mm' : um + ' µm');
+  const NICE = []; for (let e = -4; e <= 4; e++) [1, 2, 5].forEach(m => NICE.push(+(m * Math.pow(10, e)).toPrecision(3)));
+  const fmtLen = um => (um < 1 ? +(um * 1000).toPrecision(2) + ' nm' : um >= 1000 ? (um / 1000) + ' mm' : um + ' µm');
   let lastScale = '';
   function updateScale() {
     const el = $('scale');

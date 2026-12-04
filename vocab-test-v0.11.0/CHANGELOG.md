@@ -1,0 +1,105 @@
+# Changelog
+
+## v0.11.0 (2026-12-04)
+- Add **3rd Vocabulary Book: `月球地形 (80)` (`book: 'lunar'`)**, aligned with Selenography & `selenographic-globe-v3`:
+  - **Run 1 (`地形通名与地质`, 26 cards)**: IAU Latin descriptor classes (`selenography`, `mare`, `oceanus`, `lacus`, `palus`, `sinus`, `crater`, `mons`, `vallis`, `rima`, `rupes`, `promontorium`, `dorsum`, `catena`) + lunar geology/observation (`regolith`, `ejecta`, `highlands`, `anorthosite`, `basalt`, `breccia`, `mascon`, `albedo`, `terminator`, `libration`, `selenoid`, `central peak`).
+  - **Run 2 (`月海盆地与山脉`, 26 cards)**: 14 maria + `Oceanus Procellarum`, `South Pole–Aitken Basin`, `Apollo Basin`, `Hertzsprung Basin`, `Montes Apenninus/Caucasus/Alpes`, `Vallis Alpes/Schröteri`, `Rupes Recta`, `Rima Hadley`, `Sinus Iridum`, `Sinus Medii`.
+  - **Run 3 (`标志环形山`, 28 cards)**: `Tycho`, `Copernicus`, `Kepler`, `Plato`, `Clavius`, `Aristarchus`, `Grimaldi`, `Riccioli`, `Hevelius`, `Galilaei`, `Langrenus`, `Petavius`, `Archimedes`, `Ptolemaeus`, `Aristoteles`, `Eudoxus`, `Posidonius`, `Tsiolkovskiy`, `Von Kármán`, `Eratosthenes`, `Anaxagoras`, `Shackleton`, `Alphonsus`, `Theophilus`, `Gassendi`, `Albategnius`, `Bailly`, `Atlas`.
+  - Includes UK/US IPA, phonetic respelling, bilingual ZH-EN meanings, coordinates/diameters, 160 bespoke selenography examples, and bundled Edge neural MP3s (`Sonia` / `Jenny`).
+
+## v0.10.1 (2026-12-04)
+- Upgrade previous-word navigation (`返回前一个单词`) without touching the bottom 3-grade action dock (`#stage2-actions`):
+  - Replace the single-step `↩` icon in topbar `.canvas-top-right` (`#btn-undo`) with a crisp **`← 上一词`** control backed by a 30-step `actionHistory` snapshot stack (`ArrowLeft` / `Z`).
+  - Returning to a previous word lands cleanly on its Stage 2 detail card (preserving `sessionOverrideQueue`, `progress`, `intraday`, and `dailyLogs` rollback) so you can inspect or immediately re-grade.
+
+## v0.10.0 (2026-12-03)
+- Redesign **`模糊` (`fuzzy`) and `忘记` (`forgot`) SRS consolidation flow** aligned with **MaiMemo (墨墨背单词)**:
+  - Separate **first-encounter long-term scheduling** from **intraday queue repetition**: clicking `模糊`/`忘记` during intraday consolidation only updates intraday card-gap spacing (`passesDone` toward 2 required clean passes; `gap = 1 / 3 / 4 / 6`), never corrupting `reps`, inflating `intervalDays` (`×0.65` instead of erroneous `×1.2`), or double-counting daily word goals.
+  - Persist `state.intraday` queue across reloads/run switches in `localStorage`, add immediate-repeat guard (`lastGradedId`), full snapshot `↩ 撤销 (Z)` rollback (`progress + dailyLogs + intraday`), and live UI feedback (`#card-consolidate-pill` + dynamic Stage 2 button sublabels + `固` queue counter).
+- Add dedicated **`反馈 · Ref` view module** (`#view-ref`):
+  - **Self-Feedback & Diagnostics**: real-time lapse/hard-word hotspots (clickable to inspect or launch one-click **`抽背易错词`** sprint), persistent structured improvement notes (`localStorage` + backup JSON), and one-click Markdown report copy/export.
+  - **System Reference (`Ref`)**: concise MaiMemo-aligned intraday/long-term rule table, keyboard shortcut legend, and deck/corpus/TTS specification.
+
+## v0.9.9 (2026-12-03)
+- Consolidate font scaling and secondary UI controls inside the **`⚙ 设置`** menu (`#settings-pop`):
+  - Add real-time reading font size controls (`#font-size-range` `12px–19px`, `A-`/`A+`/reset) scaling headword, definitions, and bilingual examples live.
+  - Move external dictionaries (`词典 ▾`), topbar badge tags (`#card-tags`), example source badges (`toggle-ex-source`), phonetic respell (`toggle-respell`), bottom etymology/inflections (`toggle-stage2-meta`), and example-header autoplay toggle cleanly into `⚙ 设置` for a zero-clutter study workspace.
+
+## v0.9.8 (2026-12-03)
+- Add explicit `HACK` badge (`.hack-tag`) next to `VocabTest` in the topbar, document title, and Artifact gallery entry (`VocabTest [HACK]`).
+
+## v0.9.7 (2026-12-03)
+- Move automatic Example #1 playback cleanly to Stage 2 reveal (`下一层再读例句`): Stage 1 reads only the headword (`withExample: false`), and confirming to Stage 2 (`Space` / click) automatically plays Example #1 (`playFirstExample()`, or Word + Example #1 if initial load audio awaited first user gesture).
+
+## v0.9.6 (2026-12-03)
+- Eliminate remaining speech failures (`发音有bug`) across Chrome/Edge in China and worldwide by bundling 442 studio `Microsoft Sonia` (`en-GB-SoniaNeural`) and `Microsoft Jenny` (`en-US-JennyNeural`) MP3 files (`audio/` + `data/audio_manifest.js`) covering 100% of Youdao-uncovered headwords (`prestidigitate`, `quantumize`, `Alpheratz`, `Camelopardalis`, etc.) and every card's auto-played Example #1.
+- Fix `pickFemaleVoice()` voice ranking so local Windows voices (`Microsoft Hazel Desktop` / `Microsoft Zira Desktop`, `localService: true`) always precede remote `Google UK/US English` voices (which stall silently without firing `onstart`/`onerror` behind GFW), and handle `not-allowed` TTS events cleanly via `onBlocked` gesture unlock.
+
+## v0.9.5 (2026-12-03)
+- Fix source attribution placement & synthetic labels: remove bogus `"Context"` / `"Astro Ref"` labels cleanly (`""` hidden) and render real dictionary source badges (`Bing`, `Youdao`, `iCIBA`, `Collins`, `Cambridge`, `Dict.cn`, `Wikipedia`) only at the end of English sentences — never after Chinese translations.
+- Remove Stage 2 right reference sidebar (`#stage2-ref-col`) so the reading card reclaims **100% full canvas width**; move external dictionaries (`Bing`, `Collins`, `Cambridge`, `Oxford`, `Etymonline`, `iCIBA`, `Youdao`, `Dict.cn`, `Merriam`, `Longman`) into a clean topbar `词典 ▾` popover (`#dict-pop`).
+- Fix remaining Chrome/Windows TTS bugs in `src/speech.js`: enforce strict English-only voice selection (never falling back to `zh-CN`/`de-DE` `voices[0]` or re-selecting banned Google remote voices), delay `speechSynthesis.speak()` cleanly (`30ms`) after `cancel()` to prevent Windows Chromium silent utterance drops, cache failed audio URLs to eliminate HTTP 500 latency on neologisms (`prestidigitate`, `quantumize`), and skip pointless MP3 fetches for non-Youdao sentences.
+
+## v0.9.4 (2026-12-03)
+- Remove the unrequested 4th `"斩 · 牢记 4"` button and `Key 4` shortcut completely, restoring the clean 3-button grading bar (`认识 1` / `模糊 2` / `不认识 3`).
+- Restore single-column (`1fr`) example reading flow across Stage 1 & Stage 2 with comfortable study typography (`14.5px` EN sentences, `13px` ZH translations, `14px` unified definitions), preserving 100% of examples with zero truncation and zero vertical page scrollbar via a Stage 2 left-reading / right-reference split on desktop.
+- Replace the separate bare `zh` header box + redundant `词典详释` section with a single unified `双解释义 · Bilingual` (`ZH–EN`) definition block across Collins, EC+WordNet, and enriched Claude/Astronomy bilingual fallbacks.
+- Strip all Chinese characters from example source labels (`Bing`, `Youdao`, `iCIBA`, `Collins`, `Cambridge`, `Dict.cn`, `Wikipedia`, `Astro Ref`, `Context`) and remove scraped `http://` spam from `ee` entries.
+
+## v0.9.3 (2026-12-03)
+- Fix word pronunciation bug in `src/speech.js` & `src/srs.js`: stop passing broken respell hints (`"HY pur spays"`, `"an DROM ih duh"`) to TTS (`usePhoneticHintSpeech: false`); always pronounce actual English spelling, protect `SpeechSynthesisUtterance` from Chrome GC, add 900ms watchdog against GFW-stalled Google remote TTS, and exclude offline robotic Hazel voices from strict neural checks so Youdao UK studio MP3 runs cleanly when Edge/macOS neural voices aren't loaded.
+- Add automatic example sentence playback (`autoPlayExample: true`): advancing to any card automatically speaks the headword and then reads Example #1 after a short natural pause, with subtle `.playing` highlight, inline `自动例句 ✓/✕` + `🔊 读例句 S` controls, and clean `stopAllAudio()` sequence cancellation on rapid card switches.
+
+## v0.9.2 (2026-12-03)
+- Remove Stage 1 `换一批` example pagination completely: render all available examples immediately in a full-width 2-column desktop grid.
+- Eliminate vertical page scrollbars (`scrollbar-width: none` / compact desktop multi-column layout fitting full cards inside `100vh`): merge 4-char standalone example source lines (`有道双语`, `必应 Bing`, `柯林斯 Collins`) inline onto the translation line, pair dictionary senses and etymology/phrases side-by-side (`stage2-two-col`), and pack external 10-dict links onto one horizontal bar.
+- Remove redundant shallow `zh` summary and trivial `card.note` lines when real Youdao `ec` senses exist (`claude-verb` shows authoritative EC senses directly, falling back to clean `zh` only when EC is absent).
+
+## v0.9.1 (2026-12-03)
+- Confirm-then-grade order fixed strictly per user spec: Stage 1 shows Word + IPA + untranslated examples + single `确认回忆 · 查看释义 Space` button; Stage 2 reveals Core Meaning + FULL open dictionary info (ALL bilingual examples without 4-item pagination, Collins/WordNet, Etymology/Collocations, External 10-Dict links) + anchored bottom `认识 1` / `模糊 2` / `忘记 3` / `斩 4` buttons with zero empty mid-screen void.
+- Clean Claude & core Chinese meanings (`build_claude_deck.py`): replace sloppy joke/meta parentheticals (`（趣味/科幻造词）`, `终端形态`, `（米尔沃基机场...）`) with clean POS + accurate definitions, strip human-name homograph clauses from Youdao EC senses.
+- Remove fake dictionary sources (`AI 造词`, `IAU 星座百科`, `拜耳星图`, etc.) and remove the unwanted `星图联动` tab completely; keep real dictionary sources (`Collins`, `Bing`, `Cambridge`, `Youdao`, `iCIBA`, `Dict.cn`, `Wikipedia`) with honest `语境参考`/`天文参考` labels only when real corpora have `<3` hits.
+- Change Chinese contrast gloss mark (`.example-zh mark`) from italic/bold back to plain crisp underline only (`font-weight: normal; font-style: normal; text-decoration: underline`).
+
+## v0.9.0 (2026-12-03)
+- Abstract top navigation, book/run/Bayer selectors, `⚙` audio settings, daily/memory telemetry, `↩`, and card badges into a single slim `canvas-topbar` integrated at the top layer of `.main-canvas` instead of a width-eating side column.
+- Remove fixed container width caps (`max-width: none; width: 100%`) across `.app-shell`, `.main-canvas`, and `.study-stage-wrap` so the card expands across the full viewport width.
+- Compact typography (`18–21px` horizontal `.word-hero`, `12.5px` EN examples, `11.5px` ZH translations, `11px` controls) and merge fragmented micro-bars (Word + Respell + Subprompt + IPA on one row, inline source tags, inline `wfs` chips in `#core-meaning`, unified `星图 & 词典` tab).
+- Remove redundant EN target `<mark>` boxes in Stage 1/Stage 2 sentences and restyle `.example-zh mark` with subtle italic bold + underline.
+- Restore proper two-stage order: Stage 1 displays Word + IPA + unboxed EN examples + `[认识 1 | 模糊/不确定 2 | 忘记/不认识 3]`; Stage 2 reveals Core Meaning + bilingual examples + `[改判忘记 | 斩 · 牢记 4 | 下一个词 Space]`.
+
+## v0.8.0 (2026-12-03)
+- Redesign study workspace back into a calm, centered single-column reading flow (`740px` max width) matching real vocabulary apps: Stage 1 (hero + 3 concise untranslated examples) fits comfortably inside a `1280x800` viewport without scrolling; Stage 2 opens core Chinese meaning followed by `双语例句` (default tab), `柯林斯 / 英英`, `词源 / 同根`, `星图联动`, and `十大词典`.
+- Eliminate severe lexicon pollution: require exact target-word match inside every example (removing Youdao fuzzy-fallback errors such as `Libra -> Thank you`, `Cassiopeia -> U-turn`, `Coma Berenices -> A dove cooed`, `fiddle-faddle -> salient`), strip HTML `& 1 &` artifacts, filter medical/horoscope/biblical/APU homographs on astronomy entries, remove human-name matches (`Claude`, `Julienne Stroeve`), and backfill bilingual Chinese translations for Wikipedia examples.
+- Fix dark-mode `<mark>` styling inside `.example-zh` (`rgba(245, 158, 11, 0.22)` / `#fde68a`) instead of glaring default neon `#ffff00`.
+- Fix malignant SRS & UI bugs: rescue stranded `intradayQueue` forgot/fuzzy cards when the main queue hits zero, eliminate `改判忘记` / `Key 4` double-counting and corrupted `dailyLogs`, persist `showIpaFront` and `fastKnow` toggles in `localStorage`, add auto-fallback to Youdao UK female audio when browser lacks native `en-GB` voices, and guard `reset`, JSON import errors, and button `Enter` double-triggers.
+
+## v0.7.0 (2026-12-03)
+- Center Stage 1 study card cleanly on desktop and group word + `英/美` IPA + speaker controls together without left-right split void.
+- Remove Stage 1 category spoiler (`Claude · Cooking`, `IAU星座`) and display up to 5 untranslated English examples per page (`换一批`) with strict proper-noun/noise filtering (`Julienne Stroeve`, etc.) and curated context backfills.
+- Rework Stage 2 desktop layout into a 2-column grid (left: definitions/etymology/star links/10-dict hub; right: bilingual examples) and remove bottom sticky overlap.
+- Add Chinese contrast highlighting (`<mark>`) on target Chinese glosses in Stage 2 bilingual example translations.
+
+## v0.6.1 (2026-12-03)
+- Collapse top book/cycle/settings UI into a single compact 38px header bar + `⚙` popover.
+- Remove inner scrollbars from Stage 1 examples and Stage 2 panels so example sentences display cleanly without cramped scrolling.
+
+## v0.6.0 (2026-12-03)
+- Enrich 292 active words with 1,981 multi-source examples from Bing, iCIBA, Collins, Cambridge, Dict.cn, Youdao, and BBC/WSJ/Forbes.
+- Render up to 3 untranslated English examples simultaneously on Stage 1 (with `↻` batch rotation and per-sentence UK audio) and full 12-example bilingual list in Stage 2.
+
+## v0.5.0 (2026-12-03)
+- Restore authentic Stage 1 untranslated English example recall + intraday re-queueing for Fuzzy/Forgot cards.
+- Add SemVer version management (`src/version.js`), UI version badge, and Git release tags.
+
+## v0.4.0 (2026-12-03)
+- Switch default pronunciation to British English (`en-GB`) female voices (`Sonia` / `Libby` / `Google UK Female` / `Susan` / `Hazel`) with live voice engine picker.
+
+## v0.3.0 (2026-12-03)
+- Compress UI to single-viewport zero-scroll layout, remove personal notes textarea, scope Claude deck to 35 unsupported verbs, and rebrand to `VocabTest Prototype`.
+
+## v0.2.0 (2026-12-03)
+- Enrich 444 words with Collins, WordNet/Wiktionary, Etymology, bilingual/authority examples, US/UK IPA, and 10-dictionary hub.
+
+## v0.1.0 (2026-12-03)
+- Initial vocabulary prototype with 257 astronomy entries (88 IAU constellations, 90 Bayer/mag stars, 79 celestial objects) and SRS engine.

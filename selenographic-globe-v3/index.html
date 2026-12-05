@@ -99,6 +99,8 @@ button:focus-visible,input:focus-visible,canvas:focus-visible,svg:focus-visible{
 .rd{font:400 12px/1.5 var(--mono);color:var(--muted)}
 .rd b{color:var(--fg);font-weight:500}
 input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.fq{display:block;width:100%;box-sizing:border-box;margin:0 0 6px;padding:8px 10px;border:1px solid var(--rule);background:var(--bg);color:var(--fg);font:400 13px/1.2 var(--sans)}
+.fq:focus{outline:2px solid var(--accent);outline-offset:-1px}
 .flist{max-height:236px;overflow:auto;border:1px solid var(--rule);background:var(--bg);padding:2px 10px 8px}
 .flist h4{margin:10px 0 4px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .flist button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--fg);font:400 13px/1.3 var(--sans);padding:5px 4px;cursor:pointer}
@@ -227,6 +229,7 @@ section{display:flex;flex-direction:column;gap:16px}
       </div>
       <div class="grp">
         <h3 data-i18n="featH">地名</h3>
+        <input type="search" id="fq" class="fq" autocomplete="off" spellcheck="false" aria-label="search" data-ph="searchPh">
         <div class="flist" id="flist"></div>
       </div>
     </aside>
@@ -319,6 +322,7 @@ var FEATURES=[
  {id:'riccioli',t:'crater',la:'Riccioli',lat:-3.3,lon:-74.6,d:146},
  {id:'hevelius',t:'crater',la:'Hevelius',lat:2.2,lon:-67.6,d:118},
  {id:'galilaei',t:'crater',la:'Galilaei',lat:10.5,lon:-62.7,d:15},
+ {id:'bruno',t:'crater',la:'Giordano Bruno',lat:35.9,lon:102.8,d:22},
  {id:'langrenus',t:'crater',la:'Langrenus',lat:-8.9,lon:61.1,d:132},
  {id:'petavius',t:'crater',la:'Petavius',lat:-25.1,lon:60.4,d:177},
  {id:'archimedes',t:'crater',la:'Archimedes',lat:29.7,lon:-4.0,d:83},
@@ -365,7 +369,7 @@ zh:{
  eclH:'月食',eclOn:'开启月食模拟',eclT:'进程（半影初亏 → 复圆）',eclB:'影轴偏移（月球半径）',eclL:'地球大气（Danjon L）',
  eclHint:'开启后月相固定为满月。月球从天球东侧（画面左侧）进入地球的阴影。本影里的光是穿过地球大气、被折射到阴影里的阳光：红光穿得深，蓝光和被臭氧吸收后的光集中在边缘，所以边缘偏青、里面偏红。L 越大，大气越洁净、云越少。人眼会适应暗处，所以全食时月面看起来比实际亮度亮得多；调到 0 就是不适应，偏食时本影几乎是黑的。',
  eclPh:['影外','进入半影','半影食','月偏食','月全食'],eclAt:'初亏后 {a}',
- featH:'地名',
+ featH:'地名',searchPh:'搜索地名（中文或英文）',noMatch:'没有匹配的地名',
  gMare:'月海',gBasin:'盆地',gCrater:'环形山',gMountain:'山脉',gLanding:'着陆点',
  tMare:'月海',tBasin:'撞击盆地',tCrater:'环形山',tMountain:'山脉',tLanding:'着陆点',
  coords:'坐标',diam:'直径',len:'长度',type:'类型',
@@ -417,7 +421,7 @@ en:{
  eclH:'Lunar eclipse',eclOn:'Eclipse mode',eclT:'Progress (first to last penumbral contact)',eclB:'Shadow offset (Moon radii)',eclL:'Earth’s atmosphere (Danjon L)',
  eclHint:'Phase is fixed at full moon. The Moon enters Earth’s shadow from its celestial-east limb (the left side of the disc). The light inside the umbra is sunlight bent through Earth’s atmosphere: red penetrates deepest, while the edge gets bluer light that the ozone layer has filtered, so the rim is turquoise and the inside is red. A higher L means a cleaner, less cloudy atmosphere. Your eyes adapt to the dark, so a total eclipse looks far brighter than its true brightness; set adaptation to 0 and the umbra is almost black in a partial eclipse.',
  eclPh:['Outside the shadow','Entering the penumbra','Penumbral','Partial (umbral)','Total'],eclAt:'{a} after first contact',
- featH:'Features',
+ featH:'Features',searchPh:'Search features (English or Chinese)',noMatch:'No matching features',
  gMare:'Maria',gBasin:'Basins',gCrater:'Craters',gMountain:'Mountain ranges',gLanding:'Landing sites',
  tMare:'Mare',tBasin:'Impact basin',tCrater:'Crater',tMountain:'Mountain range',tLanding:'Landing site',
  coords:'Coordinates',diam:'Diameter',len:'Length',type:'Type',
@@ -499,6 +503,7 @@ zh:{
  tsiolkovskiy:{n:'齐奥尔科夫斯基',note:'背面。背面地貌被拍到后，许多以苏联科学家命名。'},
  vonkarman:{n:'冯·卡门',note:'嫦娥四号 2019 年 1 月着陆于其内部。'},
  eratosthenes:{n:'埃拉托色尼',note:'位于雨海与暑湾（Sinus Aestuum）的交界，是亚平宁山脉的西端。哥白尼的辐射纹盖在它上面，说明它更老。月球地质年代的“埃拉托色尼纪”以它命名，它本身约 32 亿年前形成。'},
+ bruno:{n:'焦尔达诺·布鲁诺',note:'背面近东缘的小型年轻环形山，直径约 22 km，辐射纹明亮，年龄估计只有约百万年到千万年。有人把它与 1178 年坎特伯雷僧侣所记的月面闪光联系起来，但这一说法有争议。'},
  anaxagoras:{n:'阿那克萨哥拉',note:'靠近北极，叠在较老的 Goldschmidt 环形山上。辐射纹未被风化，延伸超过 900 km，南面可达柏拉图，属哥白尼纪。内部明亮，近满月时很显眼。'},
  shackleton:{n:'沙克尔顿',note:'位于南极，深约 4.2 km。坑底永久处于阴影中，约 88–90 K，可能封存水冰；边缘一个月里约有 80–90% 的时间有日照。1994 年 IAU 以南极探险家 Ernest Shackleton 命名。'},
  apenninus:{n:'亚平宁山脉'},
@@ -551,6 +556,7 @@ en:{
  tsiolkovskiy:{note:'Far side. After the far side was photographed, many features were named for Soviet scientists.'},
  vonkarman:{note:'Chang’e 4 landed inside it in January 2019.'},
  eratosthenes:{note:'On the boundary of Mare Imbrium and Sinus Aestuum, at the western end of the Montes Apenninus. Rays from Copernicus overlie it, so it is the older of the two. The Eratosthenian period of the lunar timescale is named for it; the crater itself formed about 3.2 billion years ago.'},
+ bruno:{note:'A small, young far-side crater just beyond the eastern limb, about 22 km across, with bright rays; its age is estimated at only about 1–10 million years. Some have linked it to the flash on the Moon reported by Canterbury monks in 1178, but that idea is disputed.'},
  anaxagoras:{note:'Near the north pole, lying across the older crater Goldschmidt. Its rays are unweathered and reach over 900 km, as far as Plato, which makes it Copernican in age. Its bright interior stands out near full moon.'},
  shackleton:{note:'At the south pole, 4.2 km deep. The floor is permanently shadowed (about 88–90 K) and may trap water ice, while the rim is sunlit 80–90% of the time. The IAU named it in 1994 for the Antarctic explorer Ernest Shackleton.'},
  apenninus:{},
@@ -709,6 +715,7 @@ function refreshLabelText(){
 function applyLang(){
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
   document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(UI[lang][k]!==undefined)el.textContent=UI[lang][k]});
+  $('fq').placeholder=UI[lang].searchPh;
   document.querySelectorAll('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',UI[lang][el.getAttribute('data-i18n-aria')])});
   $('lz').setAttribute('aria-pressed',String(lang==='zh'));$('le').setAttribute('aria-pressed',String(lang==='en'));
   $('play').textContent=playing?t('pause'):t('play');$('eplay').textContent=ecl.play?t('pause'):t('play');
@@ -732,16 +739,22 @@ function buildSources(){
    '<p>'+t('srcLola')+' <a href="https://astrogeology.usgs.gov/search/details/Moon/LRO/LOLA/Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014/cub" target="_blank" rel="noopener">astrogeology.usgs.gov</a></p>'+
    '<p>'+t('srcTex')+'</p><p>'+t('srcColor')+'</p><p>'+t('srcFeat')+'</p>';
 }
+var fquery='';
+function norm(x){return String(x).toLowerCase().replace(/[\s·'’\-]/g,'')}
+function matchF(f){if(!fquery)return true;var q=norm(fquery);return norm(f.la+' '+nameOf(f)+' '+((FT.zh[f.id]||{}).n||'')+' '+f.id).indexOf(q)>=0}
 function buildList(){
   var groups=[['mare','gMare'],['basin','gBasin'],['crater','gCrater'],['mountain','gMountain'],['landing','gLanding']];
   var html='';
   groups.forEach(function(g){
+    var list=FEATURES.filter(function(f){return f.t===g[0]&&matchF(f)});
+    if(!list.length)return;
     html+='<h4>'+t(g[1])+'</h4>';
-    FEATURES.filter(function(f){return f.t===g[0]}).forEach(function(f){
+    list.forEach(function(f){
       var n=nameOf(f),sub=(lang==='zh'&&n!==f.la)?'<small>'+f.la+'</small>':'';
       html+='<button type="button" data-id="'+f.id+'"'+(sel===f.id?' aria-current="true"':'')+'>'+n+sub+'</button>';
     });
   });
+  if(!html)html='<h4>'+t('noMatch')+'</h4>';
   var fl=$('flist');fl.innerHTML=html;
   fl.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){select(b.getAttribute('data-id'),true)})});
 }
@@ -829,6 +842,8 @@ function showCard(id){
   $('cNote').textContent=ft.note||'';$('cNote').hidden=!ft.note;
   $('card').hidden=false;
 }
+$('fq').addEventListener('input',function(){fquery=this.value.trim();buildList()});
+$('fq').addEventListener('keydown',function(e){if(e.key==='Enter'){var f=FEATURES.filter(matchF)[0];if(f)select(f.id,true)}else if(e.key==='Escape'){this.value='';fquery='';buildList()}});
 function select(id,fly){
   sel=id;
   labs.forEach(function(o){o.el.classList.toggle('sel',o.fid===id)});

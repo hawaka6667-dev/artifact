@@ -1,18 +1,14 @@
 /**
  * Artifact Portal Controller
  * - Hydrates live per-artifact versions from `./<slug>/artifact.json`
- * - Provides a decoupled RatingStore adapter (currently localStorage; ready for remote backend)
- * - Supports 0.5-star ratings, short review notes, filtering, sorting, and JSON backup
+ * - Decoupled RatingStore adapter (localStorage today; backend-ready interface)
+ * - Unobtrusive 0.5-star rating (pointer half-star + ArrowLeft/ArrowRight), short notes, filter & sort
  */
 
 const STORAGE_KEY = 'artifact-portal-ratings-v1';
 
-/**
- * Storage adapter boundary.
- * Replace or wrap these async methods when wiring a remote backend service.
- */
 const RatingStore = {
-  mode: 'localStorage (Backend-Ready)',
+  mode: 'local',
 
   async loadAll() {
     try {
@@ -76,7 +72,7 @@ function formatVersionLabel(rawVersion, versionId) {
   if (versionId && String(versionId).trim() !== '') {
     return `id ${String(versionId).trim()}`;
   }
-  return 'unversioned';
+  return '';
 }
 
 function parseVersionKey(versionText) {
@@ -109,7 +105,7 @@ function createStarButton(starIndex) {
   btn.dataset.star = String(starIndex);
   btn.dataset.fill = '0';
   btn.setAttribute('aria-label', `评分 ${starIndex} 星`);
-  btn.title = `左半 ${starIndex - 0.5}★ / 右半 ${starIndex}★`;
+  btn.title = `左半 ${starIndex - 0.5}★ / 右半 ${starIndex}★（方向键可微调 0.5★）`;
 
   btn.innerHTML =
     `<svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${STAR_SVG_PATH}"/></svg>` +
@@ -135,8 +131,7 @@ function computeStarFromPointer(btn, clientX) {
   const idx = Number(btn.dataset.star);
   if (!clientX) return idx;
   const rect = btn.getBoundingClientRect();
-  const isLeftHalf = clientX - rect.left < rect.width / 2;
-  return isLeftHalf ? idx - 0.5 : idx;
+  return clientX - rect.left < rect.width / 2 ? idx - 0.5 : idx;
 }
 
 async function hydrateArtifactVersions(cards) {
@@ -151,11 +146,12 @@ async function hydrateArtifactVersions(cards) {
         if (!res.ok) return;
         const meta = await res.json();
         const label = formatVersionLabel(meta.version, meta.versionId);
+        if (!label) return;
         card.dataset.version = label;
         badge.textContent = label;
         badge.title = meta.updatedAt ? `内部版本 ${label} · ${meta.updatedAt}` : `内部版本 ${label}`;
       } catch {
-        // Keep static fallback badge when offline or blocked.
+        // Keep static fallback when offline or blocked.
       }
     })
   );
@@ -173,13 +169,12 @@ async function initPortal() {
   const filterChips = Array.from(document.querySelectorAll('.chip[data-filter]'));
   const exportBtn = document.getElementById('btn-export-ratings');
   const importInput = document.getElementById('input-import-ratings');
+  const summaryLabel = document.getElementById('rating-summary-label');
   const statCountEl = document.getElementById('stat-rated-count');
   const statAvgEl = document.getElementById('stat-avg-score');
-  const storeModeEl = document.getElementById('store-mode-badge');
+  const managePop = document.getElementById('manage-pop');
   const emptyStateEl = document.getElementById('empty-state');
   const toastEl = document.getElementById('portal-toast');
-
-  storeModeEl.textContent = `Store: ${RatingStore.mode}`;
 
   let ratingsMap = await RatingStore.loadAll();
   let activeFilter = 'all';
@@ -191,26 +186,33 @@ async function initPortal() {
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toastEl.hidden = true;
-    }, 2800);
+    }, 2400);
   }
+
+  document.addEventListener('click', (e) => {
+    if (managePop.open && !managePop.contains(e.target)) {
+      managePop.open = false;
+    }
+  });
 
   function buildCardControls(card) {
     const slug = card.dataset.slug;
-    const footer = card.querySelector('.card-footer');
-    const starsWrap = footer.querySelector('.stars-wrap');
+    const metaBox = card.querySelector('.card-quiet-meta');
+    const ratingRow = metaBox.querySelector('.rating-row');
+    const starsWrap = metaBox.querySelector('.stars-wrap');
+    starsWrap.tabIndex = 0;
+
     for (let i = 1; i <= 5; i += 1) {
       starsWrap.appendChild(createStarButton(i));
     }
 
-    const scoreEl = footer.querySelector('.rating-score');
-    const minusBtn = footer.querySelector('.step-dec');
-    const plusBtn = footer.querySelector('.step-inc');
-    const noteToggleBtn = footer.querySelector('.note-toggle-btn');
-    const notePreview = footer.querySelector('.note-preview');
-    const noteEditor = footer.querySelector('.note-editor');
-    const noteInput = footer.querySelector('.note-input');
-    const noteSaveBtn = footer.querySelector('.note-save-btn');
-    const noteCancelBtn = footer.querySelector('.note-cancel-btn');
+    const scoreEl = metaBox.querySelector('.rating-score');
+    const noteBtn = metaBox.querySelector('.note-trigger');
+    const notePreview = metaBox.querySelector('.note-preview');
+    const noteEditor = metaBox.querySelector('.note-editor');
+    const noteInput = metaBox.querySelector('.note-input');
+    const noteSaveBtn = metaBox.querySelector('.note-save-btn');
+    const noteCancelBtn = metaBox.querySelector('.note-cancel-btn');
 
     function syncCardState() {
       const entry = ratingsMap[slug] || { rating: 0, note: '' };
@@ -220,19 +222,19 @@ async function initPortal() {
       card.dataset.rating = String(rating);
       card.dataset.updatedAt = entry.updatedAt || '';
       paintStars(starsWrap, rating);
-      scoreEl.textContent = rating > 0 ? `${rating.toFixed(1)}★` : '未评';
-      scoreEl.classList.toggle('has-score', rating > 0);
+      scoreEl.textContent = rating > 0 ? rating.toFixed(1) : '';
+      ratingRow.classList.toggle('is-rated', rating > 0 || Boolean(note));
 
-      noteToggleBtn.classList.toggle('has-note', Boolean(note));
-      noteToggleBtn.textContent = note ? '✎ 改评语' : '✎ 备忘';
-      notePreview.textContent = note ? `💬 ${note}` : '';
+      noteBtn.classList.toggle('has-note', Boolean(note));
+      noteBtn.textContent = note ? '改评语' : '备忘';
+      notePreview.textContent = note;
       notePreview.hidden = !note || !noteEditor.hidden;
     }
 
-    async function setRating(nextValue) {
+    async function setRating(nextValue, allowToggleReset = true) {
       const current = clampRating((ratingsMap[slug] && ratingsMap[slug].rating) || 0);
       const target = clampRating(nextValue);
-      const finalRating = target === current ? 0 : target;
+      const finalRating = allowToggleReset && target === current ? 0 : target;
       const prevNote = (ratingsMap[slug] && ratingsMap[slug].note) || '';
       ratingsMap = await RatingStore.saveEntry(slug, { rating: finalRating, note: prevNote });
       syncCardState();
@@ -253,19 +255,21 @@ async function initPortal() {
     starsWrap.addEventListener('click', (e) => {
       const btn = e.target.closest('.star-btn');
       if (!btn) return;
-      const val = computeStarFromPointer(btn, e.clientX);
-      setRating(val);
+      setRating(computeStarFromPointer(btn, e.clientX), true);
     });
 
-    minusBtn.addEventListener('click', () => {
+    starsWrap.addEventListener('keydown', (e) => {
       const cur = clampRating((ratingsMap[slug] && ratingsMap[slug].rating) || 0);
-      setRating(Math.max(0, cur - 0.5));
-    });
-
-    plusBtn.addEventListener('click', () => {
-      const cur = clampRating((ratingsMap[slug] && ratingsMap[slug].rating) || 0);
-      const next = cur >= 5 ? 5 : cur + 0.5;
-      if (next !== cur) setRating(next);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        setRating(Math.min(5, cur + 0.5), false);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        setRating(Math.max(0, cur - 0.5), false);
+      } else if (e.key === 'Backspace' || e.key === 'Delete') {
+        e.preventDefault();
+        setRating(0, false);
+      }
     });
 
     function openEditor() {
@@ -292,7 +296,7 @@ async function initPortal() {
       showToast(`已保存 ${slug} 评语`);
     }
 
-    noteToggleBtn.addEventListener('click', () => {
+    noteBtn.addEventListener('click', () => {
       if (noteEditor.hidden) openEditor();
       else closeEditor();
     });
@@ -324,8 +328,10 @@ async function initPortal() {
         sum += r;
       }
     }
+    const avgText = ratedCount > 0 ? `${(sum / ratedCount).toFixed(1)}★` : '—';
+    summaryLabel.textContent = ratedCount > 0 ? `评分 ${ratedCount}/${cards.length} · ${avgText}` : '评分 ▾';
     statCountEl.textContent = `${ratedCount}/${cards.length}`;
-    statAvgEl.textContent = ratedCount > 0 ? `${(sum / ratedCount).toFixed(2)}★` : '—';
+    statAvgEl.textContent = avgText;
 
     const query = searchInput.value.trim().toLowerCase();
     let visibleCount = 0;
@@ -415,6 +421,7 @@ async function initPortal() {
     a.download = `artifact-ratings-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
+    managePop.open = false;
     showToast('已导出评分与评语备份 JSON');
   });
 
@@ -428,6 +435,7 @@ async function initPortal() {
       ratingsMap = await RatingStore.replaceAll(map);
       syncAllCards.forEach((fn) => fn());
       updateSummaryAndView();
+      managePop.open = false;
       showToast('已导入评分备份 JSON');
     } catch {
       showToast('导入失败：JSON 格式无效');

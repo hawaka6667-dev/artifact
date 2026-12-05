@@ -8,7 +8,7 @@
   --h: #4a3f9e; --e: #d8456b; --sel: #f1e8fa; --on-h: #ffffff;
   --good: #1f8f5a; --warn: #b7791f; --bad: #c0392b;
   --stage-a: #f9e6ee; --stage-b: #e9e1f5;
-  --k-virus: #6f5de0; --k-bac: #1f8f80; --k-animal: #d8456b; --k-plant: #4a9a35; --k-fungi: #b8860b; --k-arthro: #8a6244; --k-organelle: #c4501f; --k-molecule: #2f7fc4; --k-device: #5d6b82;
+  --k-virus: #6f5de0; --k-bac: #1f8f80; --k-animal: #d8456b; --k-plant: #4a9a35; --k-fungi: #b8860b; --k-arthro: #8a6244; --k-organelle: #c4501f; --k-molecule: #2f7fc4; --k-device: #5d6b82; --k-micro: #a04a8f;
   --display: 'Space Grotesk', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --body: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
@@ -19,7 +19,7 @@
     --h: #a79bff; --e: #ff7a9c; --sel: #2a2045; --on-h: #130f1f;
     --good: #5fd39a; --warn: #e8b84a; --bad: #ff7a7a;
     --stage-a: #2e1c40; --stage-b: #120d22;
-    --k-virus: #a99dff; --k-bac: #5fd3c3; --k-animal: #ff7a9c; --k-plant: #93d67c; --k-fungi: #e8b84a; --k-arthro: #d0a27a; --k-organelle: #ff9a5c; --k-molecule: #6bb8ff; --k-device: #aab3c2;
+    --k-virus: #a99dff; --k-bac: #5fd3c3; --k-animal: #ff7a9c; --k-plant: #93d67c; --k-fungi: #e8b84a; --k-arthro: #d0a27a; --k-organelle: #ff9a5c; --k-molecule: #6bb8ff; --k-device: #aab3c2; --k-micro: #d98bc8;
     color-scheme: dark;
   }
 }
@@ -28,7 +28,7 @@
   --h: #a79bff; --e: #ff7a9c; --sel: #2a2045; --on-h: #130f1f;
   --good: #5fd39a; --warn: #e8b84a; --bad: #ff7a7a;
   --stage-a: #2e1c40; --stage-b: #120d22;
-  --k-virus: #a99dff; --k-bac: #5fd3c3; --k-animal: #ff7a9c; --k-plant: #93d67c; --k-fungi: #e8b84a; --k-arthro: #d0a27a; --k-organelle: #ff9a5c; --k-molecule: #6bb8ff; --k-device: #aab3c2;
+  --k-virus: #a99dff; --k-bac: #5fd3c3; --k-animal: #ff7a9c; --k-plant: #93d67c; --k-fungi: #e8b84a; --k-arthro: #d0a27a; --k-organelle: #ff9a5c; --k-molecule: #6bb8ff; --k-device: #aab3c2; --k-micro: #d98bc8;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -818,6 +818,37 @@ MODELS.water = () => {
   [-1, 1].forEach(s => g.add(stick(V3(0, 0, 0), V3(s * d * Math.sin(half), d * Math.cos(half), 0), 0.03, mat(0x9aa3b8))));
   return { obj: g, tick: null, target: 2.4 };
 };
+
+/* tardigrade (water bear): plump segmented body, four pairs of stubby clawed legs, terminal mouth; modeled from a reference photo, head at left */
+MODELS.tardigrade = () => {
+  const g = new T.Group(), body = new T.Group(), skin = mat(0xc4705c, { roughness: 0.7 }), dark = mat(0x7a3a30, { roughness: 0.6 }), claw = mat(0xe8dcc8, { roughness: 0.4 });
+  const pts = [], N = 70, LEN = 2.6;
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, r = 0.66 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.8)), 0.55) * (1 + 0.035 * Math.sin(t * 46)) * (t > 0.55 ? 1 - (t - 0.55) * 0.55 : 1);
+    pts.push(new T.Vector2(Math.max(0.004, r), (t - 0.5) * LEN));
+  }
+  const torso = new T.Mesh(new T.LatheGeometry(pts, 40), skin);
+  torso.rotation.z = -Math.PI / 2; torso.scale.set(1, 1, 1);
+  body.add(torso);
+  const R = rng(9);
+  [[-0.55, 0], [-0.1, 0], [0.38, 0], [0.92, 0.12]].forEach((l, i) => [-1, 1].forEach(s => {
+    const x = l[0], p0 = V3(x, -0.3, s * 0.4), p1 = V3(x + (i === 3 ? 0.18 : 0.04), -0.6 - (i === 3 ? 0.04 : 0), s * 0.5);
+    body.add(stick(p0, p1, 0.16, skin));
+    body.add(sphere(0.15, skin, p1.x, p1.y, p1.z));
+    for (let c = 0; c < 4; c++) {
+      const a = (c - 1.5) * 0.4, dir = V3(Math.sin(a) * 0.8, -1, s * 0.35 + Math.cos(a) * 0.1).normalize();
+      const cone = new T.Mesh(new T.ConeGeometry(0.022, 0.2, 6), claw);
+      cone.position.copy(p1).add(dir.clone().multiplyScalar(0.17));
+      cone.quaternion.setFromUnitVectors(Y_AXIS, dir);
+      body.add(cone);
+    }
+  }));
+  const mouth = new T.Mesh(new T.TorusGeometry(0.1, 0.035, 10, 20), dark);
+  mouth.position.set(-LEN / 2 + 0.03, -0.05, 0); mouth.rotation.y = Math.PI / 2; body.add(mouth);
+  body.add(sphere(0.07, mat(0x3a1a16), -LEN / 2 + 0.02, -0.05, 0));
+  body.rotation.z = 0.06; g.add(body);
+  return { obj: g, tick: null };
+};
 /* ---------- locales: one dictionary per language, same key tree ---------- */
 const LOCALES = {
   en: {
@@ -868,7 +899,7 @@ const LOCALES = {
         size_src: 'Typical range, not cited', no_issue: '–',
         issue: { nano: 'Schematic', template: 'Shared bacterial template', compressed: 'Tail is shortened for display', insect: 'Legs simplified, no scales', cmv: 'Simplified capsid' },
         log_title: 'Change log',
-        log: { 5: 'Added the mitochondrion, the water molecule, the DNA double helix and an EUV-lithography FinFET. The stack now spans 0.1 nm to 10 mm, so the ruler, the scale bar and the stack positions were rescaled; Tersicoccus phoenicis was added as well.', 4: 'Added the northern house mosquito. Both mosquitoes were rebuilt from a China CDC reference photograph: the Asian tiger mosquito has a white median stripe, banded hind legs, wings folded over the abdomen and a head-down stance; the house mosquito is brown and unbanded.', 3: 'Mosquito checked against a written description of Aedes aegypti: white lyre markings and scutellum, pale clypeus and pedicel, white-tipped palps, dark proboscis, banded hind tarsi ending in a white segment, pale knee spots. Not yet traced from photographs.', 1: 'First version: 28 specimens, log-scale stack, 3D stage with cutaway, two languages.', 2: 'Added cytomegalovirus, mosquito and housefly; a live scale bar; panning; a floating language switch with separate locale dictionaries; this self-assessment and the monitor page. The mosquito model was rebuilt with a tapered banded abdomen, banded legs and feathery antennae.' }
+        log: { 5: 'Added the mitochondrion, the water molecule, the DNA double helix and an EUV-lithography FinFET. The stack now spans 0.1 nm to 10 mm, so the ruler, the scale bar and the stack positions were rescaled; Tersicoccus phoenicis and the tardigrade were added as well.', 4: 'Added the northern house mosquito. Both mosquitoes were rebuilt from a China CDC reference photograph: the Asian tiger mosquito has a white median stripe, banded hind legs, wings folded over the abdomen and a head-down stance; the house mosquito is brown and unbanded.', 3: 'Mosquito checked against a written description of Aedes aegypti: white lyre markings and scutellum, pale clypeus and pedicel, white-tipped palps, dark proboscis, banded hind tarsi ending in a white segment, pale knee spots. Not yet traced from photographs.', 1: 'First version: 28 specimens, log-scale stack, 3D stage with cutaway, two languages.', 2: 'Added cytomegalovirus, mosquito and housefly; a live scale bar; panning; a floating language switch with separate locale dictionaries; this self-assessment and the monitor page. The mosquito model was rebuilt with a tapered banded abdomen, banded legs and feathery antennae.' }
       },
       mon: {
         title: 'Monitor', intro: 'How this page is running in your browser, and whether every model still builds.',
@@ -880,8 +911,9 @@ const LOCALES = {
         cover: 'Coverage by type'
       }
     },
-    kind: { virus: 'Virus', bac: 'Bacterium', animal: 'Animal cell', plant: 'Plant cell', fungi: 'Fungus', arthro: 'Arthropod', organelle: 'Organelle', molecule: 'Molecule', device: 'Device' },
+    kind: { virus: 'Virus', bac: 'Bacterium', animal: 'Animal cell', plant: 'Plant cell', fungi: 'Fungus', arthro: 'Arthropod', micro: 'Microscopic animal', organelle: 'Organelle', molecule: 'Molecule', device: 'Device' },
     part: {
+      td_body: 'Segmented body', td_legs: 'Eight stubby legs', claws: 'Claws (4 per foot)', buccal: 'Mouth (buccal opening)',
       oxygen: 'Oxygen atom (δ−)', hydrogen: 'Hydrogen atoms (δ+, 104.5°)',
       backbone: 'Sugar-phosphate backbones', base_at: 'Base pairs, A–T (2 H-bonds)', base_gc: 'Base pairs, G–C (3 H-bonds)',
       fin: 'Silicon fins', gate: 'Metal gates', oxide: 'Gate oxide (high-k)', epi: 'Epitaxial source / drain', euv_wave: 'EUV light, λ = 13.5 nm', substrate: 'Substrate',
@@ -907,6 +939,7 @@ const LOCALES = {
       water: { name: 'Water molecule', desc: 'Two hydrogens bonded to one oxygen at 104.5°, with an O–H bond of 0.0958 nm. The bent shape makes it polar, so molecules link by hydrogen bonds. The shape here is the van der Waals envelope, about 0.4 nm across.' },
       dna: { name: 'DNA double helix', desc: 'B-form DNA is about 2 nm wide and turns once every 3.4 nm, with roughly 10.5 base pairs per turn. Two antiparallel sugar-phosphate backbones wrap a core of A–T and G–C pairs, leaving a wide major groove and a narrow minor groove. Three turns are shown, with random base order.' },
       euv: { name: 'EUV lithography node (FinFET)', desc: 'Extreme-ultraviolet light of 13.5 nm prints the finest layers of chips. Shown is a FinFET: three silicon fins wrapped by metal gates over high-k oxide, with the EUV wave drawn above at 13.5 nm wavelength. Node names such as 3 nm are marketing labels, not a length of any feature; real fin pitch is roughly 25–30 nm.' },
+      tardigrade: { name: 'Tardigrade (water bear)', desc: 'A plump, eight-legged animal 0.3–0.5 mm long that lives in films of water on moss and lichen. It can dry out into a "tun" and survive extreme cold, radiation and even vacuum. Modeled loosely from a reference photograph, with smooth skin and four claws per foot.' },
       mito: { name: 'Mitochondrion', desc: 'The organelle that makes most of a cell\'s ATP. A smooth outer membrane encloses an inner membrane folded into cristae, where the respiratory chain and ATP synthase sit. The matrix holds its own small circular DNA and ribosomes. Typically 0.5–10 µm long, here drawn as one rod.' },
       saureus: { name: 'Staphylococcus aureus', desc: 'A Gram-positive coccus that divides in several planes, so cells pile up in grape-like clusters. It lives on skin and in the nose, and can cause skin infections and enterotoxin food poisoning. Methicillin-resistant MRSA is a long-standing hospital problem.' },
       faecalis: { name: 'Enterococcus faecalis', desc: 'A Gram-positive coccus found in pairs or short chains. It is a normal gut resident, but in hospitals it can cause urinary tract infections and endocarditis, and vancomycin-resistant strains (VRE) are hard to treat.' },
@@ -986,7 +1019,7 @@ const LOCALES = {
         size_src: '典型范围，未引用', no_issue: '–',
         issue: { nano: '示意性模型', template: '共用细菌模板', compressed: '尾部为显示而缩短', insect: '足已简化，无鳞片', cmv: '衣壳已简化' },
         log_title: '更新记录',
-        log: { 5: '新增线粒体、水分子、DNA 双螺旋和极紫外光刻的 FinFET。栈的范围扩大到 0.1 nm 至 10 mm，所以标尺、比例尺和各标本的位置都重新换算；同时加入了 Tersicoccus phoenicis。', 4: '新增淡色库蚊。两种蚊子都对照中国疾控中心的一张参考照片重做：白纹伊蚊有白色胸背纵纹、黑白相间的后足、折叠在腹部上方的翅和头低尾高的姿态；淡色库蚊为棕褐色、无白环。', 3: '蚊子对照埃及伊蚊的文字描述做了核对：白色琴形斑纹和小盾片、浅色唇基和梗节、白尖的须、深色的喙、带白环且末节几乎全白的后足跗节、浅色膝斑。还没有对照照片描摹。', 1: '第一版：28 个样本、对数尺度栈、带剖面的 3D 视窗、中英两种语言。', 2: '新增巨细胞病毒、蚊子和家蝇；实时比例尺；平移；顶部浮动的语言切换，并把 locale 拆成独立字典；加入这一页自评和监控页。蚊子模型重做：腹部变细并带白色环带，足有环纹，触角带细毛。' }
+        log: { 5: '新增线粒体、水分子、DNA 双螺旋和极紫外光刻的 FinFET。栈的范围扩大到 0.1 nm 至 10 mm，所以标尺、比例尺和各标本的位置都重新换算；同时加入了 Tersicoccus phoenicis 和水熊虫。', 4: '新增淡色库蚊。两种蚊子都对照中国疾控中心的一张参考照片重做：白纹伊蚊有白色胸背纵纹、黑白相间的后足、折叠在腹部上方的翅和头低尾高的姿态；淡色库蚊为棕褐色、无白环。', 3: '蚊子对照埃及伊蚊的文字描述做了核对：白色琴形斑纹和小盾片、浅色唇基和梗节、白尖的须、深色的喙、带白环且末节几乎全白的后足跗节、浅色膝斑。还没有对照照片描摹。', 1: '第一版：28 个样本、对数尺度栈、带剖面的 3D 视窗、中英两种语言。', 2: '新增巨细胞病毒、蚊子和家蝇；实时比例尺；平移；顶部浮动的语言切换，并把 locale 拆成独立字典；加入这一页自评和监控页。蚊子模型重做：腹部变细并带白色环带，足有环纹，触角带细毛。' }
       },
       mon: {
         title: '监控', intro: '页面在你的浏览器里运行得怎么样，以及每个模型是否还能正常生成。',
@@ -998,8 +1031,9 @@ const LOCALES = {
         cover: '各类别数量'
       }
     },
-    kind: { virus: '病毒', bac: '细菌', animal: '动物细胞', plant: '植物细胞', fungi: '真菌', arthro: '节肢动物', organelle: '细胞器', molecule: '分子', device: '器件' },
+    kind: { virus: '病毒', bac: '细菌', animal: '动物细胞', plant: '植物细胞', fungi: '真菌', arthro: '节肢动物', micro: '微型动物', organelle: '细胞器', molecule: '分子', device: '器件' },
     part: {
+      td_body: '分节的体躯', td_legs: '八条短足', claws: '爪（每足 4 枚）', buccal: '口（口孔）',
       oxygen: '氧原子（δ−）', hydrogen: '氢原子（δ+，键角 104.5°）',
       backbone: '糖–磷酸骨架', base_at: '碱基对 A–T（2 个氢键）', base_gc: '碱基对 G–C（3 个氢键）',
       fin: '硅鳍片', gate: '金属栅极', oxide: '栅氧化层（高 k）', epi: '外延源 / 漏极', euv_wave: '极紫外光，λ = 13.5 nm', substrate: '衬底',
@@ -1025,6 +1059,7 @@ const LOCALES = {
       water: { name: '水分子', desc: '一个氧原子连两个氢原子，键角 104.5°，O–H 键长 0.0958 nm。弯曲的形状让它带极性，分子之间靠氢键相连。这里画的是范德华包络，宽约 0.4 nm。' },
       dna: { name: 'DNA 双螺旋', desc: 'B 型 DNA 直径约 2 nm，每 3.4 nm 转一圈，每圈约 10.5 个碱基对。两条反向平行的糖–磷酸骨架包着 A–T 和 G–C 碱基对，留下宽的大沟和窄的小沟。图中是三圈，碱基顺序随机。' },
       euv: { name: '极紫外光刻节点（FinFET）', desc: '13.5 nm 的极紫外光用来刻最精细的芯片层。图中是一个 FinFET：三条硅鳍片被金属栅极裹住，中间隔着高 k 栅氧化层，上方画出波长 13.5 nm 的 EUV 光波。3 nm 之类的“节点”是营销名称，并不对应任何真实结构的长度，实际鳍片间距大约 25–30 nm。' },
+      tardigrade: { name: '水熊虫（缓步动物）', desc: '身体圆胖、长 0.3–0.5 mm、有八条足的小动物，生活在苔藓和地衣的水膜里。它能脱水缩成“桶态”，扛过极寒、辐射甚至真空。这里对照一张参考照片大致建成，皮肤光滑，每足 4 枚爪。' },
       mito: { name: '线粒体', desc: '细胞里产生大部分 ATP 的细胞器。光滑的外膜里面是折叠成嵴的内膜，呼吸链和 ATP 合酶就在嵴上。基质里有自己的小环状 DNA 和核糖体。长度一般 0.5–10 µm，这里画成一根杆状。' },
       saureus: { name: '金黄色葡萄球菌', desc: '革兰阳性球菌，向多个平面分裂，所以聚成葡萄串状。常见于皮肤和鼻腔，可引起皮肤感染和肠毒素食物中毒，耐甲氧西林的 MRSA 是医院里的老问题。' },
       faecalis: { name: '粪肠球菌', desc: '革兰阳性球菌，常成对或排成短链。本是肠道正常菌群，但在医院里可引起尿路感染和心内膜炎，耐万古霉素的 VRE 很难治疗。' },
@@ -1058,7 +1093,7 @@ const LOCALES = {
 };
 /* ---------- specimen data: language-neutral (text lives in LOCALES.sp / LOCALES.part) ---------- */
 /* um = length of the model's longest body side in micrometres, used for the stack position and the scale bar */
-const KIND_COLOR = { organelle: '--k-organelle', molecule: '--k-molecule', device: '--k-device', virus: '--k-virus', bac: '--k-bac', animal: '--k-animal', plant: '--k-plant', fungi: '--k-fungi', arthro: '--k-arthro' };
+const KIND_COLOR = { micro: '--k-micro', organelle: '--k-organelle', molecule: '--k-molecule', device: '--k-device', virus: '--k-virus', bac: '--k-bac', animal: '--k-animal', plant: '--k-plant', fungi: '--k-fungi', arthro: '--k-arthro' };
 const GN = '#e8849f', GP = '#7a5cc7', AF = '#c0392b';
 const P_FL = ['#8f7fd0', 'flagella'], P_FIM = ['#b8a9cc', 'fimbriae'], P_NDL = ['#2d2470', 'ndl'], P_CAP = ['#cfe8e0', 'capsule'];
 const bp = (gram, extra, cocci) => [
@@ -1103,6 +1138,7 @@ const DATA = [
   { id: 'mite', um: 300, sz: '≈ 0.3 mm', k: 'arthro', sci: 'Dermatophagoides pteronyssinus', parts: [['#e8dcc0', 'body'], ['#cdb98e', 'legs'], ['#d9c79a', 'mouth']] },
   { id: 'culex', um: 5000, sz: '4–6 mm', k: 'arthro', sci: 'Culex pipiens pallens', parts: [['#8a6a3e', 'thorax'], ['#6e4e2e', 'abdomen'], ['#e3cd96', 'bands'], ['#4a3522', 'proboscis'], ['#d6d2c4', 'wings'], ['#3a2a1c', 'legs'], ['#0f0b14', 'eyes']] },
   { id: 'mosquito', um: 5500, sz: '4–6 mm', k: 'arthro', sci: 'Aedes albopictus', parts: [['#1f1a1a', 'thorax'], ['#f2efe6', 'stripe'], ['#f2efe6', 'bands'], ['#14111a', 'proboscis'], ['#4a4358', 'wings'], ['#1a161d', 'legs'], ['#0f0b14', 'eyes']] },
+  { id: 'tardigrade', um: 500, sz: '0.3–0.5 mm', k: 'micro', sci: 'Tardigrada', parts: [['#c4705c', 'td_body'], ['#c4705c', 'td_legs'], ['#e8dcc8', 'claws'], ['#7a3a30', 'buccal']] },
   { id: 'fly', um: 6500, sz: '6–7 mm', k: 'arthro', sci: 'Musca domestica', parts: [['#55555e', 'thorax'], ['#6b6656', 'abdomen'], ['#b3261e', 'eyes'], ['#dfe9ff', 'wings'], ['#2b2a30', 'legs'], ['#d9a0a0', 'labellum']] }
 ];
 
@@ -1118,7 +1154,7 @@ const ASSESS = {
   spec: {
     water: [3, 'nano'], dna: [3, 'nano'], euv: [2, 'nano'], mito: [3, null],
     polio: [4, null], flu: [4, null], rabies: [4, null], cmv: [3, 'cmv'], phage: [4, null],
-    saureus: [3, 'template'], tersicoccus: [3, 'template'], faecalis: [3, 'template'], hirae: [3, 'template'], listeria: [3, 'template'], pseudomonas: [3, 'template'], burkholderia: [3, 'template'],
+    saureus: [3, 'template'], tersicoccus: [3, 'template'], faecalis: [3, 'template'], hirae: [3, 'template'], tardigrade: [3, 'nano'], listeria: [3, 'template'], pseudomonas: [3, 'template'], burkholderia: [3, 'template'],
     klebsiella: [3, 'template'], ecoli: [3, 'template'], shig_dys: [3, 'template'], shig_son: [3, 'template'], platelet: [3, null], cronobacter: [3, 'template'],
     mabs: [3, 'template'], hpylori: [3, 'template'], salmonella: [3, 'template'], s_ent: [3, 'template'], s_typh: [3, 'template'], candida: [3, null],
     rbc: [4, null], wbc: [3, null], sperm: [3, 'compressed'], egg: [3, null], onion: [3, null], mite: [3, 'insect'], mosquito: [4, 'insect'], culex: [4, 'insect'], fly: [3, 'insect']

@@ -705,6 +705,20 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 4px; 
 #retention-svg { width: 100%; height: auto; display: block; }
 
 .import-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px; }
+.import-domain-row { display: grid; grid-template-columns: 165px minmax(0, 1fr); gap: 6px; margin-top: 6px; }
+.import-log {
+  margin-top: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.import-log strong { color: var(--text); }
 .muted { color: var(--muted); font-size: 11px; }
 .btn-row { margin-top: 7px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
@@ -857,4 +871,5 @@ textarea, input[type="search"], select {
   .stats-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ref-grid { grid-template-columns: 1fr; }
   .ref-form-row { grid-template-columns: 1fr; }
+  .import-domain-row { grid-template-columns: 1fr; }
 }

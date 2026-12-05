@@ -20,6 +20,7 @@ import {
   todayKey,
 } from './srs.js';
 import { describeActiveUkVoice, getAudioSequence, speakSentence, speakTerm, stopAllAudio } from './speech.js';
+import { DOMAIN_PROFILES, enrichDomainWord } from './corpora.js';
 
 const BOOKS = {
   astro: {
@@ -108,7 +109,7 @@ function findCardById(id) {
 }
 
 function getLex(card) {
-  return LEXICON[card.word] || {};
+  return (state.customLexicon && state.customLexicon[card.word]) || LEXICON[card.word] || {};
 }
 
 function escapeHtml(str) {
@@ -999,9 +1000,14 @@ function renderRetentionSvg() {
   `;
 }
 
-function handleImportText() {
+let lastImportedBatch = [];
+
+async function handleImportText() {
   const raw = $('#import-textarea').value.trim();
   const feedback = $('#import-feedback');
+  const logEl = $('#import-enrich-log');
+  const studyBtn = $('#btn-study-imported');
+  const importBtn = $('#btn-import-paste');
   if (!raw) {
     feedback.textContent = '请先粘贴词表内容。';
     return;
@@ -1024,8 +1030,8 @@ function handleImportText() {
       word,
       ipa: '—',
       respell: '',
-      catalogType: 'Custom Import',
-      host: BOOKS[activeBook].name,
+      catalogType: 'Domain Import',
+      host: $('#import-domain-hint')?.value.trim() || BOOKS[activeBook].name,
       mag: '—',
       zh: parts[1]?.trim() || '自定义词条',
       group: 'Custom',
@@ -1033,11 +1039,59 @@ function handleImportText() {
     });
   }
 
+  if (!added.length) {
+    feedback.textContent = '没有检测到新的不重复词条。';
+    return;
+  }
+
   state.customCards = [...(state.customCards || []), ...added];
+  state.customLexicon = state.customLexicon && typeof state.customLexicon === 'object' ? state.customLexicon : {};
   saveState(state);
-  feedback.textContent = `已导入 ${added.length} 条新词条到「${BOOKS[activeBook].name}」（自动去重）。`;
+  lastImportedBatch = added;
   syncDeckFilterLabels();
   updateRunPills();
+  studyBtn?.classList.remove('hidden');
+
+  const autoEnrich = $('#toggle-import-auto-enrich')?.checked;
+  if (!autoEnrich) {
+    feedback.textContent = `已导入 ${added.length} 条新词条到「${BOOKS[activeBook].name}」（未开启联网补全）。`;
+    return;
+  }
+
+  const domainId = $('#import-domain-preset')?.value || 'general';
+  const domainHint = ($('#import-domain-hint')?.value || '').trim();
+  importBtn.disabled = true;
+  logEl.classList.remove('hidden');
+  logEl.innerHTML = '';
+  feedback.textContent = `已入库 ${added.length} 词，正在并发拉取多源科学语料...`;
+
+  let done = 0;
+  for (let i = 0; i < added.length; i += 3) {
+    const chunk = added.slice(i, i + 3);
+    await Promise.all(
+      chunk.map(async (card) => {
+        const res = await enrichDomainWord(card.word, {
+          domainId,
+          domainHint,
+          zhHint: card.zh === '自定义词条' ? '' : card.zh,
+        });
+        if (res.ipa && res.ipa !== '—') card.ipa = res.ipa;
+        if (res.zh && res.zh !== '领域自建词条') card.zh = res.zh;
+        if (res.catalogType) card.catalogType = res.catalogType;
+        state.customLexicon[card.word] = res.lex;
+        done += 1;
+        const srcTxt = res.sourcesHit.length ? res.sourcesHit.join(' · ') : '暂无匹配例句';
+        const row = document.createElement('div');
+        row.innerHTML = `<strong>${escapeHtml(card.word)}</strong> ${escapeHtml(card.ipa)} (${done}/${added.length}) — ${escapeHtml(srcTxt)} (+${res.lex.examples.length}句)`;
+        logEl.appendChild(row);
+      })
+    );
+    saveState(state);
+  }
+
+  importBtn.disabled = false;
+  feedback.textContent = `完成！已导入并补全 ${added.length} 条多源例句词条。`;
+  renderDeckList();
 }
 
 function syncVoiceLabel() {
@@ -1202,9 +1256,9 @@ function renderRefView() {
     <div class="ref-card">
       <h4>3. 词库与发音语料架构 (v${escapeHtml(APP_VERSION)})</h4>
       <ul class="ref-ul">
-        <li><strong>三词库总计 372 词</strong>：天文星辰 <code>257</code>（88 星座 / 90 恒星 / 79 天体）+ 月球地形 <code>80</code>（地形通名与地质 26 / 月海盆地与山脉 26 / 标志环形山 28）+ Claude 补充词 <code>35</code> + 自定义 TSV 导入。</li>
-        <li><strong>离线级高清语音兜底</strong>：预置 <code>595</code> 条 Microsoft Sonia/Jenny MP3 → 有道词典音 → 本地 Windows 女声 → 音近提示，断网与 GFW 下零阻塞。</li>
-        <li><strong>双语防依赖版式</strong>：全宽单列例句流，<code>双解释义 (ZH–EN)</code> 优先顺序 <code>Collins → Youdao EC+EE → Context</code>；<code>⚙ 设置</code> 支持 5 级中文虚化（防依赖优先读英文，点击临时看清）、字号调节与外部权威词典。</li>
+        <li><strong>三词库 372 词 + 快速范畴导入</strong>：天文星辰 <code>257</code> + 月球地形 <code>80</code> + Claude 补充词 <code>35</code>；「导入」支持按领域自动联网补全音标、双解与例句。</li>
+        <li><strong>多源学科例句路由</strong>：内建与导入词条按学科自动接入 <code>NASA</code>、<code>PubChem</code>（化学）、<code>PubMed</code>（生物/医学）、<code>StackExchange</code>（Math / Bio / Chem / Med / Astro / CS）、<code>OpenAlex</code>、<code>FreeDict</code> 与 <code>Wikipedia</code>。</li>
+        <li><strong>离线语音 + 5 级防依赖虚化</strong>：<code>⚙ 设置</code> 支持 5 档中文虚化（点击临时看清）与字体调节；本地 MP3 兜底断网零阻塞。</li>
       </ul>
     </div>
   `;
@@ -1428,7 +1482,22 @@ function bindEvents() {
     refreshQueueAndCard(true);
   });
 
+  $('#import-domain-preset').addEventListener('change', (e) => {
+    const hintEl = $('#import-domain-hint');
+    const prof = DOMAIN_PROFILES[e.target.value];
+    if (hintEl && prof) hintEl.value = prof.hint;
+  });
   $('#btn-import-paste').addEventListener('click', handleImportText);
+  $('#btn-study-imported').addEventListener('click', () => {
+    if (!lastImportedBatch.length) return;
+    sessionOverrideQueue = [...lastImportedBatch];
+    lastGradedId = null;
+    switchView('study');
+    stage = 'recall';
+    currentCard = null;
+    refreshQueueAndCard(false);
+    playStudyAudioSequence(currentCard, { withExample: false });
+  });
   $('#btn-export-json').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');

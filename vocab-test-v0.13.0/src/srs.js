@@ -48,6 +48,7 @@ export function createDefaultState() {
     intraday: [],
     feedbackNotes: [],
     customCards: [],
+    customLexicon: {},
     dailyLogs: {},
   };
 }
@@ -77,6 +78,7 @@ export function loadState(now = Date.now()) {
       intraday: rawIntraday.filter((item) => item && item.id && item.dayKey === today),
       feedbackNotes: Array.isArray(parsed?.feedbackNotes) ? parsed.feedbackNotes : [],
       customCards: Array.isArray(parsed?.customCards) ? parsed.customCards : [],
+      customLexicon: parsed?.customLexicon && typeof parsed.customLexicon === 'object' ? parsed.customLexicon : {},
       dailyLogs: parsed?.dailyLogs && typeof parsed.dailyLogs === 'object' ? parsed.dailyLogs : {},
       appVersion: APP_VERSION,
     };

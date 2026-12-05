@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.13.0 (2026-12-05)
+- Add **non-Wikipedia open scientific example sources** (`NASA`, `OpenAlex` journals such as *Science* / *Icarus* / *JGR Planets* / *ApJ* / *MNRAS*, `Astronomy SE`, and `FreeDict`) via `enrich_science_corpora.py`, adding +225 verified scientific sentences across Lunar Topography (`3.99` avg examples/card) and Astronomy decks with cached EN→ZH backfill.
+- Add **Extensible STEM Category Auto-Enriching Importer** (`src/corpora.js` + `#view-import`): select any discipline profile (**Lunar Geology, Astronomy, Mathematics, Biology, Medicine, Chemistry, CS/AI, General**) to route live CORS queries across `NASA`, `PubChem`, `NCBI PubMed`, `StackExchange` (`math`/`biology`/`chemistry`/`medicalsciences`/`astronomy`/`stackoverflow`), `OpenAlex`, `FreeDict`, and `Wikipedia`, persisting enriched definitions & examples in `state.customLexicon` with one-click **`立刻背诵本批新词`**.
+
 ## v0.12.0 (2026-12-05)
 - Add **configurable anti-dependency Chinese blur (`防依赖 · 中文虚化程度`)** inside `⚙ 设置`:
   - 5-tier intensity selector (`0 清晰`, `1 淡化`, `2 轻糊` default, `3 磨砂`, `4 深遮`) driven seamlessly via HTML `data-zh-blur` and CSS `blur()/opacity`, dimming/veiling Chinese definitions, example translations, and bilingual glosses while keeping all English sentences, IPA, and sources sharp.

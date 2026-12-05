@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.14.0 (2026-12-05)
+- Normalize study grouping terminology from `"周目"` (`run`) to **`分类` (`Category`)** across book selectors, Deck Browser filters, Stats curve heading, and Reference docs (preserving internal `localStorage` keys for zero data loss).
+- Add **UI Language Manager (`src/i18n.js`)** inside `⚙ 设置`: instant live switching between **`简体中文`** (`zh`) and **`English`** (`en`) across navigation tabs, categories, Stage 1/2 grade hints, Deck Browser, Stats, and Analytics/Audit cards.
+- Strictly separate the overloaded feedback view (`#view-ref`, now `记忆与审计`) into three unmixed panels:
+  1. **`单词记忆分析与学习建议 [HACK]`**: initial recognition %, active holds, lapse totals, auto-computed study prescription (`buildWordAdvisory`), hard-word hotspots & `抽背易错词` drill.
+  2. **`软件自审计与工程迭代反馈`**: automated 4-point runtime health audit (`runAppSelfAudit` checking corpus coverage, non-Wiki scientific ratio, bundled audio asset count, and SRS queue consistency) + dedicated software engineering audit log (`state.appAuditNotes`).
+  3. **`Ref · 核心算法、快捷键与多源语料参考`**: clean full-width reference guide below.
+
 ## v0.13.0 (2026-12-05)
 - Add **non-Wikipedia open scientific example sources** (`NASA`, `OpenAlex` journals such as *Science* / *Icarus* / *JGR Planets* / *ApJ* / *MNRAS*, `Astronomy SE`, and `FreeDict`) via `enrich_science_corpora.py`, adding +225 verified scientific sentences across Lunar Topography (`3.99` avg examples/card) and Astronomy decks with cached EN→ZH backfill.
 - Add **Extensible STEM Category Auto-Enriching Importer** (`src/corpora.js` + `#view-import`): select any discipline profile (**Lunar Geology, Astronomy, Mathematics, Biology, Medicine, Chemistry, CS/AI, General**) to route live CORS queries across `NASA`, `PubChem`, `NCBI PubMed`, `StackExchange` (`math`/`biology`/`chemistry`/`medicalsciences`/`astronomy`/`stackoverflow`), `OpenAlex`, `FreeDict`, and `Wikipedia`, persisting enriched definitions & examples in `state.customLexicon` with one-click **`立刻背诵本批新词`**.

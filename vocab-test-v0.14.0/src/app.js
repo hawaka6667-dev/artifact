@@ -2,7 +2,9 @@ import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
+import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
 import { APP_VERSION } from './version.js';
+import { I18N, tr } from './i18n.js';
 import {
   applyReview,
   buildStudyQueue,
@@ -22,37 +24,25 @@ import {
 import { describeActiveUkVoice, getAudioSequence, speakSentence, speakTerm, stopAllAudio } from './speech.js';
 import { DOMAIN_PROFILES, enrichDomainWord } from './corpora.js';
 
+function uiLang() {
+  return state.uiLang === 'en' ? 'en' : 'zh';
+}
+
+function getBookCfg(bookId) {
+  const lang = uiLang();
+  const names = tr(lang, 'bookNames');
+  const cats = tr(lang, 'bookCats');
+  return {
+    id: bookId,
+    name: names[bookId] || bookId,
+    runs: cats[bookId] || cats.astro,
+  };
+}
+
 const BOOKS = {
-  astro: {
-    id: 'astro',
-    name: '天文星辰',
-    runs: {
-      1: '一周目 · 88星座',
-      2: '二周目 · 恒星拜耳',
-      3: '三周目 · 其他天体',
-      all: '全库',
-    },
-  },
-  lunar: {
-    id: 'lunar',
-    name: '月球地形',
-    runs: {
-      1: '一周目 · 地形通名与地质',
-      2: '二周目 · 月海盆地与山脉',
-      3: '三周目 · 标志环形山',
-      all: '全月面',
-    },
-  },
-  claude: {
-    id: 'claude',
-    name: 'Claude 补充词',
-    runs: {
-      1: '一周目 · 烹饪科幻',
-      2: '二周目 · 动作工程',
-      3: '三周目 · 幽默俚语',
-      all: '全部',
-    },
-  },
+  astro: { id: 'astro', name: '天文星辰', runs: I18N.zh.bookCats.astro },
+  lunar: { id: 'lunar', name: '月球地形', runs: I18N.zh.bookCats.lunar },
+  claude: { id: 'claude', name: 'Claude 补充词', runs: I18N.zh.bookCats.claude },
 };
 
 const EXTERNAL_DICTS = [
@@ -242,10 +232,11 @@ function switchView(viewName) {
 }
 
 function syncDeckFilterLabels() {
-  const cfg = BOOKS[activeBook];
+  const lang = uiLang();
+  const cfg = getBookCfg(activeBook);
   const opts = $('#deck-filter-run').options;
   const total = activeBookCards().length;
-  opts[0].textContent = `${cfg.name} · 全部 (${total})`;
+  opts[0].textContent = tr(lang, 'allCatsFilter', { book: cfg.name, total });
   opts[1].textContent = cfg.runs[1];
   opts[2].textContent = cfg.runs[2];
   opts[3].textContent = cfg.runs[3];
@@ -254,7 +245,15 @@ function syncDeckFilterLabels() {
 function updateRunPills() {
   const cards = activeBookCards();
   const stats = computeRunStats(cards, state);
-  const cfg = BOOKS[activeBook];
+  const cfg = getBookCfg(activeBook);
+
+  const bookOpts = $('#book-select').options;
+  const allCounts = { astro: ASTRO_CARDS.length, lunar: LUNAR_CARDS.length, claude: CLAUDE_CARDS.length };
+  for (const opt of bookOpts) {
+    const cname = tr(uiLang(), 'bookNames')[opt.value] || opt.value;
+    const cnt = allCounts[opt.value] || 0;
+    opt.textContent = `${cname} (${cnt})`;
+  }
 
   $('#total-count-badge').textContent = String(allCardsAllBooks().length);
   $('#book-select').value = activeBook;
@@ -269,17 +268,80 @@ function updateRunPills() {
   $('#star-direction-wrap').classList.toggle('hidden', !(activeBook === 'astro' && activeRun === '2'));
 }
 
+function applyUiLang(lang) {
+  const norm = lang === 'en' ? 'en' : 'zh';
+  state.uiLang = norm;
+  document.documentElement.lang = norm === 'en' ? 'en' : 'zh-CN';
+  document.title = tr(norm, 'docTitle', { ver: APP_VERSION });
+
+  $$('#ui-lang-switch [data-lang]').forEach((b) => b.classList.toggle('active', b.dataset.lang === norm));
+
+  const setText = (sel, val) => {
+    const el = $(sel);
+    if (el) el.textContent = val;
+  };
+  setText('#nav-study', tr(norm, 'navStudy'));
+  setText('#nav-deck-label', tr(norm, 'navDeck'));
+  setText('#nav-stats', tr(norm, 'navStats'));
+  setText('#nav-import', tr(norm, 'navImport'));
+  setText('#nav-audit', tr(norm, 'navAudit'));
+  setText('#nav-settings-summary', tr(norm, 'navSettings'));
+  setText('#btn-undo', tr(norm, 'prevWord'));
+  setText('#btn-dir-s2b', tr(norm, 'starToBayer'));
+  setText('#btn-dir-b2s', tr(norm, 'bayerToStar'));
+  setText('#reveal-btn-text', tr(norm, 'revealBtn'));
+  setText('#empty-queue-title', tr(norm, 'emptyTitle'));
+  setText('#empty-queue-sub', tr(norm, 'emptySub'));
+  setText('#btn-study-again', tr(norm, 'emptyBtn'));
+
+  setText('#lbl-settings-lang', tr(norm, 'settingsLangTitle'));
+  setText('#lbl-settings-font', tr(norm, 'settingsFontTitle'));
+  setText('#btn-font-reset', tr(norm, 'settingsFontReset'));
+  setText('#lbl-settings-blur', tr(norm, 'settingsBlurTitle'));
+  setText('#stats-curve-title', tr(norm, 'statsCurveTitle'));
+  setText('#lbl-daily-goal', tr(norm, 'dailyGoalLabel'));
+  setText('#lbl-memory-analytics-title', tr(norm, 'auditViewHackTitle'));
+  setText('#lbl-app-audit-title', tr(norm, 'auditViewSelfTitle'));
+  setText('#lbl-ref-spec-title', tr(norm, 'auditViewRefTitle'));
+  setText('#btn-practice-weak', tr(norm, 'practiceWeakBtn'));
+
+  const blurPills = tr(norm, 'blurPills');
+  $$('#zh-blur-levels .zh-lvl-btn').forEach((b, i) => {
+    if (blurPills[i]) b.textContent = blurPills[i];
+  });
+  const ds = $('#deck-search');
+  if (ds) ds.placeholder = tr(norm, 'deckSearchPh');
+  const stOpts = $('#deck-filter-status')?.options;
+  if (stOpts && stOpts.length >= 4) {
+    stOpts[0].textContent = tr(norm, 'deckAllStatus');
+    stOpts[1].textContent = tr(norm, 'deckNew');
+    stOpts[2].textContent = tr(norm, 'deckLearning');
+    stOpts[3].textContent = tr(norm, 'deckMastered');
+  }
+
+  applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick !== false);
+  syncDeckFilterLabels();
+  syncPrevWordButton();
+  refreshQueueAndCard(true);
+  if (activeView === 'deck') renderDeckList();
+  if (activeView === 'stats') renderStats();
+  if (activeView === 'ref') renderRefView();
+  return norm;
+}
+
 function refreshQueueAndCard(keepCurrent = false) {
   updateRunPills();
   const cards = activeBookCards();
   const { card: pickedCard, queueData } = pickNextStudyCard(cards, state, activeBook, activeRun, lastGradedId);
   const log = state.dailyLogs[todayKey()] || { reviewed: 0 };
 
-  $('#today-reviewed').textContent = String(log.reviewed || 0);
-  $('#today-goal').textContent = String(state.dailyGoal);
-  $('#queue-due-count').textContent = String(queueData.dueCards.length);
-  $('#queue-consolidate-count').textContent = String(queueData.consolidating.length);
-  $('#queue-new-count').textContent = String(queueData.newCards.length);
+  const meter = $('.meter-label');
+  if (meter) {
+    const lang = uiLang();
+    meter.innerHTML = lang === 'en'
+      ? `Today <strong id="today-reviewed">${log.reviewed || 0}</strong>/<span id="today-goal">${state.dailyGoal}</span> · Due<strong id="queue-due-count">${queueData.dueCards.length}</strong> · Hold<strong id="queue-consolidate-count">${queueData.consolidating.length}</strong> · New<strong id="queue-new-count">${queueData.newCards.length}</strong>`
+      : `今日 <strong id="today-reviewed">${log.reviewed || 0}</strong>/<span id="today-goal">${state.dailyGoal}</span> · 复<strong id="queue-due-count">${queueData.dueCards.length}</strong> · 固<strong id="queue-consolidate-count">${queueData.consolidating.length}</strong> · 新<strong id="queue-new-count">${queueData.newCards.length}</strong>`;
+  }
 
   if (sessionOverrideQueue && sessionOverrideQueue.length > 0) {
     if (!keepCurrent || !currentCard) currentCard = sessionOverrideQueue[0];
@@ -511,22 +573,23 @@ function renderCurrentCard() {
   $('#card-tags').innerHTML = state.showCardTags ? tags.join('') : '';
   $('#card-tags').classList.toggle('hidden', !state.showCardTags);
 
+  const lang = uiLang();
   const intradayEntry = getIntradayEntry(state, card.id);
   const memPct = prog.status === 'mastered' ? 100 : prog.status === 'new' ? 0 : Math.min(95, Math.round(prog.reps * 22 + 15));
   $('#card-status-text').textContent = intradayEntry
-    ? `巩固中 (${intradayEntry.passesDone}/${intradayEntry.passesRequired})`
+    ? tr(lang, 'statusConsolidating', { done: intradayEntry.passesDone, req: intradayEntry.passesRequired })
     : prog.status === 'new'
-    ? '新词'
+    ? tr(lang, 'statusNew')
     : prog.status === 'mastered'
-    ? '已牢记'
-    : `记忆度 ${memPct}%`;
+    ? tr(lang, 'statusMastered')
+    : tr(lang, 'statusMem', { pct: memPct });
   $('#card-mem-fill').style.width = `${memPct}%`;
 
   const consPill = $('#card-consolidate-pill');
   if (consPill) {
     if (intradayEntry) {
-      const modeName = intradayEntry.mode === 'forgot' ? '忘记重背' : '模糊巩固';
-      consPill.textContent = `${modeName} · 认识 ${intradayEntry.passesDone}/${intradayEntry.passesRequired}`;
+      const modeKey = intradayEntry.mode === 'forgot' ? 'consForgot' : 'consFuzzy';
+      consPill.textContent = tr(lang, modeKey, { done: intradayEntry.passesDone, req: intradayEntry.passesRequired });
       consPill.className = `consolidate-pill ${intradayEntry.mode === 'forgot' ? 'consolidate-forgot' : 'consolidate-fuzzy'}`;
     } else {
       consPill.className = 'consolidate-pill hidden';
@@ -623,11 +686,12 @@ function renderCurrentCard() {
   $('#stage2-actions').classList.toggle('hidden', stage !== 'detail');
 
   if (stage === 'detail') {
-    const hints = previewButtonHints(prog, intradayEntry);
+    const lang = uiLang();
+    const hints = previewButtonHints(prog, intradayEntry, lang);
     const isFreshFirst = prog.status === 'new' && !intradayEntry;
-    $('#know-btn-label').innerHTML = `认识 <kbd>1</kbd>`;
-    $('#fuzzy-btn-label').innerHTML = `${isFreshFirst ? '不确定' : '模糊'} <kbd>2</kbd>`;
-    $('#forgot-btn-label').innerHTML = `${isFreshFirst ? '不认识' : '忘记'} <kbd>3</kbd>`;
+    $('#know-btn-label').innerHTML = `${tr(lang, 'gradeKnow')} <kbd>1</kbd>`;
+    $('#fuzzy-btn-label').innerHTML = `${isFreshFirst ? tr(lang, 'gradeUnsure') : tr(lang, 'gradeFuzzy')} <kbd>2</kbd>`;
+    $('#forgot-btn-label').innerHTML = `${isFreshFirst ? tr(lang, 'gradeUnknown') : tr(lang, 'gradeForgot')} <kbd>3</kbd>`;
     $('#next-know').textContent = hints.know;
     $('#next-fuzzy').textContent = hints.fuzzy;
     $('#next-forgot').textContent = hints.forgot;
@@ -677,18 +741,17 @@ function playFirstExample() {
   playExampleRow($(selector), text, examples[0].source);
 }
 
-const ZH_BLUR_LABELS = ['0 清晰', '1 淡化', '2 轻糊', '3 磨砂', '4 深遮'];
-
 function applyZhBlur(level, peekOnClick = state.zhPeekOnClick !== false) {
   const lvl = Math.min(4, Math.max(0, Math.round(Number(level) ?? 2)));
   const peek = Boolean(peekOnClick);
   document.documentElement.dataset.zhBlur = String(lvl);
   document.documentElement.dataset.zhPeek = peek ? '1' : '0';
+  const labels = tr(uiLang(), 'blurLevels');
   const rangeEl = $('#zh-blur-range');
   const valEl = $('#zh-blur-val');
   const peekEl = $('#toggle-zh-peek');
   if (rangeEl) rangeEl.value = String(lvl);
-  if (valEl) valEl.textContent = ZH_BLUR_LABELS[lvl] || String(lvl);
+  if (valEl) valEl.textContent = labels[lvl] || String(lvl);
   if (peekEl) peekEl.checked = peek;
   $$('#zh-blur-levels .zh-lvl-btn').forEach((btn) =>
     btn.classList.toggle('active', Number(btn.dataset.lvl) === lvl)
@@ -791,9 +854,11 @@ function revealAnswer() {
 function syncPrevWordButton() {
   const btn = $('#btn-undo');
   if (!btn) return;
+  const lang = uiLang();
   const top = actionHistory[actionHistory.length - 1];
   btn.disabled = !top;
-  btn.title = top ? `返回前一个单词: ${top.word} (← / Z)` : '暂无前一个单词';
+  btn.textContent = tr(lang, 'prevWord');
+  btn.title = top ? tr(lang, 'prevWordTitle', { word: top.word }) : tr(lang, 'noPrevWord');
 }
 
 function gradeAndAdvance(rating) {
@@ -917,20 +982,27 @@ function renderDeckList() {
         ? `${card.zh} · ${card.host || card.group} · 例句 ${getAllExamples(card).length} 条`
         : `${card.zh} · 例句 ${getAllExamples(card).length} 条`;
 
-    const runBadge = card.run === 1 ? '一周目' : card.run === 2 ? '二周目' : '三周目';
+    const catNames = tr(uiLang(), 'catShort');
+    const runBadge = card.run === 1 ? catNames[0] : card.run === 2 ? catNames[1] : catNames[2];
+    const stLabel =
+      prog.status === 'new'
+        ? tr(uiLang(), 'deckNew')
+        : prog.status === 'mastered'
+        ? tr(uiLang(), 'deckMastered')
+        : tr(uiLang(), 'deckLearning');
     row.innerHTML = `
       <div class="deck-row-main">
         <div class="deck-row-title">
           <strong>${escapeHtml(card.word)}</strong>
           <span class="ipa-text">${escapeHtml(ipaStr)}</span>
-          <span class="badge">${runBadge}</span>
-          <span class="badge badge-muted">${prog.status === 'new' ? '未学' : prog.status === 'mastered' ? '已掌握' : '学习中'}</span>
+          <span class="badge">${escapeHtml(runBadge)}</span>
+          <span class="badge badge-muted">${escapeHtml(stLabel)}</span>
         </div>
         <div class="deck-row-sub">${escapeHtml(subText)}</div>
       </div>
       <div class="deck-row-actions">
         <button class="phone-btn" type="button" data-action="speak">🔊</button>
-        <button class="ghost-btn" type="button" data-action="study">精学</button>
+        <button class="ghost-btn" type="button" data-action="study">${escapeHtml(tr(uiLang(), 'deckInspect'))}</button>
       </div>
     `;
     row.querySelector('[data-action="speak"]').addEventListener('click', () => playCardAudio(card, 'uk'));
@@ -939,20 +1011,29 @@ function renderDeckList() {
   }
 
   if (!list.length) {
-    container.innerHTML = '<div class="empty-queue"><p>没有匹配的词条。</p></div>';
+    container.innerHTML = `<div class="empty-queue"><p>${escapeHtml(tr(uiLang(), 'deckEmpty'))}</p></div>`;
   } else {
     container.appendChild(frag);
   }
 }
 
 function renderStats() {
+  const lang = uiLang();
   const bookCards = activeBookCards();
   const stats = computeRunStats(bookCards, state);
   const allStats = computeRunStats(allCardsAllBooks(), state);
-  const cfg = BOOKS[activeBook];
+  const cfg = getBookCfg(activeBook);
   const log = state.dailyLogs[todayKey()] || { reviewed: 0, consolidationTaps: 0, graduated: 0 };
 
-  $('#stats-summary').innerHTML = `
+  $('#stats-summary').innerHTML =
+    lang === 'en'
+      ? `
+    <div class="stat-card"><div class="stat-num">${log.reviewed || 0}</div><div class="stat-lbl">Studied Today (Hold ${log.consolidationTaps || 0}×)</div></div>
+    <div class="stat-card"><div class="stat-num">${stats.all.learning + stats.all.mastered}/${stats.all.total}</div><div class="stat-lbl">${escapeHtml(cfg.name)} Active</div></div>
+    <div class="stat-card"><div class="stat-num">${allStats.all.mastered}/${allStats.all.total}</div><div class="stat-lbl">Total Mastered (≥14d)</div></div>
+    <div class="stat-card"><div class="stat-num">${stats.all.dueNow}</div><div class="stat-lbl">Current Book Due</div></div>
+  `
+      : `
     <div class="stat-card"><div class="stat-num">${log.reviewed || 0}</div><div class="stat-lbl">今日已背单词 (巩固 ${log.consolidationTaps || 0} 次)</div></div>
     <div class="stat-card"><div class="stat-num">${stats.all.learning + stats.all.mastered}/${stats.all.total}</div><div class="stat-lbl">${escapeHtml(cfg.name)} 已激活</div></div>
     <div class="stat-card"><div class="stat-num">${allStats.all.mastered}/${allStats.all.total}</div><div class="stat-lbl">全站总牢记 (≥14天)</div></div>
@@ -1099,45 +1180,154 @@ function syncVoiceLabel() {
   if (el) el.textContent = `当前: ${describeActiveUkVoice()}`;
 }
 
-function buildFeedbackMarkdown() {
+function buildWordAdvisory(diag) {
+  const lang = uiLang();
+  const tips = [];
+  if (diag.knowRate !== null && diag.knowRate < 65) {
+    tips.push(
+      lang === 'en'
+        ? 'Initial recognition is below 65%: consider raising Anti-ZH Blur to Level 3 (Frost) so you process English sentences before checking Chinese.'
+        : '今日初见认识率低于 65%：建议在「⚙ 设置」将中文虚化调至 3 磨砂，强迫优先通过英文释义与例句线索推理。'
+    );
+  }
+  if (diag.activeIntradayCount >= 5) {
+    tips.push(
+      lang === 'en'
+        ? `Intraday consolidation queue holds ${diag.activeIntradayCount} words: finish remaining Hold passes before switching categories.`
+        : `当前巩固队列积压 ${diag.activeIntradayCount} 词：建议先消化完当日待巩固词（固）再切换新分类。`
+    );
+  }
+  if (diag.hardCards.length >= 4) {
+    tips.push(
+      lang === 'en'
+        ? `Found ${diag.hardCards.length} repeated-lapse/fuzzy words: launch a targeted Drill Hard Words pass.`
+        : `检测到 ${diag.hardCards.length} 个高频遗忘/模糊词：可点击右上「抽背易错词」做一轮定向集中突破。`
+    );
+  }
+  if (!tips.length) {
+    tips.push(
+      lang === 'en'
+        ? 'Pace looks healthy: no abnormal lapse spike or consolidation backlog detected.'
+        : '当前记忆节奏健康，暂无遗忘堆积或高风险易错集群，可按当前节奏继续推进。'
+    );
+  }
+  return tips;
+}
+
+function buildWordMemoryMarkdown() {
   const all = allCardsAllBooks();
   const diag = computeDiagnostics(all, state);
-  const notes = state.feedbackNotes || [];
-  const lines = [
-    `# VocabTest [HACK] v${APP_VERSION} 自我反馈与诊断报告 (${todayKey()})`,
+  const tips = buildWordAdvisory(diag);
+  return [
+    `# VocabTest [HACK] v${APP_VERSION} 单词记忆分析与建议 (${todayKey()})`,
     '',
-    `- 今日学习: ${diag.log.reviewed || 0} 词 (巩固回想 ${diag.log.consolidationTaps || 0} 次, 巩固结业 ${diag.log.graduated || 0} 词)`,
-    `- 今日初见识别率: ${diag.knowRate === null ? '—' : `${diag.knowRate}%`}`,
-    `- 累计遗忘 (Lapses): ${diag.totalLapses} | 当前待巩固: ${diag.activeIntradayCount} 词`,
+    `- 今日学习: ${diag.log.reviewed || 0} 词 (巩固操作 ${diag.log.consolidationTaps || 0} 次, 结业 ${diag.log.graduated || 0} 词)`,
+    `- 今日初见认识率: ${diag.knowRate === null ? '—' : `${diag.knowRate}%`} | 待巩固: ${diag.activeIntradayCount} 词 | 累计遗忘: ${diag.totalLapses}`,
     '',
-    '## 高频遗忘 / 模糊词 Top',
+    '## 学习策略建议 (HACK)',
+    ...tips.map((t) => `- ${t}`),
+    '',
+    '## 高频遗忘 / 模糊热点词',
     ...(diag.hardCards.length
       ? diag.hardCards.map(
           ({ card, prog }) =>
-            `- **${card.word}** (${card.zh || ''}) · 遗忘 ${prog.lapses} 次 · ease ${prog.ease.toFixed(2)} · 下次 ${formatIntervalLabel(prog.intervalDays || 1)}`
+            `- **${card.word}** (${card.zh || ''}) · 遗忘 ${prog.lapses} 次 · ease ${prog.ease.toFixed(2)} · 下次 ${formatIntervalLabel(prog.intervalDays || 1, uiLang())}`
         )
       : ['- 暂无高难词条']),
+  ].join('\n');
+}
+
+function runAppSelfAudit(allCards) {
+  let multiExCards = 0;
+  let totalEx = 0;
+  let nonWikiEx = 0;
+  for (const c of allCards) {
+    const exs = getLex(c).examples || [];
+    totalEx += exs.length;
+    if (exs.length >= 2) multiExCards += 1;
+    for (const ex of exs) {
+      if (ex.source && ex.source !== 'Wikipedia') nonWikiEx += 1;
+    }
+  }
+  const mp3Total =
+    Object.keys(AUDIO_MANIFEST.uk || {}).length +
+    Object.keys(AUDIO_MANIFEST.us || {}).length +
+    Object.keys(AUDIO_MANIFEST.ex || {}).length;
+  const staleIntraday = (state.intraday || []).filter((i) => i.dayKey !== todayKey()).length;
+  const lang = uiLang();
+  return [
+    {
+      title: lang === 'en' ? 'Corpus Coverage' : '词库与例句覆盖',
+      ok: multiExCards >= allCards.length - (state.customCards || []).length,
+      badge: `${multiExCards}/${allCards.length}`,
+      sub: lang === 'en' ? `${totalEx} total examples (avg ${(totalEx / allCards.length).toFixed(1)}/card)` : `共 ${totalEx} 条双语例句（均值 ${(totalEx / allCards.length).toFixed(1)}/词）`,
+    },
+    {
+      title: lang === 'en' ? 'Non-Wiki Scientific Sources' : '非 Wiki 科学语料占比',
+      ok: nonWikiEx > 0,
+      badge: `${totalEx ? Math.round((nonWikiEx / totalEx) * 100) : 0}%`,
+      sub: lang === 'en' ? `${nonWikiEx} examples from NASA, Journals, SE, etc.` : `${nonWikiEx} 条源自 NASA / 学术期刊 / SE / Selenography`,
+    },
+    {
+      title: lang === 'en' ? 'Offline Neural Audio' : '离线语音资产审计',
+      ok: mp3Total >= 500,
+      badge: `${mp3Total} MP3`,
+      sub: lang === 'en' ? 'Sonia UK / Jenny US bundled cleanly' : 'Sonia 英音 + Jenny 美音 + 例句全覆盖',
+    },
+    {
+      title: lang === 'en' ? 'SRS & UI State Health' : '队列与界面状态一致性',
+      ok: staleIntraday === 0,
+      badge: staleIntraday === 0 ? 'OK' : `${staleIntraday} stale`,
+      sub: lang === 'en' ? `UI: ${lang.toUpperCase()} · ZH Blur: L${state.zhBlurLevel ?? 2} · v${APP_VERSION}` : `语言: ${lang.toUpperCase()} · 中文虚化: L${state.zhBlurLevel ?? 2} · v${APP_VERSION}`,
+    },
+  ];
+}
+
+function buildAppAuditMarkdown() {
+  const all = allCardsAllBooks();
+  const checks = runAppSelfAudit(all);
+  const notes = state.appAuditNotes || state.feedbackNotes || [];
+  return [
+    `# VocabTest [HACK] v${APP_VERSION} 软件自审计与工程迭代报告 (${todayKey()})`,
     '',
-    '## 自我反馈与改进建议',
+    '## 运行时系统自检 (Auto-Audit)',
+    ...checks.map((c) => `- [${c.ok ? 'PASS' : 'WARN'}] **${c.title}** (\`${c.badge}\`): ${c.sub}`),
+    '',
+    '## 软件工程问题与迭代记录',
     ...(notes.length
       ? notes.map(
           (n) =>
-            `- [${n.done ? 'x' : ' '}] **[${n.category} · ${n.severity}]**${n.word ? ` \`${n.word}\`` : ''} (${n.dayKey}): ${n.text}`
+            `- [${n.done ? 'x' : ' '}] **[${n.category} · ${n.severity}]** (${n.dayKey}): ${n.text}`
         )
-      : ['- 暂无手动记录建议']),
-  ];
-  return lines.join('\n');
+      : ['- 暂无软件审计条目']),
+  ].join('\n');
 }
 
 function renderRefView() {
+  const lang = uiLang();
   const all = allCardsAllBooks();
   const diag = computeDiagnostics(all, state);
 
-  $('#ref-diag-cards').innerHTML = `
+  // MODULE 1 (HACK): Word Memory Analytics, Advice & Hard-Word Drill
+  $('#ref-diag-cards').innerHTML =
+    lang === 'en'
+      ? `
+    <div class="stat-card"><div class="stat-num">${diag.knowRate === null ? '—' : `${diag.knowRate}%`}</div><div class="stat-lbl">Initial Know Rate</div></div>
+    <div class="stat-card"><div class="stat-num">${diag.activeIntradayCount}</div><div class="stat-lbl">Active Holds Today</div></div>
+    <div class="stat-card"><div class="stat-num">${diag.totalLapses}</div><div class="stat-lbl">Total Lapses</div></div>
+    <div class="stat-card"><div class="stat-num">${diag.hardCards.length}</div><div class="stat-lbl">Hard Bottlenecks</div></div>
+  `
+      : `
     <div class="stat-card"><div class="stat-num">${diag.knowRate === null ? '—' : `${diag.knowRate}%`}</div><div class="stat-lbl">今日初见认识率</div></div>
     <div class="stat-card"><div class="stat-num">${diag.activeIntradayCount}</div><div class="stat-lbl">当前待巩固词数</div></div>
     <div class="stat-card"><div class="stat-num">${diag.totalLapses}</div><div class="stat-lbl">累计遗忘次数</div></div>
-    <div class="stat-card"><div class="stat-num">${(state.feedbackNotes || []).filter((n) => !n.done).length}</div><div class="stat-lbl">待处理建议数</div></div>
+    <div class="stat-card"><div class="stat-num">${diag.hardCards.length}</div><div class="stat-lbl">高频高难词数</div></div>
+  `;
+
+  const advisoryTips = buildWordAdvisory(diag);
+  $('#word-advisory-box').innerHTML = `
+    <strong>${lang === 'en' ? 'Study Advisory' : '学习诊断与策略建议'}</strong>
+    <ul>${advisoryTips.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
   `;
 
   const weakWrap = $('#ref-weak-wrap');
@@ -1145,17 +1335,17 @@ function renderRefView() {
   if (practiceBtn) practiceBtn.disabled = diag.hardCards.length === 0;
 
   if (!diag.hardCards.length) {
-    weakWrap.innerHTML = '<div class="muted" style="margin-top:8px">暂无高频遗忘/模糊词，背词过程中点击「模糊 / 忘记」会自动沉淀到这里。</div>';
+    weakWrap.innerHTML = `<div class="muted" style="margin-top:8px">${lang === 'en' ? 'No high-lapse/fuzzy words yet. Grading Fuzzy/Forgot accumulates hotspots here.' : '暂无高频遗忘/模糊词，背词过程中点击「模糊 / 忘记」会自动沉淀到这里。'}</div>`;
   } else {
     weakWrap.innerHTML = `
-      <div class="detail-label" style="margin-top:8px">高频易错 / 模糊热点词（点击跳转精学）</div>
+      <div class="detail-label" style="margin-top:8px">${lang === 'en' ? 'Hard / Fuzzy Hotspots (Click to inspect)' : '高频易错 / 模糊热点词（点击跳转精学）'}</div>
       <div class="weak-pills">
         ${diag.hardCards
           .map(
             ({ card, prog }) =>
               `<button type="button" class="weak-pill" data-card-id="${escapeHtml(card.id)}">
                 <strong>${escapeHtml(card.word)}</strong>
-                <span>忘${prog.lapses} · ${escapeHtml(prog.lastRating === 'forgot' ? '忘' : prog.lastRating === 'fuzzy' ? '模' : `${Math.round(prog.intervalDays)}d`)}</span>
+                <span>${lang === 'en' ? 'L' : '忘'}${prog.lapses} · ${escapeHtml(prog.lastRating === 'forgot' ? (lang === 'en' ? 'Forgot' : '忘') : prog.lastRating === 'fuzzy' ? (lang === 'en' ? 'Fuzzy' : '模') : formatIntervalLabel(prog.intervalDays, lang))}</span>
               </button>`
           )
           .join('')}
@@ -1166,10 +1356,25 @@ function renderRefView() {
     );
   }
 
+  // MODULE 2: Software Self-Audit & Engineering Log
+  const checks = runAppSelfAudit(all);
+  $('#app-audit-checks').innerHTML = checks
+    .map(
+      (c) => `
+    <div class="audit-check-card">
+      <div class="audit-check-head">
+        <span>${escapeHtml(c.title)}</span>
+        <span class="badge ${c.ok ? 'badge-emerald' : 'badge-amber'}">${escapeHtml(c.badge)}</span>
+      </div>
+      <div class="audit-check-sub">${escapeHtml(c.sub)}</div>
+    </div>`
+    )
+    .join('');
+
   const fbList = $('#fb-list');
-  const notes = state.feedbackNotes || [];
+  const notes = state.appAuditNotes || state.feedbackNotes || [];
   if (!notes.length) {
-    fbList.innerHTML = '<div class="muted" style="margin-top:8px">暂无自建反馈记录，使用上方表单随时记下任何体验手感问题。</div>';
+    fbList.innerHTML = `<div class="muted" style="margin-top:8px">${lang === 'en' ? 'No app audit entries yet. Record UX, SRS, speech, or feature findings above.' : '暂无软件审计条目，可在上方专门记录产品 Bug、交互或架构建议。'}</div>`;
   } else {
     fbList.innerHTML = notes
       .map(
@@ -1178,13 +1383,12 @@ function renderRefView() {
         <div class="fb-item-head">
           <div class="fb-item-tags">
             <span class="badge">${escapeHtml(item.category)}</span>
-            <span class="badge ${item.severity === 'Bug' ? 'badge-rose' : item.severity === '顺畅' ? 'badge-emerald' : 'badge-amber'}">${escapeHtml(item.severity)}</span>
-            ${item.word ? `<button type="button" class="fb-word-link" data-word="${escapeHtml(item.word)}">${escapeHtml(item.word)}</button>` : ''}
+            <span class="badge ${String(item.severity).includes('Bug') ? 'badge-rose' : String(item.severity).includes('通过') ? 'badge-emerald' : 'badge-amber'}">${escapeHtml(item.severity)}</span>
             <span class="muted">${escapeHtml(item.dayKey)}</span>
           </div>
           <div class="fb-item-ops">
-            <button type="button" class="ghost-btn" data-op="toggle">${item.done ? '重开' : '已解决'}</button>
-            <button type="button" class="ghost-btn" data-op="del">删除</button>
+            <button type="button" class="ghost-btn" data-op="toggle">${item.done ? (lang === 'en' ? 'Reopen' : '重开') : (lang === 'en' ? 'Resolved' : '已解决')}</button>
+            <button type="button" class="ghost-btn" data-op="del">${lang === 'en' ? 'Delete' : '删除'}</button>
           </div>
         </div>
         <div class="fb-item-body">${escapeHtml(item.text)}</div>
@@ -1192,19 +1396,13 @@ function renderRefView() {
       )
       .join('');
 
-    fbList.querySelectorAll('.fb-word-link').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        const w = btn.dataset.word?.toLowerCase();
-        const found = all.find((c) => c.word.toLowerCase() === w);
-        if (found) inspectCardById(found.id);
-      })
-    );
     fbList.querySelectorAll('[data-op="toggle"]').forEach((btn) =>
       btn.addEventListener('click', () => {
         const id = btn.closest('.fb-item').dataset.fbId;
-        const target = (state.feedbackNotes || []).find((n) => n.id === id);
+        const target = (state.appAuditNotes || []).find((n) => n.id === id);
         if (target) {
           target.done = !target.done;
+          state.feedbackNotes = state.appAuditNotes;
           saveState(state);
           renderRefView();
         }
@@ -1213,13 +1411,15 @@ function renderRefView() {
     fbList.querySelectorAll('[data-op="del"]').forEach((btn) =>
       btn.addEventListener('click', () => {
         const id = btn.closest('.fb-item').dataset.fbId;
-        state.feedbackNotes = (state.feedbackNotes || []).filter((n) => n.id !== id);
+        state.appAuditNotes = (state.appAuditNotes || []).filter((n) => n.id !== id);
+        state.feedbackNotes = state.appAuditNotes;
         saveState(state);
         renderRefView();
       })
     );
   }
 
+  // MODULE 3: Bottom Reference Spec
   $('#ref-spec-content').innerHTML = `
     <div class="ref-card">
       <h4>1. 墨墨风格 · 当日巩固与长期调度分离规则</h4>
@@ -1240,7 +1440,7 @@ function renderRefView() {
           </tr>
         </tbody>
       </table>
-      <p class="muted" style="margin-top:6px">所有巩固队列持久化于浏览器 <code>localStorage</code>（切换周目/刷新不丢失），顶栏 <code>← 上一词 (← / Z)</code> 支持连续多步返回前一个单词并完整回滚快照。</p>
+      <p class="muted" style="margin-top:6px">所有巩固队列持久化于浏览器 <code>localStorage</code>（切换分类/刷新不丢失），顶栏 <code>← 上一词 (← / Z)</code> 支持连续多步返回前一个单词并完整回滚快照。</p>
     </div>
 
     <div class="ref-card">
@@ -1254,11 +1454,10 @@ function renderRefView() {
     </div>
 
     <div class="ref-card">
-      <h4>3. 词库与发音语料架构 (v${escapeHtml(APP_VERSION)})</h4>
+      <h4>3. 多学科语料与界面体系 (v${escapeHtml(APP_VERSION)})</h4>
       <ul class="ref-ul">
-        <li><strong>三词库 372 词 + 快速范畴导入</strong>：天文星辰 <code>257</code> + 月球地形 <code>80</code> + Claude 补充词 <code>35</code>；「导入」支持按领域自动联网补全音标、双解与例句。</li>
-        <li><strong>多源学科例句路由</strong>：内建与导入词条按学科自动接入 <code>NASA</code>、<code>PubChem</code>（化学）、<code>PubMed</code>（生物/医学）、<code>StackExchange</code>（Math / Bio / Chem / Med / Astro / CS）、<code>OpenAlex</code>、<code>FreeDict</code> 与 <code>Wikipedia</code>。</li>
-        <li><strong>离线语音 + 5 级防依赖虚化</strong>：<code>⚙ 设置</code> 支持 5 档中文虚化（点击临时看清）与字体调节；本地 MP3 兜底断网零阻塞。</li>
+        <li><strong>三词库 372 词 + 快速范畴导入</strong>：天文星辰 <code>257</code> + 月球地形 <code>80</code> + Claude 补充词 <code>35</code>；「导入」按学科接入 <code>NASA</code>、<code>PubChem</code>、<code>PubMed</code>、<code>StackExchange</code>、<code>OpenAlex</code>、<code>FreeDict</code> 与 <code>Wikipedia</code>。</li>
+        <li><strong>界面语言与防依赖虚化</strong>：<code>⚙ 设置</code> 支持「简体中文 / English」即时切换界面语言，以及 5 档中文虚化（点击可临时看清）。</li>
       </ul>
     </div>
   `;
@@ -1420,12 +1619,20 @@ function bindEvents() {
     playStudyAudioSequence(currentCard, { withExample: false });
   });
 
-  $('#btn-fill-current-word').addEventListener('click', () => {
-    if (currentCard) {
-      $('#fb-word').value = currentCard.word;
-      $('#fb-note').focus();
-    } else {
-      $('#fb-status-msg').textContent = '当前背词区无选中词条。';
+  $$('#ui-lang-switch [data-lang]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.uiLang = applyUiLang(btn.dataset.lang);
+      saveState(state);
+    })
+  );
+
+  $('#btn-mem-copy').addEventListener('click', async () => {
+    const md = buildWordMemoryMarkdown();
+    try {
+      await navigator.clipboard.writeText(md);
+      $('#word-advisory-box')?.setAttribute('title', '已复制报告');
+    } catch {
+      /* ignore */
     }
   });
 
@@ -1433,43 +1640,43 @@ function bindEvents() {
     const text = $('#fb-note').value.trim();
     const msg = $('#fb-status-msg');
     if (!text) {
-      msg.textContent = '请先填写反馈或建议内容。';
+      msg.textContent = uiLang() === 'en' ? 'Enter audit note first.' : '请先填写审计或迭代建议内容。';
       return;
     }
     const entry = {
-      id: `fb:${Date.now()}:${Math.random().toString(36).slice(2, 6)}`,
+      id: `audit:${Date.now()}:${Math.random().toString(36).slice(2, 6)}`,
       category: $('#fb-category').value,
       severity: $('#fb-severity').value,
-      word: $('#fb-word').value.trim(),
       text,
       dayKey: todayKey(),
       done: false,
     };
-    state.feedbackNotes = [entry, ...(state.feedbackNotes || [])];
+    state.appAuditNotes = [entry, ...(state.appAuditNotes || [])];
+    state.feedbackNotes = state.appAuditNotes;
     saveState(state);
     $('#fb-note').value = '';
-    msg.textContent = '已保存到本地反馈列表。';
+    msg.textContent = uiLang() === 'en' ? 'Saved to App Audit Log.' : '已保存到软件审计日志。';
     renderRefView();
   });
 
   $('#btn-fb-copy').addEventListener('click', async () => {
-    const md = buildFeedbackMarkdown();
+    const md = buildAppAuditMarkdown();
     try {
       await navigator.clipboard.writeText(md);
-      $('#fb-status-msg').textContent = '已复制 Markdown 报告到剪贴板。';
+      $('#fb-status-msg').textContent = uiLang() === 'en' ? 'Copied App Audit Markdown.' : '已复制软件审计 Markdown。';
     } catch {
-      $('#fb-status-msg').textContent = '剪贴板受限，请改用「导出 .md」。';
+      $('#fb-status-msg').textContent = uiLang() === 'en' ? 'Clipboard unavailable, use Export .md.' : '剪贴板受限，请改用「导出审计 .md」。';
     }
   });
 
   $('#btn-fb-export').addEventListener('click', () => {
-    const md = buildFeedbackMarkdown();
+    const md = buildAppAuditMarkdown();
     const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `vocab-test-feedback-${todayKey()}.md`;
+    a.download = `vocab-test-app-audit-${todayKey()}.md`;
     a.click();
-    $('#fb-status-msg').textContent = '已导出 Markdown 报告。';
+    $('#fb-status-msg').textContent = uiLang() === 'en' ? 'Exported Audit Markdown.' : '已导出软件审计报告。';
   });
 
   $('#deck-search').addEventListener('input', renderDeckList);
@@ -1516,6 +1723,7 @@ function bindEvents() {
       saveState(state);
       applyFontSize(state.fontSize || 14.5);
       state.zhBlurLevel = applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick !== false);
+      state.uiLang = applyUiLang(state.uiLang || 'zh');
       sessionOverrideQueue = null;
       actionHistory = [];
       lastGradedId = null;
@@ -1588,7 +1796,7 @@ function init() {
   $('#voice-mode-select').value = state.voiceMode || 'uk-neural';
   syncVoiceLabel();
   bindEvents();
-  syncDeckFilterLabels();
+  applyUiLang(state.uiLang || 'zh');
   syncPrevWordButton();
   refreshQueueAndCard(false);
   playStudyAudioSequence(currentCard, { withExample: false });

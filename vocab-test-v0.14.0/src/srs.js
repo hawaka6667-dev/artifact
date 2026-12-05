@@ -27,8 +27,9 @@ export function todayKey(ts = Date.now()) {
 
 export function createDefaultState() {
   return {
-    version: 4,
+    version: 5,
     appVersion: APP_VERSION,
+    uiLang: 'zh',
     activeBook: 'astro',
     dailyGoal: 30,
     showIpaFront: true,
@@ -46,6 +47,7 @@ export function createDefaultState() {
     voiceMode: 'uk-neural',
     progress: {},
     intraday: [],
+    appAuditNotes: [],
     feedbackNotes: [],
     customCards: [],
     customLexicon: {},
@@ -66,9 +68,15 @@ export function loadState(now = Date.now()) {
     const parsed = JSON.parse(raw);
     const today = todayKey(now);
     const rawIntraday = Array.isArray(parsed?.intraday) ? parsed.intraday : [];
+    const rawAudit = Array.isArray(parsed?.appAuditNotes)
+      ? parsed.appAuditNotes
+      : Array.isArray(parsed?.feedbackNotes)
+      ? parsed.feedbackNotes
+      : [];
     return {
       ...createDefaultState(),
       ...parsed,
+      uiLang: parsed?.uiLang === 'en' ? 'en' : 'zh',
       fontSize: typeof parsed?.fontSize === 'number' && parsed.fontSize >= 12 && parsed.fontSize <= 19 ? parsed.fontSize : 14.5,
       zhBlurLevel: typeof parsed?.zhBlurLevel === 'number' && parsed.zhBlurLevel >= 0 && parsed.zhBlurLevel <= 4 ? Math.round(parsed.zhBlurLevel) : 2,
       zhPeekOnClick: parsed?.zhPeekOnClick !== undefined ? Boolean(parsed.zhPeekOnClick) : true,
@@ -76,7 +84,8 @@ export function loadState(now = Date.now()) {
       usePhoneticHintSpeech: false,
       progress: parsed?.progress && typeof parsed.progress === 'object' ? parsed.progress : {},
       intraday: rawIntraday.filter((item) => item && item.id && item.dayKey === today),
-      feedbackNotes: Array.isArray(parsed?.feedbackNotes) ? parsed.feedbackNotes : [],
+      appAuditNotes: rawAudit,
+      feedbackNotes: rawAudit,
       customCards: Array.isArray(parsed?.customCards) ? parsed.customCards : [],
       customLexicon: parsed?.customLexicon && typeof parsed.customLexicon === 'object' ? parsed.customLexicon : {},
       dailyLogs: parsed?.dailyLogs && typeof parsed.dailyLogs === 'object' ? parsed.dailyLogs : {},
@@ -174,7 +183,12 @@ export function computeNextProgress(prev, rating, now = Date.now()) {
   };
 }
 
-export function formatIntervalLabel(days) {
+export function formatIntervalLabel(days, lang = 'zh') {
+  if (lang === 'en') {
+    if (days < 1 / 24) return `${Math.max(1, Math.round(days * 1440))}m`;
+    if (days < 1) return `${Math.round(days * 24)}h`;
+    return `${Math.round(days)}d`;
+  }
   if (days < 1 / 24) {
     return `${Math.max(1, Math.round(days * 1440))}分钟后`;
   }
@@ -184,19 +198,40 @@ export function formatIntervalLabel(days) {
   return `${Math.round(days)}天后`;
 }
 
-export function previewIntervals(prev) {
+export function previewIntervals(prev, lang = 'zh') {
   return {
-    forgot: formatIntervalLabel(computeNextProgress(prev, 'forgot').intervalDays),
-    fuzzy: formatIntervalLabel(computeNextProgress(prev, 'fuzzy').intervalDays),
-    know: formatIntervalLabel(computeNextProgress(prev, 'know').intervalDays),
+    forgot: formatIntervalLabel(computeNextProgress(prev, 'forgot').intervalDays, lang),
+    fuzzy: formatIntervalLabel(computeNextProgress(prev, 'fuzzy').intervalDays, lang),
+    know: formatIntervalLabel(computeNextProgress(prev, 'know').intervalDays, lang),
   };
 }
 
-export function previewButtonHints(prev, intradayEntry) {
+export function previewButtonHints(prev, intradayEntry, lang = 'zh') {
+  if (lang === 'en') {
+    if (intradayEntry) {
+      const remainingAfterKnow = intradayEntry.passesRequired - (intradayEntry.passesDone + 1);
+      const passGap = intradayEntry.mode === 'forgot' ? INTRADAY_CONFIG.forgotPassGap : INTRADAY_CONFIG.fuzzyPassGap;
+      const lockedDays = formatIntervalLabel(prev.intervalDays || 1, 'en');
+      return {
+        know:
+          remainingAfterKnow <= 0
+            ? `Graduated (${lockedDays} next)`
+            : `Pass ${intradayEntry.passesDone + 1}/${intradayEntry.passesRequired} · In ${passGap} cards`,
+        fuzzy: `Reset · In ${INTRADAY_CONFIG.fuzzyInitialGap} cards`,
+        forgot: `Reset · In ${INTRADAY_CONFIG.forgotInitialGap} card`,
+      };
+    }
+    const nextMap = previewIntervals(prev, 'en');
+    return {
+      know: `${nextMap.know} · Done today`,
+      fuzzy: `In ${INTRADAY_CONFIG.fuzzyInitialGap} cards · Need ${INTRADAY_CONFIG.passesRequired}×`,
+      forgot: `In ${INTRADAY_CONFIG.forgotInitialGap} card · Need ${INTRADAY_CONFIG.passesRequired}×`,
+    };
+  }
   if (intradayEntry) {
     const remainingAfterKnow = intradayEntry.passesRequired - (intradayEntry.passesDone + 1);
     const passGap = intradayEntry.mode === 'forgot' ? INTRADAY_CONFIG.forgotPassGap : INTRADAY_CONFIG.fuzzyPassGap;
-    const lockedDays = formatIntervalLabel(prev.intervalDays || 1);
+    const lockedDays = formatIntervalLabel(prev.intervalDays || 1, 'zh');
     return {
       know:
         remainingAfterKnow <= 0
@@ -206,7 +241,7 @@ export function previewButtonHints(prev, intradayEntry) {
       forgot: `重置进度 · 隔${INTRADAY_CONFIG.forgotInitialGap}词重背`,
     };
   }
-  const nextMap = previewIntervals(prev);
+  const nextMap = previewIntervals(prev, 'zh');
   return {
     know: `${nextMap.know} · 今日结束`,
     fuzzy: `隔${INTRADAY_CONFIG.fuzzyInitialGap}词再见 · 需巩固${INTRADAY_CONFIG.passesRequired}次`,

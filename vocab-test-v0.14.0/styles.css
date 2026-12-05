@@ -223,6 +223,11 @@ html, body {
 .pop-hint { color: var(--sky); font-size: 10px; line-height: 1.25; }
 
 .zh-blur-badge { color: var(--amber); font-weight: 600; min-width: 48px; }
+.lang-switch-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
 .zh-blur-levels {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -793,6 +798,47 @@ textarea, input[type="search"], select {
   gap: 6px;
   margin-bottom: 6px;
 }
+.ref-audit-form-row {
+  grid-template-columns: 1.2fr 0.8fr;
+}
+
+.title-with-tag { display: inline-flex; align-items: center; gap: 6px; }
+.advisory-box {
+  margin-top: 8px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.advisory-box ul { margin: 4px 0 0; padding-left: 16px; display: grid; gap: 3px; }
+
+.audit-checks-grid {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.audit-check-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+}
+.audit-check-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-weight: 600; margin-bottom: 2px; }
+.audit-check-sub { color: var(--muted); font-size: 10.5px; }
+
+.ref-spec-bottom { margin-top: 10px; }
+.ref-spec-grid {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr 1fr;
+  gap: 8px;
+  align-items: start;
+}
 
 .fb-list {
   margin-top: 10px;
@@ -870,6 +916,7 @@ textarea, input[type="search"], select {
   .deck-toolbar { grid-template-columns: 1fr; }
   .stats-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ref-grid { grid-template-columns: 1fr; }
-  .ref-form-row { grid-template-columns: 1fr; }
+  .ref-form-row, .ref-audit-form-row { grid-template-columns: 1fr; }
+  .audit-checks-grid, .ref-spec-grid { grid-template-columns: 1fr; }
   .import-domain-row { grid-template-columns: 1fr; }
 }

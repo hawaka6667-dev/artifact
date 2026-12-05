@@ -698,6 +698,12 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 4px; 
 .stat-card .stat-lbl { font-size: 10.5px; color: var(--muted); }
 
 .curve-panel, .panel-card { margin-top: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.stats-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 10px;
+  align-items: start;
+}
 .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .panel-head h3, .panel-card h3 { margin: 0; font-size: 12.5px; }
 .goal-picker { display: flex; align-items: center; gap: 6px; font-size: 11px; }
@@ -915,6 +921,7 @@ textarea, input[type="search"], select {
   .grade-btn { min-width: 0; padding: 6px 2px; }
   .deck-toolbar { grid-template-columns: 1fr; }
   .stats-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats-split-grid { grid-template-columns: 1fr; }
   .ref-grid { grid-template-columns: 1fr; }
   .ref-form-row, .ref-audit-form-row { grid-template-columns: 1fr; }
   .audit-checks-grid, .ref-spec-grid { grid-template-columns: 1fr; }

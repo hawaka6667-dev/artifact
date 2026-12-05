@@ -1051,7 +1051,7 @@ function renderStats() {
       <div>
         <div class="prog-row-head">
           <span>${escapeHtml(label)}</span>
-          <span>${s.mastered + s.learning}/${s.total} (${s.pctDone}% · 牢记 ${s.mastered})</span>
+          <span>${s.mastered + s.learning}/${s.total} (${s.pctDone}% · ${lang === 'en' ? 'Mastered' : '牢记'} ${s.mastered})</span>
         </div>
         <div class="prog-track"><div class="prog-fill" style="width:${s.pctDone}%"></div></div>
       </div>`
@@ -1060,6 +1060,60 @@ function renderStats() {
 
   $('#daily-goal-select').value = String(state.dailyGoal);
   renderRetentionSvg();
+  renderWordAnalytics();
+}
+
+function renderWordAnalytics() {
+  const lang = uiLang();
+  const all = allCardsAllBooks();
+  const diag = computeDiagnostics(all, state);
+
+  $('#ref-diag-cards').innerHTML =
+    lang === 'en'
+      ? `
+    <div class="stat-card"><div class="stat-num">${diag.knowRate === null ? '—' : `${diag.knowRate}%`}</div><div class="stat-lbl">Initial Know Rate</div></div>
+    <div class="stat-card"><div class="stat-num">${diag.activeIntradayCount}</div><div class="stat-lbl">Active Holds Today</div></div>
+    <div class="stat-card"><div class="stat-num">${diag.totalLapses}</div><div class="stat-lbl">Total Lapses</div></div>
+    <div class="stat-card"><div class="stat-num">${diag.hardCards.length}</div><div class="stat-lbl">Hard Bottlenecks</div></div>
+  `
+      : `
+    <div class="stat-card"><div class="stat-num">${diag.knowRate === null ? '—' : `${diag.knowRate}%`}</div><div class="stat-lbl">今日初见认识率</div></div>
+    <div class="stat-card"><div class="stat-num">${diag.activeIntradayCount}</div><div class="stat-lbl">当前待巩固词数</div></div>
+    <div class="stat-card"><div class="stat-num">${diag.totalLapses}</div><div class="stat-lbl">累计遗忘次数</div></div>
+    <div class="stat-card"><div class="stat-num">${diag.hardCards.length}</div><div class="stat-lbl">高频高难词数</div></div>
+  `;
+
+  const advisoryTips = buildWordAdvisory(diag);
+  $('#word-advisory-box').innerHTML = `
+    <strong>${lang === 'en' ? 'Study Advisory' : '学习诊断与策略建议'}</strong>
+    <ul>${advisoryTips.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
+  `;
+
+  const weakWrap = $('#ref-weak-wrap');
+  const practiceBtn = $('#btn-practice-weak');
+  if (practiceBtn) practiceBtn.disabled = diag.hardCards.length === 0;
+
+  if (!diag.hardCards.length) {
+    weakWrap.innerHTML = `<div class="muted" style="margin-top:8px">${lang === 'en' ? 'No high-lapse/fuzzy words yet. Grading Fuzzy/Forgot accumulates hotspots here.' : '暂无高频遗忘/模糊词，背词过程中点击「模糊 / 忘记」会自动沉淀到这里。'}</div>`;
+  } else {
+    weakWrap.innerHTML = `
+      <div class="detail-label" style="margin-top:8px">${lang === 'en' ? 'Hard / Fuzzy Hotspots (Click to inspect)' : '高频易错 / 模糊热点词（点击跳转精学）'}</div>
+      <div class="weak-pills">
+        ${diag.hardCards
+          .map(
+            ({ card, prog }) =>
+              `<button type="button" class="weak-pill" data-card-id="${escapeHtml(card.id)}">
+                <strong>${escapeHtml(card.word)}</strong>
+                <span>${lang === 'en' ? 'L' : '忘'}${prog.lapses} · ${escapeHtml(prog.lastRating === 'forgot' ? (lang === 'en' ? 'Forgot' : '忘') : prog.lastRating === 'fuzzy' ? (lang === 'en' ? 'Fuzzy' : '模') : formatIntervalLabel(prog.intervalDays, lang))}</span>
+              </button>`
+          )
+          .join('')}
+      </div>
+    `;
+    weakWrap.querySelectorAll('.weak-pill').forEach((btn) =>
+      btn.addEventListener('click', () => inspectCardById(btn.dataset.cardId))
+    );
+  }
 }
 
 function renderRetentionSvg() {
@@ -1306,57 +1360,8 @@ function buildAppAuditMarkdown() {
 function renderRefView() {
   const lang = uiLang();
   const all = allCardsAllBooks();
-  const diag = computeDiagnostics(all, state);
 
-  // MODULE 1 (HACK): Word Memory Analytics, Advice & Hard-Word Drill
-  $('#ref-diag-cards').innerHTML =
-    lang === 'en'
-      ? `
-    <div class="stat-card"><div class="stat-num">${diag.knowRate === null ? '—' : `${diag.knowRate}%`}</div><div class="stat-lbl">Initial Know Rate</div></div>
-    <div class="stat-card"><div class="stat-num">${diag.activeIntradayCount}</div><div class="stat-lbl">Active Holds Today</div></div>
-    <div class="stat-card"><div class="stat-num">${diag.totalLapses}</div><div class="stat-lbl">Total Lapses</div></div>
-    <div class="stat-card"><div class="stat-num">${diag.hardCards.length}</div><div class="stat-lbl">Hard Bottlenecks</div></div>
-  `
-      : `
-    <div class="stat-card"><div class="stat-num">${diag.knowRate === null ? '—' : `${diag.knowRate}%`}</div><div class="stat-lbl">今日初见认识率</div></div>
-    <div class="stat-card"><div class="stat-num">${diag.activeIntradayCount}</div><div class="stat-lbl">当前待巩固词数</div></div>
-    <div class="stat-card"><div class="stat-num">${diag.totalLapses}</div><div class="stat-lbl">累计遗忘次数</div></div>
-    <div class="stat-card"><div class="stat-num">${diag.hardCards.length}</div><div class="stat-lbl">高频高难词数</div></div>
-  `;
-
-  const advisoryTips = buildWordAdvisory(diag);
-  $('#word-advisory-box').innerHTML = `
-    <strong>${lang === 'en' ? 'Study Advisory' : '学习诊断与策略建议'}</strong>
-    <ul>${advisoryTips.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
-  `;
-
-  const weakWrap = $('#ref-weak-wrap');
-  const practiceBtn = $('#btn-practice-weak');
-  if (practiceBtn) practiceBtn.disabled = diag.hardCards.length === 0;
-
-  if (!diag.hardCards.length) {
-    weakWrap.innerHTML = `<div class="muted" style="margin-top:8px">${lang === 'en' ? 'No high-lapse/fuzzy words yet. Grading Fuzzy/Forgot accumulates hotspots here.' : '暂无高频遗忘/模糊词，背词过程中点击「模糊 / 忘记」会自动沉淀到这里。'}</div>`;
-  } else {
-    weakWrap.innerHTML = `
-      <div class="detail-label" style="margin-top:8px">${lang === 'en' ? 'Hard / Fuzzy Hotspots (Click to inspect)' : '高频易错 / 模糊热点词（点击跳转精学）'}</div>
-      <div class="weak-pills">
-        ${diag.hardCards
-          .map(
-            ({ card, prog }) =>
-              `<button type="button" class="weak-pill" data-card-id="${escapeHtml(card.id)}">
-                <strong>${escapeHtml(card.word)}</strong>
-                <span>${lang === 'en' ? 'L' : '忘'}${prog.lapses} · ${escapeHtml(prog.lastRating === 'forgot' ? (lang === 'en' ? 'Forgot' : '忘') : prog.lastRating === 'fuzzy' ? (lang === 'en' ? 'Fuzzy' : '模') : formatIntervalLabel(prog.intervalDays, lang))}</span>
-              </button>`
-          )
-          .join('')}
-      </div>
-    `;
-    weakWrap.querySelectorAll('.weak-pill').forEach((btn) =>
-      btn.addEventListener('click', () => inspectCardById(btn.dataset.cardId))
-    );
-  }
-
-  // MODULE 2: Software Self-Audit & Engineering Log
+  // MODULE 1 (Dev View Left): Software Self-Audit & Engineering Log
   const checks = runAppSelfAudit(all);
   $('#app-audit-checks').innerHTML = checks
     .map(

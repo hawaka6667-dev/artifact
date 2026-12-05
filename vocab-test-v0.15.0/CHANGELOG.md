@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.15.0 (2026-12-05)
+- Completely separate **Personal Knowledge Analytics (`统计` tab)** from **Software Self-Audit & Dev Management (`软件审计` / `Dev Audit` tab)**:
+  - **`统计` (`#view-stats`)**: Houses all personal learning metrics, category progress bars, retention curve, and **`单词记忆分析与学习建议 [HACK]`** (initial know rate, holds, lapses, study advisory, weak hotspots, and `抽背易错词`).
+  - **`软件审计` (`#view-ref`)**: Strictly scoped to product development & software engineering quality — automated 4-point runtime checks + software audit/changelog log + **`Ref` Algorithm & Architecture Reference**.
+
 ## v0.14.0 (2026-12-05)
 - Normalize study grouping terminology from `"周目"` (`run`) to **`分类` (`Category`)** across book selectors, Deck Browser filters, Stats curve heading, and Reference docs (preserving internal `localStorage` keys for zero data loss).
 - Add **UI Language Manager (`src/i18n.js`)** inside `⚙ 设置`: instant live switching between **`简体中文`** (`zh`) and **`English`** (`en`) across navigation tabs, categories, Stage 1/2 grade hints, Deck Browser, Stats, and Analytics/Audit cards.

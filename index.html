@@ -4,175 +4,540 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Artifact</title>
-  <style>
-    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
-    body { max-width: 72rem; margin: 0 auto; padding: 3rem 1.5rem; line-height: 1.6; }
-    h1 { margin-bottom: .25rem; }
-    .intro, footer { opacity: .75; }
-    ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
-    li { border: 1px solid; border-radius: .75rem; overflow: hidden; }
-    li a { display: flex; align-items: center; gap: 1rem; padding: 1rem; text-decoration: none; }
-    li a:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
-    li img { display: block; width: 112px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .35rem; flex-shrink: 0; }
-    .card-text { min-width: 0; }
-    li p { margin: .25rem 0 0; }
-    a { color: inherit; }
-    footer { margin-top: 3rem; font-size: .875rem; }
-    @media (max-width: 360px) { li img { width: 80px; } }
-  </style>
+  <link rel="stylesheet" href="./portal.css">
 </head>
 <body>
-  <header>
-    <h1>Artifact</h1>
-    <p class="intro">交互式作品 / Interactive artifacts</p>
+  <header class="portal-header">
+    <div>
+      <h1>Artifact</h1>
+      <p class="intro">交互式作品 / Interactive artifacts · 版本内标各自管理</p>
+    </div>
+    <div class="header-stats">
+      <span class="stat-pill">已评 <strong id="stat-rated-count">0/16</strong></span>
+      <span class="stat-pill">均分 <strong id="stat-avg-score">—</strong></span>
+      <span class="stat-pill store-pill" id="store-mode-badge">Store: localStorage</span>
+    </div>
   </header>
+
+  <section class="toolbar" aria-label="筛选与评分管理">
+    <div class="toolbar-left">
+      <input id="search-input" class="search-input" type="search" placeholder="搜索作品、版本或评语..." aria-label="搜索作品">
+      <div class="chip-group" role="group" aria-label="评分筛选">
+        <button type="button" class="chip is-active" data-filter="all">全部 (16)</button>
+        <button type="button" class="chip" data-filter="rated">已评分</button>
+        <button type="button" class="chip" data-filter="unrated">未评分</button>
+        <button type="button" class="chip" data-filter="top">4.0★+</button>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <select id="sort-select" class="sort-select" aria-label="排序方式">
+        <option value="default">默认顺序</option>
+        <option value="rating-desc">评分从高到低</option>
+        <option value="rating-asc">评分从低到高</option>
+        <option value="recent">最近评价</option>
+        <option value="version-desc">版本号降序</option>
+        <option value="title">名称 A–Z</option>
+      </select>
+      <button type="button" id="btn-export-ratings" class="btn">导出评分</button>
+      <label class="btn file-btn">
+        导入
+        <input id="input-import-ratings" type="file" accept="application/json" hidden>
+      </label>
+    </div>
+  </section>
+
+  <p id="portal-toast" class="toast" role="status" hidden></p>
+
   <main>
-    <ul>
-      <li>
-        <a href="./sky-clocks-v14/">
-          <img src="./sky-clocks-v14/preview.png" alt="" width="1280" height="960">
+    <ul id="artifact-grid" class="artifact-grid">
+      <li class="artifact-card" data-slug="sky-clocks" data-version="v14">
+        <a class="card-main" href="./sky-clocks/">
+          <img src="./sky-clocks/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>四重天文钟</strong>
-            <p>偏心钟、月相轨道钟、24 小时天空钟与伽利略卫星钟。</p>
+            <div class="card-title-row">
+              <strong class="card-title">四重天文钟</strong>
+              <span class="ver-badge">v14</span>
+            </div>
+            <p class="card-desc">偏心钟、月相轨道钟、24 小时天空钟与伽利略卫星钟。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="四重天文钟 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./maze-lab-v1794460546-92df/">
-          <img src="./maze-lab-v1794460546-92df/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="maze-lab" data-version="id 1794460546-92df">
+        <a class="card-main" href="./maze-lab/">
+          <img src="./maze-lab/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>Maze Lab</strong>
-            <p>生成、求解并分析迷宫。</p>
+            <div class="card-title-row">
+              <strong class="card-title">Maze Lab</strong>
+              <span class="ver-badge">id 1794460546-92df</span>
+            </div>
+            <p class="card-desc">生成、求解并分析迷宫。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="Maze Lab 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./star-globe-v1.12.0/">
-          <img src="./star-globe-v1.12.0/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="star-globe" data-version="v1.12.0">
+        <a class="card-main" href="./star-globe/">
+          <img src="./star-globe/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>星图球 Star Globe</strong>
-            <p>三维天球、IAU 星座边界与寓言插画、黄道与白道，支持双语星体搜索。</p>
+            <div class="card-title-row">
+              <strong class="card-title">星图球 Star Globe</strong>
+              <span class="ver-badge">v1.12.0</span>
+            </div>
+            <p class="card-desc">三维天球、IAU 星座边界与寓言插画、黄道与白道，支持双语星体搜索。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="星图球 Star Globe 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./globe-painter-v3/">
-          <img src="./globe-painter-v3/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="globe-painter" data-version="v3">
+        <a class="card-main" href="./globe-painter/">
+          <img src="./globe-painter/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>上色地球仪 Globe Painter</strong>
-            <p>可旋转的透明地球仪，手动给各国上色，支持颜色透明度。</p>
+            <div class="card-title-row">
+              <strong class="card-title">上色地球仪 Globe Painter</strong>
+              <span class="ver-badge">v3</span>
+            </div>
+            <p class="card-desc">可旋转的透明地球仪，手动给各国上色，支持颜色透明度。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="上色地球仪 Globe Painter 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./solar-orbits-v0.18.0/">
-          <img src="./solar-orbits-v0.18.0/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="solar-orbits" data-version="v0.18.0">
+        <a class="card-main" href="./solar-orbits/">
+          <img src="./solar-orbits/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>太阳系轨道 Solar System Orbits</strong>
-            <p>真实比例三维轨道，含卫星、彗星、比邻星系统与图鉴式天体信息库。</p>
+            <div class="card-title-row">
+              <strong class="card-title">太阳系轨道 Solar System Orbits</strong>
+              <span class="ver-badge">v0.18.0</span>
+            </div>
+            <p class="card-desc">真实比例三维轨道，含卫星、彗星、比邻星系统与图鉴式天体信息库。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="太阳系轨道 Solar System Orbits 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./molecule-library-v11/">
-          <img src="./molecule-library-v11/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="molecule-library" data-version="v11">
+        <a class="card-main" href="./molecule-library/">
+          <img src="./molecule-library/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>分子知识库 Molecule Library</strong>
-            <p>三维分子结构查看器与知识库，支持中英双语与球棍模型交互。</p>
+            <div class="card-title-row">
+              <strong class="card-title">分子知识库 Molecule Library</strong>
+              <span class="ver-badge">v11</span>
+            </div>
+            <p class="card-desc">三维分子结构查看器与知识库，支持中英双语与球棍模型交互。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="分子知识库 Molecule Library 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./periodic-table-evolution-v2/">
-          <img src="./periodic-table-evolution-v2/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="periodic-table-evolution" data-version="v2">
+        <a class="card-main" href="./periodic-table-evolution/">
+          <img src="./periodic-table-evolution/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>周期表演化史 Periodic Table Evolution</strong>
-            <p>118 种元素在门捷列夫短式、18 列长式、32 列宽式与 Janet 左阶周期表间切换，含 12 个历史节点与年份滑块。</p>
+            <div class="card-title-row">
+              <strong class="card-title">周期表演化史 Periodic Table Evolution</strong>
+              <span class="ver-badge">v2</span>
+            </div>
+            <p class="card-desc">118 种元素在门捷列夫短式、18 列长式、32 列宽式与 Janet 左阶周期表间切换，含 12 个历史节点与年份滑块。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="周期表演化史 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./microbe-modeling-stack-v5/">
-          <img src="./microbe-modeling-stack-v5/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="microbe-modeling-stack" data-version="v5">
+        <a class="card-main" href="./microbe-modeling-stack/">
+          <img src="./microbe-modeling-stack/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>微生物建模栈 Microbe Modeling Stack</strong>
-            <p>38 个按真实尺寸排成一栈的 3D 模型：病毒、细菌、细胞和昆虫，带比例尺与自评页。</p>
+            <div class="card-title-row">
+              <strong class="card-title">微生物建模栈 Microbe Modeling Stack</strong>
+              <span class="ver-badge">v5</span>
+            </div>
+            <p class="card-desc">38 个按真实尺寸排成一栈的 3D 模型：病毒、细菌、细胞和昆虫，带比例尺与自评页。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="微生物建模栈 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./visible-cap-globe-v4/">
-          <img src="./visible-cap-globe-v4/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="visible-cap-globe" data-version="v4">
+        <a class="card-main" href="./visible-cap-globe/">
+          <img src="./visible-cap-globe/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>可见球冠地球 Visible-Cap Globe</strong>
-            <p>拖动高度，看见地球表面的可见球冠与占比。</p>
+            <div class="card-title-row">
+              <strong class="card-title">可见球冠地球 Visible-Cap Globe</strong>
+              <span class="ver-badge">v4</span>
+            </div>
+            <p class="card-desc">拖动高度，看见地球表面的可见球冠与占比。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="可见球冠地球 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./solar-analemma-v1/">
-          <img src="./solar-analemma-v1/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="solar-analemma" data-version="v1">
+        <a class="card-main" href="./solar-analemma/">
+          <img src="./solar-analemma/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>太阳日行迹模拟 Solar Analemma</strong>
-            <p>椭圆轨道与黄赤交角的“8”字合成，含开普勒轨道与均时差双波拆解。</p>
+            <div class="card-title-row">
+              <strong class="card-title">太阳日行迹模拟 Solar Analemma</strong>
+              <span class="ver-badge">v1</span>
+            </div>
+            <p class="card-desc">椭圆轨道与黄赤交角的“8”字合成，含开普勒轨道与均时差双波拆解。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="太阳日行迹模拟 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./fixed-clock-sky-v1/">
-          <img src="./fixed-clock-sky-v1/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="fixed-clock-sky" data-version="v1">
+        <a class="card-main" href="./fixed-clock-sky/">
+          <img src="./fixed-clock-sky/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>每日同一钟点：星座与月球运动</strong>
-            <p>对比俯视轨道、黄道节气与仰望天球视角（东左西右）的逐日视位移。</p>
+            <div class="card-title-row">
+              <strong class="card-title">每日同一钟点：星座与月球运动</strong>
+              <span class="ver-badge">v1</span>
+            </div>
+            <p class="card-desc">对比俯视轨道、黄道节气与仰望天球视角（东左西右）的逐日视位移。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="每日同一钟点 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./lagrange-points-v3/">
-          <img src="./lagrange-points-v3/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="lagrange-points" data-version="v3">
+        <a class="card-main" href="./lagrange-points/">
+          <img src="./lagrange-points/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>限制性三体问题与拉格朗日点 Lagrange Points</strong>
-            <p>在 L1–L5 投放探测器，对比共转系与惯性系；深色海图风格，内置 7 条有趣的轨道，可缩放平移，也能把自己的实验存进收藏夹重放。</p>
+            <div class="card-title-row">
+              <strong class="card-title">限制性三体问题与拉格朗日点 Lagrange Points</strong>
+              <span class="ver-badge">v3</span>
+            </div>
+            <p class="card-desc">在 L1–L5 投放探测器，对比共转系与惯性系；深色海图风格，内置 7 条有趣的轨道，可缩放平移，也能把自己的实验存进收藏夹重放。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="拉格朗日点 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./retrograde-motion-v1/">
-          <img src="./retrograde-motion-v1/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="retrograde-motion" data-version="v1">
+        <a class="card-main" href="./retrograde-motion/">
+          <img src="./retrograde-motion/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>行星视逆行天体力学模拟器 Apparent Retrograde Motion</strong>
-            <p>黄道北极俯视与地心天球投影联动，演示火星冲日与金星下合时的内道超车逆行回环。</p>
+            <div class="card-title-row">
+              <strong class="card-title">行星视逆行天体力学模拟器 Apparent Retrograde Motion</strong>
+              <span class="ver-badge">v1</span>
+            </div>
+            <p class="card-desc">黄道北极俯视与地心天球投影联动，演示火星冲日与金星下合时的内道超车逆行回环。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="行星视逆行 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./selenographic-globe-v3/">
-          <img src="./selenographic-globe-v3/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="selenographic-globe" data-version="v3">
+        <a class="card-main" href="./selenographic-globe/">
+          <img src="./selenographic-globe/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>月面地理球仪 Selenographic Globe</strong>
-            <p>可旋转的三维月球：经纬网、Riccioli 八分区、月海与环形山地名，满月颜色随月亮高度变化，月食按地球大气折射的阳光计算，附命名与测绘史。</p>
+            <div class="card-title-row">
+              <strong class="card-title">月面地理球仪 Selenographic Globe</strong>
+              <span class="ver-badge">v3</span>
+            </div>
+            <p class="card-desc">可旋转的三维月球：经纬网、Riccioli 八分区、月海与环形山地名，满月颜色随月亮高度变化，月食按地球大气折射的阳光计算，附命名与测绘史。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="月面地理球仪 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./hill-sphere-v1/">
-          <img src="./hill-sphere-v1/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="hill-sphere" data-version="v1">
+        <a class="card-main" href="./hill-sphere/">
+          <img src="./hill-sphere/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>希尔球 Hill Sphere</strong>
-            <p>恒星、行星与卫星的希尔球半径对比 XY 图，附希尔方程试验粒子模拟与 LaTeX 公式，中英切换。</p>
+            <div class="card-title-row">
+              <strong class="card-title">希尔球 Hill Sphere</strong>
+              <span class="ver-badge">v1</span>
+            </div>
+            <p class="card-desc">恒星、行星与卫星的希尔球半径对比 XY 图，附希尔方程试验粒子模拟与 LaTeX 公式，中英切换。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="希尔球 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
-      <li>
-        <a href="./vocab-test-v0.17.2/">
-          <img src="./vocab-test-v0.17.2/preview.png" alt="" width="1280" height="960">
+
+      <li class="artifact-card" data-slug="vocab-test" data-version="v0.17.2">
+        <a class="card-main" href="./vocab-test/">
+          <img src="./vocab-test/preview.png" alt="" width="1280" height="960">
           <div class="card-text">
-            <strong>VocabTest [HACK] v0.17.2 · 全学科领域背词引擎</strong>
-            <p>[HACK] 猜词推理阶段同步「4 / 3 / 2」高低频线索预算与可展开扩展，强化科学地质/文化锚点排序与 57 条噪声清洗，搭配护眼 EN-First 防依赖遮罩。</p>
+            <div class="card-title-row">
+              <strong class="card-title">VocabTest [HACK] · 全学科领域背词引擎</strong>
+              <span class="ver-badge">v0.17.2</span>
+            </div>
+            <p class="card-desc">[HACK] 平衡高低频词线索预算（核心高频 4 条 / 学科常用 3 条 / 专业低频 2 条互补线索 + 折叠扩展 + 57 条噪声清洗），兼顾护眼 EN-First 防依赖遮罩与统计/审计分离。</p>
           </div>
         </a>
+        <div class="card-footer">
+          <div class="rating-bar">
+            <div class="stars-wrap" role="group" aria-label="VocabTest 评分"></div>
+            <span class="rating-score">未评</span>
+            <div class="card-actions">
+              <button type="button" class="step-btn step-dec" title="减 0.5 星">-0.5</button>
+              <button type="button" class="step-btn step-inc" title="加 0.5 星">+0.5</button>
+              <button type="button" class="note-toggle-btn">✎ 备忘</button>
+            </div>
+          </div>
+          <p class="note-preview" hidden></p>
+          <div class="note-editor" hidden>
+            <input type="text" class="note-input" maxlength="140" placeholder="写句简短评语或改进备忘...">
+            <button type="button" class="note-save-btn">保存</button>
+            <button type="button" class="note-cancel-btn">取消</button>
+          </div>
+        </div>
       </li>
     </ul>
+    <p id="empty-state" class="empty-state" hidden>没有匹配的作品。</p>
   </main>
+
+  <footer class="portal-footer">
+    <span>版本信息自动读取各目录内 <code>artifact.json</code>（各作品独立维护）。</span>
+    <span>评分与评语暂存浏览器本地 <code>localStorage</code>，已预留 <code>RatingStore</code> 接口以便后续接入后端。</span>
+  </footer>
+
+  <script src="./portal.js"></script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+{
+  "title": "VocabTest [HACK] · 全学科领域背词引擎",
+  "slug": "vocab-test",
+  "version": "0.17.2",
+  "note": "Stage 1 inference & Stage 2 synced 4/3/2 frequency-tiered cue budget, high-signal corpus cleanup, eye-safe EN-First Spoiler Veil / Clean Fold / T peek, separated Stats & Dev Audit, and bundled Edge neural MP3s. Version is managed internally via src/version.js and CHANGELOG.md."
+}

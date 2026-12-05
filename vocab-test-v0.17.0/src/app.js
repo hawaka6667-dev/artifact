@@ -214,11 +214,111 @@ function cleanDisplaySource(src) {
   return s;
 }
 
+const CORE_HIGH_FREQ_ASTRO = new Set([
+  'Sun', 'Earth', 'Moon', 'Andromeda', 'Orion', 'Ursa Major', 'Scorpius', 'Leo', 'Taurus', 'Cassiopeia',
+  'Cygnus', 'Lyra', 'Aquila', 'Sirius', 'Polaris', 'Vega', 'Betelgeuse', 'nebula', 'galaxy', 'supernova',
+  'black hole', 'pulsar', 'quasar', 'orbit', 'eclipse', 'equinox', 'solstice', 'parallax', 'light-year',
+  'comet', 'asteroid', 'meteor', 'aurora', 'constellation', 'zodiac', 'planet', 'dwarf planet', 'nova',
+  'red giant', 'white dwarf', 'neutron star', 'planetary nebula', 'solar flare', 'celestial sphere',
+  'supernova remnant', 'satellite',
+]);
+
+const DOMAIN_LUNAR_FEATURES = new Set([
+  'Mare Tranquillitatis', 'Mare Imbrium', 'Mare Serenitatis', 'Oceanus Procellarum', 'Mare Crisium',
+  'Tycho', 'Copernicus', 'Kepler', 'Aristarchus', 'Plato', 'Clavius', 'Montes Apenninus',
+]);
+
+function getWordFrequencyProfile(card, lex = getLex(card)) {
+  const star = Number(lex?.star || 0);
+  const exams = Array.isArray(lex?.exams) ? lex.exams : [];
+  const hasGeneralExam = exams.some((t) => /CET4|CET6|考研|TOEFL|IELTS|GRE|高中|GMAT|SAT|TEM/i.test(String(t)));
+  const mag = parseFloat(card?.mag);
+  const isBrightStar = card?.kind === 'star' && !Number.isNaN(mag) && mag <= 1.5;
+
+  if (star >= 2 || hasGeneralExam || card?.kind === 'lunar-term' || CORE_HIGH_FREQ_ASTRO.has(card?.word)) {
+    return { tier: 'high', badgeClass: 'freq-high', i18nKey: 'freqHigh', budget: 3 };
+  }
+  if (
+    star === 1 ||
+    card?.kind === 'constellation' ||
+    isBrightStar ||
+    DOMAIN_LUNAR_FEATURES.has(card?.word) ||
+    card?.kind === 'claude-verb'
+  ) {
+    return { tier: 'domain', badgeClass: 'freq-domain', i18nKey: 'freqDomain', budget: 2 };
+  }
+  return { tier: 'niche', badgeClass: 'freq-niche', i18nKey: 'freqNiche', budget: 1 };
+}
+
+function scoreExampleCue(ex, card) {
+  const en = String(ex?.en || '').trim();
+  const src = String(ex?.source || '').trim();
+  let score = 0;
+
+  if (/Selenography|IAU|Etymology|Apollo|NASA \/ LRO/i.test(src)) score += 45;
+  else if (/Bayer|Icarus|Science|Nature|ApJ|MNRAS|A&A|JGR/i.test(src)) score += 30;
+  else if (/Collins|Astronomy SE|NASA/i.test(src)) score += 18;
+  else if (/Wikipedia|Youdao|Bing|Cambridge|OpenAlex/i.test(src)) score += 10;
+
+  // Boost genuinely rich scientific, geological, historical, or etymological clues
+  if (/billion years|million years|basalt|ejecta|magma|albedo|regolith|stratigraph|spectral|luminosity|parsec|light-year|supernova|fusion|orbital|binary|crater|rim|basin/i.test(en)) {
+    score += 24;
+  }
+  if (/Ptolemy|Riccioli|Greek|Latin|Arabic|myth|named after|naming|Apollo|Chang'e|Surveyor|Nectarian|Imbrian|origin|etymology|early astronomers|ancient astronomers/i.test(en)) {
+    score += 22;
+  }
+  if (en.length >= 45 && en.length <= 165) score += 14;
+  else if (en.length > 210 || en.length < 30) score -= 12;
+
+  // Demote dry academic boilerplate or generic weak locators when real anchors exist
+  if (/^\(\d+\)|^(We |Our |Here we|This study|In this paper|So far,|It is located in )|in this image taken by|unacceptable in Algol|Numbers are unacceptable/i.test(en)) {
+    score -= 35;
+  }
+  if (/^(In the Bayer catalog|Tonight astronomers|Astronomers catalog)/i.test(en)) {
+    score -= 10;
+  }
+  if (card?.kind === 'star' && en.toLowerCase().includes((card.bayerShort || '').toLowerCase())) {
+    score += 6;
+  }
+  return score;
+}
+
 function getAllExamples(card) {
   const lex = getLex(card);
   const realExamples = Array.isArray(lex.examples) ? lex.examples : [];
   if (realExamples.length >= 2) return realExamples;
   return [...realExamples, ...buildContextFallbackExamples(card)];
+}
+
+function getCuratedExamples(card) {
+  const lex = getLex(card);
+  const freq = getWordFrequencyProfile(card, lex);
+  const raw = getAllExamples(card);
+  const scored = raw
+    .map((ex, idx) => ({ ex, idx, s: scoreExampleCue(ex, card) }))
+    .sort((a, b) => b.s - a.s || a.idx - b.idx);
+
+  const deduped = [];
+  const seenKeys = new Set();
+  for (const item of scored) {
+    const sig = String(item.ex.en || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .trim()
+      .split(/\s+/)
+      .slice(0, 7)
+      .join(' ');
+    if (sig && seenKeys.has(sig)) continue;
+    if (sig) seenKeys.add(sig);
+    deduped.push(item.ex);
+  }
+
+  return {
+    freq,
+    all: deduped,
+    primary: deduped.slice(0, freq.budget),
+    overflow: deduped.slice(freq.budget, freq.budget + 4),
+  };
 }
 
 function switchView(viewName) {
@@ -456,20 +556,23 @@ function renderStage2Full(card) {
   `;
   $('#core-meaning').querySelector('[data-toggle-card-zh]')?.addEventListener('click', toggleCardZhPeek);
 
-  // 2. Full Bilingual Examples in Single Reading Column (source badge on EN line only when showExSource is enabled)
-  const examples = getAllExamples(card);
+  // 2. Frequency-Budgeted High-Signal Cues + Collapsible Supplementary Examples
+  const { freq, all: curatedAll, primary: primaryExs, overflow: overflowExs } = getCuratedExamples(card);
   const exWrap = $('#stage2-examples-wrap');
+  const shownCount = primaryExs.length;
+  const totalCount = curatedAll.length;
+  const headText = tr(lang, 'exHeadStage2', { shown: shownCount, total: totalCount });
+
   exWrap.innerHTML = `
     <div class="section-heading">
-      <span>双语例句 (${examples.length})</span>
+      <span>${escapeHtml(headText)}</span>
       <span class="ex-head-tools">
-        <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="朗读第一条例句 (S)">🔊 读例句 <kbd>S</kbd></button>
+        <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="${lang === 'en' ? 'Play top cue (S)' : '朗读第 1 条线索 (S)'}">${escapeHtml(tr(lang, 'speakEx1'))} <kbd>S</kbd></button>
       </span>
     </div>
   `;
-  const exList = document.createElement('div');
-  exList.className = 'examples-list';
-  examples.forEach((ex, idx) => {
+
+  const makeExampleCard = (ex, idx) => {
     const item = document.createElement('div');
     item.className = 'example-card';
     item.dataset.exIdx = String(idx);
@@ -478,14 +581,40 @@ function renderStage2Full(card) {
     item.innerHTML = `
       <div class="example-top">
         <div class="example-en">${escapeHtml(ex.en)}${inlineSrc}</div>
-        <button type="button" class="sent-speak-btn" title="英音朗读例句">🔊</button>
+        <button type="button" class="sent-speak-btn" title="${lang === 'en' ? 'Play UK audio' : '英音朗读例句'}">🔊</button>
       </div>
       ${ex.zh ? `<div class="example-zh zh-maskable">${highlightChinese(ex.zh, card, lex)}</div>` : ''}
     `;
     item.querySelector('.sent-speak-btn').addEventListener('click', () => playExampleRow(item, ex.en, ex.source));
-    exList.appendChild(item);
-  });
+    return item;
+  };
+
+  const exList = document.createElement('div');
+  exList.className = 'examples-list';
+  primaryExs.forEach((ex, idx) => exList.appendChild(makeExampleCard(ex, idx)));
   exWrap.appendChild(exList);
+
+  if (overflowExs.length > 0) {
+    const extraWrap = document.createElement('div');
+    extraWrap.className = 'ex-overflow-list hidden';
+    overflowExs.forEach((ex, idx) => extraWrap.appendChild(makeExampleCard(ex, shownCount + idx)));
+
+    const toggleMoreBtn = document.createElement('button');
+    toggleMoreBtn.type = 'button';
+    toggleMoreBtn.className = 'ex-overflow-toggle';
+    const expandLabel = tr(lang, 'exExpandMore', { n: overflowExs.length });
+    const collapseLabel = tr(lang, 'exCollapseMore');
+    toggleMoreBtn.textContent = expandLabel;
+    toggleMoreBtn.addEventListener('click', () => {
+      const opening = extraWrap.classList.contains('hidden');
+      extraWrap.classList.toggle('hidden', !opening);
+      toggleMoreBtn.textContent = opening ? collapseLabel : expandLabel;
+    });
+
+    exWrap.appendChild(toggleMoreBtn);
+    exWrap.appendChild(extraWrap);
+  }
+
   bindExampleHeadTools(exWrap);
 
   // 3. Compact Full-Width Bottom Meta (wfs, Etymology, Word Family, Phrases) — external dicts stay cleanly in topbar popover
@@ -604,6 +733,13 @@ function renderCurrentCard() {
     : tr(lang, 'statusMem', { pct: memPct });
   $('#card-mem-fill').style.width = `${memPct}%`;
 
+  const freq = getWordFrequencyProfile(card, lex);
+  const freqPill = $('#card-freq-badge');
+  if (freqPill) {
+    freqPill.textContent = tr(lang, freq.i18nKey);
+    freqPill.className = `freq-pill ${freq.badgeClass}`;
+  }
+
   const consPill = $('#card-consolidate-pill');
   if (consPill) {
     if (intradayEntry) {
@@ -656,14 +792,15 @@ function renderCurrentCard() {
 
   const exBox = $('#stage1-example-box');
   if (stage === 'recall') {
-    const examples = getAllExamples(card);
+    const { freq: s1Freq, primary: s1Pool } = getCuratedExamples(card);
+    const examples = s1Pool.slice(0, s1Freq.tier === 'high' ? 2 : 1);
     const wordRegex = buildTargetRegex(card.word);
 
     exBox.innerHTML = `
       <div class="stage1-ex-head">
-        <span>语境回想 (${examples.length} 条 · 确认后揭示释义与对照)</span>
+        <span>${escapeHtml(tr(uiLang(), 'exHeadStage1', { shown: examples.length }))}</span>
         <span class="ex-head-tools">
-          <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="朗读第一条例句 (S)">🔊 读例句 <kbd>S</kbd></button>
+          <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="朗读第一条例句 (S)">${escapeHtml(tr(uiLang(), 'speakEx1'))} <kbd>S</kbd></button>
         </span>
       </div>
       <div class="stage1-ex-grid"></div>
@@ -746,18 +883,19 @@ function playExampleRow(rowEl, text, source = '') {
 
 function playFirstExample() {
   if (!currentCard) return;
-  const examples = getAllExamples(currentCard);
-  if (!examples.length) return;
+  const { primary } = getCuratedExamples(currentCard);
+  const first = primary[0] || getAllExamples(currentCard)[0];
+  if (!first) return;
   const reverseHidden =
     currentCard.kind === 'star' &&
     activeBook === 'astro' &&
     activeRun === '2' &&
     starDirection === 'bayer-to-star' &&
     stage === 'recall';
-  const raw = examples[0].en || '';
+  const raw = first.en || '';
   const text = reverseHidden ? raw.replace(buildTargetRegex(currentCard.word), 'blank') : raw;
   const selector = stage === 'detail' ? '#stage2-examples-wrap [data-ex-idx="0"]' : '#stage1-example-box [data-ex-idx="0"]';
-  playExampleRow($(selector), text, examples[0].source);
+  playExampleRow($(selector), text, first.source);
 }
 
 function syncCardZhPeek() {
@@ -1019,6 +1157,7 @@ function renderDeckList() {
 
     const catNames = tr(uiLang(), 'catShort');
     const runBadge = card.run === 1 ? catNames[0] : card.run === 2 ? catNames[1] : catNames[2];
+    const freq = getWordFrequencyProfile(card, lex);
     const stLabel =
       prog.status === 'new'
         ? tr(uiLang(), 'deckNew')
@@ -1030,6 +1169,7 @@ function renderDeckList() {
         <div class="deck-row-title">
           <strong>${escapeHtml(card.word)}</strong>
           <span class="ipa-text">${escapeHtml(ipaStr)}</span>
+          <span class="freq-pill ${freq.badgeClass}">${escapeHtml(tr(uiLang(), freq.i18nKey))}</span>
           <span class="badge">${escapeHtml(runBadge)}</span>
           <span class="badge badge-muted">${escapeHtml(stLabel)}</span>
         </div>
@@ -1497,6 +1637,7 @@ function renderRefView() {
       <h4>3. 多学科语料与界面体系 (v${escapeHtml(APP_VERSION)})</h4>
       <ul class="ref-ul">
         <li><strong>三词库 372 词 + 快速范畴导入</strong>：天文星辰 <code>257</code> + 月球地形 <code>80</code> + Claude 补充词 <code>35</code>；「导入」按学科接入 <code>NASA</code>、<code>PubChem</code>、<code>PubMed</code>、<code>StackExchange</code>、<code>OpenAlex</code>、<code>FreeDict</code> 与 <code>Wikipedia</code>。</li>
+        <li><strong>高低频分级与线索预算 (v${escapeHtml(APP_VERSION)})</strong>：自动标定 <code>核心高频 (3条) / 学科常用 (2条) / 专业低频 (1条主锚)</code> 并按科学/文化含金量排序过滤，杜绝少见词铺满平庸例句或机翻噪音（次要例句默认折叠）。</li>
         <li><strong>人体工学防依赖与双语管理</strong>：<code>⚙ 设置</code> 支持「简体中文 / English」切换，并采用 <strong>EN-First 排序 + 零模糊哑光遮罩 / 纯英折叠 / 单键 <kbd>T</kbd> 窥视</strong>（消除暗色多行糊斑视疲劳）。</li>
       </ul>
     </div>

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.17.0 (2026-12-05)
+- **Frequency-Tiered Information Budget & High-Signal Corpus Curation**:
+  - **Explicit Frequency Hierarchy**: Every word now surfaces a semantic tier badge (`★ 核心高频 · Core Freq` -> **3 cues**, `◆ 学科常用 · Domain` -> **2 cues**, `◇ 专业低频 · Niche` -> **1 primary anchor cue**) across both the Study card hero and Deck Browser so rare specialized names never bloat with walls of repetitive text.
+  - **High-Signal Cue Ranker & Collapsible Overflow**: Automatically scores scientific mechanism, geological epoch, cultural/etymological origin, and authoritative sources (`Selenography`, `Apollo`, `IAU`, `Etymology`, `Icarus`) ahead of bland filler, tucking extra sentences inside a 1-line collapsed `展开其余 N 条补充线索` toggle.
+  - **Surgical Corpus Cleanup**: Removed 57 corrupted/mistranslated/homograph sentences (`Mare Nectaris` `"TB anomalies/结核病"` & `"蜜月海"`, `Tycho` OCR `"Suin/农历夜晚"`, `regolith` truncated `"Neil A."`, `Peacock`/`Algol`/`Alcor`/`Alphard` non-astro homographs, `Lupus`/`Norma` `"天狼星"` mistranslations, `Gienah` broken fragments).
+
 ## v0.16.0 (2026-12-05)
 - Ergonomic **Eye-Safe Anti-ZH Overhaul** eliminating multi-line dark-mode `filter: blur()` glare/accommodation strain:
   - **EN-First Meaning Hierarchy**: When anti-dependency mode is enabled (`level > 0`), bilingual senses automatically invert visual priority so sharp English definitions lead on top/left while masked Chinese shifts quietly secondary.

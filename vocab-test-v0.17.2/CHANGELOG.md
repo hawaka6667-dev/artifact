@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.17.2 (2026-12-05)
+- **Stage 1 Context Inference Budget Sync (`4 / 3 / 2`)**: Synced Stage 1 blind-recall cue count directly to the Stage 2 frequency budget (`4` for Core High-Freq, `3` for Domain, `2` for Niche) plus an expandable extra-inference toggle so learners always have sufficient multi-angle context during word guessing.
+- Boosted structural selenographic markers (`concentric`, `scarp`, `multiring`) ahead of generic photo captions (`Nearer the horizon...`).
+
 ## v0.17.1 (2026-12-05)
 - Rebalance Stage 2 frequency cue budgets to **`4 / 3 / 2`** (`★ 核心高频` 4 cues, `◆ 学科常用` 3 cues, `◇ 专业低频` 2 complementary scientific/cultural cues) so specialized low-frequency entries still provide multi-angle context without overflowing.
 

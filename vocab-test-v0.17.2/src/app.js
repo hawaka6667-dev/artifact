@@ -261,7 +261,7 @@ function scoreExampleCue(ex, card) {
   else if (/Wikipedia|Youdao|Bing|Cambridge|OpenAlex/i.test(src)) score += 10;
 
   // Boost genuinely rich scientific, geological, historical, or etymological clues
-  if (/billion years|million years|basalt|ejecta|magma|albedo|regolith|stratigraph|spectral|luminosity|parsec|light-year|supernova|fusion|orbital|binary|crater|rim|basin/i.test(en)) {
+  if (/billion years|million years|basalt|ejecta|magma|albedo|regolith|stratigraph|spectral|luminosity|parsec|light-year|supernova|fusion|orbital|binary|crater|rim|basin|concentric|scarp|terraced|multiring|pyroclastic|tectonic/i.test(en)) {
     score += 24;
   }
   if (/Ptolemy|Riccioli|Greek|Latin|Arabic|myth|named after|naming|Apollo|Chang'e|Surveyor|Nectarian|Imbrian|origin|etymology|early astronomers|ancient astronomers/i.test(en)) {
@@ -270,8 +270,8 @@ function scoreExampleCue(ex, card) {
   if (en.length >= 45 && en.length <= 165) score += 14;
   else if (en.length > 210 || en.length < 30) score -= 12;
 
-  // Demote dry academic boilerplate or generic weak locators when real anchors exist
-  if (/^\(\d+\)|^(We |Our |Here we|This study|In this paper|So far,|It is located in )|in this image taken by|unacceptable in Algol|Numbers are unacceptable/i.test(en)) {
+  // Demote dry academic boilerplate or generic weak photo/locator captions when real anchors exist
+  if (/^\(\d+\)|^(We |Our |Here we|This study|In this paper|So far,|It is located in |Nearer the horizon|View of )|in this image taken by|unacceptable in Algol|Numbers are unacceptable/i.test(en)) {
     score -= 35;
   }
   if (/^(In the Bayer catalog|Tonight astronomers|Astronomers catalog)/i.test(en)) {
@@ -509,6 +509,28 @@ function buildUnifiedMeaningRows(card, lex) {
   return rows;
 }
 
+function attachOverflowCues(container, overflowExs, baseCount, renderRowFn, lang) {
+  if (!overflowExs.length) return;
+  const extraWrap = document.createElement('div');
+  extraWrap.className = 'ex-overflow-list hidden';
+  overflowExs.forEach((ex, idx) => extraWrap.appendChild(renderRowFn(ex, baseCount + idx)));
+
+  const toggleMoreBtn = document.createElement('button');
+  toggleMoreBtn.type = 'button';
+  toggleMoreBtn.className = 'ex-overflow-toggle';
+  const expandLabel = tr(lang, 'exExpandMore', { n: overflowExs.length });
+  const collapseLabel = tr(lang, 'exCollapseMore');
+  toggleMoreBtn.textContent = expandLabel;
+  toggleMoreBtn.addEventListener('click', () => {
+    const opening = extraWrap.classList.contains('hidden');
+    extraWrap.classList.toggle('hidden', !opening);
+    toggleMoreBtn.textContent = opening ? collapseLabel : expandLabel;
+  });
+
+  container.appendChild(toggleMoreBtn);
+  container.appendChild(extraWrap);
+}
+
 function renderStage2Full(card) {
   const lex = getLex(card);
 
@@ -594,26 +616,7 @@ function renderStage2Full(card) {
   primaryExs.forEach((ex, idx) => exList.appendChild(makeExampleCard(ex, idx)));
   exWrap.appendChild(exList);
 
-  if (overflowExs.length > 0) {
-    const extraWrap = document.createElement('div');
-    extraWrap.className = 'ex-overflow-list hidden';
-    overflowExs.forEach((ex, idx) => extraWrap.appendChild(makeExampleCard(ex, shownCount + idx)));
-
-    const toggleMoreBtn = document.createElement('button');
-    toggleMoreBtn.type = 'button';
-    toggleMoreBtn.className = 'ex-overflow-toggle';
-    const expandLabel = tr(lang, 'exExpandMore', { n: overflowExs.length });
-    const collapseLabel = tr(lang, 'exCollapseMore');
-    toggleMoreBtn.textContent = expandLabel;
-    toggleMoreBtn.addEventListener('click', () => {
-      const opening = extraWrap.classList.contains('hidden');
-      extraWrap.classList.toggle('hidden', !opening);
-      toggleMoreBtn.textContent = opening ? collapseLabel : expandLabel;
-    });
-
-    exWrap.appendChild(toggleMoreBtn);
-    exWrap.appendChild(extraWrap);
-  }
+  attachOverflowCues(exWrap, overflowExs, shownCount, makeExampleCard, lang);
 
   bindExampleHeadTools(exWrap);
 
@@ -792,22 +795,21 @@ function renderCurrentCard() {
 
   const exBox = $('#stage1-example-box');
   if (stage === 'recall') {
-    const { freq: s1Freq, primary: s1Pool } = getCuratedExamples(card);
-    const examples = s1Pool.slice(0, s1Freq.tier === 'high' ? 2 : 1);
+    const { all: s1All, primary: examples, overflow: s1Overflow } = getCuratedExamples(card);
     const wordRegex = buildTargetRegex(card.word);
 
     exBox.innerHTML = `
       <div class="stage1-ex-head">
-        <span>${escapeHtml(tr(uiLang(), 'exHeadStage1', { shown: examples.length }))}</span>
+        <span>${escapeHtml(tr(lang, 'exHeadStage1', { shown: examples.length, total: s1All.length }))}</span>
         <span class="ex-head-tools">
-          <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="朗读第一条例句 (S)">${escapeHtml(tr(uiLang(), 'speakEx1'))} <kbd>S</kbd></button>
+          <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="${lang === 'en' ? 'Play top cue (S)' : '朗读第 1 条线索 (S)'}">${escapeHtml(tr(lang, 'speakEx1'))} <kbd>S</kbd></button>
         </span>
       </div>
       <div class="stage1-ex-grid"></div>
     `;
     const grid = exBox.querySelector('.stage1-ex-grid');
 
-    examples.forEach((ex, idx) => {
+    const makeStage1Row = (ex, idx) => {
       const rawSentence = ex.en || '';
       const displayHtml = reverseStarMode
         ? escapeHtml(rawSentence).replace(wordRegex, '<mark>______</mark>')
@@ -820,11 +822,14 @@ function renderCurrentCard() {
       row.dataset.exIdx = String(idx);
       row.innerHTML = `
         <div class="stage1-ex-body">${displayHtml}${srcLabel ? `<span class="stage1-src-inline">${escapeHtml(srcLabel)}</span>` : ''}</div>
-        <button type="button" class="sent-speak-btn" title="英音朗读例句">🔊</button>
+        <button type="button" class="sent-speak-btn" title="${lang === 'en' ? 'Play UK audio' : '英音朗读例句'}">🔊</button>
       `;
       row.querySelector('.sent-speak-btn').addEventListener('click', () => playExampleRow(row, speakable, ex.source));
-      grid.appendChild(row);
-    });
+      return row;
+    };
+
+    examples.forEach((ex, idx) => grid.appendChild(makeStage1Row(ex, idx)));
+    attachOverflowCues(exBox, s1Overflow, examples.length, makeStage1Row, lang);
     bindExampleHeadTools(exBox);
     exBox.classList.remove('hidden');
   } else {

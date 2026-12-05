@@ -94,8 +94,10 @@ button:focus-visible,input:focus-visible,canvas:focus-visible,svg:focus-visible{
 .btn{font:500 12px/1 var(--mono);padding:9px 10px;border:1px solid var(--rule);background:transparent;color:var(--fg);cursor:pointer}
 .btn:hover{border-color:var(--fg)}
 .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-.topoleg{margin:2px 0 8px 26px}
-.topoleg .bar{height:10px;border:1px solid var(--rule);background:linear-gradient(90deg,#6a4bc4 0%,#4a63d6 18%,#3f8fd0 32%,#3fb7b0 46%,#58c07a 58%,#b5c84a 70%,#e8a63c 84%,#d9472f 100%)}
+.sel{display:flex;flex-direction:column;gap:4px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--muted);margin:6px 0 4px}
+.sel select{font:400 13px/1.2 var(--sans);letter-spacing:0;padding:7px 8px;border:1px solid var(--rule);background:var(--bg);color:var(--fg)}
+.topoleg{margin:2px 0 8px 0}
+.topoleg .bar{height:10px;border:1px solid var(--rule)}
 .topoleg .ends{display:flex;justify-content:space-between;font:400 11px/1.6 var(--mono);color:var(--muted)}
 .topoleg p{margin:4px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
 .chk{display:flex;gap:9px;align-items:center;font-size:13px;cursor:pointer;min-height:26px}
@@ -229,8 +231,8 @@ section{display:flex;flex-direction:column;gap:16px}
         <label class="chk"><input type="checkbox" id="lCrater" checked><span data-i18n="lCrater">环形山与盆地</span></label>
         <label class="chk"><input type="checkbox" id="lMtn" checked><span data-i18n="lMtn">山脉</span></label>
         <label class="chk"><input type="checkbox" id="lLand" checked><span data-i18n="lLand">着陆点</span></label>
-        <label class="chk"><input type="checkbox" id="lTopo"><span data-i18n="lTopo">地形高程（配色）</span></label>
-        <div class="topoleg" id="topoLeg" hidden><div class="bar"></div><div class="ends"><span data-i18n="topoLo">低</span><span data-i18n="topoHi">高</span></div><p data-i18n="topoNote"></p></div>
+        <label class="sel"><span data-i18n="dataL">数据图层</span><select id="dataSel"></select></label>
+        <div class="topoleg" id="topoLeg" hidden><div class="bar" id="topoBar"></div><div class="ends"><span id="topoLo"></span><span id="topoHi"></span></div><p id="topoNote"></p></div>
         <label class="chk"><input type="checkbox" id="lRelief" checked><span data-i18n="lRelief">起伏明暗（由图像推算）</span></label>
       </div>
       <div class="grp">
@@ -384,7 +386,7 @@ zh:{
  hint:'拖动旋转 · 滚轮缩放 · 方向键微调',
  viewH:'视角',vEarth:'地球视角',vNear:'正面',vFar:'背面',vN:'北极',vS:'南极',
  phaseH:'月相',ageLabel:'月龄',play:'播放',pause:'暂停',lFull:'全亮（忽略月相）',
- layersH:'图层',lGrid:'经纬网（30°）',lOct:'Riccioli 八分区',lMare:'月海',lCrater:'环形山与盆地',lMtn:'山脉',lLand:'着陆点',lRelief:'起伏明暗（由图像推算）',lTopo:'地形高程（配色）',topoLo:'低',topoHi:'高',topoNote:'配色图：紫蓝为低、绿为中、橙红为高，只表示相对高低。最低处是背面的南极—艾特肯盆地，最高处在它的东北方。图较粗糙，叠在贴图的明暗上，所以环形山轮廓仍然可见。',altH:'观测者的大气',altL:'月亮高度',altSweep:'月亮升起（地平线 → 中天）',altFit:'匹配我的截图',altRd:'高度 {a}° · 大气质量 {b} · 相对中天，蓝光多损失 {c} 星等，整体变暗 {d} 星等（中天时视为白色）',
+ layersH:'图层',lGrid:'经纬网（30°）',lOct:'Riccioli 八分区',lMare:'月海',lCrater:'环形山与盆地',lMtn:'山脉',lLand:'着陆点',lRelief:'起伏明暗（由图像推算）',dataL:'数据图层',dNone:'无（只看贴图）',dTopo:'地形高程（LOLA）',dFree:'自由空间重力异常（GRAIL）',dBoug:'布格重力异常（GRAIL）',dCrust:'地壳厚度',dLo:{topo:'低',free:'负异常',bouguer:'低',crust:'薄'},dHi:{topo:'高',free:'正异常',bouguer:'高',crust:'厚'},dNote:{topo:'LOLA 激光测高的地形图，已带明暗：紫蓝为低、绿为中、红为高。最低处是背面的南极—艾特肯盆地，最高处在它的东北方。',free:'GRAIL 自由空间重力异常：红为正异常（该处的质量比预期多），蓝为负异常。近侧大型盆地中心出现红色“靶心”，那是质量瘤（mascon）；环形山和盆地外圈多为蓝色。',bouguer:'GRAIL 布格重力异常：扣除了地形本身的引力，剩下的是地下密度和地壳厚度的变化。盆地中心偏红到白（地壳薄、物质更密），背面高地偏蓝（地壳厚）。',crust:'地壳厚度：蓝为薄、绿到黄为中等、红到白为厚。近侧的大盆地（雨海、澄海、危海等）地壳最薄，背面高地最厚。'},dSrc:'数据图层的图像由用户提供，文件名对应 LOLA 的 LDEM_16 与 GRAIL 的 GRGM1200A 重力模型，色标没有标注数值，所以只表示相对高低。',altH:'观测者的大气',altL:'月亮高度',altSweep:'月亮升起（地平线 → 中天）',altFit:'匹配我的截图',altRd:'高度 {a}° · 大气质量 {b} · 相对中天，蓝光多损失 {c} 星等，整体变暗 {d} 星等（中天时视为白色）',
  eclA:'人眼适应暗处',dm:'平均比满月暗 {a} 星等',
  eclH:'月食',eclOn:'开启月食模拟',eclT:'进程（半影初亏 → 复圆）',eclB:'影轴偏移（月球半径）',eclL:'地球大气（Danjon L）',
  eclHint:'开启后月相固定为满月。月球从天球东侧（画面左侧）进入地球的阴影。本影里的光是穿过地球大气、被折射到阴影里的阳光：红光穿得深，蓝光和被臭氧吸收后的光集中在边缘，所以边缘偏青、里面偏红。L 越大，大气越洁净、云越少。人眼会适应暗处，所以全食时月面看起来比实际亮度亮得多；调到 0 就是不适应，偏食时本影几乎是黑的。',
@@ -445,7 +447,7 @@ en:{
  hint:'Drag to rotate · scroll to zoom · arrow keys nudge',
  viewH:'View',vEarth:'Earth view',vNear:'Near side',vFar:'Far side',vN:'North pole',vS:'South pole',
  phaseH:'Phase',ageLabel:'Lunar age',play:'Play',pause:'Pause',lFull:'Full illumination',
- layersH:'Layers',lGrid:'Graticule (30°)',lOct:'Riccioli octants',lMare:'Maria',lCrater:'Craters & basins',lMtn:'Mountains',lLand:'Landing sites',lRelief:'Relief shading (image-derived)',lTopo:'Elevation colours',topoLo:'low',topoHi:'high',topoNote:'Colour map: purple-blue is low, green middle, orange-red high; relative heights only. The lowest ground is the far-side South Pole–Aitken basin and the highest lies north-east of it. The map is coarse and is multiplied with the albedo shading, so crater outlines stay visible.',altH:'Observer’s atmosphere',altL:'Moon altitude',altSweep:'Moon rises (horizon → zenith)',altFit:'Match my screenshot',altRd:'Altitude {a}° · airmass {b} · vs. zenith: blue loses {c} mag extra, overall {d} mag fainter (zenith Moon taken as white)',
+ layersH:'Layers',lGrid:'Graticule (30°)',lOct:'Riccioli octants',lMare:'Maria',lCrater:'Craters & basins',lMtn:'Mountains',lLand:'Landing sites',lRelief:'Relief shading (image-derived)',dataL:'Data layer',dNone:'None (texture only)',dTopo:'Topography (LOLA)',dFree:'Free-air gravity (GRAIL)',dBoug:'Bouguer gravity (GRAIL)',dCrust:'Crustal thickness',dLo:{topo:'low',free:'negative',bouguer:'low',crust:'thin'},dHi:{topo:'high',free:'positive',bouguer:'high',crust:'thick'},dNote:{topo:'LOLA laser-altimetry topography, hill-shaded: purple-blue is low, green middle, red high. The lowest ground is the far-side South Pole–Aitken basin and the highest lies north-east of it.',free:'GRAIL free-air gravity anomaly: red is positive (more mass than expected), blue negative. The big near-side basins show red bull’s-eyes, which are mascons; crater and basin rims are mostly blue.',bouguer:'GRAIL Bouguer anomaly: the pull of the terrain itself is removed, leaving changes in subsurface density and crustal thickness. Basin centres are red to white (thin, dense crust); far-side highlands are blue (thick crust).',crust:'Crustal thickness: blue is thin, green to yellow middling, red to white thick. The big near-side basins (Imbrium, Serenitatis, Crisium and others) have the thinnest crust, the far-side highlands the thickest.'},dSrc:'The data-layer images were supplied by the user; their filenames match LOLA’s LDEM_16 and the GRAIL GRGM1200A gravity model. The colour scales carry no numbers, so only relative values are shown.',altH:'Observer’s atmosphere',altL:'Moon altitude',altSweep:'Moon rises (horizon → zenith)',altFit:'Match my screenshot',altRd:'Altitude {a}° · airmass {b} · vs. zenith: blue loses {c} mag extra, overall {d} mag fainter (zenith Moon taken as white)',
  eclA:'Eye adaptation to the dark',dm:'Fainter than a normal full moon by {a} mag on average',
  eclH:'Lunar eclipse',eclOn:'Eclipse mode',eclT:'Progress (first to last penumbral contact)',eclB:'Shadow offset (Moon radii)',eclL:'Earth’s atmosphere (Danjon L)',
  eclHint:'Phase is fixed at full moon. The Moon enters Earth’s shadow from its celestial-east limb (the left side of the disc). The light inside the umbra is sunlight bent through Earth’s atmosphere: red penetrates deepest, while the edge gets bluer light that the ozone layer has filtered, so the rim is turquoise and the inside is red. A higher L means a cleaner, less cloudy atmosphere. Your eyes adapt to the dark, so a total eclipse looks far brighter than its true brightness; set adaptation to 0 and the umbra is almost black in a partial eclipse.',
@@ -636,7 +638,7 @@ var lang='zh';
 try{var sv=localStorage.getItem('selenoLang'); if(sv==='en'||sv==='zh')lang=sv; else if(!/^zh/i.test(navigator.language||'zh'))lang='en';}catch(e){}
 var view={lat:0,lon:0,dist:4.8};
 var age=11, playing=false, lock=true, anim=null, sel=null;
-var layers={};
+var layers={},dataKey='none',dataLoad=null;
 var vel={lat:0,lon:0};
 var ecl={on:false,t:0.5,b:0.3,L:2,A:0.8,play:false};
 var MARE_POLY={"imbrium":[[12.5,-13.9],[14.9,-20.6],[24.8,-32.5],[36.7,-42.4],[41.3,-44.5],[42.7,-43.8],[44.1,-40.3],[44.1,-37.1],[47.3,-34.3],[48.3,-30.1],[46.9,-25.1],[50.4,-19.9],[50.4,-8.6],[47.6,-5.4],[45.9,-0.9],[43.4,-0.2],[38.8,-2.3],[38.8,-3.3],[40.6,-6.2],[39.2,-9.0],[39.2,-11.4],[37.4,-12.5],[36.7,-11.4],[36.0,-3.7],[34.6,-3.0],[30.4,-2.6],[27.6,3.3],[26.2,4.0],[24.8,3.7],[14.6,-5.4],[12.5,-13.9]],"serenitatis":[[18.8,16.7],[18.8,9.0],[19.5,7.2],[21.3,6.9],[25.8,8.6],[29.4,6.9],[30.4,7.2],[35.0,12.1],[36.4,16.3],[32.9,21.6],[29.7,22.0],[29.4,23.4],[32.2,25.5],[35.7,25.8],[36.4,26.9],[36.0,27.9],[32.2,29.0],[28.3,31.8],[26.9,31.8],[24.4,30.4],[23.0,29.0],[21.6,26.2],[18.8,16.7]],"tranquillitatis":[[1.6,38.8],[1.6,36.7],[3.7,31.8],[9.0,30.4],[13.2,32.5],[14.9,35.3],[18.8,37.8],[19.5,39.6],[18.1,41.0],[15.6,41.0],[14.2,41.3],[9.3,48.0],[8.3,48.7],[7.6,48.0],[6.9,44.5],[2.6,40.6],[1.6,38.8]],"crisium":[[9.7,61.7],[9.7,59.6],[10.7,56.4],[14.6,51.9],[20.6,51.5],[22.7,52.2],[24.1,53.6],[25.1,57.1],[24.8,62.1],[23.7,65.9],[20.9,68.4],[16.0,69.4],[14.6,69.1],[11.1,64.5],[9.7,61.7]],"fecunditatis":[[-12.5,46.6],[-12.5,44.5],[-10.7,43.4],[-8.6,43.8],[-6.2,45.5],[-3.3,44.8],[-1.2,45.5],[-0.2,48.0],[2.3,50.4],[3.3,54.0],[3.0,57.5],[0.9,62.4],[-0.5,62.4],[-3.0,60.3],[-5.4,60.3],[-6.9,59.6],[-7.2,57.8],[-6.5,54.0],[-11.4,48.7],[-12.5,46.6]],"nectaris":[[-18.5,36.0],[-18.1,34.3],[-15.6,32.2],[-13.2,32.9],[-11.4,34.6],[-12.5,36.0],[-14.9,36.0],[-16.7,37.1],[-17.8,36.7],[-18.5,36.0]],"nubium":[[-30.8,-24.4],[-30.4,-26.5],[-28.7,-29.4],[-19.2,-31.8],[-16.7,-31.1],[-14.2,-28.7],[-13.9,-21.6],[-10.0,-14.2],[-10.7,-10.4],[-12.5,-9.7],[-14.6,-10.0],[-16.3,-9.3],[-18.8,-12.1],[-23.4,-11.8],[-27.6,-13.5],[-27.6,-18.1],[-26.5,-21.6],[-30.8,-24.4]],"frigoris":[[49.4,23.0],[49.4,9.0],[51.2,6.2],[51.5,2.6],[54.0,-0.9],[53.6,-3.3],[50.8,-5.4],[50.4,-6.9],[50.4,-19.9],[52.9,-25.8],[52.9,-29.0],[54.0,-31.8],[53.6,-41.3],[52.9,-42.4],[50.8,-42.4],[50.1,-43.8],[50.4,-52.2],[51.9,-54.3],[53.3,-52.9],[54.0,-47.3],[57.1,-45.5],[58.2,-42.7],[62.4,-37.1],[60.3,-33.2],[60.6,-31.5],[62.8,-28.7],[63.1,-25.1],[63.1,-10.0],[62.1,-5.8],[62.8,0.2],[61.7,3.7],[59.6,6.2],[57.8,10.0],[60.3,16.3],[60.6,22.0],[62.8,25.8],[62.4,27.6],[60.6,30.1],[60.3,31.8],[62.4,36.0],[61.0,37.8],[56.4,40.6],[55.0,41.0],[52.6,39.9],[50.4,37.4],[49.4,23.0]],"humorum":[[-32.2,-36.7],[-32.2,-41.0],[-30.8,-44.8],[-28.7,-47.6],[-24.8,-48.7],[-22.3,-47.6],[-21.3,-45.2],[-18.8,-42.4],[-16.7,-37.8],[-17.4,-33.9],[-18.8,-32.2],[-22.3,-30.8],[-27.2,-29.7],[-29.0,-30.1],[-30.1,-31.5],[-32.2,-36.7]],"procellarum":[[-17.1,-32.9],[-16.3,-36.7],[-13.2,-38.8],[-12.1,-39.9],[-12.5,-43.4],[-9.7,-51.5],[-10.0,-52.9],[-12.1,-55.0],[-11.1,-57.5],[-3.0,-61.3],[0.2,-63.8],[7.9,-67.0],[9.3,-68.0],[10.4,-71.2],[13.5,-74.7],[16.0,-75.4],[18.8,-77.2],[21.6,-77.9],[26.5,-81.0],[27.9,-81.4],[33.2,-78.9],[38.1,-78.9],[41.0,-77.2],[43.4,-72.2],[45.2,-66.3],[46.6,-57.1],[46.2,-50.8],[42.7,-47.3],[38.1,-45.5],[37.1,-42.4],[24.4,-32.2],[13.9,-19.5],[10.4,-18.5],[7.2,-19.9],[2.3,-19.2],[-0.9,-20.2],[-4.0,-22.0],[-5.4,-26.2],[-7.6,-28.7],[-10.4,-29.7],[-14.2,-29.4],[-17.1,-32.9]],"vaporum":[[9.3,6.2],[9.7,4.4],[12.5,0.2],[16.0,-0.2],[17.8,1.2],[17.8,2.6],[13.5,8.3],[11.4,8.3],[9.3,6.2]],"insularum":[[0.9,-27.6],[1.9,-32.9],[5.4,-36.0],[9.0,-36.0],[10.7,-35.0],[12.5,-32.9],[13.5,-29.4],[13.2,-25.5],[11.8,-24.1],[7.2,-26.2],[5.8,-25.5],[5.4,-24.1],[6.9,-21.6],[5.8,-20.9],[4.4,-21.3],[2.6,-22.7],[0.9,-27.6]],"cognitum":[[-14.2,-23.0],[-13.5,-27.9],[-12.1,-29.4],[-10.0,-29.7],[-7.9,-28.7],[-5.8,-26.5],[-4.4,-24.1],[-4.4,-21.3],[-6.2,-17.8],[-9.3,-16.7],[-12.1,-18.1],[-14.2,-23.0]]};
@@ -666,15 +668,16 @@ try{
   scene=new THREE.Scene();
   camera=new THREE.PerspectiveCamera(30,1,0.1,200);
   var tex=new THREE.TextureLoader().load('moon_1024.jpg',function(){},undefined,function(){});
-  var topoTex=new THREE.TextureLoader().load('topo.jpg',function(){},undefined,function(){});topoTex.encoding=THREE.sRGBEncoding;
+  var DFILE={topo:'ldem.jpg',free:'free.jpg',bouguer:'bouguer.jpg',crust:'crust.jpg'},dTex={};
+  dataLoad=function(k){if(!DFILE[k])return;if(!dTex[k]){var x=new THREE.TextureLoader().load(DFILE[k],function(){},undefined,function(){});x.encoding=THREE.sRGBEncoding;x.anisotropy=4;dTex[k]=x}UN.uTopo.value=dTex[k]};
   tex.encoding=THREE.sRGBEncoding;
   tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   var eclBytes=(function(){var s=atob(ECL_B64),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a})();
   var eclTex=(function(){var d=new THREE.DataTexture(eclBytes,512,5,THREE.RGBAFormat);d.minFilter=d.magFilter=THREE.LinearFilter;d.wrapS=d.wrapT=THREE.ClampToEdgeWrapping;d.generateMipmaps=false;d.needsUpdate=true;return d})();
   var UN={uEclTex:{value:eclTex},uEcl:{value:0},uE:{value:new THREE.Vector3(1,0,0)},uC:{value:new THREE.Vector2(0,0.3)},
-    uTopo:{value:topoTex},uTopoMix:{value:0},uLvl:{value:2},uGain:{value:1},uObs:{value:new THREE.Vector3(1,1,1)},uTone:{value:new THREE.Vector3(1.0,1.0,1.0)},uSunI:{value:1.5},uAmb:{value:0.045}};
+    uTopo:{value:tex},uTopoMix:{value:0},uLvl:{value:2},uGain:{value:1},uObs:{value:new THREE.Vector3(1,1,1)},uTone:{value:new THREE.Vector3(1.0,1.0,1.0)},uSunI:{value:1.5},uAmb:{value:0.045}};
   var mat=new THREE.MeshStandardMaterial({map:tex,bumpMap:tex,bumpScale:relief,roughness:1,metalness:0,color:0xffffff});
-  mat.customProgramCacheKey=function(){return 'moon-ecl-3'};
+  mat.customProgramCacheKey=function(){return 'moon-ecl-4'};
   mat.onBeforeCompile=function(sh){
     for(var k in UN)sh.uniforms[k]=UN[k];
     sh.vertexShader=sh.vertexShader
@@ -701,7 +704,7 @@ try{
         '  vec3 E=pow(vec3(10.0),le*8.0-8.0);',
         '  light=min(E*uGain,vec3(1.0));',
         ' }',
-        ' gl_FragColor.rgb=mix(diffuseColor.rgb,pow(texture2D(uTopo,vUv).rgb,vec3(2.2))*clamp(dot(diffuseColor.rgb,vec3(.3333))/0.2,0.55,1.5)*0.55,uTopoMix)*uTone*uObs*(ls*uSunI*light+uAmb);',
+        ' gl_FragColor.rgb=mix(diffuseColor.rgb,pow(texture2D(uTopo,vUv).rgb,vec3(2.2))*clamp(dot(diffuseColor.rgb,vec3(.3333))/0.2,0.8,1.25)*0.62,uTopoMix)*uTone*uObs*(ls*uSunI*light+uAmb);',
         '}',
         '#include <tonemapping_fragment>'].join('\n'));
   };
@@ -777,7 +780,7 @@ function applyLang(){
   document.querySelectorAll('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',UI[lang][el.getAttribute('data-i18n-aria')])});
   $('lz').setAttribute('aria-pressed',String(lang==='zh'));$('le').setAttribute('aria-pressed',String(lang==='en'));
   $('play').textContent=playing?t('pause'):t('play');$('eplay').textContent=ecl.play?t('pause'):t('play');
-  refreshLabelText();buildList();buildFigs();buildOct();buildPlains();buildTimeline();buildSources();updateReadouts();dialUpdate();updateAlt();if(ecl.on)updateEcl();
+  refreshLabelText();buildList();buildFigs();dataBuild();buildOct();buildPlains();buildTimeline();buildSources();updateReadouts();dialUpdate();updateAlt();if(ecl.on)updateEcl();
   if(sel)showCard(sel);
 }
 function buildFigs(){
@@ -788,6 +791,16 @@ function buildPlains(){
   var rows=[['pl1','pl1n','pl1e'],['pl2','pl2n','pl2e'],['pl3','pl3n','pl3e'],['pl4','pl4n','pl4e'],['pl5','pl5n','pl5e']];
   $('plTbl').innerHTML='<tr><th>'+t('plc0')+'</th><th>'+t('plc1')+'</th><th>'+t('plc2')+'</th></tr>'+rows.map(function(r){return '<tr><th>'+t(r[0])+'</th><td>'+t(r[1])+'</td><td>'+t(r[2])+'</td></tr>'}).join('');
 }
+var DBAR={"topo": "linear-gradient(90deg,#6a4bc4 0%,#4a63d6 18%,#3f8fd0 32%,#3fb7b0 46%,#58c07a 58%,#b5c84a 70%,#e8a63c 84%,#d9472f 100%)", "free": "linear-gradient(90deg,#2a2f86 0%,#2c6fb0 22%,#3fb88a 42%,#a8d23a 58%,#f2d02a 72%,#ee6a24 88%,#e8201c 100%)", "bouguer": "linear-gradient(90deg,#2a2f86 0%,#3f7fd0 22%,#40c0c0 38%,#6ccb5a 52%,#f0d830 66%,#ee5a22 82%,#d82020 92%,#f4f0ee 100%)", "crust": "linear-gradient(90deg,#3a3ab0 0%,#3f8fd8 20%,#35c0b0 36%,#7ccb4a 50%,#eedc30 64%,#f09a28 78%,#e03a24 90%,#f4f0ee 100%)"};
+function dataApply(){
+  var on=dataKey!=='none';$('topoLeg').hidden=!on;if(!on)return;
+  $('topoBar').style.background=DBAR[dataKey];$('topoLo').textContent=t('dLo')[dataKey];$('topoHi').textContent=t('dHi')[dataKey];$('topoNote').textContent=t('dNote')[dataKey]+' '+t('dSrc');
+}
+function dataBuild(){
+  var sel=$('dataSel'),o=[['none','dNone'],['topo','dTopo'],['free','dFree'],['bouguer','dBoug'],['crust','dCrust']];
+  sel.innerHTML=o.map(function(r){return '<option value="'+r[0]+'">'+t(r[1])+'</option>'}).join('');sel.value=dataKey;dataApply();
+}
+$('dataSel').addEventListener('change',function(){dataKey=this.value;if(dataLoad&&dataKey!=='none')dataLoad(dataKey);dataApply()});
 function buildOct(){
   var rows=[['o1','o1d','o1t'],['o2','o2d','o2t'],['o3','o3d','o3t'],['o4','o4d','o4t']];
   $('octTbl').innerHTML='<tr><th>'+t('oct0')+'</th><th>'+t('oct1')+'</th><th>'+t('oct2')+'</th></tr>'+rows.map(function(r){return '<tr><th>'+t(r[0])+'</th><td>'+t(r[1])+'</td><td>'+t(r[2])+'</td></tr>'}).join('');
@@ -987,8 +1000,8 @@ $('alt').addEventListener('input',function(){altSweep=false;$('altSweep').setAtt
 $('altFit').addEventListener('click',function(){altSweep=false;obsAlt=FIT_ALT;$('alt').value=FIT_ALT;$('altSweep').setAttribute('aria-pressed','false');updateAlt()});
 $('altSweep').addEventListener('click',function(){altSweep=!altSweep;this.setAttribute('aria-pressed',String(altSweep));if(altSweep&&obsAlt>40)obsAlt=1});
 $('eplay').addEventListener('click',function(){ecl.play=!ecl.play;this.setAttribute('aria-pressed',String(ecl.play));this.textContent=ecl.play?t('pause'):t('play')});
-['lGrid','lOct','lMare','lCrater','lMtn','lLand','lFull','lRelief','lTopo'].forEach(function(id){
-  var c=$(id);layers[id]=c.checked;c.addEventListener('change',function(){layers[id]=c.checked;if(id==='lTopo')$('topoLeg').hidden=!c.checked})
+['lGrid','lOct','lMare','lCrater','lMtn','lLand','lFull','lRelief'].forEach(function(id){
+  var c=$(id);layers[id]=c.checked;c.addEventListener('change',function(){layers[id]=c.checked})
 });
 $('lz').addEventListener('click',function(){setLang('zh')});
 $('le').addEventListener('click',function(){setLang('en')});
@@ -1056,7 +1069,7 @@ function frame(now){
     camera.updateMatrixWorld();
     var full=layers.lFull&&!ecl.on, eg=eclCalc();
     if(altSweep){obsAlt+=dt*5;if(obsAlt>=65){obsAlt=65;altSweep=false;$('altSweep').setAttribute('aria-pressed','false')}$('alt').value=obsAlt.toFixed(1);updateAlt()}
-    var of=obsFactor();if(layers.lTopo)UN.uObs.value.set(1,1,1);else UN.uObs.value.set(of.v[0],of.v[1],of.v[2]);UN.uTopoMix.value=(layers.lTopo&&!ecl.on)?0.88:0;
+    var of=obsFactor();if(dataKey!=='none')UN.uObs.value.set(1,1,1);else UN.uObs.value.set(of.v[0],of.v[1],of.v[2]);UN.uTopoMix.value=(dataKey!=='none'&&!ecl.on)?0.92:0;
     UN.uEcl.value=ecl.on?1:0;UN.uC.value.set(eg.x,eg.b);UN.uLvl.value=ecl.L;
     if(ecl.on){var ev=ll(libLat(age),libLon(age),1);UN.uE.value.copy(ev);sun.position.copy(ev).multiplyScalar(10);UN.uAmb.value=0;UN.uSunI.value=1.5;
       var es=updateEcl();UN.uGain.value=Math.pow(1/Math.max(es.max,1e-9),ecl.A)}

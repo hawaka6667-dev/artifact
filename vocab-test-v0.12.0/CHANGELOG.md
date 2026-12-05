@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.12.0 (2026-12-05)
+- Add **configurable anti-dependency Chinese blur (`防依赖 · 中文虚化程度`)** inside `⚙ 设置`:
+  - 5-tier intensity selector (`0 清晰`, `1 淡化`, `2 轻糊` default, `3 磨砂`, `4 深遮`) driven seamlessly via HTML `data-zh-blur` and CSS `blur()/opacity`, dimming/veiling Chinese definitions, example translations, and bilingual glosses while keeping all English sentences, IPA, and sources sharp.
+  - Added optional **click-to-peek (`点击虚化中文可临时看清`)** toggling `.zh-peeked` per individual span so users train English comprehension first without accidental mouseover spoilers.
+
 ## v0.11.0 (2026-12-04)
 - Add **3rd Vocabulary Book: `月球地形 (80)` (`book: 'lunar'`)**, aligned with Selenography & `selenographic-globe-v3`:
   - **Run 1 (`地形通名与地质`, 26 cards)**: IAU Latin descriptor classes (`selenography`, `mare`, `oceanus`, `lacus`, `palus`, `sinus`, `crater`, `mons`, `vallis`, `rima`, `rupes`, `promontorium`, `dorsum`, `catena`) + lunar geology/observation (`regolith`, `ejecta`, `highlands`, `anorthosite`, `basalt`, `breccia`, `mascon`, `albedo`, `terminator`, `libration`, `selenoid`, `central peak`).

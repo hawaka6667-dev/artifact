@@ -222,6 +222,58 @@ html, body {
 .pop-field { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; color: var(--muted); }
 .pop-hint { color: var(--sky); font-size: 10px; line-height: 1.25; }
 
+.zh-blur-badge { color: var(--amber); font-weight: 600; min-width: 48px; }
+.zh-blur-levels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.zh-lvl-btn {
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 3px 2px;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.zh-lvl-btn:hover { border-color: var(--sky); color: var(--text); }
+.zh-lvl-btn.active {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.55);
+  font-weight: 600;
+}
+
+.zh-maskable {
+  transition: filter 0.16s ease, opacity 0.16s ease;
+}
+html[data-zh-peek="1"]:not([data-zh-blur="0"]) .zh-maskable {
+  cursor: pointer;
+}
+html[data-zh-blur="1"] .zh-maskable:not(.zh-peeked) {
+  opacity: 0.42;
+}
+html[data-zh-blur="2"] .zh-maskable:not(.zh-peeked) {
+  opacity: 0.62;
+  filter: blur(2.6px);
+  user-select: none;
+}
+html[data-zh-blur="3"] .zh-maskable:not(.zh-peeked) {
+  opacity: 0.5;
+  filter: blur(5px);
+  user-select: none;
+}
+html[data-zh-blur="4"] .zh-maskable:not(.zh-peeked) {
+  opacity: 0.34;
+  filter: blur(8.5px);
+  user-select: none;
+}
+.zh-maskable.zh-peeked {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
 .meter-label { font-size: 11px; color: var(--muted); }
 
 .ghost-btn {

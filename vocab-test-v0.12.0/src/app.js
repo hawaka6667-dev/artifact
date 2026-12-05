@@ -344,15 +344,18 @@ function buildUnifiedMeaningRows(card, lex) {
 function renderStage2Full(card) {
   const lex = getLex(card);
 
-  // 1. Single Unified ZH-EN Bilingual Definition (replaces redundant zh + separate 词典详释 split)
-  const metaSub =
+  // 1. Single Unified ZH-EN Bilingual Definition (Chinese wrapped in .zh-maskable to prevent ZH dependency)
+  const metaSubTail =
     card.kind === 'constellation'
-      ? `${card.zh} · ${card.meaning} · gen. ${card.genitive} · ${card.abbr}`
+      ? `${card.meaning} · gen. ${card.genitive} · ${card.abbr}`
       : card.kind === 'star'
-      ? `${card.zh} · ${card.bayerShort} (${card.bayerFull}) · ${card.constellation} · mag ${card.mag}`
+      ? `${card.bayerShort} (${card.bayerFull}) · ${card.constellation} · mag ${card.mag}`
       : card.kind === 'object' || String(card.kind || '').startsWith('lunar')
-      ? `${card.zh} · ${card.catalogType || ''} · ${card.host || ''}`
+      ? `${card.catalogType || ''} · ${card.host || ''}`.replace(/^ · | · $/g, '')
       : '';
+  const metaSubHtml = card.zh || metaSubTail
+    ? `<span class="core-meta-sub">${card.zh ? `<span class="zh-maskable">${escapeHtml(card.zh)}</span>` : ''}${card.zh && metaSubTail ? ' · ' : ''}${escapeHtml(metaSubTail)}</span>`
+    : '';
 
   const rows = buildUnifiedMeaningRows(card, lex);
   const sensesHtml = rows
@@ -361,7 +364,7 @@ function renderStage2Full(card) {
       <div class="sense-line">
         ${r.pos ? `<span class="sense-pos">${escapeHtml(r.pos)}</span>` : ''}
         <span class="sense-pair">
-          ${r.zh ? `<span class="sense-zh">${escapeHtml(r.zh)}</span>` : ''}
+          ${r.zh ? `<span class="sense-zh zh-maskable">${escapeHtml(r.zh)}</span>` : ''}
           ${r.en ? `<span class="sense-en">${escapeHtml(r.en)}</span>` : ''}
         </span>
       </div>`
@@ -371,7 +374,7 @@ function renderStage2Full(card) {
   $('#core-meaning').innerHTML = `
     <div class="core-head-row">
       <span class="core-kicker">双解释义 · Bilingual${lex.star ? ` · Collins ★×${escapeHtml(lex.star)}` : ''}</span>
-      ${metaSub ? `<span class="core-meta-sub">${escapeHtml(metaSub)}</span>` : ''}
+      ${metaSubHtml}
     </div>
     <div class="core-ec-list">${sensesHtml}</div>
   `;
@@ -400,7 +403,7 @@ function renderStage2Full(card) {
         <div class="example-en">${escapeHtml(ex.en)}${inlineSrc}</div>
         <button type="button" class="sent-speak-btn" title="英音朗读例句">🔊</button>
       </div>
-      ${ex.zh ? `<div class="example-zh">${highlightChinese(ex.zh, card, lex)}</div>` : ''}
+      ${ex.zh ? `<div class="example-zh zh-maskable">${highlightChinese(ex.zh, card, lex)}</div>` : ''}
     `;
     item.querySelector('.sent-speak-btn').addEventListener('click', () => playExampleRow(item, ex.en, ex.source));
     exList.appendChild(item);
@@ -425,10 +428,11 @@ function renderStage2Full(card) {
   }
   if (lex.etym?.length) {
     for (const et of lex.etym) {
+      const hasZh = /[\u4e00-\u9fff]/.test(et.text || '');
       metaCards.push(`
         <div class="detail-item detail-item-wide">
           <div class="detail-label">词源 (${escapeHtml(et.source)})</div>
-          <div class="detail-val">${escapeHtml(et.text)}</div>
+          <div class="detail-val${hasZh ? ' zh-maskable' : ''}">${escapeHtml(et.text)}</div>
         </div>
       `);
     }
@@ -437,7 +441,7 @@ function renderStage2Full(card) {
     metaCards.push(`
       <div class="detail-item">
         <div class="detail-label">同根词族</div>
-        <div class="detail-val">${lex.rel.map((r) => `<strong>${escapeHtml(r.word)}</strong> (${escapeHtml(r.pos)} ${escapeHtml(r.tran)})`).join(' · ')}</div>
+        <div class="detail-val">${lex.rel.map((r) => `<strong>${escapeHtml(r.word)}</strong> (${escapeHtml(r.pos)} <span class="zh-maskable">${escapeHtml(r.tran)}</span>)`).join(' · ')}</div>
       </div>
     `);
   }
@@ -445,7 +449,7 @@ function renderStage2Full(card) {
     metaCards.push(`
       <div class="detail-item">
         <div class="detail-label">常用搭配</div>
-        <div class="detail-val">${lex.phrases.map((p) => `<strong>${escapeHtml(p.phrase)}</strong> — ${escapeHtml(p.tran)}`).join(' · ')}</div>
+        <div class="detail-val">${lex.phrases.map((p) => `<strong>${escapeHtml(p.phrase)}</strong> — <span class="zh-maskable">${escapeHtml(p.tran)}</span>`).join(' · ')}</div>
       </div>
     `);
   }
@@ -531,10 +535,10 @@ function renderCurrentCard() {
 
   if (reverseStarMode) {
     $('#card-prompt').textContent = `${card.bayerShort} · ${card.bayerFull}`;
-    $('#card-subprompt').textContent =
+    $('#card-subprompt').innerHTML =
       stage === 'detail'
-        ? `${card.word} · ${card.zh}`
-        : `所属星座: ${card.constellation} (${card.constellationZh})`;
+        ? `${escapeHtml(card.word)} · <span class="zh-maskable">${escapeHtml(card.zh)}</span>`
+        : escapeHtml(`所属星座: ${card.constellation} (${card.constellationZh})`);
     $('#card-subprompt').classList.remove('hidden');
   } else {
     $('#card-prompt').textContent = card.word;
@@ -670,6 +674,25 @@ function playFirstExample() {
   const text = reverseHidden ? raw.replace(buildTargetRegex(currentCard.word), 'blank') : raw;
   const selector = stage === 'detail' ? '#stage2-examples-wrap [data-ex-idx="0"]' : '#stage1-example-box [data-ex-idx="0"]';
   playExampleRow($(selector), text, examples[0].source);
+}
+
+const ZH_BLUR_LABELS = ['0 清晰', '1 淡化', '2 轻糊', '3 磨砂', '4 深遮'];
+
+function applyZhBlur(level, peekOnClick = state.zhPeekOnClick !== false) {
+  const lvl = Math.min(4, Math.max(0, Math.round(Number(level) ?? 2)));
+  const peek = Boolean(peekOnClick);
+  document.documentElement.dataset.zhBlur = String(lvl);
+  document.documentElement.dataset.zhPeek = peek ? '1' : '0';
+  const rangeEl = $('#zh-blur-range');
+  const valEl = $('#zh-blur-val');
+  const peekEl = $('#toggle-zh-peek');
+  if (rangeEl) rangeEl.value = String(lvl);
+  if (valEl) valEl.textContent = ZH_BLUR_LABELS[lvl] || String(lvl);
+  if (peekEl) peekEl.checked = peek;
+  $$('#zh-blur-levels .zh-lvl-btn').forEach((btn) =>
+    btn.classList.toggle('active', Number(btn.dataset.lvl) === lvl)
+  );
+  return lvl;
 }
 
 function applyFontSize(px) {
@@ -1181,7 +1204,7 @@ function renderRefView() {
       <ul class="ref-ul">
         <li><strong>三词库总计 372 词</strong>：天文星辰 <code>257</code>（88 星座 / 90 恒星 / 79 天体）+ 月球地形 <code>80</code>（地形通名与地质 26 / 月海盆地与山脉 26 / 标志环形山 28）+ Claude 补充词 <code>35</code> + 自定义 TSV 导入。</li>
         <li><strong>离线级高清语音兜底</strong>：预置 <code>595</code> 条 Microsoft Sonia/Jenny MP3 → 有道词典音 → 本地 Windows 女声 → 音近提示，断网与 GFW 下零阻塞。</li>
-        <li><strong>双语精简版式</strong>：全宽单列例句流，<code>双解释义 (ZH–EN)</code> 优先顺序 <code>Collins → Youdao EC+EE → Context</code>；外部权威词典与字号调节收纳于顶栏 <code>⚙ 设置</code>。</li>
+        <li><strong>双语防依赖版式</strong>：全宽单列例句流，<code>双解释义 (ZH–EN)</code> 优先顺序 <code>Collins → Youdao EC+EE → Context</code>；<code>⚙ 设置</code> 支持 5 级中文虚化（防依赖优先读英文，点击临时看清）、字号调节与外部权威词典。</li>
       </ul>
     </div>
   `;
@@ -1247,6 +1270,27 @@ function bindEvents() {
   $('#btn-font-reset').addEventListener('click', () => {
     state.fontSize = applyFontSize(14.5);
     saveState(state);
+  });
+
+  $('#zh-blur-range').addEventListener('input', (e) => {
+    state.zhBlurLevel = applyZhBlur(e.target.value);
+    saveState(state);
+  });
+  $$('#zh-blur-levels .zh-lvl-btn').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.zhBlurLevel = applyZhBlur(btn.dataset.lvl);
+      saveState(state);
+    })
+  );
+  $('#toggle-zh-peek').addEventListener('change', (e) => {
+    state.zhPeekOnClick = e.target.checked;
+    applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick);
+    saveState(state);
+  });
+  $('#flashcard').addEventListener('click', (e) => {
+    if (state.zhPeekOnClick === false || Number(state.zhBlurLevel ?? 2) === 0) return;
+    const target = e.target.closest('.zh-maskable');
+    if (target) target.classList.toggle('zh-peeked');
   });
 
   $('#toggle-ipa-front').addEventListener('change', (e) => {
@@ -1401,6 +1445,8 @@ function bindEvents() {
       const parsed = JSON.parse(await file.text());
       Object.assign(state, createDefaultState(), parsed);
       saveState(state);
+      applyFontSize(state.fontSize || 14.5);
+      state.zhBlurLevel = applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick !== false);
       sessionOverrideQueue = null;
       actionHistory = [];
       lastGradedId = null;
@@ -1462,6 +1508,7 @@ function bindEvents() {
 function init() {
   $('#app-version-badge').textContent = `v${APP_VERSION}`;
   applyFontSize(state.fontSize || 14.5);
+  state.zhBlurLevel = applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick !== false);
   $('#toggle-ipa-front').checked = Boolean(state.showIpaFront);
   $('#toggle-respell').checked = state.showRespell !== false;
   $('#toggle-ex-source').checked = state.showExSource !== false;

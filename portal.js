@@ -1,0 +1,446 @@
+/**
+ * Artifact Portal Controller
+ * - Hydrates live per-artifact versions from `./<slug>/artifact.json`
+ * - Provides a decoupled RatingStore adapter (currently localStorage; ready for remote backend)
+ * - Supports 0.5-star ratings, short review notes, filtering, sorting, and JSON backup
+ */
+
+const STORAGE_KEY = 'artifact-portal-ratings-v1';
+
+/**
+ * Storage adapter boundary.
+ * Replace or wrap these async methods when wiring a remote backend service.
+ */
+const RatingStore = {
+  mode: 'localStorage (Backend-Ready)',
+
+  async loadAll() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  },
+
+  async saveEntry(slug, entry) {
+    const all = await this.loadAll();
+    if (!entry || (!entry.rating && !entry.note)) {
+      delete all[slug];
+    } else {
+      all[slug] = {
+        rating: clampRating(entry.rating || 0),
+        note: String(entry.note || '').trim(),
+        updatedAt: new Date().toISOString()
+      };
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+    return all;
+  },
+
+  async replaceAll(nextMap) {
+    const clean = {};
+    if (nextMap && typeof nextMap === 'object') {
+      for (const [slug, val] of Object.entries(nextMap)) {
+        if (!val || typeof val !== 'object') continue;
+        const rating = clampRating(val.rating || 0);
+        const note = String(val.note || '').trim();
+        if (rating > 0 || note) {
+          clean[slug] = {
+            rating,
+            note,
+            updatedAt: val.updatedAt || new Date().toISOString()
+          };
+        }
+      }
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+    return clean;
+  }
+};
+
+function clampRating(value) {
+  const num = Number(value);
+  if (!Number.isFinite(num) || num <= 0) return 0;
+  const rounded = Math.round(num * 2) / 2;
+  return Math.min(5, Math.max(0, rounded));
+}
+
+function formatVersionLabel(rawVersion, versionId) {
+  if (rawVersion !== null && rawVersion !== undefined && String(rawVersion).trim() !== '') {
+    const str = String(rawVersion).trim();
+    return str.startsWith('v') ? str : `v${str}`;
+  }
+  if (versionId && String(versionId).trim() !== '') {
+    return `id ${String(versionId).trim()}`;
+  }
+  return 'unversioned';
+}
+
+function parseVersionKey(versionText) {
+  const clean = String(versionText || '').replace(/^v/i, '').trim();
+  const semver = clean.match(/^(\d+)(?:\.(\d+))?(?:\.(\d+))?/);
+  if (!semver) return [0, 0, 0];
+  return [
+    Number(semver[1] || 0),
+    Number(semver[2] || 0),
+    Number(semver[3] || 0)
+  ];
+}
+
+function compareVersionsDesc(aText, bText) {
+  const a = parseVersionKey(aText);
+  const b = parseVersionKey(bText);
+  for (let i = 0; i < 3; i += 1) {
+    if (b[i] !== a[i]) return b[i] - a[i];
+  }
+  return String(aText).localeCompare(String(bText));
+}
+
+const STAR_SVG_PATH =
+  'M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z';
+
+function createStarButton(starIndex) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'star-btn';
+  btn.dataset.star = String(starIndex);
+  btn.dataset.fill = '0';
+  btn.setAttribute('aria-label', `评分 ${starIndex} 星`);
+  btn.title = `左半 ${starIndex - 0.5}★ / 右半 ${starIndex}★`;
+
+  btn.innerHTML =
+    `<svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${STAR_SVG_PATH}"/></svg>` +
+    `<span class="star-fill-layer" aria-hidden="true"><svg class="star-svg" viewBox="0 0 24 24" fill="currentColor"><path d="${STAR_SVG_PATH}"/></svg></span>`;
+  return btn;
+}
+
+function paintStars(starWrap, rating) {
+  const buttons = starWrap.querySelectorAll('.star-btn');
+  buttons.forEach((btn) => {
+    const idx = Number(btn.dataset.star);
+    if (rating >= idx) {
+      btn.dataset.fill = '1';
+    } else if (rating >= idx - 0.5) {
+      btn.dataset.fill = '0.5';
+    } else {
+      btn.dataset.fill = '0';
+    }
+  });
+}
+
+function computeStarFromPointer(btn, clientX) {
+  const idx = Number(btn.dataset.star);
+  if (!clientX) return idx;
+  const rect = btn.getBoundingClientRect();
+  const isLeftHalf = clientX - rect.left < rect.width / 2;
+  return isLeftHalf ? idx - 0.5 : idx;
+}
+
+async function hydrateArtifactVersions(cards) {
+  if (location.protocol === 'file:') return;
+  await Promise.allSettled(
+    cards.map(async (card) => {
+      const slug = card.dataset.slug;
+      const badge = card.querySelector('.ver-badge');
+      if (!slug || !badge) return;
+      try {
+        const res = await fetch(`./${slug}/artifact.json`, { cache: 'no-cache' });
+        if (!res.ok) return;
+        const meta = await res.json();
+        const label = formatVersionLabel(meta.version, meta.versionId);
+        card.dataset.version = label;
+        badge.textContent = label;
+        badge.title = meta.updatedAt ? `内部版本 ${label} · ${meta.updatedAt}` : `内部版本 ${label}`;
+      } catch {
+        // Keep static fallback badge when offline or blocked.
+      }
+    })
+  );
+}
+
+async function initPortal() {
+  const grid = document.getElementById('artifact-grid');
+  const cards = Array.from(grid.querySelectorAll('.artifact-card'));
+  cards.forEach((card, index) => {
+    card.dataset.order = String(index);
+  });
+
+  const searchInput = document.getElementById('search-input');
+  const sortSelect = document.getElementById('sort-select');
+  const filterChips = Array.from(document.querySelectorAll('.chip[data-filter]'));
+  const exportBtn = document.getElementById('btn-export-ratings');
+  const importInput = document.getElementById('input-import-ratings');
+  const statCountEl = document.getElementById('stat-rated-count');
+  const statAvgEl = document.getElementById('stat-avg-score');
+  const storeModeEl = document.getElementById('store-mode-badge');
+  const emptyStateEl = document.getElementById('empty-state');
+  const toastEl = document.getElementById('portal-toast');
+
+  storeModeEl.textContent = `Store: ${RatingStore.mode}`;
+
+  let ratingsMap = await RatingStore.loadAll();
+  let activeFilter = 'all';
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 2800);
+  }
+
+  function buildCardControls(card) {
+    const slug = card.dataset.slug;
+    const footer = card.querySelector('.card-footer');
+    const starsWrap = footer.querySelector('.stars-wrap');
+    for (let i = 1; i <= 5; i += 1) {
+      starsWrap.appendChild(createStarButton(i));
+    }
+
+    const scoreEl = footer.querySelector('.rating-score');
+    const minusBtn = footer.querySelector('.step-dec');
+    const plusBtn = footer.querySelector('.step-inc');
+    const noteToggleBtn = footer.querySelector('.note-toggle-btn');
+    const notePreview = footer.querySelector('.note-preview');
+    const noteEditor = footer.querySelector('.note-editor');
+    const noteInput = footer.querySelector('.note-input');
+    const noteSaveBtn = footer.querySelector('.note-save-btn');
+    const noteCancelBtn = footer.querySelector('.note-cancel-btn');
+
+    function syncCardState() {
+      const entry = ratingsMap[slug] || { rating: 0, note: '' };
+      const rating = clampRating(entry.rating || 0);
+      const note = String(entry.note || '').trim();
+
+      card.dataset.rating = String(rating);
+      card.dataset.updatedAt = entry.updatedAt || '';
+      paintStars(starsWrap, rating);
+      scoreEl.textContent = rating > 0 ? `${rating.toFixed(1)}★` : '未评';
+      scoreEl.classList.toggle('has-score', rating > 0);
+
+      noteToggleBtn.classList.toggle('has-note', Boolean(note));
+      noteToggleBtn.textContent = note ? '✎ 改评语' : '✎ 备忘';
+      notePreview.textContent = note ? `💬 ${note}` : '';
+      notePreview.hidden = !note || !noteEditor.hidden;
+    }
+
+    async function setRating(nextValue) {
+      const current = clampRating((ratingsMap[slug] && ratingsMap[slug].rating) || 0);
+      const target = clampRating(nextValue);
+      const finalRating = target === current ? 0 : target;
+      const prevNote = (ratingsMap[slug] && ratingsMap[slug].note) || '';
+      ratingsMap = await RatingStore.saveEntry(slug, { rating: finalRating, note: prevNote });
+      syncCardState();
+      updateSummaryAndView();
+    }
+
+    starsWrap.addEventListener('pointermove', (e) => {
+      const btn = e.target.closest('.star-btn');
+      if (!btn) return;
+      paintStars(starsWrap, computeStarFromPointer(btn, e.clientX));
+    });
+
+    starsWrap.addEventListener('pointerleave', () => {
+      const current = clampRating((ratingsMap[slug] && ratingsMap[slug].rating) || 0);
+      paintStars(starsWrap, current);
+    });
+
+    starsWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('.star-btn');
+      if (!btn) return;
+      const val = computeStarFromPointer(btn, e.clientX);
+      setRating(val);
+    });
+
+    minusBtn.addEventListener('click', () => {
+      const cur = clampRating((ratingsMap[slug] && ratingsMap[slug].rating) || 0);
+      setRating(Math.max(0, cur - 0.5));
+    });
+
+    plusBtn.addEventListener('click', () => {
+      const cur = clampRating((ratingsMap[slug] && ratingsMap[slug].rating) || 0);
+      const next = cur >= 5 ? 5 : cur + 0.5;
+      if (next !== cur) setRating(next);
+    });
+
+    function openEditor() {
+      noteInput.value = (ratingsMap[slug] && ratingsMap[slug].note) || '';
+      noteEditor.hidden = false;
+      notePreview.hidden = true;
+      noteInput.focus();
+    }
+
+    function closeEditor() {
+      noteEditor.hidden = true;
+      syncCardState();
+    }
+
+    async function commitNote() {
+      const curRating = clampRating((ratingsMap[slug] && ratingsMap[slug].rating) || 0);
+      ratingsMap = await RatingStore.saveEntry(slug, {
+        rating: curRating,
+        note: noteInput.value.trim()
+      });
+      noteEditor.hidden = true;
+      syncCardState();
+      updateSummaryAndView();
+      showToast(`已保存 ${slug} 评语`);
+    }
+
+    noteToggleBtn.addEventListener('click', () => {
+      if (noteEditor.hidden) openEditor();
+      else closeEditor();
+    });
+    notePreview.addEventListener('click', openEditor);
+    noteSaveBtn.addEventListener('click', commitNote);
+    noteCancelBtn.addEventListener('click', closeEditor);
+    noteInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        commitNote();
+      } else if (e.key === 'Escape') {
+        closeEditor();
+      }
+    });
+
+    syncCardState();
+    return syncCardState;
+  }
+
+  const syncAllCards = cards.map(buildCardControls);
+
+  function updateSummaryAndView() {
+    let ratedCount = 0;
+    let sum = 0;
+    for (const card of cards) {
+      const r = Number(card.dataset.rating || 0);
+      if (r > 0) {
+        ratedCount += 1;
+        sum += r;
+      }
+    }
+    statCountEl.textContent = `${ratedCount}/${cards.length}`;
+    statAvgEl.textContent = ratedCount > 0 ? `${(sum / ratedCount).toFixed(2)}★` : '—';
+
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const slug = card.dataset.slug || '';
+      const rating = Number(card.dataset.rating || 0);
+      const note = ((ratingsMap[slug] && ratingsMap[slug].note) || '').toLowerCase();
+      const title = (card.querySelector('.card-title')?.textContent || '').toLowerCase();
+      const desc = (card.querySelector('.card-desc')?.textContent || '').toLowerCase();
+      const ver = (card.dataset.version || '').toLowerCase();
+
+      let passFilter = true;
+      if (activeFilter === 'rated') passFilter = rating > 0;
+      else if (activeFilter === 'unrated') passFilter = rating === 0;
+      else if (activeFilter === 'top') passFilter = rating >= 4;
+
+      const passQuery =
+        !query ||
+        slug.toLowerCase().includes(query) ||
+        title.includes(query) ||
+        desc.includes(query) ||
+        note.includes(query) ||
+        ver.includes(query);
+
+      const show = passFilter && passQuery;
+      card.hidden = !show;
+      if (show) visibleCount += 1;
+    });
+
+    const sortMode = sortSelect.value;
+    const sorted = [...cards].sort((a, b) => {
+      const ra = Number(a.dataset.rating || 0);
+      const rb = Number(b.dataset.rating || 0);
+      const oa = Number(a.dataset.order || 0);
+      const ob = Number(b.dataset.order || 0);
+
+      if (sortMode === 'rating-desc') {
+        if (rb !== ra) return rb - ra;
+        return oa - ob;
+      }
+      if (sortMode === 'rating-asc') {
+        if (ra === 0 && rb > 0) return 1;
+        if (rb === 0 && ra > 0) return -1;
+        if (ra !== rb) return ra - rb;
+        return oa - ob;
+      }
+      if (sortMode === 'version-desc') {
+        return compareVersionsDesc(a.dataset.version, b.dataset.version) || oa - ob;
+      }
+      if (sortMode === 'recent') {
+        const ta = Date.parse(a.dataset.updatedAt || '') || 0;
+        const tb = Date.parse(b.dataset.updatedAt || '') || 0;
+        return tb - ta || oa - ob;
+      }
+      if (sortMode === 'title') {
+        const ta = a.querySelector('.card-title')?.textContent || '';
+        const tb = b.querySelector('.card-title')?.textContent || '';
+        return ta.localeCompare(tb, 'zh-CN');
+      }
+      return oa - ob;
+    });
+
+    sorted.forEach((card) => grid.appendChild(card));
+    emptyStateEl.hidden = visibleCount > 0;
+  }
+
+  searchInput.addEventListener('input', updateSummaryAndView);
+  sortSelect.addEventListener('change', updateSummaryAndView);
+
+  filterChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      activeFilter = chip.dataset.filter || 'all';
+      filterChips.forEach((c) => c.classList.toggle('is-active', c === chip));
+      updateSummaryAndView();
+    });
+  });
+
+  exportBtn.addEventListener('click', async () => {
+    const data = await RatingStore.loadAll();
+    const blob = new Blob([JSON.stringify({ schema: 'artifact-ratings-v1', ratings: data }, null, 2)], {
+      type: 'application/json'
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `artifact-ratings-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('已导出评分与评语备份 JSON');
+  });
+
+  importInput.addEventListener('change', async () => {
+    const file = importInput.files && importInput.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const map = parsed && parsed.ratings ? parsed.ratings : parsed;
+      ratingsMap = await RatingStore.replaceAll(map);
+      syncAllCards.forEach((fn) => fn());
+      updateSummaryAndView();
+      showToast('已导入评分备份 JSON');
+    } catch {
+      showToast('导入失败：JSON 格式无效');
+    } finally {
+      importInput.value = '';
+    }
+  });
+
+  updateSummaryAndView();
+  await hydrateArtifactVersions(cards);
+  if (sortSelect.value === 'version-desc') {
+    updateSummaryAndView();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initPortal);

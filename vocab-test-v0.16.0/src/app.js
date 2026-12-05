@@ -80,6 +80,8 @@ let autoExampleTimer = null;
 let pendingAudioUnlock = false;
 let sessionOverrideQueue = null;
 let lastGradedId = null;
+let cardZhPeek = false;
+let cardZhPeekCardId = null;
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -298,6 +300,8 @@ function applyUiLang(lang) {
   setText('#lbl-settings-font', tr(norm, 'settingsFontTitle'));
   setText('#btn-font-reset', tr(norm, 'settingsFontReset'));
   setText('#lbl-settings-blur', tr(norm, 'settingsBlurTitle'));
+  setText('#lbl-zh-peek', tr(norm, 'settingsBlurPeek'));
+  setText('#lbl-zh-hover-peek', tr(norm, 'settingsHoverPeek'));
   setText('#stats-curve-title', tr(norm, 'statsCurveTitle'));
   setText('#lbl-daily-goal', tr(norm, 'dailyGoalLabel'));
   setText('#lbl-memory-analytics-title', tr(norm, 'auditViewHackTitle'));
@@ -319,7 +323,8 @@ function applyUiLang(lang) {
     stOpts[3].textContent = tr(norm, 'deckMastered');
   }
 
-  applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick !== false);
+  document.documentElement.style.setProperty('--zh-fold-label', norm === 'en' ? '"ZH"' : '"译"');
+  applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick !== false, Boolean(state.zhHoverPeek));
   syncDeckFilterLabels();
   syncPrevWordButton();
   refreshQueueAndCard(true);
@@ -416,11 +421,11 @@ function renderStage2Full(card) {
       : card.kind === 'object' || String(card.kind || '').startsWith('lunar')
       ? `${card.catalogType || ''} · ${card.host || ''}`.replace(/^ · | · $/g, '')
       : '';
-  const metaSubHtml = card.zh || metaSubTail
-    ? `<span class="core-meta-sub">${card.zh ? `<span class="zh-maskable">${escapeHtml(card.zh)}</span>` : ''}${card.zh && metaSubTail ? ' · ' : ''}${escapeHtml(metaSubTail)}</span>`
-    : '';
-
   const rows = buildUnifiedMeaningRows(card, lex);
+  const showMetaZh = card.zh && !rows.some((r) => r.zh && r.zh.includes(card.zh));
+  const metaSubHtml = showMetaZh || metaSubTail
+    ? `<span class="core-meta-sub">${showMetaZh ? `<span class="zh-maskable">${escapeHtml(card.zh)}</span>` : ''}${showMetaZh && metaSubTail ? ' · ' : ''}${escapeHtml(metaSubTail)}</span>`
+    : '';
   const sensesHtml = rows
     .map(
       (r) => `
@@ -434,13 +439,22 @@ function renderStage2Full(card) {
     )
     .join('');
 
+  const lang = uiLang();
+  const lvl = Number(state.zhBlurLevel ?? 2);
+  const showZhToggle = lvl > 0;
+  const zhToggleHtml = showZhToggle
+    ? `<button type="button" class="mini-tool-btn${cardZhPeek ? ' active' : ''}" data-toggle-card-zh="1" title="${escapeHtml(tr(lang, 'peekBtnTitle'))}">${escapeHtml(tr(lang, 'peekBtnLabel'))} <kbd>T</kbd></button>`
+    : '';
+  const kickerText = lvl > 0 ? tr(lang, 'coreKickerEnFirst') : tr(lang, 'coreKicker');
+
   $('#core-meaning').innerHTML = `
     <div class="core-head-row">
-      <span class="core-kicker">双解释义 · Bilingual${lex.star ? ` · Collins ★×${escapeHtml(lex.star)}` : ''}</span>
-      ${metaSubHtml}
+      <span class="core-kicker">${escapeHtml(kickerText)}${lex.star ? ` · Collins ★×${escapeHtml(lex.star)}` : ''}</span>
+      <span class="core-head-tools">${metaSubHtml}${zhToggleHtml}</span>
     </div>
     <div class="core-ec-list">${sensesHtml}</div>
   `;
+  $('#core-meaning').querySelector('[data-toggle-card-zh]')?.addEventListener('click', toggleCardZhPeek);
 
   // 2. Full Bilingual Examples in Single Reading Column (source badge on EN line only when showExSource is enabled)
   const examples = getAllExamples(card);
@@ -550,6 +564,11 @@ function renderCurrentCard() {
   emptyEl.classList.add('hidden');
 
   const card = currentCard;
+  if (cardZhPeekCardId !== card.id) {
+    cardZhPeek = false;
+    cardZhPeekCardId = card.id;
+  }
+  syncCardZhPeek();
   const lex = getLex(card);
   const prog = getCardProgress(state, card.id);
   const showIpaFront = Boolean(state.showIpaFront);
@@ -741,21 +760,37 @@ function playFirstExample() {
   playExampleRow($(selector), text, examples[0].source);
 }
 
-function applyZhBlur(level, peekOnClick = state.zhPeekOnClick !== false) {
+function syncCardZhPeek() {
+  document.documentElement.dataset.cardZhPeek = cardZhPeek ? '1' : '0';
+  $$('[data-toggle-card-zh]').forEach((btn) => btn.classList.toggle('active', cardZhPeek));
+}
+
+function toggleCardZhPeek() {
+  if (Number(state.zhBlurLevel ?? 2) === 0 || stage !== 'detail') return;
+  cardZhPeek = !cardZhPeek;
+  syncCardZhPeek();
+}
+
+function applyZhBlur(level, peekOnClick = state.zhPeekOnClick !== false, hoverPeek = Boolean(state.zhHoverPeek)) {
   const lvl = Math.min(4, Math.max(0, Math.round(Number(level) ?? 2)));
   const peek = Boolean(peekOnClick);
+  const hover = Boolean(hoverPeek);
   document.documentElement.dataset.zhBlur = String(lvl);
   document.documentElement.dataset.zhPeek = peek ? '1' : '0';
+  document.documentElement.dataset.zhHover = hover ? '1' : '0';
   const labels = tr(uiLang(), 'blurLevels');
   const rangeEl = $('#zh-blur-range');
   const valEl = $('#zh-blur-val');
   const peekEl = $('#toggle-zh-peek');
+  const hoverEl = $('#toggle-zh-hover');
   if (rangeEl) rangeEl.value = String(lvl);
   if (valEl) valEl.textContent = labels[lvl] || String(lvl);
   if (peekEl) peekEl.checked = peek;
+  if (hoverEl) hoverEl.checked = hover;
   $$('#zh-blur-levels .zh-lvl-btn').forEach((btn) =>
     btn.classList.toggle('active', Number(btn.dataset.lvl) === lvl)
   );
+  if (stage === 'detail' && currentCard) renderStage2Full(currentCard);
   return lvl;
 }
 
@@ -1240,8 +1275,8 @@ function buildWordAdvisory(diag) {
   if (diag.knowRate !== null && diag.knowRate < 65) {
     tips.push(
       lang === 'en'
-        ? 'Initial recognition is below 65%: consider raising Anti-ZH Blur to Level 3 (Frost) so you process English sentences before checking Chinese.'
-        : '今日初见认识率低于 65%：建议在「⚙ 设置」将中文虚化调至 3 磨砂，强迫优先通过英文释义与例句线索推理。'
+        ? 'Initial recognition is below 65%: consider Anti-ZH Mode 2 (Spoiler Veil) or 3 (Clean Fold) so you process English sentences first without glare strain.'
+        : '今日初见认识率低于 65%：建议在「⚙ 设置」将防依赖调至「2 遮罩」或「3 折叠」，以零炫光护眼模式优先读取英文释义与例句线索。'
     );
   }
   if (diag.activeIntradayCount >= 5) {
@@ -1332,7 +1367,7 @@ function runAppSelfAudit(allCards) {
       title: lang === 'en' ? 'SRS & UI State Health' : '队列与界面状态一致性',
       ok: staleIntraday === 0,
       badge: staleIntraday === 0 ? 'OK' : `${staleIntraday} stale`,
-      sub: lang === 'en' ? `UI: ${lang.toUpperCase()} · ZH Blur: L${state.zhBlurLevel ?? 2} · v${APP_VERSION}` : `语言: ${lang.toUpperCase()} · 中文虚化: L${state.zhBlurLevel ?? 2} · v${APP_VERSION}`,
+      sub: lang === 'en' ? `UI: ${lang.toUpperCase()} · Anti-ZH: L${state.zhBlurLevel ?? 2} · v${APP_VERSION}` : `语言: ${lang.toUpperCase()} · 护眼防依赖: L${state.zhBlurLevel ?? 2} · v${APP_VERSION}`,
     },
   ];
 }
@@ -1454,7 +1489,7 @@ function renderRefView() {
         <div><kbd>Space</kbd> / <kbd>Enter</kbd><span>确认回忆，进入释义与对照并自动播第 1 条例句</span></div>
         <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>认识 / 模糊 / 忘记 评分推进</span></div>
         <div><kbd>R</kbd> / <kbd>E</kbd><span>英音 (Sonia) / 美音 (Jenny) 读单词</span></div>
-        <div><kbd>S</kbd> / <kbd>←</kbd> <kbd>Z</kbd><span>重播第 1 条例句 / 返回前一个单词</span></div>
+        <div><kbd>S</kbd> / <kbd>T</kbd> / <kbd>←</kbd> <kbd>Z</kbd><span>重播第 1 条例句 / 一键揭晓或收起中文 / 返回前一个单词</span></div>
       </div>
     </div>
 
@@ -1462,7 +1497,7 @@ function renderRefView() {
       <h4>3. 多学科语料与界面体系 (v${escapeHtml(APP_VERSION)})</h4>
       <ul class="ref-ul">
         <li><strong>三词库 372 词 + 快速范畴导入</strong>：天文星辰 <code>257</code> + 月球地形 <code>80</code> + Claude 补充词 <code>35</code>；「导入」按学科接入 <code>NASA</code>、<code>PubChem</code>、<code>PubMed</code>、<code>StackExchange</code>、<code>OpenAlex</code>、<code>FreeDict</code> 与 <code>Wikipedia</code>。</li>
-        <li><strong>界面语言与防依赖虚化</strong>：<code>⚙ 设置</code> 支持「简体中文 / English」即时切换界面语言，以及 5 档中文虚化（点击可临时看清）。</li>
+        <li><strong>人体工学防依赖与双语管理</strong>：<code>⚙ 设置</code> 支持「简体中文 / English」切换，并采用 <strong>EN-First 排序 + 零模糊哑光遮罩 / 纯英折叠 / 单键 <kbd>T</kbd> 窥视</strong>（消除暗色多行糊斑视疲劳）。</li>
       </ul>
     </div>
   `;
@@ -1531,18 +1566,23 @@ function bindEvents() {
   });
 
   $('#zh-blur-range').addEventListener('input', (e) => {
-    state.zhBlurLevel = applyZhBlur(e.target.value);
+    state.zhBlurLevel = applyZhBlur(e.target.value, state.zhPeekOnClick !== false, Boolean(state.zhHoverPeek));
     saveState(state);
   });
   $$('#zh-blur-levels .zh-lvl-btn').forEach((btn) =>
     btn.addEventListener('click', () => {
-      state.zhBlurLevel = applyZhBlur(btn.dataset.lvl);
+      state.zhBlurLevel = applyZhBlur(btn.dataset.lvl, state.zhPeekOnClick !== false, Boolean(state.zhHoverPeek));
       saveState(state);
     })
   );
   $('#toggle-zh-peek').addEventListener('change', (e) => {
     state.zhPeekOnClick = e.target.checked;
-    applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick);
+    applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick, Boolean(state.zhHoverPeek));
+    saveState(state);
+  });
+  $('#toggle-zh-hover')?.addEventListener('change', (e) => {
+    state.zhHoverPeek = e.target.checked;
+    applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick !== false, state.zhHoverPeek);
     saveState(state);
   });
   $('#flashcard').addEventListener('click', (e) => {
@@ -1727,7 +1767,7 @@ function bindEvents() {
       Object.assign(state, createDefaultState(), parsed);
       saveState(state);
       applyFontSize(state.fontSize || 14.5);
-      state.zhBlurLevel = applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick !== false);
+      state.zhBlurLevel = applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick !== false, Boolean(state.zhHoverPeek));
       state.uiLang = applyUiLang(state.uiLang || 'zh');
       sessionOverrideQueue = null;
       actionHistory = [];
@@ -1783,6 +1823,7 @@ function bindEvents() {
       if (e.key === '1') gradeAndAdvance('know');
       else if (e.key === '2') gradeAndAdvance('fuzzy');
       else if (e.key === '3') gradeAndAdvance('forgot');
+      else if (e.key === 't' || e.key === 'T') toggleCardZhPeek();
     }
   });
 }
@@ -1790,7 +1831,7 @@ function bindEvents() {
 function init() {
   $('#app-version-badge').textContent = `v${APP_VERSION}`;
   applyFontSize(state.fontSize || 14.5);
-  state.zhBlurLevel = applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick !== false);
+  state.zhBlurLevel = applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick !== false, Boolean(state.zhHoverPeek));
   $('#toggle-ipa-front').checked = Boolean(state.showIpaFront);
   $('#toggle-respell').checked = state.showRespell !== false;
   $('#toggle-ex-source').checked = state.showExSource !== false;

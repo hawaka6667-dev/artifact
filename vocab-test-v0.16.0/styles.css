@@ -222,7 +222,7 @@ html, body {
 .pop-field { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; color: var(--muted); }
 .pop-hint { color: var(--sky); font-size: 10px; line-height: 1.25; }
 
-.zh-blur-badge { color: var(--amber); font-weight: 600; min-width: 48px; }
+.zh-blur-badge { color: var(--amber); font-weight: 600; min-width: 82px; white-space: nowrap; }
 .lang-switch-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -251,32 +251,129 @@ html, body {
 }
 
 .zh-maskable {
-  transition: filter 0.16s ease, opacity 0.16s ease;
+  transition: opacity 0.14s ease, color 0.14s ease, background-color 0.14s ease;
 }
 html[data-zh-peek="1"]:not([data-zh-blur="0"]) .zh-maskable {
   cursor: pointer;
 }
-html[data-zh-blur="1"] .zh-maskable:not(.zh-peeked) {
-  opacity: 0.42;
+
+/* Ergonomic EN-First Meaning Order whenever Anti-Dependency mode is active */
+html:not([data-zh-blur="0"]) .sense-pair {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
 }
-html[data-zh-blur="2"] .zh-maskable:not(.zh-peeked) {
-  opacity: 0.62;
-  filter: blur(2.6px);
-  user-select: none;
+html:not([data-zh-blur="0"]) .sense-en {
+  order: 1;
+  font-size: var(--def-size);
+  font-weight: 500;
+  color: #f1f5fc;
+  line-height: 1.46;
 }
-html[data-zh-blur="3"] .zh-maskable:not(.zh-peeked) {
-  opacity: 0.5;
-  filter: blur(5px);
-  user-select: none;
+html:not([data-zh-blur="0"]) .sense-zh {
+  order: 2;
+  font-size: var(--ex-zh-size);
+  font-weight: 500;
+  color: #9fb0c7;
 }
-html[data-zh-blur="4"] .zh-maskable:not(.zh-peeked) {
+
+/* Level 1: Sharp low-contrast dim (no blur halo) */
+html[data-zh-blur="1"]:not([data-card-zh-peek="1"]) .zh-maskable:not(.zh-peeked) {
   opacity: 0.34;
-  filter: blur(8.5px);
+}
+
+/* Level 2: Matte Spoiler Veil (zero-glare solid bar, Anki/Obsidian style) */
+html[data-zh-blur="2"]:not([data-card-zh-peek="1"]) .zh-maskable:not(.zh-peeked) {
+  color: transparent !important;
+  background: rgba(148, 163, 184, 0.13);
+  border-radius: 5px;
+  padding: 0 6px;
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.18);
   user-select: none;
 }
-.zh-maskable.zh-peeked {
+html[data-zh-blur="2"]:not([data-card-zh-peek="1"]) .example-zh.zh-maskable:not(.zh-peeked),
+html[data-zh-blur="2"]:not([data-card-zh-peek="1"]) .sense-zh.zh-maskable:not(.zh-peeked) {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 1px 7px;
+}
+html[data-zh-blur="2"]:not([data-card-zh-peek="1"]) .zh-maskable:not(.zh-peeked) * {
+  color: transparent !important;
+  text-decoration-color: transparent !important;
+}
+
+/* Level 3: Clean Fold (Trancy-style EN-only layout + compact pill trigger) */
+html[data-zh-blur="3"]:not([data-card-zh-peek="1"]) .zh-maskable:not(.zh-peeked) {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  user-select: none;
+}
+html[data-zh-blur="3"]:not([data-card-zh-peek="1"]) .zh-maskable:not(.zh-peeked) * {
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+html[data-zh-blur="3"]:not([data-card-zh-peek="1"]) .zh-maskable:not(.zh-peeked)::after {
+  content: var(--zh-fold-label, "译");
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  line-height: 1.35;
+  padding: 1px 7px;
+  margin-top: 2px;
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+/* Level 4: Strict EN-Only (hidden until T card-peek toggle) */
+html[data-zh-blur="4"]:not([data-card-zh-peek="1"]) .zh-maskable:not(.zh-peeked) {
+  display: none !important;
+}
+
+/* Optional Desktop Hover Peek */
+@media (hover: hover) {
+  html[data-zh-hover="1"]:not([data-zh-blur="0"]):not([data-zh-blur="4"]) .zh-maskable:hover {
+    opacity: 1 !important;
+    color: var(--text) !important;
+    background: rgba(56, 189, 248, 0.08) !important;
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25) !important;
+    font-size: var(--ex-zh-size) !important;
+    line-height: 1.42 !important;
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+  html[data-zh-hover="1"]:not([data-zh-blur="0"]):not([data-zh-blur="4"]) .zh-maskable:hover * {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    color: inherit !important;
+    text-decoration-color: rgba(56, 189, 248, 0.65) !important;
+  }
+  html[data-zh-hover="1"][data-zh-blur="3"] .zh-maskable:hover::after {
+    display: none !important;
+  }
+}
+
+.zh-maskable.zh-peeked,
+html[data-card-zh-peek="1"] .zh-maskable {
   opacity: 1 !important;
-  filter: none !important;
+  color: var(--text) !important;
+  background: rgba(56, 189, 248, 0.07);
+  border-radius: 4px;
+}
+html[data-card-zh-peek="1"] .zh-maskable * {
+  color: inherit !important;
+}
+html[data-zh-blur="2"] .zh-maskable.zh-peeked,
+html[data-zh-blur="3"] .zh-maskable.zh-peeked,
+html[data-card-zh-peek="1"] .zh-maskable {
+  padding: 1px 6px;
+}
+.zh-maskable.zh-peeked::after,
+html[data-card-zh-peek="1"] .zh-maskable::after {
+  display: none !important;
 }
 
 .meter-label { font-size: 11px; color: var(--muted); }
@@ -480,10 +577,16 @@ html[data-zh-blur="4"] .zh-maskable:not(.zh-peeked) {
 .core-head-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 4px 10px;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
+}
+.core-head-tools {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
 }
 
 .core-kicker {
@@ -575,7 +678,7 @@ html[data-zh-blur="4"] .zh-maskable:not(.zh-peeked) {
 
 .example-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .example-en { font-size: var(--ex-en-size); line-height: 1.44; color: #f1f5fc; overflow-wrap: anywhere; }
-.example-zh { margin-top: 2px; font-size: var(--ex-zh-size); line-height: 1.4; color: #b7c4d8; overflow-wrap: anywhere; }
+.example-zh { margin-top: 4px; font-size: var(--ex-zh-size); line-height: 1.42; color: #b7c4d8; overflow-wrap: anywhere; }
 .example-zh mark {
   background: transparent;
   color: var(--text);

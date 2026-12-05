@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.16.0 (2026-12-05)
+- Ergonomic **Eye-Safe Anti-ZH Overhaul** eliminating multi-line dark-mode `filter: blur()` glare/accommodation strain:
+  - **EN-First Meaning Hierarchy**: When anti-dependency mode is enabled (`level > 0`), bilingual senses automatically invert visual priority so sharp English definitions lead on top/left while masked Chinese shifts quietly secondary.
+  - **5 Zero-Glare Ergonomic Tiers**: `0 Clear` -> `1 Crisp Dim` (sharp vector font at low contrast) -> `2 Spoiler Veil` (default Anki/Obsidian matte slate block) -> `3 Clean Fold` (Trancy-style EN-only layout + compact `译` / `ZH` reveal pill) -> `4 Strict EN` (hidden until toggled).
+  - **Keyboard & Hover Ergonomics**: Added **`T`** hotkey (and inline `👁 译文 T` card toggle) to reveal/hide all Chinese on the current card at once (auto-resets on next card), plus optional desktop **Hover-to-Peek** (`toggle-zh-hover`) alongside tap-to-reveal.
+
 ## v0.15.0 (2026-12-05)
 - Completely separate **Personal Knowledge Analytics (`统计` tab)** from **Software Self-Audit & Dev Management (`软件审计` / `Dev Audit` tab)**:
   - **`统计` (`#view-stats`)**: Houses all personal learning metrics, category progress bars, retention curve, and **`单词记忆分析与学习建议 [HACK]`** (initial know rate, holds, lapses, study advisory, weak hotspots, and `抽背易错词`).

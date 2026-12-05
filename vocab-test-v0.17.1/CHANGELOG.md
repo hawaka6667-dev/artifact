@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.17.1 (2026-12-05)
+- Rebalance Stage 2 frequency cue budgets to **`4 / 3 / 2`** (`★ 核心高频` 4 cues, `◆ 学科常用` 3 cues, `◇ 专业低频` 2 complementary scientific/cultural cues) so specialized low-frequency entries still provide multi-angle context without overflowing.
+
 ## v0.17.0 (2026-12-05)
 - **Frequency-Tiered Information Budget & High-Signal Corpus Curation**:
   - **Explicit Frequency Hierarchy**: Every word now surfaces a semantic tier badge (`★ 核心高频 · Core Freq` -> **3 cues**, `◆ 学科常用 · Domain` -> **2 cues**, `◇ 专业低频 · Niche` -> **1 primary anchor cue**) across both the Study card hero and Deck Browser so rare specialized names never bloat with walls of repetitive text.

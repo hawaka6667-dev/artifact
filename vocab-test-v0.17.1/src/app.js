@@ -236,7 +236,7 @@ function getWordFrequencyProfile(card, lex = getLex(card)) {
   const isBrightStar = card?.kind === 'star' && !Number.isNaN(mag) && mag <= 1.5;
 
   if (star >= 2 || hasGeneralExam || card?.kind === 'lunar-term' || CORE_HIGH_FREQ_ASTRO.has(card?.word)) {
-    return { tier: 'high', badgeClass: 'freq-high', i18nKey: 'freqHigh', budget: 3 };
+    return { tier: 'high', badgeClass: 'freq-high', i18nKey: 'freqHigh', budget: 4 };
   }
   if (
     star === 1 ||
@@ -245,9 +245,9 @@ function getWordFrequencyProfile(card, lex = getLex(card)) {
     DOMAIN_LUNAR_FEATURES.has(card?.word) ||
     card?.kind === 'claude-verb'
   ) {
-    return { tier: 'domain', badgeClass: 'freq-domain', i18nKey: 'freqDomain', budget: 2 };
+    return { tier: 'domain', badgeClass: 'freq-domain', i18nKey: 'freqDomain', budget: 3 };
   }
-  return { tier: 'niche', badgeClass: 'freq-niche', i18nKey: 'freqNiche', budget: 1 };
+  return { tier: 'niche', badgeClass: 'freq-niche', i18nKey: 'freqNiche', budget: 2 };
 }
 
 function scoreExampleCue(ex, card) {
@@ -1637,7 +1637,7 @@ function renderRefView() {
       <h4>3. 多学科语料与界面体系 (v${escapeHtml(APP_VERSION)})</h4>
       <ul class="ref-ul">
         <li><strong>三词库 372 词 + 快速范畴导入</strong>：天文星辰 <code>257</code> + 月球地形 <code>80</code> + Claude 补充词 <code>35</code>；「导入」按学科接入 <code>NASA</code>、<code>PubChem</code>、<code>PubMed</code>、<code>StackExchange</code>、<code>OpenAlex</code>、<code>FreeDict</code> 与 <code>Wikipedia</code>。</li>
-        <li><strong>高低频分级与线索预算 (v${escapeHtml(APP_VERSION)})</strong>：自动标定 <code>核心高频 (3条) / 学科常用 (2条) / 专业低频 (1条主锚)</code> 并按科学/文化含金量排序过滤，杜绝少见词铺满平庸例句或机翻噪音（次要例句默认折叠）。</li>
+        <li><strong>高低频分级与线索预算 (v${escapeHtml(APP_VERSION)})</strong>：自动标定 <code>核心高频 (4条) / 学科常用 (3条) / 专业低频 (2条)</code> 并按科学/文化含金量排序过滤，避免少见词铺满平庸例句或机翻噪音，同时保留双视角高密度线索（其余例句默认折叠）。</li>
         <li><strong>人体工学防依赖与双语管理</strong>：<code>⚙ 设置</code> 支持「简体中文 / English」切换，并采用 <strong>EN-First 排序 + 零模糊哑光遮罩 / 纯英折叠 / 单键 <kbd>T</kbd> 窥视</strong>（消除暗色多行糊斑视疲劳）。</li>
       </ul>
     </div>

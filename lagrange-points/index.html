@@ -73,15 +73,22 @@
       background: none; border: 1px solid var(--line); border-radius: 3px; padding: 5px 11px; font-weight: 500;
     }
     .btn:hover { background: rgba(219, 230, 234, 0.08); }
-    .btn.solid { background: var(--solid); color: var(--ink); }
+    .btn.solid, .btn.on { background: var(--solid); color: var(--ink); }
+    .btn.on { font-weight: 600; }
     .btn.solid:hover { background: #2f5a70; }
     .btn.danger { color: #f08ab4; border-color: #f08ab4; }
     .btn.danger:hover { background: rgba(240, 138, 180, 0.1); }
 
     #stage {
       position: fixed; top: var(--bar); bottom: var(--foot); left: 0; right: 0; z-index: 1;
+      display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr;
     }
-    #simCanvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+    .pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+    .pane + .pane { display: none; }
+    body.dual #stage { grid-template-columns: 1fr 1fr; }
+    body.dual .pane + .pane { display: block; border-left: 1.5px solid var(--line); }
+    body.dual .tabs { display: none; }
+    .pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
 
     .cartouche {
       position: fixed; left: 0; right: 0; bottom: 0; height: var(--foot); z-index: 20;
@@ -124,7 +131,9 @@
       .bar { flex-wrap: wrap; gap: 6px 14px; align-content: center; padding: 6px 12px; }
       .brand p { display: none; }
       .brand { order: 1; }
-      #toggleDrawerBtn { order: 2; }
+      #toggleDrawerBtn, #btnDual { order: 2; }
+      body.dual #stage { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+      body.dual .pane + .pane { border-left: 0; border-top: 1.5px solid var(--line); }
       .tabs { order: 3; align-self: auto; }
       .speeds { order: 4; }
       .cartouche { flex-direction: column; align-items: stretch; justify-content: center; gap: 4px; padding: 6px 12px; }
@@ -229,11 +238,13 @@
       <button id="spd-5" class="spd-btn" onclick="setSimSpeed(5)">5×</button>
     </div>
 
+    <button id="btnDual" class="btn" aria-pressed="false" onclick="toggleDual()" title="左边共转系、右边惯性系，同时观看同一批探测器">双窗口</button>
     <button id="toggleDrawerBtn" class="btn" onclick="toggleControlDrawer()" aria-expanded="true" aria-controls="controlDrawer">控制面板</button>
   </header>
 
   <div id="stage">
-    <canvas id="simCanvas"></canvas>
+    <div class="pane" id="pane0"><canvas id="simCanvas"></canvas></div>
+    <div class="pane" id="pane1"><canvas id="simCanvas2"></canvas></div>
   </div>
 
   <aside id="controlDrawer" class="panel" aria-label="控制面板">
@@ -275,6 +286,7 @@
       <label class="row"><span>势能等值线与分带着色（仅共转系）</span><input id="chkContours" type="checkbox" checked onchange="toggleContours()" /></label>
       <label class="row"><span>速度与引力矢量</span><input id="chkVectors" type="checkbox" checked onchange="requestRedraw()" /></label>
       <label class="row"><span>参考圆与三角形连线</span><input id="chkGeometry" type="checkbox" checked onchange="requestRedraw()" /></label>
+      <label class="row"><span>突出选中的探测器，淡化其余尾迹与矢量（点一下探测器即可选中）</span><input id="chkDim" type="checkbox" checked onchange="state.dimOthers=this.checked;requestRedraw()" /></label>
       <div>
         <div class="row" style="cursor:default; margin-bottom:2px"><span>轨迹尾迹长度</span><span id="trailLenLabel" style="font-weight:600; font-variant-numeric:tabular-nums">450</span></div>
         <input id="trailSlider" type="range" min="60" max="3000" step="30" value="450"
@@ -339,16 +351,9 @@
      * ============================================================================
      */
 
-    const canvas = document.getElementById('simCanvas');
-    const ctx = canvas.getContext('2d');
-
-    // Offscreen canvas 用于缓存洛希有效势能等高线，保证 60fps 流畅渲染
-    const contourCanvas = document.createElement('canvas');
-    const contourCtx = contourCanvas.getContext('2d');
-
-    // Offscreen canvas 缓存深空背景渐变与星点（只在尺寸变化时重绘）
-    const bgCanvas = document.createElement('canvas');
-    const bgCtx = bgCanvas.getContext('2d');
+    // 当前窗格的画布与缓存（见下方 panes：单窗口时只有一个，双窗口时两个轮流占用这些变量）
+    let canvas, ctx, contourCanvas, contourCtx, contourMeta;
+    let cssW = 0, cssH = 0, dpr = 1;   // 逻辑尺寸（CSS 像素）与设备像素比；所有绘制与交互都用 CSS 像素
 
     // 全局状态配置
     const state = {
@@ -376,12 +381,56 @@
         currScreenY: 0
       },
       drawerOpen: true,
+      dual: false,              // 双窗口：左共转系，右惯性系
+      dimOthers: true,          // 只突出选中的探测器
       dirty: true               // 是否需要重绘（暂停时只在画面变化时才画）
     };
 
     function requestRedraw() {
       state.dirty = true;
     }
+
+    // ----------------------------------------------------------------------------
+    // 窗格：每个窗格有自己的画布、参考系、缩放 / 平移和等高线缓存；
+    // 物理和探测器是共享的。绘制 / 交互前先 activatePane，把窗格的视图载入全局变量。
+    // ----------------------------------------------------------------------------
+    function makePane(el, frame) {
+      const cc = document.createElement('canvas');
+      return {
+        canvas: el, ctx: el.getContext('2d'),
+        contourCanvas: cc, contourCtx: cc.getContext('2d'),
+        contourMeta: { valid: false, zoom: 1, ox: 0, oy: 0, ppu: 1, dirty: true },
+        tintCanvas: null, tintCtx: null, tintImg: null,
+        frame, zoom: 1, view: { ox: 0, oy: 0 }, baseScale: 240, cssW: 0, cssH: 0, dpr: 1
+      };
+    }
+    const panes = [
+      makePane(document.getElementById('simCanvas'), 'rotating'),
+      makePane(document.getElementById('simCanvas2'), 'inertial')
+    ];
+    let curPane = null;     // 当前载入全局变量的窗格
+    let focusPane = panes[0]; // 用户最后操作的窗格（缩放按钮、键盘、收藏夹作用于它）
+
+    function loadPane(p) {
+      curPane = p;
+      canvas = p.canvas; ctx = p.ctx;
+      contourCanvas = p.contourCanvas; contourCtx = p.contourCtx; contourMeta = p.contourMeta;
+      cssW = p.cssW; cssH = p.cssH; dpr = p.dpr;
+      state.frame = p.frame; state.zoom = p.zoom; state.view = p.view; state.baseScale = p.baseScale;
+    }
+    function savePane(p) { p.frame = state.frame; p.zoom = state.zoom; }
+    function activatePane(p) {
+      if (curPane === p) return;
+      if (curPane) savePane(curPane);
+      loadPane(p);
+    }
+    function visiblePanes() { return state.dual ? panes : [panes[0]]; }
+    /** 设置某个窗格的视图（不论它是否当前载入） */
+    function setPaneView(p, zoom, ox, oy) {
+      if (p === curPane) state.zoom = zoom; else p.zoom = zoom;
+      p.view.ox = ox; p.view.oy = oy;
+    }
+    loadPane(panes[0]);
 
     // 探测器配色方案
     const PROBE_PALETTE = [
@@ -554,8 +603,8 @@
 
     // 视图锚点：画布略偏左，给右侧控制面板留出空间。
     // state.view.(ox, oy) 是锚点处显示的世界坐标，缩放 / 平移都只改它们。
-    function anchorX() { return canvas.width * 0.5; }
-    function anchorY() { return canvas.height * 0.5; }
+    function anchorX() { return cssW * 0.5; }
+    function anchorY() { return cssH * 0.5; }
 
     /**
      * 世界坐标 -> 屏幕画布坐标（注意 Y 轴向上为正）
@@ -587,11 +636,8 @@
     //    - 缩放 / 平移过程中直接把旧缓存做仿射变换，停手 140ms 后才重新计算
     // ----------------------------------------------------------------------------
 
-    const contourMeta = { valid: false, zoom: 1, ox: 0, oy: 0, ppu: 1 };
-    let contourDirty = true;
     let viewChangedAt = 0;
     let gridBuf = null, minBuf = null, maxBuf = null;
-    let tintCanvas = null, tintCtx = null, tintImg = null;
     // 势能分带底色（类似海图的浅滩色带）：下标 = 该点已越过的等势线条数
     const TINT = [
       [0, 0, 0, 0],
@@ -601,21 +647,27 @@
     ];
 
     function invalidateContours() {
-      contourDirty = true;
+      for (const p of panes) p.contourMeta.dirty = true;
       requestRedraw();
     }
 
     function renderRocheContoursCache() {
-      const w = canvas.width;
-      const h = canvas.height;
+      const w = cssW;
+      const h = cssH;
       if (w === 0 || h === 0) return;
 
-      if (contourCanvas.width !== w || contourCanvas.height !== h) {
-        contourCanvas.width = w;
-        contourCanvas.height = h;
+      // 缓存按设备像素分辨率建，线条在高分屏上也清晰；内部坐标仍用 CSS 像素
+      const cw = canvas.width, ch = canvas.height;
+      if (contourCanvas.width !== cw || contourCanvas.height !== ch) {
+        contourCanvas.width = cw;
+        contourCanvas.height = ch;
       } else {
-        contourCtx.clearRect(0, 0, w, h);
+        contourCtx.setTransform(1, 0, 0, 1, 0, 0);
+        contourCtx.clearRect(0, 0, cw, ch);
       }
+      contourCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      contourCtx.lineCap = 'round';
+      contourCtx.lineJoin = 'round';
       contourMeta.valid = false;
 
       if (!state.showContours) return;
@@ -642,7 +694,7 @@
       ];
 
       // 网格采样步长（像素）：大屏适当放宽
-      const step = (w * h > 1600000) ? 10 : 8;
+      const step = (w * h > 1200000) ? 8 : 6;
       const cols = Math.ceil(w / step) + 1;
       const rows = Math.ceil(h / step) + 1;
       const cells = (cols - 1) * (rows - 1);
@@ -683,20 +735,20 @@
 
       // 分带着色：单独在更细的网格（4px）上取样上色再放大，色带边缘更平滑；等值线画在其上
       {
-        if (!tintCanvas) {
-          tintCanvas = document.createElement('canvas');
-          tintCtx = tintCanvas.getContext('2d');
+        if (!curPane.tintCanvas) {
+          curPane.tintCanvas = document.createElement('canvas');
+          curPane.tintCtx = curPane.tintCanvas.getContext('2d');
         }
-        const ts = (w * h > 1600000) ? 6 : 4;
+        const ts = (w * h > 1200000) ? 4 : 3;
         const tc = Math.ceil(w / ts) + 1;
         const tr = Math.ceil(h / ts) + 1;
-        if (tintCanvas.width !== tc || tintCanvas.height !== tr) {
-          tintCanvas.width = tc;
-          tintCanvas.height = tr;
-          tintImg = tintCtx.createImageData(tc, tr);
+        if (curPane.tintCanvas.width !== tc || curPane.tintCanvas.height !== tr) {
+          curPane.tintCanvas.width = tc;
+          curPane.tintCanvas.height = tr;
+          curPane.tintImg = curPane.tintCtx.createImageData(tc, tr);
         }
         const th = levels.map(l => l.val).sort((x, y) => x - y);
-        const data = tintImg.data;
+        const data = curPane.tintImg.data;
         let o = 0;
         for (let r = 0; r < tr; r++) {
           const wy = (ay - r * ts) / ppu + oy;
@@ -708,9 +760,9 @@
             data[o] = col[0]; data[o + 1] = col[1]; data[o + 2] = col[2]; data[o + 3] = col[3];
           }
         }
-        tintCtx.putImageData(tintImg, 0, 0);
+        curPane.tintCtx.putImageData(curPane.tintImg, 0, 0);
         contourCtx.imageSmoothingEnabled = true;
-        contourCtx.drawImage(tintCanvas, 0, 0, tc, tr, 0, 0, tc * ts, tr * ts);
+        contourCtx.drawImage(curPane.tintCanvas, 0, 0, tc, tr, 0, 0, tc * ts, tr * ts);
       }
 
       const ip = (a, b, t) => {
@@ -786,9 +838,9 @@
       if (state.frame !== 'rotating' || !state.showContours) return false;
       const moved = contourMeta.zoom !== state.zoom ||
         contourMeta.ox !== state.view.ox || contourMeta.oy !== state.view.oy;
-      if (contourDirty || !contourMeta.valid || (moved && now - viewChangedAt > 140)) {
+      if (contourMeta.dirty || !contourMeta.valid || (moved && now - viewChangedAt > 140)) {
         renderRocheContoursCache();
-        contourDirty = false;
+        contourMeta.dirty = false;
         return true;
       }
       return false;
@@ -801,19 +853,19 @@
       const moved = contourMeta.zoom !== state.zoom ||
         contourMeta.ox !== state.view.ox || contourMeta.oy !== state.view.oy;
       if (!moved) {
-        ctx.drawImage(contourCanvas, 0, 0);
+        ctx.drawImage(contourCanvas, 0, 0, cssW, cssH);
         return;
       }
       const ppu = getPixelsPerUnit();
       const s = ppu / contourMeta.ppu;
       const ax = anchorX(), ay = anchorY();
       ctx.save();
-      ctx.setTransform(
+      ctx.transform(
         s, 0, 0, s,
         ax * (1 - s) + (contourMeta.ox - state.view.ox) * ppu,
         ay * (1 - s) - (contourMeta.oy - state.view.oy) * ppu
       );
-      ctx.drawImage(contourCanvas, 0, 0);
+      ctx.drawImage(contourCanvas, 0, 0, cssW, cssH);
       ctx.restore();
     }
 
@@ -972,7 +1024,7 @@
     function updateTelemetryUI() {
       document.getElementById('telemetryCount').textContent = state.probes.length;
       const badge = document.getElementById('telemetryBadge');
-      badge.textContent = state.frame === 'rotating' ? '共转参考系' : '惯性参考系';
+      badge.textContent = state.dual ? '双窗口：共转系 + 惯性系' : (state.frame === 'rotating' ? '共转参考系' : '惯性参考系');
 
       const p = state.probes.find(item => item.id === state.selectedProbeId) || state.probes[state.probes.length - 1];
       if (!p) {
@@ -1079,7 +1131,7 @@
 
     /** 图廓：双线边框 + 刻度（单位 = 两主天体间距），像海图的经纬刻度边 */
     function drawChartFrame() {
-      const w = canvas.width, h = canvas.height;
+      const w = cssW, h = cssH;
       const outer = 6, inner = 14;
       const ppu = getPixelsPerUnit();
       const ax = anchorX(), ay = anchorY();
@@ -1150,13 +1202,14 @@
     }
 
     function render() {
-      const w = canvas.width;
-      const h = canvas.height;
+      if (!cssW || !cssH) return;
       const mu = state.mu;
       const ppu = getPixelsPerUnit();
 
-      // 1. 夜间海图底色（离屏缓存，仅窗口尺寸变化时重绘）
-      ctx.drawImage(bgCanvas, 0, 0);
+      // 1. 夜间海图底色。所有绘制用 CSS 像素，由 dpr 变换映射到设备像素，高分屏上线条不再发糊 / 起锯齿
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = PAPER;
+      ctx.fillRect(0, 0, cssW, cssH);
 
       // 2. 洛希有效势能：分带着色 + 等值线（仅在共转参考系下物理意义明确）
       if (state.frame === 'rotating' && state.showContours && contourMeta.valid) {
@@ -1275,50 +1328,16 @@
       ctx.restore();
 
       // 7. 所有探测器：轨迹、矢量、本体
+      const sel = state.selectedProbeId;
+      const dimOn = state.dimOthers && sel != null && state.probes.length > 1;
       for (const p of state.probes) {
-        const tl = p.trail.length;
-        if (tl > 1) {
-          ctx.save();
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          const inertial = state.frame !== 'rotating';
-          const tax = anchorX(), tay = anchorY();
-          const tox = state.view.ox, toy = state.view.oy;
-          const batches = 8;
-          const batchSize = Math.ceil(tl / batches);
-
-          for (let b = 0; b < batches; b++) {
-            const startIdx = b * batchSize;
-            const endIdx = Math.min(tl - 1, (b + 1) * batchSize);
-            if (startIdx >= endIdx) continue;
-
-            ctx.beginPath();
-            ctx.strokeStyle = p.color;
-            ctx.globalAlpha = 0.15 + ((b + 1) / batches) * 0.85;
-            ctx.lineWidth = 1.2 + (b / batches) * 1.2;
-
-            for (let i = startIdx; i <= endIdx; i++) {
-              const pt = p.trail[i];
-              let wx = pt.xr, wy = pt.yr;
-              if (inertial) {
-                // 惯性系下，历史轨迹点按其记录时刻 pt.t 旋转
-                wx = pt.xr * pt.c - pt.yr * pt.s;
-                wy = pt.xr * pt.s + pt.yr * pt.c;
-              }
-              const sx = tax + (wx - tox) * ppu;
-              const sy = tay - (wy - toy) * ppu;
-              if (i === startIdx) ctx.moveTo(sx, sy);
-              else ctx.lineTo(sx, sy);
-            }
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
+        const isSel = !dimOn || p.id === sel;
+        drawTrail(p, ppu, isSel ? 1 : 0.4);
 
         const currWorld = rotatingToDisplayWorld(p.x, p.y, state.simTime);
         const currScreen = worldToScreen(currWorld.x, currWorld.y);
 
-        if (state.showVectors && !p.crashed) {
+        if (state.showVectors && !p.crashed && isSel) {
           let vxDisp, vyDisp;
           if (state.frame === 'rotating') {
             vxDisp = p.vx;
@@ -1370,12 +1389,12 @@
           ctx.stroke();
         } else {
           ctx.strokeStyle = p.color;
-          ctx.globalAlpha = 0.5;
+          ctx.globalAlpha = isSel ? 0.85 : 0.35;
           ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.arc(currScreen.x, currScreen.y, 8.5, 0, Math.PI * 2);
+          ctx.arc(currScreen.x, currScreen.y, isSel ? 9.5 : 8, 0, Math.PI * 2);
           ctx.stroke();
-          ctx.globalAlpha = 1;
+          ctx.globalAlpha = isSel ? 1 : 0.8;
           ctx.fillStyle = p.color;
           ctx.strokeStyle = INK;
           ctx.lineWidth = 1.2;
@@ -1388,7 +1407,7 @@
       }
 
       // 8. 拖拽发射时的速度引导线
-      if (state.dragLaunch.active) {
+      if (state.dragLaunch.active && state.dragLaunch.pane === curPane) {
         const { startScreenX, startScreenY, currScreenX, currScreenY } = state.dragLaunch;
         ctx.save();
         ctx.beginPath();
@@ -1415,12 +1434,91 @@
       // 9. 图廓与刻度，最后盖住边缘
       drawChartFrame();
 
-      // 10. 图例
+      // 10. 图例与窗格标题
       drawLegend();
+      if (state.dual) drawPaneTitle();
+    }
+
+    /**
+     * 尾迹：先按屏幕距离抽稀（贴得太近的点丢掉，抖动和锯齿的主要来源），
+     * 再用二次曲线过中点连成平滑曲线；分 24 段，每段 alpha 和线宽单调增加，
+     * 越旧越细越透明，尾部渐隐到几乎不可见，这样同屏多条轨道也能分清新旧。
+     * 每段只 stroke 一次，段间无圆帽，所以半透明处不会出现重叠的亮点。
+     */
+    let trailX = new Float32Array(4096), trailY = new Float32Array(4096);
+    function drawTrail(p, ppu, strength) {
+      const tr = p.trail;
+      const tl = tr.length;
+      if (tl < 2) return;
+      if (trailX.length < tl) { trailX = new Float32Array(tl * 2); trailY = new Float32Array(tl * 2); }
+      const inertial = state.frame !== 'rotating';
+      const ax = anchorX(), ay = anchorY();
+      const ox = state.view.ox, oy = state.view.oy;
+      let n = 0, lx = 0, ly = 0;
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (let i = 0; i < tl; i++) {
+        const pt = tr[i];
+        let wx = pt.xr, wy = pt.yr;
+        if (inertial) {
+          // 惯性系下，历史轨迹点按其记录时刻旋转
+          wx = pt.xr * pt.c - pt.yr * pt.s;
+          wy = pt.xr * pt.s + pt.yr * pt.c;
+        }
+        const sx = ax + (wx - ox) * ppu;
+        const sy = ay - (wy - oy) * ppu;
+        if (i < tl - 1 && n > 0 && Math.abs(sx - lx) + Math.abs(sy - ly) < 1.8) continue;
+        trailX[n] = sx; trailY[n] = sy; n++;
+        lx = sx; ly = sy;
+        if (sx < minX) minX = sx; if (sx > maxX) maxX = sx;
+        if (sy < minY) minY = sy; if (sy > maxY) maxY = sy;
+      }
+      if (n < 2) return;
+      if (maxX < 0 || minX > cssW || maxY < 0 || minY > cssH) return; // 整条轨迹都在画面外
+
+      const X = trailX, Y = trailY;
+      const m = n - 2;                     // 二次曲线段数
+      const nb = Math.max(1, Math.min(24, Math.floor(n / 3)));
+      const boost = p.crashed ? 0.45 : 1;
+      ctx.save();
+      ctx.lineCap = 'butt';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = p.color;
+      for (let b = 0; b < nb; b++) {
+        const u = (b + 0.5) / nb;          // 0 = 最旧，1 = 最新
+        let i0, i1;
+        if (m < 1) { i0 = 1; i1 = 1; } else { i0 = 1 + Math.floor(b * m / nb); i1 = 1 + Math.floor((b + 1) * m / nb); }
+        const last = b === nb - 1;
+        if (i1 <= i0 && !last) continue;
+        ctx.beginPath();
+        if (i0 === 1) ctx.moveTo(X[0], Y[0]);
+        else ctx.moveTo((X[i0 - 1] + X[i0]) * 0.5, (Y[i0 - 1] + Y[i0]) * 0.5);
+        for (let i = i0; i < i1; i++) {
+          ctx.quadraticCurveTo(X[i], Y[i], (X[i] + X[i + 1]) * 0.5, (Y[i] + Y[i + 1]) * 0.5);
+        }
+        if (last) ctx.lineTo(X[n - 1], Y[n - 1]);
+        ctx.globalAlpha = (0.05 + 0.88 * Math.pow(u, 1.6)) * strength * boost;
+        ctx.lineWidth = (0.8 + 1.5 * u) * (strength === 1 ? 1.15 : 0.9);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawPaneTitle() {
+      ctx.save();
+      ctx.font = `italic 600 15px ${FONT_SERIF}`;
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 4;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(14, 26, 34, 0.9)';
+      const t = state.frame === 'rotating' ? '共转参考系' : '惯性参考系';
+      ctx.strokeText(t, cssW * 0.5, 40);
+      ctx.fillStyle = INK;
+      ctx.fillText(t, cssW * 0.5, 40);
+      ctx.restore();
     }
 
     function drawLegend() {
-      if (canvas.width < 420) return;
+      if (cssW < 560) return;
       ctx.save();
       const x = 30;
       const y = 40;
@@ -1434,7 +1532,7 @@
       ctx.fillText('万有引力合力', x + 108, y);
 
       ctx.textAlign = 'right';
-      ctx.fillText('坐标单位：两主天体间距', canvas.width - 30, y);
+      ctx.fillText('坐标单位：两主天体间距', cssW - 30, y);
       ctx.restore();
     }
 
@@ -1449,6 +1547,7 @@
     }
 
     function setReferenceFrame(frame) {
+      if (state.dual) return;     // 双窗口时左右窗格各有固定参考系
       state.frame = frame;
       setOn(document.getElementById('btnFrameRotating'), frame === 'rotating');
       setOn(document.getElementById('btnFrameInertial'), frame !== 'rotating');
@@ -1517,10 +1616,33 @@
     }
 
     function resetView() {
-      state.zoom = 1.0;
-      state.view.ox = 0;
-      state.view.oy = 0;
+      for (const p of panes) setPaneView(p, 1, 0, 0);
       onViewChanged();
+    }
+
+    let singleFrame = 'rotating';
+    function toggleDual() {
+      activatePane(panes[0]);
+      focusPane = panes[0];
+      state.dual = !state.dual;
+      if (state.dual) {
+        singleFrame = state.frame;
+        state.frame = 'rotating';
+        panes[1].frame = 'inertial';
+        panes[1].zoom = state.zoom;
+        panes[1].view.ox = state.view.ox; panes[1].view.oy = state.view.oy;
+      } else {
+        state.frame = singleFrame;
+        pointers.clear(); gestureMode = 'none'; gesturePane = null;
+      }
+      document.body.classList.toggle('dual', state.dual);
+      setOn(document.getElementById('btnDual'), state.dual);
+      setOn(document.getElementById('btnFrameRotating'), state.frame === 'rotating');
+      setOn(document.getElementById('btnFrameInertial'), state.frame !== 'rotating');
+      handleResize();
+      invalidateContours();
+      updateZoomLabel();
+      updateTelemetryUI();
     }
 
     function clearProbes() {
@@ -1590,6 +1712,7 @@
     let launchPointerId = null;
     let panLast = { x: 0, y: 0 };
     let pinchLast = null;
+    let gesturePane = null;         // 正在进行手势的窗格（避免两根手指分落两个窗格）
 
     function pinchMetrics() {
       const pts = Array.from(pointers.values()).slice(0, 2);
@@ -1602,6 +1725,7 @@
       if (e.pointerType === 'mouse' && e.button > 2) return;
       const pos = getPointerPos(e);
       pointers.set(e.pointerId, pos);
+      gesturePane = curPane;
       try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* 忽略 */ }
 
       if (pointers.size >= 2) {
@@ -1625,6 +1749,7 @@
       gestureMode = 'launch';
       launchPointerId = e.pointerId;
       state.dragLaunch.active = true;
+      state.dragLaunch.pane = curPane;
       state.dragLaunch.startScreenX = pos.x;
       state.dragLaunch.startScreenY = pos.y;
       state.dragLaunch.currScreenX = pos.x;
@@ -1702,7 +1827,13 @@
           const pos = getPointerPos(e);
           state.dragLaunch.currScreenX = pos.x;
           state.dragLaunch.currScreenY = pos.y;
-          fireLaunch();
+          const moved = Math.hypot(pos.x - state.dragLaunch.startScreenX, pos.y - state.dragLaunch.startScreenY);
+          if (moved < 5 && pickProbe(pos.x, pos.y)) {
+            state.dragLaunch.active = false;   // 轻点在探测器上：选中它，而不是再发射一个
+            requestRedraw();
+          } else {
+            fireLaunch();
+          }
         }
       }
       pointers.delete(e.pointerId);
@@ -1711,26 +1842,52 @@
       } else {
         gestureMode = 'none';
       }
-      if (pointers.size === 0) gestureMode = 'none';
+      if (pointers.size === 0) { gestureMode = 'none'; gesturePane = null; }
       if (gestureMode !== 'pan') canvas.style.cursor = '';
     }
 
-    canvas.addEventListener('pointerdown', onPointerDown);
-    canvas.addEventListener('pointermove', onPointerMove);
-    canvas.addEventListener('pointerup', (e) => endPointer(e, false));
-    canvas.addEventListener('pointercancel', (e) => endPointer(e, true));
-    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    /** 屏幕点附近 16 像素内最近的探测器：选中并返回 true */
+    function pickProbe(sx, sy) {
+      let best = null, bestD = 16;
+      for (const p of state.probes) {
+        const w = rotatingToDisplayWorld(p.x, p.y, state.simTime);
+        const sp = worldToScreen(w.x, w.y);
+        const d = Math.hypot(sp.x - sx, sp.y - sy);
+        if (d < bestD) { bestD = d; best = p; }
+      }
+      if (!best) return false;
+      state.selectedProbeId = best.id;
+      updateTelemetryUI();
+      return true;
+    }
 
-    canvas.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const rect = canvas.getBoundingClientRect();
-      let dy = e.deltaY;
-      if (e.deltaMode === 1) dy *= 33;        // 行
-      else if (e.deltaMode === 2) dy *= 400;  // 页
-      dy = Math.max(-300, Math.min(300, dy));
-      const k = e.ctrlKey ? 0.01 : 0.0018;    // 触控板捏合（ctrl+wheel）更灵敏
-      zoomAt(Math.exp(-dy * k), e.clientX - rect.left, e.clientY - rect.top);
-    }, { passive: false });
+    // 每个窗格各自绑定；事件先把该窗格载入全局变量，再走同一套处理函数
+    for (const p of panes) {
+      const el = p.canvas;
+      const enter = (e, isDown) => {
+        if (isDown) {
+          if (pointers.size > 0 && gesturePane !== p) return false;
+        } else if (gesturePane && gesturePane !== p) return false;
+        focusPane = p; activatePane(p);
+        return true;
+      };
+      el.addEventListener('pointerdown', (e) => { if (enter(e, true)) onPointerDown(e); });
+      el.addEventListener('pointermove', (e) => { if (enter(e, false)) onPointerMove(e); });
+      el.addEventListener('pointerup', (e) => { if (enter(e, false)) endPointer(e, false); });
+      el.addEventListener('pointercancel', (e) => { if (enter(e, false)) endPointer(e, true); });
+      el.addEventListener('contextmenu', (e) => e.preventDefault());
+      el.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        focusPane = p; activatePane(p);
+        const rect = el.getBoundingClientRect();
+        let dy = e.deltaY;
+        if (e.deltaMode === 1) dy *= 33;        // 行
+        else if (e.deltaMode === 2) dy *= 400;  // 页
+        dy = Math.max(-300, Math.min(300, dy));
+        const k = e.ctrlKey ? 0.01 : 0.0018;    // 触控板捏合（ctrl+wheel）更灵敏
+        zoomAt(Math.exp(-dy * k), e.clientX - rect.left, e.clientY - rect.top);
+      }, { passive: false });
+    }
 
     window.addEventListener('keydown', (e) => {
       const tag = e.target && e.target.tagName;
@@ -2091,15 +2248,18 @@
       }
 
       if (f.focus) {
-        // 按当前画布大小，把要看的区域恰好放进画面
-        const fit = 0.8 * Math.min(canvas.width, canvas.height) / (f.focus.span * state.baseScale);
-        state.zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, fit));
-        state.view.ox = f.focus.cx;
-        state.view.oy = f.focus.cy;
+        // 按各窗格的画布大小，把要看的区域恰好放进画面；惯性系窗格以质心为中心，框住该区域离质心最远处
+        for (const p of visiblePanes()) {
+          let cx = f.focus.cx, cy = f.focus.cy, span = f.focus.span;
+          if (p.frame !== 'rotating') {
+            span = 2.3 * (Math.hypot(cx, cy) + span / 2);
+            cx = 0; cy = 0;
+          }
+          const fit = 0.8 * Math.min(p.cssW, p.cssH) / (span * p.baseScale);
+          setPaneView(p, Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, fit)), cx, cy);
+        }
       } else {
-        state.zoom = f.zoom;
-        state.view.ox = f.ox;
-        state.view.oy = f.oy;
+        setPaneView(panes[0], f.zoom, f.ox, f.oy);
       }
 
       clearProbes();
@@ -2232,28 +2392,31 @@
     // 11. 窗口自适应与主循环启动
     // ----------------------------------------------------------------------------
 
-    /** 夜间海图底色只画一次到离屏画布 */
-    function renderBackgroundCache() {
-      const w = canvas.width;
-      const h = canvas.height;
-      if (bgCanvas.width !== w || bgCanvas.height !== h) {
-        bgCanvas.width = w;
-        bgCanvas.height = h;
-      }
-      bgCtx.fillStyle = '#0e1a22';
-      bgCtx.fillRect(0, 0, w, h);
+    /** 画布按设备像素比放大（上限 2），绘制仍用 CSS 像素；隐藏的窗格跳过 */
+    function resizePane(p) {
+      const w = p.canvas.clientWidth, h = p.canvas.clientHeight;
+      if (!w || !h) return;
+      const d = Math.min(window.devicePixelRatio || 1, 2);
+      const bw = Math.round(w * d), bh = Math.round(h * d);
+      if (p.canvas.width !== bw) p.canvas.width = bw;
+      if (p.canvas.height !== bh) p.canvas.height = bh;
+      p.cssW = w; p.cssH = h; p.dpr = d;
+      p.baseScale = Math.min(260, Math.max(120, Math.min(w, h) * 0.36));
+      p.contourMeta.dirty = true;
     }
 
     function handleResize() {
-      // 画布尺寸由 CSS 布局决定（顶栏、底栏和右侧面板之间的区域）
-      canvas.width = canvas.clientWidth || window.innerWidth;
-      canvas.height = canvas.clientHeight || window.innerHeight;
-      state.baseScale = Math.min(260, Math.max(120, Math.min(canvas.width, canvas.height) * 0.36));
-      renderBackgroundCache();
-      invalidateContours();
+      if (curPane) savePane(curPane);
+      for (const p of panes) resizePane(p);
+      if (curPane) loadPane(curPane);
+      requestRedraw();
     }
 
     window.addEventListener('resize', handleResize);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => handleResize());
+      for (const p of panes) ro.observe(p.canvas.parentElement);
+    }
 
     let lastTimestamp = 0;
     let lastUiTime = 0;
@@ -2264,13 +2427,16 @@
 
       const running = state.simSpeed > 0;
       if (running) updatePhysics(dtSec);
-      const rebuilt = ensureContours(timestamp);
 
       // 暂停且画面没有变化时不重绘（省电 / 省 GPU）
-      if (running || state.dirty || rebuilt) {
-        state.dirty = false;
-        render();
+      const draw = running || state.dirty;
+      state.dirty = false;
+      for (const p of visiblePanes()) {
+        activatePane(p);
+        const rebuilt = ensureContours(timestamp);
+        if (draw || rebuilt) render();
       }
+      activatePane(focusPane.canvas.clientWidth ? focusPane : panes[0]);
 
       // 遥测面板写 DOM 较贵，限制在约 10Hz
       if (timestamp - lastUiTime > 100) {

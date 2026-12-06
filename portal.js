@@ -6,12 +6,18 @@
  */
 
 const STORAGE_KEY = 'artifact-portal-ratings-v1';
+const VIEW_STORAGE_KEY = 'artifact-portal-view-v1';
 
 const PORTAL_FALLBACK_META = {
   name: 'artifact-portal',
-  version: '0.3.0',
+  version: '0.4.0',
   components: ['index.html', 'portal.css', 'portal.js', 'portal.json'],
   changelog: [
+    {
+      version: '0.4.0',
+      date: '2026-12-06',
+      summary: '新增网格/列表视图切换与 −/+ 展示尺寸滑块（调节卡片密度与缩略图大小，自动记忆本地偏好）。'
+    },
     {
       version: '0.3.0',
       date: '2026-12-06',
@@ -468,6 +474,7 @@ async function initPortal() {
   });
 
   updateSummaryAndView();
+  initViewControls(grid);
   await Promise.allSettled([
     initPortalSelfVersion(),
     hydrateArtifactVersions(cards)
@@ -475,6 +482,79 @@ async function initPortal() {
   if (sortSelect.value === 'version-desc') {
     updateSummaryAndView();
   }
+}
+
+function initViewControls(grid) {
+  const viewBtns = Array.from(document.querySelectorAll('.view-btn[data-view-mode]'));
+  const sizeRange = document.getElementById('size-range');
+  const decBtn = document.getElementById('btn-size-dec');
+  const incBtn = document.getElementById('btn-size-inc');
+  if (!grid || !sizeRange) return;
+
+  let prefs = { view: 'grid', size: 35 };
+  try {
+    const saved = JSON.parse(localStorage.getItem(VIEW_STORAGE_KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      if (saved.view === 'grid' || saved.view === 'list') prefs.view = saved.view;
+      if (Number.isFinite(Number(saved.size))) {
+        prefs.size = Math.min(100, Math.max(0, Number(saved.size)));
+      }
+    }
+  } catch {
+    // Ignore storage read issues.
+  }
+
+  function applyAndSave() {
+    const size = Math.min(100, Math.max(0, Math.round(prefs.size)));
+    prefs.size = size;
+    const cardMin = Math.round(178 + (size / 100) * (440 - 178));
+    const listThumb = Math.round(96 + (size / 100) * (240 - 96));
+
+    grid.dataset.view = prefs.view;
+    document.documentElement.style.setProperty('--card-min', `${cardMin}px`);
+    document.documentElement.style.setProperty('--list-thumb', `${listThumb}px`);
+    document.documentElement.style.setProperty('--slider-pct', `${size}%`);
+    sizeRange.value = String(size);
+
+    viewBtns.forEach((btn) => {
+      const active = btn.dataset.viewMode === prefs.view;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    try {
+      localStorage.setItem(VIEW_STORAGE_KEY, JSON.stringify(prefs));
+    } catch {
+      // Ignore storage write issues.
+    }
+  }
+
+  viewBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.viewMode;
+      if (next === 'grid' || next === 'list') {
+        prefs.view = next;
+        applyAndSave();
+      }
+    });
+  });
+
+  sizeRange.addEventListener('input', () => {
+    prefs.size = Number(sizeRange.value);
+    applyAndSave();
+  });
+
+  decBtn?.addEventListener('click', () => {
+    prefs.size = Math.max(0, prefs.size - 10);
+    applyAndSave();
+  });
+
+  incBtn?.addEventListener('click', () => {
+    prefs.size = Math.min(100, prefs.size + 10);
+    applyAndSave();
+  });
+
+  applyAndSave();
 }
 
 async function initPortalSelfVersion() {

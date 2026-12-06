@@ -1,6 +1,6 @@
 {
   "name": "artifact-portal",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "components": [
     "index.html",
     "portal.css",
@@ -8,6 +8,11 @@
     "portal.json"
   ],
   "changelog": [
+    {
+      "version": "0.4.0",
+      "date": "2026-12-06",
+      "summary": "新增网格/列表视图切换与 −/+ 展示尺寸滑块（调节卡片密度与缩略图大小，自动记忆本地偏好）。"
+    },
     {
       "version": "0.3.0",
       "date": "2026-12-06",

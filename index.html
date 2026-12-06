@@ -11,11 +11,30 @@
     <div>
       <div class="portal-title-row">
         <h1>Artifact</h1>
-        <button type="button" id="portal-ver-trigger" class="portal-ver-btn" title="主页版本与组件变更记录">v0.3.0</button>
+        <button type="button" id="portal-ver-trigger" class="portal-ver-btn" title="主页版本与组件变更记录">v0.4.0</button>
       </div>
       <p class="intro">交互式作品 / Interactive artifacts</p>
     </div>
-    <div class="header-controls" aria-label="筛选与排序">
+    <div class="header-controls" aria-label="视图、筛选与排序">
+      <div class="view-controls" role="group" aria-label="视图切换">
+        <button type="button" class="view-btn is-active" data-view-mode="grid" aria-label="网格视图" aria-pressed="true" title="网格视图">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="3.5" height="3.5" rx="0.7"/><rect x="6.25" y="1.5" width="3.5" height="3.5" rx="0.7"/><rect x="11" y="1.5" width="3.5" height="3.5" rx="0.7"/>
+            <rect x="1.5" y="6.25" width="3.5" height="3.5" rx="0.7"/><rect x="6.25" y="6.25" width="3.5" height="3.5" rx="0.7"/><rect x="11" y="6.25" width="3.5" height="3.5" rx="0.7"/>
+            <rect x="1.5" y="11" width="3.5" height="3.5" rx="0.7"/><rect x="6.25" y="11" width="3.5" height="3.5" rx="0.7"/><rect x="11" y="11" width="3.5" height="3.5" rx="0.7"/>
+          </svg>
+        </button>
+        <button type="button" class="view-btn" data-view-mode="list" aria-label="列表视图" aria-pressed="false" title="列表视图">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <rect x="2" y="3" width="12" height="1.8" rx="0.9"/><rect x="2" y="7.1" width="12" height="1.8" rx="0.9"/><rect x="2" y="11.2" width="12" height="1.8" rx="0.9"/>
+          </svg>
+        </button>
+      </div>
+      <div class="size-control" role="group" aria-label="展示尺寸调节">
+        <button type="button" id="btn-size-dec" class="size-btn" aria-label="缩小展示尺寸" title="缩小">−</button>
+        <input id="size-range" class="size-range" type="range" min="0" max="100" step="5" value="35" aria-label="展示尺寸">
+        <button type="button" id="btn-size-inc" class="size-btn" aria-label="放大展示尺寸" title="放大">+</button>
+      </div>
       <input id="search-input" class="search-input" type="search" placeholder="搜索..." aria-label="搜索作品">
       <select id="sort-select" class="sort-select" aria-label="排序方式">
         <option value="default">默认排序</option>
@@ -476,7 +495,7 @@
   <footer class="portal-footer">
     <span>各作品版本内标于目录 <code>artifact.json</code></span>
     <span class="footer-sep">·</span>
-    <button type="button" id="portal-ver-footer" class="portal-ver-btn">主页组件 v0.3.0</button>
+    <button type="button" id="portal-ver-footer" class="portal-ver-btn">主页组件 v0.4.0</button>
   </footer>
 
   <dialog id="portal-changelog-dialog" class="portal-dialog" aria-labelledby="portal-dialog-title">

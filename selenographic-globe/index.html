@@ -64,6 +64,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible,svg:focus-visible{
 .k-crater .p,.k-basin .p{border-radius:50%}
 .k-basin .p{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-width:2px}
 .k-mountain .p{border:0;background:var(--stage-accent);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.k-mission.plan .p{background:transparent;border:1.5px solid var(--stage-accent);transform:rotate(45deg);width:7px;height:7px;margin:-3.5px 0 0 -3.5px;box-sizing:border-box}
 .k-mission .p{border:0;background:var(--stage-accent);transform:rotate(45deg);width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
 .k-crater .t,.k-basin .t,.k-mountain .t,.k-mission .t{left:11px;top:0;transform:translateY(-50%);font:500 11px/1 var(--mono);cursor:pointer;pointer-events:auto}
 .lbl.nt .t{opacity:0}
@@ -111,6 +112,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .tabs{display:flex;gap:0;margin:0 0 8px;border-bottom:1px solid var(--rule)}
 .tabs button{flex:1;padding:8px 6px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font:500 13px/1.2 var(--sans);cursor:pointer}
 .tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.flist .stx{margin-left:6px;color:var(--accent)}
 .flist h4{margin:10px 0 4px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .flist button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--fg);font:400 13px/1.3 var(--sans);padding:5px 4px;cursor:pointer}
 .flist button:hover,.flist button[aria-current="true"]{background:var(--soft);color:var(--accent)}
@@ -385,6 +387,17 @@ var FEATURES=[
  {id:'kaguya',t:'mission',k:'orbiter',la:"Kaguya (SELENE)",lat:null,lon:null},
  {id:'chy1',t:'mission',k:'orbiter',la:"Chandrayaan-1",lat:null,lon:null},
  {id:'change1',t:'mission',k:'orbiter',la:"Chang’e 1",lat:null,lon:null},
+ {id:'artemis2',t:'mission',k:'crewed',st:'done',la:'Artemis II',lat:null,lon:null,src:'https://en.wikipedia.org/wiki/Artemis_II'},
+ {id:'artemis3',t:'mission',k:'planned',st:'plan',la:'Artemis III',lat:null,lon:null,src:'https://en.wikipedia.org/wiki/Artemis_III'},
+ {id:'artemis4',t:'mission',k:'planned',st:'plan',la:'Artemis IV',lat:null,lon:null,src:'https://en.wikipedia.org/wiki/Artemis_IV'},
+ {id:'change7',t:'mission',k:'planned',st:'delay',la:"Chang’e 7",lat:-88.8,lon:123.4,src:'https://azmth.space/moon/missions/change-7'},
+ {id:'change8',t:'mission',k:'planned',st:'plan',la:"Chang’e 8",lat:null,lon:null,src:'https://en.wikipedia.org/wiki/Chang%27e_8'},
+ {id:'griffin1',t:'mission',k:'planned',st:'plan',la:'Griffin-1',lat:-85.28,lon:53.27,src:'https://jspacenews.com/launches/griffin-1-moon-lander-launch-queue-late-2026-explained/'},
+ {id:'im3',t:'mission',k:'planned',st:'plan',la:'IM-3',lat:7.5,lon:-59.0,src:'https://jspacenews.com/launches/griffin-1-moon-lander-launch-queue-late-2026-explained/'},
+ {id:'bghost2',t:'mission',k:'planned',st:'plan',la:'Blue Ghost Mission 2',lat:null,lon:null,src:'https://jspacenews.com/launches/griffin-1-moon-lander-launch-queue-late-2026-explained/'},
+ {id:'bluemoon1',t:'mission',k:'planned',st:'plan',la:'Blue Moon Mark 1',lat:null,lon:null,src:'https://jspacenews.com/launches/griffin-1-moon-lander-launch-queue-late-2026-explained/'},
+ {id:'chy4',t:'mission',k:'planned',st:'plan',la:'Chandrayaan-4',lat:null,lon:null,src:'https://newspaceeconomy.ca/2026/05/27/which-global-space-exploration-missions-are-planned-for-2026-and-2027/'},
+ {id:'luna26',t:'mission',k:'planned',st:'plan',la:'Luna 26',lat:null,lon:null,src:'https://newspaceeconomy.ca/2026/05/27/which-global-space-exploration-missions-are-planned-for-2026-and-2027/'},
  {id:'bruno',t:'crater',la:'Giordano Bruno',lat:35.9,lon:102.8,d:22},
  {id:'langrenus',t:'crater',la:'Langrenus',lat:-8.9,lon:61.1,d:132},
  {id:'petavius',t:'crater',la:'Petavius',lat:-25.1,lon:60.4,d:177},
@@ -401,6 +414,7 @@ var FEATURES=[
  {id:'apenninus',t:'mountain',la:'Montes Apenninus',lat:18.9,lon:-3.7,d:600},
  {id:'caucasus',t:'mountain',la:'Montes Caucasus',lat:38.4,lon:10.6,d:520},
 ];
+var PLAN_ASOF='2026-12-06'; // date the planned/active missions were last checked against their sources; update with the entries marked st:'plan' or 'delay'
 var BYID={}; FEATURES.forEach(function(f){BYID[f.id]=f});
 var LAYER={mare:'lMare',basin:'lCrater',crater:'lCrater',mountain:'lMtn',mission:'lLand'};
 var TIMES=[
@@ -420,7 +434,7 @@ zh:{
  hint:'拖动旋转 · 滚轮缩放 · 方向键微调',
  viewH:'视角',vEarth:'地球视角',vNear:'正面',vFar:'背面',vN:'北极',vS:'南极',
  phaseH:'月相',ageLabel:'月龄',play:'播放',pause:'暂停',lFull:'全亮（忽略月相）',
- layersH:'图层',lGrid:'经纬网（30°）',lOct:'Riccioli 八分区',lMare:'月海',lCrater:'环形山与盆地',lMtn:'山脉',lLand:'探测器着陆点',tabF:'地名',tabM:'探测器任务',gCrewed:'载人登月',gLander:'无人着陆器与月球车',gSample:'采样返回',gImpact:'撞击与坠毁',gOrbiter:'轨道器（无着陆点）',tCrewed:'载人登月',tLander:'无人着陆器',tSample:'采样返回',tImpact:'撞击与坠毁',tOrbiter:'轨道器',lRelief:'起伏明暗（由图像推算）',dataL:'数据图层',dNone:'无（只看贴图）',dTopo:'地形高程（LOLA）',dFree:'自由空间重力异常（GRAIL）',dBoug:'布格重力异常（GRAIL）',dCrust:'地壳厚度',dLo:{topo:'低',free:'负异常',bouguer:'低',crust:'薄'},dHi:{topo:'高',free:'正异常',bouguer:'高',crust:'厚'},dNote:{topo:'LOLA 激光测高的地形图，已带明暗：紫蓝为低、绿为中、红为高。最低处是背面的南极—艾特肯盆地，最高处在它的东北方。',free:'GRAIL 自由空间重力异常：红为正异常（该处的质量比预期多），蓝为负异常。近侧大型盆地中心出现红色“靶心”，那是质量瘤（mascon）；环形山和盆地外圈多为蓝色。',bouguer:'GRAIL 布格重力异常：扣除了地形本身的引力，剩下的是地下密度和地壳厚度的变化。盆地中心偏红到白（地壳薄、物质更密），背面高地偏蓝（地壳厚）。',crust:'地壳厚度：蓝为薄、绿到黄为中等、红到白为厚。近侧的大盆地（雨海、澄海、危海等）地壳最薄，背面高地最厚。'},dTier:{free:['负异常','接近 0','正异常'],topo:['偏低','中等','偏高'],bouguer:['偏低','中等','偏高'],crust:['偏薄','中等','偏厚']},dKind:{free:'重力',topo:'地形',bouguer:'布格重力',crust:'地壳'},dInfer:'据颜色推断',dHint:'把光标移到月面上，读数栏会按这一点的颜色给出正负或高低；这是从色带位置估计的，不是测量值。',dSrc:'数据图层的图像由用户提供，文件名对应 LOLA 的 LDEM_16 与 GRAIL 的 GRGM1200A 重力模型，色标没有标注数值，所以只表示相对高低。',altH:'观测者的大气',altL:'月亮高度',altSweep:'月亮升起（地平线 → 中天）',altFit:'匹配我的截图',altRd:'高度 {a}° · 大气质量 {b} · 相对中天，蓝光多损失 {c} 星等，整体变暗 {d} 星等（中天时视为白色）',
+ layersH:'图层',lGrid:'经纬网（30°）',lOct:'Riccioli 八分区',lMare:'月海',lCrater:'环形山与盆地',lMtn:'山脉',lLand:'探测器着陆点',tabF:'地名',tabM:'探测器任务',gCrewed:'载人登月',gLander:'无人着陆器与月球车',gSample:'采样返回',gImpact:'撞击与坠毁',gOrbiter:'轨道器（无着陆点）',tCrewed:'载人登月',tLander:'无人着陆器',tSample:'采样返回',tImpact:'撞击与坠毁',tOrbiter:'轨道器',tPlanned:'计划中的任务',gPlanned:'计划中与推迟',stPlan:'计划中',stDelay:'已推迟',cStatus:'状态',cTarget:'目标时间',cChecked:'核对于',cSrc:'来源',srcLink:'打开来源',lRelief:'起伏明暗（由图像推算）',dataL:'数据图层',dNone:'无（只看贴图）',dTopo:'地形高程（LOLA）',dFree:'自由空间重力异常（GRAIL）',dBoug:'布格重力异常（GRAIL）',dCrust:'地壳厚度',dLo:{topo:'低',free:'负异常',bouguer:'低',crust:'薄'},dHi:{topo:'高',free:'正异常',bouguer:'高',crust:'厚'},dNote:{topo:'LOLA 激光测高的地形图，已带明暗：紫蓝为低、绿为中、红为高。最低处是背面的南极—艾特肯盆地，最高处在它的东北方。',free:'GRAIL 自由空间重力异常：红为正异常（该处的质量比预期多），蓝为负异常。近侧大型盆地中心出现红色“靶心”，那是质量瘤（mascon）；环形山和盆地外圈多为蓝色。',bouguer:'GRAIL 布格重力异常：扣除了地形本身的引力，剩下的是地下密度和地壳厚度的变化。盆地中心偏红到白（地壳薄、物质更密），背面高地偏蓝（地壳厚）。',crust:'地壳厚度：蓝为薄、绿到黄为中等、红到白为厚。近侧的大盆地（雨海、澄海、危海等）地壳最薄，背面高地最厚。'},dTier:{free:['负异常','接近 0','正异常'],topo:['偏低','中等','偏高'],bouguer:['偏低','中等','偏高'],crust:['偏薄','中等','偏厚']},dKind:{free:'重力',topo:'地形',bouguer:'布格重力',crust:'地壳'},dInfer:'据颜色推断',dHint:'把光标移到月面上，读数栏会按这一点的颜色给出正负或高低；这是从色带位置估计的，不是测量值。',dSrc:'数据图层的图像由用户提供，文件名对应 LOLA 的 LDEM_16 与 GRAIL 的 GRGM1200A 重力模型，色标没有标注数值，所以只表示相对高低。',altH:'观测者的大气',altL:'月亮高度',altSweep:'月亮升起（地平线 → 中天）',altFit:'匹配我的截图',altRd:'高度 {a}° · 大气质量 {b} · 相对中天，蓝光多损失 {c} 星等，整体变暗 {d} 星等（中天时视为白色）',
  eclA:'人眼适应暗处',dm:'平均比满月暗 {a} 星等',
  eclH:'月食',eclOn:'开启月食模拟',eclT:'进程（半影初亏 → 复圆）',eclB:'影轴偏移（月球半径）',eclL:'地球大气（Danjon L）',
  eclHint:'开启后月相固定为满月。月球从天球东侧（画面左侧）进入地球的阴影。本影里的光是穿过地球大气、被折射到阴影里的阳光：红光穿得深，蓝光和被臭氧吸收后的光集中在边缘，所以边缘偏青、里面偏红。L 越大，大气越洁净、云越少。人眼会适应暗处，所以全食时月面看起来比实际亮度亮得多；调到 0 就是不适应，偏食时本影几乎是黑的。',
@@ -481,7 +495,7 @@ en:{
  hint:'Drag to rotate · scroll to zoom · arrow keys nudge',
  viewH:'View',vEarth:'Earth view',vNear:'Near side',vFar:'Far side',vN:'North pole',vS:'South pole',
  phaseH:'Phase',ageLabel:'Lunar age',play:'Play',pause:'Pause',lFull:'Full illumination',
- layersH:'Layers',lGrid:'Graticule (30°)',lOct:'Riccioli octants',lMare:'Maria',lCrater:'Craters & basins',lMtn:'Mountains',lLand:'Probe landing sites',tabF:'Features',tabM:'Probe missions',gCrewed:'Crewed landings',gLander:'Robotic landers and rovers',gSample:'Sample return',gImpact:'Impacts and crashes',gOrbiter:'Orbiters (no landing site)',tCrewed:'Crewed landing',tLander:'Robotic lander',tSample:'Sample return',tImpact:'Impact or crash',tOrbiter:'Orbiter',lRelief:'Relief shading (image-derived)',dataL:'Data layer',dNone:'None (texture only)',dTopo:'Topography (LOLA)',dFree:'Free-air gravity (GRAIL)',dBoug:'Bouguer gravity (GRAIL)',dCrust:'Crustal thickness',dLo:{topo:'low',free:'negative',bouguer:'low',crust:'thin'},dHi:{topo:'high',free:'positive',bouguer:'high',crust:'thick'},dNote:{topo:'LOLA laser-altimetry topography, hill-shaded: purple-blue is low, green middle, red high. The lowest ground is the far-side South Pole–Aitken basin and the highest lies north-east of it.',free:'GRAIL free-air gravity anomaly: red is positive (more mass than expected), blue negative. The big near-side basins show red bull’s-eyes, which are mascons; crater and basin rims are mostly blue.',bouguer:'GRAIL Bouguer anomaly: the pull of the terrain itself is removed, leaving changes in subsurface density and crustal thickness. Basin centres are red to white (thin, dense crust); far-side highlands are blue (thick crust).',crust:'Crustal thickness: blue is thin, green to yellow middling, red to white thick. The big near-side basins (Imbrium, Serenitatis, Crisium and others) have the thinnest crust, the far-side highlands the thickest.'},dTier:{free:['negative','near 0','positive'],topo:['low','middle','high'],bouguer:['low','middle','high'],crust:['thin','middling','thick']},dKind:{free:'gravity',topo:'terrain',bouguer:'Bouguer',crust:'crust'},dInfer:'inferred from colour',dHint:'Move the cursor over the disc and the readout gives the sign or level at that point; it is estimated from the colour-band position, not measured.',dSrc:'The data-layer images were supplied by the user; their filenames match LOLA’s LDEM_16 and the GRAIL GRGM1200A gravity model. The colour scales carry no numbers, so only relative values are shown.',altH:'Observer’s atmosphere',altL:'Moon altitude',altSweep:'Moon rises (horizon → zenith)',altFit:'Match my screenshot',altRd:'Altitude {a}° · airmass {b} · vs. zenith: blue loses {c} mag extra, overall {d} mag fainter (zenith Moon taken as white)',
+ layersH:'Layers',lGrid:'Graticule (30°)',lOct:'Riccioli octants',lMare:'Maria',lCrater:'Craters & basins',lMtn:'Mountains',lLand:'Probe landing sites',tabF:'Features',tabM:'Probe missions',gCrewed:'Crewed landings',gLander:'Robotic landers and rovers',gSample:'Sample return',gImpact:'Impacts and crashes',gOrbiter:'Orbiters (no landing site)',tCrewed:'Crewed landing',tLander:'Robotic lander',tSample:'Sample return',tImpact:'Impact or crash',tOrbiter:'Orbiter',tPlanned:'Planned mission',gPlanned:'Planned and postponed',stPlan:'Planned',stDelay:'Postponed',cStatus:'Status',cTarget:'Target',cChecked:'Checked',cSrc:'Source',srcLink:'Open source',lRelief:'Relief shading (image-derived)',dataL:'Data layer',dNone:'None (texture only)',dTopo:'Topography (LOLA)',dFree:'Free-air gravity (GRAIL)',dBoug:'Bouguer gravity (GRAIL)',dCrust:'Crustal thickness',dLo:{topo:'low',free:'negative',bouguer:'low',crust:'thin'},dHi:{topo:'high',free:'positive',bouguer:'high',crust:'thick'},dNote:{topo:'LOLA laser-altimetry topography, hill-shaded: purple-blue is low, green middle, red high. The lowest ground is the far-side South Pole–Aitken basin and the highest lies north-east of it.',free:'GRAIL free-air gravity anomaly: red is positive (more mass than expected), blue negative. The big near-side basins show red bull’s-eyes, which are mascons; crater and basin rims are mostly blue.',bouguer:'GRAIL Bouguer anomaly: the pull of the terrain itself is removed, leaving changes in subsurface density and crustal thickness. Basin centres are red to white (thin, dense crust); far-side highlands are blue (thick crust).',crust:'Crustal thickness: blue is thin, green to yellow middling, red to white thick. The big near-side basins (Imbrium, Serenitatis, Crisium and others) have the thinnest crust, the far-side highlands the thickest.'},dTier:{free:['negative','near 0','positive'],topo:['low','middle','high'],bouguer:['low','middle','high'],crust:['thin','middling','thick']},dKind:{free:'gravity',topo:'terrain',bouguer:'Bouguer',crust:'crust'},dInfer:'inferred from colour',dHint:'Move the cursor over the disc and the readout gives the sign or level at that point; it is estimated from the colour-band position, not measured.',dSrc:'The data-layer images were supplied by the user; their filenames match LOLA’s LDEM_16 and the GRAIL GRGM1200A gravity model. The colour scales carry no numbers, so only relative values are shown.',altH:'Observer’s atmosphere',altL:'Moon altitude',altSweep:'Moon rises (horizon → zenith)',altFit:'Match my screenshot',altRd:'Altitude {a}° · airmass {b} · vs. zenith: blue loses {c} mag extra, overall {d} mag fainter (zenith Moon taken as white)',
  eclA:'Eye adaptation to the dark',dm:'Fainter than a normal full moon by {a} mag on average',
  eclH:'Lunar eclipse',eclOn:'Eclipse mode',eclT:'Progress (first to last penumbral contact)',eclB:'Shadow offset (Moon radii)',eclL:'Earth’s atmosphere (Danjon L)',
  eclHint:'Phase is fixed at full moon. The Moon enters Earth’s shadow from its celestial-east limb (the left side of the disc). The light inside the umbra is sunlight bent through Earth’s atmosphere: red penetrates deepest, while the edge gets bluer light that the ozone layer has filtered, so the rim is turquoise and the inside is red. A higher L means a cleaner, less cloudy atmosphere. Your eyes adapt to the dark, so a total eclipse looks far brighter than its true brightness; set adaptation to 0 and the umbra is almost black in a partial eclipse.',
@@ -623,6 +637,17 @@ zh:{
  kaguya:{n:'辉夜姬（SELENE）',note:'日本，2007 年 9 月 14 日发射，任务结束时撞击月面。'},
  chy1:{n:'月船 1 号',note:'印度，2008 年 10 月 22 日发射，2009 年终止。'},
  change1:{n:'嫦娥一号',note:'中国，2007 年 10 月 24 日发射，2009 年 3 月 1 日撞击月面。'},
+ artemis2:{n:'阿尔特弥斯 2 号',tgt:'已完成：2026 年 4 月 1 日发射，4 月 11 日溅落',note:'美国。四名航天员（Wiseman、Glover、Koch、Hansen）绕月飞行，4 月 6 日最近距月面约 4,067 英里（约 6,545 km）。没有进入月球轨道，也没有着陆。'},
+ artemis3:{n:'阿尔特弥斯 3 号',tgt:'2027 年（维基百科条目里写法不一：信息框 NET 2027 年 6 月，正文 2027 年下半年）',note:'美国。已改为近地轨道载人对接测试，不登月：猎户座飞船分别与 Blue Moon MK1.5 测试器和星舰测试件对接。乘组：Bresnik、Parmitano、Rubio、Douglas。'},
+ artemis4:{n:'阿尔特弥斯 4 号',tgt:'2028 年初',note:'美国。计划成为阿波罗之后首次载人登月，四名航天员、两人下到月面。着陆器尚未选定（星舰 HLS 或 Blue Moon），着陆区域条目里没有写。'},
+ change7:{n:'嫦娥七号',tgt:'已推迟：原定 2026 年 8 月 23 日发射，当天因天气和“不满足发射条件”取消，未公布新日期；合作方称 2027 年',note:'中国。轨道器、着陆器、月球车、飞跃器（小型跳跃探测器）一套，目标是月球南极的沙克尔顿环形山边缘。标记位置是 CNSA 2025 年 2 月展示的候选点 88.8°S、123.4°E，最终着陆点没有公布。'},
+ change8:{n:'嫦娥八号',tgt:'2028–2029 年',note:'中国。南极附近的莫顿山（Mons Mouton，又称 Leibnitz Beta）高原，计划试验用月壤 3D 打印砖块，是国际月球科研站的前期工作。该条目最后更新于 2025 年 4 月。'},
+ griffin1:{n:'Griffin-1（格里芬一号）',tgt:'2026 年底（2026 年 11 月 16 日的报道：测试已完成，正在装配，之后运往卡角）',note:'美国 Astrobotic，NASA 商业月球载荷服务（CLPS）。目标是南极附近的诺比尔环形山，由猎鹰重型火箭发射。'},
+ im3:{n:'IM-3',tgt:'2027 年初（此前曾列 2026 年下半年）',note:'美国 Intuitive Machines，CLPS。目标是赖纳伽马（Reiner Gamma），风暴洋里的一处月面漩涡。标记在该漩涡的位置。'},
+ bghost2:{n:'蓝幽灵 2 号',tgt:'2027 年（此前曾列 2026 年 12 月）',note:'美国 Firefly，CLPS。目标是月球背面，具体地点未给出。'},
+ bluemoon1:{n:'Blue Moon MK1',tgt:'2027 年（此前曾列 2026 年初）',note:'美国 Blue Origin。无人货运着陆器，目标是月球南极，计划送去 PROMISE 月球车；具体地点未给出。'},
+ chy4:{n:'月船 4 号',tgt:'2027–2028 年间',note:'印度 ISRO。计划的月球采样返回任务。'},
+ luna26:{n:'月球 26 号',tgt:'2027 年（项目页）；较新的报道指向 2027 年之后，不确定',note:'俄罗斯 NPO Lavochkin。月球轨道器。'},
  bruno:{n:'焦尔达诺·布鲁诺',note:'背面近东缘的小型年轻环形山，直径约 22 km，辐射纹明亮，年龄估计只有约百万年到千万年。有人把它与 1178 年坎特伯雷僧侣所记的月面闪光联系起来，但这一说法有争议。'},
  anaxagoras:{n:'阿那克萨哥拉',note:'靠近北极，叠在较老的 Goldschmidt 环形山上。辐射纹未被风化，延伸超过 900 km，南面可达柏拉图，属哥白尼纪。内部明亮，近满月时很显眼。'},
  shackleton:{n:'沙克尔顿',note:'位于南极，深约 4.2 km。坑底永久处于阴影中，约 88–90 K，可能封存水冰；边缘一个月里约有 80–90% 的时间有日照。1994 年 IAU 以南极探险家 Ernest Shackleton 命名。'},
@@ -715,6 +740,17 @@ en:{
  kaguya:{note:'Japan, launched 14 September 2007; impacted the Moon at the end of the mission.'},
  chy1:{note:'India, launched 22 October 2008; ended in 2009.'},
  change1:{note:'China, launched 24 October 2007; impacted the Moon on 1 March 2009.'},
+ artemis2:{tgt:'Completed: launched 1 April 2026, splashdown 11 April 2026',note:'USA. A crewed lunar flyby by Wiseman, Glover, Koch and Hansen; closest approach about 4,067 miles (about 6,545 km) on 6 April. It did not enter lunar orbit and did not land.'},
+ artemis3:{tgt:'2027 (the article is inconsistent: infobox NET June 2027, text says late 2027)',note:'USA. Now a crewed docking test in low Earth orbit, not a landing: Orion docks with a Blue Moon Mark 1.5 test vehicle and a Starship test article. Crew: Bresnik, Parmitano, Rubio, Douglas.'},
+ artemis4:{tgt:'Early 2028',note:'USA. Planned as the first crewed landing since Apollo, with four astronauts and two on the surface. The lander is not yet chosen (Starship HLS or Blue Moon) and no landing region is named.'},
+ change7:{tgt:'Postponed: planned for 23 August 2026, cancelled that day (weather and “does not meet launch conditions”); no new date given, partner agencies say 2027',note:'China. An orbiter, lander, rover and hopping probe aimed at the rim of Shackleton crater near the south pole. The marker is the candidate site 88.8°S, 123.4°E that CNSA showed in February 2025; the final site has not been announced.'},
+ change8:{tgt:'2028–2029',note:'China. A plateau near Mons Mouton (Leibnitz Beta) by the south pole; it will test 3D-printing bricks from lunar soil, as groundwork for the International Lunar Research Station. The source entry was last updated in April 2025.'},
+ griffin1:{tgt:'Late 2026 (report of 16 November 2026: testing done, final assembly under way, shipment to Cape Canaveral to follow)',note:'USA, Astrobotic, NASA CLPS. Aimed at Nobile crater near the south pole, on a Falcon Heavy.'},
+ im3:{tgt:'Early 2027 (earlier listed for the second half of 2026)',note:'USA, Intuitive Machines, CLPS. Aimed at Reiner Gamma, a lunar swirl in Oceanus Procellarum; the marker sits on the swirl.'},
+ bghost2:{tgt:'2027 (earlier listed for December 2026)',note:'USA, Firefly, CLPS. Aimed at the far side; no site is given.'},
+ bluemoon1:{tgt:'2027 (earlier listed for early 2026)',note:'USA, Blue Origin. A robotic cargo lander for the south pole that is to deliver the PROMISE rover; no site is given.'},
+ chy4:{tgt:'2027–2028',note:'India, ISRO. A planned lunar sample-return mission.'},
+ luna26:{tgt:'2027 per the project page; newer reports point beyond 2027, uncertain',note:'Russia, NPO Lavochkin. A lunar orbiter.'},
  bruno:{note:'A small, young far-side crater just beyond the eastern limb, about 22 km across, with bright rays; its age is estimated at only about 1–10 million years. Some have linked it to the flash on the Moon reported by Canterbury monks in 1178, but that idea is disputed.'},
  anaxagoras:{note:'Near the north pole, lying across the older crater Goldschmidt. Its rays are unweathered and reach over 900 km, as far as Plato, which makes it Copernican in age. Its bright interior stands out near full moon.'},
  shackleton:{note:'At the south pole, 4.2 km deep. The floor is permanently shadowed (about 88–90 K) and may trap water ice, while the rim is sunlit 80–90% of the time. The IAU named it in 1994 for the Antarctic explorer Ernest Shackleton.'},
@@ -848,7 +884,7 @@ function mkLabel(o){
 FEATURES.forEach(function(f){
   if(f.lat==null)return;
   var prio=({mare:1000,basin:800,crater:300,mountain:200,mission:100})[f.t]+(f.d||0)/100;
-  mkLabel({kind:f.t,layer:LAYER[f.t],v:ll(f.lat,f.lon),fid:f.id,prio:prio});
+  mkLabel({kind:f.t+(f.st&&f.st!=='done'?' plan':''),layer:LAYER[f.t],v:ll(f.lat,f.lon),fid:f.id,prio:prio});
 });
 var octRoman=['II','III','IV','V','VI','VII','VIII','I']; // bearing 0,45,...,315
 for(var q=0;q<8;q++){mkLabel({kind:'oct',layer:'lOct',v:bearPt0(62,45*q),txt:octRoman[q],prio:0})}
@@ -933,14 +969,14 @@ var fquery='',listTab='feat';
 function norm(x){return String(x).toLowerCase().replace(/[\s·'’\-]/g,'')}
 function matchF(f){if(!fquery)return true;var q=norm(fquery);return norm(f.la+' '+nameOf(f)+' '+((FT.zh[f.id]||{}).n||'')+' '+f.id).indexOf(q)>=0}
 function buildList(){
-  var groups=listTab==='mission'?[['crewed','gCrewed'],['lander','gLander'],['sample','gSample'],['impact','gImpact'],['orbiter','gOrbiter']]:[['oceanus','gOceanus'],['mare','gMare'],['sinus','gSinus'],['lacus','gLacus'],['palus','gPalus'],['basin','gBasin'],['crater','gCrater'],['mountain','gMountain']];
+  var groups=listTab==='mission'?[['planned','gPlanned'],['crewed','gCrewed'],['lander','gLander'],['sample','gSample'],['impact','gImpact'],['orbiter','gOrbiter']]:[['oceanus','gOceanus'],['mare','gMare'],['sinus','gSinus'],['lacus','gLacus'],['palus','gPalus'],['basin','gBasin'],['crater','gCrater'],['mountain','gMountain']];
   var html='';
   groups.forEach(function(g){
     var list=FEATURES.filter(function(f){return kindOf(f)===g[0]&&matchF(f)});
     if(!list.length)return;
-    html+='<h4>'+t(g[1])+'</h4>';
+    html+='<h4>'+t(g[1])+(g[0]==='planned'?' · '+PLAN_ASOF:'')+'</h4>';
     list.forEach(function(f){
-      var n=nameOf(f),sub=(lang==='zh'&&n!==f.la)?'<small>'+f.la+'</small>':'';
+      var n=nameOf(f),sub=(lang==='zh'&&n!==f.la)?'<small>'+f.la+'</small>':'';if(f.st==='delay')sub+='<small class="stx">'+t('stDelay')+'</small>';
       html+='<button type="button" data-id="'+f.id+'"'+(sel===f.id?' aria-current="true"':'')+'>'+n+sub+'</button>';
     });
   });
@@ -1025,9 +1061,12 @@ function showCard(id){
   $('cName').textContent=big;
   var sub=(lang==='zh')?f.la:(ft.g||'');
   $('cSub').textContent=sub;$('cSub').hidden=!sub;
-  var typeKey=({oceanus:'tOceanus',sinus:'tSinus',lacus:'tLacus',palus:'tPalus',mare:'tMare',basin:'tBasin',crater:'tCrater',mountain:'tMountain',crewed:'tCrewed',lander:'tLander',sample:'tSample',impact:'tImpact',orbiter:'tOrbiter'})[kindOf(f)];
+  var typeKey=({oceanus:'tOceanus',sinus:'tSinus',lacus:'tLacus',palus:'tPalus',mare:'tMare',basin:'tBasin',crater:'tCrater',mountain:'tMountain',planned:'tPlanned',crewed:'tCrewed',lander:'tLander',sample:'tSample',impact:'tImpact',orbiter:'tOrbiter'})[kindOf(f)];
   var dl='<dt>'+t('type')+'</dt><dd>'+t(typeKey)+'</dd>'+(f.lat==null?'':'<dt>'+t('coords')+'</dt><dd>'+fmtLat(f.lat)+' '+fmtLon(f.lon)+'</dd>');
   if(f.d)dl+='<dt>'+(f.t==='mountain'?t('len'):t('diam'))+'</dt><dd>~'+f.d.toLocaleString('en-US')+' km</dd>';
+  if(f.st==='plan'||f.st==='delay')dl+='<dt>'+t('cStatus')+'</dt><dd>'+t(f.st==='delay'?'stDelay':'stPlan')+'</dd>';
+  if(ft.tgt)dl+='<dt>'+t('cTarget')+'</dt><dd>'+ft.tgt+'</dd>';
+  if(f.src)dl+='<dt>'+t('cSrc')+'</dt><dd><a href="'+f.src+'" target="_blank" rel="noopener">'+t('srcLink')+'</a>'+((f.st==='plan'||f.st==='delay')?' · '+t('cChecked')+' '+PLAN_ASOF:'')+'</dd>';
   $('cDl').innerHTML=dl;
   $('cNote').textContent=ft.note||'';$('cNote').hidden=!ft.note;
   $('card').hidden=false;

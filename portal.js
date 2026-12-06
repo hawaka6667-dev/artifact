@@ -7,6 +7,29 @@
 
 const STORAGE_KEY = 'artifact-portal-ratings-v1';
 
+const PORTAL_FALLBACK_META = {
+  name: 'artifact-portal',
+  version: '0.3.0',
+  components: ['index.html', 'portal.css', 'portal.js', 'portal.json'],
+  changelog: [
+    {
+      version: '0.3.0',
+      date: '2026-12-06',
+      summary: '主页独立自版本管理 (portal.json + 组件变更弹窗) 与 4:3 大缩略图展示卡片排版。'
+    },
+    {
+      version: '0.2.0',
+      date: '2026-12-05',
+      summary: '轻量化页头检索/排序/筛选浮层、0.5★ 半星评分与短评备忘、RatingStore 本地适配层与 JSON 备份。'
+    },
+    {
+      version: '0.1.0',
+      date: '2026-12-05',
+      summary: '扁平化 <slug>/ 入口结构重构与各作品目录 artifact.json 内部版本自动读取。'
+    }
+  ]
+};
+
 const RatingStore = {
   mode: 'local',
 
@@ -445,10 +468,79 @@ async function initPortal() {
   });
 
   updateSummaryAndView();
-  await hydrateArtifactVersions(cards);
+  await Promise.allSettled([
+    initPortalSelfVersion(),
+    hydrateArtifactVersions(cards)
+  ]);
   if (sortSelect.value === 'version-desc') {
     updateSummaryAndView();
   }
+}
+
+async function initPortalSelfVersion() {
+  let meta = PORTAL_FALLBACK_META;
+  if (location.protocol !== 'file:') {
+    try {
+      const res = await fetch('./portal.json', { cache: 'no-cache' });
+      if (res.ok) {
+        const remote = await res.json();
+        if (remote && remote.version) meta = remote;
+      }
+    } catch {
+      // Fall back to embedded portal metadata when offline.
+    }
+  }
+
+  const verText = formatVersionLabel(meta.version);
+  const headerBtn = document.getElementById('portal-ver-trigger');
+  const footerBtn = document.getElementById('portal-ver-footer');
+  const dialog = document.getElementById('portal-changelog-dialog');
+  const closeBtn = document.getElementById('portal-dialog-close');
+  const compEl = document.getElementById('portal-dialog-components');
+  const listEl = document.getElementById('portal-changelog-list');
+
+  if (headerBtn && verText) headerBtn.textContent = verText;
+  if (footerBtn && verText) footerBtn.textContent = `主页组件 ${verText}`;
+  if (!dialog || !listEl || !compEl) return;
+
+  const comps = Array.isArray(meta.components) ? meta.components.join(' · ') : '';
+  compEl.textContent = comps ? `核心组件: ${comps}` : '';
+
+  listEl.innerHTML = '';
+  const entries = Array.isArray(meta.changelog) ? meta.changelog : [];
+  entries.forEach((item) => {
+    const li = document.createElement('li');
+    const head = document.createElement('div');
+    head.className = 'portal-cl-head';
+    const verStrong = document.createElement('strong');
+    verStrong.textContent = formatVersionLabel(item.version);
+    const dateSpan = document.createElement('span');
+    dateSpan.className = 'portal-cl-date';
+    dateSpan.textContent = item.date || '';
+    head.append(verStrong, dateSpan);
+
+    const summary = document.createElement('p');
+    summary.className = 'portal-cl-summary';
+    summary.textContent = item.summary || '';
+    li.append(head, summary);
+    listEl.appendChild(li);
+  });
+
+  const openDialog = () => {
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  };
+  const closeDialog = () => {
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+  };
+
+  headerBtn?.addEventListener('click', openDialog);
+  footerBtn?.addEventListener('click', openDialog);
+  closeBtn?.addEventListener('click', closeDialog);
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) closeDialog();
+  });
 }
 
 document.addEventListener('DOMContentLoaded', initPortal);

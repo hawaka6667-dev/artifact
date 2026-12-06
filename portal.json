@@ -1,0 +1,27 @@
+{
+  "name": "artifact-portal",
+  "version": "0.3.0",
+  "components": [
+    "index.html",
+    "portal.css",
+    "portal.js",
+    "portal.json"
+  ],
+  "changelog": [
+    {
+      "version": "0.3.0",
+      "date": "2026-12-06",
+      "summary": "主页独立自版本管理 (portal.json + 组件变更弹窗) 与 4:3 大缩略图展示卡片排版。"
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-05",
+      "summary": "轻量化页头检索/排序/筛选浮层、0.5★ 半星评分与短评备忘、RatingStore 本地适配层与 JSON 备份。"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-05",
+      "summary": "扁平化 <slug>/ 入口结构重构与各作品目录 artifact.json 内部版本自动读取。"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ Source for pages published as Claude artifacts. GitHub holds the source; each ar
 
 ## Layout
 
-One folder per artifact, named `<slug>/` (without version suffixes in directory names so URLs remain stable). Each artifact manages its own version internally (`artifact.json` plus any in-app version badge or changelog), choosing whichever scheme fits best (integer, SemVer, or Claude `versionId`), while historical snapshots live in Git history.
+One folder per artifact, named `<slug>/` (without version suffixes in directory names so URLs remain stable). Each artifact manages its own version internally (`artifact.json` plus any in-app version badge or changelog), choosing whichever scheme fits best (integer, SemVer, or Claude `versionId`), while historical snapshots live in Git history. The root portal itself (`index.html`, `portal.css`, `portal.js`) maintains an independent SemVer and component-only changelog in `portal.json`.
 
 | Folder | Artifact | Version | File size |
 | --- | --- | --- | --- |

@@ -9,7 +9,10 @@
 <body>
   <header class="portal-header">
     <div>
-      <h1>Artifact</h1>
+      <div class="portal-title-row">
+        <h1>Artifact</h1>
+        <button type="button" id="portal-ver-trigger" class="portal-ver-btn" title="主页版本与组件变更记录">v0.3.0</button>
+      </div>
       <p class="intro">交互式作品 / Interactive artifacts</p>
     </div>
     <div class="header-controls" aria-label="筛选与排序">
@@ -472,7 +475,18 @@
 
   <footer class="portal-footer">
     <span>各作品版本内标于目录 <code>artifact.json</code></span>
+    <span class="footer-sep">·</span>
+    <button type="button" id="portal-ver-footer" class="portal-ver-btn">主页组件 v0.3.0</button>
   </footer>
+
+  <dialog id="portal-changelog-dialog" class="portal-dialog" aria-labelledby="portal-dialog-title">
+    <div class="portal-dialog-head">
+      <strong id="portal-dialog-title">Artifact 主页组件版本</strong>
+      <button type="button" id="portal-dialog-close" class="ghost-btn" aria-label="关闭">关闭</button>
+    </div>
+    <p id="portal-dialog-components" class="portal-dialog-meta"></p>
+    <ul id="portal-changelog-list" class="portal-changelog-list"></ul>
+  </dialog>
 
   <script src="./portal.js"></script>
 </body>

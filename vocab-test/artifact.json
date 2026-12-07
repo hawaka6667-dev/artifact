@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.20.0",
-  "note": "EN-First Cognitive Reading Scaffolding (Syntactic Backbone emphasis + tuned non-spoiler Ruby micro-glosses) in both flashcard cues & dedicated Long Reading Lab view (Wikipedia article fetcher + SRS Deck Radar + tap-to-add), defaulting 100% offline with optional BYOK LLM."
+  "version": "0.21.0",
+  "note": "Unified Trans & EN->EN Micro-Gloss redesign: replaces redundant 5-level Anti-ZH slider with clean 3-state ZH Trans (Hide/Veil/Show), unified inline Ruby (Off / EN->EN / ZH Gloss) defaulting to plain-English EN->EN synonyms + Syntactic Backbone highlighting inside Stage 1/2."
 }

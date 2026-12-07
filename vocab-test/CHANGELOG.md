@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.21.0 (2026-12-07)
+- **Unified Trans & EN→EN Micro-Gloss Redesign**:
+  - Redesigned `⚙ 设置 -> 译文与微注音` replacing the redundant 5-level `Clear / Dim / Veil / Fold / EN` slider with 3 sharp states (**`纯英 Hide` / `遮罩 Veil` / `对照 Show`**) unified cleanly with inline `<ruby>` micro-glossing (**`关闭 Off` / `EN→EN` / `ZH 微注`**), 3-pill density (`极简` / `适中` / `密集`), 5 color swatches, and `句子主干高亮` (`Subject + Verb + Obj`).
+  - Defaulted inline `<ruby>` to **`EN→EN`** plain-English synonyms (e.g., `colonial -> imperial`, `littoral -> coastal`, `sovereignty -> self-rule`) so learners build pure English comprehension directly inside Stage 1 & Stage 2 without ZH distraction (never spoiling target words).
+  - Removed postponed Long-Article Reading Lab & BYOK API configuration (reserved for future Gemini integration).
+
 ## v0.20.0 (2026-12-07)
 - **Cognitive Long-Text Reading & EN-First Scaffolding Engine (`src/reading.js`)**:
   - Solved *"reading ZH while skipping EN training"* by adapting [`immersive-translate-mod`](file:///F:/antigravity/extensions/immersive-translate-mod)'s dual-track inline scaffolding directly into VocabTest (`v0.20.0`):

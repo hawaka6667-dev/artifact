@@ -1,89 +1,213 @@
 /**
- * Cognitive Reading Scaffolding Engine (v0.20.0)
- * Inspired by immersive-translate-mod's Scheme 1 v6 dual-track scaffolding:
- *   1. Syntactic Backbone Emphasis (Subject + Verb + Core Complement)
- *   2. Precision Word-Top Ruby Micro-Gloss (<ruby><rt>2-4字</rt></ruby> on hard/C1-C2 words only)
- * Works 100% offline with zero external keys, and optionally upgrades via BYOK LLM (DeepSeek/Gemini/OpenAI).
+ * In-Card Cognitive Reading & Trans Micro-Gloss Engine (v0.21.0)
+ * Adapts immersive-translate-mod's inline typography:
+ *   1. Syntactic Backbone Emphasis (.vt-spine / .vt-mod): Subject + Finite Verb + Core Complement
+ *   2. Unified Inline Ruby Micro-Gloss (<ruby class="vt-ruby"><rt class="vt-rt">...</rt></ruby>):
+ *      - 'en' (default): EN -> EN plain-English synonym glossing for direct English comprehension
+ *      - 'zh': concise 2-4 char ZH Trans gloss strictly over rare C1/C2/domain terms
+ *      - 'off': disabled
+ * Pure offline zero-latency implementation (strictly never spoils tested target words).
  */
 
 import { LEXICON } from '../data/lexicon_enriched.js';
 
 export const RUBY_COLOR_OPTIONS = [
-  { id: '#10b981', labelZh: '翠绿 Emerald', labelEn: 'Emerald' },
-  { id: '#38bdf8', labelZh: '天蓝 Sky', labelEn: 'Sky Cyan' },
-  { id: '#f59e0b', labelZh: '琥珀 Amber', labelEn: 'Amber' },
-  { id: '#a78bfa', labelZh: '紫罗兰 Violet', labelEn: 'Violet' },
-  { id: '#94a3b8', labelZh: '素灰 Slate', labelEn: 'Slate' },
+  { id: '#10b981', labelZh: '翠绿', labelEn: 'Emerald' },
+  { id: '#38bdf8', labelZh: '天蓝', labelEn: 'Sky' },
+  { id: '#f59e0b', labelZh: '琥珀', labelEn: 'Amber' },
+  { id: '#a78bfa', labelZh: '紫罗兰', labelEn: 'Violet' },
+  { id: '#94a3b8', labelZh: '素灰', labelEn: 'Slate' },
 ];
 
-// Curated C1/C2 + Academic + Geopolitical + Astrophysics + Selenography micro-glossary (2–4 chars max)
+// Curated C1/C2 & Domain Micro-Glossary with concise EN->EN synonyms + ZH Trans glosses
 export const CEFR_C1_C2_GLOSSARY = {
-  // Academic / General C1-C2
-  epistemology: '认识论', epistemological: '认识论的', paradigms: '范式', paradigm: '范式',
-  ontological: '本体论', ontology: '本体论', immutable: '不可动摇', anomalous: '反常的',
-  anomaly: '异常', anomalies: '异常', precipitate: '加速引发', crises: '危机',
-  juxtaposition: '并列对照', juxtapose: '并列', hypotheses: '假说', hypothesis: '假说',
-  scrutiny: '严格审查', scrutinize: '细审', meticulous: '严谨细致', meticulously: '严谨地',
-  elucidate: '阐明', elucidated: '阐明', phenomena: '现象', phenomenon: '现象',
-  substantiate: '证实', substantiated: '证实', postulations: '假定', postulate: '假定',
-  inertia: '惰性', assimilation: '同化', assimilate: '同化', corroboration: '确证',
-  corroborate: '确证', ubiquitous: '无处不在', ubiquity: '普遍存在', consensus: '共识',
-  ephemeral: '短暂的', pervasive: '遍布的', dichotomy: '二分对立', delineate: '界定',
-  delineated: '勾勒', equivocal: '含糊', unequivocal: '明确', ameliorate: '改善',
-  exacerbate: '恶化', salient: '显著的', pragmatic: '务实的', concomitant: '伴随的',
-  intrinsic: '内在的', extrinsic: '外在的', heuristic: '启发式', antithetical: '对立的',
-  quintessential: '典型的', idiosyncratic: '特异的', obfuscate: '混淆', proliferate: '激增',
-  tenuous: '脆弱的', esoteric: '深奥的', vicissitudes: '变迁', pedagogical: '教学法的',
-  precursor: '先驱', precursors: '先驱', catalyst: '催化剂', divergence: '分歧',
-  convergence: '趋同', empirical: '实证的', plausible: '合理的', rudimentary: '粗浅的',
-  unprecedented: '空前的', indispensable: '不可或缺', culmination: '顶点', trajectory: '轨迹',
-  mitigate: '缓解', mitigated: '缓解了', perpetuate: '延续', coalesce: '聚拢',
-  predominantly: '主要地', ostensibly: '表面上', persisted: '存续', persistent: '持久的',
-  disseminate: '传播', dissemination: '传播', nomenclature: '命名法', taxonomy: '分类学',
-  etymology: '词源', etymological: '词源的',
+  // Academic / Rhetoric C1-C2
+  epistemology: { en: 'theory of knowing', zh: '认识论' },
+  epistemological: { en: 'knowledge-based', zh: '认识论的' },
+  paradigm: { en: 'model', zh: '范式' },
+  paradigms: { en: 'models', zh: '范式' },
+  ontological: { en: 'of being', zh: '本体论的' },
+  ontology: { en: 'study of being', zh: '本体论' },
+  immutable: { en: 'unchangeable', zh: '不可动摇' },
+  anomalous: { en: 'unusual', zh: '反常的' },
+  anomaly: { en: 'irregularity', zh: '异常' },
+  anomalies: { en: 'irregularities', zh: '异常' },
+  precipitate: { en: 'trigger suddenly', zh: '加速引发' },
+  juxtaposition: { en: 'side-by-side', zh: '并列对照' },
+  juxtapose: { en: 'compare', zh: '并列' },
+  hypothesis: { en: 'working theory', zh: '假说' },
+  hypotheses: { en: 'theories', zh: '假说' },
+  scrutiny: { en: 'close review', zh: '严格审查' },
+  scrutinize: { en: 'inspect', zh: '细审' },
+  meticulous: { en: 'very careful', zh: '严谨细致' },
+  meticulously: { en: 'carefully', zh: '严谨地' },
+  elucidate: { en: 'clarify', zh: '阐明' },
+  elucidated: { en: 'clarified', zh: '阐明了' },
+  phenomena: { en: 'events', zh: '现象' },
+  phenomenon: { en: 'event', zh: '现象' },
+  substantiate: { en: 'prove', zh: '证实' },
+  substantiated: { en: 'proven', zh: '证实了' },
+  postulate: { en: 'assume', zh: '假定' },
+  postulations: { en: 'assumptions', zh: '假定' },
+  inertia: { en: 'inactivity', zh: '惰性' },
+  assimilation: { en: 'absorption', zh: '同化' },
+  assimilate: { en: 'absorb', zh: '同化' },
+  corroborate: { en: 'confirm', zh: '确证' },
+  corroboration: { en: 'proof', zh: '确证' },
+  ubiquitous: { en: 'everywhere', zh: '无处不在' },
+  ubiquity: { en: 'presence', zh: '普遍存在' },
+  consensus: { en: 'agreement', zh: '共识' },
+  ephemeral: { en: 'short-lived', zh: '短暂的' },
+  pervasive: { en: 'widespread', zh: '遍布的' },
+  dichotomy: { en: 'sharp split', zh: '二分对立' },
+  delineate: { en: 'outline', zh: '界定' },
+  delineated: { en: 'outlined', zh: '勾勒' },
+  equivocal: { en: 'unclear', zh: '含糊' },
+  unequivocal: { en: 'clear-cut', zh: '明确' },
+  ameliorate: { en: 'improve', zh: '改善' },
+  exacerbate: { en: 'worsen', zh: '恶化' },
+  salient: { en: 'key / notable', zh: '显著的' },
+  pragmatic: { en: 'practical', zh: '务实的' },
+  concomitant: { en: 'accompanying', zh: '伴随的' },
+  intrinsic: { en: 'built-in', zh: '内在的' },
+  extrinsic: { en: 'external', zh: '外在的' },
+  heuristic: { en: 'rule of thumb', zh: '启发式' },
+  antithetical: { en: 'opposed', zh: '对立的' },
+  quintessential: { en: 'classic', zh: '典型的' },
+  idiosyncratic: { en: 'peculiar', zh: '特异的' },
+  obfuscate: { en: 'obscure', zh: '混淆' },
+  proliferate: { en: 'multiply', zh: '激增' },
+  tenuous: { en: 'weak / thin', zh: '脆弱的' },
+  esoteric: { en: 'obscure', zh: '深奥的' },
+  vicissitudes: { en: 'ups & downs', zh: '变迁' },
+  pedagogical: { en: 'teaching', zh: '教学法的' },
+  precursor: { en: 'forerunner', zh: '先驱' },
+  precursors: { en: 'forerunners', zh: '先驱' },
+  catalyst: { en: 'spark / agent', zh: '催化剂' },
+  divergence: { en: 'split', zh: '分歧' },
+  convergence: { en: 'merging', zh: '趋同' },
+  empirical: { en: 'observed', zh: '实证的' },
+  plausible: { en: 'believable', zh: '合理的' },
+  rudimentary: { en: 'basic', zh: '粗浅的' },
+  unprecedented: { en: 'never seen', zh: '空前的' },
+  indispensable: { en: 'essential', zh: '不可或缺' },
+  culmination: { en: 'peak', zh: '顶点' },
+  trajectory: { en: 'path / arc', zh: '轨迹' },
+  mitigate: { en: 'reduce / ease', zh: '缓解' },
+  mitigated: { en: 'reduced', zh: '缓解了' },
+  perpetuate: { en: 'prolong', zh: '延续' },
+  coalesce: { en: 'merge', zh: '聚拢' },
+  predominantly: { en: 'mainly', zh: '主要地' },
+  ostensibly: { en: 'apparently', zh: '表面上' },
+  disseminate: { en: 'spread', zh: '传播' },
+  nomenclature: { en: 'naming rules', zh: '命名法' },
+  taxonomy: { en: 'classification', zh: '分类学' },
+  etymology: { en: 'word origin', zh: '词源' },
+  charter: { en: 'royal grant', zh: '特许状' },
+  persisted: { en: 'endured', zh: '存续' },
 
   // Geopolitics / History / Geography
-  sovereignty: '主权', sovereign: '主权国', archipelago: '群岛', enclave: '飞地',
-  exclave: '外飞地', landlocked: '内陆的', maritime: '海上的', littoral: '沿岸的',
-  peninsula: '半岛', isthmus: '地峡', strait: '海峡', tributary: '支流',
-  estuary: '河口', alluvial: '冲积的', plateau: '高原', basin: '盆地',
-  topography: '地形', topographic: '地形的', equatorial: '赤道的', hemisphere: '半球',
-  latitude: '纬度', longitude: '经度', meridian: '子午线', archipelago: '群岛',
-  endemic: '特有的', indigenous: '原住民', colonial: '殖民的', decolonization: '非殖民化',
-  independence: '独立', autonomous: '自治的', federation: '联邦', republic: '共和国',
-  monarchy: '君主制', parliamentary: '议会制', insurgency: '叛乱', armistice: '停战协定',
-  treaty: '条约', treaties: '条约', diplomacy: '外交', diplomatic: '外交的',
-  arable: '可耕的', agrarian: '农业的', pastoral: '畜牧的', subterranean: '地下的',
-  periphery: '边缘', peripheral: '周边的', metropolitan: '大都市的', populous: '人口稠密的',
-  demographics: '人口结构', diaspora: '离散群体', lingua: '通用语',vernacular: '白话',
-  protectorate: '保护国', annexation: '吞并', annexed: '吞并', ceded: '割让',
-  contiguous: '毗邻的', bordering: '接壤', sparsely: '稀疏地', densely: '稠密地',
-  sedimentary: '沉积的', arid: '干旱的', 'semi-arid': '半干旱', temperate: '温带的',
-  subtropical: '亚热带', elevation: '海拔', precipitation: '降水',
-  exports: '出口', commodities: '大宗商品', petroleum: '石油', extraction: '开采',
+  sovereignty: { en: 'self-rule', zh: '主权' },
+  sovereign: { en: 'self-ruled', zh: '主权国' },
+  archipelago: { en: 'island chain', zh: '群岛' },
+  enclave: { en: 'enclosed area', zh: '飞地' },
+  exclave: { en: 'detached area', zh: '外飞地' },
+  landlocked: { en: 'no sea coast', zh: '内陆的' },
+  maritime: { en: 'sea-based', zh: '海上的' },
+  littoral: { en: 'coastal', zh: '沿岸的' },
+  peninsula: { en: 'sea tongue', zh: '半岛' },
+  isthmus: { en: 'land bridge', zh: '地峡' },
+  strait: { en: 'narrow sea', zh: '海峡' },
+  tributary: { en: 'branch river', zh: '支流' },
+  estuary: { en: 'river mouth', zh: '河口' },
+  alluvial: { en: 'river-silt', zh: '冲积的' },
+  plateau: { en: 'high flatland', zh: '高原' },
+  plateaus: { en: 'highlands', zh: '高原' },
+  topography: { en: 'terrain shape', zh: '地形' },
+  topographic: { en: 'terrain', zh: '地形的' },
+  equatorial: { en: 'near equator', zh: '赤道的' },
+  meridian: { en: 'north-south line', zh: '子午线' },
+  endemic: { en: 'native-only', zh: '特有的' },
+  indigenous: { en: 'native', zh: '原住民' },
+  colonial: { en: 'imperial', zh: '殖民的' },
+  decolonization: { en: 'colonial exit', zh: '非殖民化' },
+  autonomous: { en: 'self-governing', zh: '自治的' },
+  insurgency: { en: 'rebellion', zh: '叛乱' },
+  armistice: { en: 'truce', zh: '停战协定' },
+  treaty: { en: 'formal pact', zh: '条约' },
+  treaties: { en: 'pacts', zh: '条约' },
+  arable: { en: 'farmable', zh: '可耕的' },
+  agrarian: { en: 'farming', zh: '农业的' },
+  pastoral: { en: 'herding', zh: '畜牧的' },
+  subterranean: { en: 'underground', zh: '地下的' },
+  periphery: { en: 'outer edge', zh: '边缘' },
+  peripheral: { en: 'outer', zh: '周边的' },
+  protectorate: { en: 'guided state', zh: '保护国' },
+  annexation: { en: 'takeover', zh: '吞并' },
+  annexed: { en: 'absorbed', zh: '吞并了' },
+  ceded: { en: 'handed over', zh: '割让' },
+  contiguous: { en: 'touching', zh: '毗邻的' },
+  sparsely: { en: 'thinly', zh: '稀疏地' },
+  sedimentary: { en: 'layered rock', zh: '沉积的' },
+  arid: { en: 'very dry', zh: '干旱的' },
+  'semi-arid': { en: 'dryish', zh: '半干旱' },
+  precipitation: { en: 'rain / snow', zh: '降水' },
+  commodities: { en: 'raw goods', zh: '大宗商品' },
+  petroleum: { en: 'crude oil', zh: '石油' },
+  refugees: { en: 'displaced', zh: '难民' },
 
   // Astronomy / Selenography / Physics
-  luminosity: '光度', spectral: '光谱的', spectrometer: '光谱仪', spectroscopy: '光谱学',
-  perturbation: '摄动', perturbations: '摄动', eccentricity: '偏心率', inclination: '倾角',
-  perihelion: '近日点', aphelion: '远日点', periapsis: '近拱点', apoapsis: '远拱点',
-  nebula: '星云', nebulae: '星云', supernova: '超新星', supergiant: '超巨星',
-  hypergiant: '特超巨星', parallax: '视差', parsec: '秒差距', magnitude: '星等',
-  declination: '赤纬', ascension: '赤经', ecliptic: '黄道', zodiac: '黄道带',
-  constellation: '星座', asterism: '星群', circumpolar: '拱极的', accretion: '吸积',
-  nucleosynthesis: '核合成', redshift: '红移', interferometer: '干涉仪', occultation: '掩星',
-  conjunction: '合相', opposition: '冲日', albedo: '反照率', regolith: '月壤',
-  basalt: '玄武岩', basaltic: '玄武岩的', anorthosite: '斜长岩', breccia: '角砾岩',
-  ejecta: '喷出物', escarpment: '陡崖', graben: '地堑', rille: '月溪',
-  promontory: '海角', sinuous: '蜿蜒的', mare: '月海', maria: '月海',
-  impactite: '撞击岩', stratigraphy: '地层学', stratigraphic: '地层的', cratering: '成坑作用',
-  morphological: '形态学的', morphology: '形态学', selenography: '月面学', radiometric: '放射性',
+  luminosity: { en: 'true brightness', zh: '光度' },
+  spectral: { en: 'light-band', zh: '光谱的' },
+  spectrometer: { en: 'light sensor', zh: '光谱仪' },
+  spectroscopy: { en: 'spectrum study', zh: '光谱学' },
+  perturbation: { en: 'orbit shift', zh: '摄动' },
+  perturbations: { en: 'orbit shifts', zh: '摄动' },
+  eccentricity: { en: 'orbit stretch', zh: '偏心率' },
+  perihelion: { en: 'nearest Sun', zh: '近日点' },
+  aphelion: { en: 'farthest Sun', zh: '远日点' },
+  nebula: { en: 'gas cloud', zh: '星云' },
+  nebulae: { en: 'gas clouds', zh: '星云' },
+  supergiant: { en: 'huge star', zh: '超巨星' },
+  hypergiant: { en: 'giant star', zh: '特超巨星' },
+  parallax: { en: 'angle shift', zh: '视差' },
+  parsec: { en: '3.26 ly unit', zh: '秒差距' },
+  declination: { en: 'sky latitude', zh: '赤纬' },
+  ecliptic: { en: 'Sun path', zh: '黄道' },
+  constellation: { en: 'star pattern', zh: '星座' },
+  asterism: { en: 'star group', zh: '星群' },
+  circumpolar: { en: 'never setting', zh: '拱极的' },
+  accretion: { en: 'matter buildup', zh: '吸积' },
+  nucleosynthesis: { en: 'element birth', zh: '核合成' },
+  redshift: { en: 'light stretch', zh: '红移' },
+  occultation: { en: 'sky eclipse', zh: '掩星' },
+  albedo: { en: 'reflectivity', zh: '反照率' },
+  regolith: { en: 'loose dust', zh: '月壤' },
+  basalt: { en: 'lava rock', zh: '玄武岩' },
+  basaltic: { en: 'volcanic', zh: '玄武岩的' },
+  anorthosite: { en: 'pale crust rock', zh: '斜长岩' },
+  breccia: { en: 'fused rock', zh: '角砾岩' },
+  ejecta: { en: 'thrown debris', zh: '喷出物' },
+  escarpment: { en: 'steep cliff', zh: '陡崖' },
+  graben: { en: 'crust trough', zh: '地堑' },
+  rille: { en: 'lava groove', zh: '月溪' },
+  sinuous: { en: 'winding', zh: '蜿蜒的' },
+  stratigraphy: { en: 'rock layers', zh: '地层学' },
+  stratigraphic: { en: 'rock-layer', zh: '地层的' },
+  selenography: { en: 'moon mapping', zh: '月面学' },
+  radiometric: { en: 'decay-dated', zh: '放射性' },
+  concentric: { en: 'same-center', zh: '同心的' },
+  scarp: { en: 'cliff edge', zh: '崖壁' },
 
-  // Computing / Science
-  deterministic: '确定性的', heuristic_s: '启发法', asynchronous: '异步的', concurrency: '并发',
-  idempotent: '幂等的', serialization: '序列化', deprecation: '弃用', deprecated: '已弃用',
-  recursion: '递归', recursive: '递归的', polymorphic: '多态的', heuristicly: '启发地',
-  latency: '延迟', throughput: '吞吐量', bottleneck: '瓶颈', telemetry: '遥测',
-  orchestration: '编排', encapsulation: '封装', abstraction: '抽象', inference: '推理',
+  // Computing
+  deterministic: { en: 'predictable', zh: '确定性的' },
+  asynchronous: { en: 'non-blocking', zh: '异步的' },
+  idempotent: { en: 'repeatable', zh: '幂等的' },
+  deprecated: { en: 'phased out', zh: '已弃用' },
+  polymorphic: { en: 'multi-form', zh: '多态的' },
+  latency: { en: 'delay', zh: '延迟' },
+  throughput: { en: 'flow rate', zh: '吞吐量' },
+  telemetry: { en: 'live metrics', zh: '遥测' },
 };
 
 const STOP_WORDS = new Set([
@@ -96,7 +220,7 @@ const STOP_WORDS = new Set([
   'century', 'earth', 'moon', 'star', 'stars', 'space', 'time', 'part', 'many', 'several',
   'found', 'include', 'including', 'located', 'situated', 'system', 'surface', 'south', 'north',
   'east', 'west', 'northern', 'southern', 'eastern', 'western', 'central', 'official', 'name',
-  'state', 'city', 'coast', 'border', 'ocean', 'africa', 'europe', 'asia', 'america',
+  'state', 'city', 'coast', 'border', 'ocean', 'africa', 'europe', 'asia', 'america', 'republic',
 ]);
 
 const VERB_WORDS = new Set([
@@ -118,6 +242,7 @@ const VERB_WORDS = new Set([
   'enable', 'enables', 'enabled', 'develop', 'develops', 'developed', 'gain', 'gains', 'gained',
   'reach', 'reaches', 'reached', 'declare', 'declares', 'declared', 'establish', 'establishes', 'established',
   'took', 'take', 'takes', 'gave', 'give', 'gives', 'found', 'find', 'finds', 'discovered', 'observed',
+  'recruited', 'appeared', 'spans', 'spanned', 'borders', 'lies',
 ]);
 
 const PREPS = new Set([
@@ -126,44 +251,53 @@ const PREPS = new Set([
   'which', 'that', 'who', 'where', 'when', 'while', 'although', 'though', 'because', 'since',
 ]);
 
-let cachedDynamicGloss = null;
+let cachedGlossary = null;
 
-function cleanMiniGloss(raw) {
+function cleanMiniZhGloss(raw) {
   let s = String(raw || '').split(/[；;，,（(【\[]/)[0].trim();
   s = s.replace(/^[a-zA-Z]+\.\s*/, '').replace(/^的/, '').trim();
   if (!/[\u4e00-\u9fff]/.test(s)) return '';
-  // Cap to <= 5 chars for crisp non-wrapping <rt> tags
   return s.length > 5 ? s.slice(0, 4) : s;
 }
 
+function cleanMiniEnGloss(raw) {
+  let s = String(raw || '')
+    .replace(/^(?:a|an|the|to|one|any|something)\s+/i, '')
+    .split(/[;,.(]/)[0]
+    .trim();
+  const words = s.split(/\s+/).slice(0, 2).join(' ');
+  if (!words || words.length > 15 || !/[a-zA-Z]{3,}/.test(words)) return '';
+  return words.toLowerCase();
+}
+
 function getDynamicGlossary(customLexicon = {}) {
-  if (cachedDynamicGloss && (!customLexicon || !Object.keys(customLexicon).length)) {
-    return cachedDynamicGloss;
+  if (cachedGlossary && (!customLexicon || !Object.keys(customLexicon).length)) {
+    return cachedGlossary;
   }
   const map = new Map();
   for (const [k, v] of Object.entries(CEFR_C1_C2_GLOSSARY)) {
-    map.set(k.toLowerCase(), v);
+    map.set(k.toLowerCase(), { en: v.en, zh: v.zh });
   }
   for (const [word, entry] of Object.entries(LEXICON || {})) {
     const lw = String(word || '').toLowerCase();
     if (!lw || lw.length < 5 || lw.includes(' ') || STOP_WORDS.has(lw) || map.has(lw)) continue;
-    const rawTran = entry?.ec?.[0]?.tran || '';
-    const mini = cleanMiniGloss(rawTran);
-    if (mini && mini.length >= 2) {
-      map.set(lw, mini);
+    const zh = cleanMiniZhGloss(entry?.ec?.[0]?.tran || '');
+    const en = cleanMiniEnGloss(entry?.ee?.[0]?.tran || '');
+    if (zh || en) {
+      map.set(lw, { en, zh });
     }
   }
   for (const [word, entry] of Object.entries(customLexicon || {})) {
     const lw = String(word || '').toLowerCase();
-    if (!lw || lw.length < 4 || lw.includes(' ') || STOP_WORDS.has(lw)) continue;
-    const rawTran = entry?.ec?.[0]?.tran || '';
-    const mini = cleanMiniGloss(rawTran);
-    if (mini && mini.length >= 2 && !map.has(lw)) {
-      map.set(lw, mini);
+    if (!lw || lw.length < 4 || lw.includes(' ') || STOP_WORDS.has(lw) || map.has(lw)) continue;
+    const zh = cleanMiniZhGloss(entry?.ec?.[0]?.tran || '');
+    const en = cleanMiniEnGloss(entry?.ee?.[0]?.tran || '');
+    if (zh || en) {
+      map.set(lw, { en, zh });
     }
   }
   if (!customLexicon || !Object.keys(customLexicon).length) {
-    cachedDynamicGloss = map;
+    cachedGlossary = map;
   }
   return map;
 }
@@ -175,10 +309,6 @@ function escapeHtmlSafe(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-}
-
-function escapeRegExp(str) {
-  return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function buildExcludedSet(excludeWords = []) {
@@ -200,8 +330,7 @@ function buildExcludedSet(excludeWords = []) {
 }
 
 /**
- * Offline heuristic Syntactic Backbone detector for a single sentence:
- * Returns [{ start, end, role: 'lead'|'spine'|'tail' }] slices covering [0..sentence.length].
+ * Offline Syntactic Backbone segmenter: isolates Subject + Finite Verb + Core Complement.
  */
 function segmentSentenceSyntactic(sentence) {
   const s = sentence;
@@ -210,12 +339,10 @@ function segmentSentenceSyntactic(sentence) {
     return [{ start: 0, end: len, role: 'spine' }];
   }
 
-  // Skip leading adverbial/participial phrase ending with a comma before char 70
   let clauseStart = 0;
   const commaMatch = s.match(/^([^,;:.!?]{8,68}),\s+(?=[A-Za-z"'([]{2,})/);
   if (commaMatch) {
     const prefix = commaMatch[1];
-    // Only treat as leading modifier if prefix doesn't already clearly contain a finite verb unless subordinated
     const prefixHasFinite = /\b(is|are|was|were|has|have|had|became|created|declared|covers|borders)\b/i.test(prefix);
     const prefixSubord = /^(in|on|at|by|during|since|after|before|from|with|despite|although|though|while|when|where|as|for|between|flanked|located|situated|named|derived|originally|historically|geographically|chemically|physically)\b/i.test(prefix.trim());
     if (prefixSubord || !prefixHasFinite) {
@@ -223,7 +350,6 @@ function segmentSentenceSyntactic(sentence) {
     }
   }
 
-  // Scan tokens after clauseStart (jumping over a parenthetical appositive like ", officially the Republic of Angola, ")
   let workOffset = clauseStart;
   const rest = s.slice(clauseStart);
   const parenSkip = rest.match(/^(\([^)]{2,90}\)|“[^”]+”)\s+/);
@@ -237,7 +363,6 @@ function segmentSentenceSyntactic(sentence) {
     workOffset = clauseStart + parenSkip[0].length;
   }
 
-  // Find finite verb token inside s.slice(workOffset)
   const tail = s.slice(workOffset);
   const tokRe = /\b([A-Za-z][A-Za-z'-]*)\b/g;
   let match;
@@ -250,22 +375,18 @@ function segmentSentenceSyntactic(sentence) {
     const lower = tok.toLowerCase();
     const absIdx = workOffset + match.index;
     const beforeChar = tail.slice(Math.max(0, match.index - 2), match.index);
-    // Avoid catching verbs inside early "(...)" if unskipped
     const openParens = (s.slice(clauseStart, absIdx).match(/\(/g) || []).length;
     const closeParens = (s.slice(clauseStart, absIdx).match(/\)/g) || []).length;
     if (openParens > closeParens) continue;
 
     wordsSeen += 1;
     if (wordsSeen >= 2 && (VERB_WORDS.has(lower) || (wordsSeen <= 8 && /(?:ates|izes|ifies|ed|ings?)$/i.test(lower) && !PREPS.has(lower) && beforeChar !== '- '))) {
-      // Wait — avoid picking adjectives ending in -ed before nouns if next token is noun; check common -ed verbs or explicit VERB_WORDS
       if (VERB_WORDS.has(lower) || /(?:ates|izes|ifies)$/i.test(lower) || /\b(?:was|were|is|are|has|have|had)\s+$/i.test(s.slice(Math.max(0, absIdx - 10), absIdx))) {
         verbStart = absIdx;
         verbEnd = absIdx + tok.length;
-        // Extend through compound verb / passive / copula + 3–5 core complement words
         const afterVerb = s.slice(verbEnd);
-        const compMatch = afterVerb.match(/^(?:\s+(?:not|also|often|now|widely|officially|commonly|historically|traditionally|a|an|the|one|both|[A-Za-z0-9'-]+)){1,4}/);
+        const compMatch = afterVerb.match(/^(?:\s+[A-Za-z0-9'-]+){1,4}/);
         if (compMatch) {
-          // Trim trailing prep/conjunction if cut at preposition boundary
           let chunk = compMatch[0];
           const prepCut = chunk.match(/^(.*?)\s+(?:in|on|at|by|for|with|from|which|that|where|while|and|or)$/i);
           if (prepCut && prepCut[1].trim().split(/\s+/).length >= 1) {
@@ -280,7 +401,6 @@ function segmentSentenceSyntactic(sentence) {
   }
 
   if (verbStart === -1) {
-    // Fallback: emphasize first ~5 content words from clauseStart
     const fallback = s.slice(clauseStart).match(/^.{1,42}(?=\s|$)/);
     const end = fallback ? Math.min(len, clauseStart + fallback[0].length) : Math.min(len, clauseStart + 36);
     const out = [];
@@ -290,7 +410,6 @@ function segmentSentenceSyntactic(sentence) {
     return out;
   }
 
-  // Expand spine safely across [Subject .. Verb+CoreComplement] or split if appositive intervened
   const out = [];
   if (clauseStart > 0) out.push({ start: 0, end: clauseStart, role: 'mod' });
   if (subjEnd > clauseStart && verbStart > subjEnd) {
@@ -307,20 +426,18 @@ function segmentSentenceSyntactic(sentence) {
 }
 
 /**
- * Renders a sentence or paragraph segment with optional:
- * - Syntactic Backbone highlighting (.vt-spine / .vt-mod)
- * - Floating Ruby glossing (<ruby class="vt-ruby">word<rt class="vt-rt">...</rt></ruby>)
- * - Optional Deck Word radar underlining (data-deck-word="...")
- * - Target word emphasis (<mark>...</mark>) or cloze blank without spoiling target word's ZH!
+ * Renders an example cue sentence with:
+ * - Syntactic Backbone emphasis (.vt-spine / .vt-mod)
+ * - Word-top Ruby micro-gloss (<ruby class="vt-ruby">) according to rubyMode: 'en' | 'zh' | 'off'
+ * - Non-spoiler protection on target words (never annotates excludeWords/targetRegex)
  */
 export function renderScaffoldedHtml(text, options = {}) {
   const {
     bolding = true,
-    ruby = true,
+    rubyMode = 'en', // 'en' | 'zh' | 'off'
     density = 'normal',
     excludeWords = [],
     customLexicon = {},
-    deckWordMap = null,
     targetRegex = null,
     cloakTarget = false,
   } = options;
@@ -330,16 +447,15 @@ export function renderScaffoldedHtml(text, options = {}) {
 
   const excluded = buildExcludedSet(excludeWords);
   const glossary = getDynamicGlossary(customLexicon);
-  const maxRuby = density === 'light' ? 2 : density === 'dense' ? 7 : 4;
+  const maxRuby = density === 'light' ? 2 : density === 'dense' ? 6 : 4;
+  const activeRubyMode = rubyMode === 'zh' || rubyMode === 'en' ? rubyMode : 'off';
   let rubyUsed = 0;
   const seenRubyWords = new Set();
 
-  // Split into sentences while keeping whitespace
   const sentenceChunks = raw.split(/(?<=[.!?])\s+/);
   const htmlParts = [];
 
-  for (let sIdx = 0; sIdx < sentenceChunks.length; sIdx++) {
-    const sent = sentenceChunks[sIdx];
+  for (const sent of sentenceChunks) {
     const spans = bolding
       ? segmentSentenceSyntactic(sent)
       : [{ start: 0, end: sent.length, role: 'plain' }];
@@ -348,7 +464,7 @@ export function renderScaffoldedHtml(text, options = {}) {
     for (const seg of spans) {
       const slice = sent.slice(seg.start, seg.end);
       const innerHtml = decorateTextTokens(slice, {
-        ruby,
+        rubyMode: activeRubyMode,
         glossary,
         excluded,
         maxRuby,
@@ -357,7 +473,6 @@ export function renderScaffoldedHtml(text, options = {}) {
           rubyUsed += 1;
         },
         seenRubyWords,
-        deckWordMap,
         targetRegex,
         cloakTarget,
       });
@@ -382,6 +497,7 @@ function decorateTextTokens(fragment, ctx) {
     : null;
   const out = [];
   let m;
+
   while ((m = tokenRe.exec(fragment)) !== null) {
     const tok = m[0];
     if (!/^[A-Za-z]/.test(tok)) {
@@ -399,196 +515,30 @@ function decorateTextTokens(fragment, ctx) {
 
     const isTargetWord = ctx.excluded.has(lower) || Boolean(safeTargetRe && safeTargetRe.test(tok));
     let inner = safeTok;
-
-    // Subtle target mark inside non-cloaked examples
     if (safeTargetRe && safeTargetRe.test(tok)) {
       inner = `<mark>${safeTok}</mark>`;
     }
 
-    // SRS Deck Word radar underline (for Reading Lab)
-    const deckEntry = ctx.deckWordMap ? ctx.deckWordMap.get(lower) : null;
-    if (deckEntry) {
-      inner = `<span class="vt-deck-word vt-srs-${deckEntry.status || 'new'}" data-deck-word="${escapeHtmlSafe(deckEntry.word)}" data-card-id="${escapeHtmlSafe(deckEntry.id)}">${inner}</span>`;
-    } else if (ctx.deckWordMap && tok.length >= 4 && !STOP_WORDS.has(lower)) {
-      inner = `<span class="vt-tap-word" data-tap-word="${escapeHtmlSafe(tok)}">${inner}</span>`;
-    }
-
-    // Ruby annotation strictly on hard/C1-C2/domain words, never on target word or stop words
     if (
-      ctx.ruby &&
+      ctx.rubyMode !== 'off' &&
       !isTargetWord &&
       !STOP_WORDS.has(lower) &&
       ctx.getRubyCount() < ctx.maxRuby &&
       !ctx.seenRubyWords.has(lower)
     ) {
-      const gloss = ctx.glossary.get(lower);
-      if (gloss) {
+      const entry = ctx.glossary.get(lower);
+      const gloss = entry ? (ctx.rubyMode === 'en' ? entry.en : entry.zh) : '';
+      if (gloss && gloss.toLowerCase() !== lower) {
         ctx.seenRubyWords.add(lower);
         ctx.incRubyCount();
-        out.push(`<ruby class="vt-ruby">${inner}<rt class="vt-rt">${escapeHtmlSafe(gloss)}</rt></ruby>`);
+        const rtCls = ctx.rubyMode === 'en' ? 'vt-rt vt-rt-en' : 'vt-rt vt-rt-zh';
+        out.push(`<ruby class="vt-ruby">${inner}<rt class="${rtCls}">${escapeHtmlSafe(gloss)}</rt></ruby>`);
         continue;
       }
     }
 
     out.push(inner);
   }
+
   return out.join('');
-}
-
-/**
- * Optional BYOK LLM annotation following immersive-translate-mod Scheme 1 v6 prompt architecture.
- * Never runs unless user explicitly chooses a BYOK provider and pastes their own API key in Settings.
- */
-export async function annotateParagraphWithBYOK(rawText, {
-  provider = 'deepseek',
-  apiKey = '',
-  customUrl = '',
-  model = '',
-  bolding = true,
-  ruby = true,
-  density = 'normal',
-  excludeWords = [],
-  signal,
-} = {}) {
-  const key = String(apiKey || '').trim();
-  if (!key) throw new Error('Missing BYOK API key');
-
-  let url = String(customUrl || '').trim();
-  let chosenModel = String(model || '').trim();
-  if (provider === 'deepseek') {
-    if (!url) url = 'https://api.deepseek.com/chat/completions';
-    if (!chosenModel) chosenModel = 'deepseek-chat';
-  } else if (provider === 'gemini') {
-    if (!url) url = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
-    if (!chosenModel) chosenModel = 'gemini-2.5-flash';
-  } else {
-    if (!url) url = 'https://api.openai.com/v1/chat/completions';
-    if (!chosenModel) chosenModel = 'gpt-4o-mini';
-  }
-
-  const densityDesc = density === 'light' ? '1 to 2 words max' : density === 'dense' ? '5 to 8 words max' : '3 to 5 words max';
-  const excludeNote = excludeWords.length ? `Strictly DO NOT annotate or translate: ${excludeWords.join(', ')}.` : '';
-
-  const promptParts = [
-    'You are an elite English reading coach providing cognitive scaffolding for English-first immersion.',
-    'Transform ONLY with inline HTML scaffolds inside the original English text:',
-  ];
-  if (bolding) {
-    promptParts.push(
-      '1. Syntactic Backbone (<span class="vt-spine">...</span>):',
-      '   - Wrap the core Subject + Verb + Core Complement (3 to 6 words per main clause) inside <span class="vt-spine">...</span>.',
-      '   - Do NOT wrap long prepositional modifiers or subordinate clauses.'
-    );
-  }
-  if (ruby) {
-    promptParts.push(
-      '2. Precision Word-Top Ruby (<ruby class="vt-ruby">word<rt class="vt-rt">简明中文</rt></ruby>):',
-      `   - Annotate ONLY genuinely difficult CEFR C1/C2 or technical terms (${densityDesc} per paragraph).`,
-      '   - <rt> MUST be strictly 2 to 4 Chinese characters, NO slashes, NO explanations.',
-      '   - STRICTLY FORBIDDEN to annotate common A1-B2 words.'
-    );
-  }
-  if (excludeNote) promptParts.push(`3. ${excludeNote}`);
-  promptParts.push('4. Preserve 100% of original English words and punctuation. Return ONLY raw HTML (no markdown fences, no commentary).');
-
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${key}`,
-    },
-    signal,
-    body: JSON.stringify({
-      model: chosenModel,
-      messages: [
-        { role: 'system', content: promptParts.join('\n') },
-        { role: 'user', content: String(rawText || '').trim() },
-      ],
-      temperature: 0.1,
-    }),
-  });
-
-  if (!res.ok) throw new Error(`LLM HTTP ${res.status}`);
-  const data = await res.json();
-  let reply = data?.choices?.[0]?.message?.content?.trim() || '';
-  if (reply.startsWith('```')) {
-    reply = reply.replace(/^```[a-zA-Z]*\s*/, '').replace(/```$/, '').trim();
-  }
-  if (!reply || !/[A-Za-z]{4,}/.test(reply)) throw new Error('Empty LLM response');
-
-  // Sanitize strictly to safe inline scaffold tags
-  const doc = new DOMParser().parseFromString(reply, 'text/html');
-  const walkClean = (node) => {
-    const frag = document.createDocumentFragment();
-    for (const ch of Array.from(node.childNodes)) {
-      if (ch.nodeType === Node.TEXT_NODE) {
-        frag.appendChild(document.createTextNode(ch.nodeValue));
-      } else if (ch.nodeType === Node.ELEMENT_NODE) {
-        const tag = ch.tagName.toLowerCase();
-        if (tag === 'b' || tag === 'strong' || (tag === 'span' && ch.classList.contains('vt-spine'))) {
-          const sp = document.createElement('span');
-          sp.className = 'vt-spine';
-          sp.appendChild(walkClean(ch));
-          frag.appendChild(sp);
-        } else if (tag === 'ruby') {
-          const rb = document.createElement('ruby');
-          rb.className = 'vt-ruby';
-          rb.appendChild(walkClean(ch));
-          frag.appendChild(rb);
-        } else if (tag === 'rt') {
-          const rt = document.createElement('rt');
-          rt.className = 'vt-rt';
-          rt.textContent = (ch.textContent || '').trim().slice(0, 6);
-          frag.appendChild(rt);
-        } else {
-          frag.appendChild(walkClean(ch));
-        }
-      }
-    }
-    return frag;
-  };
-  const wrap = document.createElement('div');
-  wrap.appendChild(walkClean(doc.body));
-  return wrap.innerHTML;
-}
-
-export function buildCuratedSampleArticles() {
-  return [
-    {
-      id: 'angola-geo',
-      title: 'Angola — Geography, Etymology & Economic Transition',
-      domain: 'regions',
-      source: 'Wikipedia · Etymology & Geography',
-      sections: [
-        {
-          heading: 'Etymology & Early Diplomacy',
-          paragraphs: [
-            'The name Angola comes from the Portuguese colonial name Reino de Angola, which appeared as early as Paulo Dias de Novais\'s 1571 charter. Derived from the title ngola held by the kings of Ndongo, the designation persisted through centuries of maritime trade along the southern Atlantic littoral before gaining sovereign independence in 1975.',
-            'Located on the western coast of Southern Africa, Angola borders Namibia to the south, the Democratic Republic of the Congo to the north, and Zambia to the east, while its oil-rich exclave of Cabinda lies separated to the north along the Congo estuary.',
-          ],
-        },
-        {
-          heading: 'Economy & Resource Structure',
-          paragraphs: [
-            'Despite holding fertile arable plateaus and vast mineral reserves of diamonds, iron ore, and offshore petroleum, prolonged civil insurgency historically disrupted rural agriculture and infrastructure. Subsequent economic reforms have gradually sought to mitigate dependency on crude exports and cultivate broader regional commerce.',
-          ],
-        },
-      ],
-    },
-    {
-      id: 'selenography-mare',
-      title: 'Lunar Maria — Basaltic Flood Volcanism & Regolith Stratigraphy',
-      domain: 'lunar',
-      source: 'NASA / Selenography Survey',
-      sections: [
-        {
-          heading: 'Origin & Morphology',
-          paragraphs: [
-            'The lunar maria are dark, extensive basaltic plains formed by ancient volcanic eruptions inside giant impact basins on the Moon. Because iron-rich basalt reflects far less sunlight than highlands composed of pale anorthosite, these low-albedo basins stand out vividly to terrestrial observers.',
-            'Stratigraphic ejecta blankets and winding sinuous rilles across Mare Nectaris and Mare Serenitatis preserve radiometric records spanning nearly four billion years of solar-system bombardment, while rugged escarpments mark tectonic subsidence along basin rims.',
-          ],
-        },
-      ],
-    },
-  ];
 }

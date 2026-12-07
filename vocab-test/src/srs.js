@@ -39,13 +39,11 @@ export function createDefaultState() {
     showMetaPanel: true,
     readingScaffoldInCards: true,
     readingBackbone: true,
-    readingRuby: true,
+    rubyMode: 'en',
     readingDensity: 'normal',
     readingRubyColor: '#10b981',
-    readingEngine: 'offline',
-    readingByokKey: '',
     fontSize: 14.5,
-    zhBlurLevel: 2,
+    zhTransMode: 'veil',
     zhPeekOnClick: true,
     zhHoverPeek: false,
     autoPlayAudio: true,
@@ -81,22 +79,33 @@ export function loadState(now = Date.now()) {
       : Array.isArray(parsed?.feedbackNotes)
       ? parsed.feedbackNotes
       : [];
+    const legacyBlur = typeof parsed?.zhBlurLevel === 'number' ? Math.round(parsed.zhBlurLevel) : 2;
+    const migratedTrans = ['hide', 'veil', 'show'].includes(parsed?.zhTransMode)
+      ? parsed.zhTransMode
+      : legacyBlur === 0
+      ? 'show'
+      : legacyBlur >= 4
+      ? 'hide'
+      : 'veil';
+    const migratedRuby = ['en', 'zh', 'off'].includes(parsed?.rubyMode)
+      ? parsed.rubyMode
+      : parsed?.readingRuby === false
+      ? 'off'
+      : 'en';
     return {
       ...createDefaultState(),
       ...parsed,
       uiLang: parsed?.uiLang === 'en' ? 'en' : 'zh',
       fontSize: typeof parsed?.fontSize === 'number' && parsed.fontSize >= 12 && parsed.fontSize <= 19 ? parsed.fontSize : 14.5,
-      zhBlurLevel: typeof parsed?.zhBlurLevel === 'number' && parsed.zhBlurLevel >= 0 && parsed.zhBlurLevel <= 4 ? Math.round(parsed.zhBlurLevel) : 2,
+      zhTransMode: migratedTrans,
       zhPeekOnClick: parsed?.zhPeekOnClick !== undefined ? Boolean(parsed.zhPeekOnClick) : true,
       zhHoverPeek: parsed?.zhHoverPeek !== undefined ? Boolean(parsed.zhHoverPeek) : false,
       autoPlayExample: parsed?.autoPlayExample !== undefined ? Boolean(parsed.autoPlayExample) : true,
       readingScaffoldInCards: parsed?.readingScaffoldInCards !== undefined ? Boolean(parsed.readingScaffoldInCards) : true,
       readingBackbone: parsed?.readingBackbone !== undefined ? Boolean(parsed.readingBackbone) : true,
-      readingRuby: parsed?.readingRuby !== undefined ? Boolean(parsed.readingRuby) : true,
+      rubyMode: migratedRuby,
       readingDensity: ['light', 'normal', 'dense'].includes(parsed?.readingDensity) ? parsed.readingDensity : 'normal',
       readingRubyColor: typeof parsed?.readingRubyColor === 'string' && /^#[0-9a-fA-F]{6}$/.test(parsed.readingRubyColor) ? parsed.readingRubyColor : '#10b981',
-      readingEngine: ['offline', 'deepseek', 'gemini', 'openai'].includes(parsed?.readingEngine) ? parsed.readingEngine : 'offline',
-      readingByokKey: typeof parsed?.readingByokKey === 'string' ? parsed.readingByokKey : '',
       usePhoneticHintSpeech: false,
       progress: parsed?.progress && typeof parsed.progress === 'object' ? parsed.progress : {},
       intraday: rawIntraday.filter((item) => item && item.id && item.dayKey === today),

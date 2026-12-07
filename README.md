@@ -11,7 +11,7 @@ One folder per artifact, named `<slug>/` (without version suffixes in directory 
 | `sky-clocks/` | 四重天文钟: eccentric, lunar, 24-hour sky and Galilean moons clocks; Jupiter (岁星) and Saturn markers, Io/Europa/Ganymede/Callisto from Meeus E5 theory with an Earth-view strip; Earth and Moon both sun-lit on the lunar clock | 14 | 67.1 KB |
 | `maze-lab/` | Maze Lab: 10 generators, 9 solvers, structure metrics | version id `1794460546-92df` | 63.4 KB |
 | `star-globe/` | 星图球 Star Globe: 3D celestial globe with IAU constellation boundaries (jigsaw), constellation art, etymology and history for all 102 stars and 88 constellations, ecliptic and lunar orbit, bilingual lookup | 1.12.0 | 552.5 KB |
-| `globe-painter/` | 上色地球仪 Globe Painter: rotatable, see-through world globe; paint any country with adjustable opacity | 3 | 18.1 KB |
+| `globe-painter/` | 上色地球仪 Globe Painter: rotatable, see-through world globe; paint any country with adjustable opacity | 4 | 18.1 KB |
 | `molecule-library/` | 分子知识库 Molecule Library: 151 entries incl. PAHs; precomputed 3D layouts, multi-select and by-element filters, reader with search and random jump, size slider and quality-monitor page | 12 | 163.5 KB |
 | `solar-orbits/` | 太阳系轨道 Solar System Orbits: Mission replay (Voyager 1/2, New Horizons, Pioneer 10/11, DART) (任务回溯) inside the page — planets move by JPL approximate ephemerides, craft path = Lambert fit between real flyby dates, with drop-lines to the ecliptic | 0.18.0 | 156 KB |
 | `periodic-table-evolution/` | 周期表演化史 Periodic Table Evolution: 118 elements slide between Mendeleev short form, 18-column long form, 32-column wide form and Janet left-step; 12 history milestones with inline citations, year slider, References section | 2 | 16.5 KB |

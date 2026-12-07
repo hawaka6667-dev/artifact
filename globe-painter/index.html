@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>上色地球仪</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
@@ -68,6 +69,7 @@
 }
 
 html, body { height: 100%; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   background: var(--bg);
@@ -122,6 +124,10 @@ button:focus-visible, input:focus-visible, .swatch-custom:focus-within {
   padding: 18px; display: flex; flex-direction: column; gap: 20px;
 }
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.top > div:first-child { min-width: 0; }
+.top .btn { flex-shrink: 0; }
+.title-row { display: flex; align-items: baseline; gap: 6px; }
+.ver { font-size: 11px; font-weight: 500; color: var(--muted); }
 h1 { margin: 0; font: 600 22px/1.15 var(--font-head); letter-spacing: -0.01em; }
 .sub { margin: 4px 0 0; color: var(--muted); }
 .label {
@@ -227,7 +233,7 @@ h1 { margin: 0; font: 600 22px/1.15 var(--font-head); letter-spacing: -0.01em; }
   <aside class="panel">
     <div class="top">
       <div>
-        <h1 data-i18n="title"></h1>
+        <div class="title-row"><h1 data-i18n="title"></h1><span class="ver">v4</span></div>
         <p class="sub" data-i18n="sub"></p>
       </div>
       <button class="btn" id="langBtn" type="button">EN</button>
@@ -364,19 +370,81 @@ function paintValue() {
 function baseOf(v) { return v.slice(0, 7); }
 function alphaOf(v) { return v.length === 9 ? parseInt(v.slice(7), 16) / 255 : 1; }
 
-/* ---------- geometry ---------- */
+/* ---------- geometry & spatial/LOD acceleration ---------- */
+const RAD = Math.PI / 180;
+function lonLatVec(lon, lat) {
+  const la = lat * RAD, lo = lon * RAD, cl = Math.cos(la);
+  return [cl * Math.cos(lo), cl * Math.sin(lo), Math.sin(la)];
+}
+
+function simplifyArc(arc, tolSq) {
+  if (arc.length <= 4) return arc.map(p => [p[0], p[1]]);
+  const pts = new Array(arc.length);
+  let x = 0, y = 0;
+  for (let i = 0; i < arc.length; i++) { x += arc[i][0]; y += arc[i][1]; pts[i] = [x, y]; }
+  const closed = pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1];
+  const out = [pts[0]];
+  let prev = pts[0];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const dx = pts[i][0] - prev[0], dy = (pts[i][1] - prev[1]) * 0.5;
+    if (dx * dx + dy * dy >= tolSq) { out.push(pts[i]); prev = pts[i]; }
+  }
+  out.push(pts[pts.length - 1]);
+  if (closed && out.length < 4) {
+    const step = Math.max(1, Math.floor((pts.length - 1) / 3));
+    const i1 = step, i2 = Math.min(pts.length - 2, step * 2), i3 = pts.length - 1;
+    return [
+      [pts[0][0], pts[0][1]],
+      [pts[i1][0] - pts[0][0], pts[i1][1] - pts[0][1]],
+      [pts[i2][0] - pts[i1][0], pts[i2][1] - pts[i1][1]],
+      [pts[i3][0] - pts[i2][0], pts[i3][1] - pts[i2][1]]
+    ];
+  }
+  const res = new Array(out.length);
+  res[0] = [out[0][0], out[0][1]];
+  for (let i = 1; i < out.length; i++) res[i] = [out[i][0] - out[i - 1][0], out[i][1] - out[i - 1][1]];
+  return res;
+}
+
 const feats = topojson.feature(TOPO, TOPO.objects.countries).features;
+const lodTopo = {
+  type: TOPO.type,
+  transform: TOPO.transform,
+  objects: { countries: TOPO.objects.countries },
+  arcs: TOPO.arcs.map(a => simplifyArc(a, 140 * 140))
+};
+const lodFeats = topojson.feature(lodTopo, lodTopo.objects.countries).features;
 const byId = new Map(feats.map(f => [String(f.id), f]));
 Object.keys(painted).forEach(id => { if (!byId.has(id) || !/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(painted[id])) delete painted[id]; });
 
 function walk(c, fn) { if (typeof c[0] === 'number') fn(c); else for (const x of c) walk(x, fn); }
 
-feats.forEach(f => {
+// 36x18 (10-deg) spatial bucket index for O(1) average pick()
+const PICK_GRID = Array.from({ length: 36 * 18 }, () => []);
+function addToPickGrid(f) {
+  const b = f._b;
+  const r0 = clamp(Math.floor((b[0][1] + 90) / 10), 0, 17);
+  const r1 = clamp(Math.floor((b[1][1] + 90) / 10), 0, 17);
+  const addLonRange = (lonA, lonB) => {
+    const c0 = clamp(Math.floor((lonA + 180) / 10), 0, 35);
+    const c1 = clamp(Math.floor((lonB + 180) / 10), 0, 35);
+    for (let r = r0; r <= r1; r++) {
+      for (let c = c0; c <= c1; c++) PICK_GRID[r * 36 + c].push(f);
+    }
+  };
+  if (b[0][0] <= b[1][0]) addLonRange(b[0][0], b[1][0]);
+  else { addLonRange(b[0][0], 180); addLonRange(-180, b[1][0]); }
+}
+
+feats.forEach((f, i) => {
+  f._lod = lodFeats[i];
   f._b = d3.geoBounds(f);
   f._fc = d3.geoCentroid(f);
   let r = 0;
   walk(f.geometry.coordinates, p => { const d = d3.geoDistance(f._fc, p); if (d > r) r = d; });
   f._r = r;
+  f._v = lonLatVec(f._fc[0], f._fc[1]);
+  f._minDot = Math.cos(Math.min(Math.PI, Math.PI / 2 + r + 0.04));
   let best = f.geometry, bestA = -1;
   if (f.geometry.type === 'MultiPolygon') {
     for (const c of f.geometry.coordinates) {
@@ -385,10 +453,14 @@ feats.forEach(f => {
       if (a > bestA) { bestA = a; best = poly; }
     }
   } else { bestA = d3.geoArea(f.geometry); }
+  f._area = bestA;
   f._c = d3.geoCentroid(best);
   const theta = Math.acos(clamp(1 - bestA / (2 * Math.PI), -1, 1));
   f._zoom = clamp(0.42 / Math.max(Math.sin(theta), 0.001), 1.2, 10);
+  addToPickGrid(f);
 });
+// Test smaller countries first in each bucket so enclaves (e.g. Vatican/Lesotho) win cleanly
+PICK_GRID.forEach(list => list.sort((a, b) => a._area - b._area));
 
 const graticule = d3.geoGraticule10();
 const SPHERE = { type: 'Sphere' };
@@ -396,7 +468,17 @@ const SPHERE = { type: 'Sphere' };
 function nm(f) { const n = NAMES[String(f.id)] || [f.properties.name, f.properties.name]; return lang === 'zh' ? n[1] : n[0]; }
 
 function pick(lon, lat) {
-  for (const f of feats) {
+  if (hover) {
+    const b = hover._b;
+    const inLon = b[0][0] <= b[1][0] ? (lon >= b[0][0] && lon <= b[1][0]) : (lon >= b[0][0] || lon <= b[1][0]);
+    if (lat >= b[0][1] && lat <= b[1][1] && inLon && d3.geoContains(hover, [lon, lat])) return hover;
+  }
+  const c = clamp(Math.floor((lon + 180) / 10), 0, 35);
+  const r = clamp(Math.floor((lat + 90) / 10), 0, 17);
+  const list = PICK_GRID[r * 36 + c];
+  for (let i = 0; i < list.length; i++) {
+    const f = list[i];
+    if (f === hover) continue;
     const b = f._b;
     if (lat < b[0][1] || lat > b[1][1]) continue;
     const inLon = b[0][0] <= b[1][0] ? (lon >= b[0][0] && lon <= b[1][0]) : (lon >= b[0][0] || lon <= b[1][0]);
@@ -410,14 +492,18 @@ function pick(lon, lat) {
 const canvas = $('globe');
 const stage = $('stage');
 const ctx = canvas.getContext('2d');
+const baseCanvas = document.createElement('canvas');
+const baseCtx = baseCanvas.getContext('2d');
 const proj = d3.geoOrthographic().clipAngle(90).precision(0.6);
 const path = d3.geoPath(proj, ctx);
+const projB = d3.geoOrthographic().clipAngle(90).precision(0.6);
 const HOME = [-105, -25];
 let W = 0, H = 0, DPR = 1, base = 100;
 let rot = HOME.slice();
 let zoom = 1;
 let hover = null, focusF = null, lastClicked = null, focusTimer = 0;
 let cache = null;
+let baseDirty = true, baseWasLod = false, idleTimer = 0;
 
 function readColors() {
   const s = getComputedStyle(document.documentElement);
@@ -427,16 +513,38 @@ function readColors() {
     border: v('--border'), grid: v('--grid'), hoverFill: v('--hover-fill'), accent: v('--accent'),
     glow: v('--glow-rgb'), shade: parseFloat(v('--shade')) || 0.2
   };
+  gradCache.key = '';
+}
+
+const gradCache = { key: '', g0: null, og: null, lg: null };
+function getGradients(cx, cy, R, cs, see) {
+  const key = `${W}|${H}|${R.toFixed(2)}|${see ? 1 : 0}|${cs.glow}|${cs.oceanHi}|${cs.oceanLo}|${cs.shade}`;
+  if (gradCache.key === key) return gradCache;
+  const g0 = ctx.createRadialGradient(cx, cy, R * 0.98, cx, cy, R * 1.16);
+  g0.addColorStop(0, 'rgba(' + cs.glow + ',0.32)');
+  g0.addColorStop(1, 'rgba(' + cs.glow + ',0)');
+  const og = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R);
+  og.addColorStop(0, cs.oceanHi); og.addColorStop(1, cs.oceanLo);
+  const lg = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.15, cx, cy, R * 1.05);
+  lg.addColorStop(0, 'rgba(255,255,255,' + (see ? 0.08 : 0.14) + ')');
+  lg.addColorStop(0.5, 'rgba(255,255,255,0)');
+  lg.addColorStop(1, 'rgba(0,0,0,' + (see ? cs.shade * 0.5 : cs.shade) + ')');
+  gradCache.key = key; gradCache.g0 = g0; gradCache.og = og; gradCache.lg = lg;
+  return gradCache;
 }
 
 function resize() {
   const r = stage.getBoundingClientRect();
   W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
-  DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  baseCanvas.width = canvas.width; baseCanvas.height = canvas.height;
   base = Math.min(W, H) * 0.44;
+  invalidateBase();
   requestDraw();
 }
+
+function invalidateBase() { baseDirty = true; }
 
 let drawQueued = false;
 function requestDraw() {
@@ -445,94 +553,160 @@ function requestDraw() {
   requestAnimationFrame(() => { drawQueued = false; draw(); });
 }
 
-const projB = d3.geoOrthographic().clipAngle(90).precision(0.6);
-const pathB = d3.geoPath(projB, ctx);
+function makePathAdapter(p2d) {
+  return {
+    beginPath() {},
+    moveTo(x, y) { p2d.moveTo(x, y); },
+    lineTo(x, y) { p2d.lineTo(x, y); },
+    closePath() { p2d.closePath(); },
+    arc(x, y, r, a, b) { p2d.arc(x, y, r, a, b); }
+  };
+}
 
-function paintGroups(list) {
-  const groups = new Map();
-  for (const f of list) { const c = painted[f.id]; if (c) { if (!groups.has(c)) groups.set(c, []); groups.get(c).push(f); } }
-  return groups;
+function visibleFeatures(vc) {
+  const v = lonLatVec(vc[0], vc[1]);
+  const out = [];
+  for (let i = 0; i < feats.length; i++) {
+    const f = feats[i], fv = f._v;
+    if (fv[0] * v[0] + fv[1] * v[1] + fv[2] * v[2] >= f._minDot) out.push(f);
+  }
+  return out;
+}
+
+// Single-pass projection into Path2D (base land + per-color painted groups + shared border stroke)
+function projectSide(projection, vis, useLod) {
+  const landP = new Path2D();
+  const landGen = d3.geoPath(projection, makePathAdapter(landP));
+  const colorPaths = new Map();
+  for (let i = 0; i < vis.length; i++) {
+    const f = vis[i];
+    const geom = useLod ? f._lod : f;
+    const c = painted[f.id];
+    if (c) {
+      const fp = new Path2D();
+      d3.geoPath(projection, makePathAdapter(fp))(geom);
+      let cp = colorPaths.get(c);
+      if (!cp) { cp = new Path2D(); colorPaths.set(c, cp); }
+      cp.addPath(fp);
+      landP.addPath(fp);
+    } else {
+      landGen(geom);
+    }
+  }
+  return { landP, colorPaths };
+}
+
+let zoomingUntil = 0;
+function scheduleIdleUpgrade() {
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    idleTimer = 0;
+    if (!dragging && !fly && !autoRotate && Math.abs(vel[0]) <= 0.0004 && Math.abs(vel[1]) <= 0.0004) {
+      if (baseWasLod || baseDirty) requestDraw();
+    }
+  }, 110);
+}
+
+function drawStaticLayers(targetCtx, cs, grads, R, cx, cy, see, fa, vc, useLod) {
+  const prec = useLod ? 1.8 : 0.6;
+  proj.precision(prec).scale(R).translate([cx, cy]).rotate([rot[0], rot[1], 0]);
+  targetCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  targetCtx.clearRect(0, 0, W, H);
+
+  // atmosphere glow
+  targetCtx.fillStyle = grads.g0;
+  targetCtx.beginPath(); targetCtx.arc(cx, cy, R * 1.16, 0, Math.PI * 2); targetCtx.fill();
+
+  // ocean (a thin tint only when the globe is see-through)
+  targetCtx.save();
+  if (see) targetCtx.globalAlpha = 0.28;
+  targetCtx.beginPath(); targetCtx.arc(cx, cy, R, 0, Math.PI * 2);
+  targetCtx.fillStyle = grads.og; targetCtx.fill();
+  targetCtx.restore();
+
+  // far side, seen through the globe: the view from the antipode, mirrored left to right
+  if (see) {
+    projB.precision(useLod ? 1.8 : 0.8).scale(R).translate([cx, cy]).rotate([rot[0] + 180, -rot[1], 0]);
+    const vcB = [vc[0] + 180, -vc[1]];
+    const visB = visibleFeatures(vcB);
+    const far = projectSide(projB, visB, useLod);
+    targetCtx.save();
+    targetCtx.translate(2 * cx, 0); targetCtx.scale(-1, 1);
+    targetCtx.globalAlpha = 0.45;
+    targetCtx.fillStyle = cs.land; targetCtx.fill(far.landP);
+    far.colorPaths.forEach((cp, c) => { targetCtx.fillStyle = c; targetCtx.fill(cp); });
+    targetCtx.strokeStyle = cs.border; targetCtx.lineWidth = 0.6; targetCtx.lineJoin = 'round';
+    targetCtx.stroke(far.landP);
+    targetCtx.restore();
+  }
+
+  targetCtx.beginPath(); d3.geoPath(proj, targetCtx)(graticule);
+  targetCtx.strokeStyle = cs.grid; targetCtx.lineWidth = 0.6; targetCtx.stroke();
+
+  // near side: single-pass Path2D projection for base land, painted groups, and borders
+  const vis = visibleFeatures(vc);
+  const near = projectSide(proj, vis, useLod);
+
+  targetCtx.save();
+  targetCtx.globalAlpha = fa;
+  targetCtx.fillStyle = cs.land; targetCtx.fill(near.landP);
+  near.colorPaths.forEach((cp, c) => { targetCtx.fillStyle = c; targetCtx.fill(cp); });
+  targetCtx.restore();
+
+  targetCtx.save();
+  targetCtx.globalAlpha = see ? 0.35 + 0.65 * fa : 1;
+  targetCtx.strokeStyle = cs.border; targetCtx.lineWidth = 0.6; targetCtx.lineJoin = 'round';
+  targetCtx.stroke(near.landP);
+  targetCtx.restore();
 }
 
 function draw() {
   if (!cache) readColors();
   const cs = cache;
   const R = base * zoom, cx = W / 2, cy = H / 2;
-  proj.scale(R).translate([cx, cy]).rotate([rot[0], rot[1], 0]);
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  ctx.clearRect(0, 0, W, H);
-
-  const see = seeThrough, fa = see ? 1 - seeAmt : 1;   // fa = opacity of the near side
+  const see = seeThrough, fa = see ? 1 - seeAmt : 1;
   const vc = [-rot[0], -rot[1]];
+  const grads = getGradients(cx, cy, R, cs, see);
 
-  // atmosphere glow
-  const g0 = ctx.createRadialGradient(cx, cy, R * 0.98, cx, cy, R * 1.16);
-  g0.addColorStop(0, 'rgba(' + cs.glow + ',0.32)');
-  g0.addColorStop(1, 'rgba(' + cs.glow + ',0)');
-  ctx.fillStyle = g0; ctx.beginPath(); ctx.arc(cx, cy, R * 1.16, 0, Math.PI * 2); ctx.fill();
+  const inMotion = dragging || !!fly || autoRotate || Math.abs(vel[0]) > 0.0004 || Math.abs(vel[1]) > 0.0004 || performance.now() < zoomingUntil;
+  const useLod = inMotion && zoom < 2.8;
 
-  // ocean (a thin tint only when the globe is see-through)
-  ctx.save();
-  if (see) ctx.globalAlpha = 0.28;
-  ctx.beginPath(); path(SPHERE);
-  const og = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R);
-  og.addColorStop(0, cs.oceanHi); og.addColorStop(1, cs.oceanLo);
-  ctx.fillStyle = og; ctx.fill();
-  ctx.restore();
-
-  // far side, seen through the globe: the view from the antipode, mirrored left to right
-  if (see) {
-    projB.scale(R).translate([cx, cy]).rotate([rot[0] + 180, -rot[1], 0]);
-    const vcB = [vc[0] + 180, -vc[1]];
-    const visB = feats.filter(f => d3.geoDistance(f._fc, vcB) < Math.PI / 2 + f._r + 0.02);
-    ctx.save();
-    ctx.translate(2 * cx, 0); ctx.scale(-1, 1);
-    ctx.globalAlpha = 0.45;
-    ctx.beginPath(); for (const f of visB) pathB(f);
-    ctx.fillStyle = cs.land; ctx.fill();
-    paintGroups(visB).forEach((list, c) => { ctx.beginPath(); for (const f of list) pathB(f); ctx.fillStyle = c; ctx.fill(); });
-    ctx.beginPath(); for (const f of visB) pathB(f);
-    ctx.strokeStyle = cs.border; ctx.lineWidth = 0.6; ctx.lineJoin = 'round'; ctx.stroke();
-    ctx.restore();
+  if (inMotion) {
+    drawStaticLayers(ctx, cs, grads, R, cx, cy, see, fa, vc, useLod);
+    baseDirty = true;
+    baseWasLod = useLod;
+    if (!fly && !autoRotate) scheduleIdleUpgrade();
+  } else {
+    if (baseDirty || baseWasLod) {
+      drawStaticLayers(baseCtx, cs, grads, R, cx, cy, see, fa, vc, false);
+      baseDirty = false;
+      baseWasLod = false;
+    } else {
+      proj.precision(0.6).scale(R).translate([cx, cy]).rotate([rot[0], rot[1], 0]);
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(baseCanvas, 0, 0);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
 
-  ctx.beginPath(); path(graticule);
-  ctx.strokeStyle = cs.grid; ctx.lineWidth = 0.6; ctx.stroke();
-
-  // near side: only features close to the visible hemisphere
-  const vis = feats.filter(f => d3.geoDistance(f._fc, vc) < Math.PI / 2 + f._r + 0.02);
-
-  ctx.save();
-  ctx.globalAlpha = fa;
-  ctx.beginPath(); for (const f of vis) path(f);   // base land under everything so translucent paint shows it through
-  ctx.fillStyle = cs.land; ctx.fill();
-  paintGroups(vis).forEach((list, c) => { ctx.beginPath(); for (const f of list) path(f); ctx.fillStyle = c; ctx.fill(); });
-  ctx.restore();
-
-  ctx.save();
-  ctx.globalAlpha = see ? 0.35 + 0.65 * fa : 1;
-  ctx.beginPath(); for (const f of vis) path(f);
-  ctx.strokeStyle = cs.border; ctx.lineWidth = 0.6; ctx.lineJoin = 'round'; ctx.stroke();
-  ctx.restore();
-
-  if (hover && vis.includes(hover)) {
-    ctx.beginPath(); path(hover); ctx.fillStyle = cs.hoverFill; ctx.fill();
+  const vCam = lonLatVec(vc[0], vc[1]);
+  if (hover && (hover._v[0] * vCam[0] + hover._v[1] * vCam[1] + hover._v[2] * vCam[2] >= hover._minDot)) {
+    ctx.beginPath(); path(useLod ? hover._lod : hover);
+    ctx.fillStyle = cs.hoverFill; ctx.fill();
     ctx.strokeStyle = cs.accent; ctx.lineWidth = 1.5; ctx.stroke();
   }
-  if (focusF && vis.includes(focusF)) {
-    ctx.beginPath(); path(focusF); ctx.strokeStyle = cs.accent; ctx.lineWidth = 2.5; ctx.stroke();
+  if (focusF && (focusF._v[0] * vCam[0] + focusF._v[1] * vCam[1] + focusF._v[2] * vCam[2] >= focusF._minDot)) {
+    ctx.beginPath(); path(useLod ? focusF._lod : focusF);
+    ctx.strokeStyle = cs.accent; ctx.lineWidth = 2.5; ctx.stroke();
   }
 
-  // sphere shading
+  // sphere shading & crisp rim
   ctx.save();
-  ctx.beginPath(); path(SPHERE); ctx.clip();
-  const lg = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.15, cx, cy, R * 1.05);
-  lg.addColorStop(0, 'rgba(255,255,255,' + (see ? 0.08 : 0.14) + ')');
-  lg.addColorStop(0.5, 'rgba(255,255,255,0)');
-  lg.addColorStop(1, 'rgba(0,0,0,' + (see ? cs.shade * 0.5 : cs.shade) + ')');
-  ctx.fillStyle = lg; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = grads.lg; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
   ctx.restore();
-  ctx.beginPath(); path(SPHERE);
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
   ctx.strokeStyle = 'rgba(' + cs.glow + ',0.55)'; ctx.lineWidth = 1; ctx.stroke();
 }
 
@@ -561,7 +735,7 @@ function loop(ts) {
       rot[0] -= 0.008 * dt; active = true;
     }
   }
-  if (active) { draw(); raf = requestAnimationFrame(loop); } else { raf = 0; }
+  if (active) { draw(); raf = requestAnimationFrame(loop); } else { raf = 0; scheduleIdleUpgrade(); }
 }
 
 function flyTo(to, z, dur) {
@@ -577,7 +751,7 @@ function flyToFeature(f) {
   focusTimer = setTimeout(() => { focusF = null; requestDraw(); }, 2200);
 }
 
-function setZoom(z) { zoom = clamp(z, 0.8, 12); requestDraw(); }
+function setZoom(z) { zoom = clamp(z, 0.8, 12); zoomingUntil = performance.now() + 130; invalidateBase(); requestDraw(); }
 
 /* ---------- painting ---------- */
 function apply(f, mode) {
@@ -596,7 +770,7 @@ function apply(f, mode) {
   return true;
 }
 
-function changed() { save(); renderList(); updateStatus(); updateUndo(); requestDraw(); }
+function changed() { save(); renderList(); updateStatus(); updateUndo(); invalidateBase(); requestDraw(); }
 
 function undo() {
   const h = history.pop(); if (!h) return;
@@ -693,6 +867,9 @@ function endPointer(e, cancelled) {
     } else if (wasSingle && !cancelled && moved && !brush) {
       if (e.timeStamp - lastT > 90) vel = [0, 0];
       if (Math.abs(vel[0]) > 0.0004 || Math.abs(vel[1]) > 0.0004) kick();
+      else scheduleIdleUpgrade();
+    } else if (moved) {
+      scheduleIdleUpgrade();
     }
     if (autoRotate) kick();
   } else if (pointers.size === 1) {
@@ -837,8 +1014,8 @@ function syncSee() {
   $('seeAmt').value = Math.round(seeAmt * 100);
   $('seeOut').textContent = Math.round(seeAmt * 100) + '%';
 }
-$('seeSw').addEventListener('click', () => { seeThrough = !seeThrough; syncSee(); save(); requestDraw(); });
-$('seeAmt').addEventListener('input', e => { seeAmt = clamp(parseInt(e.target.value, 10) / 100, 0.1, 0.9); syncSee(); save(); requestDraw(); });
+$('seeSw').addEventListener('click', () => { seeThrough = !seeThrough; syncSee(); save(); invalidateBase(); requestDraw(); });
+$('seeAmt').addEventListener('input', e => { seeAmt = clamp(parseInt(e.target.value, 10) / 100, 0.1, 0.9); syncSee(); save(); invalidateBase(); requestDraw(); });
 $('zin').addEventListener('click', () => setZoom(zoom * 1.35));
 $('zout').addEventListener('click', () => setZoom(zoom / 1.35));
 $('undoBtn').addEventListener('click', undo);
@@ -881,7 +1058,7 @@ document.addEventListener('keydown', e => {
 });
 
 // theme changes: re-read tokens and repaint
-function themeChanged() { cache = null; requestDraw(); }
+function themeChanged() { cache = null; invalidateBase(); requestDraw(); }
 try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeChanged); } catch (e) {}
 new MutationObserver(themeChanged).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage); else window.addEventListener('resize', resize);

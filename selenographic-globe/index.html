@@ -149,6 +149,16 @@ section{display:flex;flex-direction:column;gap:16px}
 .tl .d{font-size:14px;line-height:1.5}
 .src{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .src a{color:var(--fg);text-underline-offset:3px}
+.chip{display:inline-block;font:500 11px/1 var(--mono);padding:3px 7px;border:1px solid var(--rule);white-space:nowrap;color:var(--muted)}
+.chip.ok{border-color:var(--accent);color:var(--accent)}
+.chip.ph{background:var(--soft);color:var(--fg)}
+.chip.own{border-style:dashed;color:var(--fg)}
+.chip.done{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.aud ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:5px}
+.aud h3{margin:0 0 8px}
+.aud .tbl table{min-width:640px}
+.aud .tbl td:first-child{white-space:nowrap}
+.audq{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
 @media (max-width:900px){
   .bench{grid-template-columns:minmax(0,1fr)}
   .stage{height:clamp(380px,68vh,560px)}
@@ -293,6 +303,26 @@ section{display:flex;flex-direction:column;gap:16px}
   <section>
     <div class="sechead"><h2 data-i18n="s3h">测绘简史</h2></div>
     <ol class="tl" id="tl"></ol>
+  </section>
+
+  <section class="aud" id="audit">
+    <div class="sechead"><h2 data-i18n="aH"></h2></div>
+    <p class="lede" data-i18n="aLede" style="margin:0"></p>
+    <div class="figs" id="audFigs"></div>
+    <div class="tbl"><table id="audBodies"></table></div>
+    <div class="sechead" style="border-top:0;padding-top:8px"><h3 data-i18n="aDataH"></h3></div>
+    <div class="tbl"><table id="audData"></table></div>
+    <div class="two">
+      <div><h3 data-i18n="aEngH"></h3><div id="audEng" class="prose"></div></div>
+      <div><h3 data-i18n="aArchH"></h3><div class="prose"><p data-i18n="aArchP"></p><p data-i18n="aArchR"></p></div></div>
+    </div>
+    <div class="two">
+      <div><h3 data-i18n="aPolH"></h3><ul id="audPol"></ul></div>
+      <div><h3 data-i18n="aDecH"></h3><ul id="audDec"></ul></div>
+    </div>
+    <div class="sechead" style="border-top:0;padding-top:8px"><h3 data-i18n="aPlanH"></h3></div>
+    <div class="tbl"><table id="audPlan"></table></div>
+    <div><h3 data-i18n="aGapH"></h3><ul id="audGap"></ul></div>
   </section>
 
   <section>
@@ -486,7 +516,58 @@ zh:{
  srcTex:'表面贴图：three.js 示例仓库 moon_1024.jpg，分辨率 1024×512，赤道处约 10 km 每像素，只含反照率。球面的起伏明暗由图像亮度推算，并不是 LOLA 地形。两极附近的贴图被等距柱状投影拉伸，那里的起伏明暗已淡出。',
  srcFeat:'地名的坐标与直径取自常见的 IAU/USGS 地名表并作了取整，约有零点几度的误差，不在 Wikipedia 该条目内。月相与天平动为示意模型：月龄决定日下点经度，天平动振幅取约 7.9°（经度）与 6.7°（纬度）。',
  srcColor:'满月的颜色：月面本身接近灰褐色（蓝光反射率约为红光的 80%），照片里的黄色主要来自月亮的高度。月亮越低，光穿过的大气越厚（大气质量 X），瑞利散射、臭氧和气溶胶按波长削弱光：透过率 = exp(−τ·X)。我用你的截图平均色拟合，得到约 8.9° 的高度，这只是估计，因为相机白平衡也会影响颜色。月食：地球本影与半影按几何计算（月球距离处本影半径约 2.65 个月球半径，半影约 4.71 个）。本影里的光是被地球大气折射的阳光，我沿着切线穿过大气的光线计算了瑞利散射、臭氧吸收（Chappuis 带）、气溶胶和云的透过率，并对太阳圆面积分。Danjon L 对应云量与平流层气溶胶。结果是全食时月面平均比满月暗约 11–15 星等，与观测的数量级一致，但没有计入大气散射的漫射光，细节不应当作测量值。',
- srcImg:'点击标签或列表里的名字，可飞到该处。'
+ srcImg:'点击标签或列表里的名字，可飞到该处。',
+ aH:'多星球扩展：审计',
+ aLede:'这个页面的方向是球体图形研究：把月球之外的天体也放进同一个页面。下面是动工之前的审计，写明有什么数据、缺什么、月球引擎哪些能复用、占位怎么处理、分几步做。尚未动工：除月球外，页面里还没有其他天体。',
+ aFig:['可着手：地球、火星、欧罗巴（NASA 仓库有贴图）','占位优先：水星（仓库没有贴图）','单独设计：木星（无固体表面，强扁）'],
+ aSt:{ok:'可着手',ph:'占位或上传',own:'单独设计',later:'后续',done:'完成',pend:'待办'},
+ aBH:['天体','形状（NASA 数据表）','自转 / 倾角','可用贴图','地名来源','状态'],
+ aBodies:[
+  ['地球','扁球：赤道 6378.137 km，极半径约 6356.75 km（扁率 1/298）','23.93 h；黄赤交角 23.44°','NASA-3D-Resources 有 Earth (A) 与 Earth (B)（jpg + tif）','自然地理名录：大洋、海、大陆、山脉；用不上 IAU 地名表'],
+  ['火星','赤道 3396.2 km，极 3376.2 km','24.62 h；倾角 25.19°','仓库有 Mars，另有 Phobos、Deimos','IAU/USGS 地名表：平原、山、谷、峡谷、环形山；着陆器与火星车做成任务页'],
+  ['水星','近球形，2439.4 km','自转 58.65 d，与公转成 3:2 共振；倾角约 0.03°','仓库里没有水星贴图。MESSENGER/MDIS 拼图在 USGS，我的 shell 连不上','IAU 地名表：平原、悬崖、皱脊、环形山（以艺术家和作家命名）；BepiColombo 任务'],
+  ['欧罗巴','平均半径约 1560.8 km，潮汐形变很小','潮汐锁定，周期 3.55 d；倾角近 0','仓库有 Jupiter - Europa（jpg + tif）','IAU 地名表：线纹 Linea、混杂地形 Chaos、斑 Macula、环形山（凯尔特神话）；Clipper、JUICE 任务'],
+  ['木星','强扁：赤道 71492 km，极 66854 km（扁率约 0.065）','9.93 h；倾角 3.13°；经度分 I / II / III 系','仓库有 Jupiter，是单一时刻的云图','没有地名表。用带与区、大红斑、Oval BA；Juno、Galileo 任务'],
+  ['其他','Io、Ganymede、Callisto、Venus、Saturn、Titan、Enceladus、Pluto、Charon、Triton 等','各不相同','仓库里都有文件夹','IAU 地名表（固体天体）']
+ ],
+ aBodyNote:'半径与自转取自 NASA 行星数据表和 Wikipedia，动工时逐个复核。数据表里的半径是赤道半径。',
+ aDataH:'数据与许可',
+ aDH:['项目','现状','风险'],
+ aData:[
+  ['NASA-3D-Resources 贴图','仓库公开，首页写明资源不受版权限制。文件夹含 Earth (A/B)、Mars、Phobos、Deimos、木星及四颗伽利略卫星、Venus、Saturn 及其卫星、Uranus 的卫星、Neptune、Triton、Pluto、Charon，以及月球与星图。','低：每张贴图保留署名'],
+  ['贴图分辨率','没有量过。我只读了文件夹列表；大文件在 Git LFS 后面，试着量大小时克隆超时。分辨率和文件大小要到第 1 阶段才知道。','中：可能要缩到 2048×1024'],
+  ['水星贴图','仓库没有。USGS 与 NASA 网站从我的 shell 访问不到，我不会绕过限制。','中：占位，或由你上传'],
+  ['高程、重力等数据图层','月球有四个。其他天体在 NASA 仓库里没找到；MOLA、MLA 和地球地形是公开的，但在连不上的站点上。','中：图层可选，默认只有颜色贴图'],
+  ['地名表','IAU 行星命名地名表是权威来源。WebFetch 能读单页，批量下载多半不通。每个天体手工整理 30–60 条，做法与月球相同。','中：每条都要有来源和核实过的坐标'],
+  ['任务追踪','沿用月球页的模型：状态、目标日期、核对日期、来源。','低，但日期会过期，保留核对日期']
+ ],
+ aEngH:'月球引擎：能复用与不能复用',
+ aEng:[
+  '<b>直接复用：</b>轨道相机、飞行动画、标签避让；等距柱状贴图与经纬度换算；地名模型、搜索、中英字典、标签页；图层开关、光标读数、任务页（状态与来源）。',
+  '<b>月球专用，要替换：</b>Lommel-Seeliger 光照与满月颜色模型；天平动与对地视角；月食查表；Riccioli 八分区与洋/海/湾/湖/沼等级；月海轮廓。',
+  '<b>每个天体新增：</b>椭球形状（地球、火星、木星）；自转轴倾角与昼夜界线；大气与云（地球、火星、木星）；各自的地名类型与命名规则；经度约定，火星和水星的行星图心与行星地心纬度不同，必须写明。'
+ ],
+ aArchH:'架构（已定：同一个 Artifact）',
+ aArchP:'只有一个页面：顶部加天体切换，月球保持现状。引擎留在这个页面里，每个天体的数据（半径或椭球、倾角、地名、任务、贴图路径）分成单独的数据文件，切换时才加载，页面不会变重。贴图每张控制在约 2–3 MB，页面总上限 16 MB。',
+ aArchR:'风险：把引擎抽出来可能弄坏月球部分。做法：月球的光度、天平动、月食代码不动，先在旁边加新天体，每次改动都有备份和自动测试。',
+ aPolH:'占位规则',
+ aPol:['缺贴图时，用纯色球体代替，并显示横幅“占位表面，未载入真实贴图”。','每个占位都在该天体的来源栏列出缺什么、可能从哪里来。','不编造地名坐标。核实不了的条目不收，不用“大概位置”。','占位球体用普通 Lambert 明暗，标注为不是物理准确的光度。'],
+ aDecH:'需要你决定',
+ aDec:['<b>顺序：</b>我提议火星，然后地球、欧罗巴、水星、木星。想先做哪个请说。','<b>水星：</b>先占位，还是你上传一张 MESSENGER 全球等距柱状贴图（jpg）？','<b>深度：</b>每个天体都做到月球那样（数据图层、光度、月食类效果）要几周。我提议新天体用较轻的标准：贴图、倾角与昼夜界线、30–60 条核实过的地名、任务页。请确认，或指定哪个天体要更深。'],
+ aPlanH:'分阶段计划',
+ aPH:['#','阶段','产出','依赖','状态'],
+ aPlan:[
+  ['0','审计','本节','无','done'],
+  ['1','量 NASA 贴图（火星、地球、欧罗巴、木星）','分辨率、文件大小、投影、署名文字','0','pend'],
+  ['2','抽出引擎，火星为第一个天体','椭球、倾角、昼夜界线、30–50 条地名、火星车与着陆器页','1，顺序确认','pend'],
+  ['3','地球','昼夜界线、可选云层、国家/海洋/山脉名录','2','pend'],
+  ['4','欧罗巴','线纹、混杂地形、环形山，Clipper 与 JUICE 任务','2','pend'],
+  ['5','水星','有上传则用真实贴图，否则占位，加地名表','2，用户上传','pend'],
+  ['6','木星','扁球、带与区、大红斑、I/II/III 系经度读数、Juno 与 Galileo 任务','2','pend'],
+  ['7','更多天体','Venus、Titan、Io 等','3–6','pend']
+ ],
+ aGapH:'审计的已知缺口',
+ aGap:['贴图尺寸与投影未验证（第 1 阶段）。','没有查 Earth (A) 与 (B) 在云量、夜灯上有无区别。','行星图心与行星地心纬度的约定每个天体还没定，目前只列为风险。','Europa Clipper、JUICE、BepiColombo 的日期到动工时再取最新。']
 },
 en:{
  title:'Selenographic Globe',
@@ -547,7 +628,58 @@ en:{
  srcTex:'Surface texture: moon_1024.jpg from the three.js examples repository, 1024×512, about 10 km per pixel at the equator, albedo only. The relief shading is derived from image brightness and is not LOLA topography. Near the poles the equirectangular texture is stretched, so the relief shading fades out there.',
  srcFeat:'Feature coordinates and sizes are rounded values from the usual IAU/USGS gazetteer, good to a few tenths of a degree, and are not part of the Wikipedia article. Phase and libration are illustrative: lunar age sets the subsolar longitude, and libration amplitudes are about 7.9° (longitude) and 6.7° (latitude).',
  srcColor:'Full-moon colour: the lunar surface itself is a grey-brown (it reflects blue about 80% as well as red), and the yellow in the photo comes mostly from the Moon’s altitude. The lower the Moon, the more air the light crosses (airmass X), and Rayleigh scattering, ozone and aerosol remove light by wavelength: transmittance = exp(−τ·X). Fitting the mean colour of your screenshot gives an altitude of about 8.9°. That is only an estimate, since the camera’s white balance also shifts colour. Eclipse: Earth’s umbra and penumbra are geometric (at the Moon’s distance the umbra radius is about 2.65 Moon radii and the penumbra about 4.71). The light inside the umbra is sunlight refracted by Earth’s atmosphere. I traced rays along tangent paths through the atmosphere, including Rayleigh scattering, ozone absorption (Chappuis band), aerosol and cloud, and integrated over the Sun’s disc. Danjon L stands for cloud cover and stratospheric aerosol. In totality the Moon comes out about 11–15 magnitudes fainter than a full moon on average, the right order of magnitude, but diffuse scattered light is not modelled, so treat details as illustration, not measurement.',
- srcImg:'Click a label or a list entry to fly to it.'
+ srcImg:'Click a label or a list entry to fly to it.',
+ aH:'Multi-body extension: audit',
+ aLede:'The direction of this page is globe-graphics research: bodies other than the Moon go into the same page. Below is the audit before any build: what data exists, what is missing, which parts of the Moon engine carry over, how placeholders work, and the staged plan. Nothing is built yet; apart from the Moon the page has no other body.',
+ aFig:['Ready to plan: Earth, Mars, Europa (textures in the NASA repo)','Placeholder first: Mercury (no texture in the repo)','Own design: Jupiter (no solid surface, strongly oblate)'],
+ aSt:{ok:'ready',ph:'placeholder or upload',own:'own design',later:'later',done:'done',pend:'pending'},
+ aBH:['Body','Shape (NASA fact sheet)','Rotation / tilt','Texture available','Feature source','Status'],
+ aBodies:[
+  ['Earth','Oblate: equatorial 6378.137 km, polar about 6356.75 km (flattening 1/298)','23.93 h; obliquity 23.44°','NASA-3D-Resources has Earth (A) and Earth (B) (jpg + tif)','Natural-geography lists: oceans, seas, continents, ranges; no IAU gazetteer needed'],
+  ['Mars','Equatorial 3396.2 km, polar 3376.2 km','24.62 h; obliquity 25.19°','Repo has Mars, plus Phobos and Deimos','IAU/USGS gazetteer: plains, mountains, valleys, chasms, craters; landers and rovers as a missions tab'],
+  ['Mercury','Nearly spherical, 2439.4 km','Spin 58.65 d, 3:2 resonance with its orbit; tilt about 0.03°','No Mercury texture in the repo. The MESSENGER/MDIS mosaic is hosted by USGS, which my shell cannot reach','IAU gazetteer: planitiae, rupes, dorsa, craters named for artists and writers; BepiColombo mission'],
+  ['Europa','Mean radius about 1560.8 km, small tidal figure','Tidally locked, 3.55 d; obliquity near 0','Repo has Jupiter - Europa (jpg + tif)','IAU gazetteer: linea, chaos, maculae, craters (Celtic myth); Clipper and JUICE missions'],
+  ['Jupiter','Strongly oblate: equatorial 71,492 km, polar 66,854 km (flattening about 0.065)','9.93 h; tilt 3.13°; longitude in Systems I / II / III','Repo has Jupiter, a single-epoch cloud map','No gazetteer. Belts and zones, Great Red Spot, Oval BA; Juno and Galileo missions'],
+  ['Others','Io, Ganymede, Callisto, Venus, Saturn, Titan, Enceladus, Pluto, Charon, Triton and more','varies','The repo has a folder for each','IAU gazetteer (solid bodies)']
+ ],
+ aBodyNote:'Radii and rotation come from the NASA planetary fact sheet and Wikipedia and will be re-checked per body at build time. Fact-sheet radii are equatorial.',
+ aDataH:'Data and licence',
+ aDH:['Item','Finding','Risk'],
+ aData:[
+  ['NASA-3D-Resources textures','The repo is public and its front page says the resources are free of copyright. Folders: Earth (A/B), Mars, Phobos, Deimos, Jupiter and its four Galilean moons, Venus, Saturn and its moons, Uranus’s moons, Neptune, Triton, Pluto, Charon, plus Moon sets and star maps.','Low: keep a credit line per texture'],
+  ['Texture resolution','Not measured. I read only the folder list; the large files sit behind Git LFS and the clone timed out when I tried to size them. Resolution and file size are unknown until stage 1.','Medium: may need downscaling to 2048×1024'],
+  ['Mercury texture','Not in the repo. USGS and NASA web hosts are unreachable from my shell and I will not route around that.','Medium: placeholder, or you upload one'],
+  ['Elevation, gravity and other data layers','The Moon has four. For other bodies I found none in the NASA repo; MOLA, MLA and Earth topography are public but sit on hosts I cannot reach.','Medium: layers are optional, default is colour texture only'],
+  ['Nomenclature','The IAU Gazetteer of Planetary Nomenclature is the authority. WebFetch reads single pages; bulk download probably does not work. A hand-curated 30–60 entries per body, as for the Moon.','Medium: every entry needs a source and verified coordinates'],
+  ['Mission tracking','Same model as the Moon page: status, target date, check date, source.','Low, but dates go stale; keep an as-of date']
+ ],
+ aEngH:'Moon engine: what carries over',
+ aEng:[
+  '<b>Reusable as is:</b> orbit camera, fly-to, label declutter; equirectangular mapping and lat/lon conversion; feature model, search, zh/EN dictionaries, tabs; layer toggles, cursor readout, missions tab (status and source).',
+  '<b>Moon-specific, must be replaced:</b> Lommel-Seeliger lighting and the full-moon colour model; libration and the Earth view; the eclipse LUT; Riccioli octants and the Oceanus/Mare/Sinus/Lacus/Palus ranking; mare outlines.',
+  '<b>New per body:</b> ellipsoid shape (Earth, Mars, Jupiter); axial tilt and a day/night terminator; atmosphere and clouds (Earth, Mars, Jupiter); each body’s feature types and naming rules; longitude convention, since planetographic and planetocentric latitude differ on Mars and Mercury and must be stated.'
+ ],
+ aArchH:'Architecture (decided: one artifact)',
+ aArchP:'A single page: a body switcher at the top, the Moon left as it is. The engine stays in this page; each body’s data (radius or ellipsoid, tilt, features, missions, texture paths) goes into its own data file and loads only when you switch to it, so the page stays light. Each texture is kept to about 2–3 MB; the page limit is 16 MB.',
+ aArchR:'Risk: extracting the engine could break the Moon part. Mitigation: the Moon photometry, libration and eclipse code stay untouched, new bodies are added beside it, and every change has a backup and automated tests.',
+ aPolH:'Placeholder policy',
+ aPol:['A missing texture becomes a flat-colour sphere with a visible banner: “Placeholder surface, no real map loaded”.','Every placeholder is listed in that body’s sources panel with what is missing and where it would come from.','Feature coordinates are never invented. An entry I cannot verify is left out, not placed approximately.','Placeholder shading is plain Lambert, labelled as not photometrically accurate.'],
+ aDecH:'Decisions needed',
+ aDec:['<b>Order:</b> I propose Mars, then Earth, Europa, Mercury, Jupiter. Say if you want another first.','<b>Mercury:</b> placeholder for now, or will you upload an equirectangular MESSENGER global mosaic (jpg)?','<b>Depth:</b> taking every body to Moon level (data layers, photometry, eclipse-style effects) is weeks of work. I propose a lighter standard for new bodies: texture, tilt and terminator, 30–60 verified features, a missions tab. Confirm, or name the bodies that should go deeper.'],
+ aPlanH:'Staged plan',
+ aPH:['#','Stage','Output','Depends on','Status'],
+ aPlan:[
+  ['0','Audit','This section','none','done'],
+  ['1','Size the NASA textures (Mars, Earth, Europa, Jupiter)','Resolution, file size, projection, credit text','0','pend'],
+  ['2','Extract the engine, Mars as the first body','Ellipsoid, tilt, terminator, 30–50 features, rover and lander tab','1, order confirmed','pend'],
+  ['3','Earth','Terminator, optional clouds, countries/seas/ranges list','2','pend'],
+  ['4','Europa','Linea, chaos, craters, Clipper and JUICE missions','2','pend'],
+  ['5','Mercury','Real map if uploaded, otherwise placeholder, plus gazetteer','2, user upload','pend'],
+  ['6','Jupiter','Oblate globe, belts and zones, spots, System I/II/III readout, Juno and Galileo missions','2','pend'],
+  ['7','More bodies','Venus, Titan, Io and so on','3–6','pend']
+ ],
+ aGapH:'Known gaps in the audit',
+ aGap:['Texture sizes and projections are unverified (stage 1).','I did not check whether Earth (A) and (B) differ in cloud cover or night lights.','The planetographic vs planetocentric convention per body is not settled, only listed as a risk.','Dates for Europa Clipper, JUICE and BepiColombo will be fetched fresh at build time.']
 }};
 
 var FT={
@@ -911,12 +1043,24 @@ function applyLang(){
   document.querySelectorAll('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',UI[lang][el.getAttribute('data-i18n-aria')])});
   $('lz').setAttribute('aria-pressed',String(lang==='zh'));$('le').setAttribute('aria-pressed',String(lang==='en'));
   $('play').textContent=playing?t('pause'):t('play');$('eplay').textContent=ecl.play?t('pause'):t('play');
-  refreshLabelText();buildList();buildFigs();dataBuild();buildOct();buildPlains();buildTimeline();buildSources();updateReadouts();dialUpdate();updateAlt();if(ecl.on)updateEcl();
+  refreshLabelText();buildList();buildFigs();dataBuild();buildOct();buildPlains();buildAudit();buildTimeline();buildSources();updateReadouts();dialUpdate();updateAlt();if(ecl.on)updateEcl();
   if(sel)showCard(sel);
 }
 function buildFigs(){
   var F=[['1737.4 km','fig1'],['+1.9 km','fig2'],['50 ± 15 km','fig3'],['600','fig4']];
   $('figs').innerHTML=F.map(function(f){return '<div class="fig"><div class="n">'+f[0]+'</div><div class="l">'+t(f[1])+'</div></div>'}).join('');
+}
+function buildAudit(){
+  var U=UI[lang],ST=['ok','ok','ph','ok','own','later'];
+  function chip(k){return '<span class="chip '+k+'">'+U.aSt[k]+'</span>'}
+  $('audFigs').innerHTML=U.aFig.map(function(x,i){var c=['ok','ph','own'][i];return '<div class="fig"><div class="n" style="font-size:15px;line-height:1.4">'+chip(c)+'</div><div class="l">'+x+'</div></div>'}).join('');
+  $('audBodies').innerHTML='<tr>'+U.aBH.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+U.aBodies.map(function(r,i){return '<tr><th>'+r[0]+'</th><td>'+r.slice(1).join('</td><td>')+'</td><td>'+chip(ST[i])+'</td></tr>'}).join('')+'<tr><td colspan="6" style="color:var(--muted);font-size:12.5px">'+U.aBodyNote+'</td></tr>';
+  $('audData').innerHTML='<tr>'+U.aDH.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+U.aData.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
+  $('audEng').innerHTML=U.aEng.map(function(x){return '<p>'+x+'</p>'}).join('');
+  $('audPol').innerHTML=U.aPol.map(function(x){return '<li>'+x+'</li>'}).join('');
+  $('audDec').innerHTML=U.aDec.map(function(x){return '<li class="audq">'+x+'</li>'}).join('');
+  $('audPlan').innerHTML='<tr>'+U.aPH.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+U.aPlan.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+chip(r[4])+'</td></tr>'}).join('');
+  $('audGap').innerHTML=U.aGap.map(function(x){return '<li>'+x+'</li>'}).join('');
 }
 function buildPlains(){
   var rows=[['pl1','pl1n','pl1e'],['pl2','pl2n','pl2e'],['pl3','pl3n','pl3e'],['pl4','pl4n','pl4e'],['pl5','pl5n','pl5e']];
@@ -1263,5 +1407,4 @@ resize();applyLang();updateReadouts();
 requestAnimationFrame(frame);
 })();
 </script>
-</body>
-</html>
+</body></html>

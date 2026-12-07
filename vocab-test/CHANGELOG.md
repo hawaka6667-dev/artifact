@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.19.0 (2026-12-07)
+- **Dynamic Domain-Driven Corpus Routing Engine**:
+  - Replaced generic dictionary scraping (`Youdao` anecdotes) in **Countries & Regions (`国家与地区`, 62)** with domain-matched **Wikipedia (`Etymology` / `Geography` / `History` / `Economy`) + Wikivoyage** corpora so geopolitical entries carry authentic origin, border, sovereignty, and regional context.
+  - Generalized `src/corpora.js` (`BOOK_TO_DOMAIN` + `DOMAIN_PROFILES` adding `regions`, `history`, `econ`, and per-domain Wikipedia sections & StackExchange/PubMed/PubChem/NASA routing) and added live **`⚡ 动态拉取`** inside Study Stage 2 so any card can dynamically fetch fresh cues from its active domain's authoritative sources in the browser.
+  - Upgraded `scoreExampleCue()` from astronomy-only regexes to full domain-aware cue scoring across Geography/History, Astronomy/Lunar, STEM, and Rhetoric.
+
 ## v0.18.0 (2026-12-07)
 - Added **Countries & Regions (`国家与地区`, 62 canonical geopolitical & geographical cards covering 100% of the 75 unselected `DRAFT_WORD` tokens from the user's MaiMemo cloud notepad)** across 3 balanced categories (`非洲与中东` 23 / `欧亚与拉美` 19 / `加勒比与大洋洲` 20):
   - Enriched 62/62 cards with IPA phonetics (`ukphone`/`usphone`), region & capital subprompts, Wikipedia + Youdao bilingual sentences, and offline Sonia UK / Jenny US Studio Neural MP3 audio (`data/regions_deck.{json,js}`, `data/audio_manifest.js`).

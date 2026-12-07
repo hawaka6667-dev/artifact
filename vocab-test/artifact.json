@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.18.0",
-  "note": "Added Countries & Regions (62 canonical entries covering all 75 MaiMemo unselected DRAFT_WORD tokens) with 100% IPA, bilingual context cues, and bundled Edge neural MP3s (434 total cards); synced Stage 1/2 4/3/2 cue budgets, eye-safe EN-First Spoiler Veil / Clean Fold / T peek, separated Stats & Dev Audit."
+  "version": "0.19.0",
+  "note": "Dynamic Domain-Driven Corpus Engine (BOOK_TO_DOMAIN + Wiki Sections/Wikivoyage/StackExchange/PubMed/PubChem/NASA live fetch + domain-aware cue scoring) and domain re-curated Countries & Regions (62) with 100% IPA and bundled Edge neural MP3s (434 total cards)."
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.18.0 · Word Recall</title>
+  <title>VocabTest [HACK] v0.19.0 · Word Recall</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -15,7 +15,7 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.18.0</span>
+          <span id="app-version-badge" class="proto-tag">v0.19.0</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -246,16 +246,19 @@
         <section class="import-grid">
           <div class="panel-card">
             <h3>快速范畴词表导入 &amp; 多源自动补全</h3>
-            <p class="muted">支持任意学科词汇快速入库：按学科自动接入 <strong>NASA · PubChem · PubMed · StackExchange (Math/Bio/Chem/Med/Astro) · OpenAlex · FreeDict · Wikipedia</strong>。</p>
+            <p class="muted">按当前词书或自选学科<strong>动态匹配</strong>开放权威语料源：天文地质 (<code>NASA · Astro SE</code>)、地理政区 (<code>Wiki 词源/地缘 · Wikivoyage · History SE</code>)、数理生化医 (<code>PubMed · PubChem · Math/Bio/Chem SE</code>) 与计算机 (<code>SO · CS SE</code>)。</p>
             <div class="import-domain-row">
               <select id="import-domain-preset" aria-label="学科领域预设">
-                <option value="lunar">月球与行星地质</option>
-                <option value="astro">天体物理与深空</option>
-                <option value="math">数学 (Math SE)</option>
+                <option value="regions">地理与政区 (Wiki Geo/Etym · Wikivoyage)</option>
+                <option value="lunar">月球与行星地质 (NASA · Astro SE)</option>
+                <option value="astro">天体物理与深空 (NASA · Space SE)</option>
+                <option value="math">数学 (Math SE · OpenAlex)</option>
                 <option value="bio">生物学 (Bio SE · PubMed)</option>
-                <option value="med">医学 (Med SE · PubMed)</option>
+                <option value="med">医学 (Med SE · PubMed · PubChem)</option>
                 <option value="chem">化学 (PubChem · Chem SE)</option>
-                <option value="cs">计算机与 AI (SO · CS SE)</option>
+                <option value="cs">计算机与表达 (SO · CS SE · FreeDict)</option>
+                <option value="history">历史与人文 (History SE · Wiki)</option>
+                <option value="econ">经济与金融 (Economics SE · OpenAlex)</option>
                 <option value="general">通用学术 / 无限定</option>
               </select>
               <input id="import-domain-hint" type="search" value="moon lunar geology crater mare" placeholder="领域关键词 (提升语料检索精准度)" />

@@ -1,78 +1,134 @@
 /**
- * Multi-discipline scientific & academic corpus enricher for rapid domain vocabulary imports.
- * Covers Astronomy, Lunar Geology, Mathematics, Biology, Medicine, Chemistry, and CS
- * using public CORS-enabled endpoints (NASA, PubChem, NCBI PubMed, StackExchange, OpenAlex, FreeDict, Wikipedia).
+ * Multi-discipline dynamic corpus engine for rapid domain vocabulary mastery & live enrichment.
+ * Routes each vocabulary book and custom import to its discipline-matched open CORS corpora:
+ *  - Geopolitics / Regions: Wikipedia Sections (Etymology/Geography/History) · Wikivoyage · History SE · OpenAlex (Social/Geo)
+ *  - Lunar / Astronomy: NASA · Astronomy SE · Space SE · OpenAlex (Physics/Planetary) · Wikipedia
+ *  - Math / Bio / Med / Chem / CS / History / Econ: StackExchange · PubMed · PubChem · OpenAlex · FreeDict · Wikipedia
  */
 
+export const BOOK_TO_DOMAIN = {
+  astro: 'astro',
+  lunar: 'lunar',
+  regions: 'regions',
+  claude: 'cs',
+};
+
 export const DOMAIN_PROFILES = {
+  regions: {
+    id: 'regions',
+    shortLabel: 'Geopolitics & Geo',
+    sourceTag: 'Wiki Geo/Etym · Wikivoyage · History SE',
+    label: '国家地理与政区 (Wiki 地缘/词源 · Wikivoyage · History SE)',
+    hint: 'geography country history territory',
+    seSites: ['history', 'politics'],
+    useWikiSections: ['Etymology', 'Name', 'Geography', 'History', 'Economy'],
+    useWikivoyage: true,
+    oaField: '33',
+  },
   lunar: {
     id: 'lunar',
     shortLabel: 'Lunar Geology',
+    sourceTag: 'NASA · Astro SE · IAU/Selenography',
     label: '月球与行星地质 (NASA · Astro SE · OpenAlex)',
     hint: 'moon lunar geology crater mare',
     seSites: ['astronomy', 'space'],
     useNasa: true,
+    useWikiSections: ['Geology', 'Description', 'Names', 'Physical geography'],
     oaField: '31',
   },
   astro: {
     id: 'astro',
     shortLabel: 'Astronomy',
+    sourceTag: 'NASA · Astro SE · Space SE · ApJ',
     label: '天体物理与深空 (NASA · Astro SE · Space SE)',
     hint: 'astronomy star galaxy nebula orbit',
     seSites: ['astronomy', 'space'],
     useNasa: true,
+    useWikiSections: ['History', 'Properties', 'Observation', 'Visibility'],
     oaField: '31',
   },
   math: {
     id: 'math',
     shortLabel: 'Mathematics',
+    sourceTag: 'Math SE · OpenAlex · FreeDict',
     label: '数学 (Math SE · OpenAlex · FreeDict)',
     hint: 'mathematics theorem proof topology',
     seSites: ['math'],
+    useWikiSections: ['Definition', 'Properties', 'History', 'Applications'],
     oaField: '26',
   },
   bio: {
     id: 'bio',
     shortLabel: 'Biology',
+    sourceTag: 'Biology SE · PubMed · OpenAlex',
     label: '生物学 (Biology SE · PubMed · OpenAlex)',
     hint: 'biology cell protein genetics',
     seSites: ['biology'],
     usePubMed: true,
+    useWikiSections: ['Function', 'Structure', 'Mechanism', 'Evolution'],
     oaField: '13',
   },
   med: {
     id: 'med',
     shortLabel: 'Medicine',
+    sourceTag: 'Medical SE · PubMed · PubChem',
     label: '医学 (Medical SE · PubMed · PubChem)',
     hint: 'medicine clinical pathology therapy',
     seSites: ['medicalsciences', 'biology'],
     usePubMed: true,
     usePubChem: true,
+    useWikiSections: ['Medical uses', 'Mechanism', 'Pathophysiology', 'History'],
     oaField: '27',
   },
   chem: {
     id: 'chem',
     shortLabel: 'Chemistry',
+    sourceTag: 'PubChem · Chemistry SE · OpenAlex',
     label: '化学 (PubChem · Chemistry SE · OpenAlex)',
     hint: 'chemistry molecule reaction synthesis',
     seSites: ['chemistry'],
     usePubChem: true,
+    useWikiSections: ['Structure', 'Reactions', 'Production', 'Properties'],
     oaField: '16',
   },
   cs: {
     id: 'cs',
-    shortLabel: 'CS / AI',
-    label: '计算机与 AI (StackOverflow · CS SE · FreeDict)',
+    shortLabel: 'CS / Rhetoric',
+    sourceTag: 'StackOverflow · CS SE · FreeDict',
+    label: '计算机与表达 (StackOverflow · CS SE · FreeDict)',
     hint: 'algorithm software distributed computing',
-    seSites: ['stackoverflow', 'cs'],
+    seSites: ['stackoverflow', 'cs', 'english'],
+    useFreeDict: true,
     oaField: '17',
+  },
+  history: {
+    id: 'history',
+    shortLabel: 'History & Culture',
+    sourceTag: 'History SE · Wiki History/Etym · OpenAlex',
+    label: '历史与人文 (History SE · Wiki 历史 · OpenAlex)',
+    hint: 'history civilization empire culture',
+    seSites: ['history'],
+    useWikiSections: ['History', 'Origins', 'Background', 'Legacy'],
+    oaField: '12',
+  },
+  econ: {
+    id: 'econ',
+    shortLabel: 'Economics',
+    sourceTag: 'Economics SE · OpenAlex · Wiki',
+    label: '经济与金融 (Economics SE · OpenAlex · Wiki)',
+    hint: 'economics trade fiscal monetary market',
+    seSites: ['economics'],
+    useWikiSections: ['Theory', 'Overview', 'History', 'Criticism'],
+    oaField: '20',
   },
   general: {
     id: 'general',
     shortLabel: 'Domain Import',
+    sourceTag: 'OpenAlex · FreeDict · Wikipedia',
     label: '通用学术 / 自定义领域 (FreeDict · OpenAlex · Wiki)',
     hint: '',
     seSites: [],
+    useFreeDict: true,
     oaField: '',
   },
 };
@@ -95,6 +151,10 @@ const SE_LABELS = {
   medicalsciences: 'Medical SE',
   stackoverflow: 'StackOverflow',
   cs: 'CS SE',
+  history: 'History SE',
+  politics: 'Politics SE',
+  english: 'English SE',
+  economics: 'Economics SE',
 };
 
 const BAD_SENTENCE_RE = /https?:\/\/|www\.|[{}$\\]|copyright|credit:|nasa\.gov|doi:|arxiv:|figure\s+\d|table\s+\d|section\s+\d|\[\d+\]|et al\.|we\s+(?:propose|present|investigate|examine)|in\s+this\s+(?:paper|study)|^what\s|^how\s|^why\s/i;
@@ -289,6 +349,56 @@ async function queryOpenAlex(word, oaField, domainHint) {
   return out;
 }
 
+async function queryWikiSections(word, targetSections = []) {
+  if (!targetSections.length) return [];
+  const slug = encodeURIComponent(word.trim().replace(/\s+/g, '_'));
+  const data = await fetchJsonSafe(
+    `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&titles=${slug}&redirects=1&origin=*&format=json`,
+    7000
+  );
+  const pages = data?.query?.pages || {};
+  let extract = '';
+  for (const pg of Object.values(pages)) {
+    if (pg?.extract) {
+      extract = pg.extract;
+      break;
+    }
+  }
+  if (!extract) return [];
+  const sections = {};
+  let cur = 'Lead';
+  let buf = [];
+  for (const line of extract.split('\n')) {
+    const m = line.trim().match(/^==+\s*(.*?)\s*==+$/);
+    if (m) {
+      if (buf.length) sections[cur] = buf.join(' ');
+      cur = m[1].trim();
+      buf = [];
+    } else if (line.trim()) {
+      buf.push(line.trim());
+    }
+  }
+  if (buf.length) sections[cur] = buf.join(' ');
+
+  const out = [];
+  for (const target of targetSections) {
+    const hitKey = Object.keys(sections).find((k) => k.toLowerCase() === target.toLowerCase() || k.toLowerCase().includes(target.toLowerCase()));
+    if (!hitKey) continue;
+    for (const s of pickCleanSentences(sections[hitKey], word, 1)) {
+      out.push({ source: `Wiki · ${target}`, en: s, zh: '' });
+    }
+    if (out.length >= 3) break;
+  }
+  return out;
+}
+
+async function queryWikivoyage(word) {
+  const slug = encodeURIComponent(word.trim().replace(/\s+/g, '_'));
+  const data = await fetchJsonSafe(`https://en.wikivoyage.org/api/rest_v1/page/summary/${slug}`);
+  if (!data?.extract || data.type === 'disambiguation') return [];
+  return pickCleanSentences(data.extract, word, 1).map((s) => ({ source: 'Wikivoyage', en: s, zh: '' }));
+}
+
 async function queryWiki(word) {
   const slug = encodeURIComponent(word.trim().replace(/\s+/g, '_'));
   const data = await fetchJsonSafe(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`);
@@ -301,7 +411,7 @@ async function queryWiki(word) {
 }
 
 /**
- * Queries discipline-appropriate open scientific corpora in parallel to hydrate any domain term.
+ * Dynamically routes to the discipline-matched public corpora for any vocabulary book or custom term.
  */
 export async function enrichDomainWord(word, { domainId = 'general', domainHint = '', zhHint = '' } = {}) {
   const profile = DOMAIN_PROFILES[domainId] || DOMAIN_PROFILES.general;
@@ -317,6 +427,8 @@ export async function enrichDomainWord(word, { domainId = 'general', domainHint 
     profile.seSites?.length ? queryStackExchange(word, profile.seSites) : Promise.resolve([]),
     queryOpenAlex(word, profile.oaField || '', effectiveHint),
     queryWiki(word),
+    profile.useWikiSections?.length ? queryWikiSections(word, profile.useWikiSections) : Promise.resolve([]),
+    profile.useWikivoyage ? queryWikivoyage(word) : Promise.resolve([]),
   ];
 
   const settled = await Promise.allSettled(tasks);
@@ -329,10 +441,18 @@ export async function enrichDomainWord(word, { domainId = 'general', domainHint 
   const se = val(4, []);
   const oa = val(5, []);
   const wiki = val(6, { summary: '', examples: [] });
+  const wikiSec = val(7, []);
+  const wikivoyage = val(8, []);
+
+  // Order fetched sentences by domain fit (avoid generic FreeDict/dictionary filler for geopolitics/science terms)
+  const rawPool =
+    domainId === 'regions'
+      ? [...wikiSec, ...wikivoyage, ...se, ...wiki.examples, ...oa]
+      : [...nasa, ...pubchem, ...pubmed, ...se, ...wikiSec, ...oa, ...(profile.useFreeDict ? fd.examples : []), ...wiki.examples];
 
   const seen = new Set();
   const examples = [];
-  for (const ex of [...nasa, ...pubchem, ...pubmed, ...se, ...oa, ...fd.examples, ...wiki.examples]) {
+  for (const ex of rawPool) {
     const key = ex.en.toLowerCase().replace(/\W+/g, '').slice(0, 60);
     if (!key || seen.has(key)) continue;
     seen.add(key);

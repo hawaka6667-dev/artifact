@@ -23,7 +23,7 @@ import {
   todayKey,
 } from './srs.js';
 import { describeActiveUkVoice, getAudioSequence, speakSentence, speakTerm, stopAllAudio } from './speech.js';
-import { DOMAIN_PROFILES, enrichDomainWord } from './corpora.js';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js';
 
 function uiLang() {
   return state.uiLang === 'en' ? 'en' : 'zh';
@@ -272,35 +272,60 @@ function getWordFrequencyProfile(card, lex = getLex(card)) {
   return { tier: 'niche', badgeClass: 'freq-niche', i18nKey: 'freqNiche', budget: 2 };
 }
 
+function getCardDomainId(card) {
+  return card?.domainId || BOOK_TO_DOMAIN[card?.book] || 'general';
+}
+
+function getCardDomainProfile(card) {
+  return DOMAIN_PROFILES[getCardDomainId(card)] || DOMAIN_PROFILES.general;
+}
+
 function scoreExampleCue(ex, card) {
   const en = String(ex?.en || '').trim();
   const src = String(ex?.source || '').trim();
+  const domainId = getCardDomainId(card);
   let score = 0;
 
-  if (/Selenography|IAU|Etymology|Apollo|NASA \/ LRO/i.test(src)) score += 45;
-  else if (/Bayer|Icarus|Science|Nature|ApJ|MNRAS|A&A|JGR/i.test(src)) score += 30;
-  else if (/Collins|Astronomy SE|NASA/i.test(src)) score += 18;
-  else if (/Wikipedia|Youdao|Bing|Cambridge|OpenAlex/i.test(src)) score += 10;
+  if (domainId === 'regions' || domainId === 'history' || domainId === 'econ') {
+    if (/Wiki · (Etymology|Geography|History|Economy)|Wikivoyage|History SE|Politics SE|Economics SE/i.test(src)) score += 45;
+    else if (/Wikipedia|Geo Atlas/i.test(src)) score += 26;
+    else if (/OpenAlex|Collins/i.test(src)) score += 14;
+    else if (/Youdao|iCIBA|Bing/i.test(src)) score -= 24;
 
-  // Boost genuinely rich scientific, geological, historical, or etymological clues
-  if (/billion years|million years|basalt|ejecta|magma|albedo|regolith|stratigraph|spectral|luminosity|parsec|light-year|supernova|fusion|orbital|binary|crater|rim|basin|concentric|scarp|terraced|multiring|pyroclastic|tectonic/i.test(en)) {
-    score += 24;
+    if (/etymolog|named after|derived from|archipelago|peninsula|coast|border|sovereign|republic|independence|colonial|empire|kingdom|plateau|mountain|island|Caribbean|Pacific|Atlantic|Indian Ocean|Caucasus|Balkans|UNESCO|capital/i.test(en)) {
+      score += 24;
+    }
+    if (/landmines|evergreen tree|television screens|Safou/i.test(en)) score -= 40;
+  } else if (domainId === 'math' || domainId === 'bio' || domainId === 'med' || domainId === 'chem' || domainId === 'cs') {
+    if (/PubMed|PubChem|Math SE|Biology SE|Chemistry SE|Medical SE|StackOverflow|CS SE|Oxford|Collins/i.test(src)) score += 40;
+    else if (/Wikipedia|OpenAlex/i.test(src)) score += 20;
+    if (/theorem|proof|molecule|synthesis|clinical|protein|cell|algorithm|complexity|reaction|pathway/i.test(en)) score += 22;
+  } else {
+    if (/Selenography|IAU|Etymology|Apollo|NASA \/ LRO/i.test(src)) score += 45;
+    else if (/Bayer|Icarus|Science|Nature|ApJ|MNRAS|A&A|JGR/i.test(src)) score += 30;
+    else if (/Collins|Astronomy SE|NASA/i.test(src)) score += 18;
+    else if (/Wikipedia|Youdao|Bing|Cambridge|OpenAlex/i.test(src)) score += 10;
+
+    if (/billion years|million years|basalt|ejecta|magma|albedo|regolith|stratigraph|spectral|luminosity|parsec|light-year|supernova|fusion|orbital|binary|crater|rim|basin|concentric|scarp|terraced|multiring|pyroclastic|tectonic/i.test(en)) {
+      score += 24;
+    }
+    if (/Ptolemy|Riccioli|Greek|Latin|Arabic|myth|named after|naming|Apollo|Chang'e|Surveyor|Nectarian|Imbrian|origin|etymology|early astronomers|ancient astronomers/i.test(en)) {
+      score += 22;
+    }
+    if (card?.kind === 'star' && en.toLowerCase().includes((card.bayerShort || '').toLowerCase())) {
+      score += 6;
+    }
   }
-  if (/Ptolemy|Riccioli|Greek|Latin|Arabic|myth|named after|naming|Apollo|Chang'e|Surveyor|Nectarian|Imbrian|origin|etymology|early astronomers|ancient astronomers/i.test(en)) {
-    score += 22;
-  }
+
   if (en.length >= 45 && en.length <= 165) score += 14;
   else if (en.length > 210 || en.length < 30) score -= 12;
 
-  // Demote dry academic boilerplate or generic weak photo/locator captions when real anchors exist
+  // Demote dry academic boilerplate or generic weak photo/locator captions across all domains
   if (/^\(\d+\)|^(We |Our |Here we|This study|In this paper|So far,|It is located in |Nearer the horizon|View of )|in this image taken by|unacceptable in Algol|Numbers are unacceptable/i.test(en)) {
     score -= 35;
   }
   if (/^(In the Bayer catalog|Tonight astronomers|Astronomers catalog)/i.test(en)) {
     score -= 10;
-  }
-  if (card?.kind === 'star' && en.toLowerCase().includes((card.bayerShort || '').toLowerCase())) {
-    score += 6;
   }
   return score;
 }
@@ -605,17 +630,20 @@ function renderStage2Full(card) {
   `;
   $('#core-meaning').querySelector('[data-toggle-card-zh]')?.addEventListener('click', toggleCardZhPeek);
 
-  // 2. Frequency-Budgeted High-Signal Cues + Collapsible Supplementary Examples
+  // 2. Frequency-Budgeted High-Signal Cues + Dynamic Domain Fetch + Collapsible Overflow
   const { freq, all: curatedAll, primary: primaryExs, overflow: overflowExs } = getCuratedExamples(card);
   const exWrap = $('#stage2-examples-wrap');
   const shownCount = primaryExs.length;
   const totalCount = curatedAll.length;
+  const domainProf = getCardDomainProfile(card);
   const headText = tr(lang, 'exHeadStage2', { shown: shownCount, total: totalCount });
+  const dynLabel = tr(lang, 'dynFetchBtn', { src: domainProf.shortLabel });
 
   exWrap.innerHTML = `
     <div class="section-heading">
       <span>${escapeHtml(headText)}</span>
       <span class="ex-head-tools">
+        <button type="button" class="mini-tool-btn" data-dyn-fetch="1" title="${escapeHtml(domainProf.sourceTag)}">${escapeHtml(dynLabel)}</button>
         <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="${lang === 'en' ? 'Play top cue (S)' : '朗读第 1 条线索 (S)'}">${escapeHtml(tr(lang, 'speakEx1'))} <kbd>S</kbd></button>
       </span>
     </div>
@@ -981,6 +1009,54 @@ function applyFontSize(px) {
 
 function bindExampleHeadTools(rootEl) {
   rootEl.querySelector('[data-speak-ex1]')?.addEventListener('click', playFirstExample);
+  rootEl.querySelector('[data-dyn-fetch]')?.addEventListener('click', (e) => fetchDynamicDomainCues(e.currentTarget));
+}
+
+async function fetchDynamicDomainCues(btnEl) {
+  if (!currentCard || !btnEl || btnEl.disabled) return;
+  const card = currentCard;
+  const lang = uiLang();
+  const domainId = getCardDomainId(card);
+  const prof = getCardDomainProfile(card);
+  btnEl.disabled = true;
+  btnEl.textContent = tr(lang, 'dynFetching', { src: prof.shortLabel });
+
+  try {
+    const res = await enrichDomainWord(card.word, {
+      domainId,
+      domainHint: `${prof.hint} ${card.host || ''} ${card.catalogType || ''}`.trim(),
+      zhHint: card.zh || '',
+    });
+    const baseLex = getLex(card);
+    const prevExs = Array.isArray(baseLex.examples) ? baseLex.examples : [];
+    const seen = new Set(prevExs.map((x) => String(x.en || '').toLowerCase().replace(/\W+/g, '').slice(0, 60)));
+    const fresh = (res.lex?.examples || []).filter((ex) => {
+      const k = String(ex.en || '').toLowerCase().replace(/\W+/g, '').slice(0, 60);
+      if (!k || seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+    if (fresh.length) {
+      if (!state.customLexicon) state.customLexicon = {};
+      state.customLexicon[card.word] = {
+        ...baseLex,
+        ee: baseLex.ee?.length ? baseLex.ee : res.lex?.ee || [],
+        examples: [...fresh, ...prevExs].slice(0, 8),
+      };
+      saveState(state);
+      if (currentCard?.id === card.id && stage === 'detail') {
+        renderStage2Full(card);
+        const nb = $('#stage2-examples-wrap [data-dyn-fetch]');
+        if (nb) nb.textContent = tr(lang, 'dynAdded', { n: fresh.length });
+        return;
+      }
+    }
+    btnEl.textContent = tr(lang, 'dynNoNew');
+  } catch {
+    btnEl.textContent = tr(lang, 'dynNoNew');
+  } finally {
+    if (btnEl.isConnected) btnEl.disabled = false;
+  }
 }
 
 function playCardAudio(card, accent = 'uk', onDone = null, onBlocked = null) {
@@ -1356,7 +1432,8 @@ async function handleImportText() {
     return;
   }
 
-  const existingWords = new Set(activeBookCards().map((c) => c.word.toLowerCase()));
+    const existingWords = new Set(activeBookCards().map((c) => c.word.toLowerCase()));
+  const domainId = $('#import-domain-preset')?.value || BOOK_TO_DOMAIN[activeBook] || 'general';
   const added = [];
   for (const line of raw.split(/\r?\n/)) {
     const trimmed = line.trim();
@@ -1368,8 +1445,9 @@ async function handleImportText() {
     added.push({
       id: `custom:${activeBook}:${word}`,
       book: activeBook,
+      domainId,
       run: 3,
-      kind: 'object',
+      kind: domainId === 'regions' ? 'region' : 'object',
       word,
       ipa: '—',
       respell: '',
@@ -1401,7 +1479,6 @@ async function handleImportText() {
     return;
   }
 
-  const domainId = $('#import-domain-preset')?.value || 'general';
   const domainHint = ($('#import-domain-hint')?.value || '').trim();
   importBtn.disabled = true;
   logEl.classList.remove('hidden');
@@ -1669,7 +1746,7 @@ function renderRefView() {
     <div class="ref-card">
       <h4>3. 多学科语料与界面体系 (v${escapeHtml(APP_VERSION)})</h4>
       <ul class="ref-ul">
-        <li><strong>四词库 434 词 + 快速范畴导入</strong>：天文星辰 <code>257</code> + 月球地形 <code>80</code> + 国家与地区 <code>62</code>（覆盖墨墨云词库未选 75 词根）+ Claude 补充词 <code>35</code>；「导入」按学科接入 <code>NASA</code>、<code>PubChem</code>、<code>PubMed</code>、<code>StackExchange</code>、<code>OpenAlex</code>、<code>FreeDict</code> 与 <code>Wikipedia</code>。</li>
+        <li><strong>动态领域语料引擎 (v${escapeHtml(APP_VERSION)})</strong>：每个词库与自定义导入自动绑定对应权威领域源——天文地质 (<code>NASA · Astro SE · Selenography</code>)、国家政区 (<code>Wiki Etymology/Geography/History · Wikivoyage · History SE</code>)、数理生化医 (<code>PubMed · PubChem · Math/Bio/Chem SE</code>) 与计算机 (<code>SO · CS SE</code>)；卡片内支持 <code>⚡ 动态扩充</code> 实时拉取。</li>
         <li><strong>高低频分级与线索预算 (v${escapeHtml(APP_VERSION)})</strong>：自动标定 <code>核心高频 (4条) / 学科常用 (3条) / 专业低频 (2条)</code> 并按科学/文化含金量排序过滤，避免少见词铺满平庸例句或机翻噪音，同时保留双视角高密度线索（其余例句默认折叠）。</li>
         <li><strong>人体工学防依赖与双语管理</strong>：<code>⚙ 设置</code> 支持「简体中文 / English」切换，并采用 <strong>EN-First 排序 + 零模糊哑光遮罩 / 纯英折叠 / 单键 <kbd>T</kbd> 窥视</strong>（消除暗色多行糊斑视疲劳）。</li>
       </ul>
@@ -1686,6 +1763,7 @@ function bindEvents() {
     activeBook = e.target.value;
     state.activeBook = activeBook;
     saveState(state);
+    syncImportPreset(activeBook);
     activeRun = '1';
     sessionOverrideQueue = null;
     stage = 'recall';
@@ -2002,8 +2080,19 @@ function bindEvents() {
   });
 }
 
+function syncImportPreset(bookId) {
+  const mappedDomain = BOOK_TO_DOMAIN[bookId] || 'general';
+  const presetSel = $('#import-domain-preset');
+  const hintEl = $('#import-domain-hint');
+  if (presetSel && DOMAIN_PROFILES[mappedDomain]) {
+    presetSel.value = mappedDomain;
+    if (hintEl) hintEl.value = DOMAIN_PROFILES[mappedDomain].hint;
+  }
+}
+
 function init() {
   $('#app-version-badge').textContent = `v${APP_VERSION}`;
+  syncImportPreset(activeBook);
   applyFontSize(state.fontSize || 14.5);
   state.zhBlurLevel = applyZhBlur(state.zhBlurLevel ?? 2, state.zhPeekOnClick !== false, Boolean(state.zhHoverPeek));
   $('#toggle-ipa-front').checked = Boolean(state.showIpaFront);

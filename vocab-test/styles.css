@@ -738,23 +738,10 @@ html[data-card-zh-peek="1"] .zh-maskable {
 }
 
 /* ============================================================
- * In-Card EN-First Scaffolding (Syntactic Spine + EN->EN/ZH Ruby)
+ * In-Card Word-Top Ruby Superscript (EN->EN / ZH)
  * ============================================================ */
 .vt-scaffolded {
   line-height: 2.04 !important;
-}
-
-.vt-spine {
-  font-weight: 600;
-  color: #f8fafc;
-  background: rgba(56, 189, 248, 0.08);
-  border-bottom: 1px solid rgba(56, 189, 248, 0.28);
-  border-radius: 3px;
-  padding: 0 2px;
-}
-
-.vt-mod {
-  opacity: 0.78;
 }
 
 ruby.vt-ruby {

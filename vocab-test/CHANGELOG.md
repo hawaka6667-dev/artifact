@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.22.0 (2026-12-07)
+- **Clean Word-Top Ruby Superscripts Only (`背词轻量微上标`)**:
+  - Removed syntactic backbone highlighting/dimming clutter from flashcard cues (`src/reading.js`, `styles.css`, `index.html`, `src/app.js`) so short flashcard sentences stay visually clean while preserving **non-spoiler `<ruby>` superscripts** (`EN→EN` plain-English default, `ZH 微注`, or `Off`).
+
 ## v0.21.0 (2026-12-07)
 - **Unified Trans & EN→EN Micro-Gloss Redesign**:
   - Redesigned `⚙ 设置 -> 译文与微注音` replacing the redundant 5-level `Clear / Dim / Veil / Fold / EN` slider with 3 sharp states (**`纯英 Hide` / `遮罩 Veil` / `对照 Show`**) unified cleanly with inline `<ruby>` micro-glossing (**`关闭 Off` / `EN→EN` / `ZH 微注`**), 3-pill density (`极简` / `适中` / `密集`), 5 color swatches, and `句子主干高亮` (`Subject + Verb + Obj`).

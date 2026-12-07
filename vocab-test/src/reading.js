@@ -1,12 +1,11 @@
 /**
- * In-Card Cognitive Reading & Trans Micro-Gloss Engine (v0.21.0)
- * Adapts immersive-translate-mod's inline typography:
- *   1. Syntactic Backbone Emphasis (.vt-spine / .vt-mod): Subject + Finite Verb + Core Complement
- *   2. Unified Inline Ruby Micro-Gloss (<ruby class="vt-ruby"><rt class="vt-rt">...</rt></ruby>):
- *      - 'en' (default): EN -> EN plain-English synonym glossing for direct English comprehension
- *      - 'zh': concise 2-4 char ZH Trans gloss strictly over rare C1/C2/domain terms
- *      - 'off': disabled
- * Pure offline zero-latency implementation (strictly never spoils tested target words).
+ * Clean Word-Top Ruby Micro-Gloss Engine (v0.22.0)
+ * Applies lightweight superscript glosses (<ruby class="vt-ruby"><rt class="vt-rt">...</rt></ruby>)
+ * over C1/C2 & domain context words without syntactic backbone clutter:
+ *   - 'en' (default): EN -> EN plain-English synonym glosses for English immersion
+ *   - 'zh': concise 2-4 char ZH Trans glosses
+ *   - 'off': plain English text
+ * Strictly excludes the tested target word and inflections so Stage 1/2 stays spoiler-free.
  */
 
 import { LEXICON } from '../data/lexicon_enriched.js';
@@ -19,7 +18,6 @@ export const RUBY_COLOR_OPTIONS = [
   { id: '#94a3b8', labelZh: '素灰', labelEn: 'Slate' },
 ];
 
-// Curated C1/C2 & Domain Micro-Glossary with concise EN->EN synonyms + ZH Trans glosses
 export const CEFR_C1_C2_GLOSSARY = {
   // Academic / Rhetoric C1-C2
   epistemology: { en: 'theory of knowing', zh: '认识论' },
@@ -223,34 +221,6 @@ const STOP_WORDS = new Set([
   'state', 'city', 'coast', 'border', 'ocean', 'africa', 'europe', 'asia', 'america', 'republic',
 ]);
 
-const VERB_WORDS = new Set([
-  'is', 'are', 'was', 'were', 'be', 'been', 'being', 'has', 'have', 'had', 'can', 'could',
-  'may', 'might', 'must', 'shall', 'should', 'will', 'would', 'do', 'does', 'did',
-  'become', 'becomes', 'became', 'remain', 'remains', 'remained', 'appear', 'appears', 'appeared',
-  'seem', 'seems', 'seemed', 'consist', 'consists', 'consisted', 'comprise', 'comprises', 'comprised',
-  'contain', 'contains', 'contained', 'include', 'includes', 'included', 'cover', 'covers', 'covered',
-  'border', 'borders', 'bordered', 'lie', 'lies', 'lay', 'define', 'defines', 'defined',
-  'mark', 'marks', 'marked', 'rank', 'ranks', 'ranked', 'serve', 'serves', 'served',
-  'represent', 'represents', 'represented', 'produce', 'produces', 'produced', 'export', 'exports',
-  'form', 'forms', 'formed', 'create', 'creates', 'created', 'derive', 'derives', 'derived',
-  'originate', 'originates', 'originated', 'extend', 'extends', 'extended', 'stretch', 'stretches',
-  'orbit', 'orbits', 'orbited', 'rotate', 'rotates', 'rotated', 'shine', 'shines', 'shone',
-  'glow', 'glows', 'glowed', 'emit', 'emits', 'emitted', 'measure', 'measures', 'measured',
-  'reveal', 'reveals', 'revealed', 'show', 'shows', 'showed', 'suggest', 'suggests', 'suggested',
-  'indicate', 'indicates', 'indicated', 'demonstrate', 'demonstrates', 'demonstrated',
-  'provide', 'provides', 'provided', 'support', 'supports', 'supported', 'allow', 'allows', 'allowed',
-  'enable', 'enables', 'enabled', 'develop', 'develops', 'developed', 'gain', 'gains', 'gained',
-  'reach', 'reaches', 'reached', 'declare', 'declares', 'declared', 'establish', 'establishes', 'established',
-  'took', 'take', 'takes', 'gave', 'give', 'gives', 'found', 'find', 'finds', 'discovered', 'observed',
-  'recruited', 'appeared', 'spans', 'spanned', 'borders', 'lies',
-]);
-
-const PREPS = new Set([
-  'in', 'on', 'at', 'by', 'to', 'of', 'for', 'from', 'with', 'without', 'as', 'into', 'through',
-  'across', 'between', 'among', 'during', 'along', 'near', 'around', 'toward', 'towards', 'against',
-  'which', 'that', 'who', 'where', 'when', 'while', 'although', 'though', 'because', 'since',
-]);
-
 let cachedGlossary = null;
 
 function cleanMiniZhGloss(raw) {
@@ -283,18 +253,14 @@ function getDynamicGlossary(customLexicon = {}) {
     if (!lw || lw.length < 5 || lw.includes(' ') || STOP_WORDS.has(lw) || map.has(lw)) continue;
     const zh = cleanMiniZhGloss(entry?.ec?.[0]?.tran || '');
     const en = cleanMiniEnGloss(entry?.ee?.[0]?.tran || '');
-    if (zh || en) {
-      map.set(lw, { en, zh });
-    }
+    if (zh || en) map.set(lw, { en, zh });
   }
   for (const [word, entry] of Object.entries(customLexicon || {})) {
     const lw = String(word || '').toLowerCase();
     if (!lw || lw.length < 4 || lw.includes(' ') || STOP_WORDS.has(lw) || map.has(lw)) continue;
     const zh = cleanMiniZhGloss(entry?.ec?.[0]?.tran || '');
     const en = cleanMiniEnGloss(entry?.ee?.[0]?.tran || '');
-    if (zh || en) {
-      map.set(lw, { en, zh });
-    }
+    if (zh || en) map.set(lw, { en, zh });
   }
   if (!customLexicon || !Object.keys(customLexicon).length) {
     cachedGlossary = map;
@@ -330,110 +296,11 @@ function buildExcludedSet(excludeWords = []) {
 }
 
 /**
- * Offline Syntactic Backbone segmenter: isolates Subject + Finite Verb + Core Complement.
+ * Renders an English sentence cleanly with optional word-top Ruby micro-glosses (<ruby><rt>)
+ * and target-word highlighting or cloze masking, with zero syntactic-backbone boxes.
  */
-function segmentSentenceSyntactic(sentence) {
-  const s = sentence;
-  const len = s.length;
-  if (len < 36) {
-    return [{ start: 0, end: len, role: 'spine' }];
-  }
-
-  let clauseStart = 0;
-  const commaMatch = s.match(/^([^,;:.!?]{8,68}),\s+(?=[A-Za-z"'([]{2,})/);
-  if (commaMatch) {
-    const prefix = commaMatch[1];
-    const prefixHasFinite = /\b(is|are|was|were|has|have|had|became|created|declared|covers|borders)\b/i.test(prefix);
-    const prefixSubord = /^(in|on|at|by|during|since|after|before|from|with|despite|although|though|while|when|where|as|for|between|flanked|located|situated|named|derived|originally|historically|geographically|chemically|physically)\b/i.test(prefix.trim());
-    if (prefixSubord || !prefixHasFinite) {
-      clauseStart = commaMatch[0].length;
-    }
-  }
-
-  let workOffset = clauseStart;
-  const rest = s.slice(clauseStart);
-  const parenSkip = rest.match(/^(\([^)]{2,90}\)|“[^”]+”)\s+/);
-  const apposSkip = rest.match(/^([A-Z][A-Za-z'-]+(?:\s+[A-Z][A-Za-z'-]+){0,2}),\s+(?:officially|also known as|formerly|often called|commonly)\s+[^,]{3,75},\s+/i);
-
-  let subjEnd = -1;
-  if (apposSkip) {
-    subjEnd = clauseStart + apposSkip[1].length;
-    workOffset = clauseStart + apposSkip[0].length;
-  } else if (parenSkip) {
-    workOffset = clauseStart + parenSkip[0].length;
-  }
-
-  const tail = s.slice(workOffset);
-  const tokRe = /\b([A-Za-z][A-Za-z'-]*)\b/g;
-  let match;
-  let verbStart = -1;
-  let verbEnd = -1;
-  let wordsSeen = 0;
-
-  while ((match = tokRe.exec(tail)) !== null) {
-    const tok = match[1];
-    const lower = tok.toLowerCase();
-    const absIdx = workOffset + match.index;
-    const beforeChar = tail.slice(Math.max(0, match.index - 2), match.index);
-    const openParens = (s.slice(clauseStart, absIdx).match(/\(/g) || []).length;
-    const closeParens = (s.slice(clauseStart, absIdx).match(/\)/g) || []).length;
-    if (openParens > closeParens) continue;
-
-    wordsSeen += 1;
-    if (wordsSeen >= 2 && (VERB_WORDS.has(lower) || (wordsSeen <= 8 && /(?:ates|izes|ifies|ed|ings?)$/i.test(lower) && !PREPS.has(lower) && beforeChar !== '- '))) {
-      if (VERB_WORDS.has(lower) || /(?:ates|izes|ifies)$/i.test(lower) || /\b(?:was|were|is|are|has|have|had)\s+$/i.test(s.slice(Math.max(0, absIdx - 10), absIdx))) {
-        verbStart = absIdx;
-        verbEnd = absIdx + tok.length;
-        const afterVerb = s.slice(verbEnd);
-        const compMatch = afterVerb.match(/^(?:\s+[A-Za-z0-9'-]+){1,4}/);
-        if (compMatch) {
-          let chunk = compMatch[0];
-          const prepCut = chunk.match(/^(.*?)\s+(?:in|on|at|by|for|with|from|which|that|where|while|and|or)$/i);
-          if (prepCut && prepCut[1].trim().split(/\s+/).length >= 1) {
-            chunk = prepCut[1];
-          }
-          verbEnd += chunk.length;
-        }
-        break;
-      }
-    }
-    if (wordsSeen > 12) break;
-  }
-
-  if (verbStart === -1) {
-    const fallback = s.slice(clauseStart).match(/^.{1,42}(?=\s|$)/);
-    const end = fallback ? Math.min(len, clauseStart + fallback[0].length) : Math.min(len, clauseStart + 36);
-    const out = [];
-    if (clauseStart > 0) out.push({ start: 0, end: clauseStart, role: 'mod' });
-    out.push({ start: clauseStart, end, role: 'spine' });
-    if (end < len) out.push({ start: end, end: len, role: 'mod' });
-    return out;
-  }
-
-  const out = [];
-  if (clauseStart > 0) out.push({ start: 0, end: clauseStart, role: 'mod' });
-  if (subjEnd > clauseStart && verbStart > subjEnd) {
-    out.push({ start: clauseStart, end: subjEnd, role: 'spine' });
-    out.push({ start: subjEnd, end: verbStart, role: 'mod' });
-    out.push({ start: verbStart, end: Math.min(len, verbEnd), role: 'spine' });
-  } else {
-    out.push({ start: clauseStart, end: Math.min(len, verbEnd), role: 'spine' });
-  }
-  if (verbEnd < len) {
-    out.push({ start: verbEnd, end: len, role: 'mod' });
-  }
-  return out;
-}
-
-/**
- * Renders an example cue sentence with:
- * - Syntactic Backbone emphasis (.vt-spine / .vt-mod)
- * - Word-top Ruby micro-gloss (<ruby class="vt-ruby">) according to rubyMode: 'en' | 'zh' | 'off'
- * - Non-spoiler protection on target words (never annotates excludeWords/targetRegex)
- */
-export function renderScaffoldedHtml(text, options = {}) {
+export function renderRubySentenceHtml(text, options = {}) {
   const {
-    bolding = true,
     rubyMode = 'en', // 'en' | 'zh' | 'off'
     density = 'normal',
     excludeWords = [],
@@ -449,56 +316,17 @@ export function renderScaffoldedHtml(text, options = {}) {
   const glossary = getDynamicGlossary(customLexicon);
   const maxRuby = density === 'light' ? 2 : density === 'dense' ? 6 : 4;
   const activeRubyMode = rubyMode === 'zh' || rubyMode === 'en' ? rubyMode : 'off';
+  const safeTargetRe = targetRegex
+    ? new RegExp(targetRegex.source, targetRegex.flags.replace(/g/g, ''))
+    : null;
+
   let rubyUsed = 0;
   const seenRubyWords = new Set();
-
-  const sentenceChunks = raw.split(/(?<=[.!?])\s+/);
-  const htmlParts = [];
-
-  for (const sent of sentenceChunks) {
-    const spans = bolding
-      ? segmentSentenceSyntactic(sent)
-      : [{ start: 0, end: sent.length, role: 'plain' }];
-
-    let sentHtml = '';
-    for (const seg of spans) {
-      const slice = sent.slice(seg.start, seg.end);
-      const innerHtml = decorateTextTokens(slice, {
-        rubyMode: activeRubyMode,
-        glossary,
-        excluded,
-        maxRuby,
-        getRubyCount: () => rubyUsed,
-        incRubyCount: () => {
-          rubyUsed += 1;
-        },
-        seenRubyWords,
-        targetRegex,
-        cloakTarget,
-      });
-      if (seg.role === 'spine') {
-        sentHtml += `<span class="vt-spine">${innerHtml}</span>`;
-      } else if (seg.role === 'mod') {
-        sentHtml += `<span class="vt-mod">${innerHtml}</span>`;
-      } else {
-        sentHtml += innerHtml;
-      }
-    }
-    htmlParts.push(sentHtml);
-  }
-
-  return htmlParts.join(' ');
-}
-
-function decorateTextTokens(fragment, ctx) {
   const tokenRe = /[A-Za-z][A-Za-z'-]{1,}|[^A-Za-z]+/g;
-  const safeTargetRe = ctx.targetRegex
-    ? new RegExp(ctx.targetRegex.source, ctx.targetRegex.flags.replace(/g/g, ''))
-    : null;
   const out = [];
   let m;
 
-  while ((m = tokenRe.exec(fragment)) !== null) {
+  while ((m = tokenRe.exec(raw)) !== null) {
     const tok = m[0];
     if (!/^[A-Za-z]/.test(tok)) {
       out.push(escapeHtmlSafe(tok));
@@ -508,30 +336,30 @@ function decorateTextTokens(fragment, ctx) {
     const lower = tok.toLowerCase();
     const safeTok = escapeHtmlSafe(tok);
 
-    if (ctx.cloakTarget && safeTargetRe && safeTargetRe.test(tok)) {
+    if (cloakTarget && safeTargetRe && safeTargetRe.test(tok)) {
       out.push('<mark>______</mark>');
       continue;
     }
 
-    const isTargetWord = ctx.excluded.has(lower) || Boolean(safeTargetRe && safeTargetRe.test(tok));
+    const isTargetWord = excluded.has(lower) || Boolean(safeTargetRe && safeTargetRe.test(tok));
     let inner = safeTok;
     if (safeTargetRe && safeTargetRe.test(tok)) {
       inner = `<mark>${safeTok}</mark>`;
     }
 
     if (
-      ctx.rubyMode !== 'off' &&
+      activeRubyMode !== 'off' &&
       !isTargetWord &&
       !STOP_WORDS.has(lower) &&
-      ctx.getRubyCount() < ctx.maxRuby &&
-      !ctx.seenRubyWords.has(lower)
+      rubyUsed < maxRuby &&
+      !seenRubyWords.has(lower)
     ) {
-      const entry = ctx.glossary.get(lower);
-      const gloss = entry ? (ctx.rubyMode === 'en' ? entry.en : entry.zh) : '';
+      const entry = glossary.get(lower);
+      const gloss = entry ? (activeRubyMode === 'en' ? entry.en : entry.zh) : '';
       if (gloss && gloss.toLowerCase() !== lower) {
-        ctx.seenRubyWords.add(lower);
-        ctx.incRubyCount();
-        const rtCls = ctx.rubyMode === 'en' ? 'vt-rt vt-rt-en' : 'vt-rt vt-rt-zh';
+        seenRubyWords.add(lower);
+        rubyUsed += 1;
+        const rtCls = activeRubyMode === 'en' ? 'vt-rt vt-rt-en' : 'vt-rt vt-rt-zh';
         out.push(`<ruby class="vt-ruby">${inner}<rt class="${rtCls}">${escapeHtmlSafe(gloss)}</rt></ruby>`);
         continue;
       }

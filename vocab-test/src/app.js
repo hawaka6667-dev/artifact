@@ -24,7 +24,7 @@ import {
 } from './srs.js';
 import { describeActiveUkVoice, getAudioSequence, speakSentence, speakTerm, stopAllAudio } from './speech.js';
 import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js';
-import { renderScaffoldedHtml } from './reading.js';
+import { renderRubySentenceHtml } from './reading.js';
 
 function uiLang() {
   return state.uiLang === 'en' ? 'en' : 'zh';
@@ -458,7 +458,6 @@ function applyUiLang(lang) {
   setText('#lbl-zh-peek', tr(norm, 'settingsBlurPeek'));
   setText('#lbl-zh-hover-peek', tr(norm, 'settingsHoverPeek'));
   setText('#lbl-scaffold-cards', tr(norm, 'scaffoldCardsLbl'));
-  setText('#lbl-scaffold-backbone', tr(norm, 'scaffoldBackboneLbl'));
   setText('#stats-curve-title', tr(norm, 'statsCurveTitle'));
   setText('#lbl-daily-goal', tr(norm, 'dailyGoalLabel'));
   setText('#lbl-memory-analytics-title', tr(norm, 'auditViewHackTitle'));
@@ -651,13 +650,13 @@ function renderStage2Full(card) {
   const headText = tr(lang, 'exHeadStage2', { shown: shownCount, total: totalCount });
   const dynLabel = tr(lang, 'dynFetchBtn', { src: domainProf.shortLabel });
 
-  const scaffoldOn = state.readingScaffoldInCards !== false;
+  const rubyActive = state.readingScaffoldInCards !== false && (state.rubyMode || 'en') !== 'off';
   const wordRegex = buildTargetRegex(card.word);
   exWrap.innerHTML = `
     <div class="section-heading">
       <span>${escapeHtml(headText)}</span>
       <span class="ex-head-tools">
-        <button type="button" class="mini-tool-btn${scaffoldOn ? ' active' : ''}" data-toggle-scaffold="1" title="${escapeHtml(tr(lang, 'scaffoldTitle'))}">${escapeHtml(tr(lang, 'scaffoldBtn'))} <kbd>G</kbd></button>
+        <button type="button" class="mini-tool-btn${state.readingScaffoldInCards !== false ? ' active' : ''}" data-toggle-scaffold="1" title="${escapeHtml(tr(lang, 'scaffoldTitle'))}">${escapeHtml(tr(lang, 'scaffoldBtn'))} <kbd>G</kbd></button>
         <button type="button" class="mini-tool-btn" data-dyn-fetch="1" title="${escapeHtml(domainProf.sourceTag)}">${escapeHtml(dynLabel)}</button>
         <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="${lang === 'en' ? 'Play top cue (S)' : '朗读第 1 条线索 (S)'}">${escapeHtml(tr(lang, 'speakEx1'))} <kbd>S</kbd></button>
       </span>
@@ -670,20 +669,17 @@ function renderStage2Full(card) {
     item.dataset.exIdx = String(idx);
     const srcLabel = state.showExSource ? cleanDisplaySource(ex.source) : '';
     const inlineSrc = srcLabel ? ` <span class="example-src-inline">${escapeHtml(srcLabel)}</span>` : '';
-    const enHtml = scaffoldOn
-      ? renderScaffoldedHtml(ex.en || '', {
-          bolding: state.readingBackbone !== false,
-          rubyMode: state.rubyMode || 'en',
-          density: state.readingDensity || 'normal',
-          excludeWords: [card.word, ...String(card.word || '').split(/[\s-]+/)],
-          customLexicon: state.customLexicon,
-          targetRegex: wordRegex,
-          cloakTarget: false,
-        })
-      : escapeHtml(ex.en);
+    const enHtml = renderRubySentenceHtml(ex.en || '', {
+      rubyMode: rubyActive ? (state.rubyMode || 'en') : 'off',
+      density: state.readingDensity || 'normal',
+      excludeWords: [card.word, ...String(card.word || '').split(/[\s-]+/)],
+      customLexicon: state.customLexicon,
+      targetRegex: wordRegex,
+      cloakTarget: false,
+    });
     item.innerHTML = `
       <div class="example-top">
-        <div class="example-en${scaffoldOn ? ' vt-scaffolded' : ''}">${enHtml}${inlineSrc}</div>
+        <div class="example-en${rubyActive ? ' vt-scaffolded' : ''}">${enHtml}${inlineSrc}</div>
         <button type="button" class="sent-speak-btn" title="${lang === 'en' ? 'Play UK audio' : '英音朗读例句'}">🔊</button>
       </div>
       ${ex.zh ? `<div class="example-zh zh-maskable">${highlightChinese(ex.zh, card, lex)}</div>` : ''}
@@ -880,12 +876,12 @@ function renderCurrentCard() {
     const { all: s1All, primary: examples, overflow: s1Overflow } = getCuratedExamples(card);
     const wordRegex = buildTargetRegex(card.word);
 
-    const scaffoldOn = state.readingScaffoldInCards !== false;
+    const rubyActive = state.readingScaffoldInCards !== false && (state.rubyMode || 'en') !== 'off';
     exBox.innerHTML = `
       <div class="stage1-ex-head">
         <span>${escapeHtml(tr(lang, 'exHeadStage1', { shown: examples.length, total: s1All.length }))}</span>
         <span class="ex-head-tools">
-          <button type="button" class="mini-tool-btn${scaffoldOn ? ' active' : ''}" data-toggle-scaffold="1" title="${escapeHtml(tr(lang, 'scaffoldTitle'))}">${escapeHtml(tr(lang, 'scaffoldBtn'))} <kbd>G</kbd></button>
+          <button type="button" class="mini-tool-btn${state.readingScaffoldInCards !== false ? ' active' : ''}" data-toggle-scaffold="1" title="${escapeHtml(tr(lang, 'scaffoldTitle'))}">${escapeHtml(tr(lang, 'scaffoldBtn'))} <kbd>G</kbd></button>
           <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="${lang === 'en' ? 'Play top cue (S)' : '朗读第 1 条线索 (S)'}">${escapeHtml(tr(lang, 'speakEx1'))} <kbd>S</kbd></button>
         </span>
       </div>
@@ -895,19 +891,14 @@ function renderCurrentCard() {
 
     const makeStage1Row = (ex, idx) => {
       const rawSentence = ex.en || '';
-      const displayHtml = scaffoldOn
-        ? renderScaffoldedHtml(rawSentence, {
-            bolding: state.readingBackbone !== false,
-            rubyMode: state.rubyMode || 'en',
-            density: state.readingDensity || 'normal',
-            excludeWords: [card.word, ...String(card.word || '').split(/[\s-]+/)],
-            customLexicon: state.customLexicon,
-            targetRegex: wordRegex,
-            cloakTarget: reverseStarMode,
-          })
-        : reverseStarMode
-        ? escapeHtml(rawSentence).replace(wordRegex, '<mark>______</mark>')
-        : escapeHtml(rawSentence);
+      const displayHtml = renderRubySentenceHtml(rawSentence, {
+        rubyMode: rubyActive ? (state.rubyMode || 'en') : 'off',
+        density: state.readingDensity || 'normal',
+        excludeWords: [card.word, ...String(card.word || '').split(/[\s-]+/)],
+        customLexicon: state.customLexicon,
+        targetRegex: wordRegex,
+        cloakTarget: reverseStarMode,
+      });
       const speakable = reverseStarMode ? rawSentence.replace(wordRegex, 'blank') : rawSentence;
 
       const srcLabel = state.showExSource ? cleanDisplaySource(ex.source) : '';
@@ -915,7 +906,7 @@ function renderCurrentCard() {
       row.className = 'stage1-ex-row';
       row.dataset.exIdx = String(idx);
       row.innerHTML = `
-        <div class="stage1-ex-body${scaffoldOn ? ' vt-scaffolded' : ''}">${displayHtml}${srcLabel ? `<span class="stage1-src-inline">${escapeHtml(srcLabel)}</span>` : ''}</div>
+        <div class="stage1-ex-body${rubyActive ? ' vt-scaffolded' : ''}">${displayHtml}${srcLabel ? `<span class="stage1-src-inline">${escapeHtml(srcLabel)}</span>` : ''}</div>
         <button type="button" class="sent-speak-btn" title="${lang === 'en' ? 'Play UK audio' : '英音朗读例句'}">🔊</button>
       `;
       row.querySelector('.sent-speak-btn').addEventListener('click', () => playExampleRow(row, speakable, ex.source));
@@ -1036,7 +1027,6 @@ function applyTransAndRubyState() {
   if ($('#toggle-zh-peek')) $('#toggle-zh-peek').checked = peek;
   if ($('#toggle-zh-hover')) $('#toggle-zh-hover').checked = hover;
   if ($('#toggle-scaffold-cards')) $('#toggle-scaffold-cards').checked = state.readingScaffoldInCards !== false;
-  if ($('#toggle-scaffold-backbone')) $('#toggle-scaffold-backbone').checked = state.readingBackbone !== false;
 
   if (stage === 'detail' || stage === 'recall') {
     if (currentCard) renderCurrentCard();
@@ -1585,7 +1575,7 @@ function buildWordAdvisory(diag) {
     tips.push(
       lang === 'en'
         ? 'Initial recognition is below 65%: keep Sentence ZH Trans on Veil or Pure EN with EN→EN Micro-Gloss so you parse English sentences directly.'
-        : '今日初见认识率低于 65%：建议在「⚙ 设置」开启「遮罩 Veil」或「纯英 Hide」+「EN→EN 微注音」，优先用英文主干与微注音构建理解。'
+        : '今日初见认识率低于 65%：建议在「⚙ 设置」开启「遮罩 Veil」或「纯英 Hide」+「EN→EN 微上标」，优先用英文建构理解。'
     );
   }
   if (diag.activeIntradayCount >= 5) {
@@ -1806,7 +1796,7 @@ function renderRefView() {
       <h4>3. 多学科语料与界面体系 (v${escapeHtml(APP_VERSION)})</h4>
       <ul class="ref-ul">
         <li><strong>动态领域语料引擎 (v${escapeHtml(APP_VERSION)})</strong>：每个词库与自定义导入自动绑定对应权威领域源——天文地质 (<code>NASA · Astro SE · Selenography</code>)、国家政区 (<code>Wiki Etymology/Geography/History · Wikivoyage · History SE</code>)、数理生化医 (<code>PubMed · PubChem · Math/Bio/Chem SE</code>) 与计算机 (<code>SO · CS SE</code>)；卡片内支持 <code>⚡ 动态扩充</code> 实时拉取。</li>
-        <li><strong>译文与 EN→EN 微注音体系 (v${escapeHtml(APP_VERSION)})</strong>：合并冗余遮蔽滑块，重组为 <code>纯英 Hide / 遮罩 Veil / 对照 Show</code> 三态与统一 <code>行内微注音 (Off / EN→EN / ZH 微注)</code> + <code>句子主干高亮</code>；默认以 <code>EN→EN</code> 简明英语微注构建纯英语义理解，防剧透目标词（快捷键 <kbd>G</kbd> / <kbd>T</kbd>）。</li>
+        <li><strong>译文与 EN→EN 微上标体系 (v${escapeHtml(APP_VERSION)})</strong>：合并冗余遮蔽滑块为 <code>纯英 Hide / 遮罩 Veil / 对照 Show</code> 三态，统一 <code>行内微上标 (Off / EN→EN / ZH)</code>（背词保持清爽零主干框线）；默认用 <code>EN→EN</code> 简明英语同义上标构建纯英语义理解，防剧透目标词（快捷键 <kbd>G</kbd> / <kbd>T</kbd>）。</li>
       </ul>
     </div>
   `;
@@ -1921,11 +1911,6 @@ function bindEvents() {
   );
   $('#toggle-scaffold-cards')?.addEventListener('change', (e) => {
     state.readingScaffoldInCards = e.target.checked;
-    saveState(state);
-    applyTransAndRubyState();
-  });
-  $('#toggle-scaffold-backbone')?.addEventListener('change', (e) => {
-    state.readingBackbone = e.target.checked;
     saveState(state);
     applyTransAndRubyState();
   });

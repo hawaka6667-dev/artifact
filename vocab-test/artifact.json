@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.21.0",
-  "note": "Unified Trans & EN->EN Micro-Gloss redesign: replaces redundant 5-level Anti-ZH slider with clean 3-state ZH Trans (Hide/Veil/Show), unified inline Ruby (Off / EN->EN / ZH Gloss) defaulting to plain-English EN->EN synonyms + Syntactic Backbone highlighting inside Stage 1/2."
+  "version": "0.22.0",
+  "note": "Clean Ruby-only micro-glosses inside flashcards: removed syntactic backbone clutter in short cues while keeping non-spoiler EN->EN / ZH word-top superscripts unified cleanly with 3-state ZH Trans (Hide / Veil / Show)."
 }

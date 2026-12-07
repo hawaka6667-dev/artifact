@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.20.0 (2026-12-07)
+- **Cognitive Long-Text Reading & EN-First Scaffolding Engine (`src/reading.js`)**:
+  - Solved *"reading ZH while skipping EN training"* by adapting [`immersive-translate-mod`](file:///F:/antigravity/extensions/immersive-translate-mod)'s dual-track inline scaffolding directly into VocabTest (`v0.20.0`):
+    - **Syntactic Backbone Highlighting (`.vt-spine` / `.vt-mod`)**: Surfaces core Subject + Finite Verb + Complement structure inline while softening peripheral modifiers so dense 25–45 word encyclopedic sentences (`Wikipedia` / `NASA` / `OpenAlex` / `PubMed`) parse rapidly.
+    - **Precision Word-Top Ruby (`<ruby class="vt-ruby"><rt class="vt-rt">`)**: Attaches 2–4 Chinese char glosses strictly over rare C1/C2/domain terms using tuned zero-stretch CSS (`ruby-align: center`, `text-align-last: center`, `0.62em`, `line-height: 1.98`) and strict target-word anti-spoiler filtering (`excludeWords`) across Stage 1 & Stage 2 (`G` / `📖 精读脚手架`).
+    - **Dedicated `精读` (Long Reading Lab) View**: Fetches multi-section Wikipedia articles via `fetchWikiArticle()` (`origin=*`) or accepts pasted long English passages; renders SRS Deck Radar underlines, progressive `IntersectionObserver` + `AbortController` annotation queue, click-to-inspect micro-dictionary + UK speech + 1-click `+ 加入生词本`, plus full `Offline NLP` default and optional `BYOK` (`DeepSeek / Gemini / OpenAI`) in `⚙ 设置`.
+
 ## v0.19.0 (2026-12-07)
 - **Dynamic Domain-Driven Corpus Routing Engine**:
   - Replaced generic dictionary scraping (`Youdao` anecdotes) in **Countries & Regions (`国家与地区`, 62)** with domain-matched **Wikipedia (`Etymology` / `Geography` / `History` / `Economy`) + Wikivoyage** corpora so geopolitical entries carry authentic origin, border, sovereignty, and regional context.

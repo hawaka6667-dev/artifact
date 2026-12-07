@@ -14,6 +14,7 @@
   --ex-zh-size: 13px;
   --def-size: 14px;
   --word-hero-size: 22px;
+  --ruby-color: #10b981;
 }
 
 * {
@@ -219,6 +220,18 @@ html, body {
 }
 
 .pop-row { display: flex; align-items: center; gap: 6px; font-size: 11px; cursor: pointer; }
+.pop-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.pop-byok-wrap { margin-top: 3px; }
+.pop-byok-wrap input[type="password"] {
+  width: 100%;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 4px 7px;
+  font: inherit;
+  font-size: 11px;
+}
 .pop-field { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; color: var(--muted); }
 .pop-hint { color: var(--sky); font-size: 10px; line-height: 1.25; }
 
@@ -530,7 +543,7 @@ html[data-card-zh-peek="1"] .zh-maskable::after {
   color: var(--text);
   min-width: 0;
   flex: 1;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .stage1-ex-body mark {
@@ -677,7 +690,14 @@ html[data-card-zh-peek="1"] .zh-maskable::after {
 }
 
 .example-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.example-en { font-size: var(--ex-en-size); line-height: 1.44; color: #f1f5fc; overflow-wrap: anywhere; }
+.example-en { font-size: var(--ex-en-size); line-height: 1.44; color: #f1f5fc; overflow-wrap: break-word; }
+.example-en mark {
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--sky);
+  border-radius: 3px;
+  padding: 0 3px;
+  font-weight: 600;
+}
 .example-zh { margin-top: 4px; font-size: var(--ex-zh-size); line-height: 1.42; color: #b7c4d8; overflow-wrap: anywhere; }
 .example-zh mark {
   background: transparent;
@@ -734,6 +754,160 @@ html[data-card-zh-peek="1"] .zh-maskable::after {
 @media (max-width: 720px) {
   .detail-item-wide { grid-column: auto; }
 }
+
+/* ============================================================
+ * Cognitive Reading Scaffolding (immersive-translate-mod Scheme 1)
+ * ============================================================ */
+.vt-scaffolded,
+.vt-reading-p[data-scaffold="1"] {
+  line-height: 1.98 !important;
+}
+
+.vt-spine {
+  font-weight: 600;
+  color: #f8fafc;
+  background: rgba(56, 189, 248, 0.08);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.vt-mod {
+  opacity: 0.78;
+}
+
+ruby.vt-ruby {
+  display: inline-ruby;
+  ruby-position: over;
+  ruby-align: center;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+rt.vt-rt {
+  display: ruby-text;
+  font-size: 0.62em !important;
+  font-weight: 600 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  color: var(--ruby-color) !important;
+  line-height: 1 !important;
+  user-select: none !important;
+  pointer-events: none !important;
+  letter-spacing: 0 !important;
+  text-align: center !important;
+  text-align-last: center !important;
+  white-space: nowrap !important;
+  padding: 0 1px;
+}
+
+/* Long-Article Reading Lab */
+.reading-toolbar-card { margin-top: 2px; padding: 8px 11px; }
+.reading-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.reading-topic-row {
+  display: grid;
+  grid-template-columns: 230px minmax(200px, 1fr) auto;
+  gap: 6px;
+  flex: 1 1 520px;
+}
+.reading-action-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.reading-paste-panel {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.reading-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+  gap: 10px;
+  align-items: start;
+}
+.reading-paper-wrap { margin-top: 0; padding: 12px 16px; }
+.reading-inspector-col { margin-top: 0; position: sticky; top: 8px; }
+.reading-paper-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.reading-title { margin: 0 0 2px; font-size: 18px; color: #f8fafc; }
+
+.reading-paper {
+  max-width: 78ch;
+  display: grid;
+  gap: 10px;
+}
+.reading-sec-head {
+  margin: 10px 0 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sky);
+  letter-spacing: 0.2px;
+}
+.reading-sec-head:first-child { margin-top: 0; }
+.vt-reading-p {
+  margin: 0;
+  font-size: calc(var(--ex-en-size) + 0.5px);
+  line-height: 1.72;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+.vt-reading-p mark {
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--sky);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+.vt-tap-word {
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.12s ease;
+}
+.vt-tap-word:hover { background: rgba(56, 189, 248, 0.14); }
+
+.vt-deck-word {
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+.vt-srs-new { border-bottom: 1.5px dotted rgba(56, 189, 248, 0.72); }
+.vt-srs-learning { border-bottom: 1.5px dashed rgba(245, 158, 11, 0.85); }
+.vt-srs-mastered { border-bottom: 1.5px solid rgba(16, 185, 129, 0.65); }
+
+.reading-word-inspector {
+  margin-top: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+}
+.reading-inspect-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.reading-inspect-word { font-size: 16px; font-weight: 700; color: #f8fafc; }
 
 /* Action Dock anchored cleanly at bottom without mid-page gap */
 .action-dock {
@@ -1076,4 +1250,7 @@ textarea, input[type="search"], select {
   .ref-form-row, .ref-audit-form-row { grid-template-columns: 1fr; }
   .audit-checks-grid, .ref-spec-grid { grid-template-columns: 1fr; }
   .import-domain-row { grid-template-columns: 1fr; }
+  .reading-topic-row { grid-template-columns: 1fr; }
+  .reading-split { grid-template-columns: 1fr; }
+  .reading-inspector-col { position: static; }
 }

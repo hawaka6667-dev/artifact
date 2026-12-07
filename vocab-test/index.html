@@ -38,6 +38,7 @@
 
           <nav class="nav-tabs" aria-label="Main Navigation">
             <button class="nav-btn active" data-view="study" id="nav-study">背词</button>
+            <button class="nav-btn" data-view="reading" id="nav-reading">精读</button>
             <button class="nav-btn" data-view="deck" id="nav-deck"><span id="nav-deck-label">词库</span> (<span id="total-count-badge">434</span>)</button>
             <button class="nav-btn" data-view="stats" id="nav-stats">统计</button>
             <button class="nav-btn" data-view="import" id="nav-import">导入</button>
@@ -78,6 +79,44 @@
               </div>
               <label class="pop-row"><input type="checkbox" id="toggle-zh-peek" checked /> <span id="lbl-zh-peek">点击/轻触译文单独揭晓</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-zh-hover" /> <span id="lbl-zh-hover-peek">鼠标悬停临时窥视 (桌面)</span></label>
+
+              <div class="pop-divider"></div>
+              <div class="pop-section-title" id="lbl-settings-reading">EN 精读脚手架 · 防止只看中文</div>
+              <label class="pop-row"><input type="checkbox" id="toggle-scaffold-cards" checked /> <span id="lbl-scaffold-cards">背词例句启用主干+微注音 (G)</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-scaffold-backbone" checked /> <span id="lbl-scaffold-backbone">句子主干高亮 (Subject+Verb+Obj)</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-scaffold-ruby" checked /> <span id="lbl-scaffold-ruby">难词头顶微注音 (不剧透目标词)</span></label>
+              <div class="pop-two-col">
+                <label class="pop-field">
+                  <span>注音密度</span>
+                  <select id="reading-density-select">
+                    <option value="light">极简 (1~2)</option>
+                    <option value="normal" selected>适中 (3~4)</option>
+                    <option value="dense">密集 (5~7)</option>
+                  </select>
+                </label>
+                <label class="pop-field">
+                  <span>Ruby 配色</span>
+                  <select id="reading-color-select">
+                    <option value="#10b981">翠绿 Emerald</option>
+                    <option value="#38bdf8">天蓝 Sky</option>
+                    <option value="#f59e0b">琥珀 Amber</option>
+                    <option value="#a78bfa">紫罗兰 Violet</option>
+                    <option value="#94a3b8">素灰 Slate</option>
+                  </select>
+                </label>
+              </div>
+              <div class="pop-field">
+                <span>精读推理引擎</span>
+                <select id="reading-engine-select">
+                  <option value="offline">纯离线 (Clause NLP + 本地词库)</option>
+                  <option value="deepseek">BYOK · DeepSeek (语法主干+C1/C2)</option>
+                  <option value="gemini">BYOK · Gemini Flash</option>
+                  <option value="openai">BYOK · OpenAI Compatible</option>
+                </select>
+                <div id="reading-byok-wrap" class="pop-byok-wrap hidden">
+                  <input type="password" id="reading-byok-key" placeholder="输入 API Key (仅存本地 localStorage)" autocomplete="off" />
+                </div>
+              </div>
 
               <div class="pop-divider"></div>
               <div class="pop-section-title">显示与发音控制</div>
@@ -178,6 +217,60 @@
             </div>
           </footer>
         </div>
+      </main>
+
+      <!-- VIEW 1B: LONG-ARTICLE COGNITIVE READING LAB -->
+      <main id="view-reading" class="view">
+        <section class="panel-card reading-toolbar-card">
+          <div class="reading-toolbar">
+            <div class="reading-topic-row">
+              <select id="reading-sample-select" aria-label="选择长文范例或当前词">
+                <option value="current-card">当前背词主题 · Wiki 深度长文</option>
+                <option value="angola-geo">范例 · Angola (Etymology &amp; Geo)</option>
+                <option value="selenography-mare">范例 · Lunar Maria (Basalt &amp; Regolith)</option>
+              </select>
+              <input id="reading-topic-input" type="search" placeholder="输入任意英文词条/主题抓取 Wikipedia 长文 (如 Mare Tranquillitatis, Angola)..." />
+              <button id="btn-reading-fetch" class="secondary-btn" type="button">抓取长文</button>
+            </div>
+            <div class="reading-action-row">
+              <button id="btn-reading-toggle-scaffold" class="mini-tool-btn active" type="button" title="开关行内脚手架 (Alt+R / R)">📖 脚手架已开启</button>
+              <button id="btn-reading-paste-toggle" class="ghost-btn" type="button">粘贴自定义长文 ▾</button>
+              <span id="reading-engine-pill" class="proto-tag">Offline NLP</span>
+            </div>
+          </div>
+          <div id="reading-paste-panel" class="reading-paste-panel hidden">
+            <textarea id="reading-paste-input" rows="4" placeholder="粘贴任意英文学术论文段落、Wikipedia 章节或技术文档 (分段用空行分隔)..."></textarea>
+            <div class="btn-row">
+              <button id="btn-reading-load-paste" class="primary-btn" type="button">载入长文并启动精读</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="reading-split">
+          <article class="panel-card reading-paper-wrap">
+            <div class="reading-paper-head">
+              <div>
+                <h2 id="reading-article-title" class="reading-title">Loading passage...</h2>
+                <div id="reading-article-meta" class="muted"></div>
+              </div>
+              <a id="reading-source-link" class="ghost-btn hidden" href="#" target="_blank" rel="noopener noreferrer">Wikipedia ↗</a>
+            </div>
+            <div id="reading-article-body" class="reading-paper"></div>
+          </article>
+
+          <aside class="panel-card reading-inspector-col">
+            <div class="panel-head">
+              <h3>点词速查 &amp; 词库雷达</h3>
+              <span class="badge badge-sky" id="reading-radar-count">0 命中</span>
+            </div>
+            <div id="reading-word-inspector" class="reading-word-inspector">
+              <div class="muted">点击左侧长文中的任意英文单词，可即时听英/美音、看简明释义，并 1 键加入「导入 / 生词队列」——全程不靠整段中文翻译。</div>
+            </div>
+            <div class="pop-divider" style="margin:8px 0"></div>
+            <div class="detail-label">文中命中的当前词库词条 (点击跳转背词)</div>
+            <div id="reading-deck-hits" class="weak-pills"></div>
+          </aside>
+        </section>
       </main>
 
       <!-- VIEW 2: DECK BROWSER -->

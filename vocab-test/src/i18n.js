@@ -7,6 +7,7 @@ export const I18N = {
   zh: {
     docTitle: 'VocabTest [HACK] v{ver} · Word Recall',
     navStudy: '背词',
+    navReading: '精读',
     navDeck: '词库',
     navStats: '统计',
     navImport: '导入',
@@ -61,6 +62,8 @@ export const I18N = {
     dynFetching: '⏳ 动态拉取 {src}...',
     dynAdded: '✓ 已补充 {n} 条领域线索',
     dynNoNew: '✓ 已是最新领域语料',
+    scaffoldBtn: '📖 精读脚手架',
+    scaffoldTitle: '开关英文主干加粗 + 难词悬浮注音 (不剧透目标词, G)',
     examplesHead: '双语例句 ({n})',
     emptyTitle: '当前分类待学队列已清空 ✦',
     emptySub: '当前分类暂无到期词条，可切换分类、词书，或提前复习。',
@@ -99,6 +102,7 @@ export const I18N = {
   en: {
     docTitle: 'VocabTest [HACK] v{ver} · Word Recall',
     navStudy: 'Study',
+    navReading: 'Reading',
     navDeck: 'Deck',
     navStats: 'Stats',
     navImport: 'Import',
@@ -153,6 +157,8 @@ export const I18N = {
     dynFetching: '⏳ Fetching {src}...',
     dynAdded: '✓ Added {n} domain clues',
     dynNoNew: '✓ Domain cues up to date',
+    scaffoldBtn: '📖 EN Scaffold',
+    scaffoldTitle: 'Toggle Syntactic Backbone + Rare-Word Ruby (G)',
     examplesHead: 'Bilingual Examples ({n})',
     emptyTitle: 'Category Queue Cleared ✦',
     emptySub: 'No due cards remain in this category. Switch categories, books, or review early.',

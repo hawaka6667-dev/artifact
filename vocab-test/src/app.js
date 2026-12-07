@@ -23,7 +23,8 @@ import {
   todayKey,
 } from './srs.js';
 import { describeActiveUkVoice, getAudioSequence, speakSentence, speakTerm, stopAllAudio } from './speech.js';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWikiArticle, quickLookupWord } from './corpora.js';
+import { annotateParagraphWithBYOK, buildCuratedSampleArticles, renderScaffoldedHtml } from './reading.js';
 
 function uiLang() {
   return state.uiLang === 'en' ? 'en' : 'zh';
@@ -86,6 +87,15 @@ let sessionOverrideQueue = null;
 let lastGradedId = null;
 let cardZhPeek = false;
 let cardZhPeekCardId = null;
+
+// Reading Lab (immersive-translate-mod Scheme 1 architecture)
+let readingScaffoldOn = true;
+let currentReadingArticle = null;
+let readingObserver = null;
+let readingAbortCtrl = null;
+let readingQueue = [];
+let readingWorkerRunning = false;
+const READING_SAMPLES = buildCuratedSampleArticles();
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -372,6 +382,11 @@ function switchView(viewName) {
   activeView = viewName;
   $$('.nav-btn[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === viewName));
   $$('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${viewName}`));
+  if (viewName === 'reading') {
+    ensureInitialReadingArticle();
+  } else {
+    teardownReadingQueue();
+  }
   if (viewName === 'deck') {
     syncDeckFilterLabels();
     renderDeckList();
@@ -435,6 +450,7 @@ function applyUiLang(lang) {
     if (el) el.textContent = val;
   };
   setText('#nav-study', tr(norm, 'navStudy'));
+  setText('#nav-reading', tr(norm, 'navReading'));
   setText('#nav-deck-label', tr(norm, 'navDeck'));
   setText('#nav-stats', tr(norm, 'navStats'));
   setText('#nav-import', tr(norm, 'navImport'));
@@ -639,10 +655,13 @@ function renderStage2Full(card) {
   const headText = tr(lang, 'exHeadStage2', { shown: shownCount, total: totalCount });
   const dynLabel = tr(lang, 'dynFetchBtn', { src: domainProf.shortLabel });
 
+  const scaffoldOn = state.readingScaffoldInCards !== false;
+  const wordRegex = buildTargetRegex(card.word);
   exWrap.innerHTML = `
     <div class="section-heading">
       <span>${escapeHtml(headText)}</span>
       <span class="ex-head-tools">
+        <button type="button" class="mini-tool-btn${scaffoldOn ? ' active' : ''}" data-toggle-scaffold="1" title="${escapeHtml(tr(lang, 'scaffoldTitle'))}">${escapeHtml(tr(lang, 'scaffoldBtn'))} <kbd>G</kbd></button>
         <button type="button" class="mini-tool-btn" data-dyn-fetch="1" title="${escapeHtml(domainProf.sourceTag)}">${escapeHtml(dynLabel)}</button>
         <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="${lang === 'en' ? 'Play top cue (S)' : '朗读第 1 条线索 (S)'}">${escapeHtml(tr(lang, 'speakEx1'))} <kbd>S</kbd></button>
       </span>
@@ -655,9 +674,20 @@ function renderStage2Full(card) {
     item.dataset.exIdx = String(idx);
     const srcLabel = state.showExSource ? cleanDisplaySource(ex.source) : '';
     const inlineSrc = srcLabel ? ` <span class="example-src-inline">${escapeHtml(srcLabel)}</span>` : '';
+    const enHtml = scaffoldOn
+      ? renderScaffoldedHtml(ex.en || '', {
+          bolding: state.readingBackbone !== false,
+          ruby: state.readingRuby !== false,
+          density: state.readingDensity || 'normal',
+          excludeWords: [card.word, ...String(card.word || '').split(/[\s-]+/)],
+          customLexicon: state.customLexicon,
+          targetRegex: wordRegex,
+          cloakTarget: false,
+        })
+      : escapeHtml(ex.en);
     item.innerHTML = `
       <div class="example-top">
-        <div class="example-en">${escapeHtml(ex.en)}${inlineSrc}</div>
+        <div class="example-en${scaffoldOn ? ' vt-scaffolded' : ''}">${enHtml}${inlineSrc}</div>
         <button type="button" class="sent-speak-btn" title="${lang === 'en' ? 'Play UK audio' : '英音朗读例句'}">🔊</button>
       </div>
       ${ex.zh ? `<div class="example-zh zh-maskable">${highlightChinese(ex.zh, card, lex)}</div>` : ''}
@@ -854,10 +884,12 @@ function renderCurrentCard() {
     const { all: s1All, primary: examples, overflow: s1Overflow } = getCuratedExamples(card);
     const wordRegex = buildTargetRegex(card.word);
 
+    const scaffoldOn = state.readingScaffoldInCards !== false;
     exBox.innerHTML = `
       <div class="stage1-ex-head">
         <span>${escapeHtml(tr(lang, 'exHeadStage1', { shown: examples.length, total: s1All.length }))}</span>
         <span class="ex-head-tools">
+          <button type="button" class="mini-tool-btn${scaffoldOn ? ' active' : ''}" data-toggle-scaffold="1" title="${escapeHtml(tr(lang, 'scaffoldTitle'))}">${escapeHtml(tr(lang, 'scaffoldBtn'))} <kbd>G</kbd></button>
           <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="${lang === 'en' ? 'Play top cue (S)' : '朗读第 1 条线索 (S)'}">${escapeHtml(tr(lang, 'speakEx1'))} <kbd>S</kbd></button>
         </span>
       </div>
@@ -867,7 +899,17 @@ function renderCurrentCard() {
 
     const makeStage1Row = (ex, idx) => {
       const rawSentence = ex.en || '';
-      const displayHtml = reverseStarMode
+      const displayHtml = scaffoldOn
+        ? renderScaffoldedHtml(rawSentence, {
+            bolding: state.readingBackbone !== false,
+            ruby: state.readingRuby !== false,
+            density: state.readingDensity || 'normal',
+            excludeWords: [card.word, ...String(card.word || '').split(/[\s-]+/)],
+            customLexicon: state.customLexicon,
+            targetRegex: wordRegex,
+            cloakTarget: reverseStarMode,
+          })
+        : reverseStarMode
         ? escapeHtml(rawSentence).replace(wordRegex, '<mark>______</mark>')
         : escapeHtml(rawSentence);
       const speakable = reverseStarMode ? rawSentence.replace(wordRegex, 'blank') : rawSentence;
@@ -877,7 +919,7 @@ function renderCurrentCard() {
       row.className = 'stage1-ex-row';
       row.dataset.exIdx = String(idx);
       row.innerHTML = `
-        <div class="stage1-ex-body">${displayHtml}${srcLabel ? `<span class="stage1-src-inline">${escapeHtml(srcLabel)}</span>` : ''}</div>
+        <div class="stage1-ex-body${scaffoldOn ? ' vt-scaffolded' : ''}">${displayHtml}${srcLabel ? `<span class="stage1-src-inline">${escapeHtml(srcLabel)}</span>` : ''}</div>
         <button type="button" class="sent-speak-btn" title="${lang === 'en' ? 'Play UK audio' : '英音朗读例句'}">🔊</button>
       `;
       row.querySelector('.sent-speak-btn').addEventListener('click', () => playExampleRow(row, speakable, ex.source));
@@ -1010,6 +1052,29 @@ function applyFontSize(px) {
 function bindExampleHeadTools(rootEl) {
   rootEl.querySelector('[data-speak-ex1]')?.addEventListener('click', playFirstExample);
   rootEl.querySelector('[data-dyn-fetch]')?.addEventListener('click', (e) => fetchDynamicDomainCues(e.currentTarget));
+  rootEl.querySelector('[data-toggle-scaffold]')?.addEventListener('click', toggleInCardScaffold);
+}
+
+function toggleInCardScaffold() {
+  state.readingScaffoldInCards = !(state.readingScaffoldInCards !== false);
+  const toggleEl = $('#toggle-scaffold-cards');
+  if (toggleEl) toggleEl.checked = Boolean(state.readingScaffoldInCards);
+  saveState(state);
+  renderCurrentCard();
+}
+
+function applyReadingStyleVars() {
+  const color = state.readingRubyColor || '#10b981';
+  document.documentElement.style.setProperty('--ruby-color', color);
+  const byokWrap = $('#reading-byok-wrap');
+  if (byokWrap) {
+    byokWrap.classList.toggle('hidden', !state.readingEngine || state.readingEngine === 'offline');
+  }
+  const enginePill = $('#reading-engine-pill');
+  if (enginePill) {
+    const map = { offline: 'Offline NLP', deepseek: 'BYOK DeepSeek', gemini: 'BYOK Gemini', openai: 'BYOK OpenAI' };
+    enginePill.textContent = map[state.readingEngine || 'offline'] || 'Offline NLP';
+  }
 }
 
 async function fetchDynamicDomainCues(btnEl) {
@@ -1747,7 +1812,7 @@ function renderRefView() {
       <h4>3. 多学科语料与界面体系 (v${escapeHtml(APP_VERSION)})</h4>
       <ul class="ref-ul">
         <li><strong>动态领域语料引擎 (v${escapeHtml(APP_VERSION)})</strong>：每个词库与自定义导入自动绑定对应权威领域源——天文地质 (<code>NASA · Astro SE · Selenography</code>)、国家政区 (<code>Wiki Etymology/Geography/History · Wikivoyage · History SE</code>)、数理生化医 (<code>PubMed · PubChem · Math/Bio/Chem SE</code>) 与计算机 (<code>SO · CS SE</code>)；卡片内支持 <code>⚡ 动态扩充</code> 实时拉取。</li>
-        <li><strong>高低频分级与线索预算 (v${escapeHtml(APP_VERSION)})</strong>：自动标定 <code>核心高频 (4条) / 学科常用 (3条) / 专业低频 (2条)</code> 并按科学/文化含金量排序过滤，避免少见词铺满平庸例句或机翻噪音，同时保留双视角高密度线索（其余例句默认折叠）。</li>
+        <li><strong>EN 精读脚手架与长文伴读 (v${escapeHtml(APP_VERSION)})</strong>：借鉴 <code>immersive-translate-mod</code> 双轨方案，在例句与「精读」长文页同步提供 <code>句子主干结构高亮</code> + <code>难词头顶微注音 &lt;ruby&gt;&lt;rt&gt;</code>（防剧透目标词），解决「只读中文忽略英文训练」的依赖问题；支持纯离线零配置运行与可选 BYOK AI，含视口优先队列与点词一键收录。</li>
         <li><strong>人体工学防依赖与双语管理</strong>：<code>⚙ 设置</code> 支持「简体中文 / English」切换，并采用 <strong>EN-First 排序 + 零模糊哑光遮罩 / 纯英折叠 / 单键 <kbd>T</kbd> 窥视</strong>（消除暗色多行糊斑视疲劳）。</li>
       </ul>
     </div>
@@ -1868,6 +1933,69 @@ function bindEvents() {
     saveState(state);
     renderCurrentCard();
   });
+
+  // Reading Scaffold settings (immersive-translate-mod Scheme 1)
+  const refreshScaffoldSurfaces = () => {
+    applyReadingStyleVars();
+    if (stage === 'recall' || stage === 'detail') renderCurrentCard();
+    if (activeView === 'reading' && currentReadingArticle) renderReadingArticle(currentReadingArticle);
+  };
+  $('#toggle-scaffold-cards')?.addEventListener('change', (e) => {
+    state.readingScaffoldInCards = e.target.checked;
+    saveState(state);
+    refreshScaffoldSurfaces();
+  });
+  $('#toggle-scaffold-backbone')?.addEventListener('change', (e) => {
+    state.readingBackbone = e.target.checked;
+    saveState(state);
+    refreshScaffoldSurfaces();
+  });
+  $('#toggle-scaffold-ruby')?.addEventListener('change', (e) => {
+    state.readingRuby = e.target.checked;
+    saveState(state);
+    refreshScaffoldSurfaces();
+  });
+  $('#reading-density-select')?.addEventListener('change', (e) => {
+    state.readingDensity = e.target.value;
+    saveState(state);
+    refreshScaffoldSurfaces();
+  });
+  $('#reading-color-select')?.addEventListener('change', (e) => {
+    state.readingRubyColor = e.target.value;
+    saveState(state);
+    refreshScaffoldSurfaces();
+  });
+  $('#reading-engine-select')?.addEventListener('change', (e) => {
+    state.readingEngine = e.target.value;
+    saveState(state);
+    applyReadingStyleVars();
+    if (activeView === 'reading' && currentReadingArticle) renderReadingArticle(currentReadingArticle);
+  });
+  $('#reading-byok-key')?.addEventListener('change', (e) => {
+    state.readingByokKey = e.target.value.trim();
+    saveState(state);
+  });
+
+  // Reading Lab controls
+  $('#reading-sample-select')?.addEventListener('change', async (e) => {
+    const val = e.target.value;
+    if (val === 'current-card') {
+      await loadReadingForCurrentCard();
+    } else {
+      const sample = READING_SAMPLES.find((s) => s.id === val);
+      if (sample) renderReadingArticle(sample);
+    }
+  });
+  $('#btn-reading-fetch')?.addEventListener('click', handleFetchReadingTopic);
+  $('#reading-topic-input')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') handleFetchReadingTopic();
+  });
+  $('#btn-reading-toggle-scaffold')?.addEventListener('click', toggleReadingLabScaffold);
+  $('#btn-reading-paste-toggle')?.addEventListener('click', () => {
+    $('#reading-paste-panel')?.classList.toggle('hidden');
+  });
+  $('#btn-reading-load-paste')?.addEventListener('click', handleLoadPastedReading);
+  $('#reading-article-body')?.addEventListener('click', handleReadingPaperClick);
   $('#toggle-autoplay').addEventListener('change', (e) => {
     state.autoPlayAudio = e.target.checked;
     saveState(state);
@@ -2053,9 +2181,19 @@ function bindEvents() {
   });
 
   window.addEventListener('keydown', (e) => {
-    if (activeView !== 'study') return;
     const tag = document.activeElement?.tagName;
     if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;
+    if (e.altKey && (e.key === 'r' || e.key === 'R')) {
+      e.preventDefault();
+      if (activeView === 'reading') toggleReadingLabScaffold();
+      else toggleInCardScaffold();
+      return;
+    }
+    if (activeView === 'reading' && (e.key === 'r' || e.key === 'R')) {
+      toggleReadingLabScaffold();
+      return;
+    }
+    if (activeView !== 'study') return;
     if (e.key === 'Enter' && (tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY')) return;
 
     if (e.key === 'r' || e.key === 'R') {
@@ -2064,6 +2202,8 @@ function bindEvents() {
       playCardAudio(currentCard, 'us');
     } else if (e.key === 's' || e.key === 'S') {
       playFirstExample();
+    } else if (e.key === 'g' || e.key === 'G') {
+      toggleInCardScaffold();
     } else if (e.key === 'z' || e.key === 'Z' || e.key === 'ArrowLeft') {
       undoLastGrade();
     } else if (stage === 'recall') {
@@ -2077,6 +2217,350 @@ function bindEvents() {
       else if (e.key === '3') gradeAndAdvance('forgot');
       else if (e.key === 't' || e.key === 'T') toggleCardZhPeek();
     }
+  });
+}
+
+function buildDeckWordMap() {
+  const map = new Map();
+  for (const c of allCardsAllBooks()) {
+    const w = String(c.word || '').trim().toLowerCase();
+    if (!w || w.includes(' ')) continue;
+    const prog = getCardProgress(state, c.id);
+    map.set(w, { id: c.id, word: c.word, status: prog.status || 'new' });
+  }
+  return map;
+}
+
+function teardownReadingQueue() {
+  if (readingAbortCtrl) {
+    try { readingAbortCtrl.abort(); } catch {}
+    readingAbortCtrl = null;
+  }
+  if (readingObserver) {
+    readingObserver.disconnect();
+    readingObserver = null;
+  }
+  readingQueue.length = 0;
+  readingWorkerRunning = false;
+}
+
+async function ensureInitialReadingArticle() {
+  if (currentReadingArticle) {
+    renderReadingArticle(currentReadingArticle);
+    return;
+  }
+  if (currentCard?.word) {
+    await loadReadingForCurrentCard();
+  } else {
+    renderReadingArticle(READING_SAMPLES[0]);
+  }
+}
+
+async function loadReadingForCurrentCard() {
+  const topic = currentCard?.word || 'Angola';
+  const inputEl = $('#reading-topic-input');
+  if (inputEl) inputEl.value = topic;
+  const metaEl = $('#reading-article-meta');
+  if (metaEl) metaEl.textContent = `正在抓取 Wikipedia: ${topic} ...`;
+  const fetched = await fetchWikiArticle(topic);
+  if (fetched && fetched.sections?.length) {
+    renderReadingArticle(fetched);
+  } else {
+    const fallbackSample =
+      activeBook === 'lunar'
+        ? READING_SAMPLES.find((s) => s.id === 'selenography-mare') || READING_SAMPLES[0]
+        : READING_SAMPLES[0];
+    renderReadingArticle(fallbackSample);
+    if (metaEl) metaEl.textContent = `离线范例 · 当前网络未拉取到「${topic}」，已切换领域长文范例`;
+  }
+}
+
+async function handleFetchReadingTopic() {
+  const topic = ($('#reading-topic-input')?.value || '').trim();
+  if (!topic) return;
+  const btn = $('#btn-reading-fetch');
+  if (btn) btn.disabled = true;
+  try {
+    const art = await fetchWikiArticle(topic);
+    if (art && art.sections?.length) {
+      renderReadingArticle(art);
+    } else {
+      $('#reading-article-meta').textContent = `未检索到「${topic}」正文，请换一个英文维基词条名（如 Mare Imbrium / Portugal）。`;
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function handleLoadPastedReading() {
+  const raw = ($('#reading-paste-input')?.value || '').trim();
+  if (!raw) return;
+  const paras = raw
+    .split(/\n\s*\n/)
+    .map((p) => p.replace(/\s+/g, ' ').trim())
+    .filter((p) => p.length >= 20);
+  if (!paras.length) return;
+  renderReadingArticle({
+    title: 'Custom Long Passage · 英文自选精读',
+    source: 'User Pasted Text',
+    url: '',
+    sections: [{ heading: 'Full Passage', paragraphs: paras }],
+  });
+  $('#reading-paste-panel')?.classList.add('hidden');
+}
+
+function toggleReadingLabScaffold() {
+  readingScaffoldOn = !readingScaffoldOn;
+  const btn = $('#btn-reading-toggle-scaffold');
+  if (btn) {
+    btn.classList.toggle('active', readingScaffoldOn);
+    btn.textContent = readingScaffoldOn ? '📖 脚手架已开启' : '📄 纯净原文';
+  }
+  if (currentReadingArticle) renderReadingArticle(currentReadingArticle);
+}
+
+function renderReadingArticle(article) {
+  teardownReadingQueue();
+  currentReadingArticle = article;
+  applyReadingStyleVars();
+
+  const titleEl = $('#reading-article-title');
+  const metaEl = $('#reading-article-meta');
+  const linkEl = $('#reading-source-link');
+  const bodyEl = $('#reading-article-body');
+  if (!bodyEl) return;
+
+  if (titleEl) titleEl.textContent = article.title || 'Reading Passage';
+  if (linkEl) {
+    if (article.url) {
+      linkEl.href = article.url;
+      linkEl.classList.remove('hidden');
+    } else {
+      linkEl.classList.add('hidden');
+    }
+  }
+
+  const deckWordMap = buildDeckWordMap();
+  const paras = [];
+  bodyEl.innerHTML = '';
+
+  let totalWords = 0;
+  for (const sec of article.sections || []) {
+    if (sec.heading) {
+      const h = document.createElement('h4');
+      h.className = 'reading-sec-head';
+      h.textContent = sec.heading;
+      bodyEl.appendChild(h);
+    }
+    for (const rawP of sec.paragraphs || []) {
+      totalWords += rawP.split(/\s+/).length;
+      const pEl = document.createElement('p');
+      pEl.className = 'vt-reading-p';
+      pEl.dataset.rawText = rawP;
+      pEl.dataset.scaffold = readingScaffoldOn ? '1' : '0';
+      if (readingScaffoldOn) {
+        const titleExclude = String(article.title || '')
+          .split(/[^A-Za-z-]+/)
+          .filter((w) => w.length >= 4);
+        pEl.innerHTML = renderScaffoldedHtml(rawP, {
+          bolding: state.readingBackbone !== false,
+          ruby: state.readingRuby !== false,
+          density: state.readingDensity || 'normal',
+          excludeWords: titleExclude,
+          customLexicon: state.customLexicon,
+          deckWordMap,
+        });
+      } else {
+        pEl.innerHTML = renderScaffoldedHtml(rawP, {
+          bolding: false,
+          ruby: false,
+          deckWordMap,
+        });
+      }
+      bodyEl.appendChild(pEl);
+      paras.push(pEl);
+    }
+  }
+
+  // Update meta & Deck Word Radar sidebar
+  const hitWords = new Map();
+  bodyEl.querySelectorAll('.vt-deck-word').forEach((el) => {
+    const w = el.dataset.deckWord;
+    if (w && !hitWords.has(w)) {
+      hitWords.set(w, { word: w, id: el.dataset.cardId, status: el.className });
+    }
+  });
+  const radarCount = $('#reading-radar-count');
+  if (radarCount) radarCount.textContent = `${hitWords.size} 词库命中`;
+  const hitsBox = $('#reading-deck-hits');
+  if (hitsBox) {
+    hitsBox.innerHTML = hitWords.size
+      ? Array.from(hitWords.values())
+          .slice(0, 24)
+          .map(
+            (h) =>
+              `<button type="button" class="weak-pill" data-jump-card="${escapeHtml(h.id)}">${escapeHtml(h.word)}</button>`
+          )
+          .join('')
+      : '<span class="muted">本文暂无当前词库命中词（可直接点击任意生词收录）</span>';
+    hitsBox.querySelectorAll('[data-jump-card]').forEach((b) =>
+      b.addEventListener('click', () => inspectCardById(b.dataset.jumpCard))
+    );
+  }
+  if (metaEl) {
+    metaEl.textContent = `${article.source || 'Wikipedia'} · ${paras.length} 段 · 约 ${totalWords} 词`;
+  }
+
+  // Optional BYOK viewport-sorted IntersectionObserver queue (immersive-translate-mod Scheme 1 v6)
+  if (readingScaffoldOn && state.readingEngine && state.readingEngine !== 'offline' && state.readingByokKey) {
+    setupReadingIntersectionQueue(paras);
+  }
+}
+
+function setupReadingIntersectionQueue(paragraphs) {
+  readingAbortCtrl = new AbortController();
+  const signal = readingAbortCtrl.signal;
+  const vpCenter = window.innerHeight / 2;
+  const sorted = [...paragraphs].sort((a, b) => {
+    const ra = a.getBoundingClientRect();
+    const rb = b.getBoundingClientRect();
+    return Math.abs(ra.top + ra.height / 2 - vpCenter) - Math.abs(rb.top + rb.height / 2 - vpCenter);
+  });
+
+  const runWorkerPool = async () => {
+    if (readingWorkerRunning) return;
+    readingWorkerRunning = true;
+    const worker = async () => {
+      while (readingQueue.length > 0 && !signal.aborted && readingScaffoldOn) {
+        const pEl = readingQueue.shift();
+        if (!pEl || !pEl.isConnected || pEl.dataset.byokDone === '1') continue;
+        pEl.dataset.byokDone = '1';
+        try {
+          const llmHtml = await annotateParagraphWithBYOK(pEl.dataset.rawText || '', {
+            provider: state.readingEngine,
+            apiKey: state.readingByokKey,
+            bolding: state.readingBackbone !== false,
+            ruby: state.readingRuby !== false,
+            density: state.readingDensity || 'normal',
+            signal,
+          });
+          if (!signal.aborted && readingScaffoldOn && pEl.isConnected && llmHtml) {
+            pEl.innerHTML = llmHtml;
+          }
+        } catch {
+          // Graceful fallback keeps deterministic offline scaffold intact
+        }
+      }
+    };
+    await Promise.allSettled([worker(), worker()]);
+    readingWorkerRunning = false;
+  };
+
+  readingObserver = new IntersectionObserver(
+    (entries) => {
+      if (!readingScaffoldOn) return;
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          readingObserver.unobserve(entry.target);
+          if (!readingQueue.includes(entry.target)) {
+            readingQueue.push(entry.target);
+          }
+          runWorkerPool();
+        }
+      }
+    },
+    { rootMargin: '400px 0px 400px 0px' }
+  );
+
+  for (const p of sorted) {
+    readingObserver.observe(p);
+  }
+}
+
+async function handleReadingPaperClick(e) {
+  const deckEl = e.target.closest('.vt-deck-word');
+  if (deckEl) {
+    const card = findCardById(deckEl.dataset.cardId);
+    if (card) {
+      playCardAudio(card, 'uk');
+      const box = $('#reading-word-inspector');
+      if (box) {
+        const lex = getLex(card);
+        const ipa = lex.ukphone ? `/${lex.ukphone}/` : card.ipa || '';
+        box.innerHTML = `
+          <div class="reading-inspect-head">
+            <span class="reading-inspect-word">${escapeHtml(card.word)}</span>
+            <span class="ipa-text">${escapeHtml(ipa)}</span>
+          </div>
+          <div class="muted">${escapeHtml(lex.ee?.[0]?.tran || card.en || '')}</div>
+          <div><span class="zh-maskable">${escapeHtml(card.zh || '')}</span></div>
+          <div class="btn-row" style="margin-top:4px">
+            <button type="button" class="ghost-btn" id="btn-rinsp-speak">🔊 英音</button>
+            <button type="button" class="primary-btn" id="btn-rinsp-jump">跳转背词卡片</button>
+          </div>
+        `;
+        box.querySelector('#btn-rinsp-speak')?.addEventListener('click', () => playCardAudio(card, 'uk'));
+        box.querySelector('#btn-rinsp-jump')?.addEventListener('click', () => inspectCardById(card.id));
+      }
+    }
+    return;
+  }
+
+  const tapEl = e.target.closest('.vt-tap-word');
+  if (!tapEl) return;
+  const word = tapEl.dataset.tapWord;
+  if (!word) return;
+  speakTerm(word, '', 'uk', false, state.voiceMode || 'uk-neural');
+  const box = $('#reading-word-inspector');
+  if (!box) return;
+  box.innerHTML = `<div class="reading-inspect-head"><span class="reading-inspect-word">${escapeHtml(word)}</span><span class="muted">查询中...</span></div>`;
+  const info = await quickLookupWord(word);
+  if (!info) {
+    box.innerHTML = `<div class="reading-inspect-word">${escapeHtml(word)}</div><div class="muted">未能离线命中更多详情，可点击下方直接收入生词本。</div>`;
+    return;
+  }
+  box.innerHTML = `
+    <div class="reading-inspect-head">
+      <span class="reading-inspect-word">${escapeHtml(info.word)}</span>
+      <span class="ipa-text">${escapeHtml(info.ipa || '')}</span>
+    </div>
+    ${info.en ? `<div class="muted">${escapeHtml(info.pos ? info.pos + ' · ' : '')}${escapeHtml(info.en)}</div>` : ''}
+    ${info.zh ? `<div><span class="zh-maskable">${escapeHtml(info.zh)}</span></div>` : ''}
+    <div class="btn-row" style="margin-top:4px">
+      <button type="button" class="ghost-btn" id="btn-rinsp-uk">🔊 朗读</button>
+      <button type="button" class="secondary-btn" id="btn-rinsp-add">+ 加入生词本</button>
+    </div>
+  `;
+  box.querySelector('#btn-rinsp-uk')?.addEventListener('click', () => speakTerm(info.word, '', 'uk', false, state.voiceMode || 'uk-neural'));
+  box.querySelector('#btn-rinsp-add')?.addEventListener('click', async (ev) => {
+    const addBtn = ev.currentTarget;
+    addBtn.disabled = true;
+    addBtn.textContent = '补全中...';
+    const domainId = BOOK_TO_DOMAIN[activeBook] || 'general';
+    const prof = DOMAIN_PROFILES[domainId] || DOMAIN_PROFILES.general;
+    const enriched = await enrichDomainWord(info.word, { domainId, domainHint: prof.hint, zhHint: info.zh });
+    const cardId = `custom:${info.word.toLowerCase().replace(/\s+/g, '-')}:${Date.now()}`;
+    const newCard = {
+      id: cardId,
+      book: activeBook,
+      run: 3,
+      kind: 'imported',
+      word: info.word,
+      ipa: enriched.ipa || info.ipa || '—',
+      respell: '',
+      zh: enriched.zh || info.zh || '自选生词',
+      en: enriched.lex?.ee?.[0]?.tran || info.en || '',
+      catalogType: `${prof.shortLabel} · 精读`,
+      host: enriched.sourcesHit.join(' / ') || 'Reading Lab',
+    };
+    if (!state.customCards) state.customCards = [];
+    if (!state.customLexicon) state.customLexicon = {};
+    state.customCards.unshift(newCard);
+    state.customLexicon[info.word] = enriched.lex;
+    saveState(state);
+    updateRunPills();
+    addBtn.textContent = '✓ 已入库';
+    if (currentReadingArticle) renderReadingArticle(currentReadingArticle);
   });
 }
 
@@ -2103,6 +2587,14 @@ function init() {
   $('#toggle-autoplay').checked = Boolean(state.autoPlayAudio);
   $('#toggle-autoplay-example').checked = Boolean(state.autoPlayExample);
   $('#voice-mode-select').value = state.voiceMode || 'uk-neural';
+  if ($('#toggle-scaffold-cards')) $('#toggle-scaffold-cards').checked = state.readingScaffoldInCards !== false;
+  if ($('#toggle-scaffold-backbone')) $('#toggle-scaffold-backbone').checked = state.readingBackbone !== false;
+  if ($('#toggle-scaffold-ruby')) $('#toggle-scaffold-ruby').checked = state.readingRuby !== false;
+  if ($('#reading-density-select')) $('#reading-density-select').value = state.readingDensity || 'normal';
+  if ($('#reading-color-select')) $('#reading-color-select').value = state.readingRubyColor || '#10b981';
+  if ($('#reading-engine-select')) $('#reading-engine-select').value = state.readingEngine || 'offline';
+  if ($('#reading-byok-key')) $('#reading-byok-key').value = state.readingByokKey || '';
+  applyReadingStyleVars();
   syncVoiceLabel();
   bindEvents();
   applyUiLang(state.uiLang || 'zh');

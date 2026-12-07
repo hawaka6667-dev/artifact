@@ -392,6 +392,83 @@ async function queryWikiSections(word, targetSections = []) {
   return out;
 }
 
+/**
+ * Fetches full sectioned plain-text paragraphs of an English Wikipedia article
+ * for long-text immersion reading (CORS origin=*).
+ */
+export async function fetchWikiArticle(topic) {
+  const cleanTopic = String(topic || '').trim();
+  if (!cleanTopic) return null;
+  const slug = encodeURIComponent(cleanTopic.replace(/\s+/g, '_'));
+  const data = await fetchJsonSafe(
+    `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&titles=${slug}&redirects=1&origin=*&format=json`,
+    8500
+  );
+  const pages = data?.query?.pages || {};
+  let pageObj = null;
+  for (const pg of Object.values(pages)) {
+    if (pg && !pg.missing && pg.extract) {
+      pageObj = pg;
+      break;
+    }
+  }
+  if (!pageObj) return null;
+
+  const skipHeadings = new Set([
+    'see also', 'references', 'further reading', 'external links', 'notes', 'bibliography', 'sources', 'gallery',
+  ]);
+  const sections = [];
+  let curTitle = 'Overview';
+  let buf = [];
+  const flush = () => {
+    const cleanParas = buf
+      .map((p) => p.replace(/\[\d+\]/g, '').replace(/\s+/g, ' ').trim())
+      .filter((p) => p.length >= 60 && /[A-Za-z]{4,}/.test(p));
+    if (cleanParas.length && !skipHeadings.has(curTitle.toLowerCase())) {
+      sections.push({ heading: curTitle, paragraphs: cleanParas });
+    }
+    buf = [];
+  };
+
+  for (const rawLine of String(pageObj.extract || '').split('\n')) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const m = line.match(/^==+\s*(.*?)\s*==+$/);
+    if (m) {
+      flush();
+      curTitle = m[1].trim();
+    } else {
+      buf.push(line);
+    }
+  }
+  flush();
+
+  return {
+    title: pageObj.title || cleanTopic,
+    url: `https://en.wikipedia.org/wiki/${encodeURIComponent((pageObj.title || cleanTopic).replace(/\s+/g, '_'))}`,
+    sections: sections.slice(0, 8),
+  };
+}
+
+/**
+ * Lightweight single-word lookup for interactive long-article tap-to-inspect.
+ */
+export async function quickLookupWord(word) {
+  const clean = String(word || '').trim().replace(/^[^A-Za-z-]+|[^A-Za-z-]+$/g, '');
+  if (!clean) return null;
+  const [fd, zh] = await Promise.all([
+    queryFreeDict(clean),
+    translateEnToZh(clean),
+  ]);
+  return {
+    word: clean,
+    ipa: fd.ipa ? `/${fd.ipa}/` : '',
+    en: fd.ee?.[0]?.tran || '',
+    pos: fd.ee?.[0]?.pos || '',
+    zh: zh || '',
+  };
+}
+
 async function queryWikivoyage(word) {
   const slug = encodeURIComponent(word.trim().replace(/\s+/g, '_'));
   const data = await fetchJsonSafe(`https://en.wikivoyage.org/api/rest_v1/page/summary/${slug}`);

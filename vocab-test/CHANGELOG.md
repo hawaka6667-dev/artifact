@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.24.0 (2026-12-07)
+- **Clean Separation: `Space = Hint Toggle` & `1/2/3 = Dedicated Pass`**:
+  - **`Space` (`💡 看提示`)**: Toggles full EN+ZH meaning, `Dim/Veil`-modulated cues, and etymology/word-family panels cleanly (`recall <-> detail`) without ever triggering a grade.
+  - **`1 / 2 / 3`**: Always dedicated solely to grading (`Know` / `Fuzzy` / `Forgot`) and passing straight to the next card from either Stage 1 or expanded Stage 2.
+
 ## v0.23.0 (2026-12-07)
 - **Linear Dim/Veil Controls & No-Space `1→Pass / 2·3→Expand→1·2·3→Pass` Flow**:
   - Replaced the `Space`-reveal barrier with direct 3-key triage on every card: press **`1` (`Know`)** to pass immediately without touching Stage 2; press **`2` (`Fuzzy`)** or **`3` (`Forgot`)** to expand details in-place, then confirm **`1` / `2` / `3`** to grade and advance.

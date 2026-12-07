@@ -87,7 +87,6 @@ let sessionOverrideQueue = null;
 let lastGradedId = null;
 let cardZhPeek = false;
 let cardZhPeekCardId = null;
-let expandTrigger = null; // 'fuzzy' | 'forgot' when Stage 1 expanded into Stage 2
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -932,29 +931,19 @@ function renderCurrentCard() {
 
   const hints = previewButtonHints(prog, intradayEntry, lang);
   const isFreshFirst = prog.status === 'new' && !intradayEntry;
-  const knowBtn = $('#stage2-actions [data-action="know"]');
-  const fuzzyBtn = $('#stage2-actions [data-action="fuzzy"]');
-  const forgotBtn = $('#stage2-actions [data-action="forgot"]');
+  const hintBtn = $('#btn-toggle-hint');
+  const hintTxt = $('#btn-toggle-hint-text');
+  if (hintBtn && hintTxt) {
+    hintBtn.classList.toggle('active', stage === 'detail');
+    hintTxt.textContent = tr(lang, stage === 'detail' ? 'hintHideBtn' : 'hintShowBtn');
+  }
 
   $('#know-btn-label').innerHTML = `${tr(lang, 'gradeKnow')} <kbd>1</kbd>`;
   $('#fuzzy-btn-label').innerHTML = `${isFreshFirst ? tr(lang, 'gradeUnsure') : tr(lang, 'gradeFuzzy')} <kbd>2</kbd>`;
   $('#forgot-btn-label').innerHTML = `${isFreshFirst ? tr(lang, 'gradeUnknown') : tr(lang, 'gradeForgot')} <kbd>3</kbd>`;
-
-  if (stage === 'recall') {
-    $('#next-know').textContent = tr(lang, 's1BtnKnowSub', { next: hints.know.split(' · ')[0] });
-    $('#next-fuzzy').textContent = tr(lang, 's1BtnFuzzySub', { next: hints.fuzzy.split(' · ')[0] });
-    $('#next-forgot').textContent = tr(lang, 's1BtnForgotSub', { next: hints.forgot.split(' · ')[0] });
-    knowBtn?.classList.remove('grade-picked');
-    fuzzyBtn?.classList.remove('grade-picked');
-    forgotBtn?.classList.remove('grade-picked');
-  } else {
-    $('#next-know').textContent = hints.know;
-    $('#next-fuzzy').textContent = hints.fuzzy;
-    $('#next-forgot').textContent = hints.forgot;
-    knowBtn?.classList.remove('grade-picked');
-    fuzzyBtn?.classList.toggle('grade-picked', expandTrigger === 'fuzzy');
-    forgotBtn?.classList.toggle('grade-picked', expandTrigger === 'forgot');
-  }
+  $('#next-know').textContent = hints.know;
+  $('#next-fuzzy').textContent = hints.fuzzy;
+  $('#next-forgot').textContent = hints.forgot;
 }
 
 function clearAudioTimers() {
@@ -1201,10 +1190,14 @@ function inspectCardById(cardId) {
   playStudyAudioSequence(target, { withExample: true });
 }
 
-function expandToDetail(triggerAction = 'fuzzy') {
-  if (!currentCard || stage === 'detail') return;
+function toggleHintDetail() {
+  if (!currentCard) return;
+  if (stage === 'detail') {
+    stage = 'recall';
+    renderCurrentCard();
+    return;
+  }
   const unlockedNow = pendingAudioUnlock;
-  expandTrigger = triggerAction;
   stage = 'detail';
   renderCurrentCard();
   if (unlockedNow) {
@@ -1214,19 +1207,6 @@ function expandToDetail(triggerAction = 'fuzzy') {
   } else if (state.autoPlayAudio) {
     playCardAudio(currentCard, 'uk');
   }
-}
-
-function handleActionTap(action) {
-  if (!currentCard) return;
-  if (stage === 'recall') {
-    if (action === 'know') {
-      gradeAndAdvance('know'); // 1 -> 直接过
-    } else {
-      expandToDetail(action); // 2 or 3 -> 展开至 Stage 2
-    }
-    return;
-  }
-  gradeAndAdvance(action); // Stage 2 -> 1/2/3 -> 过到下一词
 }
 
 function syncPrevWordButton() {
@@ -1278,7 +1258,6 @@ function gradeAndAdvance(rating) {
 }
 
 function advanceNextWord() {
-  expandTrigger = null;
   stage = 'recall';
   currentCard = null;
   refreshQueueAndCard(false);
@@ -1302,7 +1281,6 @@ function undoLastGrade() {
   lastGradedId = snap.prevLastGradedId ?? null;
   syncPrevWordButton();
   currentCard = findCardById(snap.cardId);
-  expandTrigger = null;
   stage = 'detail';
   refreshQueueAndCard(true);
   playStudyAudioSequence(currentCard, { withExample: false });
@@ -1834,8 +1812,8 @@ function renderRefView() {
     <div class="ref-card">
       <h4>2. 键盘快捷键与语音流程</h4>
       <div class="ref-kv-grid">
-        <div><kbd>1</kbd> / <kbd>2</kbd> <kbd>3</kbd><span>初始态 <kbd>1</kbd> 直接认识过；<kbd>2</kbd> / <kbd>3</kbd> 展开释义与例句</span></div>
-        <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>展开后按 1/2/3 最终评分并推进下一词 (免 Space)</span></div>
+        <div><kbd>Space</kbd><span>看提示 / 收起释义与词源详情（不触发评分）</span></div>
+        <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>认识 / 不确定 / 不认识 专用直接 Pass 并推进下一词</span></div>
         <div><kbd>R</kbd> / <kbd>E</kbd><span>英音 (Sonia) / 美音 (Jenny) 读单词</span></div>
         <div><kbd>S</kbd> / <kbd>G</kbd> / <kbd>T</kbd> / <kbd>Z</kbd><span>读例句 / 微上标 / 揭晓中文 / 返回上一词</span></div>
       </div>
@@ -1862,7 +1840,6 @@ function bindEvents() {
     saveState(state);
     syncImportPreset(activeBook);
     activeRun = '1';
-    expandTrigger = null;
     sessionOverrideQueue = null;
     stage = 'recall';
     currentCard = null;
@@ -1877,7 +1854,6 @@ function bindEvents() {
 
   $('#run-select').addEventListener('change', (e) => {
     activeRun = e.target.value;
-    expandTrigger = null;
     sessionOverrideQueue = null;
     stage = 'recall';
     currentCard = null;
@@ -2034,9 +2010,13 @@ function bindEvents() {
   $('#btn-speak-uk').addEventListener('click', () => playCardAudio(currentCard, 'uk'));
   $('#btn-speak-us').addEventListener('click', () => playCardAudio(currentCard, 'us'));
 
-  $('#stage2-actions [data-action="know"]').addEventListener('click', () => handleActionTap('know'));
-  $('#stage2-actions [data-action="fuzzy"]').addEventListener('click', () => handleActionTap('fuzzy'));
-  $('#stage2-actions [data-action="forgot"]').addEventListener('click', () => handleActionTap('forgot'));
+  $('#btn-toggle-hint')?.addEventListener('click', (e) => {
+    e.currentTarget.blur();
+    toggleHintDetail();
+  });
+  $('#stage2-actions [data-action="know"]').addEventListener('click', () => gradeAndAdvance('know'));
+  $('#stage2-actions [data-action="fuzzy"]').addEventListener('click', () => gradeAndAdvance('fuzzy'));
+  $('#stage2-actions [data-action="forgot"]').addEventListener('click', () => gradeAndAdvance('forgot'));
 
   $('#btn-undo').addEventListener('click', undoLastGrade);
   $('#btn-study-again').addEventListener('click', () => {
@@ -2203,12 +2183,15 @@ function bindEvents() {
     if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;
     if (e.key === 'Enter' && (tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY')) return;
 
-    if (e.key === '1') {
-      handleActionTap('know');
+    if (e.code === 'Space') {
+      e.preventDefault();
+      toggleHintDetail();
+    } else if (e.key === '1') {
+      gradeAndAdvance('know');
     } else if (e.key === '2') {
-      handleActionTap('fuzzy');
+      gradeAndAdvance('fuzzy');
     } else if (e.key === '3') {
-      handleActionTap('forgot');
+      gradeAndAdvance('forgot');
     } else if (e.key === 'r' || e.key === 'R') {
       playCardAudio(currentCard, 'uk');
     } else if (e.key === 'e' || e.key === 'E') {

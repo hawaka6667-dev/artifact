@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.23.0 · Word Recall</title>
+  <title>VocabTest [HACK] v0.24.0 · Word Recall</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -15,7 +15,7 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.23.0</span>
+          <span id="app-version-badge" class="proto-tag">v0.24.0</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -186,20 +186,23 @@
             <button id="btn-study-again" class="primary-btn">提前复习当前分类</button>
           </div>
 
-          <!-- Unified No-Space Flow: Stage 1 (1=Pass | 2,3=Expand) -> Stage 2 (1,2,3=Grade & Pass) -->
+          <!-- Decoupled Flow: Space = Toggle Hint | 1 / 2 / 3 = Grade & Pass -->
           <footer class="action-dock" id="action-dock">
+            <button id="btn-toggle-hint" type="button" class="hint-toggle-bar">
+              <span id="btn-toggle-hint-text">💡 看提示 · 展开释义与词源</span> <kbd>Space</kbd>
+            </button>
             <div id="stage2-actions" class="stage2-grade-grid">
               <button class="grade-btn grade-know" data-action="know" type="button">
                 <span class="g-label" id="know-btn-label">认识 <kbd>1</kbd></span>
-                <span class="g-next" id="next-know">1天后 · 直接过</span>
+                <span class="g-next" id="next-know">1天后</span>
               </button>
               <button class="grade-btn grade-fuzzy" data-action="fuzzy" type="button">
-                <span class="g-label" id="fuzzy-btn-label">模糊 <kbd>2</kbd></span>
-                <span class="g-next" id="next-fuzzy">展开核对</span>
+                <span class="g-label" id="fuzzy-btn-label">不确定 <kbd>2</kbd></span>
+                <span class="g-next" id="next-fuzzy">隔3词再见 · 需巩固2次</span>
               </button>
               <button class="grade-btn grade-forgot" data-action="forgot" type="button">
                 <span class="g-label" id="forgot-btn-label">不认识 <kbd>3</kbd></span>
-                <span class="g-next" id="next-forgot">展开精学</span>
+                <span class="g-next" id="next-forgot">隔1词重背 · 需巩固2次</span>
               </button>
             </div>
           </footer>

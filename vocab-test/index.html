@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.19.0 · Word Recall</title>
+  <title>VocabTest [HACK] v0.23.0 · Word Recall</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -15,7 +15,7 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.19.0</span>
+          <span id="app-version-badge" class="proto-tag">v0.23.0</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -64,17 +64,30 @@
               </div>
 
               <div class="pop-divider"></div>
-              <div class="pop-section-title" id="lbl-settings-trans">译文与微注音 · Trans &amp; EN→EN</div>
-              <div class="pop-sub-label" id="lbl-settings-zh-trans">整句中文译文</div>
-              <div class="pill-group-3" id="zh-trans-pills">
-                <button type="button" class="zh-lvl-btn" data-trans="hide">纯英 Hide</button>
+              <div class="pop-section-title" id="lbl-settings-trans">译文与微上标 · Smart Dim &amp; Veil</div>
+              <div class="pop-sub-label" id="lbl-settings-zh-trans">中文译文策略 (预设 + 线性滑块)</div>
+              <div class="pill-group-4" id="zh-trans-pills">
+                <button type="button" class="zh-lvl-btn" data-trans="hide">纯英</button>
+                <button type="button" class="zh-lvl-btn" data-trans="dim">淡化 Dim</button>
                 <button type="button" class="zh-lvl-btn active" data-trans="veil">遮罩 Veil</button>
-                <button type="button" class="zh-lvl-btn" data-trans="show">对照 Show</button>
+                <button type="button" class="zh-lvl-btn" data-trans="show">清晰</button>
               </div>
-              <label class="pop-row"><input type="checkbox" id="toggle-zh-peek" checked /> <span id="lbl-zh-peek">点击遮罩条单独揭晓</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-zh-hover" /> <span id="lbl-zh-hover-peek">悬停临时窥视遮罩 (桌面)</span></label>
+              <div class="pop-linear-sliders" id="zh-linear-sliders">
+                <div class="pop-font-row">
+                  <span class="slider-lbl" id="lbl-dim-slider">Dim 淡化</span>
+                  <input type="range" id="zh-dim-range" min="0" max="100" step="2" value="70" aria-label="Dim 淡化强度" />
+                  <span id="zh-dim-val" class="pop-font-val">70%</span>
+                </div>
+                <div class="pop-font-row">
+                  <span class="slider-lbl" id="lbl-veil-slider">Veil 遮罩</span>
+                  <input type="range" id="zh-veil-range" min="0" max="100" step="2" value="100" aria-label="Veil 遮罩强度" />
+                  <span id="zh-veil-val" class="pop-font-val">100%</span>
+                </div>
+              </div>
+              <label class="pop-row"><input type="checkbox" id="toggle-zh-peek" checked /> <span id="lbl-zh-peek">点击译文/遮罩单独揭晓</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-zh-hover" /> <span id="lbl-zh-hover-peek">悬停临时窥视 (桌面)</span></label>
 
-              <div class="pop-sub-label" id="lbl-settings-ruby-mode" style="margin-top:4px">行内微注音 (&lt;ruby&gt;)</div>
+              <div class="pop-sub-label" id="lbl-settings-ruby-mode" style="margin-top:4px">行内微上标 (&lt;ruby&gt;)</div>
               <div class="pill-group-3" id="ruby-mode-pills">
                 <button type="button" class="zh-lvl-btn" data-ruby="off">关闭 Off</button>
                 <button type="button" class="zh-lvl-btn active" data-ruby="en">EN→EN</button>
@@ -173,24 +186,20 @@
             <button id="btn-study-again" class="primary-btn">提前复习当前分类</button>
           </div>
 
-          <!-- Stage 1: 1 Confirm Button -> Stage 2: Strictly 3 Grade Buttons -->
+          <!-- Unified No-Space Flow: Stage 1 (1=Pass | 2,3=Expand) -> Stage 2 (1,2,3=Grade & Pass) -->
           <footer class="action-dock" id="action-dock">
-            <div id="stage1-actions" class="stage1-confirm">
-              <button id="btn-reveal-answer" type="button" class="reveal-big-btn"><span id="reveal-btn-text">确认回忆 · 查看释义</span> <kbd>Space</kbd></button>
-            </div>
-
-            <div id="stage2-actions" class="stage2-grade-grid hidden">
+            <div id="stage2-actions" class="stage2-grade-grid">
               <button class="grade-btn grade-know" data-action="know" type="button">
                 <span class="g-label" id="know-btn-label">认识 <kbd>1</kbd></span>
-                <span class="g-next" id="next-know">1天后</span>
+                <span class="g-next" id="next-know">1天后 · 直接过</span>
               </button>
               <button class="grade-btn grade-fuzzy" data-action="fuzzy" type="button">
                 <span class="g-label" id="fuzzy-btn-label">模糊 <kbd>2</kbd></span>
-                <span class="g-next" id="next-fuzzy">本轮再记</span>
+                <span class="g-next" id="next-fuzzy">展开核对</span>
               </button>
               <button class="grade-btn grade-forgot" data-action="forgot" type="button">
                 <span class="g-label" id="forgot-btn-label">不认识 <kbd>3</kbd></span>
-                <span class="g-next" id="next-forgot">马上重记</span>
+                <span class="g-next" id="next-forgot">展开精学</span>
               </button>
             </div>
           </footer>

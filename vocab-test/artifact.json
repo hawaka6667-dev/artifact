@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.22.0",
-  "note": "Clean Ruby-only micro-glosses inside flashcards: removed syntactic backbone clutter in short cues while keeping non-spoiler EN->EN / ZH word-top superscripts unified cleanly with 3-state ZH Trans (Hide / Veil / Show)."
+  "version": "0.23.0",
+  "note": "Smart Linear Dim (0-100%) & Veil (0-100%) controls + No-Space 1->Pass / 2·3->Expand->1·2·3->Pass workflow alongside clean EN->EN / ZH word-top Ruby superscripts (434 cards)."
 }

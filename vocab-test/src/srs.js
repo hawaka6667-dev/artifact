@@ -43,6 +43,8 @@ export function createDefaultState() {
     readingRubyColor: '#10b981',
     fontSize: 14.5,
     zhTransMode: 'veil',
+    zhDimLevel: 70,
+    zhVeilLevel: 100,
     zhPeekOnClick: true,
     zhHoverPeek: false,
     autoPlayAudio: true,
@@ -91,12 +93,17 @@ export function loadState(now = Date.now()) {
       : parsed?.readingRuby === false
       ? 'off'
       : 'en';
+    const defaultDim = migratedTrans === 'show' ? 0 : migratedTrans === 'dim' ? 68 : 75;
+    const defaultVeil = migratedTrans === 'veil' ? 100 : 0;
+    const clampPct = (v, fb) => (typeof v === 'number' && !Number.isNaN(v) ? Math.min(100, Math.max(0, Math.round(v))) : fb);
     return {
       ...createDefaultState(),
       ...parsed,
       uiLang: parsed?.uiLang === 'en' ? 'en' : 'zh',
       fontSize: typeof parsed?.fontSize === 'number' && parsed.fontSize >= 12 && parsed.fontSize <= 19 ? parsed.fontSize : 14.5,
-      zhTransMode: migratedTrans,
+      zhTransMode: ['hide', 'dim', 'veil', 'show'].includes(parsed?.zhTransMode) ? parsed.zhTransMode : migratedTrans,
+      zhDimLevel: clampPct(parsed?.zhDimLevel, defaultDim),
+      zhVeilLevel: clampPct(parsed?.zhVeilLevel, defaultVeil),
       zhPeekOnClick: parsed?.zhPeekOnClick !== undefined ? Boolean(parsed.zhPeekOnClick) : true,
       zhHoverPeek: parsed?.zhHoverPeek !== undefined ? Boolean(parsed.zhHoverPeek) : false,
       autoPlayExample: parsed?.autoPlayExample !== undefined ? Boolean(parsed.autoPlayExample) : true,

@@ -87,6 +87,7 @@ let sessionOverrideQueue = null;
 let lastGradedId = null;
 let cardZhPeek = false;
 let cardZhPeekCardId = null;
+let expandTrigger = null; // 'fuzzy' | 'forgot' when Stage 1 expanded into Stage 2
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -444,7 +445,6 @@ function applyUiLang(lang) {
   setText('#btn-undo', tr(norm, 'prevWord'));
   setText('#btn-dir-s2b', tr(norm, 'starToBayer'));
   setText('#btn-dir-b2s', tr(norm, 'bayerToStar'));
-  setText('#reveal-btn-text', tr(norm, 'revealBtn'));
   setText('#empty-queue-title', tr(norm, 'emptyTitle'));
   setText('#empty-queue-sub', tr(norm, 'emptySub'));
   setText('#btn-study-again', tr(norm, 'emptyBtn'));
@@ -454,6 +454,8 @@ function applyUiLang(lang) {
   setText('#btn-font-reset', tr(norm, 'settingsFontReset'));
   setText('#lbl-settings-trans', tr(norm, 'settingsTransTitle'));
   setText('#lbl-settings-zh-trans', tr(norm, 'settingsZhLabel'));
+  setText('#lbl-dim-slider', tr(norm, 'settingsDimLabel'));
+  setText('#lbl-veil-slider', tr(norm, 'settingsVeilLabel'));
   setText('#lbl-settings-ruby-mode', tr(norm, 'settingsRubyLabel'));
   setText('#lbl-zh-peek', tr(norm, 'settingsBlurPeek'));
   setText('#lbl-zh-hover-peek', tr(norm, 'settingsHoverPeek'));
@@ -928,19 +930,30 @@ function renderCurrentCard() {
     renderStage2Full(card);
   }
 
-  $('#stage1-actions').classList.toggle('hidden', stage !== 'recall');
-  $('#stage2-actions').classList.toggle('hidden', stage !== 'detail');
+  const hints = previewButtonHints(prog, intradayEntry, lang);
+  const isFreshFirst = prog.status === 'new' && !intradayEntry;
+  const knowBtn = $('#stage2-actions [data-action="know"]');
+  const fuzzyBtn = $('#stage2-actions [data-action="fuzzy"]');
+  const forgotBtn = $('#stage2-actions [data-action="forgot"]');
 
-  if (stage === 'detail') {
-    const lang = uiLang();
-    const hints = previewButtonHints(prog, intradayEntry, lang);
-    const isFreshFirst = prog.status === 'new' && !intradayEntry;
-    $('#know-btn-label').innerHTML = `${tr(lang, 'gradeKnow')} <kbd>1</kbd>`;
-    $('#fuzzy-btn-label').innerHTML = `${isFreshFirst ? tr(lang, 'gradeUnsure') : tr(lang, 'gradeFuzzy')} <kbd>2</kbd>`;
-    $('#forgot-btn-label').innerHTML = `${isFreshFirst ? tr(lang, 'gradeUnknown') : tr(lang, 'gradeForgot')} <kbd>3</kbd>`;
+  $('#know-btn-label').innerHTML = `${tr(lang, 'gradeKnow')} <kbd>1</kbd>`;
+  $('#fuzzy-btn-label').innerHTML = `${isFreshFirst ? tr(lang, 'gradeUnsure') : tr(lang, 'gradeFuzzy')} <kbd>2</kbd>`;
+  $('#forgot-btn-label').innerHTML = `${isFreshFirst ? tr(lang, 'gradeUnknown') : tr(lang, 'gradeForgot')} <kbd>3</kbd>`;
+
+  if (stage === 'recall') {
+    $('#next-know').textContent = tr(lang, 's1BtnKnowSub', { next: hints.know.split(' · ')[0] });
+    $('#next-fuzzy').textContent = tr(lang, 's1BtnFuzzySub', { next: hints.fuzzy.split(' · ')[0] });
+    $('#next-forgot').textContent = tr(lang, 's1BtnForgotSub', { next: hints.forgot.split(' · ')[0] });
+    knowBtn?.classList.remove('grade-picked');
+    fuzzyBtn?.classList.remove('grade-picked');
+    forgotBtn?.classList.remove('grade-picked');
+  } else {
     $('#next-know').textContent = hints.know;
     $('#next-fuzzy').textContent = hints.fuzzy;
     $('#next-forgot').textContent = hints.forgot;
+    knowBtn?.classList.remove('grade-picked');
+    fuzzyBtn?.classList.toggle('grade-picked', expandTrigger === 'fuzzy');
+    forgotBtn?.classList.toggle('grade-picked', expandTrigger === 'forgot');
   }
 }
 
@@ -1000,21 +1013,41 @@ function toggleCardZhPeek() {
 }
 
 function applyTransAndRubyState() {
-  const transMode = ['hide', 'veil', 'show'].includes(state.zhTransMode) ? state.zhTransMode : 'veil';
+  const transMode = ['hide', 'dim', 'veil', 'show'].includes(state.zhTransMode) ? state.zhTransMode : 'veil';
+  const dimPct = Math.min(100, Math.max(0, Math.round(Number(state.zhDimLevel ?? 70))));
+  const veilPct = Math.min(100, Math.max(0, Math.round(Number(state.zhVeilLevel ?? 100))));
   const rubyMode = ['en', 'zh', 'off'].includes(state.rubyMode) ? state.rubyMode : 'en';
   const density = ['light', 'normal', 'dense'].includes(state.readingDensity) ? state.readingDensity : 'normal';
   const color = state.readingRubyColor || '#10b981';
   const peek = state.zhPeekOnClick !== false;
   const hover = Boolean(state.zhHoverPeek);
 
-  document.documentElement.dataset.zhTrans = transMode;
-  document.documentElement.dataset.zhPeek = peek ? '1' : '0';
-  document.documentElement.dataset.zhHover = hover ? '1' : '0';
-  document.documentElement.style.setProperty('--ruby-color', color);
+  const dimRatio = dimPct / 100;
+  const veilRatio = veilPct / 100;
+  const textAlpha = transMode === 'show' ? 1 : Math.max(0, (1 - dimRatio) * (1 - veilRatio));
+  const hasVeil = transMode !== 'show' && transMode !== 'hide' && veilRatio > 0.02;
+
+  const root = document.documentElement;
+  root.dataset.zhTrans = transMode;
+  root.dataset.hasVeil = hasVeil ? '1' : '0';
+  root.dataset.zhPeek = peek ? '1' : '0';
+  root.dataset.zhHover = hover ? '1' : '0';
+  root.style.setProperty('--ruby-color', color);
+  root.style.setProperty('--zh-text-alpha', textAlpha.toFixed(3));
+  root.style.setProperty('--zh-veil-bg', hasVeil ? `rgba(148, 163, 184, ${(0.16 * veilRatio).toFixed(3)})` : 'transparent');
+  root.style.setProperty('--zh-veil-border', hasVeil ? `rgba(148, 163, 184, ${(0.22 * veilRatio).toFixed(3)})` : 'transparent');
+  root.style.setProperty('--zh-veil-pad', hasVeil ? '1px 7px' : '0px');
+  root.style.setProperty('--zh-mark-line', `rgba(56, 189, 248, ${(0.65 * textAlpha).toFixed(3)})`);
 
   $$('#zh-trans-pills .zh-lvl-btn').forEach((btn) =>
     btn.classList.toggle('active', btn.dataset.trans === transMode)
   );
+  if ($('#zh-dim-range')) $('#zh-dim-range').value = String(dimPct);
+  if ($('#zh-dim-val')) $('#zh-dim-val').textContent = `${dimPct}%`;
+  if ($('#zh-veil-range')) $('#zh-veil-range').value = String(veilPct);
+  if ($('#zh-veil-val')) $('#zh-veil-val').textContent = `${veilPct}%`;
+  $('#zh-linear-sliders')?.classList.toggle('is-hidden', transMode === 'hide');
+
   $$('#ruby-mode-pills .zh-lvl-btn').forEach((btn) =>
     btn.classList.toggle('active', btn.dataset.ruby === rubyMode)
   );
@@ -1168,9 +1201,10 @@ function inspectCardById(cardId) {
   playStudyAudioSequence(target, { withExample: true });
 }
 
-function revealAnswer() {
+function expandToDetail(triggerAction = 'fuzzy') {
   if (!currentCard || stage === 'detail') return;
   const unlockedNow = pendingAudioUnlock;
+  expandTrigger = triggerAction;
   stage = 'detail';
   renderCurrentCard();
   if (unlockedNow) {
@@ -1180,6 +1214,19 @@ function revealAnswer() {
   } else if (state.autoPlayAudio) {
     playCardAudio(currentCard, 'uk');
   }
+}
+
+function handleActionTap(action) {
+  if (!currentCard) return;
+  if (stage === 'recall') {
+    if (action === 'know') {
+      gradeAndAdvance('know'); // 1 -> 直接过
+    } else {
+      expandToDetail(action); // 2 or 3 -> 展开至 Stage 2
+    }
+    return;
+  }
+  gradeAndAdvance(action); // Stage 2 -> 1/2/3 -> 过到下一词
 }
 
 function syncPrevWordButton() {
@@ -1231,6 +1278,7 @@ function gradeAndAdvance(rating) {
 }
 
 function advanceNextWord() {
+  expandTrigger = null;
   stage = 'recall';
   currentCard = null;
   refreshQueueAndCard(false);
@@ -1254,6 +1302,7 @@ function undoLastGrade() {
   lastGradedId = snap.prevLastGradedId ?? null;
   syncPrevWordButton();
   currentCard = findCardById(snap.cardId);
+  expandTrigger = null;
   stage = 'detail';
   refreshQueueAndCard(true);
   playStudyAudioSequence(currentCard, { withExample: false });
@@ -1785,10 +1834,10 @@ function renderRefView() {
     <div class="ref-card">
       <h4>2. 键盘快捷键与语音流程</h4>
       <div class="ref-kv-grid">
-        <div><kbd>Space</kbd> / <kbd>Enter</kbd><span>确认回忆，进入释义与对照并自动播第 1 条例句</span></div>
-        <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>认识 / 模糊 / 忘记 评分推进</span></div>
+        <div><kbd>1</kbd> / <kbd>2</kbd> <kbd>3</kbd><span>初始态 <kbd>1</kbd> 直接认识过；<kbd>2</kbd> / <kbd>3</kbd> 展开释义与例句</span></div>
+        <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>展开后按 1/2/3 最终评分并推进下一词 (免 Space)</span></div>
         <div><kbd>R</kbd> / <kbd>E</kbd><span>英音 (Sonia) / 美音 (Jenny) 读单词</span></div>
-        <div><kbd>S</kbd> / <kbd>T</kbd> / <kbd>←</kbd> <kbd>Z</kbd><span>重播第 1 条例句 / 一键揭晓或收起中文 / 返回前一个单词</span></div>
+        <div><kbd>S</kbd> / <kbd>G</kbd> / <kbd>T</kbd> / <kbd>Z</kbd><span>读例句 / 微上标 / 揭晓中文 / 返回上一词</span></div>
       </div>
     </div>
 
@@ -1813,6 +1862,7 @@ function bindEvents() {
     saveState(state);
     syncImportPreset(activeBook);
     activeRun = '1';
+    expandTrigger = null;
     sessionOverrideQueue = null;
     stage = 'recall';
     currentCard = null;
@@ -1827,6 +1877,7 @@ function bindEvents() {
 
   $('#run-select').addEventListener('change', (e) => {
     activeRun = e.target.value;
+    expandTrigger = null;
     sessionOverrideQueue = null;
     stage = 'recall';
     currentCard = null;
@@ -1867,11 +1918,34 @@ function bindEvents() {
 
   $$('#zh-trans-pills .zh-lvl-btn').forEach((btn) =>
     btn.addEventListener('click', () => {
-      state.zhTransMode = btn.dataset.trans;
+      const m = btn.dataset.trans;
+      state.zhTransMode = m;
+      if (m === 'show') {
+        state.zhDimLevel = 0;
+        state.zhVeilLevel = 0;
+      } else if (m === 'dim') {
+        state.zhDimLevel = state.zhDimLevel > 0 && state.zhDimLevel < 100 ? state.zhDimLevel : 68;
+        state.zhVeilLevel = 0;
+      } else if (m === 'veil') {
+        state.zhDimLevel = state.zhDimLevel > 0 ? state.zhDimLevel : 70;
+        state.zhVeilLevel = state.zhVeilLevel >= 20 ? state.zhVeilLevel : 100;
+      }
       saveState(state);
       applyTransAndRubyState();
     })
   );
+  $('#zh-dim-range')?.addEventListener('input', (e) => {
+    state.zhDimLevel = Number(e.target.value);
+    state.zhTransMode = (state.zhVeilLevel || 0) > 4 ? 'veil' : state.zhDimLevel === 0 ? 'show' : 'dim';
+    saveState(state);
+    applyTransAndRubyState();
+  });
+  $('#zh-veil-range')?.addEventListener('input', (e) => {
+    state.zhVeilLevel = Number(e.target.value);
+    state.zhTransMode = state.zhVeilLevel > 4 ? 'veil' : (state.zhDimLevel || 0) > 0 ? 'dim' : 'show';
+    saveState(state);
+    applyTransAndRubyState();
+  });
   $('#toggle-zh-peek').addEventListener('change', (e) => {
     state.zhPeekOnClick = e.target.checked;
     saveState(state);
@@ -1960,10 +2034,9 @@ function bindEvents() {
   $('#btn-speak-uk').addEventListener('click', () => playCardAudio(currentCard, 'uk'));
   $('#btn-speak-us').addEventListener('click', () => playCardAudio(currentCard, 'us'));
 
-  $('#btn-reveal-answer').addEventListener('click', revealAnswer);
-  $('#stage2-actions [data-action="know"]').addEventListener('click', () => gradeAndAdvance('know'));
-  $('#stage2-actions [data-action="fuzzy"]').addEventListener('click', () => gradeAndAdvance('fuzzy'));
-  $('#stage2-actions [data-action="forgot"]').addEventListener('click', () => gradeAndAdvance('forgot'));
+  $('#stage2-actions [data-action="know"]').addEventListener('click', () => handleActionTap('know'));
+  $('#stage2-actions [data-action="fuzzy"]').addEventListener('click', () => handleActionTap('fuzzy'));
+  $('#stage2-actions [data-action="forgot"]').addEventListener('click', () => handleActionTap('forgot'));
 
   $('#btn-undo').addEventListener('click', undoLastGrade);
   $('#btn-study-again').addEventListener('click', () => {
@@ -2130,7 +2203,13 @@ function bindEvents() {
     if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;
     if (e.key === 'Enter' && (tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY')) return;
 
-    if (e.key === 'r' || e.key === 'R') {
+    if (e.key === '1') {
+      handleActionTap('know');
+    } else if (e.key === '2') {
+      handleActionTap('fuzzy');
+    } else if (e.key === '3') {
+      handleActionTap('forgot');
+    } else if (e.key === 'r' || e.key === 'R') {
       playCardAudio(currentCard, 'uk');
     } else if (e.key === 'e' || e.key === 'E') {
       playCardAudio(currentCard, 'us');
@@ -2140,16 +2219,8 @@ function bindEvents() {
       toggleInCardScaffold();
     } else if (e.key === 'z' || e.key === 'Z' || e.key === 'ArrowLeft') {
       undoLastGrade();
-    } else if (stage === 'recall') {
-      if (e.code === 'Space' || e.key === 'Enter') {
-        e.preventDefault();
-        revealAnswer();
-      }
-    } else if (stage === 'detail') {
-      if (e.key === '1') gradeAndAdvance('know');
-      else if (e.key === '2') gradeAndAdvance('fuzzy');
-      else if (e.key === '3') gradeAndAdvance('forgot');
-      else if (e.key === 't' || e.key === 'T') toggleCardZhPeek();
+    } else if (stage === 'detail' && (e.key === 't' || e.key === 'T')) {
+      toggleCardZhPeek();
     }
   });
 }

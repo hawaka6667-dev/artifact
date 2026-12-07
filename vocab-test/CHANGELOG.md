@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.23.0 (2026-12-07)
+- **Linear Dim/Veil Controls & No-Space `1→Pass / 2·3→Expand→1·2·3→Pass` Flow**:
+  - Replaced the `Space`-reveal barrier with direct 3-key triage on every card: press **`1` (`Know`)** to pass immediately without touching Stage 2; press **`2` (`Fuzzy`)** or **`3` (`Forgot`)** to expand details in-place, then confirm **`1` / `2` / `3`** to grade and advance.
+  - Restored & upgraded **`Dim` (`0–100%`)** and **`Veil` (`0–100%`)** to continuously tunable linear sliders alongside 4 quick presets (`纯英 / 淡化 Dim / 遮罩 Veil / 清晰`) and unified `<ruby>` micro-glossing (`Off / EN→EN / ZH`).
+
 ## v0.22.0 (2026-12-07)
 - **Clean Word-Top Ruby Superscripts Only (`背词轻量微上标`)**:
   - Removed syntactic backbone highlighting/dimming clutter from flashcard cues (`src/reading.js`, `styles.css`, `index.html`, `src/app.js`) so short flashcard sentences stay visually clean while preserving **non-spoiler `<ruby>` superscripts** (`EN→EN` plain-English default, `ZH 微注`, or `Off`).

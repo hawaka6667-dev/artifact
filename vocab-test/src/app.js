@@ -1,5 +1,6 @@
 import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
+import { REGIONS_DECK } from '../data/regions_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
@@ -42,6 +43,7 @@ function getBookCfg(bookId) {
 const BOOKS = {
   astro: { id: 'astro', name: '天文星辰', runs: I18N.zh.bookCats.astro },
   lunar: { id: 'lunar', name: '月球地形', runs: I18N.zh.bookCats.lunar },
+  regions: { id: 'regions', name: '国家与地区', runs: I18N.zh.bookCats.regions },
   claude: { id: 'claude', name: 'Claude 补充词', runs: I18N.zh.bookCats.claude },
 };
 
@@ -60,11 +62,13 @@ const EXTERNAL_DICTS = [
 
 const ASTRO_CARDS = INITIAL_DECK.map((c) => ({ ...c, book: 'astro' }));
 const LUNAR_CARDS = LUNAR_DECK.map((c) => ({ ...c, book: 'lunar' }));
+const REGIONS_CARDS = REGIONS_DECK.map((c) => ({ ...c, book: 'regions' }));
 const CLAUDE_CARDS = CLAUDE_DECK.map((c) => ({ ...c, book: 'claude' }));
 
 const BOOK_CARD_MAP = {
   astro: ASTRO_CARDS,
   lunar: LUNAR_CARDS,
+  regions: REGIONS_CARDS,
   claude: CLAUDE_CARDS,
 };
 
@@ -87,7 +91,7 @@ const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
 function allCardsAllBooks() {
-  return [...ASTRO_CARDS, ...LUNAR_CARDS, ...CLAUDE_CARDS, ...(state.customCards || [])];
+  return [...ASTRO_CARDS, ...LUNAR_CARDS, ...REGIONS_CARDS, ...CLAUDE_CARDS, ...(state.customCards || [])];
 }
 
 function activeBookCards() {
@@ -228,6 +232,17 @@ const DOMAIN_LUNAR_FEATURES = new Set([
   'Tycho', 'Copernicus', 'Kepler', 'Aristarchus', 'Plato', 'Clavius', 'Montes Apenninus',
 ]);
 
+const HIGH_FREQ_REGIONS = new Set([
+  'United Arab Emirates', 'Sri Lanka', 'Lithuania', 'Costa Rica', 'Puerto Rico', 'Balkans',
+  'Serbia', 'Tunisia', 'Oman', 'Bahamas', 'Papua New Guinea', 'Barbados', 'Angola', 'Mozambique',
+]);
+
+const DOMAIN_REGIONS = new Set([
+  'Armenia', 'Azerbaijan', 'Bahrain', 'Belize', 'Bosnia and Herzegovina', 'Cabo Verde', 'Chad',
+  'El Salvador', 'Gambia', 'Guyana', 'Kyrgyzstan', 'Moldova', 'Monaco', 'Paraguay',
+  'Seychelles', 'Sierra Leone', 'Suriname', 'Trinidad and Tobago', 'Uruguay',
+]);
+
 function getWordFrequencyProfile(card, lex = getLex(card)) {
   const star = Number(lex?.star || 0);
   const exams = Array.isArray(lex?.exams) ? lex.exams : [];
@@ -235,7 +250,13 @@ function getWordFrequencyProfile(card, lex = getLex(card)) {
   const mag = parseFloat(card?.mag);
   const isBrightStar = card?.kind === 'star' && !Number.isNaN(mag) && mag <= 1.5;
 
-  if (star >= 2 || hasGeneralExam || card?.kind === 'lunar-term' || CORE_HIGH_FREQ_ASTRO.has(card?.word)) {
+  if (
+    star >= 2 ||
+    hasGeneralExam ||
+    card?.kind === 'lunar-term' ||
+    CORE_HIGH_FREQ_ASTRO.has(card?.word) ||
+    HIGH_FREQ_REGIONS.has(card?.word)
+  ) {
     return { tier: 'high', badgeClass: 'freq-high', i18nKey: 'freqHigh', budget: 4 };
   }
   if (
@@ -243,6 +264,7 @@ function getWordFrequencyProfile(card, lex = getLex(card)) {
     card?.kind === 'constellation' ||
     isBrightStar ||
     DOMAIN_LUNAR_FEATURES.has(card?.word) ||
+    DOMAIN_REGIONS.has(card?.word) ||
     card?.kind === 'claude-verb'
   ) {
     return { tier: 'domain', badgeClass: 'freq-domain', i18nKey: 'freqDomain', budget: 3 };
@@ -350,7 +372,12 @@ function updateRunPills() {
   const cfg = getBookCfg(activeBook);
 
   const bookOpts = $('#book-select').options;
-  const allCounts = { astro: ASTRO_CARDS.length, lunar: LUNAR_CARDS.length, claude: CLAUDE_CARDS.length };
+  const allCounts = {
+    astro: ASTRO_CARDS.length,
+    lunar: LUNAR_CARDS.length,
+    regions: REGIONS_CARDS.length,
+    claude: CLAUDE_CARDS.length,
+  };
   for (const opt of bookOpts) {
     const cname = tr(uiLang(), 'bookNames')[opt.value] || opt.value;
     const cnt = allCounts[opt.value] || 0;
@@ -540,7 +567,7 @@ function renderStage2Full(card) {
       ? `${card.meaning} · gen. ${card.genitive} · ${card.abbr}`
       : card.kind === 'star'
       ? `${card.bayerShort} (${card.bayerFull}) · ${card.constellation} · mag ${card.mag}`
-      : card.kind === 'object' || String(card.kind || '').startsWith('lunar')
+      : card.kind === 'object' || card.kind === 'region' || String(card.kind || '').startsWith('lunar')
       ? `${card.catalogType || ''} · ${card.host || ''}`.replace(/^ · | · $/g, '')
       : '';
   const rows = buildUnifiedMeaningRows(card, lex);
@@ -713,6 +740,7 @@ function renderCurrentCard() {
   else if (card.kind === 'lunar-feature') tags.push(`<span class="badge">月海/盆地/山脉</span>`);
   else if (card.kind === 'lunar-crater') tags.push(`<span class="badge">月球环形山</span>`);
   else if (card.kind === 'claude-verb') tags.push(`<span class="badge">Claude 词汇</span>`);
+  else if (card.kind === 'region') tags.push(`<span class="badge">国家/地区</span>`);
   else tags.push(`<span class="badge">${escapeHtml(card.group || '天体')}</span>`);
 
   if (stage === 'detail') {
@@ -770,7 +798,7 @@ function renderCurrentCard() {
     } else if (stage === 'detail' && card.kind === 'constellation') {
       $('#card-subprompt').textContent = `gen. ${card.genitive} · ${card.abbr}`;
       $('#card-subprompt').classList.remove('hidden');
-    } else if (stage === 'detail' && String(card.kind || '').startsWith('lunar')) {
+    } else if (stage === 'detail' && (card.kind === 'region' || String(card.kind || '').startsWith('lunar'))) {
       $('#card-subprompt').textContent = `${card.catalogType || ''} · ${card.host || ''}`.replace(/^ · | · $/g, '');
       $('#card-subprompt').classList.toggle('hidden', !$('#card-subprompt').textContent);
     } else {
@@ -1156,7 +1184,7 @@ function renderDeckList() {
         ? `${card.zh} · gen. ${card.genitive} (${card.abbr})`
         : card.kind === 'star'
         ? `${card.zh} · ${card.bayerShort} · mag ${card.mag}`
-        : String(card.kind || '').startsWith('lunar')
+        : card.kind === 'region' || String(card.kind || '').startsWith('lunar')
         ? `${card.zh} · ${card.host || card.group} · 例句 ${getAllExamples(card).length} 条`
         : `${card.zh} · 例句 ${getAllExamples(card).length} 条`;
 
@@ -1641,7 +1669,7 @@ function renderRefView() {
     <div class="ref-card">
       <h4>3. 多学科语料与界面体系 (v${escapeHtml(APP_VERSION)})</h4>
       <ul class="ref-ul">
-        <li><strong>三词库 372 词 + 快速范畴导入</strong>：天文星辰 <code>257</code> + 月球地形 <code>80</code> + Claude 补充词 <code>35</code>；「导入」按学科接入 <code>NASA</code>、<code>PubChem</code>、<code>PubMed</code>、<code>StackExchange</code>、<code>OpenAlex</code>、<code>FreeDict</code> 与 <code>Wikipedia</code>。</li>
+        <li><strong>四词库 434 词 + 快速范畴导入</strong>：天文星辰 <code>257</code> + 月球地形 <code>80</code> + 国家与地区 <code>62</code>（覆盖墨墨云词库未选 75 词根）+ Claude 补充词 <code>35</code>；「导入」按学科接入 <code>NASA</code>、<code>PubChem</code>、<code>PubMed</code>、<code>StackExchange</code>、<code>OpenAlex</code>、<code>FreeDict</code> 与 <code>Wikipedia</code>。</li>
         <li><strong>高低频分级与线索预算 (v${escapeHtml(APP_VERSION)})</strong>：自动标定 <code>核心高频 (4条) / 学科常用 (3条) / 专业低频 (2条)</code> 并按科学/文化含金量排序过滤，避免少见词铺满平庸例句或机翻噪音，同时保留双视角高密度线索（其余例句默认折叠）。</li>
         <li><strong>人体工学防依赖与双语管理</strong>：<code>⚙ 设置</code> 支持「简体中文 / English」切换，并采用 <strong>EN-First 排序 + 零模糊哑光遮罩 / 纯英折叠 / 单键 <kbd>T</kbd> 窥视</strong>（消除暗色多行糊斑视疲劳）。</li>
       </ul>

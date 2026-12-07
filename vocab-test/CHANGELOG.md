@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.18.0 (2026-12-07)
+- Added **Countries & Regions (`国家与地区`, 62 canonical geopolitical & geographical cards covering 100% of the 75 unselected `DRAFT_WORD` tokens from the user's MaiMemo cloud notepad)** across 3 balanced categories (`非洲与中东` 23 / `欧亚与拉美` 19 / `加勒比与大洋洲` 20):
+  - Enriched 62/62 cards with IPA phonetics (`ukphone`/`usphone`), region & capital subprompts, Wikipedia + Youdao bilingual sentences, and offline Sonia UK / Jenny US Studio Neural MP3 audio (`data/regions_deck.{json,js}`, `data/audio_manifest.js`).
+  - Integrated explicit frequency profiling (`High` / `Domain` / `Niche`) and Stage 1/2 `4 / 3 / 2` context cue budgeting across the new 434-card library.
+
 ## v0.17.2 (2026-12-05)
 - **Stage 1 Context Inference Budget Sync (`4 / 3 / 2`)**: Synced Stage 1 blind-recall cue count directly to the Stage 2 frequency budget (`4` for Core High-Freq, `3` for Domain, `2` for Niche) plus an expandable extra-inference toggle so learners always have sufficient multi-angle context during word guessing.
 - Boosted structural selenographic markers (`concentric`, `scarp`, `multiring`) ahead of generic photo captions (`Nearer the horizon...`).

@@ -22998,5 +22998,4005 @@
         "zh": "阿特拉斯坑底东西两侧的两块显著暗斑及同心月溪揭示了古老局部火山爆发遗迹。"
       }
     ]
+  },
+  "Angola": {
+    "ukphone": "æŋˈɡəʊlə",
+    "usphone": "æŋˈɡoʊlə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "安哥拉（非洲西南部国家，全称安哥拉共和国）；安哥拉（美国印第安纳州城市及路易斯安那州地名）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Southern Africa; Luanda (Southern Africa)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Angolan",
+        "tran": "安哥拉的"
+      },
+      {
+        "pos": "n.",
+        "word": "Angolan",
+        "tran": "安哥拉人"
+      },
+      {
+        "pos": "n.",
+        "word": "Angora",
+        "tran": "安哥拉猫；安哥拉山羊；安哥拉呢；安哥拉"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Southern Africa · Capital: Luanda"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Angola, officially the Republic of Angola, is a country on the western coast of Southern Africa.",
+        "zh": "安哥拉，正式名称为安哥拉共和国，是南部非洲西海岸的一个国家。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Angola was a country rich in natural resources.",
+        "zh": "安哥拉是个天然资源丰富的国家。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Safou is an evergreen tree found in the humid tropical forests of Africa, as far south as Angola, and as far north as Nigeria.",
+        "zh": "萨福（Safou）是一种常绿树，在非洲潮湿的热带森林中发现，南至安哥拉，北至尼日利亚。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Within hours of arriving in Angola, television screens around the World were filled with images of her comforting victims injured in explosions caused by landmines.",
+        "zh": "在她抵达安哥拉后的几个小时内，世界各地的电视屏幕上都是她安慰在地雷爆炸中受伤的受害者的画面。"
+      },
+      {
+        "source": "FORBES: Going deep",
+        "en": "Similarly large fields are believed to be waiting off the coasts of Brazil and Angola.",
+        "zh": "据信，巴西和安哥拉海岸附近也有类似的大片油田等待着人们。"
+      }
+    ]
+  },
+  "Bahrain": {
+    "ukphone": "bɑːˈreɪn",
+    "usphone": "bɑːˈreɪn",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "巴林岛"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in West Asia; Manama (Middle East · Persian Gulf)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Bahraini",
+        "tran": "巴林岛的；与巴林岛有关的"
+      },
+      {
+        "pos": "n.",
+        "word": "Bahrein",
+        "tran": "巴林岛（巴林群岛中最大的岛屿）"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "wiktionary",
+        "text": "Borrowing from Arabic اَلْبَحْرَيْن ‎(al-baḥrayn, literally “the two seas”), from بَحْر ‎(baḥr, “sea”), from Proto-Semitic *baḥr- ‎(“sea”)."
+      },
+      {
+        "source": "Geo Atlas",
+        "text": "Middle East · Persian Gulf · Capital: Manama"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Bahrain, officially the Kingdom of Bahrain, is an island country east of the Arabian Peninsula in West Asia.",
+        "zh": "巴林，正式名称巴林王国，是西亚阿拉伯半岛东部的一个岛国。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Bahrain is situated between Qatar and the northeastern coast of Saudi Arabia, to which it is connected by the King Fahd Causeway.",
+        "zh": "巴林位于卡塔尔和沙特阿拉伯东北海岸之间，通过法赫德国王堤道与沙特阿拉伯东北海岸相连。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Bahrain spans some 760 square kilometres (290 sq mi) and is the third smallest country in Asia after the Maldives and Singapore.",
+        "zh": "巴林面积约 760 平方公里（290 平方英里），是亚洲第三小的国家，仅次于马尔代夫和新加坡。"
+      },
+      {
+        "source": "Youdao",
+        "en": "I transferred at Bahrain for a flight to Singapore.",
+        "zh": "我在巴林转乘飞往新加坡的班机。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Access to the resort is by speed-boat from the jetty at Dur, on the main island of Bahrain.",
+        "zh": "从巴林主岛的杜尔码头乘快艇可以进入度假村。"
+      }
+    ]
+  },
+  "Benin": {
+    "ukphone": "beˈniːn",
+    "usphone": "beˈnin",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "贝宁（非洲西部国家，旧称达荷美，全称贝宁共和国）；贝宁湾（几内亚湾的一部分，位于西非海岸）；贝宁王国（历史上位于今尼日利亚南部的西非王国）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in West Africa; Porto-Novo (West Africa)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Beninese",
+        "tran": "贝宁的"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "West Africa · Capital: Porto-Novo"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Benin, officially the Republic of Benin, formerly known as Dahomey, is a country in West Africa.",
+        "zh": "贝宁，正式名称为贝宁共和国，旧称达荷美，是西非的一个国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The majority of its population lives on the southern coastline of the Bight of Benin, part of the Gulf of Guinea in the northernmost tropical portion of the Atlantic Ocean.",
+        "zh": "其大部分人口居住在贝宁湾的南部海岸线，贝宁湾是大西洋最北端热带地区几内亚湾的一部分。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The other countries are Senegal, Cameroon, Benin, Togo and Chad.",
+        "zh": "还有塞内加尔、喀麦隆、贝宁、多哥和乍得。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The young men who had left to work in Togo or Benin returned home.",
+        "zh": "一些背井离乡去多哥或贝宁谋生的年轻人也回到了家乡。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Nineteen attacks were reported off the coast of Benin in 2011, after none in 2010.",
+        "zh": "2011年在贝宁海上，据报道发生了19次袭击事件，而2010年却未曾发生任何事件。"
+      }
+    ]
+  },
+  "Burkina Faso": {
+    "ukphone": "bɜːˌkiːnə ˈfæsəʊ",
+    "usphone": "bɜːˌkiːnə ˈfæsəʊ",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "",
+        "tran": "布基纳法索：非洲西部的一个内陆国家，首都为瓦加杜古，旧称上沃尔特。"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in West Africa; Ouagadougou (West Africa · Sahel)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "West Africa · Sahel · Capital: Ouagadougou"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Burkina Faso, formerly known as Upper Volta, is a landlocked country in West Africa.",
+        "zh": "布基纳法索，原名上沃尔特，是西非的一个内陆国家。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The influence is greater elsewhere, especially in sub-Saharan African countries including Sudan, Burkina Faso and Niger, where climate change has driven the average income more than 20% lower.",
+        "zh": "这种影响对其他地区更大，尤其是撒哈拉以南的非洲国家，包括苏丹、布基纳法索和尼日尔，气候变化使这些国家的平均收入下降了20%以上。"
+      },
+      {
+        "source": "Youdao",
+        "en": "There have been just two cases in Burkina Faso so far.",
+        "zh": "迄今为止，布基纳法索只有两例病例。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Data for week 11 for Burkina Faso, Niger and Nigeria only.",
+        "zh": "第11周只有布基纳法索、尼日尔和尼日利亚三国的有关数据。"
+      },
+      {
+        "source": "BBC: SPORT | Football | African | Algeria train in France",
+        "en": "Burkina Faso, Gabon and Benin are the other countries expected to feature in the competition.",
+        "zh": "布基纳法索、加蓬和贝宁是预计参加比赛的其他国家。"
+      }
+    ]
+  },
+  "Cabo Verde": {
+    "ukphone": "ˌkɑːboʊ ˈvɜːrdeɪ",
+    "usphone": "ˌkɑːboʊ ˈvɜːrdeɪ",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "",
+        "tran": "佛得角：位于非洲西部的一个群岛国家。"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Island country in West Africa; Praia (Atlantic Island Nation)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "wiktionary",
+        "text": "From Portuguese Cabo Verde, from cabo ‎(cape) + verde ‎(green)."
+      },
+      {
+        "source": "Geo Atlas",
+        "text": "Atlantic Island Nation · Capital: Praia"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Cape Verde, also referred to in English by its Portuguese name Cabo Verde, and known officially as the Republic of Cabo Verde, is an archipelagic country in the eastern Atlantic Ocean, off the coast of West Africa.",
+        "zh": "佛得角，英文也称为 Cabo Verde，正式名称为佛得角共和国，是东大西洋的一个群岛国家，靠近西非海岸。"
+      },
+      {
+        "source": "Geo Ref",
+        "en": "Cabo Verde is situated in Atlantic Island Nation, with its capital at Praia.",
+        "zh": "佛得角位于大西洋岛国，首都为普拉亚。"
+      }
+    ]
+  },
+  "Chad": {
+    "ukphone": "tʃæd",
+    "usphone": "tʃæd",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "乍得（非洲国名）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Central Africa; N'Djamena (Central Africa · Sahel)."
+      }
+    ],
+    "collins": [
+      {
+        "pos": "N",
+        "tran": "the small pieces of cardboard or paper removed during the punching of holes in computer printer paper, paper tape, etc 孔屑"
+      }
+    ],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Central Africa · Sahel · Capital: N'Djamena"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Chad, officially the Republic of Chad, is a landlocked country in Central Africa.",
+        "zh": "乍得，正式名称为乍得共和国，是中部非洲的一个内陆国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Chad has a population of 20 million, of which 1.6 million live in the capital and largest city of N'Djamena.",
+        "zh": "乍得有 2000 万人口，其中 160 万居住在首都和最大城市恩贾梅纳。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "With a total area of around 1,300,000 km2 (500,000 sq mi), Chad is the fifth-largest country in Africa and the twentieth largest nation by area.",
+        "zh": "乍得总面积约 1,300,000 平方公里（500,000 平方英里），是非洲第五大国家，也是面积第二十大国家。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Reports from Chad suggest that rebel forces are advancing on the capital.",
+        "zh": "来自乍得的报导指出叛军正在向首都挺进。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Cameroon and Chad have not reported any events.",
+        "zh": "喀麦隆和乍得尚未报告任何事件。"
+      }
+    ]
+  },
+  "Comoros": {
+    "ukphone": "ˈkɒmərəʊz",
+    "usphone": "ˈkɑːməroʊz",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "科摩罗（伊斯兰联邦共和国，首都莫洛尼 Moroni, 位于非洲）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "African island country in the Indian Ocean; Moroni (Indian Ocean Archipelago)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Comoran",
+        "tran": "科摩罗的"
+      },
+      {
+        "pos": "n.",
+        "word": "Como",
+        "tran": "科摩（意大利北部城市）"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Indian Ocean Archipelago · Capital: Moroni"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The Comoros, officially the Union of the Comoros, is an archipelagic country made up of three islands in Southeast Africa, located at the northern end of the Mozambique Channel in the Indian Ocean.",
+        "zh": "科摩罗，正式名称为科摩罗联盟，是一个由三个岛屿组成的群岛国家，位于非洲东南部，位于印度洋莫桑比克海峡北端。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Comoros proclaimed its independence from France on 6 July 1975.",
+        "zh": "1975年7月6日，科摩罗宣布脱离法国独立。"
+      },
+      {
+        "source": "Youdao",
+        "en": "When planes fall from the sky, as a Yemeni airliner did on its way to Comoros Islands in the India ocean June 30, 2009, the black box is the best bet for identifying what went wrong.",
+        "zh": "当飞机从空中坠落，比如2009年6月30日的一架也门客机在飞往印度洋的科摩罗群岛时那样，黑匣子是找出问题所在的最佳选择。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The girl was taken to a hospital in capital of the Comoros, Moroni.",
+        "zh": "随后女孩被送往科摩罗首都莫罗尼的一家医院。"
+      },
+      {
+        "source": "Youdao",
+        "en": "It is believed the girl lives in Marseille and was travelling with her mother to the Comoros.",
+        "zh": "据信女孩居住在马赛，此行是和母亲一起来科摩罗旅游。"
+      }
+    ]
+  },
+  "Djibouti": {
+    "ukphone": "dʒɪˈbuːti",
+    "usphone": "dʒɪˈbuːti",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "吉布提（东非一共和国）；吉布提市（该国首都、最大城市及主要港口城市）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in the Horn of Africa; Djibouti (Horn of Africa · Red Sea)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Horn of Africa · Red Sea · Capital: Djibouti"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Djibouti, officially the Republic of Djibouti, is a country in the Horn of Africa, bordered by Somalia to the south, Ethiopia to the southwest, Eritrea in the north, and the Red Sea and the Gulf of Aden to the east.",
+        "zh": "吉布提，正式名称为吉布提共和国，是非洲之角的一个国家，南部与索马里接壤，西南与埃塞俄比亚接壤，北部与厄立特里亚接壤，东部濒临红海和亚丁湾。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Djibouti is suffering from four consecutive years of failed rainfall.",
+        "zh": "吉布提正在经历连续四年的降雨不足。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The AU is to send 2, 000 more troops, mainly from Guinea and Djibouti.",
+        "zh": "非盟计划派遣约2000名士兵，这些士兵主要来自几内亚和吉布提。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Owing to the poor quality of farmland, most food in Djibouti is imported, at high cost.",
+        "zh": "由于当地的土地十分贫瘠，吉布提的大部分食物都是高价从外国进口而来。"
+      },
+      {
+        "source": "UN: Secretary-General",
+        "en": "The Secretary-General returned to New York via Djibouti and Dubai, arriving early on Thursday, 9 September.",
+        "zh": "秘书长于 9 月 9 日星期四早些时候经吉布提和迪拜返回纽约。"
+      }
+    ]
+  },
+  "Eritrea": {
+    "ukphone": "ˌerɪˈtreɪə",
+    "usphone": "ˌerɪˈtriːə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "厄立特里亚国（东非国家）；厄立特里亚省（原埃塞俄比亚北部省份）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in the Horn of Africa; Asmara (Horn of Africa · Red Sea)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "lang": "zh",
+        "source": "wiktionary",
+        "text": "来自拉丁语Erythraea."
+      },
+      {
+        "lang": "en",
+        "source": "wiktionary",
+        "text": "From Latin Erythraea."
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Eritrea, officially the State of Eritrea, is a country in the Horn of Africa region of East Africa.",
+        "zh": "厄立特里亚，正式名称为厄立特里亚国，是东非非洲之角地区的一个国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The northeastern and eastern parts of Eritrea have an extensive coastline along the Red Sea.",
+        "zh": "厄立特里亚东北部和东部地区拥有沿红海的广阔海岸线。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Eritrea volcano: Ash disrupts air travel in East Africa.",
+        "zh": "厄立特里亚火山：火山灰阻断东非空中交通。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Almost alone on the continent, Eritrea turns away foreign aid.",
+        "zh": "厄立特里亚几乎是是非洲唯一一个拒绝接受国外援助的国家。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Topping the list is Somalia. Ethiopia and Eritrea are not far behind.",
+        "zh": "排在榜首的是索马里，埃塞俄比亚和厄立特里亚紧随其后。"
+      }
+    ]
+  },
+  "Eswatini": {
+    "ukphone": "ˌɛswɑːˈtiːni",
+    "usphone": "ˌɛswɑːˈtiːni",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "斯威士兰（非洲南部的一个内陆国家，旧称 Swaziland）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Southern Africa; Mbabane (Southern Africa)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Southern Africa · Capital: Mbabane"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Eswatini, formally the Kingdom of Eswatini, also known by its former official names Swaziland and the Kingdom of Swaziland, is a landlocked country in Southern Africa.",
+        "zh": "斯威士兰，正式名称为斯威士兰王国，也以其前官方名称斯威士兰和斯威士兰王国而闻名，是南部非洲的一个内陆国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "At no more than 200 km (120 mi) north to south and 130 km (81 mi) east to west, Eswatini is the second smallest country in continental Africa.",
+        "zh": "斯威士兰南北距离不超过 200 公里（120 英里），东西距离不超过 130 公里（81 英里），是非洲大陆第二小的国家。"
+      }
+    ]
+  },
+  "Gabon": {
+    "ukphone": "ɡæˈbɒn",
+    "usphone": "ɡæˈboʊn",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "加蓬（非洲中西部国家）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Central Africa; Libreville (Central Africa · Equator)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Gabonese",
+        "tran": "加蓬人的；加蓬的"
+      },
+      {
+        "pos": "n.",
+        "word": "Gabonese",
+        "tran": "加蓬人"
+      },
+      {
+        "pos": "n.",
+        "word": "Gaboon",
+        "tran": "加蓬湾（位于加蓬共和国西部）；痰盂；加斑木"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Central Africa · Equator · Capital: Libreville"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Gabon, officially the Gabonese Republic, is a country on the Atlantic coast of Central Africa, lying on the equator.",
+        "zh": "加蓬，正式名称加蓬共和国，是中非大西洋沿岸的一个国家，位于赤道上。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The trip to Gabon reinforced his belief in himself and his mission.",
+        "zh": "加蓬的旅行加强了他对自己和自己的使命的信仰。"
+      },
+      {
+        "source": "Youdao",
+        "en": "If Gabon can do something like that, other countries can do it.",
+        "zh": "如果加蓬可以这样做，其他国家也可以。"
+      },
+      {
+        "source": "Youdao",
+        "en": "China has long offered firm support to Africa and tangible help to Gabon.",
+        "zh": "中国长期以来一直对非洲提供坚定的支持，对加蓬给予实实在在的帮助。"
+      },
+      {
+        "source": "BBC: SPORT | Football | African | Algeria train in France",
+        "en": "Burkina Faso, Gabon and Benin are the other countries expected to feature in the competition.",
+        "zh": "布基纳法索、加蓬和贝宁是预计参加比赛的其他国家。"
+      }
+    ]
+  },
+  "Gambia": {
+    "ukphone": "ˈɡæmbiə",
+    "usphone": "ˈɡæmbiə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "冈比亚"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in West Africa; Banjul (West Africa)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Gambian",
+        "tran": "冈比亚的"
+      },
+      {
+        "pos": "n.",
+        "word": "Gambian",
+        "tran": "冈比亚人"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "West Africa · Capital: Banjul"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The Gambia, officially the Republic of The Gambia, is a country in West Africa.",
+        "zh": "冈比亚，正式名称为冈比亚共和国，是西非的一个国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Geographically, the Gambia is the smallest country in continental Africa; it is bounded by Senegal on all sides except for the western part, which is bordered by the Atlantic Ocean.",
+        "zh": "从地理上看，冈比亚是非洲大陆最小的国家；除西部濒临大西洋外，四面与塞内加尔接壤。"
+      },
+      {
+        "source": "Youdao",
+        "en": "They had recrossed the River Gambia by ferry.",
+        "zh": "他们乘船又一次渡过了冈比亚河。"
+      },
+      {
+        "source": "Youdao",
+        "en": "She had to leave her native Gambia and her son.",
+        "zh": "她不得不离开她的祖国冈比亚和她的儿子。"
+      },
+      {
+        "source": "Youdao",
+        "en": "It was the belief that he could find his \"root\" in Africa that made Alex Haley decide to go to Gambia.",
+        "zh": "亚历克斯·哈利之所以决定去冈比亚，是因为他相信自己可以在非洲找到自己的“起源”。"
+      }
+    ]
+  },
+  "Guinea-Bissau": {
+    "ukphone": "ˌɡɪni bɪˈsaʊ",
+    "usphone": "ˌɡɪni bɪˈsaʊ",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "几内亚比绍（西非国家）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in West Africa; Bissau (West Africa)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "West Africa · Capital: Bissau"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Guinea-Bissau, officially the Republic of Guinea-Bissau, is a country in West Africa that covers 36,125 square kilometres (13,948 sq mi) with an estimated population of 2,080,000.",
+        "zh": "几内亚比绍，正式名称为几内亚比绍共和国，是西非的一个国家，面积 36,125 平方公里（13,948 平方英里），估计人口 2,080,000。"
+      },
+      {
+        "source": "Youdao",
+        "en": "And in Guinea-Bissau, networks are being used to link community radio stations.",
+        "zh": "而且，在几内亚-比绍，网络正被用来连接社区广播站。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Assessments are ongoing in Eritrea, Guinea, Guinea-Bissau, Kenya, Malawi, Mauritania, and Niger.",
+        "zh": "厄立特里亚、几内亚、几内亚比绍、肯尼亚、马拉维、毛里塔尼亚和尼日尔的评估正在进行。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The four low-lying coastal states (Guinea-Bissau, Belize, Guyana and Suriname) all have substantial forest cover ranging from 59 to 91 percent of the total land area.",
+        "zh": "四个低地沿海国(几内亚-比绍、伯利兹、圭亚那和苏里南)的森林覆盖率均相当高，从占国土总面积的59%到91%不等。"
+      },
+      {
+        "source": "UNESCO: Social and Human Sciences",
+        "en": "What are the principal lessons learnt from these studies carried out in Senegal, Guinea-Bissau and Gambia?",
+        "zh": "从塞内加尔、几内亚比绍和冈比亚进行的这些研究中汲取的主要经验教训是什么？"
+      }
+    ]
+  },
+  "Lesotho": {
+    "ukphone": "ləˈsuːtuː",
+    "usphone": "ləˈsuːtuː",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "莱索托（非洲国家）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Southern Africa; Maseru (Southern Africa · Enclave)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Southern Africa · Enclave · Capital: Maseru"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Lesotho, officially the Kingdom of Lesotho, is a landlocked country in Southern Africa.",
+        "zh": "莱索托，正式名称为莱索托王国，是南部非洲的一个内陆国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Lesotho is located in the Maloti Mountains, with the highest peak in southern Africa.",
+        "zh": "莱索托位于马洛蒂山脉，是南部非洲的最高峰。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The former military ruler of Lesotho has been placed under house arrest.",
+        "zh": "莱索托前军事统治者已被软禁了。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Lesotho: new national policies to improve mental health.",
+        "zh": "莱索托：新的国家政策改善精神健康。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The Kingdom of Lesotho is completely bounded by South Africa.",
+        "zh": "莱索托王国四周都与南非接壤。"
+      }
+    ]
+  },
+  "Mauritania": {
+    "ukphone": "ˌmɒrɪˈteɪniə",
+    "usphone": "ˌmɔːrɪˈteɪniə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "毛里塔尼亚（西非国家，首都努瓦克肖特）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in West Africa; Nouakchott (Northwest Africa · Sahara)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Mauretanian",
+        "tran": "毛里塔尼亚的"
+      },
+      {
+        "pos": "adj.",
+        "word": "Mauritanian",
+        "tran": "毛里塔尼亚的；毛里塔尼亚人的"
+      },
+      {
+        "pos": "adj.",
+        "word": "Mauritian",
+        "tran": "毛里求斯的；毛里求斯人的"
+      },
+      {
+        "pos": "n.",
+        "word": "Mauritius",
+        "tran": "毛里求斯"
+      },
+      {
+        "pos": "n.",
+        "word": "Mauretania",
+        "tran": "毛里塔尼亚（北非古国名，包括今之摩洛哥东北部和阿尔及利亚西部一带）"
+      },
+      {
+        "pos": "n.",
+        "word": "Mauritanian",
+        "tran": "毛里塔尼亚人"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "wiktionary",
+        "text": "From Latin Maurītānia, from Maurus ‎(“Moor”)."
+      },
+      {
+        "source": "Geo Atlas",
+        "text": "Northwest Africa · Sahara · Capital: Nouakchott"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Mauritania, officially the Islamic Republic of Mauritania, is a country in the Maghreb region of West Africa.",
+        "zh": "毛里塔尼亚，正式名称为毛里塔尼亚伊斯兰共和国，是西非马格里布地区的一个国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "By land area Mauritania is the 11th-largest country in Africa and the 28th-largest in the world; 90% of its territory is in the Sahara desert.",
+        "zh": "按陆地面积计算，毛里塔尼亚是非洲第 11 大国家，世界第 28 大国家；其90%的领土位于撒哈拉沙漠。"
+      },
+      {
+        "source": "Youdao",
+        "en": "He's already been to Tunisia, and is to go on to Morocco and Mauritania.",
+        "zh": "他已经去过了突尼斯，还将接着去摩洛哥和毛里塔尼亚。"
+      },
+      {
+        "source": "Youdao",
+        "en": "In Senegal it's 14 percent; in Mauritania, 3 percent.",
+        "zh": "在塞内加尔，这个数字是14%，毛里塔尼亚则是3%。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Assessments are ongoing in Eritrea, Guinea, Guinea-Bissau, Kenya, Malawi, Mauritania, and Niger.",
+        "zh": "厄立特里亚、几内亚、几内亚比绍、肯尼亚、马拉维、毛里塔尼亚和尼日尔的评估正在进行。"
+      }
+    ]
+  },
+  "Mozambique": {
+    "ukphone": "ˌməʊzæmˈbiːk",
+    "usphone": "ˌmoʊzæmˈbiːk",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "莫桑比克（非洲东南部国家，首都马普托）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Southeast Africa; Maputo (Southeastern Africa)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Mozambican",
+        "tran": "莫桑比克的；莫桑比克人的"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Southeastern Africa · Capital: Maputo"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The sovereign state is separated from the Comoros, Mayotte, and Madagascar through the Mozambique Channel to the east.",
+        "zh": "该主权国家东面经莫桑比克海峡与科摩罗、马约特岛和马达加斯加相隔。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Mozambique became independent in 1975.",
+        "zh": "莫桑比克于1975年获得独立。"
+      },
+      {
+        "source": "Youdao",
+        "en": "We need to tell stories about this family in Mozambique, that group in Ethiopia, and these people in Cambodia.",
+        "zh": "我们需要讲述莫桑比克这个家庭的故事，埃塞俄比亚这个群体的故事以及柬埔寨这些人的故事。"
+      },
+      {
+        "source": "BBC: April Jones trial: Mark Bridger 'did not think to ring 999'",
+        "en": "He said he had been to Belize, Afghanistan, Mozambique and Cuba, among other places.",
+        "zh": "他说他去过伯利兹、阿富汗、莫桑比克和古巴等地。"
+      },
+      {
+        "source": "BBC: SPORT | Football | African | Swazis riot after defeat",
+        "en": "Zimbabwe now join Mozambique in the semi-finals with two more quarter-final matches still to be played.",
+        "zh": "津巴布韦现在将与莫桑比克一起进入半决赛，四分之一决赛还有两场比赛还有待进行。"
+      }
+    ]
+  },
+  "Oman": {
+    "ukphone": "əʊˈmɑːn",
+    "usphone": "oʊˈmɑːn",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "阿曼（西南亚国家）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in West Asia; Muscat (Arabian Peninsula)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Omani",
+        "tran": "阿曼的"
+      },
+      {
+        "pos": "n.",
+        "word": "Omani",
+        "tran": "阿曼人"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Arabian Peninsula · Capital: Muscat"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Oman, officially the Sultanate of Oman, is a country in the southeastern Arabian Peninsula in West Asia.",
+        "zh": "阿曼，正式名称为阿曼苏丹国，是西亚阿拉伯半岛东南部的一个国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Its coastline extends along the Arabian Sea to the southeast and the Gulf of Oman to the northeast.",
+        "zh": "其海岸线东南沿阿拉伯海延伸，东北延伸至阿曼湾。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The exclaves of Madha and Musandam are surrounded by the United Arab Emirates on their land borders, while Musandam's coastal boundaries are formed by the Strait of Hormuz and the Gulf of Oman.",
+        "zh": "马德哈和穆桑丹飞地的陆地边界被阿拉伯联合酋长国包围，而穆桑丹的沿海边界由霍尔木兹海峡和阿曼湾形成。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Oman has an estimated population of 3 million.",
+        "zh": "阿曼大约有3百万人口。"
+      },
+      {
+        "source": "Youdao",
+        "en": "It has one of the largest forts in Oman, and a big, new souq.",
+        "zh": "尼兹瓦有阿曼最大的古堡和一个新的大露天市场。"
+      }
+    ]
+  },
+  "Sao Tome and Principe": {
+    "ukphone": "ˌsaʊ təˈmeɪ ən ˈprɪnsɪpi",
+    "usphone": "ˌsaʊ təˈmeɪ ən ˈprɪnsɪpɪ",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "",
+        "tran": "圣多美和普林西比：非洲中西部的一个岛国，位于几内亚湾，由圣多美岛和普林西比岛组成。"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Island country in Central Africa; São Tomé (Gulf of Guinea Islands)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Gulf of Guinea Islands · Capital: São Tomé"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "São Tomé and Príncipe, officially the Democratic Republic of Sao Tome and Principe, is an island country in the Gulf of Guinea, off the western equatorial coast of Central Africa.",
+        "zh": "圣多美和普林西比，正式名称为圣多美和普林西比民主共和国，是几内亚湾的一个岛国，靠近中非西赤道海岸。"
+      },
+      {
+        "source": "UNESCO: EDUCATION",
+        "en": "Biosphere Reserves were inscribed in Haiti, Kazakhstan, and Sao Tome and Principe for the first time this year.",
+        "zh": "海地、哈萨克斯坦、圣多美和普林西比今年首次被列入生物圈保护区。"
+      },
+      {
+        "source": "BBC: Brazil 'to write off' almost $900m of African debt",
+        "en": "The other countries to benefit are Ivory Coast, Gabon, Guinea, Guinea Bissau, Mauritania, Democratic Republic of Congo, Sao Tome and Principe, Senegal, and Sudan.",
+        "zh": "其他受益国家包括科特迪瓦、加蓬、几内亚、几内亚比绍、毛里塔尼亚、刚果民主共和国、圣多美和普林西比、塞内加尔和苏丹。"
+      },
+      {
+        "source": "UNESCO: Africa needs one million new teachers by 2015",
+        "en": "This is the situation in the great majority of African countries with the exception of Botswana, Burundi, Cape Verde, Madagascar, Mauritius, Sao Tome and Principe, Sierra Leone, Swaziland, and Togo.",
+        "zh": "这是大多数非洲国家的情况，但博茨瓦纳、布隆迪、佛得角、马达加斯加、毛里求斯、圣多美和普林西比、塞拉利昂、斯威士兰和多哥除外。"
+      }
+    ]
+  },
+  "Seychelles": {
+    "ukphone": "seɪˈʃelz",
+    "usphone": "ˈseɪʃelz",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "塞舌尔；非洲塞舌尔群岛"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Island country in the Indian Ocean; Victoria (Indian Ocean Archipelago)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Indian Ocean Archipelago · Capital: Victoria"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Seychelles, officially the Republic of Seychelles, is an archipelagic country consisting of 115 islands in the Indian Ocean.",
+        "zh": "塞舌尔，正式名称为塞舌尔共和国，是印度洋上由 115 个岛屿组成的群岛国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Seychelles is the smallest country in Africa as well as the least populated sovereign African country, with an estimated population of 100,600 in 2022.",
+        "zh": "塞舌尔是非洲最小的国家，也是人口最少的非洲主权国家，预计 2022 年人口为 100,600 人。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The islands are home to the national bird - the Seychelles black parrot.",
+        "zh": "这些岛屿是国鸟——塞舌尔黑鹦鹉的家园。"
+      },
+      {
+        "source": "Youdao",
+        "en": "A spokesman for the Seychelles coastguard said they didn't have any information about the couple.",
+        "zh": "塞舌尔海岸警卫队的发言人说，他们没有这对夫妇的任何消息。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The Seychelles islands are best known as a destination for a honeymoon, where honeymooners look for perfect white beaches and swaying palms.",
+        "zh": "塞舌尔群岛最出名的是作为蜜月旅行的目的地，度蜜月者在此找寻美丽的白色沙滩和摇曳的棕榈树。"
+      }
+    ]
+  },
+  "Sierra Leone": {
+    "ukphone": "siˌɛrə liˈoʊn",
+    "usphone": "siˌɛrə liˈoʊn",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "塞拉利昂（正式名称为塞拉利昂共和国）：西非大西洋沿岸国家，首都弗里敦，以其美丽的海滩和野生动物保护区而闻名。"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in West Africa; Freetown (West Africa)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "West Africa · Capital: Freetown"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Sierra Leone, officially the Republic of Sierra Leone, is a country on the west coast of West Africa.",
+        "zh": "塞拉利昂，正式名称为塞拉利昂共和国，是西非西海岸的一个国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Sierra Leone's land area is 73,252 km2 (28,283 sq mi).",
+        "zh": "塞拉利昂的土地面积为 73,252 平方公里（28,283 平方英里）。"
+      },
+      {
+        "source": "Youdao",
+        "en": "In Sierra Leone, English is used as the medium of instruction for all primary education.",
+        "zh": "在塞拉利昂，所有基础教育都用英语授课。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Amanda Pease is one of almost forty volunteers serving in rural schools in Sierra Leone.",
+        "zh": "阿曼达·皮斯是在塞拉利昂乡村学校服务的近40名志愿者之一。"
+      },
+      {
+        "source": "BBC: Sierra Leone FA refuse to recognise Swedish coach",
+        "en": "The Sierra Leone Football Association (SLFA) insists it has never recognised Swede Lars Olof Mattsson as coach.",
+        "zh": "塞拉利昂足协（SLFA）坚称从未承认瑞典人拉尔斯·奥洛夫·马特森担任教练。"
+      }
+    ]
+  },
+  "Togo": {
+    "ukphone": "ˈtəʊɡəʊ",
+    "usphone": "ˈtoʊɡoʊ",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "多哥（西非国家）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in West Africa; Lomé (West Africa)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Togolese",
+        "tran": "多哥的；多哥人的"
+      },
+      {
+        "pos": "n.",
+        "word": "Togoland",
+        "tran": "多哥兰（西非一地区，其西部已成为加纳）"
+      },
+      {
+        "pos": "n.",
+        "word": "Togolese",
+        "tran": "多哥人"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "West Africa · Capital: Lomé"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Togo, officially the Togolese Republic, is a country located in West Africa.",
+        "zh": "多哥，正式名称为多哥共和国，是一个位于西非的国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "It extends north from the Gulf of Guinea to the Burkina Faso–Togo border.",
+        "zh": "它从几内亚湾向北延伸至布基纳法索-多哥边境。"
+      },
+      {
+        "source": "Youdao",
+        "en": "How many have heard of [Togo player] Emmanuel Adebayor?",
+        "zh": "多少人听说过多哥球员阿德巴约？"
+      },
+      {
+        "source": "Youdao",
+        "en": "The other countries are Senegal, Cameroon, Benin, Togo and Chad.",
+        "zh": "还有塞内加尔、喀麦隆、贝宁、多哥和乍得。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The young men who had left to work in Togo or Benin returned home.",
+        "zh": "一些背井离乡去多哥或贝宁谋生的年轻人也回到了家乡。"
+      }
+    ]
+  },
+  "Tunisia": {
+    "ukphone": "tjuˈnɪziə",
+    "usphone": "tjʊˈnɪsɪr",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "突尼斯（北非国家，全称突尼斯共和国）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in North Africa; Tunis (North Africa · Maghreb)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Tunisian",
+        "tran": "突尼斯的；突尼斯人的"
+      },
+      {
+        "pos": "n.",
+        "word": "Tunis",
+        "tran": "突尼斯（突尼斯首都）"
+      },
+      {
+        "pos": "n.",
+        "word": "Tunisian",
+        "tran": "突尼斯人"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "wiktionary",
+        "text": "Tunis +‎ -ia"
+      },
+      {
+        "source": "Geo Atlas",
+        "text": "North Africa · Maghreb · Capital: Tunis"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Tunisia, officially the Republic of Tunisia, is a country in the Maghreb region of North Africa.",
+        "zh": "突尼斯，正式名称为突尼斯共和国，是北非马格里布地区的一个国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Tunisia also shares maritime borders with Italy through the islands of Sicily and Sardinia to the north and Malta to the east.",
+        "zh": "突尼斯还通过北部的西西里岛和撒丁岛以及东部的马耳他与意大利共享海上边界。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Mimi and her family went off to Tunisia to rejoin her father.",
+        "zh": "咪咪和她的家人前往突尼斯与父亲团聚。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Tunisia achieved independence from French colonial rule in 1956.",
+        "zh": "突尼斯于1956年从法国的殖民统治下获得独立。"
+      },
+      {
+        "source": "Youdao",
+        "en": "He's already been to Tunisia, and is to go on to Morocco and Mauritania.",
+        "zh": "他已经去过了突尼斯，还将接着去摩洛哥和毛里塔尼亚。"
+      }
+    ]
+  },
+  "United Arab Emirates": {
+    "ukphone": "juːˌnaɪtɪd ˌærəb ˈɛmɪrəts",
+    "usphone": "juːˌnaɪtɪd ˌærəb ˈɛmɪrəts",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "",
+        "tran": "阿拉伯联合酋长国：位于阿拉伯半岛东部，由七个酋长国组成的联邦国家，首都为阿布扎比。"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in West Asia; Abu Dhabi (Arabian Peninsula)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Arabian Peninsula · Capital: Abu Dhabi"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The United Arab Emirates (UAE), also known simply as the Emirates, is a country in West Asia, situated at the eastern end of the Arabian Peninsula.",
+        "zh": "阿拉伯联合酋长国（UAE），简称阿联酋，是西亚的一个国家，位于阿拉伯半岛东端。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Meerkats take it easy on a rock at Al Ain Wildlife Park and Resort in the United Arab Emirates.",
+        "zh": "海岛猫鼬在阿拉伯联合酋长国的艾因野生动物园和度假胜地的岩石上放松身心。"
+      },
+      {
+        "source": "Youdao",
+        "en": "In the United Arab Emirates, status is important, so the most senior or oldest should be greeted first with their titles.",
+        "zh": "在阿联酋，地位是很重要的，所以应该先向那些地位最高或最年长的人打招呼，同时需要称呼他们的头衔。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The United Arab Emirates plans to do the same in October.",
+        "zh": "阿拉伯联合酋长国也计划在10月采取相同的措施。"
+      },
+      {
+        "source": "BBC: Rene Burri in colour",
+        "en": "Das Island, United Arab Emirates, 1976: Das Island is in the Persian Gulf that produces oil and gas.",
+        "zh": "阿拉伯联合酋长国达斯岛，1976 年：达斯岛位于波斯湾，生产石油和天然气。"
+      }
+    ]
+  },
+  "Armenia": {
+    "ukphone": "ɑːˈmiːniə",
+    "usphone": "ɑːrˈmiːniə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "亚美尼亚（亚美尼亚共和国，南高加索内陆国家，首都埃里温，曾为苏联加盟共和国）；亚美尼亚（历史地区，以亚美尼亚高原为中心的古国及亚美尼亚民族发源地）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in West Asia; Yerevan (South Caucasus)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "South Caucasus · Capital: Yerevan"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Armenia, officially the Republic of Armenia, is a landlocked country in the Armenian highlands of West Asia.",
+        "zh": "亚美尼亚，正式名称为亚美尼亚共和国，是西亚亚美尼亚高地的一个内陆国家。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Lithuania and Armenia signed a treaty in Vilnius recognizing each other as independent sovereign states.",
+        "zh": "立陶宛和亚美尼亚在维尔纽斯签订了一份互相承认各自为独立主权国家的协定。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Armenia lacks a seacoast or a port.",
+        "zh": "亚美尼亚没有海岸和港口。"
+      },
+      {
+        "source": "WHITEHOUSE: President Obama Meets with Turkish Prime Minister Erdogan",
+        "en": "We have also discussed relations between Azerbaijan and Armenia, which is of great importance.",
+        "zh": "我们还讨论了阿塞拜疆和亚美尼亚的关系，这非常重要。"
+      },
+      {
+        "source": "ECONOMIST: Turkish foreign policy",
+        "en": "Mr Erdogan declared that friendship with Armenia was no longer possible unless it withdrew from Nagorno-Karabakh.",
+        "zh": "埃尔多安先生宣称，除非亚美尼亚从纳戈尔诺-卡拉巴赫撤军，否则与亚美尼亚的友谊将不再可能。"
+      }
+    ]
+  },
+  "Azerbaijan": {
+    "ukphone": "ˌæzəbaɪˈdʒɑːn",
+    "usphone": "ˌæzərbaɪˈdʒɑːn",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "阿塞拜疆（苏联共和国之一）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Eastern Europe and West Asia; Baku (South Caucasus · Caspian)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "n.",
+        "word": "Azerbaidzhan",
+        "tran": "阿塞拜疆语"
+      },
+      {
+        "pos": "n.",
+        "word": "Azerbaijani",
+        "tran": "阿塞拜疆人；阿塞拜疆语"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "South Caucasus · Caspian · Capital: Baku"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Azerbaijan, officially the Republic of Azerbaijan, is a landlocked country at the boundary of Western Asia and Eastern Europe.",
+        "zh": "阿塞拜疆，正式名称为阿塞拜疆共和国，是西亚和东欧边界的内陆国家。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Hotel \"Crescent\" will be like a \"gateway\" to those guests who arrive in the country by sea and symbolize the rapidly growing economy of Azerbaijan.",
+        "zh": "“新月”酒店将成为那些从海上抵达阿塞拜疆的客人的“门户”，象征着阿塞拜疆经济的快速增长。"
+      },
+      {
+        "source": "Youdao",
+        "en": "A new scheme, the Azerbaijan-Georgia-Romania Interconnector (AGRI), aims to use an existing trans-Caucasus pipeline and tankers across the Black Sea area.",
+        "zh": "阿塞拜疆-格鲁吉亚-罗马尼亚新的互联计划（AGRI）旨在利用现有的横贯高加索的管道和油罐车来穿过黑海地区。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Today is an official holiday in Azerbaijan.",
+        "zh": "今天是阿塞拜疆的官方假日。"
+      },
+      {
+        "source": "WHITEHOUSE: President Obama Meets with Turkish Prime Minister Erdogan",
+        "en": "We have also discussed relations between Azerbaijan and Armenia, which is of great importance.",
+        "zh": "我们还讨论了阿塞拜疆和亚美尼亚的关系，这非常重要。"
+      }
+    ]
+  },
+  "Belize": {
+    "ukphone": "bəˈliːz",
+    "usphone": "bəˈliːz",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "伯利兹城（拉丁美洲国家）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Central America; Belmopan (Central America · Caribbean)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Belizean",
+        "tran": "伯利兹的"
+      },
+      {
+        "pos": "n.",
+        "word": "Belizean",
+        "tran": "伯利兹人（中美洲国家）"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Central America · Caribbean · Capital: Belmopan"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Belize is a country on the north-eastern coast of Central America.",
+        "zh": "伯利兹是中美洲东北海岸的一个国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Part of the Caribbean region, Belize is a member of the Caribbean Community (CARICOM) and the Commonwealth Caribbean, the historical British West Indies.",
+        "zh": "伯利兹是加勒比地区的一部分，是加勒比共同体（CARICOM）和加勒比英联邦、历史上的英属西印度群岛的成员。"
+      },
+      {
+        "source": "Youdao",
+        "en": "I want to travel around Belize and Central America.",
+        "zh": "我想周游伯利兹和中美洲。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Next year he wants to go to university to study Chinese, but now he's living in Belize.",
+        "zh": "明年他想上大学学中文，但现在他住在伯利兹。"
+      },
+      {
+        "source": "Youdao",
+        "en": "In Belize, members of a local Rotary club help manage a prison.",
+        "zh": "在伯利兹城，当地扶轮社的成员帮助管理一家监狱。"
+      }
+    ]
+  },
+  "Bosnia and Herzegovina": {
+    "ukphone": "ˈbɒzniə ənd ˌhɜːtsəɡəˈviːnə",
+    "usphone": "ˈbɑːzniə ənd ˌhɜːrtsəɡəˈviːnə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "波斯尼亚和黑塞哥维那（国家名，简称波黑）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Southeastern Europe; Sarajevo (Southeastern Europe · Balkans)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Southeastern Europe · Balkans · Capital: Sarajevo"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Bosnia and Herzegovina, often referred to as Bosnia-Herzegovina or simply Bosnia, is a country in Southeastern Europe.",
+        "zh": "波斯尼亚和黑塞哥维那，通常被称为波斯尼亚-黑塞哥维那或简称波斯尼亚，是东南欧的一个国家。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The Convertible Mark (currency code BAM) is the currency of Bosnia and Herzegovina.",
+        "zh": "自由兑换马克(货币代码是BAM)是波黑的货币。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The World Bank's engagement with Bosnia and Herzegovina has reflected the country's changing needs.",
+        "zh": "世界银行在波斯尼亚和黑塞哥维纳的参与反映了该国不断变化的需求。"
+      },
+      {
+        "source": "BBC: Tony Pulis row behind me, says Stoke's Asmir Begovic",
+        "en": "He made his international debut with Bosnia and Herzegovina in 2009 and has won four caps.",
+        "zh": "2009年，他代表波斯尼亚和黑塞哥维那首次代表国家队出场，并已为国家队出场四次。"
+      },
+      {
+        "source": "FORBES: Up From The Rubble",
+        "en": "Today Alimanovic, 48, is a budding entrepreneur in Lukavac, a town in northeastern Bosnia and Herzegovina.",
+        "zh": "如今，48 岁的阿利马诺维奇是波斯尼亚和黑塞哥维那东北部城镇卢卡瓦茨的一位崭露头角的企业家。"
+      }
+    ]
+  },
+  "Costa Rica": {
+    "ukphone": "ˌkɒstə ˈriːkə",
+    "usphone": "ˌkɒstə ˈriːkə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "",
+        "tran": "哥斯达黎加：位于中美洲的一个国家，以其美丽的自然风光、丰富的野生动植物和可持续发展的旅游业而闻名。"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Central America; San José (Central America)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "lang": "zh",
+        "source": "wiktionary",
+        "text": "来自西班牙语rica(\"rich\"), costa(\"coast\")."
+      },
+      {
+        "lang": "en",
+        "source": "wiktionary",
+        "text": "From Spanish rica ‎(“rich”), costa ‎(“coast”)."
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Costa Rica, officially the Republic of Costa Rica, is a country in Central America.",
+        "zh": "哥斯达黎加，正式名称为哥斯达黎加共和国，是中美洲的一个国家。"
+      },
+      {
+        "source": "Youdao",
+        "en": "They include the United States, Austria, Costa Rica, South Africa and Germany.",
+        "zh": "这些国家包括美国、奥地利、哥斯达黎加、南非和德国。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Karen Holl of the University of California, Santa Cruz, ran a series of similar experiments on the forest birds of Costa Rica.",
+        "zh": "圣克鲁兹加州大学的卡伦·霍尔已对哥斯达黎加森林中鸟类进行了一系列相似的实验。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Costa Rica plans to go carbon neutral by 2021.",
+        "zh": "哥斯达黎加计划到2021年实现碳中和。"
+      },
+      {
+        "source": "NPR: Excerpt: 'The Healing Of America'",
+        "en": "That placed us just behind Dominica and Costa Rica, and just ahead of Slovenia and Cuba.",
+        "zh": "这使我们落后于多米尼克和哥斯达黎加，领先于斯洛文尼亚和古巴。"
+      }
+    ]
+  },
+  "El Salvador": {
+    "ukphone": "ɛl ˈsælvədɔː",
+    "usphone": "ɛl ˈsælvədɔːr",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "萨尔瓦多（中美洲）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Central America; San Salvador (Central America)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "lang": "zh",
+        "source": "wiktionary",
+        "text": "来自西班牙语salvador(\"The Saviour\")."
+      },
+      {
+        "lang": "en",
+        "source": "wiktionary",
+        "text": "From Spanish El Salvador ‎(“The Saviour”)."
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "El Salvador, officially the Republic of El Salvador, is a sovereign nation in Central America.",
+        "zh": "萨尔瓦多，正式名称为萨尔瓦多共和国，是中美洲的一个主权国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "As of 2024, El Salvador's population was estimated at approximately 6 million inhabitants.",
+        "zh": "截至 2024 年，萨尔瓦多的人口估计约为 600 万。"
+      },
+      {
+        "source": "Youdao",
+        "en": "El Salvador produces 100,000 tons of refined copper annually.",
+        "zh": "萨尔瓦多一年生产10万吨精炼铜。"
+      },
+      {
+        "source": "Youdao",
+        "en": "El Salvador first hit the world headlines at the beginning of the 1980s.",
+        "zh": "萨尔瓦多首度成为国际媒体的焦点是在20世纪80年代初。"
+      },
+      {
+        "source": "Youdao",
+        "en": "He laments that people in Villa El Salvador are suspicious of the police.",
+        "zh": "他感到遗憾的是埃尔萨尔瓦多城的人们不信任警察。"
+      }
+    ]
+  },
+  "Guyana": {
+    "ukphone": "ɡaɪˈænə",
+    "usphone": "ɡaɪˈænə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "圭亚那（南美洲东北部国家）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in South America; Georgetown (Northern South America)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Guyanan",
+        "tran": "圭亚那的"
+      },
+      {
+        "pos": "adj.",
+        "word": "Guyanese",
+        "tran": "圭亚那的；圭亚那人的"
+      },
+      {
+        "pos": "n.",
+        "word": "Guyanan",
+        "tran": "圭亚那人（圭亚那位于南美洲东北部）"
+      },
+      {
+        "pos": "n.",
+        "word": "Guyanese",
+        "tran": "圭亚那人"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Northern South America · Capital: Georgetown"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Guyana, officially the Co-operative Republic of Guyana, is a country in South America.",
+        "zh": "圭亚那，正式名称为圭亚那合作共和国，是南美洲的一个国家。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The new partnership will be established at first in Guyana, India, Malawi, Nigeria and Zambia.",
+        "zh": "新的伙伴关系将首先在圭亚那、印度、马拉维、尼日利亚和赞比亚建立。"
+      },
+      {
+        "source": "Youdao",
+        "en": "In the tiny South American nation of Guyana lives a problematic parasite called Wuchereria bancrofti.",
+        "zh": "南美小国圭亚那境内有一种名为班氏线虫的寄生虫。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Lymphatic filariasis isn't limited to Guyana.",
+        "zh": "淋巴丝虫病并不仅仅只限于圭亚那。"
+      },
+      {
+        "source": "BBC: Eoin Morgan leads England to Twenty20 warm-up victory",
+        "en": "The tournament begins in Guyana on Friday with Sri Lanka facing New Zealand before West Indies entertain Ireland.",
+        "zh": "比赛将于周五在圭亚那开始，斯里兰卡对阵新西兰，然后西印度群岛迎战爱尔兰。"
+      }
+    ]
+  },
+  "Kyrgyzstan": {
+    "ukphone": "ˌkɜːɡɪˈstɑːn",
+    "usphone": "ˌkɪrɡɪˈstæn",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "吉尔吉斯斯坦（中亚内陆国，首都比什凯克）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Central Asia; Bishkek (Central Asia · Tian Shan)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Central Asia · Tian Shan · Capital: Bishkek"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Kyrgyzstan, officially the Kyrgyz Republic, formerly known as Kirghizia, is a landlocked country located in Central Asia, lying in the Tian Shan and Pamir mountain ranges.",
+        "zh": "吉尔吉斯斯坦，正式名称为吉尔吉斯共和国，旧称吉尔吉斯斯坦，是位于中亚的一个内陆国家，位于天山和帕米尔山脉之间。"
+      },
+      {
+        "source": "Youdao",
+        "en": "A: China and Kyrgyzstan are friendly neighbors.",
+        "zh": "答：中国和吉尔吉斯斯坦是友好邻邦。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Take Kyrgyzstan, which hosted part of the summit.",
+        "zh": "以主办了部分峰会的吉尔吉斯斯坦为例。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Osh, Kyrgyzstan: a Kyrgyz man saying Friday noon prayers.",
+        "zh": "吉尔吉斯斯坦奥什：一名吉尔吉斯人在做周五中午祈祷。"
+      },
+      {
+        "source": "WSJ: U.S.: Russia Withheld Intel on Boston Bomb Suspect",
+        "en": "Mr. Tsarnaev was a legal resident of the U.S. and a citizen of Kyrgyzstan.",
+        "zh": "Tsarnaev 先生是美国合法居民和吉尔吉斯斯坦公民。"
+      }
+    ]
+  },
+  "Lithuania": {
+    "ukphone": "ˌlɪθjuˈeɪniə",
+    "usphone": "ˌlɪθuˈeɪniə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "立陶宛"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Northern Europe; Vilnius (Northern Europe · Baltic)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Lithuanian",
+        "tran": "立陶宛人的；立陶宛的；立陶宛语的"
+      },
+      {
+        "pos": "n.",
+        "word": "Lithuanian",
+        "tran": "立陶宛人；立陶宛语"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Northern Europe · Baltic · Capital: Vilnius"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Lithuania, officially the Republic of Lithuania, is a country in the Baltic region of Europe.",
+        "zh": "立陶宛，正式名称为立陶宛共和国，是欧洲波罗的海地区的一个国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Lithuania covers an area of 65,300 km2 (25,200 sq mi), and has a population of 2.9 million.",
+        "zh": "立陶宛面积 65,300 平方公里（25,200 平方英里），人口 290 万。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Lithuania hasn't had any direct communication with Moscow.",
+        "zh": "立陶宛与莫斯科还没有任何直接的交流。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Lithuania still commands considerable international sympathy for its cause.",
+        "zh": "立陶宛仍得到相当多对其事业的国际支持。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Lithuania and Armenia signed a treaty in Vilnius recognizing each other as independent sovereign states.",
+        "zh": "立陶宛和亚美尼亚在维尔纽斯签订了一份互相承认各自为独立主权国家的协定。"
+      }
+    ]
+  },
+  "Moldova": {
+    "ukphone": "mɒlˈdəʊvə",
+    "usphone": "mɑːlˈdoʊvəˌmɔːlˈdoʊvə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "摩尔多瓦（东欧内陆国家，全称摩尔多瓦共和国）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Eastern Europe; Chișinău (Eastern Europe)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Moldavian",
+        "tran": "摩尔达维亚人的；摩尔达维亚的"
+      },
+      {
+        "pos": "adj.",
+        "word": "Moldovan",
+        "tran": "摩尔多瓦的"
+      },
+      {
+        "pos": "n.",
+        "word": "Moldavia",
+        "tran": "摩尔达维亚人；摩尔达维亚（苏联加盟共和国）"
+      },
+      {
+        "pos": "n.",
+        "word": "Moldavian",
+        "tran": "摩尔达维亚人，摩尔达维亚语"
+      },
+      {
+        "pos": "n.",
+        "word": "Moldovan",
+        "tran": "摩尔多瓦人；摩尔多瓦语；摩尔多万（姓氏）"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Eastern Europe · Capital: Chișinău"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Moldova, officially the Republic of Moldova, is a landlocked country in Eastern Europe, with an area of 33,843 km2 (13,067 sq mi) and a population of 2.38 million.",
+        "zh": "摩尔多瓦，正式名称摩尔多瓦共和国，是东欧的一个内陆国家，面积 33,843 平方公里（13,067 平方英里），人口 238 万。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Moldova is bordered by Romania to the west and Ukraine to the north, east, and south.",
+        "zh": "摩尔多瓦西与罗马尼亚接壤，北、东、南与乌克兰接壤。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Moldova is a parliamentary democratic republic with its capital in Chișinău, the country's largest city and main cultural and commercial centre.",
+        "zh": "摩尔多瓦是议会民主共和国，首都基希讷乌，是该国最大的城市和主要文化和商业中心。"
+      },
+      {
+        "source": "Youdao",
+        "en": "They live with her sister in Moldova, where salaries are among the lowest in Europe.",
+        "zh": "他们和她的姐姐住在摩尔多瓦，那里的工资是欧洲最低的。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Such remittances made up more than a fifth of the GDP of some countries such as Jamaica, Jordan, Lebanon, Moldova, and Tajikistan in 2007.",
+        "zh": "这样的汇款在2007年超过了一些国家 GDP 的五分之一，例如牙买加、约旦、黎巴嫩、摩尔多瓦和塔吉克斯坦。"
+      }
+    ]
+  },
+  "Monaco": {
+    "ukphone": "ˈmɒnəkəʊ",
+    "usphone": "ˈmɑːnəkoʊ",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "摩纳哥（欧洲西南部国家）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Microstate in Western Europe; Monaco (Western Europe · Riviera)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Monacan",
+        "tran": "摩纳哥的"
+      },
+      {
+        "pos": "n.",
+        "word": "Monacan",
+        "tran": "摩纳哥人"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Western Europe · Riviera · Capital: Monaco"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Monaco, officially the Principality of Monaco, is a sovereign city-state and microstate in Western Europe.",
+        "zh": "摩纳哥，正式名称为摩纳哥公国，是西欧的一个主权城邦和微型国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "With a population of 38,423 living in an area of 2.08 km2 (0.80 sq mi), Monaco is the second smallest sovereign state in the world, after Vatican City, as well as the most densely populated.",
+        "zh": "摩纳哥拥有 38,423 名人口，居住面积 2.08 平方公里（0.80 平方英里），是世界上第二小的主权国家，仅次于梵蒂冈城，也是人口最稠密的国家。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The three-race series will be a curtain-raiser to the Monaco Grand Prix in May.",
+        "zh": "这三场系列赛将为五月的摩纳哥大奖赛拉开序幕。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Andorra, with an area of some 200 square miles, is considerably larger than Monaco.",
+        "zh": "安道尔的国土面积约200平方英里，比摩纳哥大得多。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Monaco became familiar to Americans when its ruler, Prince Rainier, married the American actress Grace Kelly.",
+        "zh": "摩纳哥的统治者雷尼尔王子与美国女演员格蕾丝·凯利结婚后，美国人开始对摩纳哥这个国家熟悉起来。"
+      }
+    ]
+  },
+  "Paraguay": {
+    "ukphone": "ˈpærəɡwaɪ",
+    "usphone": "ˈpærəɡwaɪ",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "巴拉圭（南美洲中南部内陆国家）；巴拉圭河"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in South America; Asunción (Central South America)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Central South America · Capital: Asunción"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Paraguay, officially the Republic of Paraguay, is a landlocked country located in the central region of South America.",
+        "zh": "巴拉圭，正式名称为巴拉圭共和国，是位于南美洲中部地区的一个内陆国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Paraguay has access to the Atlantic Ocean via the Paraná–Paraguay Waterway, a system of navigable channels shared by five countries.",
+        "zh": "巴拉圭通过巴拉那-巴拉圭水道进入大西洋，这是一个由五个国家共享的通航航道系统。"
+      },
+      {
+        "source": "Youdao",
+        "en": "They are located at the border of Argentina, Brazil and Paraguay.",
+        "zh": "瀑布位于阿根廷、巴西、巴拉圭三国的边境。"
+      },
+      {
+        "source": "BBC: Spain striker Raul",
+        "en": "Spain play next against Paraguay on Friday, while Slovenia meet South Africa the following day.",
+        "zh": "西班牙队将于周五迎战巴拉圭队，斯洛文尼亚队则将在第二天迎战南非队。"
+      },
+      {
+        "source": "BBC: Argentine farmers block exports",
+        "en": "Farmers started roadblocks on Tuesday to prevent lorries from taking grain into Uruguay, Paraguay and Brazil.",
+        "zh": "周二，农民们开始设置路障，阻止卡车将谷物运入乌拉圭、巴拉圭和巴西。"
+      }
+    ]
+  },
+  "San Marino": {
+    "ukphone": "ˌsæn məˈriːnəʊ",
+    "usphone": "ˌsæn məˈriːnəʊ",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "圣马力诺（意大利半岛东部的国家，全称圣马力诺共和国）；圣马力诺城（圣马力诺共和国的首都）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Microstate in Southern Europe; City of San Marino (Southern Europe · Apennines)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "wiktionary",
+        "text": "Italian san ‎(“saint”) Marino ‎(“Marinus”) (Saint Marinus)"
+      },
+      {
+        "source": "Geo Atlas",
+        "text": "Southern Europe · Apennines · Capital: City of San Marino"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "San Marino, officially the Republic of San Marino, is a landlocked country in Southern Europe, completely surrounded by Italy.",
+        "zh": "圣马力诺，正式名称为圣马力诺共和国，是南欧的一个内陆国家，完全被意大利包围。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "San Marino is the fifth-smallest country in the world by area, with a land area of just over 61 km2 (24 sq mi).",
+        "zh": "圣马力诺是世界上面积第五小的国家，陆地面积略多于 61 平方公里（24 平方英里）。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Other small, independent states in Europe are San Marino and Luxembourg.",
+        "zh": "欧洲其他的独立小国有圣马力诺和卢森堡。"
+      },
+      {
+        "source": "Youdao",
+        "en": "San Marino is the only surviving Italian city-state.",
+        "zh": "圣马力诺是仅存的意大利城邦。"
+      },
+      {
+        "source": "Youdao",
+        "en": "San Marino is one of the smallest nations in the world.",
+        "zh": "圣马力诺是世界上最小的国家之一。"
+      }
+    ]
+  },
+  "Serbia": {
+    "ukphone": "ˈsɜːbiə",
+    "usphone": "ˈsɜːrbiə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "塞尔维亚（欧洲东南部巴尔干半岛国家，首都贝尔格莱德，正式名称为塞尔维亚共和国，曾是南斯拉夫的一部分）；塞尔维亚（原南斯拉夫成员共和国及历史地区，位于原南斯拉夫中部和北部）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Southeastern and Central Europe; Belgrade (Southeastern Europe · Balkans)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Southeastern Europe · Balkans · Capital: Belgrade"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Serbia, officially the Republic of Serbia, is a landlocked country in Southeastern and Central Europe.",
+        "zh": "塞尔维亚，正式名称为塞尔维亚共和国，是东南欧和中欧的一个内陆国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Serbia has about 6.5 million inhabitants; its capital, Belgrade, is also its largest city.",
+        "zh": "塞尔维亚约有650万居民；其首都贝尔格莱德也是其最大的城市。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The region was split three ways, between Greece, Serbia and Bulgaria.",
+        "zh": "该地区被希腊、塞尔维亚和保加利亚一分为三。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Keys gathered data on heart disease and its potential causes from nearly 13,000 men in Greece, Italy, Croatia, Serbia, Japan, Finland, the Netherlands, and the United States.",
+        "zh": "凯斯从希腊、意大利、克罗地亚、塞尔维亚、日本、芬兰、荷兰和美国的近1.3万名男性中收集了心脏病及其潜在病因的数据。"
+      },
+      {
+        "source": "Youdao",
+        "en": "In Serbia, this day is on the second Sunday before Christmas.",
+        "zh": "在塞尔维亚，这一天是圣诞节前的第二个星期天。"
+      }
+    ]
+  },
+  "Sri Lanka": {
+    "ukphone": "ˌsriː ˈlæŋkə",
+    "usphone": "ˌsriː ˈlɑːŋkə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "斯里兰卡"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in South Asia; Sri Jayawardenepura Kotte / Colombo (South Asia · Indian Ocean)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "South Asia · Indian Ocean · Capital: Sri Jayawardenepura Kotte / Colombo"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Sri Lanka, officially the Democratic Socialist Republic of Sri Lanka, formerly known as Ceylon, is an island country in South Asia.",
+        "zh": "斯里兰卡，正式名称为斯里兰卡民主社会主义共和国，旧称锡兰，是南亚的一个岛国。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Sri Lanka's population is 22 million.",
+        "zh": "斯里兰卡人口为2200万。"
+      }
+    ]
+  },
+  "Suriname": {
+    "ukphone": "ˌsʊərɪˈnɑːm",
+    "usphone": "ˌsʊrɪˈnɑːmˌˌsʊrɪˈnæm",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "苏里南（南美洲东北部大西洋沿岸共和国，原为荷兰殖民地，1975年独立，首都帕拉马里博）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in South America; Paramaribo (Northern South America)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Surinamese",
+        "tran": "苏里南的"
+      },
+      {
+        "pos": "n.",
+        "word": "Surinam",
+        "tran": "苏里南（南美洲国家，等于Suriname）"
+      },
+      {
+        "pos": "n.",
+        "word": "Surinamer",
+        "tran": "苏里南人"
+      },
+      {
+        "pos": "n.",
+        "word": "Surinamese",
+        "tran": "苏里南公民（单数复数同）"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Northern South America · Capital: Paramaribo"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Suriname, officially the Republic of Suriname, is a country on the northern coast of South America, also considered part of the Caribbean region.",
+        "zh": "苏里南，正式名称苏里南共和国，是南美洲北海岸的一个国家，也被认为是加勒比地区的一部分。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Suriname is bordered by the Atlantic Ocean to the north, French Guiana to the east, Brazil to the south, and Guyana to the west.",
+        "zh": "苏里南北临大西洋，东临法属圭亚那，南接巴西，西接圭亚那。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Perhaps one explanation for her mistakes is that she cut short her Suriname trip after getting sick, and completed the book at home in Amsterdam.",
+        "zh": "对于她的失误的一种解释可能是：生病后，她中断了苏里南之旅，并在阿姆斯特丹的家中完成了这本书。"
+      },
+      {
+        "source": "Youdao",
+        "en": "In 1699 she sailed with her daughter nearly 5,000 miles from the Netherlands to South America to study insects in the jungles of what is now known as Suriname.",
+        "zh": "1699年，她和女儿从荷兰出发，航行近5000英里来到南美洲，在如今的苏里南丛林中研究昆虫。"
+      },
+      {
+        "source": "FORBES: Forget Gold, Invest In Oil",
+        "en": "Murphy Oil is a midsize company with a bold drilling campaign in Malaysia, Suriname and Congo.",
+        "zh": "墨菲石油公司是一家中型公司，在马来西亚、苏里南和刚果开展了大胆的钻探活动。"
+      }
+    ]
+  },
+  "Timor-Leste": {
+    "ukphone": "ˌtiːmɔː ˈlesteɪ",
+    "usphone": "ˌtiːmɔːr ˈlesteɪ",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "东帝汶（国家名）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Southeast Asia; Dili (Maritime Southeast Asia)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Maritime Southeast Asia · Capital: Dili"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Timor-Leste, also known as East Timor, officially the Democratic Republic of Timor-Leste, is a country in Southeast Asia.",
+        "zh": "东帝汶，又称东帝汶，正式名称为东帝汶民主共和国，是东南亚的一个国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Timor-Leste shares a land border with Indonesia to the west; Australia is the country's southern neighbour, across the Timor Sea.",
+        "zh": "东帝汶西边与印度尼西亚接壤；澳大利亚是该国的南部邻国，隔帝汶海相望。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Lao PDR (147), Timor-Leste (142), and Cambodia (133) have the lowest ranks in the region.",
+        "zh": "老挝(147)、东帝汶(142)和柬埔寨(133)在本地区排名最低。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Many of these are conflict affected countries - Afghanistan, Eritrea, Iraq, Sudan and Timor-Leste.",
+        "zh": "这些国家中有许多是受战乱影响的国家，如阿富汗、厄立特里亚、伊拉克、苏丹和东帝汶。"
+      },
+      {
+        "source": "Youdao",
+        "en": "WHO is working with the Ministry of Health on the long - and short-term strategy for dengue control in Timor-Leste.",
+        "zh": "世卫组织正在就东帝汶登革热控制的长期和短期战略与卫生部进行合作。"
+      }
+    ]
+  },
+  "Uruguay": {
+    "ukphone": "ˈjʊərəɡwaɪ",
+    "usphone": "ˈjʊrəɡwaɪ",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "乌拉圭（南美洲东南部国家，全称乌拉圭东岸共和国）；（体育）也指乌拉圭国家队。"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in South America; Montevideo (Southeastern South America)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Uruguayan",
+        "tran": "乌拉圭的"
+      },
+      {
+        "pos": "n.",
+        "word": "Uruguayan",
+        "tran": "乌拉圭人"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Southeastern South America · Capital: Montevideo"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Uruguay, officially the Oriental Republic of Uruguay, is a country in southeastern South America.",
+        "zh": "乌拉圭，正式名称为乌拉圭东岸共和国，是南美洲东南部的一个国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Uruguay covers an area of approximately 176,215 square kilometers (68,037 sq mi).",
+        "zh": "乌拉圭面积约 176,215 平方公里（68,037 平方英里）。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The three days Uruguay have to prepare could give them the edge over Brazil.",
+        "zh": "3天的准备时间也许能使乌拉圭比巴西略胜一筹。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Maybe that traveler was the first person from Uruguay to take this train.",
+        "zh": "也许那位旅客是第一个从乌拉圭乘这列火车来的人。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Uruguay would like to strengthen cooperation with China in multilateral fields.",
+        "zh": "乌拉圭愿与中方加强在多边领域的合作。"
+      }
+    ]
+  },
+  "Balkans": {
+    "ukphone": "ˈbɔːlkənz",
+    "usphone": "ˈbɔːlkənz",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "巴尔干半岛各国；巴尔干半岛地区"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Region of southeastern Europe; Cross-Balkan States (Geographic Region · SE Europe)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Balkan",
+        "tran": "巴尔干半岛的"
+      },
+      {
+        "pos": "n.",
+        "word": "Balkanite",
+        "tran": "巴尔干人"
+      },
+      {
+        "pos": "n.",
+        "word": "Balkanization",
+        "tran": "巴尔干化；分割成小国；割据"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Geographic Region · SE Europe · Capital: Cross-Balkan States"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The Balkans, corresponding partially with the Balkan Peninsula, is a geographical area in southeastern Europe with various geographical and historical definitions.",
+        "zh": "巴尔干半岛部分对应巴尔干半岛，是欧洲东南部的一个地理区域，具有多种地理和历史定义。"
+      },
+      {
+        "source": "Youdao",
+        "en": "If you ask, 'Where do the Balkans begin?",
+        "zh": "如果你问，“巴尔干半岛从哪里开始呢？”"
+      },
+      {
+        "source": "Youdao",
+        "en": "TWO giants of the Balkans died this week.",
+        "zh": "本周巴尔干失去了两位巨人。"
+      },
+      {
+        "source": "WSJ: Syria Debate Illustrates EU's Foreign-Policy Weakness",
+        "en": "To its east, the prospect of joining the EU club has eased tensions across the Balkans.",
+        "zh": "在东部，加入欧盟俱乐部的前景缓解了巴尔干地区的紧张局势。"
+      },
+      {
+        "source": "FORBES: The World's Billionaires",
+        "en": "Sittard expanded ENRC into new minerals, including nickel in the Balkans and cobalt in Zambia.",
+        "zh": "斯塔德将 ENRC 扩展到新的矿产领域，包括巴尔干地区的镍和赞比亚的钴。"
+      }
+    ]
+  },
+  "Antigua and Barbuda": {
+    "ukphone": "ænˈtiːɡə ənd bɑːˈbjuːdə",
+    "usphone": "ænˈtiːɡwə ənd bɑːrˈbjuːdə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "",
+        "tran": "安提瓜和巴布达"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in the Lesser Antilles; St. John's (Lesser Antilles · Caribbean)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Lesser Antilles · Caribbean · Capital: St. John's"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Antigua and Barbuda is an archipelagic country in the Caribbean composed of Antigua, Barbuda, and dozens of other small islands.",
+        "zh": "安提瓜和巴布达是加勒比海的一个群岛国家，由安提瓜岛、巴布达岛和其他数十个小岛屿组成。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Antigua and Barbuda has a total area of 440 km2, making it one of the smallest countries in the Caribbean.",
+        "zh": "安提瓜和巴布达总面积440平方公里，是加勒比地区最小的国家之一。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Antigua and Barbuda has also turned to Canada, hiring a team from the country to head its police.",
+        "zh": "安提瓜和巴布达也向加拿大寻求援助，从加拿大招来一个团队领导当地警察。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Ethiopia hopes to be carbon neutral by 2025, while the Marshall Islands has pledged to cut emissions by 40 percent by 2020, and Antigua and Barbuda by 25 percent.",
+        "zh": "埃塞俄比亚希望到2025年达到碳中和目标，而马绍尔群岛已承诺到2020年削减其排放量的40%，安提瓜和巴布达为25%。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The pirates fired several shots at the German-owned ship BBC Togo, which sails under the flag of Antigua and Barbuda, but the crew fought off the attackers, who were unable to board it.",
+        "zh": "这些海盗一度对挂安提瓜与巴布达旗的德国货船BBC Togo开火射击，但在船员反抗之下未能登船。"
+      }
+    ]
+  },
+  "Bahamas": {
+    "ukphone": "bəˈhɑːməz",
+    "usphone": "bəˈhɑːməz",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "巴哈马，巴哈马群岛（拉丁美洲岛国，正式名称为巴哈马国，通常与 the 连用）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Island nation in the Atlantic; Nassau (Lucayan Archipelago · Atlantic)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Bahai",
+        "tran": "巴哈教的"
+      },
+      {
+        "pos": "adj.",
+        "word": "Bahamian",
+        "tran": "巴哈马的"
+      },
+      {
+        "pos": "n.",
+        "word": "Bahai",
+        "tran": "巴哈教徒"
+      },
+      {
+        "pos": "n.",
+        "word": "Bahamian",
+        "tran": "巴哈马人"
+      },
+      {
+        "pos": "n.",
+        "word": "Bahawalpur",
+        "tran": "巴哈瓦尔布尔（巴基斯坦东部一城市）"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Lucayan Archipelago · Atlantic · Capital: Nassau"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The Bahamas, officially the Commonwealth of The Bahamas, is an archipelagic country in the Caribbean located within the Lucayan Archipelago in the Atlantic Ocean.",
+        "zh": "巴哈马，正式名称为巴哈马联邦，是加勒比海的一个群岛国家，位于大西洋卢卡亚群岛内。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The Royal Bahamas Defence Force describes the Bahamas' territory as encompassing 470,000 km2 (180,000 sq mi) of ocean space.",
+        "zh": "巴哈马皇家国防军将巴哈马领土描述为包括 470,000 平方公里（180,000 平方英里）的海洋空间。"
+      },
+      {
+        "source": "Youdao",
+        "en": "My idea of bliss is a month in the Bahamas.",
+        "zh": "我理想中的极乐是在巴哈马群岛度假一个月。"
+      },
+      {
+        "source": "Youdao",
+        "en": "They want to go to the Bahamas and get a suntan.",
+        "zh": "他们想去巴哈马群岛把皮肤晒黑。"
+      },
+      {
+        "source": "Youdao",
+        "en": "After much cogitation, we decided to move to the Bahamas.",
+        "zh": "经过认真考虑，我们决定搬到巴哈马群岛去。"
+      }
+    ]
+  },
+  "Barbados": {
+    "ukphone": "bɑːˈbeɪdɒs",
+    "usphone": "bɑːrˈbeɪdoʊs",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "巴巴多斯（加勒比海东南部的岛国）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Island nation in the Atlantic Ocean; Bridgetown (Lesser Antilles · Caribbean)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "n.",
+        "word": "Barbary",
+        "tran": "巴巴里（北非伊斯兰教区）"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Lesser Antilles · Caribbean · Capital: Bridgetown"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Barbados is an island country in the Atlantic Ocean.",
+        "zh": "巴巴多斯是大西洋上的一个岛国。"
+      },
+      {
+        "source": "Youdao",
+        "en": "She was nominated by the president as ambassador to Barbados.",
+        "zh": "她被总统任命为驻巴巴多斯大使。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Local kinds vary from the light rums of Puerto Rico to the heavier darker rums of Barbados and Jamaica.",
+        "zh": "当地种类不尽相同，比如波多黎各有淡朗姆酒，巴巴多斯和牙买加有深色朗姆酒。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Trips that many adults would consider the adventure of a lifetime—treks in Borneo, a sports tour to Barbados—appear to have become almost routine at some state schools.",
+        "zh": "被许多成年人认为是终身冒险的旅行——婆罗洲徒步旅行，巴巴多斯运动之旅——在一些公立学校似乎已经成为家常便饭。"
+      },
+      {
+        "source": "BBC: Eoin Morgan leads England to Twenty20 warm-up victory",
+        "en": "After an easy win against Bangladesh, England found the Proteas predictably more formidable in Barbados.",
+        "zh": "在轻松战胜孟加拉国后，英格兰发现普罗蒂亚队在巴巴多斯的表现更加强大。"
+      }
+    ]
+  },
+  "Dominica": {
+    "ukphone": "ˌdɒmɪˈniːkə",
+    "usphone": "dəˈmɪnɪkə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "多米尼克（加勒比海东部的一个岛国）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in the Caribbean; Roseau (Lesser Antilles · Caribbean)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Dominican",
+        "tran": "多明尼加共和国的"
+      },
+      {
+        "pos": "n.",
+        "word": "Dominican",
+        "tran": "多明尼加共和国的居民"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Lesser Antilles · Caribbean · Capital: Roseau"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Dominica officially the Commonwealth of Dominica, is an island country in the Caribbean.",
+        "zh": "多米尼克正式名称为多米尼克联邦，是加勒比海的一个岛国。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Dominica's closest neighbours are two constituent territories of the European Union, both overseas departments of France: Guadeloupe to the northwest and Martinique to the south-southeast.",
+        "zh": "多米尼克最近的邻居是欧盟的两个组成领土，都是法国的海外省：西北部的瓜德罗普岛和东南偏南的马提尼克岛。"
+      },
+      {
+        "source": "Youdao",
+        "en": "What this means for countries such as Dominica is unclear.",
+        "zh": "这对像多米尼克国这样的国家，意义不是很明显。"
+      },
+      {
+        "source": "Youdao",
+        "en": "This photo was taken three miles west off the coast of Dominica.",
+        "zh": "这张照片摄于多米尼加海岸以西三英里。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Dr Etienne has also conducted a significant amount of research on health services in Dominica.",
+        "zh": "Etienne博士还对多米尼加卫生服务进行了大量研究。"
+      }
+    ]
+  },
+  "Grenada": {
+    "ukphone": "ɡrəˈneɪdə",
+    "usphone": "ɡrəˈneɪdə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "格林纳达（拉丁美洲加勒比海岛国，英联邦成员国）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in the Caribbean; St. George's (Lesser Antilles · Caribbean)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Grenadian",
+        "tran": "格林纳达的"
+      },
+      {
+        "pos": "n.",
+        "word": "Grenadines",
+        "tran": "格林纳丁斯群岛（位于西印度洋）"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Lesser Antilles · Caribbean · Capital: St. George's"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Grenada is an archipelagic country of the West Indies in the eastern Caribbean Sea.",
+        "zh": "格林纳达是加勒比海东部西印度群岛的一个群岛国家。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The southernmost of the Windward Islands, Grenada is directly south of Saint Vincent and the Grenadines and about 160 kilometres north of Trinidad and the South American mainland.",
+        "zh": "格林纳达是向风群岛的最南端，位于圣文森特和格林纳丁斯以南，距特立尼达和南美大陆以北约 160 公里。"
+      },
+      {
+        "source": "Youdao",
+        "en": "My experience in Grenada will be a great treasure for the rest of my life.",
+        "zh": "我在格林纳达的经历将是我今后人生的宝贵财富。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Cape Verde, Cuba, Grenada and Vanuatu registered a positive change in forest cover from 1990 to 2000, mainly as a result of afforestation efforts. 3.",
+        "zh": "1990 - 2000年间，主要由于采取造林措施，佛得角、古巴、格林·纳达和瓦努阿图的森林覆盖有了积极转变。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Teddy Boen, from Indonesia, and Tony Gibbs, from Barbados and Grenada, talk about building health facilities to withstand tsunamis, earthquakes and other disasters.",
+        "zh": "来自印度尼西亚的Teddy Boen以及来自巴巴多斯和格林·纳达的Tony Gibbs阐述了建造能够抵御海啸、地震和其它自然灾害的卫生设施问题。"
+      }
+    ]
+  },
+  "Kiribati": {
+    "ukphone": "ˌkɪrɪˈbɑːti",
+    "usphone": "ˌkɪrɪˈbɑːti",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "基里巴斯（位于西太平洋）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Island country in the central Pacific; Tarawa (Central Pacific · Micronesia/Polynesia)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Central Pacific · Micronesia/Polynesia · Capital: Tarawa"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Kiribati, officially the Republic of Kiribati, is an archipelagic country spanning the Micronesia and Polynesia sub-regions of Oceania in the central Pacific Ocean.",
+        "zh": "基里巴斯，正式名称基里巴斯共和国，是太平洋中部横跨大洋洲密克罗尼西亚和波利尼西亚次区域的群岛国家。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Kiribati has few natural resources.",
+        "zh": "基里巴斯的自然资源非常稀少。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Kiribati has an estimated population of 103,000.",
+        "zh": "基里巴斯预计人口达到103,000人。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The 2004 Summer Olympics were the first for the island nation of Kiribati.",
+        "zh": "2004年的夏季奥运会是基里巴斯第一次参加奥运比赛。"
+      },
+      {
+        "source": "UNESCO: Main Menu",
+        "en": "Three countries, Kiribati, Marshall Islands and Tajikistan, had sites added for the first time.",
+        "zh": "基里巴斯、马绍尔群岛和塔吉克斯坦这三个国家首次添加了站点。"
+      }
+    ]
+  },
+  "Micronesia": {
+    "ukphone": "ˌmaɪkrəˈniːziə",
+    "usphone": "ˌmaɪkroˈnizɪʒər",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "密克罗尼西亚（西太平洋岛群，位于美拉尼西亚以北）；密克罗尼西亚联邦（Federated States of Micronesia 的简称，太平洋岛国）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Island country in Oceania; Palikir (Western Pacific · Oceania)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Micronesian",
+        "tran": "密克罗尼西亚语的；密克罗尼西亚人的"
+      },
+      {
+        "pos": "n.",
+        "word": "Micronesian",
+        "tran": "密克罗尼西亚的语言；密克罗尼西亚的人"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Western Pacific · Oceania · Capital: Palikir"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The Federated States of Micronesia (FSM), or simply Micronesia, is an island country in Micronesia, a region of Oceania.",
+        "zh": "密克罗尼西亚联邦（FSM），或简称密克罗尼西亚，是大洋洲密克罗尼西亚地区的一个岛国。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Micronesia, the area north of Melanesia, consists primarily of small scattered islands.",
+        "zh": "密克罗尼西亚位于美拉尼西亚的北部，主要由分散的小岛组成。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Before the arrival of Europeans, the islands in the two largest cultural areas, Polynesia and Micronesia, together contained a population estimated at 700,000.",
+        "zh": "在欧洲人到来之前，波利尼西亚和密克罗尼西亚这两个最大的文化区，住着大约70万人。"
+      },
+      {
+        "source": "Youdao",
+        "en": "They have happened in Germany, Australia, Japan, the U.S., Canada, and Micronesia.",
+        "zh": "这种风潮也曾在德国，澳大利亚，日本，美国，加拿大甚至密克罗尼西亚都曾发生过。"
+      },
+      {
+        "source": "FORBES: Car of the Week: 2012 Range Rover Evoque",
+        "en": "My test Evoque was Kosrae Green, a hue named for an island in Micronesia.",
+        "zh": "我测试的极光是科斯雷绿（Kosrae Green），这种色调以密克罗尼西亚的一个岛屿命名。"
+      }
+    ]
+  },
+  "Nauru": {
+    "ukphone": "ˈnaʊruː",
+    "usphone": "nɑːˈuːruː",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "瑙鲁（岛）（西太平洋岛国，在赤道附近）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Island country in Oceania; Yaren (Micronesia · Central Pacific)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Micronesia · Central Pacific · Capital: Yaren"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Nauru, also referred to in English by its native name Naoero and officially as the Republic of Naoero, is an island country in Oceania, in the South Pacific Ocean.",
+        "zh": "瑙鲁，英文也称为 Naoero，正式名称为 Naoero 共和国，是大洋洲南太平洋的一个岛国。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Once rich in phosphates, Nauru desperately needs Australian cash.",
+        "zh": "瑙鲁曾经盛产磷酸盐，并且亟需澳大利亚的资金。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Full list includes: Argentina, Austria, Cook Islands, Germany, Greece, Kiribati, Kuwait, Malta, Micronesia, Nauru, New Zealand, Niue, Palau, Samoa, Tonga, the United Kingdom and the United States.",
+        "zh": "全部名单包括：阿根廷、奥地利、库克群岛、德国、希腊、基里巴斯、科威特、马耳他、密克罗尼西亚、瑙鲁、新西兰、纽埃、帕劳、萨摩亚、汤加、英国和美国。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Nauru and the Cook Islands, also found in the South Pacific Ocean, come in second and third places with 71 per cent and 63 per cent of the population obese.",
+        "zh": "南太平洋的瑙鲁和库克群岛分别排在第二和第三，其肥胖人口比例分别为71%和63%。"
+      },
+      {
+        "source": "BBC: NEWS | Business | Firms 'aid poor-country fraud'",
+        "en": "The report focuses on five countries - Angola, Congo-Brazzaville, Equatorial Guinea, Kazakhstan and Nauru.",
+        "zh": "该报告重点关注五个国家——安哥拉、刚果布拉柴维尔、赤道几内亚、哈萨克斯坦和瑙鲁。"
+      }
+    ]
+  },
+  "Palau": {
+    "ukphone": "pəˈlaʊ",
+    "usphone": "pəˈlaʊ",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "帕劳，帕劳共和国（西太平洋岛国）；帕劳群岛（位于西太平洋，也称帛琉群岛）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in the Western Pacific; Ngerulmud (Western Pacific · Micronesia)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Palauan",
+        "tran": "帕劳人的；帕劳语的"
+      },
+      {
+        "pos": "n.",
+        "word": "Palauan",
+        "tran": "帕劳语；帕劳人"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Western Pacific · Micronesia · Capital: Ngerulmud"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Palau, officially the Republic of Palau, is an island country located in the Micronesia subregion of Oceania in the western Pacific Ocean.",
+        "zh": "帕劳，正式名称帕劳共和国，是位于西太平洋大洋洲密克罗尼西亚次区域的一个岛国。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The Republic of Palau consists of approximately 340 islands and is the western part of the Caroline Islands, while the eastern and central parts make up the Federated States of Micronesia.",
+        "zh": "帕劳共和国由约 340 个岛屿组成，位于加罗林群岛的西部，东部和中部组成密克罗尼西亚联邦。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Senator Hokkons Baules, lead sponsor of the Palau National Marine Sanctuary Act, said the sanctuary will \"help build a secure future for the Palauan people by honoring the conservation traditions of our past\".",
+        "zh": "参议员霍肯斯·鲍勒斯是帕劳《国家海洋保护区法案》的主要发起人，他说保护区将“通过信守我们过去的保护传统，给帕劳人民建立一个安全的未来”。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Palau also established the world's first shark sanctuary in 2009.",
+        "zh": "2009年，帕劳还建立了世界上第一个鲨鱼保护区。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The Pacific island nation of Palau has become home to the sixth largest marine sanctuary in the world.",
+        "zh": "太平洋岛国帕劳已成为世界第六大海洋保护区的所在地。"
+      }
+    ]
+  },
+  "Papua New Guinea": {
+    "ukphone": "ˈpæpjuə njuː ˈɡɪni",
+    "usphone": "ˈpɑːpjuə nuː ˈɡɪni",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "",
+        "tran": "巴布亚新几内亚"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Oceania; Port Moresby (Melanesia · Oceania)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Melanesia · Oceania · Capital: Port Moresby"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "It has a land border with Indonesia to the west and maritime borders with Australia to the south and the Solomon Islands to the east.",
+        "zh": "它西边与印度尼西亚接壤，南边与澳大利亚接壤，东边与所罗门群岛接壤。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Papua New Guinea became independent from Australia in 1975.",
+        "zh": "巴布亚新几内亚1975年脱离澳大利亚而独立。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Directly above the totem pole are four shields from Papua New Guinea.",
+        "zh": "就在图腾柱的正上方有四面来自巴布亚新几内亚的盾牌。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Within the span of several centuries, the Lapita stretched the boundaries of their world from the jungle — clad volcanoes of Papua New Guinea to the loneliest coral outliers of Tonga.",
+        "zh": "在几个世纪的时间里，拉皮塔人扩展了他们的边界，从巴布亚新几内亚的丛林覆盖的火山延伸到汤加最孤独的珊瑚离群。"
+      },
+      {
+        "source": "BBC: Papua��s got a brand new bag",
+        "en": "The route to Vanimo, a coastal city in northwestern Papua New Guinea, is not as direct.",
+        "zh": "前往巴布亚新几内亚西北部沿海城市瓦尼莫的路线并不那么直达。"
+      }
+    ]
+  },
+  "Saint Kitts and Nevis": {
+    "ukphone": "seɪnt ˈkɪts ənd ˈniːvɪs",
+    "usphone": "seɪnt ˈkɪts ənd ˈniːvɪs",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "",
+        "tran": "圣基茨和尼维斯：位于加勒比海风ward群岛的国家，由圣基茨岛和尼维斯岛组成。"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in the West Indies; Basseterre (Lesser Antilles · Caribbean)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Lesser Antilles · Caribbean · Capital: Basseterre"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The country is a Commonwealth realm, with Charles III as king and head of state.",
+        "zh": "该国是英联邦国家，查理三世为国王和国家元首。"
+      },
+      {
+        "source": "BBC: Saints signings spur title chase",
+        "en": "And Saints have also brought in Hyde United's former Saint Kitts and Nevis Under-20 striker Matt Berkeley, 21.",
+        "zh": "圣徒队还引进了海德联队的前圣基茨和尼维斯U-20前锋马特·伯克利，21岁。"
+      },
+      {
+        "source": "WHITEHOUSE: The White House",
+        "en": "Pursuant to section 502(e) of the 1974 Act, I have determined that the Federation of Saint Kitts and Nevis has become a \"high-income\" country.",
+        "zh": "根据1974年法案第502(e)条，我确定圣基茨和尼维斯联邦已成为“高收入”国家。"
+      },
+      {
+        "source": "UNESCO: MEDIA SERVICES",
+        "en": "It brings journalists from Antigua and Barbuda, Barbados, Dominica, Grenada, Guadeloupe, Guyana, Jamaica, Saint Kitts and Nevis, Saint Lucia, Suriname, and Trinidad and Tobago in ongoing contact with each other.",
+        "zh": "它使来自安提瓜和巴布达、巴巴多斯、多米尼加、格林纳达、瓜德罗普、圭亚那、牙买加、圣基茨和尼维斯、圣卢西亚、苏里南以及特立尼达和多巴哥的记者保持持续联系。"
+      }
+    ]
+  },
+  "Saint Lucia": {
+    "ukphone": "seɪnt ˈluːʃə",
+    "usphone": "seɪnt ˈluːʃə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "圣卢西亚，东加勒比海向风群岛中的岛国，首都卡斯特里，1979 年脱离英国独立，为英联邦成员；圣卢西亚岛，该国所在的火山岛"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in the West Indies in the eastern Caribbean Sea; Castries (Lesser Antilles · Caribbean)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Lesser Antilles · Caribbean · Capital: Castries"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Saint Lucia is an island country in the eastern and southern Caribbean.",
+        "zh": "圣卢西亚是加勒比东部和南部的一个岛国。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Haiti, Saint Lucia, the Federated States of Micronesia, the Comoros and Samoa had the highest annual rates of deforestation from 1990 to 2000, ranging from 2.1 to 5.7 percent.",
+        "zh": "1990 - 2000年间，海地、圣卢西亚、密克罗西亚联邦国、科摩罗和萨摩亚的年毁林率最高，从2.1%到5.7%不等。"
+      },
+      {
+        "source": "Youdao",
+        "en": "And for the people of Saint Lucia, preservation of their unique wildlife and environment helps protect a unique national identity.",
+        "zh": "对圣露西亚人民而言，保育当地独特的生态环境，同时也能保存国家的独有特色。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Saint Lucia is a small, mountainous island with many volcanoes, which puts it at risk of volcanic eruptions along with the hurricanes which pass through regularly.",
+        "zh": "圣露西亚为 多山的 小岛，境内多火山，有火山爆发的风险，飓风也时有所闻。"
+      },
+      {
+        "source": "UNESCO: CULTURA",
+        "en": "The excellent collaboration between the Saint Lucia National Commission for UNESCO and the UNESCO offices in Havana and Kingston demonstrated the potential for efficient regional cooperation through these entities.",
+        "zh": "圣卢西亚教科文组织全国委员会与教科文组织哈瓦那和金斯敦办事处之间的出色合作表明了通过这些实体开展高效区域合作的潜力。"
+      }
+    ]
+  },
+  "Saint Vincent and the Grenadines": {
+    "ukphone": "seɪnt ˈvɪnsənt ənd ðə ˈɡrɛnədiːnz",
+    "usphone": "seɪnt ˈvɪnsənt ənd ðə ˈɡrɛnədiːnz",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "",
+        "tran": "地理名称：指位于西印度群岛风暴群岛的国家，由圣文森特岛和北部格林纳丁斯群岛组成。"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Archipelagic country in the Caribbean; Kingstown (Lesser Antilles · Caribbean)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Lesser Antilles · Caribbean · Capital: Kingstown"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Saint Vincent and the Grenadines, sometimes known simply as Saint Vincent, is an archipelagic country in the eastern Caribbean.",
+        "zh": "圣文森特和格林纳丁斯，有时简称为圣文森特，是加勒比海东部的一个群岛国家。"
+      },
+      {
+        "source": "Youdao",
+        "en": "They can, however, travel to Micronesia, Saint Vincent and the Grenadines and Haiti without a visa entirely though.",
+        "zh": "但是他们进入密克罗尼西亚、圣文森特和格林纳丁斯岛和海地等地可以免签。"
+      }
+    ]
+  },
+  "Samoa": {
+    "ukphone": "səˈməʊə",
+    "usphone": "səˈmoʊə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "萨摩亚（南太平洋岛国，正式名称为萨摩亚独立国，旧称西萨摩亚）；萨摩亚群岛（南太平洋中部的火山岛群）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Island country in the Pacific Ocean; Apia (Polynesia · South Pacific)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Samoan",
+        "tran": "萨摩亚的；萨摩亚人的"
+      },
+      {
+        "pos": "n.",
+        "word": "Samo",
+        "tran": "萨摩（斯拉夫人的第一个统治者）"
+      },
+      {
+        "pos": "n.",
+        "word": "Samoan",
+        "tran": "萨摩亚人"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "lang": "zh",
+        "source": "wiktionary",
+        "text": "借自sm Sāmoa."
+      },
+      {
+        "lang": "en",
+        "source": "wiktionary",
+        "text": "Borrowing from Samoan Sāmoa."
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Samoa, officially the Independent State of Samoa, is an island country in Polynesia, a part of Oceania, which is in the South Pacific Ocean.",
+        "zh": "萨摩亚，正式名称萨摩亚独立国，是波利尼西亚的一个岛国，是大洋洲的一部分，位于南太平洋。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Wallis Island is a long way west of Samoa.",
+        "zh": "瓦立斯岛位于萨摩亚群岛以西很远的地方。"
+      },
+      {
+        "source": "FORBES: South Pacific 2012: Samoa and Tokelau Jump To New Year's Eve Early",
+        "en": "Samoa, of course, is a Polynesian paradise with a bit more of a tourist infrastructure.",
+        "zh": "当然，萨摩亚是波利尼西亚的天堂，拥有更多的旅游基础设施。"
+      },
+      {
+        "source": "CNN: Pay-as-you-weigh airfares the 'next step'",
+        "en": "Samoa Air says its program is the world's first fare structure that charges only by weight.",
+        "zh": "萨摩亚航空表示，其计划是世界上第一个仅按重量收费的票价结构。"
+      },
+      {
+        "source": "BBC: Williams itching for autumn Tests",
+        "en": "Williams was expected to miss Wales' November Test series against Australia, New Zealand, Samoa and Argentina.",
+        "zh": "威廉姆斯预计将缺席威尔士 11 月对阵澳大利亚、新西兰、萨摩亚和阿根廷的测试系列赛。"
+      }
+    ]
+  },
+  "Tonga": {
+    "ukphone": "ˈtɒŋə",
+    "usphone": "ˈtɑːŋɡə",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "汤加（南太平洋岛国）；东加人（汤加王国居民）；东加语（汤加王国的波利尼西亚语族语言）；通加人（中南非班图语系民族，主要居住在赞比亚和津巴布韦）；通加语（中南非班图语言）；（tonga）印度农村地区使用的轻型两轮车辆"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Oceania; Nuku'alofa (Polynesia · South Pacific)."
+      }
+    ],
+    "collins": [
+      {
+        "pos": "N",
+        "tran": "a member of a Negroid people of S central Africa, living chiefly in Zambia and Zimbabwe 通加人; 位于中南非的尼格罗人种，主要生活在赞比亚和津巴布韦"
+      }
+    ],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Tongan",
+        "tran": "汤加的；汤加人的；汤加语的"
+      },
+      {
+        "pos": "n.",
+        "word": "Tongan",
+        "tran": "汤加人；汤加语"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Polynesia · South Pacific · Capital: Nuku'alofa"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Tonga, officially the Kingdom of Tonga, is an island country in Polynesia, part of Oceania.",
+        "zh": "汤加，正式名称汤加王国，是大洋洲波利尼西亚的一个岛国。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "As of September 2026, Tonga has a population of 103,291, 70% of whom live on the main island, Tongatapu.",
+        "zh": "截至2026年9月，汤加人口为103,291人，其中70%居住在主岛汤加塔布岛。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Within the span of several centuries, the Lapita stretched the boundaries of their world from the jungle — clad volcanoes of Papua New Guinea to the loneliest coral outliers of Tonga.",
+        "zh": "在几个世纪的时间里，拉皮塔人扩展了他们的边界，从巴布亚新几内亚的丛林覆盖的火山延伸到汤加最孤独的珊瑚离群。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Tonga is moving in the opposite direction.",
+        "zh": "汤加则截然相反。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Another seven people were killed in Tonga, several hundred kilometres farther south.",
+        "zh": "更往南方数百公里外的东加王国有七人丧生。"
+      }
+    ]
+  },
+  "Trinidad and Tobago": {
+    "ukphone": "ˌtrɪnɪdæd ən təˈbeɪɡəʊ",
+    "usphone": "ˌtrɪnɪdæd ən təˈbeɪɡəʊ",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "",
+        "tran": "特立尼达和多巴哥（拉丁美洲岛国）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in the Caribbean; Port of Spain (Southern Caribbean)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Southern Caribbean · Capital: Port of Spain"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Trinidad and Tobago, officially the Republic of Trinidad and Tobago, is the southernmost archipelagic country in the Caribbean, comprising the main islands of Trinidad and Tobago, along with several smaller islets.",
+        "zh": "特立尼达和多巴哥，正式名称特立尼达和多巴哥共和国，是加勒比海最南端的群岛国家，由特立尼达和多巴哥的主要岛屿以及几个较小的小岛组成。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Trinidad and Tobago comprises the southernmost islands of the Caribbean eastern islands chain, and it is close to the continent of South America, being north to northeast of Venezuela and northwest of Guyana.",
+        "zh": "特立尼达和多巴哥是加勒比东部群岛链最南端的岛屿，靠近南美洲大陆，北至东北与委内瑞拉接壤，西北部与圭亚那接壤。"
+      },
+      {
+        "source": "Youdao",
+        "en": "He repeated his claim that the people of Trinidad and Tobago backed his action.",
+        "zh": "他再三重复他所声称的：特立尼达和多巴哥的人民支持他的行动。"
+      },
+      {
+        "source": "Youdao",
+        "en": "A 2011 report from Harvard University shows that Massachusetts produces math scores comparable to South Korea and Finland, while Mississippi scores are closer to Trinidad and Tobago.",
+        "zh": "哈佛大学2011年的一份报告显示，马萨诸塞取得了堪比韩国和芬兰的数学成绩，而密西西比州的分数则更接近特立尼达和多巴哥。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Trinidad and Tobago is actually in the Caribbean, a group of islands northeast of Venezuela.",
+        "zh": "实际上，特立尼达和多巴哥位于加勒比海地区，是位于委内瑞拉东北部的一个群岛。"
+      }
+    ]
+  },
+  "Tuvalu": {
+    "ukphone": "tuːˈvɑːluː",
+    "usphone": "ˌtuːvəˈluː",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "图瓦卢（西太平洋岛国，旧称埃利斯群岛）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Island country in Oceania; Funafuti (Polynesia · Central Pacific)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "n.",
+        "word": "Tuvaluan",
+        "tran": "图瓦卢人"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Polynesia · Central Pacific · Capital: Funafuti"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Tuvalu is an archipelagic country in the Polynesian sub-region of Oceania in the Pacific Ocean, about midway between Hawaii and Australia.",
+        "zh": "图瓦卢是太平洋大洋洲波利尼西亚次区域的一个群岛国家，大约位于夏威夷和澳大利亚之间。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Tuvalu has become an unlikely global hero.",
+        "zh": "图瓦卢已经变成了一个不太可能的全球英雄。"
+      },
+      {
+        "source": "Youdao",
+        "en": "At its highest point, Tuvalu stands just 4.5 metres out of the Pacific.",
+        "zh": "图瓦卢的最高点距太平洋面仅有4.5米。"
+      },
+      {
+        "source": "UNESCO: OFFICE IN APIA",
+        "en": "Planning has commenced for the first capacity development workshop for principal professional standards in Tuvalu.",
+        "zh": "图瓦卢第一届主要专业标准能力建设讲习班的规划工作已经开始。"
+      },
+      {
+        "source": "CNN: ASIANOW - TIME Asia | Asia Buzz: Dot-coms Get Street Smart",
+        "en": "The answer is to get inventive: what about the Pacific dot of Tuvalu and its .tv?",
+        "zh": "答案是发挥创意：图瓦卢的太平洋点及其 .tv 怎么样？"
+      }
+    ]
+  },
+  "Vanuatu": {
+    "ukphone": "ˌvænuːˈætuː",
+    "usphone": "ˌvænuˈɑːtuː",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "瓦努阿图（西南太平洋岛国）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Country in Oceania; Port Vila (Melanesia · South Pacific)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "wiktionary",
+        "text": "From Bislama Vanuatu."
+      },
+      {
+        "source": "Geo Atlas",
+        "text": "Melanesia · South Pacific · Capital: Port Vila"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Vanuatu, officially the Republic of Vanuatu, is an archipelagic country in the Melanesia region of Oceania located in the South Pacific Ocean.",
+        "zh": "瓦努阿图，正式名称瓦努阿图共和国，是位于南太平洋的大洋洲美拉尼西亚地区的一个群岛国家。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Vanuatu is an island nation in the South Pacific.",
+        "zh": "瓦努阿图是南太平洋的一个岛国。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The Republic of Vanuatu sits between Hawaii and Australia.",
+        "zh": "瓦努阿图共和国位于夏威夷和澳大利亚之间。"
+      },
+      {
+        "source": "Youdao",
+        "en": "In Vanuatu, you'll find the world's only underwater post office in the capital, Port Villa.",
+        "zh": "在瓦努阿图，你会在首都维拉港发现世界上唯一的水下邮局。"
+      },
+      {
+        "source": "FORBES: Digicel's Denis O'Brien: Billionaire With A Cause",
+        "en": "His 11 million customers are in places like Jamaica, Haiti, Vanuatu and Papua New Guinea.",
+        "zh": "他的 1100 万客户遍布牙买加、海地、瓦努阿图和巴布亚新几内亚等地。"
+      }
+    ]
+  },
+  "Melanesia": {
+    "ukphone": "ˌmeləˈniːʒə",
+    "usphone": "ˌmeləˈnizɪʒər",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "美拉尼西亚（西南太平洋群岛）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "Subregion of Oceania; SW Pacific Archipelagos (Oceania Subregion)."
+      }
+    ],
+    "collins": [],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "Melanesian",
+        "tran": "美拉尼西亚的"
+      },
+      {
+        "pos": "n.",
+        "word": "Melanesian",
+        "tran": "美拉尼西亚"
+      }
+    ],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Oceania Subregion · Capital: SW Pacific Archipelagos"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Melanesia is a subregion of Oceania in the southwestern Pacific Ocean.",
+        "zh": "美拉尼西亚是西南太平洋大洋洲的一个次区域。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Melanesia borders Southeast Asia to the west, Polynesia to the east, Micronesia to the north and Australia to the south.",
+        "zh": "美拉尼西亚西与东南亚接壤，东与波利尼西亚接壤，北与密克罗尼西亚接壤，南与澳大利亚接壤。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Micronesia, the area north of Melanesia, consists primarily of small scattered islands.",
+        "zh": "密克罗尼西亚位于美拉尼西亚的北部，主要由分散的小岛组成。"
+      },
+      {
+        "source": "Youdao",
+        "en": "A symbol of beauty and speed on the Pacific islands of Melanesia.",
+        "zh": "在太平洋的美拉尼西亚群岛，是美与速度的象征。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Some of their DNA has survived in people in Melanesia, a region of the Pacific that includes New Guinea and the islands around it.",
+        "zh": "他们的一些DNA已经存在于生活在美拉尼西亚的人身上，那是一个太平洋区域，包括新几内亚和周边的岛屿。"
+      }
+    ]
+  },
+  "Puerto Rico": {
+    "ukphone": "ˈpwɛətəʊ ˈriːkəʊ",
+    "usphone": "ˈpwɛrtoʊ ˈriːkoʊ",
+    "star": null,
+    "exams": [
+      "World Geography"
+    ],
+    "ec": [
+      {
+        "pos": "",
+        "tran": "波多黎各（位于西印度群岛东部的岛屿）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "n.",
+        "tran": "U.S. territory in the Caribbean; San Juan (Greater Antilles · US Territory)."
+      }
+    ],
+    "collins": [],
+    "rel": [],
+    "phrases": [],
+    "discriminate": [],
+    "inflections": [],
+    "etym": [
+      {
+        "source": "Geo Atlas",
+        "text": "Greater Antilles · US Territory · Capital: San Juan"
+      }
+    ],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Puerto Rico, officially the Commonwealth of Puerto Rico, is a self-governing Caribbean archipelago and island organized as an unincorporated territory of the United States under the designation of commonwealth.",
+        "zh": "波多黎各，正式名称为波多黎各联邦，是一个自治的加勒比群岛和岛屿，在联邦的指定下作为美国的非建制领土组织起来。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Puerto Rico remains a US commonwealth, not a state.",
+        "zh": "波多黎各至今仍然是美国的一个自治政区，而不是一个州。"
+      },
+      {
+        "source": "Youdao",
+        "en": "The government of Puerto Rico takes care of the island and has made it a natural reserve.",
+        "zh": "波多黎各政府管理这个岛，并将该岛变成了一个自然保护区。"
+      },
+      {
+        "source": "Youdao",
+        "en": "Local kinds vary from the light rums of Puerto Rico to the heavier darker rums of Barbados and Jamaica.",
+        "zh": "当地种类不尽相同，比如波多黎各有淡朗姆酒，巴巴多斯和牙买加有深色朗姆酒。"
+      },
+      {
+        "source": "BBC: On the mofongo trail in Puerto Rico",
+        "en": "But pinning mofongo to a specific place in Puerto Rico is challenging, if not outright impossible.",
+        "zh": "但将 mofongo 固定在波多黎各的某个特定地点即使不是完全不可能，也是具有挑战性的。"
+      }
+    ]
   }
 }

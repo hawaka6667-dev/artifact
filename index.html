@@ -11,7 +11,7 @@
     <div>
       <div class="portal-title-row">
         <h1>Artifact</h1>
-        <button type="button" id="portal-ver-trigger" class="portal-ver-btn" title="主页版本与组件变更记录">v0.4.0</button>
+        <button type="button" id="portal-ver-trigger" class="portal-ver-btn" title="主页版本与组件变更记录">v0.5.0</button>
       </div>
       <p class="intro">交互式作品 / Interactive artifacts</p>
     </div>
@@ -37,7 +37,7 @@
       </div>
       <input id="search-input" class="search-input" type="search" placeholder="搜索..." aria-label="搜索作品">
       <select id="sort-select" class="sort-select" aria-label="排序方式">
-        <option value="default">默认排序</option>
+        <option value="default">自定义 / 默认</option>
         <option value="rating-desc">评分高→低</option>
         <option value="rating-asc">评分低→高</option>
         <option value="recent">最近评价</option>
@@ -63,6 +63,7 @@
               导入
               <input id="input-import-ratings" type="file" accept="application/json" hidden>
             </label>
+            <button type="button" id="btn-reset-order" class="ghost-btn" title="恢复卡片默认顺序">重置顺序</button>
           </div>
         </div>
       </details>
@@ -495,7 +496,7 @@
   <footer class="portal-footer">
     <span>各作品版本内标于目录 <code>artifact.json</code></span>
     <span class="footer-sep">·</span>
-    <button type="button" id="portal-ver-footer" class="portal-ver-btn">主页组件 v0.4.0</button>
+    <button type="button" id="portal-ver-footer" class="portal-ver-btn">主页组件 v0.5.0</button>
   </footer>
 
   <dialog id="portal-changelog-dialog" class="portal-dialog" aria-labelledby="portal-dialog-title">

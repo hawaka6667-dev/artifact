@@ -1,6 +1,6 @@
 {
   "name": "artifact-portal",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "components": [
     "index.html",
     "portal.css",
@@ -8,6 +8,11 @@
     "portal.json"
   ],
   "changelog": [
+    {
+      "version": "0.5.0",
+      "date": "2026-12-07",
+      "summary": "支持卡片拖拽排序与顺序本地记忆（含排序浮层内一键重置默认顺序）。"
+    },
     {
       "version": "0.4.0",
       "date": "2026-12-06",

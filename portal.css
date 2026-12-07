@@ -371,6 +371,17 @@ body {
   background: var(--surface-hover);
 }
 
+.artifact-card[draggable="true"] {
+  cursor: grab;
+}
+
+.artifact-card.is-dragging {
+  opacity: 0.45;
+  transform: scale(0.985);
+  border-color: var(--accent);
+  cursor: grabbing;
+}
+
 .artifact-card[hidden] {
   display: none;
 }

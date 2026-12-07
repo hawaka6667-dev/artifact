@@ -7,12 +7,18 @@
 
 const STORAGE_KEY = 'artifact-portal-ratings-v1';
 const VIEW_STORAGE_KEY = 'artifact-portal-view-v1';
+const ORDER_STORAGE_KEY = 'artifact-portal-order-v1';
 
 const PORTAL_FALLBACK_META = {
   name: 'artifact-portal',
-  version: '0.4.0',
+  version: '0.5.0',
   components: ['index.html', 'portal.css', 'portal.js', 'portal.json'],
   changelog: [
+    {
+      version: '0.5.0',
+      date: '2026-12-07',
+      summary: '支持卡片拖拽排序与顺序本地记忆（含排序浮层内一键重置默认顺序）。'
+    },
     {
       version: '0.4.0',
       date: '2026-12-06',
@@ -189,15 +195,41 @@ async function hydrateArtifactVersions(cards) {
 async function initPortal() {
   const grid = document.getElementById('artifact-grid');
   const cards = Array.from(grid.querySelectorAll('.artifact-card'));
-  cards.forEach((card, index) => {
-    card.dataset.order = String(index);
-  });
+  const defaultSlugs = cards.map((card) => card.dataset.slug || '');
+
+  function applyOrderList(slugOrder) {
+    const pos = new Map();
+    slugOrder.forEach((slug, idx) => {
+      if (slug && !pos.has(slug)) pos.set(slug, idx);
+    });
+    let nextIdx = pos.size;
+    cards.forEach((card) => {
+      const slug = card.dataset.slug || '';
+      if (!pos.has(slug)) {
+        pos.set(slug, nextIdx);
+        nextIdx += 1;
+      }
+      card.dataset.order = String(pos.get(slug));
+    });
+  }
+
+  let initialOrder = defaultSlugs;
+  try {
+    const savedOrder = JSON.parse(localStorage.getItem(ORDER_STORAGE_KEY) || 'null');
+    if (Array.isArray(savedOrder) && savedOrder.length > 0) {
+      initialOrder = [...savedOrder, ...defaultSlugs];
+    }
+  } catch {
+    // Ignore storage read issues.
+  }
+  applyOrderList(initialOrder);
 
   const searchInput = document.getElementById('search-input');
   const sortSelect = document.getElementById('sort-select');
   const filterChips = Array.from(document.querySelectorAll('.chip[data-filter]'));
   const exportBtn = document.getElementById('btn-export-ratings');
   const importInput = document.getElementById('input-import-ratings');
+  const resetOrderBtn = document.getElementById('btn-reset-order');
   const summaryLabel = document.getElementById('rating-summary-label');
   const statCountEl = document.getElementById('stat-rated-count');
   const statAvgEl = document.getElementById('stat-avg-score');
@@ -475,6 +507,33 @@ async function initPortal() {
 
   updateSummaryAndView();
   initViewControls(grid);
+  initDragSort(grid, cards, {
+    onCommitOrder: (nextSlugs) => {
+      applyOrderList(nextSlugs);
+      try {
+        localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(nextSlugs));
+      } catch {
+        // Ignore storage write issues.
+      }
+      if (sortSelect.value !== 'default') {
+        sortSelect.value = 'default';
+      }
+      updateSummaryAndView();
+      showToast('已更新卡片顺序');
+    }
+  });
+  resetOrderBtn?.addEventListener('click', () => {
+    try {
+      localStorage.removeItem(ORDER_STORAGE_KEY);
+    } catch {
+      // Ignore storage remove issues.
+    }
+    applyOrderList(defaultSlugs);
+    sortSelect.value = 'default';
+    updateSummaryAndView();
+    managePop.open = false;
+    showToast('已恢复默认顺序');
+  });
   await Promise.allSettled([
     initPortalSelfVersion(),
     hydrateArtifactVersions(cards)
@@ -482,6 +541,79 @@ async function initPortal() {
   if (sortSelect.value === 'version-desc') {
     updateSummaryAndView();
   }
+}
+
+function initDragSort(grid, cards, { onCommitOrder }) {
+  let draggedCard = null;
+  let orderChanged = false;
+
+  cards.forEach((card) => {
+    card.draggable = true;
+    const link = card.querySelector('.card-main');
+    const img = card.querySelector('.card-main img');
+    if (link) link.draggable = false;
+    if (img) img.draggable = false;
+
+    card.addEventListener('pointerdown', (e) => {
+      const interactive = e.target.closest('button, input, select, textarea, .stars-wrap, .note-editor, .note-preview');
+      card.draggable = !interactive;
+    });
+
+    const restoreDraggable = () => {
+      card.draggable = true;
+    };
+    card.addEventListener('pointerup', restoreDraggable);
+    card.addEventListener('pointercancel', restoreDraggable);
+
+    card.addEventListener('dragstart', (e) => {
+      if (!card.draggable) {
+        e.preventDefault();
+        return;
+      }
+      draggedCard = card;
+      orderChanged = false;
+      card.classList.add('is-dragging');
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', card.dataset.slug || '');
+      }
+    });
+
+    card.addEventListener('dragend', () => {
+      card.classList.remove('is-dragging');
+      card.draggable = true;
+      const didChange = orderChanged;
+      draggedCard = null;
+      orderChanged = false;
+      if (didChange) {
+        const nextSlugs = Array.from(grid.querySelectorAll('.artifact-card')).map(
+          (el) => el.dataset.slug || ''
+        );
+        onCommitOrder(nextSlugs);
+      }
+    });
+  });
+
+  grid.addEventListener('dragover', (e) => {
+    if (!draggedCard) return;
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+    const target = e.target.closest('.artifact-card');
+    if (!target || target === draggedCard || target.hidden) return;
+
+    const children = Array.from(grid.children);
+    const dragIdx = children.indexOf(draggedCard);
+    const targetIdx = children.indexOf(target);
+    if (dragIdx < 0 || targetIdx < 0) return;
+
+    if (dragIdx < targetIdx) target.after(draggedCard);
+    else target.before(draggedCard);
+    orderChanged = true;
+  });
+
+  grid.addEventListener('drop', (e) => {
+    if (draggedCard) e.preventDefault();
+  });
 }
 
 function initViewControls(grid) {

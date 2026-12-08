@@ -95,10 +95,14 @@ function allCardsAllBooks() {
   return [...ASTRO_CARDS, ...LUNAR_CARDS, ...REGIONS_CARDS, ...CLAUDE_CARDS, ...(state.customCards || [])];
 }
 
-function activeBookCards() {
-  const custom = (state.customCards || []).filter((c) => (c.book || 'astro') === activeBook);
-  const base = BOOK_CARD_MAP[activeBook] || ASTRO_CARDS;
+function cardsForBook(bookId) {
+  const custom = (state.customCards || []).filter((c) => (c.book || 'astro') === bookId);
+  const base = BOOK_CARD_MAP[bookId] || [];
   return [...base, ...custom];
+}
+
+function activeBookCards() {
+  return cardsForBook(activeBook);
 }
 
 function findCardById(id) {
@@ -398,16 +402,11 @@ function updateRunPills() {
   const cfg = getBookCfg(activeBook);
 
   const bookOpts = $('#book-select').options;
-  const allCounts = {
-    astro: ASTRO_CARDS.length,
-    lunar: LUNAR_CARDS.length,
-    regions: REGIONS_CARDS.length,
-    claude: CLAUDE_CARDS.length,
-  };
   for (const opt of bookOpts) {
     const cname = tr(uiLang(), 'bookNames')[opt.value] || opt.value;
-    const cnt = allCounts[opt.value] || 0;
-    opt.textContent = `${cname} (${cnt})`;
+    const bAll = computeRunStats(cardsForBook(opt.value), state).all;
+    const bDone = bAll.mastered + bAll.learning;
+    opt.textContent = `${cname} (${bDone}/${bAll.total})`;
   }
 
   $('#total-count-badge').textContent = String(allCardsAllBooks().length);

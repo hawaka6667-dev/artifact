@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.24.1 (2026-12-08)
+- **Book Completion Progress Indicator (`#book-select`)**:
+  - Updated `#book-select` options to display live `learned/total` progress (e.g. `257/257 ✓`, `80/80 ✓`, `16/62`, `35/35 ✓`) matching the adjacent category selector, making completed vs. in-progress books immediately clear.
+
 ## v0.24.0 (2026-12-07)
 - **Clean Separation: `Space = Hint Toggle` & `1/2/3 = Dedicated Pass`**:
   - **`Space` (`💡 看提示`)**: Toggles full EN+ZH meaning, `Dim/Veil`-modulated cues, and etymology/word-family panels cleanly (`recall <-> detail`) without ever triggering a grade.

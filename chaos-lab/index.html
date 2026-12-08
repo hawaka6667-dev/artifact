@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chaos Lab</title>
+<meta name="claude:search" content="Interactive chaos simulator. Two copies of the same system start a hair apart and drift away from each other: the Lorenz attractor (butterfly effect), a double pendulum, and the logistic map bifurcation diagram. Sliders change parameters and the initial gap; a log-scale chart shows exponential divergence.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#eef1f6;--panel:#fff;--ink:#14213d;--mute:#5b6b85;--a:#d1495b;--b:#00798c;--line:#c9d2e0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a2b;--panel:#16233a;--ink:#e8edf5;--mute:#9aabc4;--a:#ff7a8a;--b:#4fd1c5;--line:#2c3d5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a2b;--panel:#16233a;--ink:#e8edf5;--mute:#9aabc4;--a:#ff7a8a;--b:#4fd1c5;--line:#2c3d5c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Bricolage Grotesque',system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 18px 44px}
+h1{font-size:clamp(30px,5.5vw,50px);line-height:1.02;margin:0 0 8px;font-weight:700;letter-spacing:-.025em}
+.sub{color:var(--mute);margin:0 0 18px;max-width:58ch}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 14px}
+nav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 270px;gap:14px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.stage{position:relative;height:min(64vh,560px);min-height:340px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#cv{width:100%;height:100%;display:block}
+#sp{position:absolute;left:10px;bottom:10px;width:min(250px,46%);height:88px;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid var(--line);border-radius:6px}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.row{margin-bottom:12px}
+.row label{display:flex;justify-content:space-between;font-size:14px}
+.row output{font-variant-numeric:tabular-nums;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--b);margin:4px 0 0}
+.btns{display:flex;gap:8px}
+.legend{margin-top:14px;font-size:14px;color:var(--mute)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 0;vertical-align:-1px}
+#out{margin-top:6px;font-size:14px;font-variant-numeric:tabular-nums}
+.note{max-width:68ch;color:var(--mute);margin:18px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Chaos Lab</h1>
+<p class="sub">Two copies of one system, started a hair apart. Watch the moment they stop agreeing.</p>
+<nav role="tablist" id="tabs"></nav>
+<div class="grid">
+  <div class="stage"><canvas id="cv"></canvas><canvas id="sp"></canvas></div>
+  <aside>
+    <div id="ctl"></div>
+    <div class="btns"><button id="pp">Pause</button><button id="rs">Restart</button></div>
+    <div class="legend"><span class="dot" style="background:var(--a)"></span>A &nbsp; <span class="dot" style="background:var(--b)"></span>B (A plus a tiny gap)</div>
+    <div id="out"></div>
+  </aside>
+</div>
+<p class="note" id="note"></p>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const cv=$('#cv'),ctx=cv.getContext('2d'),sp=$('#sp'),sx=sp.getContext('2d');
+let W=0,H=0,dpr=1,C={},M=null,P=null,paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HN=400,FONT="11px 'Bricolage Grotesque',system-ui,sans-serif";
+const sup=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+function readC(){const s=getComputedStyle(document.documentElement);['bg','ink','mute','a','b','line','panel'].forEach(k=>C[k]=s.getPropertyValue('--'+k).trim())}
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const w=sp.clientWidth,h=sp.clientHeight;sp.width=w*dpr;sp.height=h*dpr;sx.setTransform(dpr,0,0,dpr,0,0);readC();M&&M.layout&&M.layout()}
+function rk4(f,v,h){const k1=f(v),k2=f(v.map((x,i)=>x+h/2*k1[i])),k3=f(v.map((x,i)=>x+h/2*k2[i])),k4=f(v.map((x,i)=>x+h*k3[i]));return v.map((x,i)=>x+h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]))}
+function trail(pts,col,pr){const n=pts.length,K=6,z=Math.ceil(n/K);ctx.lineWidth=1.4;ctx.strokeStyle=col;for(let k=0;k<K;k++){const s=Math.max(0,k*z-1),e=Math.min(n,(k+1)*z);if(e-s<2)continue;ctx.globalAlpha=.12+.88*(k+1)/K;ctx.beginPath();for(let i=s;i<e;i++){const p=pr(pts[i]);i==s?ctx.moveTo(p[0],p[1]):ctx.lineTo(p[0],p[1])}ctx.stroke()}ctx.globalAlpha=1}
+function dot(p,col,r){ctx.fillStyle=col;ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fill()}
+function spark(h,lo,hi,label){const w=sp.clientWidth,hh=sp.clientHeight;sx.clearRect(0,0,w,hh);const y=v=>hh-8-(Math.min(Math.max(v,lo),hi)-lo)/(hi-lo)*(hh-24);sx.strokeStyle=C.line;sx.lineWidth=1;sx.beginPath();sx.moveTo(0,y(0));sx.lineTo(w,y(0));sx.stroke();sx.strokeStyle=C.ink;sx.lineWidth=1.5;sx.beginPath();h.forEach((v,i)=>{const x=i/(HN-1)*w;i?sx.lineTo(x,y(v)):sx.moveTo(x,y(v))});sx.stroke();sx.fillStyle=C.mute;sx.font=FONT;sx.fillText(label,6,13)}
+const gapOut=(m)=>`gap ${m.d.toExponential(1)}`+(m.split==null?' · still together':` · parted at t = ${m.split.toFixed(1)}`);
+
+const MODES={
+lorenz:{name:'Lorenz attractor',spark:1,
+ ctl:[['s','σ (sigma)',0,20,.1,10],['r','ρ (rho)',0,50,.1,28],['b','β (beta)',.5,5,.05,2.67],['e','initial gap',1,10,1,6],['v','speed',.2,3,.1,1.5],['w','skip the quiet start','chk',0,0,1]],live:['s','r','b','v'],th:.05,dt:.005,kw:52,kh:62,zc:25,F(){return v=>[P.s*(v[1]-v[0]),v[0]*(P.r-v[2])-v[1],v[0]*v[1]-P.b*v[2]]},
+ note:'A simplified model of convection in the atmosphere. Path B is drawn on top, so for a while it hides A. When the gap passes 1 the two paths part, and the small chart shows why: the gap climbs in a straight line on a log scale, which is exponential growth. Lower ρ below 24.7 and the chaos dies out.',
+ ang:.5,
+ reset(){const e=Math.pow(10,-P.e);this.A=[1,1,20];this.B=[1+e,1,20];this.ta=[];this.tb=[];this.h=[];this.t=0;this.split=null;this.d=e;ff(this)},
+ step(){const f=this.F(),n=Math.round(4*P.v),dt=this.dt;for(let i=0;i<n;i++){this.A=rk4(f,this.A,dt);this.B=rk4(f,this.B,dt);this.t+=dt;this.ta.push(this.A);this.tb.push(this.B);if(this.ta.length>2200){this.ta.shift();this.tb.shift()}}
+  this.d=Math.hypot(...this.A.map((x,i)=>x-this.B[i]));if(this.d>1&&this.split==null)this.split=this.t;this.h.push(Math.log10(this.d+1e-12));if(this.h.length>HN)this.h.shift()},
+ draw(){ctx.clearRect(0,0,W,H);if(!paused)this.ang+=.0025;const c=Math.cos(this.ang),s=Math.sin(this.ang),k=Math.min(W/this.kw,H/this.kh),pr=p=>[W/2+(p[0]*c-p[1]*s)*k,H*.5+(this.zc-p[2])*k];trail(this.ta,C.a,pr);trail(this.tb,C.b,pr);dot(pr(this.A),C.a,6);dot(pr(this.B),C.b,3.5);spark(this.h,-7,2,'gap, log scale')},
+ out(){return gapOut(this)}},
+pendulum:{name:'Double pendulum',spark:1,
+ ctl:[['t','start angle (°)',20,175,1,120],['e','initial gap',1,10,1,6],['v','speed',.2,3,.1,1],['w','skip the quiet start','chk',0,0,1]],live:['v'],th:.01,
+ note:'Two rods, one hinge, no friction. Both pendulums start from the same angle except for a gap in the upper arm. Below about 60° the motion stays tame and the two stay together for a long time; start higher and the lower arm flips over the top and the pair separate within seconds.',
+ reset(){const e=Math.pow(10,-P.e),t=P.t*Math.PI/180;this.A=[t,0,t,0];this.B=[t+e,0,t,0];this.ta=[];this.tb=[];this.h=[];this.t=0;this.split=null;this.d=e;ff(this)},
+ step(){const g=9.81,f=([a,w,b,u])=>{const d=a-b,D=3-Math.cos(2*d);return[w,(-3*g*Math.sin(a)-g*Math.sin(a-2*b)-2*Math.sin(d)*(u*u+w*w*Math.cos(d)))/D,u,2*Math.sin(d)*(2*w*w+2*g*Math.cos(a)+u*u*Math.cos(d))/D]},n=Math.round(8*P.v);for(let i=0;i<n;i++){this.A=rk4(f,this.A,.002);this.B=rk4(f,this.B,.002);this.t+=.002}
+  this.d=Math.hypot(this.A[0]-this.B[0],this.A[2]-this.B[2]);if(this.d>.5&&this.split==null)this.split=this.t;const tip=v=>[Math.sin(v[0])+Math.sin(v[2]),Math.cos(v[0])+Math.cos(v[2])];this.ta.push(tip(this.A));this.tb.push(tip(this.B));if(this.ta.length>450){this.ta.shift();this.tb.shift()}this.h.push(Math.log10(this.d+1e-12));if(this.h.length>HN)this.h.shift()},
+ draw(){ctx.clearRect(0,0,W,H);const k=Math.min(W/4.6,H*.46/2),ox=W/2,oy=H*.46,pr=p=>[ox+p[0]*k,oy+p[1]*k];trail(this.ta,C.a,pr);trail(this.tb,C.b,pr);
+  [[this.A,C.a,5.5],[this.B,C.b,3.5]].forEach(([v,col,r])=>{const p1=[Math.sin(v[0]),Math.cos(v[0])],p2=[p1[0]+Math.sin(v[2]),p1[1]+Math.cos(v[2])];ctx.strokeStyle=col;ctx.lineWidth=r>5?1:2;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(...pr(p1));ctx.lineTo(...pr(p2));ctx.stroke();dot(pr(p1),col,r);dot(pr(p2),col,r)});dot([ox,oy],C.ink,3);spark(this.h,-7,1,'angle gap, log scale')},
+ out(){return gapOut(this)}},
+logistic:{name:'Logistic map',spark:1,
+ ctl:[['r','growth rate r',2.5,4,.001,3.9],['e','initial gap',1,10,1,6]],
+ note:'A population model: each year x becomes r·x·(1−x). The big picture shows where x settles for every r. Slide r through 3.0, 3.45 and 3.57 to watch one value split into two, four, then chaos. The small plot follows two seeds a hair apart; the Lyapunov exponent λ above zero means gaps grow.',
+ layout(){const o=this.off=document.createElement('canvas'),w=o.width=Math.round(W*dpr),h=o.height=Math.round(H*dpr),c=o.getContext('2d');c.fillStyle=C.ink;c.globalAlpha=.16;const m=22*dpr;for(let i=0;i<w;i++){const r=2.5+1.5*i/(w-1);let x=.5;for(let j=0;j<300;j++)x=r*x*(1-x);for(let j=0;j<120;j++){x=r*x*(1-x);c.fillRect(i,(h-m)-x*(h-m-8*dpr),1,1)}}},
+ reset(){this.calc()},
+ calc(){const r=P.r,e=Math.pow(10,-P.e);let a=.3,b=.3+e;this.oa=[a];this.ob=[b];this.split=null;for(let i=1;i<=2000;i++){a=r*a*(1-a);b=r*b*(1-b);if(i<=60){this.oa.push(a);this.ob.push(b)}if(this.split==null&&Math.abs(a-b)>.1)this.split=i}
+  let x=.3,L=0;for(let i=0;i<500;i++)x=r*x*(1-x);for(let i=0;i<3000;i++){x=r*x*(1-x);L+=Math.log(Math.max(Math.abs(r*(1-2*x)),1e-12))}this.L=L/3000},
+ draw(){ctx.clearRect(0,0,W,H);if(this.off)ctx.drawImage(this.off,0,0,W,H);const X=(P.r-2.5)/1.5*W;ctx.strokeStyle=C.a;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(X,0);ctx.lineTo(X,H-22);ctx.stroke();ctx.fillStyle=C.mute;ctx.font=FONT;[2.5,3,3.5,4].forEach((r,i)=>{const x=(r-2.5)/1.5*W;ctx.textAlign=i==0?'left':i==3?'right':'center';ctx.fillText(r.toFixed(1),x,H-6)});ctx.textAlign='left';
+  const w=sp.clientWidth,h=sp.clientHeight;sx.clearRect(0,0,w,h);[[this.oa,C.a],[this.ob,C.b]].forEach(([o,col])=>{sx.strokeStyle=col;sx.lineWidth=1.4;sx.beginPath();o.forEach((v,i)=>{const x=6+i/59*(w-12),y=h-6-v*(h-24);i?sx.lineTo(x,y):sx.moveTo(x,y)});sx.stroke()});sx.fillStyle=C.mute;sx.font=FONT;sx.fillText('x over 60 years',6,13)},
+ out(){return `λ ≈ ${this.L.toFixed(3)} · ${this.L>.01?'chaotic':'not chaotic'} · `+(this.split==null?'seeds stay together':`seeds part after ${this.split} years`)}}
+};
+
+function ff(m){if(!P.w)return;for(let i=0;i<3000&&!(m.d>m.th);i++)m.step()}
+MODES.rossler=Object.assign(Object.create(MODES.lorenz),{name:'Rössler attractor',P:null,
+ ctl:[['a','a',.1,.3,.005,.2],['b','b',.1,.5,.01,.2],['c','c',2,12,.1,5.7],['e','initial gap',1,10,1,3],['v','speed',.2,6,.1,3],['w','skip the quiet start','chk',0,0,1]],
+ live:['a','b','c','v'],dt:.02,kw:30,kh:34,zc:12,
+ note:'One lazy spiral that now and then kicks up out of the plane: the simplest chaotic flow, with a single fold. Its Lyapunov exponent is small, so the gap grows slowly, which is why the starting gap defaults to 10⁻³. Move c from about 3 up to 6 and watch the loop double again and again before it turns chaotic.',
+ reset(){const e=Math.pow(10,-P.e);this.A=[1,1,.5];this.B=[1+e,1,.5];this.ta=[];this.tb=[];this.h=[];this.t=0;this.split=null;this.d=e;ff(this)},
+ F(){return v=>[-v[1]-v[2],v[0]+P.a*v[1],P.b+v[2]*(v[0]-P.c)]}});
+MODES.henon={name:'Hénon map',spark:1,acc:0,
+ ctl:[['a','a',1,1.42,.005,1.4],['b','b',.1,.4,.005,.3],['e','initial gap',1,10,1,6],['v','steps per second',2,60,1,12],['w','skip the quiet start','chk',0,0,1]],
+ live:['v'],
+ note:'A two-dimensional cousin of the logistic map: stretch, fold, repeat. The grey cloud is the attractor, which has fractal layers; the dots are the two seeds hopping around it. The gap roughly doubles every step, so seeds that start 10⁻⁶ apart disagree after about 30 steps.',
+ layout(){const o=this.off=document.createElement('canvas');o.width=Math.round(W*dpr);o.height=Math.round(H*dpr);this.cloud()},
+ cloud(){const o=this.off,c=o.getContext('2d'),w=o.width,h=o.height,s=w/2.9;c.clearRect(0,0,w,h);c.fillStyle=C.mute;c.globalAlpha=.35;let x=.1,y=.1;for(let i=0;i<30000;i++){const n=[1-P.a*x*x+y,P.b*x];x=n[0];y=n[1];if(i>50&&Math.abs(x)<5)c.fillRect(w/2+x*s,h/2-y*s,1.3*dpr,1.3*dpr)}},
+ reset(){const g=p=>[1-P.a*p[0]*p[0]+p[1],P.b*p[0]],e=Math.pow(10,-P.e);let p=[.1,.1];for(let i=0;i<100;i++)p=g(p);this.A=p;this.B=[p[0]+e,p[1]];this.ta=[];this.tb=[];this.h=[];this.t=0;this.split=null;this.d=e;this.acc=0;if(this.off)this.cloud();if(P.w)for(let i=0;i<80&&!(this.d>.01);i++)this.it()},
+ it(){const g=p=>[1-P.a*p[0]*p[0]+p[1],P.b*p[0]];this.A=g(this.A);this.B=g(this.B);if(!(Math.abs(this.A[0])<1e3)){this.A=[.1,.1];this.B=[.1+1e-6,.1]}this.t++;this.d=Math.hypot(this.A[0]-this.B[0],this.A[1]-this.B[1]);if(this.d>.3&&this.split==null)this.split=this.t;this.ta.push(this.A);this.tb.push(this.B);if(this.ta.length>40){this.ta.shift();this.tb.shift()}this.h.push(Math.log10(this.d+1e-12));if(this.h.length>HN)this.h.shift()},
+ step(){this.acc+=P.v/60;while(this.acc>=1){this.acc--;this.it()}},
+ draw(){ctx.clearRect(0,0,W,H);if(this.off)ctx.drawImage(this.off,0,0,W,H);const s=W/2.9,pr=p=>[W/2+p[0]*s,H/2-p[1]*s];[[this.ta,C.a,4],[this.tb,C.b,2.5]].forEach(([o,col,r])=>o.forEach((p,i)=>{ctx.globalAlpha=.15+.85*(i+1)/o.length;dot(pr(p),col,i==o.length-1?r+2:r*.6)}));ctx.globalAlpha=1;spark(this.h,-7,1,'gap, log scale')},
+ out(){return gapOut(this)}};
+MODES.three={name:'Three bodies',spark:1,R:2.2,
+ ctl:[['k','shake the start',0,.15,.005,.04],['e','initial gap',1,10,1,6],['v','speed',.2,3,.1,1],['w','skip the quiet start','chk',0,0,1]],
+ live:['v'],th:.02,
+ note:'Three equal masses pulling on one another. With the shake at 0 the start is the famous figure-eight orbit, which is almost stable; nudge the velocities and it falls apart into chaos. Each body of copy B starts a hair from copy A, and the gap blows up after the close encounters. Rough physics: a small softening term keeps close passes from breaking the integrator.',
+ reset(){const e=Math.pow(10,-P.e),k=1+P.k,x=-.97000436,y=.24308753,u=-.93240737*k,v=-.86473146*k;this.A=[x,y,-x,-y,0,0,-u/2,-v/2,-u/2,-v/2,u,v];this.B=this.A.slice();this.B[0]+=e;this.ta=[];this.tb=[];this.h=[];this.t=0;this.split=null;this.d=e;ff(this)},
+ F(s){const ac=[0,0,0,0,0,0];for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(i!=j){const dx=s[2*j]-s[2*i],dy=s[2*j+1]-s[2*i+1],r2=dx*dx+dy*dy+1e-4,r3=r2*Math.sqrt(r2);ac[2*i]+=dx/r3;ac[2*i+1]+=dy/r3}return s.slice(6).concat(ac)},
+ step(){const f=s=>this.F(s),n=Math.round(20*P.v);for(let i=0;i<n;i++){this.A=rk4(f,this.A,.002);this.B=rk4(f,this.B,.002);this.t+=.002}this.d=Math.hypot(...[0,1,2,3,4,5].map(i=>this.A[i]-this.B[i]));if(this.d>.3&&this.split==null)this.split=this.t;this.ta.push(this.A);this.tb.push(this.B);if(this.ta.length>300){this.ta.shift();this.tb.shift()}this.h.push(Math.log10(this.d+1e-12));if(this.h.length>HN)this.h.shift();this.R=Math.max(2.2,1.1*Math.max(...this.A.slice(0,6).map(v=>Math.abs(v))))},
+ draw(){ctx.clearRect(0,0,W,H);const k=Math.min(W,H)/(2*this.R),pr=p=>[W/2+p[0]*k,H/2-p[1]*k];[0,1,2].forEach(i=>{trail(this.tb.map(s=>[s[2*i],s[2*i+1]]),C.b,pr);trail(this.ta.map(s=>[s[2*i],s[2*i+1]]),C.a,pr)});[0,1,2].forEach(i=>{dot(pr([this.A[2*i],this.A[2*i+1]]),C.a,6);dot(pr([this.B[2*i],this.B[2*i+1]]),C.b,3.5)});spark(this.h,-7,1,'gap, log scale')},
+ out(){return gapOut(this)}};
+MODES.collatz={name:'Collatz',spark:0,
+ ctl:[['n','start number',2,3000,1,27]],
+ note:'Halve an even number, triple an odd one and add 1. Every start ever tested ends at 1, yet nobody has proved it. Unlike the logistic map there is no tiny gap here: integers have no “almost equal”, so n and n+1 are as close as two starts can be, and still their paths can differ wildly in length. Placeholder tab: next step could be a hailstone chart for many starts at once.',
+ reset(){const run=n=>{const o=[n];while(n>1&&o.length<5000){n=n%2?3*n+1:n/2;o.push(n)}return o};this.oa=run(P.n);this.ob=run(P.n+1);this.L=Math.max(this.oa.length,this.ob.length);this.mx=Math.max(...this.oa,...this.ob);const p=o=>`${o[0]}: ${o.length-1} steps, peak ${Math.max(...o)}`;this.txt=p(this.oa)+' · '+p(this.ob)},
+ draw(){ctx.clearRect(0,0,W,H);const ly=Math.log10(this.mx)||1,X=i=>30+i/((this.L-1)||1)*(W-50),Y=v=>H-26-Math.log10(v)/ly*(H-56);[[this.ob,C.b],[this.oa,C.a]].forEach(([o,col])=>{ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.beginPath();o.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke()});ctx.fillStyle=C.mute;ctx.font=FONT;ctx.fillText('value, log scale',10,16);ctx.textAlign='right';ctx.fillText('steps',W-10,H-8);ctx.textAlign='left'},
+ out(){return this.txt}};
+function build(){const box=$('#ctl');box.innerHTML='';M.ctl.forEach(([k,lab,mn,mx,st,df])=>{if(P[k]==null)P[k]=df;const d=document.createElement('div');d.className='row';if(mn==='chk'){d.innerHTML=`<label><span><input id="i_${k}" type="checkbox"${P[k]?' checked':''}> ${lab}</span></label>`;d.querySelector('input').onchange=e=>{P[k]=e.target.checked?1:0;M.reset()};box.appendChild(d);return}d.innerHTML=`<label for="i_${k}">${lab}<output></output></label><input id="i_${k}" type="range" min="${mn}" max="${mx}" step="${st}" value="${P[k]}">`;const i=d.querySelector('input'),o=d.querySelector('output'),show=()=>{o.textContent=k=='e'?'10'+'⁻'+sup(P[k]):(+P[k]).toFixed(st<.01?3:st<1?2:0)};show();i.oninput=()=>{P[k]=+i.value;show();if(!(M.live||[]).includes(k))M.reset()};box.appendChild(d)})}
+function setMode(key){M=MODES[key];M.P=M.P||{};P=M.P;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==key));build();$('#note').textContent=M.note;sp.style.display=M.spark?'block':'none';M.reset();size()}
+Object.entries(MODES).forEach(([k,m])=>{const b=document.createElement('button');b.textContent=m.name;b.dataset.k=k;b.setAttribute('role','tab');b.onclick=()=>setMode(k);$('#tabs').appendChild(b)});
+$('#pp').onclick=e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause'};
+$('#rs').onclick=()=>M.reset();
+if(paused)$('#pp').textContent='Resume';
+addEventListener('resize',size);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{readC();M&&M.layout&&M.layout()});
+function loop(){if(!paused&&M.step)M.step();M.draw();$('#out').textContent=M.out();requestAnimationFrame(loop)}
+setMode('lorenz');
+if(paused){for(let i=0;i<300;i++)MODES.lorenz.step()}
+loop();
+</script>
+</body>
+</html>

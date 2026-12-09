@@ -8,7 +8,7 @@
   --h: #4a3f9e; --e: #d8456b; --sel: #f1e8fa; --on-h: #ffffff;
   --good: #1f8f5a; --warn: #b7791f; --bad: #c0392b;
   --stage-a: #f9e6ee; --stage-b: #e9e1f5;
-  --k-virus: #6f5de0; --k-bac: #1f8f80; --k-animal: #d8456b; --k-plant: #4a9a35; --k-fungi: #b8860b; --k-arthro: #8a6244; --k-organelle: #c4501f; --k-molecule: #2f7fc4; --k-device: #5d6b82; --k-micro: #a04a8f;
+  --k-virus: #6f5de0; --k-bac: #1f8f80; --k-animal: #d8456b; --k-plant: #4a9a35; --k-fungi: #b8860b; --k-arthro: #8a6244; --k-organelle: #c4501f; --k-molecule: #2f7fc4; --k-device: #5d6b82; --k-micro: #a04a8f; --k-dust: #8a6f7e;
   --display: 'Space Grotesk', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --body: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
@@ -19,7 +19,7 @@
     --h: #a79bff; --e: #ff7a9c; --sel: #2a2045; --on-h: #130f1f;
     --good: #5fd39a; --warn: #e8b84a; --bad: #ff7a7a;
     --stage-a: #2e1c40; --stage-b: #120d22;
-    --k-virus: #a99dff; --k-bac: #5fd3c3; --k-animal: #ff7a9c; --k-plant: #93d67c; --k-fungi: #e8b84a; --k-arthro: #d0a27a; --k-organelle: #ff9a5c; --k-molecule: #6bb8ff; --k-device: #aab3c2; --k-micro: #d98bc8;
+    --k-virus: #a99dff; --k-bac: #5fd3c3; --k-animal: #ff7a9c; --k-plant: #93d67c; --k-fungi: #e8b84a; --k-arthro: #d0a27a; --k-organelle: #ff9a5c; --k-molecule: #6bb8ff; --k-device: #aab3c2; --k-micro: #d98bc8; --k-dust: #c9aebc;
     color-scheme: dark;
   }
 }
@@ -28,7 +28,7 @@
   --h: #a79bff; --e: #ff7a9c; --sel: #2a2045; --on-h: #130f1f;
   --good: #5fd39a; --warn: #e8b84a; --bad: #ff7a7a;
   --stage-a: #2e1c40; --stage-b: #120d22;
-  --k-virus: #a99dff; --k-bac: #5fd3c3; --k-animal: #ff7a9c; --k-plant: #93d67c; --k-fungi: #e8b84a; --k-arthro: #d0a27a; --k-organelle: #ff9a5c; --k-molecule: #6bb8ff; --k-device: #aab3c2; --k-micro: #d98bc8;
+  --k-virus: #a99dff; --k-bac: #5fd3c3; --k-animal: #ff7a9c; --k-plant: #93d67c; --k-fungi: #e8b84a; --k-arthro: #d0a27a; --k-organelle: #ff9a5c; --k-molecule: #6bb8ff; --k-device: #aab3c2; --k-micro: #d98bc8; --k-dust: #c9aebc;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -849,6 +849,63 @@ MODELS.tardigrade = () => {
   body.rotation.z = 0.06; g.add(body);
   return { obj: g, tick: null };
 };
+
+/* ---------- dusts: lunar regolith and occupational dusts ---------- */
+function jag(geo, amp, sx, sy, sz) {            // position-hashed radial noise, so duplicated vertices move together
+  const p = geo.attributes.position, v = new T.Vector3(), h = q => { const s = Math.sin(q.x * 127.1 + q.y * 311.7 + q.z * 74.7) * 43758.5453; return s - Math.floor(s); };
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    const k = 1 + amp * (h(v.clone().multiplyScalar(1.7)) * 2 - 1);
+    p.setXYZ(i, v.x * k * (sx || 1), v.y * k * (sy || 1), v.z * k * (sz || 1));
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+const hardMat = (c, o) => mat(c, Object.assign({ flatShading: true, roughness: 0.45 }, o));
+
+/* lunar dust: never weathered, so angular glassy agglutinate with sharp shards; charged by the Sun's UV (photoelectric effect) */
+MODELS.lunardust = () => {
+  const g = new T.Group(), R = rng(41);
+  g.add(new T.Mesh(jag(new T.IcosahedronGeometry(1, 2), 0.32, 1.15, 0.85, 1), hardMat(0x8b8890, { roughness: 0.6 })));
+  const dirs = fib(34);
+  g.add(spikesAt(new T.ConeGeometry(0.08, 0.5, 4), hardMat(0xd3d1d8, { roughness: 0.25 }), dirs.slice(0, 22).map(d => ({ n: d, p: d.clone().multiplyScalar(1.05) })))); // sharp shards
+  dirs.slice(22).forEach((d, i) => g.add(sphere(0.07 + R() * 0.07, mat(i % 3 ? 0x3b4256 : 0xb98a4a, { metalness: 0.7, roughness: 0.15 }), d.x * 1.08, d.y * 0.95, d.z * 1.05))); // glass beads
+  g.add(dots(fib(44).map(v => v.multiplyScalar(1.22)), 0.035, mat(0xff8a5c, { emissive: 0xaa3a10, emissiveIntensity: 0.5 })));   // positive surface charge
+  g.add(sphere(1.55, glass(0x9ad0ff, 0.07)));                                                                                     // charge halo
+  return { obj: g, tick: null };
+};
+
+/* respirable crystalline silica: a quartz splinter with a six-sided shaft and sharp conchoidal fractures */
+MODELS.silica = () => {
+  const g = new T.Group(), q = glass(0xd7ecf5, 0.62, { flatShading: true, roughness: 0.15 });
+  g.add(new T.Mesh(new T.CylinderGeometry(0.5, 0.5, 2.0, 6), q));
+  const tip = new T.Mesh(new T.ConeGeometry(0.5, 0.75, 6), q); tip.position.y = 1.375; g.add(tip);
+  const broken = new T.Mesh(jag(new T.ConeGeometry(0.5, 0.5, 6), 0.38), hardMat(0xe8f4fa, { transparent: true, opacity: 0.8 })); broken.position.y = -1.2; broken.rotation.x = Math.PI; g.add(broken); // fractured end
+  const R = rng(17);
+  for (let i = 0; i < 6; i++) { const a = R() * 6.28, y = -0.8 + R() * 1.6, c = new T.Mesh(new T.TetrahedronGeometry(0.13 + R() * 0.07), hardMat(0xbfe0ee)); c.position.set(Math.cos(a) * 0.55, y, Math.sin(a) * 0.55); c.rotation.set(R() * 3, R() * 3, R() * 3); g.add(c); } // chips
+  g.rotation.z = 0.5;
+  return { obj: g, tick: null };
+};
+
+/* chrysotile asbestos: a bundle of long, thin, curly fibrils that splay apart at the ends */
+MODELS.asbestos = () => {
+  const g = new T.Group(), R = rng(23), fm = mat(0xc9bfa0, { roughness: 0.7 });
+  for (let i = 0; i < 9; i++) {
+    const a = i / 9 * Math.PI * 2, r0 = i ? 0.16 : 0, ph = R() * 6, pts = [];
+    for (let j = 0; j <= 24; j++) { const t = j / 24, sp = Math.pow(Math.abs(t * 2 - 1), 2.2) * 0.75, rr = r0 + sp * (0.5 + R() * 0.1); pts.push(V3((t - 0.5) * 6, Math.cos(a + 0.4 * Math.sin(t * 6 + ph)) * rr, Math.sin(a + 0.4 * Math.sin(t * 6 + ph)) * rr)); }
+    g.add(tube(pts, 0.09, fm, 60, 6));
+  }
+  return { obj: g, tick: null };
+};
+
+/* coal dust: black, angular, layered, pitted */
+MODELS.coaldust = () => {
+  const g = new T.Group(), R = rng(29);
+  g.add(new T.Mesh(jag(new T.IcosahedronGeometry(1, 2), 0.3, 1.3, 0.78, 1), hardMat(0x1b1b21, { roughness: 0.35, metalness: 0.15 })));
+  for (let i = 0; i < 4; i++) { const pl = new T.Mesh(jag(new T.BoxGeometry(2.0 - i * 0.2, 0.03, 1.5 - i * 0.2), 0.2), hardMat(0x4a4a54, { roughness: 0.5 })); pl.position.y = -0.35 + i * 0.24; pl.rotation.y = i * 0.35; g.add(pl); } // bedding planes
+  g.add(dots(fib(30).map((v, i) => v.multiplyScalar(0.98).multiply(V3(1.25, 0.76, 0.95))), 0.04, mat(0x050507), R)); // pores
+  return { obj: g, tick: null };
+};
 /* ---------- locales: one dictionary per language, same key tree ---------- */
 const LOCALES = {
   en: {
@@ -873,6 +930,7 @@ const LOCALES = {
         },
         limits_title: 'Known limits',
         limits: {
+          dust: 'Dust grains are generic random shapes made for illustration, not a specific measured grain; their sizes and health notes are written from memory and not yet cited.',
           nano: 'The molecule and chip models are schematic: DNA base order is random, the water molecule shows only atoms and bonds, and the FinFET is a simplified single-device sketch, not a process layout.',
           sizes: 'Sizes are typical ranges written from memory and not yet cited.',
           template: 'Every bacterium is built from one shared rod, coccus or spiral template.',
@@ -897,9 +955,9 @@ const LOCALES = {
         pri: { high: 'High priority', mid: 'Medium', low: 'Low' }, effort: 'Effort',
         spec_title: 'Per-specimen self-rating', col_name: 'Specimen', col_fid: 'Model fidelity', col_issue: 'Known issue', col_size: 'Size source',
         size_src: 'Typical range, not cited', no_issue: '–',
-        issue: { nano: 'Schematic', template: 'Shared bacterial template', compressed: 'Tail is shortened for display', insect: 'Legs simplified, no scales', cmv: 'Simplified capsid' },
+        issue: { dust: 'Generic random grain', nano: 'Schematic', template: 'Shared bacterial template', compressed: 'Tail is shortened for display', insect: 'Legs simplified, no scales', cmv: 'Simplified capsid' },
         log_title: 'Change log',
-        log: { 5: 'Added the mitochondrion, the water molecule, the DNA double helix and an EUV-lithography FinFET. The stack now spans 0.1 nm to 10 mm, so the ruler, the scale bar and the stack positions were rescaled; Tersicoccus phoenicis and the tardigrade were added as well.', 4: 'Added the northern house mosquito. Both mosquitoes were rebuilt from a China CDC reference photograph: the Asian tiger mosquito has a white median stripe, banded hind legs, wings folded over the abdomen and a head-down stance; the house mosquito is brown and unbanded.', 3: 'Mosquito checked against a written description of Aedes aegypti: white lyre markings and scutellum, pale clypeus and pedicel, white-tipped palps, dark proboscis, banded hind tarsi ending in a white segment, pale knee spots. Not yet traced from photographs.', 1: 'First version: 28 specimens, log-scale stack, 3D stage with cutaway, two languages.', 2: 'Added cytomegalovirus, mosquito and housefly; a live scale bar; panning; a floating language switch with separate locale dictionaries; this self-assessment and the monitor page. The mosquito model was rebuilt with a tapered banded abdomen, banded legs and feathery antennae.' }
+        log: { 5: 'Added the mitochondrion, the water molecule, the DNA double helix and an EUV-lithography FinFET. The stack now spans 0.1 nm to 10 mm, so the ruler, the scale bar and the stack positions were rescaled; Tersicoccus phoenicis the tardigrade, lunar dust and three occupational dusts (silica, asbestos, coal) were added as well.', 4: 'Added the northern house mosquito. Both mosquitoes were rebuilt from a China CDC reference photograph: the Asian tiger mosquito has a white median stripe, banded hind legs, wings folded over the abdomen and a head-down stance; the house mosquito is brown and unbanded.', 3: 'Mosquito checked against a written description of Aedes aegypti: white lyre markings and scutellum, pale clypeus and pedicel, white-tipped palps, dark proboscis, banded hind tarsi ending in a white segment, pale knee spots. Not yet traced from photographs.', 1: 'First version: 28 specimens, log-scale stack, 3D stage with cutaway, two languages.', 2: 'Added cytomegalovirus, mosquito and housefly; a live scale bar; panning; a floating language switch with separate locale dictionaries; this self-assessment and the monitor page. The mosquito model was rebuilt with a tapered banded abdomen, banded legs and feathery antennae.' }
       },
       mon: {
         title: 'Monitor', intro: 'How this page is running in your browser, and whether every model still builds.',
@@ -911,8 +969,9 @@ const LOCALES = {
         cover: 'Coverage by type'
       }
     },
-    kind: { virus: 'Virus', bac: 'Bacterium', animal: 'Animal cell', plant: 'Plant cell', fungi: 'Fungus', arthro: 'Arthropod', micro: 'Microscopic animal', organelle: 'Organelle', molecule: 'Molecule', device: 'Device' },
+    kind: { virus: 'Virus', bac: 'Bacterium', animal: 'Animal cell', plant: 'Plant cell', fungi: 'Fungus', arthro: 'Arthropod', dust: 'Dust', micro: 'Microscopic animal', organelle: 'Organelle', molecule: 'Molecule', device: 'Device' },
     part: {
+      lunar_body: 'Glassy agglutinate grain', shards: 'Fresh sharp shards', glass_beads: 'Glass spherules', charge: 'Surface charge (solar UV, photoelectric)', quartz: 'Quartz crystal (SiO₂)', fracture: 'Conchoidal fracture and chips', fibrils: 'Fibril bundle (chrysotile)', coal_body: 'Coal particle (carbon-rich)', coal_beds: 'Bedding planes', coal_pores: 'Pores',
       td_body: 'Segmented body', td_legs: 'Eight stubby legs', claws: 'Claws (4 per foot)', buccal: 'Mouth (buccal opening)',
       oxygen: 'Oxygen atom (δ−)', hydrogen: 'Hydrogen atoms (δ+, 104.5°)',
       backbone: 'Sugar-phosphate backbones', base_at: 'Base pairs, A–T (2 H-bonds)', base_gc: 'Base pairs, G–C (3 H-bonds)',
@@ -939,6 +998,10 @@ const LOCALES = {
       water: { name: 'Water molecule', desc: 'Two hydrogens bonded to one oxygen at 104.5°, with an O–H bond of 0.0958 nm. The bent shape makes it polar, so molecules link by hydrogen bonds. The shape here is the van der Waals envelope, about 0.4 nm across.' },
       dna: { name: 'DNA double helix', desc: 'B-form DNA is about 2 nm wide and turns once every 3.4 nm, with roughly 10.5 base pairs per turn. Two antiparallel sugar-phosphate backbones wrap a core of A–T and G–C pairs, leaving a wide major groove and a narrow minor groove. Three turns are shown, with random base order.' },
       euv: { name: 'EUV lithography node (FinFET)', desc: 'Extreme-ultraviolet light of 13.5 nm prints the finest layers of chips. Shown is a FinFET: three silicon fins wrapped by metal gates over high-k oxide, with the EUV wave drawn above at 13.5 nm wavelength. Node names such as 3 nm are marketing labels, not a length of any feature; real fin pitch is roughly 25–30 nm.' },
+      lunardust: { name: 'Lunar dust (electrostatic)', desc: 'With no wind or water to wear it down, lunar dust below about 20 µm stays jagged, with glassy edges, shards and tiny glass beads. Solar ultraviolet light knocks electrons off the grains, so they carry static charge and cling to every surface, and can levitate above the ground. Apollo crews reported throat and eye irritation from it.' },
+      silica: { name: 'Respirable silica dust', desc: 'Sharp quartz fragments of roughly 0.5–5 µm made when rock, sand or concrete is cut, drilled or blasted. Deep in the lung they provoke scarring, causing silicosis, and crystalline silica is classed as a human carcinogen.' },
+      asbestos: { name: 'Asbestos fibre (chrysotile)', desc: 'A bundle of long, thin, curly fibrils; a regulated fibre is longer than 5 µm and thinner than 3 µm. The lung cannot clear them, and they are linked to asbestosis, lung cancer and mesothelioma, often decades after exposure.' },
+      coaldust: { name: 'Coal dust', desc: 'Black, angular, layered grains of carbon-rich material released in mining and handling. Years of inhaling the respirable fraction cause coal workers\' pneumoconiosis, known as black lung.' },
       tardigrade: { name: 'Tardigrade (water bear)', desc: 'A plump, eight-legged animal 0.3–0.5 mm long that lives in films of water on moss and lichen. It can dry out into a "tun" and survive extreme cold, radiation and even vacuum. Modeled loosely from a reference photograph, with smooth skin and four claws per foot.' },
       mito: { name: 'Mitochondrion', desc: 'The organelle that makes most of a cell\'s ATP. A smooth outer membrane encloses an inner membrane folded into cristae, where the respiratory chain and ATP synthase sit. The matrix holds its own small circular DNA and ribosomes. Typically 0.5–10 µm long, here drawn as one rod.' },
       saureus: { name: 'Staphylococcus aureus', desc: 'A Gram-positive coccus that divides in several planes, so cells pile up in grape-like clusters. It lives on skin and in the nose, and can cause skin infections and enterotoxin food poisoning. Methicillin-resistant MRSA is a long-standing hospital problem.' },
@@ -993,6 +1056,7 @@ const LOCALES = {
         },
         limits_title: '已知局限',
         limits: {
+          dust: '粉尘颗粒是为说明而做的通用随机形状，不是某一颗实测的颗粒；尺寸和健康说明凭记忆写成，还没有引用来源。',
           nano: '分子和芯片的模型都是示意：DNA 碱基顺序随机，水分子只画了原子和键，FinFET 是简化的单个器件草图，不是工艺版图。',
           sizes: '尺寸是凭记忆写的典型范围，还没有引用来源。',
           template: '所有细菌都由同一套杆状、球状或螺旋模板生成。',
@@ -1017,9 +1081,9 @@ const LOCALES = {
         pri: { high: '高优先级', mid: '中', low: '低' }, effort: '工作量',
         spec_title: '各样本自评', col_name: '样本', col_fid: '模型保真度', col_issue: '已知问题', col_size: '尺寸来源',
         size_src: '典型范围，未引用', no_issue: '–',
-        issue: { nano: '示意性模型', template: '共用细菌模板', compressed: '尾部为显示而缩短', insect: '足已简化，无鳞片', cmv: '衣壳已简化' },
+        issue: { dust: '通用随机颗粒', nano: '示意性模型', template: '共用细菌模板', compressed: '尾部为显示而缩短', insect: '足已简化，无鳞片', cmv: '衣壳已简化' },
         log_title: '更新记录',
-        log: { 5: '新增线粒体、水分子、DNA 双螺旋和极紫外光刻的 FinFET。栈的范围扩大到 0.1 nm 至 10 mm，所以标尺、比例尺和各标本的位置都重新换算；同时加入了 Tersicoccus phoenicis 和水熊虫。', 4: '新增淡色库蚊。两种蚊子都对照中国疾控中心的一张参考照片重做：白纹伊蚊有白色胸背纵纹、黑白相间的后足、折叠在腹部上方的翅和头低尾高的姿态；淡色库蚊为棕褐色、无白环。', 3: '蚊子对照埃及伊蚊的文字描述做了核对：白色琴形斑纹和小盾片、浅色唇基和梗节、白尖的须、深色的喙、带白环且末节几乎全白的后足跗节、浅色膝斑。还没有对照照片描摹。', 1: '第一版：28 个样本、对数尺度栈、带剖面的 3D 视窗、中英两种语言。', 2: '新增巨细胞病毒、蚊子和家蝇；实时比例尺；平移；顶部浮动的语言切换，并把 locale 拆成独立字典；加入这一页自评和监控页。蚊子模型重做：腹部变细并带白色环带，足有环纹，触角带细毛。' }
+        log: { 5: '新增线粒体、水分子、DNA 双螺旋和极紫外光刻的 FinFET。栈的范围扩大到 0.1 nm 至 10 mm，所以标尺、比例尺和各标本的位置都重新换算；同时加入了 Tersicoccus phoenicis 、水熊虫、月尘，以及三种职业性粉尘（二氧化硅、石棉、煤尘）。', 4: '新增淡色库蚊。两种蚊子都对照中国疾控中心的一张参考照片重做：白纹伊蚊有白色胸背纵纹、黑白相间的后足、折叠在腹部上方的翅和头低尾高的姿态；淡色库蚊为棕褐色、无白环。', 3: '蚊子对照埃及伊蚊的文字描述做了核对：白色琴形斑纹和小盾片、浅色唇基和梗节、白尖的须、深色的喙、带白环且末节几乎全白的后足跗节、浅色膝斑。还没有对照照片描摹。', 1: '第一版：28 个样本、对数尺度栈、带剖面的 3D 视窗、中英两种语言。', 2: '新增巨细胞病毒、蚊子和家蝇；实时比例尺；平移；顶部浮动的语言切换，并把 locale 拆成独立字典；加入这一页自评和监控页。蚊子模型重做：腹部变细并带白色环带，足有环纹，触角带细毛。' }
       },
       mon: {
         title: '监控', intro: '页面在你的浏览器里运行得怎么样，以及每个模型是否还能正常生成。',
@@ -1031,8 +1095,9 @@ const LOCALES = {
         cover: '各类别数量'
       }
     },
-    kind: { virus: '病毒', bac: '细菌', animal: '动物细胞', plant: '植物细胞', fungi: '真菌', arthro: '节肢动物', micro: '微型动物', organelle: '细胞器', molecule: '分子', device: '器件' },
+    kind: { virus: '病毒', bac: '细菌', animal: '动物细胞', plant: '植物细胞', fungi: '真菌', arthro: '节肢动物', dust: '粉尘', micro: '微型动物', organelle: '细胞器', molecule: '分子', device: '器件' },
     part: {
+      lunar_body: '玻璃质凝集体颗粒', shards: '新鲜锋利的碎片', glass_beads: '玻璃微珠', charge: '表面电荷（太阳紫外光电效应）', quartz: '石英晶体（SiO₂）', fracture: '贝壳状断口与碎屑', fibrils: '纤维束（温石棉）', coal_body: '煤颗粒（富碳）', coal_beds: '层理面', coal_pores: '孔隙',
       td_body: '分节的体躯', td_legs: '八条短足', claws: '爪（每足 4 枚）', buccal: '口（口孔）',
       oxygen: '氧原子（δ−）', hydrogen: '氢原子（δ+，键角 104.5°）',
       backbone: '糖–磷酸骨架', base_at: '碱基对 A–T（2 个氢键）', base_gc: '碱基对 G–C（3 个氢键）',
@@ -1059,6 +1124,10 @@ const LOCALES = {
       water: { name: '水分子', desc: '一个氧原子连两个氢原子，键角 104.5°，O–H 键长 0.0958 nm。弯曲的形状让它带极性，分子之间靠氢键相连。这里画的是范德华包络，宽约 0.4 nm。' },
       dna: { name: 'DNA 双螺旋', desc: 'B 型 DNA 直径约 2 nm，每 3.4 nm 转一圈，每圈约 10.5 个碱基对。两条反向平行的糖–磷酸骨架包着 A–T 和 G–C 碱基对，留下宽的大沟和窄的小沟。图中是三圈，碱基顺序随机。' },
       euv: { name: '极紫外光刻节点（FinFET）', desc: '13.5 nm 的极紫外光用来刻最精细的芯片层。图中是一个 FinFET：三条硅鳍片被金属栅极裹住，中间隔着高 k 栅氧化层，上方画出波长 13.5 nm 的 EUV 光波。3 nm 之类的“节点”是营销名称，并不对应任何真实结构的长度，实际鳍片间距大约 25–30 nm。' },
+      lunardust: { name: '月尘（静电悬浮）', desc: '月球上没有风和水来磨蚀，小于约 20 µm 的月尘一直保持锯齿状，带着玻璃质的棱角、碎片和微小的玻璃珠。太阳紫外线把电子从颗粒上打出去，使它们带静电，牢牢吸附在一切表面上，还能悬浮在地面之上。阿波罗宇航员报告过喉咙和眼睛受刺激。' },
+      silica: { name: '呼吸性二氧化硅粉尘', desc: '切割、钻凿、爆破岩石、砂石或混凝土时产生的锋利石英碎片，大小约 0.5–5 µm。进入肺深处会引起瘢痕化，导致矽肺；结晶二氧化硅被列为人类致癌物。' },
+      asbestos: { name: '石棉纤维（温石棉）', desc: '一束细长、卷曲的纤维；受管制的纤维长度大于 5 µm、直径小于 3 µm。肺清除不了它们，它们与石棉肺、肺癌和间皮瘤有关，发病往往在接触几十年后。' },
+      coaldust: { name: '煤尘', desc: '采煤和搬运过程中释放的黑色、有棱角、分层的富碳颗粒。多年吸入其中的呼吸性部分，会引起煤工尘肺，也就是俗称的黑肺病。' },
       tardigrade: { name: '水熊虫（缓步动物）', desc: '身体圆胖、长 0.3–0.5 mm、有八条足的小动物，生活在苔藓和地衣的水膜里。它能脱水缩成“桶态”，扛过极寒、辐射甚至真空。这里对照一张参考照片大致建成，皮肤光滑，每足 4 枚爪。' },
       mito: { name: '线粒体', desc: '细胞里产生大部分 ATP 的细胞器。光滑的外膜里面是折叠成嵴的内膜，呼吸链和 ATP 合酶就在嵴上。基质里有自己的小环状 DNA 和核糖体。长度一般 0.5–10 µm，这里画成一根杆状。' },
       saureus: { name: '金黄色葡萄球菌', desc: '革兰阳性球菌，向多个平面分裂，所以聚成葡萄串状。常见于皮肤和鼻腔，可引起皮肤感染和肠毒素食物中毒，耐甲氧西林的 MRSA 是医院里的老问题。' },
@@ -1093,7 +1162,7 @@ const LOCALES = {
 };
 /* ---------- specimen data: language-neutral (text lives in LOCALES.sp / LOCALES.part) ---------- */
 /* um = length of the model's longest body side in micrometres, used for the stack position and the scale bar */
-const KIND_COLOR = { micro: '--k-micro', organelle: '--k-organelle', molecule: '--k-molecule', device: '--k-device', virus: '--k-virus', bac: '--k-bac', animal: '--k-animal', plant: '--k-plant', fungi: '--k-fungi', arthro: '--k-arthro' };
+const KIND_COLOR = { dust: '--k-dust', micro: '--k-micro', organelle: '--k-organelle', molecule: '--k-molecule', device: '--k-device', virus: '--k-virus', bac: '--k-bac', animal: '--k-animal', plant: '--k-plant', fungi: '--k-fungi', arthro: '--k-arthro' };
 const GN = '#e8849f', GP = '#7a5cc7', AF = '#c0392b';
 const P_FL = ['#8f7fd0', 'flagella'], P_FIM = ['#b8a9cc', 'fimbriae'], P_NDL = ['#2d2470', 'ndl'], P_CAP = ['#cfe8e0', 'capsule'];
 const bp = (gram, extra, cocci) => [
@@ -1139,6 +1208,10 @@ const DATA = [
   { id: 'culex', um: 5000, sz: '4–6 mm', k: 'arthro', sci: 'Culex pipiens pallens', parts: [['#8a6a3e', 'thorax'], ['#6e4e2e', 'abdomen'], ['#e3cd96', 'bands'], ['#4a3522', 'proboscis'], ['#d6d2c4', 'wings'], ['#3a2a1c', 'legs'], ['#0f0b14', 'eyes']] },
   { id: 'mosquito', um: 5500, sz: '4–6 mm', k: 'arthro', sci: 'Aedes albopictus', parts: [['#1f1a1a', 'thorax'], ['#f2efe6', 'stripe'], ['#f2efe6', 'bands'], ['#14111a', 'proboscis'], ['#4a4358', 'wings'], ['#1a161d', 'legs'], ['#0f0b14', 'eyes']] },
   { id: 'tardigrade', um: 500, sz: '0.3–0.5 mm', k: 'micro', sci: 'Tardigrada', parts: [['#c4705c', 'td_body'], ['#c4705c', 'td_legs'], ['#e8dcc8', 'claws'], ['#7a3a30', 'buccal']] },
+  { id: 'silica', um: 3, sz: '0.5–5 µm', k: 'dust', sci: 'SiO₂ (α-quartz)', parts: [['#d7ecf5', 'quartz'], ['#bfe0ee', 'fracture']] },
+  { id: 'coaldust', um: 4, sz: '1–10 µm', k: 'dust', sci: 'Coal', parts: [['#1b1b21', 'coal_body'], ['#4a4a54', 'coal_beds'], ['#050507', 'coal_pores']] },
+  { id: 'asbestos', um: 15, sz: 'L > 5 µm, W < 3 µm', k: 'dust', sci: 'Chrysotile', parts: [['#e6e0cf', 'fibrils']] },
+  { id: 'lunardust', um: 10, sz: '< 20 µm', k: 'dust', parts: [['#8b8890', 'lunar_body'], ['#d3d1d8', 'shards'], ['#3b4256', 'glass_beads'], ['#ff8a5c', 'charge']] },
   { id: 'fly', um: 6500, sz: '6–7 mm', k: 'arthro', sci: 'Musca domestica', parts: [['#55555e', 'thorax'], ['#6b6656', 'abdomen'], ['#b3261e', 'eyes'], ['#dfe9ff', 'wings'], ['#2b2a30', 'legs'], ['#d9a0a0', 'labellum']] }
 ];
 
@@ -1147,11 +1220,12 @@ const ASSESS = {
   version: 5, updated: '2026-12-04',
   /* static scores in percent; fidelity is computed from the per-specimen ratings below */
   dims: [{ k: 'rigor', v: 55 }, { k: 'complete', v: 75 }, { k: 'fidelity', v: null }, { k: 'interact', v: 80 }, { k: 'i18n', v: 85 }, { k: 'a11y', v: 55 }],
-  limits: ['sizes', 'template', 'scalebar', 'cmv', 'mosq', 'insects', 'colors', 'cutaway', 'nano'],
+  limits: ['sizes', 'template', 'scalebar', 'cmv', 'mosq', 'insects', 'colors', 'cutaway', 'nano', 'dust'],
   next: [{ id: 'photoref', p: 'high', e: 'M' }, { id: 'refs', p: 'high', e: 'M' }, { id: 'hover', p: 'high', e: 'M' }, { id: 'compare', p: 'mid', e: 'M' }, { id: 'stain', p: 'mid', e: 'S' }, { id: 'shapes', p: 'mid', e: 'L' }, { id: 'quiz', p: 'low', e: 'M' }, { id: 'glb', p: 'low', e: 'S' }],
   log: [5, 4, 3, 2, 1],
   /* per specimen: [model fidelity 1-5, issue key or null] */
   spec: {
+    lunardust: [2, 'dust'], silica: [2, 'dust'], asbestos: [2, 'dust'], coaldust: [2, 'dust'],
     water: [3, 'nano'], dna: [3, 'nano'], euv: [2, 'nano'], mito: [3, null],
     polio: [4, null], flu: [4, null], rabies: [4, null], cmv: [3, 'cmv'], phage: [4, null],
     saureus: [3, 'template'], tersicoccus: [3, 'template'], faecalis: [3, 'template'], hirae: [3, 'template'], tardigrade: [3, 'nano'], listeria: [3, 'template'], pseudomonas: [3, 'template'], burkholderia: [3, 'template'],

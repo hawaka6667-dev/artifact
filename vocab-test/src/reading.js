@@ -206,6 +206,28 @@ export const CEFR_C1_C2_GLOSSARY = {
   latency: { en: 'delay', zh: '延迟' },
   throughput: { en: 'flow rate', zh: '吞吐量' },
   telemetry: { en: 'live metrics', zh: '遥测' },
+
+  // Dreaming / Neurobiology / Systems
+  neuromodulator: { en: 'brain chemical', zh: '神经调质' },
+  postsynaptic: { en: 'receiving cell', zh: '突触后' },
+  presynaptic: { en: 'sending cell', zh: '突触前' },
+  subcortical: { en: 'deep-brain', zh: '皮层下' },
+  thalamocortical: { en: 'thalamus-cortex', zh: '丘脑皮层' },
+  noradrenergic: { en: 'adrenaline-like', zh: '去甲肾上腺能' },
+  lucidity: { en: 'clear awareness', zh: '清明觉知' },
+  atonia: { en: 'muscle slack', zh: '肌张力丧失' },
+  synaptic: { en: 'junction', zh: '突触的' },
+  cortical: { en: 'outer-brain', zh: '皮层的' },
+  limbic: { en: 'emotion circuit', zh: '边缘系统的' },
+  circadian: { en: '24-hour cycle', zh: '昼夜节律的' },
+  metacognitive: { en: 'self-aware', zh: '元认知的' },
+  variational: { en: 'approx. bound', zh: '变分的' },
+  hippocampal: { en: 'memory hub', zh: '海马的' },
+  homeostatic: { en: 'self-balancing', zh: '稳态的' },
+  modulation: { en: 'gain control', zh: '调制' },
+  oscillatory: { en: 'rhythmic wave', zh: '振荡的' },
+  recombination: { en: 'remixing', zh: '重组' },
+  desynchronized: { en: 'unaligned fast', zh: '去同步的' },
 };
 
 const STOP_WORDS = new Set([

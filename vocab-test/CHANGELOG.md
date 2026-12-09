@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.25.0 (2026-12-09)
+- **New Domain Vocabulary Book: Dreams, Neurobiology, Phenomenology & Systems (`梦境与神经`, 70 cards)**:
+  - Curated 70 domain terms spanning 3 categories:
+    1. **Neurobiology & Anatomy (`神经解剖与递质`, 24)**: `Neurobiology`, `Dopaminergic`, `Cholinergic`, `Norepinephrine`, `Serotonin`, `Acetylcholine`, `GABAergic`, `Glutamatergic`, `Prefrontal Cortex`, `dlPFC`, `vmPFC`, `Amygdala`, `Hippocampus`, `Thalamus`, `Default Mode Network`, `Anterior Cingulate Cortex`, `Locus Coeruleus`, `Ventral Tegmental Area`, `Suprachiasmatic Nucleus`, `Pons`, `REM Sleep`, `Slow-Wave Sleep`, `PGO Waves`, `Sleep Spindle`.
+    2. **Cognition, Psychology & Phenomenology (`认知、心理与现象学`, 24)**: `Phenomenology`, `Cognitive Science`, `Working Memory`, `Episodic Memory`, `Memory Consolidation`, `Sharp-Wave Ripple`, `Metacognition`, `Lucid Dreaming`, `Oneirology`, `Hypnagogic`, `Hypnopompic`, `Sleep Paralysis`, `False Awakening`, `Threat Simulation`, `Activation-Synthesis`, `Memory Replay`, `Predictive Processing`, `Interoception`, `Proprioception`, `Salience Network`, `Affective Salience`, `Confabulation`, `Schema`, `Qualia`.
+    3. **Systems Engineering & Computational Neuroscience (`系统工程与计算神经`, 22)**: `Systems Engineering`, `Active Inference`, `Free Energy Principle`, `Bayesian Brain`, `Generative Model`, `Latent Space`, `Attractor Network`, `Feedback Loop`, `Closed-Loop`, `Homeostasis`, `Allostasis`, `State Transition`, `Bifurcation`, `Neuromodulation`, `Synaptic Plasticity`, `Hebbian Learning`, `Neural Oscillation`, `Phase Locking`, `Polysomnography`, `Electroencephalography`, `Signal-to-Noise Ratio`, `Biomarker`.
+  - Wired dynamic `neuro` domain routing (`PubMed · OpenAlex Neuro/Psych · CogSci/Biology/Medical SE · Wikipedia`) in `src/corpora.js`, Edge Studio Neural audio (`build_audio.py`), and EN→EN Ruby gloss entries in `src/reading.js` (504 total cards).
+
 ## v0.24.1 (2026-12-08)
 - **Book Completion Progress Indicator (`#book-select`)**:
   - Updated `#book-select` options to display live `learned/total` progress (e.g. `257/257 ✓`, `80/80 ✓`, `16/62`, `35/35 ✓`) matching the adjacent category selector, making completed vs. in-progress books immediately clear.

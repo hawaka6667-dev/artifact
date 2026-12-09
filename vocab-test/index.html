@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.24.1 · Word Recall</title>
+  <title>VocabTest [HACK] v0.25.0 · Word Recall</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -15,12 +15,13 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.24.1</span>
+          <span id="app-version-badge" class="proto-tag">v0.25.0</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
             <option value="lunar">月球地形 (80)</option>
             <option value="regions">国家与地区 (62)</option>
+            <option value="neuro">梦境与神经 (70)</option>
             <option value="claude">Claude 补充词 (35)</option>
           </select>
 
@@ -38,7 +39,7 @@
 
           <nav class="nav-tabs" aria-label="Main Navigation">
             <button class="nav-btn active" data-view="study" id="nav-study">背词</button>
-            <button class="nav-btn" data-view="deck" id="nav-deck"><span id="nav-deck-label">词库</span> (<span id="total-count-badge">434</span>)</button>
+            <button class="nav-btn" data-view="deck" id="nav-deck"><span id="nav-deck-label">词库</span> (<span id="total-count-badge">504</span>)</button>
             <button class="nav-btn" data-view="stats" id="nav-stats">统计</button>
             <button class="nav-btn" data-view="import" id="nav-import">导入</button>
             <button class="nav-btn" data-view="ref" id="nav-audit">软件审计</button>
@@ -278,6 +279,7 @@
             <p class="muted">按当前词书或自选学科<strong>动态匹配</strong>开放权威语料源：天文地质 (<code>NASA · Astro SE</code>)、地理政区 (<code>Wiki 词源/地缘 · Wikivoyage · History SE</code>)、数理生化医 (<code>PubMed · PubChem · Math/Bio/Chem SE</code>) 与计算机 (<code>SO · CS SE</code>)。</p>
             <div class="import-domain-row">
               <select id="import-domain-preset" aria-label="学科领域预设">
+                <option value="neuro">梦境、神经与认知 (PubMed · Neuro/Psych SE)</option>
                 <option value="regions">地理与政区 (Wiki Geo/Etym · Wikivoyage)</option>
                 <option value="lunar">月球与行星地质 (NASA · Astro SE)</option>
                 <option value="astro">天体物理与深空 (NASA · Space SE)</option>

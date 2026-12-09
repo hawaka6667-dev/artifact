@@ -10,6 +10,7 @@ export const BOOK_TO_DOMAIN = {
   astro: 'astro',
   lunar: 'lunar',
   regions: 'regions',
+  neuro: 'neuro',
   claude: 'cs',
 };
 
@@ -79,6 +80,17 @@ export const DOMAIN_PROFILES = {
     usePubChem: true,
     useWikiSections: ['Medical uses', 'Mechanism', 'Pathophysiology', 'History'],
     oaField: '27',
+  },
+  neuro: {
+    id: 'neuro',
+    shortLabel: 'Neuro & Dream',
+    sourceTag: 'PubMed · OpenAlex Neuro/Psych · Wiki',
+    label: '梦境与神经科学 (PubMed · Neuro/Psych · Biology SE)',
+    hint: 'neuroscience dream sleep cognitive brain',
+    seSites: ['biology', 'medicalsciences', 'cogsci'],
+    usePubMed: true,
+    useWikiSections: ['Function', 'Anatomy', 'Mechanism', 'Sleep', 'Theory'],
+    oaField: '28',
   },
   chem: {
     id: 'chem',
@@ -151,6 +163,7 @@ const SE_LABELS = {
   medicalsciences: 'Medical SE',
   stackoverflow: 'StackOverflow',
   cs: 'CS SE',
+  cogsci: 'CogSci SE',
   history: 'History SE',
   politics: 'Politics SE',
   english: 'English SE',

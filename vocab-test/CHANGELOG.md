@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.25.1 (2026-12-09)
+- **Domain-Relative Frequency Budgets & Deeper Neuro Corpora**:
+  - Enforced the explicit cue budget convention calibrated to each book's domain: **`high` (Domain-Core / High-Freq / General) → `>3` sentences (`4` primary + overflow)**, **`domain` (Specialist / Domain-Niche) → `2–3` sentences (`3` primary)**, **`niche` (Ultra-Niche) → `2` sentences**.
+  - Expanded `build_neuro_deck.py` across all 3 categories (`55` domain-core high-freq terms with `5–6` harvested cues; `15` specialist terms with `3` cues) using PubMed (`retmax=6`), OpenAlex (`field.id:28|32|17`, `per-page=8`), Wikipedia section/hub scans, stub filtering (`means "related to..."` stripped), and clean pure-Chinese glosses without English parenthetical leaks.
+- **Full Settings EN Localization & Academic Neuro Ruby Glosses**:
+  - Added 36 C1–C2 academic & neuro-journal words (`neurotransmitter`, `obliterated`, `lesions`, `forebrain`, `substrates`, `inhibitory`, `excitatory`, `phasic`, etc.) to `src/reading.js`.
+  - Translated all remaining Display/Audio checkboxes, voice-source dropdown options, and external-dictionary headings in `#settings-pop` when `UI Language` = `English`.
+
 ## v0.25.0 (2026-12-09)
 - **New Domain Vocabulary Book: Dreams, Neurobiology, Phenomenology & Systems (`梦境与神经`, 70 cards)**:
   - Curated 70 domain terms spanning 3 categories:

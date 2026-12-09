@@ -85,7 +85,7 @@ export const NEURO_DECK = [
     "word": "GABAergic",
     "ipa": "/ˌɡæbəˈɜːdʒɪk/",
     "respell": "",
-    "zh": "γ-氨基丁酸能 (GABA能)",
+    "zh": "γ-氨基丁酸能",
     "en": "Inhibitory neural signaling mediated by GABA, enforcing muscle atonia and sleep stability.",
     "catalogType": "Inhibitory Circuitry",
     "host": "神经解剖与递质",
@@ -189,9 +189,9 @@ export const NEURO_DECK = [
     "word": "Default Mode Network",
     "ipa": "/dɪˈfɔːlt məʊd ˈnetwɜːk/",
     "respell": "",
-    "zh": "默认模式网络 (DMN)",
+    "zh": "默认模式网络",
     "en": "Large-scale brain network active during rest, mind-wandering, and dream narrative weaving.",
-    "catalogType": "Intrinsic Spontaneous Thought",
+    "catalogType": "Intrinsic Spontaneous Thought · DMN",
     "host": "神经解剖与递质",
     "freqTier": "high"
   },
@@ -202,9 +202,9 @@ export const NEURO_DECK = [
     "word": "Anterior Cingulate Cortex",
     "ipa": "/ænˈtɪəriər ˈsɪŋɡjʊlət ˈkɔːteks/",
     "respell": "",
-    "zh": "前扣带回皮层 (ACC)",
+    "zh": "前扣带回皮层",
     "en": "Limbic-frontal interface tracking conflict, emotional intensity, and error signals.",
-    "catalogType": "Conflict & Affective Monitoring",
+    "catalogType": "Conflict & Affective Monitoring · ACC",
     "host": "神经解剖与递质",
     "freqTier": "high"
   },
@@ -215,9 +215,9 @@ export const NEURO_DECK = [
     "word": "Locus Coeruleus",
     "ipa": "/ˈləʊkəs sɪˈruːliəs/",
     "respell": "",
-    "zh": "蓝斑核 (LC)",
+    "zh": "蓝斑核",
     "en": "Brainstem nucleus supplying cortical norepinephrine that falls quiet during REM sleep.",
-    "catalogType": "Noradrenergic Center",
+    "catalogType": "Noradrenergic Center · LC",
     "host": "神经解剖与递质",
     "freqTier": "high"
   },
@@ -228,9 +228,9 @@ export const NEURO_DECK = [
     "word": "Ventral Tegmental Area",
     "ipa": "/ˈventrəl teɡˈmentəl ˈeəriə/",
     "respell": "",
-    "zh": "腹侧被盖区 (VTA)",
+    "zh": "腹侧被盖区",
     "en": "Midbrain dopaminergic origin driving motivational salience and approach behavior in dreams.",
-    "catalogType": "Mesolimbic Reward Drive",
+    "catalogType": "Mesolimbic Reward Drive · VTA",
     "host": "神经解剖与递质",
     "freqTier": "high"
   },
@@ -241,9 +241,9 @@ export const NEURO_DECK = [
     "word": "Suprachiasmatic Nucleus",
     "ipa": "/ˌsuːprəkaɪəzˈmætɪk ˈnjuːkliəs/",
     "respell": "",
-    "zh": "视交叉上核 (SCN)",
+    "zh": "视交叉上核",
     "en": "Hypothalamic pacemaker synchronizing circadian sleep-wake rhythms to ambient light.",
-    "catalogType": "Circadian Master Clock",
+    "catalogType": "Circadian Master Clock · SCN",
     "host": "神经解剖与递质",
     "freqTier": "high"
   },
@@ -280,9 +280,9 @@ export const NEURO_DECK = [
     "word": "Slow-Wave Sleep",
     "ipa": "/sləʊ weɪv sliːp/",
     "respell": "",
-    "zh": "慢波睡眠 (SWS)",
+    "zh": "慢波睡眠",
     "en": "Deepest non-REM phase dominated by 0.5–4 Hz delta oscillations restoring synaptic homeostasis.",
-    "catalogType": "Deep NREM Consolidation",
+    "catalogType": "Deep NREM Consolidation · SWS",
     "host": "神经解剖与递质",
     "freqTier": "high"
   },
@@ -297,7 +297,7 @@ export const NEURO_DECK = [
     "en": "Propagating brainstem-to-visual-cortex transients triggering vivid dream imagery bursts.",
     "catalogType": "Phasic REM Signal",
     "host": "神经解剖与递质",
-    "freqTier": "high"
+    "freqTier": "domain"
   },
   {
     "id": "neuro:sleep-spindle",
@@ -310,7 +310,7 @@ export const NEURO_DECK = [
     "en": "11–16 Hz thalamocortical bursts protecting sleep stability and aiding procedural consolidation.",
     "catalogType": "NREM2 Oscillatory Burst",
     "host": "神经解剖与递质",
-    "freqTier": "high"
+    "freqTier": "domain"
   },
   {
     "id": "neuro:phenomenology",
@@ -323,7 +323,7 @@ export const NEURO_DECK = [
     "en": "Rigorous study of conscious first-person experience, dream texture, and intentionality.",
     "catalogType": "First-Person Experience",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:cognitive-science",
@@ -336,7 +336,7 @@ export const NEURO_DECK = [
     "en": "Interdisciplinary investigation of mind, computation, perception, language, and memory.",
     "catalogType": "Core Interdisciplinary Field",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:working-memory",
@@ -349,7 +349,7 @@ export const NEURO_DECK = [
     "en": "Limited-capacity buffer holding and manipulating active representations during cognition.",
     "catalogType": "Online Cognitive Buffer",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:episodic-memory",
@@ -362,7 +362,7 @@ export const NEURO_DECK = [
     "en": "Long-term memory of personally experienced events anchored in subjective time and context.",
     "catalogType": "Autobiographical Traces",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:memory-consolidation",
@@ -375,7 +375,7 @@ export const NEURO_DECK = [
     "en": "Neurocognitive process stabilizing fragile newly encoded traces into neocortical storage.",
     "catalogType": "Sleep-Dependent Stabilization",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:sharp-wave-ripple",
@@ -384,9 +384,9 @@ export const NEURO_DECK = [
     "word": "Sharp-Wave Ripple",
     "ipa": "/ʃɑːp weɪv ˈrɪpəl/",
     "respell": "",
-    "zh": "尖波涟漪 (SWR)",
+    "zh": "尖波涟漪",
     "en": "High-frequency (150–250 Hz) hippocampal bursts driving compressed memory replay during SWS.",
-    "catalogType": "Hippocampal Replay Event",
+    "catalogType": "Hippocampal Replay Event · SWR",
     "host": "认知、心理与现象学",
     "freqTier": "domain"
   },
@@ -401,7 +401,7 @@ export const NEURO_DECK = [
     "en": "Higher-order monitoring and appraisal of one's own cognitive state, crucial for lucidity.",
     "catalogType": "Self-Monitoring of Thought",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:lucid-dreaming",
@@ -414,7 +414,7 @@ export const NEURO_DECK = [
     "en": "Dream state in which the sleeper gains reflective awareness of dreaming and may steer events.",
     "catalogType": "Conscious Dream Awareness",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:oneirology",
@@ -466,7 +466,7 @@ export const NEURO_DECK = [
     "en": "Brief wakeful awareness coupled with persisting REM skeletal muscle atonia.",
     "catalogType": "Atonia-Awareness Mismatch",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:false-awakening",
@@ -518,7 +518,7 @@ export const NEURO_DECK = [
     "en": "Ordered neural reactivation of waking experience trajectories during sleep.",
     "catalogType": "Offline Reactivation",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:predictive-processing",
@@ -531,7 +531,7 @@ export const NEURO_DECK = [
     "en": "Framework viewing brain function as hierarchical prediction-error minimization.",
     "catalogType": "Generative Perception Theory",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:interoception",
@@ -544,7 +544,7 @@ export const NEURO_DECK = [
     "en": "Neural perception of internal bodily signals such as heartbeat, breath, and arousal.",
     "catalogType": "Visceral Self-Sensing",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:proprioception",
@@ -557,7 +557,7 @@ export const NEURO_DECK = [
     "en": "Sense of self-movement, limb position, and motor force modulated during REM.",
     "catalogType": "Kinesthetic Body Sense",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:salience-network",
@@ -570,7 +570,7 @@ export const NEURO_DECK = [
     "en": "Insula-ACC network detecting biologically significant internal or external stimuli.",
     "catalogType": "Attention & Switch Hub",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:affective-salience",
@@ -609,7 +609,7 @@ export const NEURO_DECK = [
     "en": "Organized mental scaffold guiding rapid comprehension, assimilation, and dreaming recombination.",
     "catalogType": "Structured Knowledge Prior",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:qualia",
@@ -622,7 +622,7 @@ export const NEURO_DECK = [
     "en": "Intrinsic felt qualities of subjective conscious experiences (redness, dream texture).",
     "catalogType": "Philosophy of Mind",
     "host": "认知、心理与现象学",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:systems-engineering",
@@ -635,7 +635,7 @@ export const NEURO_DECK = [
     "en": "Interdisciplinary engineering governing integration, life cycles, feedback, and complex systems.",
     "catalogType": "Core Architecture Discipline",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:active-inference",
@@ -648,7 +648,7 @@ export const NEURO_DECK = [
     "en": "Bayesian framework where agents act to align future sensory observations with generative priors.",
     "catalogType": "Action-Perception Unification",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:free-energy-principle",
@@ -661,7 +661,7 @@ export const NEURO_DECK = [
     "en": "Information-theoretic principle framing self-organizing systems as minimizing variational free energy.",
     "catalogType": "Variational Brain Theory",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:bayesian-brain",
@@ -674,7 +674,7 @@ export const NEURO_DECK = [
     "en": "Hypothesis that neural circuits update probabilistic beliefs cleanly via Bayes' rule.",
     "catalogType": "Probabilistic Inference",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:generative-model",
@@ -687,7 +687,7 @@ export const NEURO_DECK = [
     "en": "Internal statistical model simulating latent causes behind sensory observations or dream worlds.",
     "catalogType": "Internal World Simulator",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:latent-space",
@@ -700,7 +700,7 @@ export const NEURO_DECK = [
     "en": "Low-dimensional learned manifold capturing semantic structure and smooth state interpolation.",
     "catalogType": "Compressed Manifold",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:attractor-network",
@@ -713,7 +713,7 @@ export const NEURO_DECK = [
     "en": "Recurrent neural dynamics converging onto stable point, cyclic, or continuous memory manifolds.",
     "catalogType": "Dynamical Memory State",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:feedback-loop",
@@ -726,7 +726,7 @@ export const NEURO_DECK = [
     "en": "Circular causal pathway where system outputs modulate subsequent inputs to stabilize or amplify.",
     "catalogType": "Systems Regulation",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:closed-loop",
@@ -739,7 +739,7 @@ export const NEURO_DECK = [
     "en": "Adaptive neurotechnology sensing live biomarkers (e.g. EEG phase) to deliver timed stimulation.",
     "catalogType": "Real-Time Neural Intervention",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:homeostasis",
@@ -752,7 +752,7 @@ export const NEURO_DECK = [
     "en": "Self-regulating physiological feedback preserving internal parameters within tight viable bounds.",
     "catalogType": "Set-Point Stability",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:allostasis",
@@ -765,7 +765,7 @@ export const NEURO_DECK = [
     "en": "Predictive adjustment of physiological parameters ahead of anticipated environmental demands.",
     "catalogType": "Predictive Regulation",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:state-transition",
@@ -778,7 +778,7 @@ export const NEURO_DECK = [
     "en": "Discrete or continuous shift between macroscopic operating regimes (Wake -> NREM -> REM).",
     "catalogType": "Dynamical Systems / Sleep",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:bifurcation",
@@ -804,7 +804,7 @@ export const NEURO_DECK = [
     "en": "Global gain modulation across neural populations via chemical tone or targeted stimulation.",
     "catalogType": "Gain & Regime Control",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:synaptic-plasticity",
@@ -817,7 +817,7 @@ export const NEURO_DECK = [
     "en": "Ability of synapses to strengthen or weaken over time in response to activity and sleep.",
     "catalogType": "Activity-Dependent Wiring",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:hebbian-learning",
@@ -830,7 +830,7 @@ export const NEURO_DECK = [
     "en": "Plasticity rule stating neurons that fire together strengthen their mutual synaptic coupling.",
     "catalogType": "Associative Synaptic Rule",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:neural-oscillation",
@@ -843,7 +843,7 @@ export const NEURO_DECK = [
     "en": "Rhythmic voltage fluctuations (theta, alpha, spindle, delta) coordinating distributed regions.",
     "catalogType": "Rhythmic Network Synchrony",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:phase-locking",
@@ -865,9 +865,9 @@ export const NEURO_DECK = [
     "word": "Polysomnography",
     "ipa": "/ˌpɒlɪsɒmˈnɒɡrəfi/",
     "respell": "",
-    "zh": "多导睡眠图 (PSG)",
+    "zh": "多导睡眠图",
     "en": "Multi-channel sleep recording combining EEG, EOG, EMG, respiration, and heart signals.",
-    "catalogType": "Clinical Sleep Telemetry",
+    "catalogType": "Clinical Sleep Telemetry · PSG",
     "host": "系统工程与计算神经",
     "freqTier": "domain"
   },
@@ -878,11 +878,11 @@ export const NEURO_DECK = [
     "word": "Electroencephalography",
     "ipa": "/ɪˌlektrəʊenˌsefəˈlɒɡrəfi/",
     "respell": "",
-    "zh": "脑电图 (EEG)",
+    "zh": "脑电图",
     "en": "Non-invasive scalp recording of postsynaptic cortical electric potentials with millisecond precision.",
-    "catalogType": "Macroscopic Cortical Readout",
+    "catalogType": "Macroscopic Cortical Readout · EEG",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   },
   {
     "id": "neuro:signal-to-noise-ratio",
@@ -891,9 +891,9 @@ export const NEURO_DECK = [
     "word": "Signal-to-Noise Ratio",
     "ipa": "/ˈsɪɡnəl tə nɔɪz ˈreɪʃiəʊ/",
     "respell": "",
-    "zh": "信噪比 (SNR)",
+    "zh": "信噪比",
     "en": "Ratio of informative physiological signal power to background interference in neural sensors.",
-    "catalogType": "Telemetry Quality Metric",
+    "catalogType": "Telemetry Quality Metric · SNR",
     "host": "系统工程与计算神经",
     "freqTier": "domain"
   },
@@ -908,6 +908,6 @@ export const NEURO_DECK = [
     "en": "Quantifiable biological signature indexing normal physiology, sleep architecture, or pathology.",
     "catalogType": "Measurable State Indicator",
     "host": "系统工程与计算神经",
-    "freqTier": "domain"
+    "freqTier": "high"
   }
 ];

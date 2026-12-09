@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.25.0 · Word Recall</title>
+  <title>VocabTest [HACK] v0.25.1 · Word Recall</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -15,7 +15,7 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.25.0</span>
+          <span id="app-version-badge" class="proto-tag">v0.25.1</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -111,17 +111,17 @@
               <label class="pop-row"><input type="checkbox" id="toggle-scaffold-cards" checked /> <span id="lbl-scaffold-cards">例句显示微上标 (G)</span></label>
 
               <div class="pop-divider"></div>
-              <div class="pop-section-title">显示与发音控制</div>
-              <label class="pop-row"><input type="checkbox" id="toggle-ipa-front" checked /> 正面显示音标</label>
-              <label class="pop-row"><input type="checkbox" id="toggle-respell" checked /> 显示音近拼读 (respell)</label>
-              <label class="pop-row"><input type="checkbox" id="toggle-ex-source" checked /> 显示例句来源标签</label>
-              <label class="pop-row"><input type="checkbox" id="toggle-stage2-meta" checked /> 显示底部词形/词源</label>
-              <label class="pop-row"><input type="checkbox" id="toggle-card-tags" /> 显示顶栏词类/考纲标签</label>
-              <label class="pop-row"><input type="checkbox" id="toggle-autoplay" checked /> 切词自动读单词</label>
-              <label class="pop-row"><input type="checkbox" id="toggle-autoplay-example" checked /> 下一层自动读例句</label>
+              <div class="pop-section-title" id="lbl-settings-display">显示与发音控制</div>
+              <label class="pop-row"><input type="checkbox" id="toggle-ipa-front" checked /> <span id="lbl-ipa-front">正面显示音标</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-respell" checked /> <span id="lbl-respell">显示音近拼读 (respell)</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-ex-source" checked /> <span id="lbl-ex-source">显示例句来源标签</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-stage2-meta" checked /> <span id="lbl-stage2-meta">显示底部词形/词源</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-card-tags" /> <span id="lbl-card-tags">显示顶栏词类/考纲标签</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-autoplay" checked /> <span id="lbl-autoplay">切词自动读单词</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-autoplay-example" checked /> <span id="lbl-autoplay-example">下一层自动读例句</span></label>
 
               <div class="pop-field">
-                <span>英音女声音源</span>
+                <span id="lbl-voice-source">英音女声音源</span>
                 <select id="voice-mode-select">
                   <option value="uk-neural">神经女声 + 词典英音</option>
                   <option value="uk-dict">纯词典英音 (Youdao)</option>
@@ -131,7 +131,7 @@
               </div>
 
               <div class="pop-divider"></div>
-              <div class="pop-section-title">外部权威词典</div>
+              <div class="pop-section-title" id="lbl-ext-dicts">外部权威词典</div>
               <div class="dict-grid" id="dict-pop-grid"></div>
             </div>
           </details>

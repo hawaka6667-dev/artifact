@@ -470,6 +470,23 @@ function applyUiLang(lang) {
   setText('#lbl-zh-peek', tr(norm, 'settingsBlurPeek'));
   setText('#lbl-zh-hover-peek', tr(norm, 'settingsHoverPeek'));
   setText('#lbl-scaffold-cards', tr(norm, 'scaffoldCardsLbl'));
+  setText('#lbl-settings-display', tr(norm, 'settingsDisplayTitle'));
+  setText('#lbl-ipa-front', tr(norm, 'lblIpaFront'));
+  setText('#lbl-respell', tr(norm, 'lblRespell'));
+  setText('#lbl-ex-source', tr(norm, 'lblExSource'));
+  setText('#lbl-stage2-meta', tr(norm, 'lblStage2Meta'));
+  setText('#lbl-card-tags', tr(norm, 'lblCardTags'));
+  setText('#lbl-autoplay', tr(norm, 'lblAutoplay'));
+  setText('#lbl-autoplay-example', tr(norm, 'lblAutoplayEx'));
+  setText('#lbl-voice-source', tr(norm, 'lblVoiceSource'));
+  setText('#lbl-ext-dicts', tr(norm, 'lblExtDicts'));
+  const vOpts = $('#voice-mode-select')?.options;
+  const vLabels = tr(norm, 'voiceOpts');
+  if (vOpts && vLabels?.length) {
+    vLabels.forEach((lbl, i) => {
+      if (vOpts[i]) vOpts[i].textContent = lbl;
+    });
+  }
   setText('#stats-curve-title', tr(norm, 'statsCurveTitle'));
   setText('#lbl-daily-goal', tr(norm, 'dailyGoalLabel'));
   setText('#lbl-memory-analytics-title', tr(norm, 'auditViewHackTitle'));

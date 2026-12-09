@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.25.0",
-  "note": "Added Dreams & Neuroscience 70-card research deck (neuroanatomy/neurotransmitters, phenomenology/cognitive science, systems engineering/computational neuroscience; 504 total cards) with PubMed, OpenAlex Neuro/Psych, Wikipedia & Edge Neural audio."
+  "version": "0.25.1",
+  "note": "Enforces domain-relative frequency budgets (high/core >3 cues, domain-specialist 2-3 cues, ultra-niche 2 cues), expands Dreams & Neuroscience corpora (55 core terms w/ 4-6 cues + 15 specialist w/ 3 cues), adds 36 academic/neuro Ruby C1-C2 glosses, and completes English Settings localization."
 }

@@ -1,6 +1,7 @@
 import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { REGIONS_DECK } from '../data/regions_deck.js';
+import { NEURO_DECK } from '../data/neuro_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
@@ -45,6 +46,7 @@ const BOOKS = {
   astro: { id: 'astro', name: '天文星辰', runs: I18N.zh.bookCats.astro },
   lunar: { id: 'lunar', name: '月球地形', runs: I18N.zh.bookCats.lunar },
   regions: { id: 'regions', name: '国家与地区', runs: I18N.zh.bookCats.regions },
+  neuro: { id: 'neuro', name: '梦境与神经', runs: I18N.zh.bookCats.neuro },
   claude: { id: 'claude', name: 'Claude 补充词', runs: I18N.zh.bookCats.claude },
 };
 
@@ -64,12 +66,14 @@ const EXTERNAL_DICTS = [
 const ASTRO_CARDS = INITIAL_DECK.map((c) => ({ ...c, book: 'astro' }));
 const LUNAR_CARDS = LUNAR_DECK.map((c) => ({ ...c, book: 'lunar' }));
 const REGIONS_CARDS = REGIONS_DECK.map((c) => ({ ...c, book: 'regions' }));
+const NEURO_CARDS = NEURO_DECK.map((c) => ({ ...c, book: 'neuro' }));
 const CLAUDE_CARDS = CLAUDE_DECK.map((c) => ({ ...c, book: 'claude' }));
 
 const BOOK_CARD_MAP = {
   astro: ASTRO_CARDS,
   lunar: LUNAR_CARDS,
   regions: REGIONS_CARDS,
+  neuro: NEURO_CARDS,
   claude: CLAUDE_CARDS,
 };
 
@@ -92,7 +96,7 @@ const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
 function allCardsAllBooks() {
-  return [...ASTRO_CARDS, ...LUNAR_CARDS, ...REGIONS_CARDS, ...CLAUDE_CARDS, ...(state.customCards || [])];
+  return [...ASTRO_CARDS, ...LUNAR_CARDS, ...REGIONS_CARDS, ...NEURO_CARDS, ...CLAUDE_CARDS, ...(state.customCards || [])];
 }
 
 function cardsForBook(bookId) {
@@ -259,6 +263,7 @@ function getWordFrequencyProfile(card, lex = getLex(card)) {
     star >= 2 ||
     hasGeneralExam ||
     card?.kind === 'lunar-term' ||
+    card?.freqTier === 'high' ||
     CORE_HIGH_FREQ_ASTRO.has(card?.word) ||
     HIGH_FREQ_REGIONS.has(card?.word)
   ) {
@@ -267,6 +272,7 @@ function getWordFrequencyProfile(card, lex = getLex(card)) {
   if (
     star === 1 ||
     card?.kind === 'constellation' ||
+    card?.freqTier === 'domain' ||
     isBrightStar ||
     DOMAIN_LUNAR_FEATURES.has(card?.word) ||
     DOMAIN_REGIONS.has(card?.word) ||
@@ -301,6 +307,12 @@ function scoreExampleCue(ex, card) {
       score += 24;
     }
     if (/landmines|evergreen tree|television screens|Safou/i.test(en)) score -= 40;
+  } else if (domainId === 'neuro') {
+    if (/PubMed|Biology SE|Medical SE|CogSci SE|Wiki · (Function|Anatomy)/i.test(src)) score += 44;
+    else if (/Wikipedia|Nature|Frontiers|OpenAlex/i.test(src)) score += 26;
+    if (/neuron|synap|cortex|hippocamp|amygdala|REM|sleep|dream|cholinergic|dopamin|consolidation|oscillation|attractor|inference|phenomenol/i.test(en)) {
+      score += 24;
+    }
   } else if (domainId === 'math' || domainId === 'bio' || domainId === 'med' || domainId === 'chem' || domainId === 'cs') {
     if (/PubMed|PubChem|Math SE|Biology SE|Chemistry SE|Medical SE|StackOverflow|CS SE|Oxford|Collins/i.test(src)) score += 40;
     else if (/Wikipedia|OpenAlex/i.test(src)) score += 20;
@@ -603,7 +615,7 @@ function renderStage2Full(card) {
       ? `${card.meaning} · gen. ${card.genitive} · ${card.abbr}`
       : card.kind === 'star'
       ? `${card.bayerShort} (${card.bayerFull}) · ${card.constellation} · mag ${card.mag}`
-      : card.kind === 'object' || card.kind === 'region' || String(card.kind || '').startsWith('lunar')
+      : card.kind === 'object' || card.kind === 'region' || card.kind === 'neuro' || String(card.kind || '').startsWith('lunar')
       ? `${card.catalogType || ''} · ${card.host || ''}`.replace(/^ · | · $/g, '')
       : '';
   const rows = buildUnifiedMeaningRows(card, lex);
@@ -791,6 +803,7 @@ function renderCurrentCard() {
   else if (card.kind === 'lunar-crater') tags.push(`<span class="badge">月球环形山</span>`);
   else if (card.kind === 'claude-verb') tags.push(`<span class="badge">Claude 词汇</span>`);
   else if (card.kind === 'region') tags.push(`<span class="badge">国家/地区</span>`);
+  else if (card.kind === 'neuro') tags.push(`<span class="badge">神经/认知/梦境</span>`);
   else tags.push(`<span class="badge">${escapeHtml(card.group || '天体')}</span>`);
 
   if (stage === 'detail') {
@@ -848,7 +861,7 @@ function renderCurrentCard() {
     } else if (stage === 'detail' && card.kind === 'constellation') {
       $('#card-subprompt').textContent = `gen. ${card.genitive} · ${card.abbr}`;
       $('#card-subprompt').classList.remove('hidden');
-    } else if (stage === 'detail' && (card.kind === 'region' || String(card.kind || '').startsWith('lunar'))) {
+    } else if (stage === 'detail' && (card.kind === 'region' || card.kind === 'neuro' || String(card.kind || '').startsWith('lunar'))) {
       $('#card-subprompt').textContent = `${card.catalogType || ''} · ${card.host || ''}`.replace(/^ · | · $/g, '');
       $('#card-subprompt').classList.toggle('hidden', !$('#card-subprompt').textContent);
     } else {

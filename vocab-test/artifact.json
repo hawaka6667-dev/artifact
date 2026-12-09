@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.24.1",
-  "note": "Cleanly decoupled workflow: Space strictly toggles Hint (meaning/Dim-Veil examples/meta), while 1/2/3 are dedicated solely to direct grading & Pass; paired with EN->EN word-top Ruby superscripts and linear Dim (0-100%) / Veil (0-100%)."
+  "version": "0.25.0",
+  "note": "Added Dreams & Neuroscience 70-card research deck (neuroanatomy/neurotransmitters, phenomenology/cognitive science, systems engineering/computational neuroscience; 504 total cards) with PubMed, OpenAlex Neuro/Psych, Wikipedia & Edge Neural audio."
 }

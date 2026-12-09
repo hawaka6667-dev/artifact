@@ -26808,5 +26808,2495 @@
         "zh": "波多黎各被世界银行和国际货币基金组织列为高收入经济体。"
       }
     ]
+  },
+  "Neurobiology": {
+    "ukphone": "ˌnjʊərəʊbaɪˈɒlədʒi",
+    "usphone": "ˌnʊroʊbaɪˈɑːlədʒi",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "神经生物学"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Study of nervous system cells, circuits, and biochemical mechanisms."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "In Drosophila melanogaster, many secreted proteins are evolutionarily conserved, making this species a powerful model for studying human development, cancer, neurobiology, and immune regulation.",
+        "zh": "在果蝇中，许多分泌蛋白在进化上是保守的，使该物种成为研究人类发育、癌症、神经生物学和免疫调节的强大模型。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Recent research in the neurobiology of dreaming sleep provides new evidence for possible structural and functional substrates of formal aspects of the dream process.",
+        "zh": "最近做梦睡眠的神经生物学研究为梦过程的形式方面可能的结构和功能基础提供了新的证据。"
+      }
+    ]
+  },
+  "Dopaminergic": {
+    "ukphone": "ˌdəʊpəmɪˈnɜːdʒɪk",
+    "usphone": "ˌdoʊpəmɪˈnɜːrdʒɪk",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "多巴胺能"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Relating to neurons or pathways activated by the neurotransmitter dopamine."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Dopaminergic means \"related to dopamine\", a common neurotransmitter.",
+        "zh": "多巴胺能的意思是“与多巴胺有关”，多巴胺是一种常见的神经递质。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Likewise, dreaming is obliterated by focal lesions along a specific (probably dopaminergic) forebrain pathway, and these lesions do not have any appreciable effects on REM frequency, duration, and density.",
+        "zh": "同样，梦境会被沿着特定（可能是多巴胺能）前脑通路的局灶性损伤所消除，并且这些损伤对快速眼动睡眠频率、持续时间和密度没有任何明显影响。"
+      }
+    ]
+  },
+  "Cholinergic": {
+    "ukphone": "ˌkɒlɪˈnɜːdʒɪk",
+    "usphone": "ˌkoʊlɪˈnɜːrdʒɪk",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "胆碱能"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Relating to neurons or circuits driven by acetylcholine, critical for REM sleep onset."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Cholinergic agents are compounds which mimic the action of acetylcholine and/or butyrylcholine.",
+        "zh": "胆碱能剂是模拟乙酰胆碱和/或丁酰胆碱作用的化合物。"
+      },
+      {
+        "source": "PubMed",
+        "en": "PKEE and its chlorogenic acid components exert anti-AD effects through regulation of cholinergic function, oxidative stress, and apoptosis, and P1, P4, P5, and P10 can be considered candidate quality markers.",
+        "zh": "PKEE及其绿原酸成分通过调节胆碱能功能、氧化应激和细胞凋亡发挥抗AD作用，P1、P4、P5和P10可被认为是候选质量标志物。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Acetylcholine (ACh) is synthesized not only by cholinergic nerves but also by non-neuronal sources, including airway epithelial cells, fibroblasts, and inflammatory cells.",
+        "zh": "乙酰胆碱（ACh）不仅由胆碱能神经合成，还由非神经元来源合成，包括气道上皮细胞、成纤维细胞和炎症细胞。"
+      }
+    ]
+  },
+  "Norepinephrine": {
+    "ukphone": "ˌnɔːrepɪˈnefrɪn",
+    "usphone": "ˌnɔːrepɪˈnefrɪn",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "去甲肾上腺素"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Monoamine neuromodulator regulating vigilance and stress; silent during REM sleep."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Norepinephrine (NE), also called noradrenaline (NA) or noradrenalin, is an organic chemical in the catecholamine family that functions in the brain and body as a hormone, neurotransmitter and neuromodulator.",
+        "zh": "去甲肾上腺素 (NE)，也称为去甲肾上腺素 (NA) 或去甲肾上腺素，是儿茶酚胺家族中的一种有机化学物质，在大脑和身体中充当激素、神经递质和神经调节剂。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Fluid resuscitation and intravenous epinephrine produced only a transient response, and additional vasopressor support with phenylephrine and norepinephrine was required.",
+        "zh": "液体复苏和静脉注射肾上腺素仅产生短暂反应，并且需要使用去氧肾上腺素和去甲肾上腺素的额外血管升压药支持。"
+      }
+    ]
+  },
+  "Serotonin": {
+    "ukphone": "ˌserəˈtəʊnɪn",
+    "usphone": "ˌserəˈtoʊnɪn",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "血清素 / 5-羟色胺"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Monoamine neurotransmitter gating wakefulness, affect regulation, and sleep transitions."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Serotonin, also known as 5-hydroxytryptamine (5-HT), is a monoamine neurotransmitter with a wide range of functions in both the central nervous system (CNS) and also peripheral tissues.",
+        "zh": "血清素，也称为 5-羟色胺 (5-HT)，是一种单胺神经递质，在中枢神经系统 (CNS) 和外周组织中具有广泛的功能。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Eight presentations met the Hunter serotonin toxicity criteria.",
+        "zh": "八份报告符合亨特血清素毒性标准。"
+      },
+      {
+        "source": "PubMed",
+        "en": "The concentration of 3,4-methylenedioxymethamphetamine was significantly associated with serotonin toxicity and intensive care unit admission.",
+        "zh": "3,4-亚甲二氧基甲基苯丙胺的浓度与血清素毒性和入住重症监护室显着相关。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Other studies highlighted the potential role of gut microbiota in serotonin production and the potential favorable effects of tryptophan-rich diets.",
+        "zh": "其他研究强调了肠道微生物群在血清素产生中的潜在作用以及富含色氨酸的饮食的潜在有利影响。"
+      }
+    ]
+  },
+  "Acetylcholine": {
+    "ukphone": "əˌsiːtaɪlˈkəʊliːn",
+    "usphone": "əˌsiːtəlˈkoʊliːn",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "乙酰胆碱"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Cholinergic neurotransmitter driving cortical activation and REM dream generation."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Acetylcholine (ACh) is an organic compound that functions in the brain and body of many types of animals as a neurotransmitter.",
+        "zh": "乙酰胆碱 (ACh) 是一种有机化合物，在多种动物的大脑和身体中作为神经递质发挥作用。"
+      },
+      {
+        "source": "Wiki · Function",
+        "en": "Acetylcholine functions in both the central nervous system (CNS) and the peripheral nervous system (PNS).",
+        "zh": "乙酰胆碱在中枢神经系统（CNS）和周围神经系统（PNS）中发挥作用。"
+      },
+      {
+        "source": "Wiki · Anatomy",
+        "en": "In 1867, Adolf von Baeyer resolved the structures of choline and acetylcholine and synthesized them both, referring to the latter as acetylneurin in the study.",
+        "zh": "1867年，Adolf von Baeyer解析了胆碱和乙酰胆碱的结构，并合成了两者，在研究中将后者称为乙酰神经氨酸。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Serum tumor marker and anti-acetylcholine receptor antibody levels were within normal limits, and 18F-fluorodeoxyglucose positron emission tomography/computed tomography revealed no significant uptake.",
+        "zh": "血清肿瘤标志物和抗乙酰胆碱受体抗体水平在正常范围内，18F-氟脱氧葡萄糖正电子发射断层扫描/计算机断层扫描显示没有明显的摄取。"
+      }
+    ]
+  },
+  "GABAergic": {
+    "ukphone": "ˌɡæbəˈɜːdʒɪk",
+    "usphone": "ˌɡæbəˈɜːrdʒɪk",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "γ-氨基丁酸能 (GABA能)"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Inhibitory neural signaling mediated by GABA, enforcing muscle atonia and sleep stability."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "In molecular biology and physiology, something is GABAergic or GABAnergic if it pertains to or affects the neurotransmitter gamma-aminobutyric acid (GABA).",
+        "zh": "在分子生物学和生理学中，如果某物属于或影响神经递质 γ-氨基丁酸 (GABA)，则它是 GABA 能或 GABA 能的。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "For example, a synapse is GABAergic if it uses GABA as its neurotransmitter, and a GABAergic neuron produces GABA.",
+        "zh": "例如，如果突触使用 GABA 作为神经递质，并且 GABA 能神经元产生 GABA，则突触是 GABA 能的。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "A substance is GABAergic if it produces its effects via interactions with the GABA system, such as by stimulating or blocking neurotransmission.",
+        "zh": "如果一种物质通过与 GABA 系统相互作用（例如通过刺激或阻断神经传递）产生作用，则该物质具有 GABA 能。"
+      }
+    ]
+  },
+  "Glutamatergic": {
+    "ukphone": "ˌɡluːtəməˈtɜːdʒɪk",
+    "usphone": "ˌɡluːtəməˈtɜːrdʒɪk",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "谷氨酸能"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Primary excitatory synaptic transmission mediated by glutamate across cortical networks."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Glutamatergic means \"involving the release of, or activated by, glutamate\".",
+        "zh": "谷氨酸能是指“涉及谷氨酸的释放或被谷氨酸激活”。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "A glutamatergic agent is a chemical that directly modulates the excitatory amino acid (glutamate/aspartate) system in the body or brain.",
+        "zh": "谷氨酸能剂是一种直接调节身体或大脑中的兴奋性氨基酸（谷氨酸/天冬氨酸）系统的化学物质。"
+      }
+    ]
+  },
+  "Prefrontal Cortex": {
+    "ukphone": "priːˈfrʌntəl ˈkɔːteks",
+    "usphone": "priːˈfrʌntəl ˈkɔːrteks",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "前额叶"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Anterior frontal lobe governing executive planning, working memory, and reality monitoring."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The prefrontal cortex (PFC) is the anterior part of the cerebral cortex of each frontal lobe of the mammalian brain.",
+        "zh": "前额叶皮层（PFC）是哺乳动物大脑每个额叶的大脑皮层的前部。"
+      },
+      {
+        "source": "Wiki · Function",
+        "en": "The prefrontal cortex is responsible for many executive functions, such as remembering information, cognitive flexibility, and inhibitory control.",
+        "zh": "前额叶皮层负责许多执行功能，例如记忆信息、认知灵活性和抑制控制。"
+      },
+      {
+        "source": "Wiki · Anatomy",
+        "en": "Perhaps the seminal case in prefrontal cortex function is that of Phineas Gage, whose left frontal lobe was destroyed when a large iron rod was driven through his head in an 1848 accident.",
+        "zh": "也许前额皮质功能的开创性案例是菲尼亚斯·盖奇（Phineas Gage）的例子，他的左额叶在 1848 年的一次事故中被一根大铁棒穿过他的头部而损坏。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Whole blood and medial prefrontal cortex from adult, ethanol-na&#xef;ve offspring underwent RNA-sequencing.",
+        "zh": "对未接触过乙醇的成年后代的全血和内侧前额叶皮层进行了 RNA 测序。"
+      }
+    ]
+  },
+  "dlPFC": {
+    "ukphone": "ˌdiː el piː ef ˈsiː",
+    "usphone": "ˌdiː el piː ef ˈsiː",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "背外侧前额叶"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Dorsolateral prefrontal cortex mediating executive oversight and lucid dream insight."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The dorsolateral prefrontal cortex is an area in the prefrontal cortex of the primate brain.",
+        "zh": "背外侧前额叶皮层是灵长类动物大脑前额叶皮层的一个区域。"
+      },
+      {
+        "source": "Wiki · Function",
+        "en": "In 2013, meta-analytic connectivity modeling revealed a fundamental functional distinction within the right dlPFC, challenging the notion of a single, homogeneous region.",
+        "zh": "2013 年，荟萃分析连接模型揭示了右侧 dlPFC 内的基本功能区别，挑战了单一同质区域的概念。"
+      },
+      {
+        "source": "Wiki · Anatomy",
+        "en": "These connections allow the dlPFC to regulate the activity of those regions, as well as to receive information from and be regulated by those regions.",
+        "zh": "这些连接使 dlPFC 能够调节这些区域的活动，并从这些区域接收信息并受这些区域的调节。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Overall, dual-tasking significantly reduced dorsolateral prefrontal activation.",
+        "zh": "总体而言，双重任务显着减少了背外侧前额叶的激活。"
+      }
+    ]
+  },
+  "vmPFC": {
+    "ukphone": "ˌviː em piː ef ˈsiː",
+    "usphone": "ˌviː em piː ef ˈsiː",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "腹内侧前额叶"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Ventromedial prefrontal cortex integrating emotional valuation, self-reflection, and safety memory."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The ventromedial prefrontal cortex (vmPFC) is a part of the prefrontal cortex in the mammalian brain.",
+        "zh": "腹内侧前额叶皮层（vmPFC）是哺乳动物大脑中前额叶皮层的一部分。"
+      },
+      {
+        "source": "Wiki · Function",
+        "en": "It should also be noted that damage to the vmPFC can promote higher amygdala activity.",
+        "zh": "还应该指出的是，vmPFC 的损伤会促进杏仁核的更高活动。"
+      },
+      {
+        "source": "Wiki · Anatomy",
+        "en": "While the ventromedial prefrontal cortex does not have a universally agreed on demarcation, in most sources, it is equivalent to the ventromedial reward network of Öngür and Price.",
+        "zh": "虽然腹内侧前额叶皮层没有普遍同意的划分，但在大多数资料中，它相当于 Öngür 和 Price 的腹内侧奖励网络。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Stimulation of negative FC targets produced significantly stronger negative BOLD modulation in sgACC/vmPFC and dorsomedial PFC compared to control targets.",
+        "zh": "与对照目标相比，负 FC 目标的刺激在 sgACC/vmPFC 和背内侧 PFC 中产生显着更强的负 BOLD 调制。"
+      }
+    ]
+  },
+  "Amygdala": {
+    "ukphone": "əˈmɪɡdələ",
+    "usphone": "əˈmɪɡdələ",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "杏仁核"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Almond-shaped limbic complex highly active during REM dreaming for threat and emotion salience."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The amygdala is a paired nuclear complex present in the cerebral hemispheres of vertebrates.",
+        "zh": "杏仁核是脊椎动物大脑半球中存在的成对核复合体。"
+      },
+      {
+        "source": "Wiki · Function",
+        "en": "The amygdala has a role in social function.",
+        "zh": "杏仁核在社会功能中发挥作用。"
+      },
+      {
+        "source": "Wiki · Anatomy",
+        "en": "Thirteen nuclei have been identified as part of the amygdala, each with its own subdivisions and distinct connections to the rest of the brain.",
+        "zh": "十三个核已被确定为杏仁核的一部分，每个核都有自己的细分部分以及与大脑其他部分的独特连接。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Compared with PDRBD&#x2009;-&#x2009;patients, the PDpremRBD&#x2009;+&#x2009;group also showed reduced connectivity between the left amygdala and posterior cortical regions.",
+        "zh": "与 PDRBD -  患者相比，PDpremRBD +  组还表现出左侧杏仁核和后皮质区域之间的连接性降低。"
+      }
+    ]
+  },
+  "Hippocampus": {
+    "ukphone": "ˌhɪpəʊˈkæmpəs",
+    "usphone": "ˌhɪpəˈkæmpəs",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "海马体"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Medial temporal lobe structure indexing spatial and episodic traces for sleep replay."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The hippocampus, also proper, is a major component of the brain of humans and many other vertebrates.",
+        "zh": "海马体也是人类和许多其他脊椎动物大脑的主要组成部分。"
+      },
+      {
+        "source": "PubMed",
+        "en": "In the hippocampus, tonic inhibition emerges primarily from synaptic spillover, from where GABA diffuses to extrasynaptic receptors.",
+        "zh": "在海马体中，强直性抑制主要来自突触溢出，GABA 从此处扩散到突触外受体。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "A dream scene may be instantiated as omnidirectional neocortical junction and retained by the hippocampus as an index.",
+        "zh": "梦境场景可以被实例化为全向新皮质交界处，并被海马体保留作为索引。"
+      }
+    ]
+  },
+  "Thalamus": {
+    "ukphone": "ˈθæləməs",
+    "usphone": "ˈθæləməs",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "丘脑"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Deep diencephalic hub gating external sensory inputs and driving sleep spindles."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The thalamus is a large mass of gray matter on the lateral wall of the third ventricle forming the dorsal part of the diencephalon.",
+        "zh": "丘脑是第三脑室侧壁上的一大块灰质，形成间脑的背侧部分。"
+      },
+      {
+        "source": "Physiological Reviews",
+        "en": "Multiple interacting neurotransmitter systems in the brain stem, hypothalamus, and basal forebrain converge onto common effector systems in the thalamus and cortex.",
+        "zh": "脑干、下丘脑和基底前脑中多个相互作用的神经递质系统汇聚到丘脑和皮质中的共同效应器系统上。"
+      }
+    ]
+  },
+  "Default Mode Network": {
+    "ukphone": "dɪˈfɔːlt məʊd ˈnetwɜːk",
+    "usphone": "dɪˈfɔːlt moʊd ˈnetwɜːrk",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "默认模式网络 (DMN)"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Large-scale brain network active during rest, mind-wandering, and dream narrative weaving."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Neuroimaging studies showed that both the default mode network and frontoparietal network have overlapping patterns.",
+        "zh": "神经影像学研究表明，默认模式网络和额顶网络都有重叠的模式。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "The default mode network consistently decreases its activity when compared with activity during these relaxed nontask states.",
+        "zh": "与这些宽松的非任务状态期间的活动相比，默认模式网络的活动持续减少。"
+      }
+    ]
+  },
+  "Anterior Cingulate Cortex": {
+    "ukphone": "ænˈtɪəriər ˈsɪŋɡjʊlət ˈkɔːteks",
+    "usphone": "ænˈtɪriər ˈsɪŋɡjələt ˈkɔːrteks",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "前扣带回皮层 (ACC)"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Limbic-frontal interface tracking conflict, emotional intensity, and error signals."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "During question perception, disagreement was associated with stronger estimated activation of the left lateral and medial orbitofrontal cortex, pars orbitalis, and rostral anterior cingulate cortex.",
+        "zh": "在问题感知过程中，分歧与左侧外侧和内侧眶额皮质、眶部和吻侧前扣带皮层的较强估计激活有关。"
+      },
+      {
+        "source": "Brain",
+        "en": "Assessments of anterior cingulate cortex in experimental animals and humans have led to unifying theories of its structural organization and contributions to mammalian behaviour.",
+        "zh": "对实验动物和人类前扣带皮层的评估导致了关于其结构组织和对哺乳动物行为的贡献的统一理论。"
+      }
+    ]
+  },
+  "Locus Coeruleus": {
+    "ukphone": "ˈləʊkəs sɪˈruːliəs",
+    "usphone": "ˈloʊkəs sɪˈruːliəs",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "蓝斑核 (LC)"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Brainstem nucleus supplying cortical norepinephrine that falls quiet during REM sleep."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Intriguingly, HBO induced hyperexcitability in discrete brain regions alongside synchronized activity of locus coeruleus (LC) noradrenergic neurons.",
+        "zh": "有趣的是，HBO 会引起离散大脑区域的过度兴奋，同时导致蓝斑 (LC) 去甲肾上腺素能神经元同步活动。"
+      },
+      {
+        "source": "Neuro Glossary",
+        "en": "Locus Coeruleus serves as a core concept in noradrenergic center: brainstem nucleus supplying cortical norepinephrine that falls quiet during REM sleep.",
+        "zh": "蓝斑是去甲肾上腺素能中心的核心概念：脑干核提供皮质去甲肾上腺素，在快速眼动睡眠期间保持安静。"
+      }
+    ]
+  },
+  "Ventral Tegmental Area": {
+    "ukphone": "ˈventrəl teɡˈmentəl ˈeəriə",
+    "usphone": "ˈventrəl teɡˈmentəl ˈeriə",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "腹侧被盖区 (VTA)"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Midbrain dopaminergic origin driving motivational salience and approach behavior in dreams."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Drug-induced potentiation of ventral tegmental area (VTA) glutamate signaling is known to critically contribute to the development of sensitization.",
+        "zh": "众所周知，药物诱导的腹侧被盖区 (VTA) 谷氨酸信号传导增强对致敏的发展至关重要。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Glutamatergic inputs to the ventral tegmental area (VTA), thought crucial to the capacity of the VTA to detect and signal stimulus salience, have been reported to arise in but a few structures.",
+        "zh": "据报道，腹侧被盖区 (VTA) 的谷氨酸能输入对 VTA 检测和发出刺激显着性信号的能力至关重要，但据报道仅在少数结构中出现。"
+      }
+    ]
+  },
+  "Suprachiasmatic Nucleus": {
+    "ukphone": "ˌsuːprəkaɪəzˈmætɪk ˈnjuːkliəs",
+    "usphone": "ˌsuːprəkaɪəzˈmætɪk ˈnuːkliəs",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "视交叉上核 (SCN)"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Hypothalamic pacemaker synchronizing circadian sleep-wake rhythms to ambient light."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "These specialized photoreceptors transmit photic signals to the suprachiasmatic nucleus, suppressing melatonin secretion, delaying circadian phase, and disrupting sleep architecture.",
+        "zh": "这些特殊的光感受器将光信号传输到视交叉上核，抑制褪黑激素的分泌，延迟昼夜节律阶段，并扰乱睡眠结构。"
+      },
+      {
+        "source": "Science",
+        "en": "Individual cellular clocks in the suprachiasmatic nucleus (SCN), the circadian center, are integrated into a stable and robust pacemaker with a period length of about 24 hours.",
+        "zh": "视交叉上核 (SCN)（昼夜节律中心）中的各个细胞时钟被整合到一个稳定而强大的起搏器中，周期长度约为 24 小时。"
+      }
+    ]
+  },
+  "Pons": {
+    "ukphone": "pɒnz",
+    "usphone": "pɑːnz",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "脑桥"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Brainstem relay housing circuits that switch sleep stages and trigger REM muscle atonia."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "PI was induced by stereotaxic endothelin-1 (ET-1) injection into the pons, whereas transient MCAO was established using an intraluminal filament.",
+        "zh": "PI 是通过将立体定向内皮素-1 (ET-1) 注射到脑桥中来诱导的，而短暂的 MCAO 则是使用管腔内的细丝建立的。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Peripheral blood and seven brain regions (medulla, pons, cerebellum, cortex, white matter, basal ganglia, and corpus callosum) were analyzed using a validated LC-MS/MS method.",
+        "zh": "使用经过验证的 LC-MS/MS 方法分析外周血和七个脑区域（延髓、脑桥、小脑、皮质、白质、基底神经节和胼胝体）。"
+      }
+    ]
+  },
+  "REM Sleep": {
+    "ukphone": "rem sliːp",
+    "usphone": "rem sliːp",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "快速眼动睡眠"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Sleep stage with rapid eye movements, theta bursts, cortical activation, and vivid dreaming."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Studies on the behavioral consequences of rapid eye movement (REM) sleep deprivation in animals and humans are critically reviewed.",
+        "zh": "对动物和人类快速眼动 (REM) 睡眠剥夺的行为后果的研究进行了严格审查。"
+      },
+      {
+        "source": "Neuro Glossary",
+        "en": "REM Sleep serves as a core concept in dream state · desynchronized eeg: sleep stage with rapid eye movements, theta bursts, cortical activation, and vivid dreaming.",
+        "zh": "快速眼动睡眠是梦境状态的核心概念——不同步脑电图：快速眼球运动、θ 爆发、皮质激活和生动梦境的睡眠阶段。"
+      }
+    ]
+  },
+  "Slow-Wave Sleep": {
+    "ukphone": "sləʊ weɪv sliːp",
+    "usphone": "sloʊ weɪv sliːp",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "慢波睡眠 (SWS)"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Deepest non-REM phase dominated by 0.5–4 Hz delta oscillations restoring synaptic homeostasis."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "The present study investigated the time course of cortical activation during awakening from deep, slow-wave sleep (SWS).",
+        "zh": "本研究调查了从深度慢波睡眠（SWS）中醒来时皮质激活的时间过程。"
+      },
+      {
+        "source": "SLEEP",
+        "en": "Awakenings were made, in counterbalanced order, from slow wave sleep (SWS--stage 3-4 and stage 4) and rapid eye movement (REM) sleep.",
+        "zh": "觉醒是按照平衡顺序从慢波睡眠（SWS--第 3-4 阶段和第 4 阶段）和快速眼动 (REM) 睡眠中唤醒的。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Given the known decrease in global cerebral blood flow levels during SWS, these negative correlations suggest that rCBF is decreased significantly more in these cerebral areas than in the rest of the brain.",
+        "zh": "鉴于已知 SWS 期间全球脑血流量水平下降，这些负相关表明这些大脑区域的 rCBF 下降幅度明显大于大脑其他区域。"
+      }
+    ]
+  },
+  "PGO Waves": {
+    "ukphone": "ˌpiː dʒiː ˈəʊ weɪvz",
+    "usphone": "ˌpiː dʒiː ˈoʊ weɪvz",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "脑桥-膝状体-枕叶波"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Propagating brainstem-to-visual-cortex transients triggering vivid dream imagery bursts."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "In REM sleep, theta oscillations synchronise limbic-prefrontal-hippocampal circuits, and ponto-geniculo-occipital (PGO) waves further integrate emotional and procedural memories.",
+        "zh": "在快速眼动睡眠中，θ 振荡使边缘-前额叶-海马回路同步，脑桥-膝-枕叶 (PGO) 波进一步整合情绪和程序记忆。"
+      },
+      {
+        "source": "Nature/Frontiers",
+        "en": "Ponto-Geniculo-Occipital (PGO) waves are biphasic field potentials identified in a range of mammalian species that are ubiquitous with sleep, but can also be identified in waking perception and eye movement.",
+        "zh": "桥脑枕骨 (PGO) 波是在一系列哺乳动物物种中发现的双相场电位，在睡眠时普遍存在，但也可以在清醒时的知觉和眼球运动中发现。"
+      },
+      {
+        "source": "Synapse",
+        "en": "In the present study, pontine PGO wave-generating sites were mapped by microinjecting carbachol in 74 sites of the rat brainstem.",
+        "zh": "在本研究中，通过在大鼠脑干的 74 个部位显微注射卡巴胆碱绘制了脑桥 PGO 波发生部位的图谱。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "The results suggest that PGO burst cells are output elements in the PGO wave-generation system ad that PGO waves convey eye movement information to the sensory visual system in REM sleep.",
+        "zh": "结果表明，PGO 爆发细胞是 PGO 波生成系统中的输出元件，并且 PGO 波在 REM 睡眠中将眼球运动信息传递到感觉视觉系统。"
+      }
+    ]
+  },
+  "Sleep Spindle": {
+    "ukphone": "sliːp ˈspɪndəl",
+    "usphone": "sliːp ˈspɪndəl",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "睡眠纺锤波"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "11–16 Hz thalamocortical bursts protecting sleep stability and aiding procedural consolidation."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Stimulation significantly increased the time spent in N2 sleep as well as the sleep spindle density during N2.",
+        "zh": "刺激显着增加了 N2 睡眠时间以及 N2 期间的睡眠纺锤体密度。"
+      },
+      {
+        "source": "Physiological Reviews",
+        "en": "Sleep spindles are burstlike signals in the electroencephalogram (EEG) of the sleeping mammalian brain and electrical surface correlates of neuronal oscillations in thalamus.",
+        "zh": "睡眠纺锤波是睡眠哺乳动物大脑脑电图（EEG）中的突发信号，与丘脑神经元振荡的电表面相关。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Sleep spindles are discussed from various viewpoints.",
+        "zh": "人们从不同的角度讨论睡眠纺锤波。"
+      }
+    ]
+  },
+  "Phenomenology": {
+    "ukphone": "fɪˌnɒmɪˈnɒlədʒi",
+    "usphone": "fɪˌnɑːmɪˈnɑːlədʒi",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "现象学"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Rigorous study of conscious first-person experience, dream texture, and intentionality."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Both evidence and theory suggest that there are isomorphisms between the phenomenology and the physiology of dreams.",
+        "zh": "证据和理论都表明梦的现象学和生理学之间存在同构。"
+      },
+      {
+        "source": "Patterns",
+        "en": "Contemporary neuroscientific theories often view dreams as epiphenomena, and many of the proposals for their biological function are contradicted by the phenomenology of dreams themselves.",
+        "zh": "当代神经科学理论经常将梦视为附带现象，并且许多关于梦的生物学功能的建议与梦本身的现象学相矛盾。"
+      }
+    ]
+  },
+  "Cognitive Science": {
+    "ukphone": "ˈkɒɡnətɪv ˈsaɪəns",
+    "usphone": "ˈkɑːɡnətɪv ˈsaɪəns",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "认知科学"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Interdisciplinary investigation of mind, computation, perception, language, and memory."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "The MIT Press eBooks",
+        "en": "Foundations of Cognitive Science answers this question in a way that gives a feeling for the excitement, ferment, and accomplishments of this new field.",
+        "zh": "《认知科学基础》以一种让人感受到这个新领域的兴奋、发酵和成就的方式回答了这个问题。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Cognitive Science is a single-source undergraduate text that broadly surveys the theories and empirical results of cognitive science within a consistent computational perspective.",
+        "zh": "认知科学是一本单一来源的本科教材，它在一致的计算视角下广泛调查了认知科学的理论和实证结果。"
+      },
+      {
+        "source": "The MIT Press eBooks",
+        "en": "An introduction to the application of dynamical systems science to the cognitive sciences.",
+        "zh": "介绍动力系统科学在认知科学中的应用。"
+      }
+    ]
+  },
+  "Working Memory": {
+    "ukphone": "ˈwɜːkɪŋ ˈmeməri",
+    "usphone": "ˈwɜːrkɪŋ ˈmeməri",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "工作记忆"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Limited-capacity buffer holding and manipulating active representations during cognition."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Science",
+        "en": "The term working memory refers to a brain system that provides temporary storage and manipulation of the information necessary for such complex cognitive tasks as language comprehension, learning, and reasoning.",
+        "zh": "工作记忆一词是指一种大脑系统，它提供语言理解、学习和推理等复杂认知任务所需信息的临时存储和操作。"
+      },
+      {
+        "source": "Neuro Glossary",
+        "en": "Working Memory serves as a core concept in online cognitive buffer: limited-capacity buffer holding and manipulating active representations during cognition.",
+        "zh": "工作记忆是在线认知缓冲区的核心概念：有限容量的缓冲区在认知过程中保存和操纵主动表征。"
+      }
+    ]
+  },
+  "Episodic Memory": {
+    "ukphone": "ˌepɪˈsɒdɪk ˈmeməri",
+    "usphone": "ˌepɪˈsɑːdɪk ˈmeməri",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "情景记忆"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Long-term memory of personally experienced events anchored in subjective time and context."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Cognitive impairment was defined as a total cognitive score &lt;11 based on episodic memory and mental status tests.",
+        "zh": "认知障碍被定义为基于情景记忆和精神状态测试的总认知得分<11。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "One prominent view holds that episodic memory emerged recently in humans and lacks a \"(neo)Darwinian evolution\" [Tulving E (2002) Annu Rev Psychol 53:1-25].",
+        "zh": "一种著名的观点认为，情景记忆是最近在人类中出现的，并且缺乏“（新）达尔文进化论”[Tulving E (2002) Annu Rev Psychol 53:1-25]。"
+      }
+    ]
+  },
+  "Memory Consolidation": {
+    "ukphone": "ˈmeməri kənˌsɒlɪˈdeɪʃən",
+    "usphone": "ˈmeməri kənˌsɑːlɪˈdeɪʃən",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "记忆巩固"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Neurocognitive process stabilizing fragile newly encoded traces into neocortical storage."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "These alterations contribute to synaptic instability, hippocampal dysfunction, reduced brain-derived neurotrophic factor expression, and impaired memory consolidation.",
+        "zh": "这些改变导致突触不稳定、海马功能障碍、脑源性神经营养因子表达减少以及记忆巩固受损。"
+      },
+      {
+        "source": "Science",
+        "en": "The concept of neocortical schemas may unite psychological accounts of knowledge structures with neurobiological theories of systems memory consolidation.",
+        "zh": "新皮质图式的概念可以将知识结构的心理学解释与系统记忆巩固的神经生物学理论结合起来。"
+      }
+    ]
+  },
+  "Sharp-Wave Ripple": {
+    "ukphone": "ʃɑːp weɪv ˈrɪpəl",
+    "usphone": "ʃɑːrp weɪv ˈrɪpəl",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "尖波涟漪 (SWR)"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "High-frequency (150–250 Hz) hippocampal bursts driving compressed memory replay during SWS."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Together, these findings indicate that awake PFC SWR-like events are modulated by working-memory demand and task performance, and provide new insight into cortical ripple dynamics during active cognitive processing.",
+        "zh": "总之，这些发现表明，清醒的 PFC SWR 类事件受到工作记忆需求和任务表现的调节，并为主动认知处理过程中的皮质波纹动态提供了新的见解。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Sharp wave-ripple complexes (SWRs) are intrinsic hippocampal network patterns fundamentally involved in memory processing and are sensitive to changes in excitation-inhibition balance.",
+        "zh": "尖锐波纹波复合体（SWR）是本质上参与记忆处理的内在海马网络模式，并且对兴奋抑制平衡的变化敏感。"
+      },
+      {
+        "source": "Science",
+        "en": "Hippocampal neurons in awake animals exhibit place field activity that encodes current location, as well as sharp-wave ripple (SWR) activity during which representations based on past experiences are often replayed.",
+        "zh": "清醒动物的海马神经元表现出编码当前位置的位置场活动，以及尖波波纹（SWR）活动，在此期间经常重放基于过去经验的表征。"
+      },
+      {
+        "source": "Science",
+        "en": "When the brain state changed during reward consumption, sharp wave ripples (SPW-Rs) occurred on some trials, and their specific spike content decoded the trial blocks that surrounded them.",
+        "zh": "当大脑状态在奖励消耗过程中发生变化时，一些试验中会出现尖锐的波涟漪（SPW-R），它们的特定尖峰内容可以解码它们周围的试验块。"
+      }
+    ]
+  },
+  "Metacognition": {
+    "ukphone": "ˌmetəkɒɡˈnɪʃən",
+    "usphone": "ˌmetəkɑːɡˈnɪʃən",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "元认知"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Higher-order monitoring and appraisal of one's own cognitive state, crucial for lucidity."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Nature/Frontiers",
+        "en": "Dreams are usually characterized by primary consciousness, bizarreness and cognitive deficits, lacking metacognition.",
+        "zh": "梦的特点通常是初级意识、奇异性和认知缺陷，缺乏元认知。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Several exploratory hypotheses will be developed to guide future research towards fully articulating how metacognition is affected by activity at the acetylcholine receptor.",
+        "zh": "将提出几个探索性假设来指导未来的研究，以充分阐明元认知如何受到乙酰胆碱受体活性的影响。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Mostly on these grounds, lucid dreaming has been associated with metacognition.",
+        "zh": "主要基于这些理由，清醒梦与元认知联系在一起。"
+      }
+    ]
+  },
+  "Lucid Dreaming": {
+    "ukphone": "ˈluːsɪd ˈdriːmɪŋ",
+    "usphone": "ˈluːsɪd ˈdriːmɪŋ",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "清醒梦"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Dream state in which the sleeper gains reflective awareness of dreaming and may steer events."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Targeted lucidity reactivation (TLR) can be used to induce the state of lucid dreaming for promoting active control over nightmares by means of external stimuli via modern wearable technologies.",
+        "zh": "定向清醒再激活（TLR）可用于诱导清醒梦状态，通过现代可穿戴技术通过外部刺激促进对噩梦的主动控制。"
+      },
+      {
+        "source": "SLEEP",
+        "en": "STUDY OBJECTIVES: The goal of the study was to seek physiological correlates of lucid dreaming.",
+        "zh": "研究目的：该研究的目的是寻找清醒梦的生理关联。"
+      },
+      {
+        "source": "SLEEP",
+        "en": "Lucid dreaming was achieved by 77.4% of narcoleptic patients and 49.1% of controls (P < 0.05), with an average of 7.6±11 vs.",
+        "zh": "77.4% 的发作性睡病患者和 49.1% 的对照组实现了清醒梦 (P < 0.05)，平均为 7.6±11，而对照组为 7.6±11。"
+      }
+    ]
+  },
+  "Oneirology": {
+    "ukphone": "ˌɒnaɪˈrɒlədʒi",
+    "usphone": "ˌɑːnaɪˈrɑːlədʒi",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "梦境学"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Scientific inquiry correlating dream phenomenology with neural activation and cognition."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Oneirology, the study and interpretation of dream content, has been part of human experience throughout recorded history.",
+        "zh": "梦梦学是对梦内容的研究和解释，在整个历史记录中一直是人类经验的一部分。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "The associated study of dreams is known as Oneirology.",
+        "zh": "与梦相关的研究被称为梦梦学。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "The substance and motivation behind dreams are not completely comprehended, The logical investigation of dreams is called oneirology.",
+        "zh": "梦背后的实质和动机尚未被完全理解，对梦的逻辑研究被称为梦境学。"
+      }
+    ]
+  },
+  "Hypnagogic": {
+    "ukphone": "ˌhɪpnəˈɡɒdʒɪk",
+    "usphone": "ˌhɪpnəˈɡɑːdʒɪk",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "入睡前幻觉期 / 睡前态"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Transitional threshold state between wakefulness and NREM1 often accompanied by vivid imagery."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wiki · Anatomy",
+        "en": "Early references to hypnagogia can be found in the writings of Aristotle, Iamblichus, Cardano, Simon Forman, and Swedenborg.",
+        "zh": "亚里士多德、扬布利库斯、卡尔达诺、西蒙·福尔曼和斯威登堡的著作中可以找到早期对入睡状态的提及。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Events were grouped by proximity to REM sleep: REM-core events (nightmare, abnormal dreams, sleep paralysis), hypnagogic/hypnopompic hallucinations, and other hallucinations.",
+        "zh": "事件按照快速眼动睡眠的接近程度进行分组：快速眼动核心事件（噩梦、异常梦、睡眠麻痹）、入睡前/入睡幻觉和其他幻觉。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Because SS were operationalized using self-reported symptoms, they could not be distinguished from related sleep-onset phenomena (e.g., exploding head syndrome, hypnagogic hallucinations).",
+        "zh": "由于 SS 是使用自我报告的症状来操作的，因此无法将它们与相关的入睡现象（例如爆炸头综合征、入睡幻觉）区分开来。"
+      },
+      {
+        "source": "Schizophrenia Bulletin",
+        "en": "Yet similarities to sleep-related experiences such as hypnagogic and hypnopompic hallucinations, dreams and parasomnias, have been noted since antiquity.",
+        "zh": "然而，自古以来人们就注意到与睡眠相关的经历的相似之处，例如入睡幻觉和入睡幻觉、梦和异态睡眠。"
+      }
+    ]
+  },
+  "Hypnopompic": {
+    "ukphone": "ˌhɪpnəˈpɒmpɪk",
+    "usphone": "ˌhɪpnəˈpɑːmpɪk",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "觉醒前微觉期 / 醒前态"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Sensory-cognitive transition emerging out of sleep while dream fragments linger."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Schizophrenia Bulletin",
+        "en": "Yet similarities to sleep-related experiences such as hypnagogic and hypnopompic hallucinations, dreams and parasomnias, have been noted since antiquity.",
+        "zh": "然而，自古以来人们就注意到与睡眠相关的经历的相似之处，例如入睡幻觉和入睡幻觉、梦和异态睡眠。"
+      },
+      {
+        "source": "PNAS Nexus",
+        "en": "The boundaries between waking and sleeping-when falling asleep (hypnagogic) or waking up (hypnopompic)-can be challenging for our ability to monitor and interpret reality.",
+        "zh": "清醒和睡眠之间的界限——入睡（催眠）或醒来（催眠）——对于我们监控和解释现实的能力来说可能是一个挑战。"
+      }
+    ]
+  },
+  "Sleep Paralysis": {
+    "ukphone": "sliːp pəˈrælɪsɪs",
+    "usphone": "sliːp pəˈrælɪsɪs",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "睡眠瘫痪"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Brief wakeful awareness coupled with persisting REM skeletal muscle atonia."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Sleep paralysis is a state, during waking up or falling asleep, in which a person is conscious but in a complete state of paralysis.",
+        "zh": "睡眠麻痹是一种在醒来或入睡期间，人有意识但处于完全麻痹状态的状态。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Events were grouped by proximity to REM sleep: REM-core events (nightmare, abnormal dreams, sleep paralysis), hypnagogic/hypnopompic hallucinations, and other hallucinations.",
+        "zh": "事件按照快速眼动睡眠的接近程度进行分组：快速眼动核心事件（噩梦、异常梦、睡眠麻痹）、入睡前/入睡幻觉和其他幻觉。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "This article presents an overview of the sleep paralysis experience from both a cultural and a historical perspective.",
+        "zh": "本文从文化和历史的角度概述了睡眠麻痹的经历。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Cataplexy and sleep paralysis are pathological, dissociated manifestations of the generalized muscle atonia characteristic REM sleep.",
+        "zh": "猝倒和睡眠麻痹是全身性肌无力特征性快速眼动睡眠的病理性、分离性表现。"
+      }
+    ]
+  },
+  "False Awakening": {
+    "ukphone": "fɔːls əˈweɪkənɪŋ",
+    "usphone": "fɔːls əˈweɪkənɪŋ",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "虚假觉醒"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Dreaming vividly of waking up and performing morning routines while still asleep."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "A false awakening is a vivid scenario in which a person dreams that they have woken up, while still actually asleep.",
+        "zh": "虚假觉醒是一种生动的场景，其中一个人梦见自己已经醒来，但实际上仍在睡觉。"
+      },
+      {
+        "source": "PubMed",
+        "en": "The power spectrum during false awakening followed the same profile as in sleep paralysis.",
+        "zh": "错误觉醒期间的功率谱与睡眠麻痹时的功率谱相同。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Clinical implications are discussed, suggesting that false awakenings could serve as biomarkers for underlying psychopathologies such as PTSD, generalized anxiety disorder, and depersonalization.",
+        "zh": "讨论了临床意义，表明错误觉醒可以作为潜在精神病理学（如创伤后应激障碍（PTSD）、广泛性焦虑症和人格解体）的生物标志物。"
+      }
+    ]
+  },
+  "Threat Simulation": {
+    "ukphone": "θret ˌsɪmjʊˈleɪʃən",
+    "usphone": "θret ˌsɪmjəˈleɪʃən",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "威胁模拟假说"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Hypothesis proposing dreams rehearse ancestral threat perception and avoidance responses."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "The prototype is also capable of reconstructing the primary scattering structure of gun-shaped threat simulation targets.",
+        "zh": "该原型机还能够重建枪形威胁模拟目标的初级散射结构。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "The recently proposed threat simulation theory (TST) states that dreaming about threatening events has a biological function.",
+        "zh": "最近提出的威胁模拟理论（TST）指出，梦见威胁事件具有生物学功能。"
+      }
+    ]
+  },
+  "Activation-Synthesis": {
+    "ukphone": "ˌæktɪˈveɪʃən ˈsɪnθəsɪs",
+    "usphone": "ˌæktɪˈveɪʃən ˈsɪnθəsɪs",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "激活-整合模型"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Classic Hobson-McCarley hypothesis explaining dreams as cortical synthesis of brainstem noise."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Neuro Glossary",
+        "en": "Activation-Synthesis serves as a core concept in neurobiological dream theory: classic Hobson-McCarley hypothesis explaining dreams as cortical synthesis of brainstem noise.",
+        "zh": "激活-合成是神经生物学梦理论的核心概念：经典的霍布森-麦卡利假说将梦解释为脑干噪声的皮层合成。"
+      },
+      {
+        "source": "Domain Context",
+        "en": "Within 认知、心理与现象学 research, Activation-Synthesis links neural dynamics directly to subjective state modeling.",
+        "zh": "在认知、心理与现象学研究中，激活-综合将神经动力学直接与主观状态建模联系起来。"
+      }
+    ]
+  },
+  "Memory Replay": {
+    "ukphone": "ˈmeməri ˈriːpleɪ",
+    "usphone": "ˈmeməri ˈriːpleɪ",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "记忆重放"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Ordered neural reactivation of waking experience trajectories during sleep."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Hippocampal replay is a phenomenon observed in rats, mice, cats, rabbits, songbirds and monkeys.",
+        "zh": "海马重放是在大鼠、小鼠、猫、兔子、鸣禽和猴子中观察到的一种现象。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "In this article, we first review a large body of historically important and representative memory replay studies from the animal and human literature.",
+        "zh": "在本文中，我们首先回顾了来自动物和人类文献的大量具有历史意义和代表性的记忆重放研究。"
+      }
+    ]
+  },
+  "Predictive Processing": {
+    "ukphone": "prɪˈdɪktɪv ˈprəʊsesɪŋ",
+    "usphone": "prɪˈdɪktɪv ˈprɑːsesɪŋ",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "预测加工"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Framework viewing brain function as hierarchical prediction-error minimization."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "In neuroscience, psychology and cognitive science, predictive coding is a theory of brain function which postulates that the brain is constantly generating and updating a \"mental model\" of the environment.",
+        "zh": "在神经科学、心理学和认知科学中，预测编码是一种大脑功能理论，它假设大脑不断生成和更新环境的“心理模型”。"
+      },
+      {
+        "source": "PubMed",
+        "en": "The ACC contributes to cognitive integration, predictive processing, and top-down regulation.",
+        "zh": "ACC 有助于认知整合、预测处理和自上而下的调节。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "One way (Conservative Predictive Processing) depicts the predictive mind as an insulated inner arena populated by representations so rich and reconstructive as to enable the organism to ‘throw away the world’.",
+        "zh": "一种方式（保守预测处理）将预测思维描述为一个绝缘的内部竞技场，其中充满了丰富且具有重构性的表征，使得有机体能够“抛弃世界”。"
+      },
+      {
+        "source": "Mind & Language",
+        "en": "Predictive processing (PP) is now a prominent theoretical framework in the philosophy of mind and cognitive science.",
+        "zh": "预测处理（PP）现在是心灵哲学和认知科学中的一个重要理论框架。"
+      }
+    ]
+  },
+  "Interoception": {
+    "ukphone": "ˌɪntərəʊˈsepʃən",
+    "usphone": "ˌɪntəroʊˈsepʃən",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "内感受"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Neural perception of internal bodily signals such as heartbeat, breath, and arousal."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "One overlooked mechanism of age-related differences in facial appearance-based trustworthiness impressions is interoception, the perception of one's own bodily signals.",
+        "zh": "基于面部外观的可信度印象中与年龄相关的差异的一种被忽视的机制是内感受，即对自己身体信号的感知。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Both sleep and interoception are tightly connected to physical and mental well-being.",
+        "zh": "睡眠和内感受都与身心健康密切相关。"
+      },
+      {
+        "source": "Nature/Frontiers",
+        "en": "Importantly, this study provides preliminary evidence to integrate measures of interoception to investigate how body awareness might influence this experience.",
+        "zh": "重要的是，这项研究提供了初步证据来整合内感受的测量，以调查身体意识如何影响这种体验。"
+      },
+      {
+        "source": "Nature/Frontiers",
+        "en": "In contrast, the mechanisms through which interoception contributes to the sense of agency in mental imagery have been less explored.",
+        "zh": "相比之下，内感受有助于心理意象中的代理感的机制却很少被探索。"
+      }
+    ]
+  },
+  "Proprioception": {
+    "ukphone": "ˌprəʊpriəˈsepʃən",
+    "usphone": "ˌproʊpriəˈsepʃən",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "本体感觉"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Sense of self-movement, limb position, and motor force modulated during REM."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Proprioception is a regulator of motor control and is essential for moving our bodies and elbows dexterously and effortlessly.",
+        "zh": "本体感觉是运动控制的调节器，对于灵活、轻松地移动我们的身体和肘部至关重要。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Elbow proprioception was evaluated by active joint position sense (JPS) errors, with a goniometer, inclinometer, and the G Pro, 30 min apart at 70 and 110&#xb0; of elbow flexion.",
+        "zh": "肘部本体感觉通过主动关节位置感 (JPS) 误差进行评估，使用测角仪、倾斜仪和 G Pro，在肘部弯曲 70° 和 110° 时间隔 30 分钟。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Proprioception was evaluated using the modified Nottingham Sensory Assessment (NSA), joint position reproduction (JPR) test, and threshold to detection of passive movement (TTDPM) test.",
+        "zh": "使用改良的诺丁汉感觉评估（NSA）、关节位置再现（JPR）测试和被动运动检测阈值（TTDPM）测试来评估本体感觉。"
+      },
+      {
+        "source": "Brain Sciences",
+        "en": "This Perspective proposes a proprioception-centered sensorimotor coherence framework to consider potential interactions among these domains across the day-night cycle.",
+        "zh": "本观点提出了一个以本体感觉为中心的感觉运动一致性框架，以考虑这些领域在昼夜周期中的潜在相互作用。"
+      }
+    ]
+  },
+  "Salience Network": {
+    "ukphone": "ˈseɪliəns ˈnetwɜːk",
+    "usphone": "ˈseɪliəns ˈnetwɜːrk",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "突显网络"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Insula-ACC network detecting biologically significant internal or external stimuli."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Nature",
+        "en": "Salience network expansion was stable over time, unaffected by mood state and detectable in children before the onset of depression later in adolescence.",
+        "zh": "随着时间的推移，显着性网络的扩张是稳定的，不受情绪状态的影响，并且在青春期后期抑郁症发作之前的儿童中可以检测到。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "The term \"salience network\" refers to a suite of brain regions whose cortical hubs are the anterior cingulate and ventral anterior insular (i.e., frontoinsular) cortices.",
+        "zh": "术语“显着网络”是指一组大脑区域，其皮质中枢是前扣带皮层和腹侧前岛叶（即额岛）皮质。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Interactions between the Salience Network (SN) and the Default Mode Network (DMN) are thought to be important for cognitive control.",
+        "zh": "显着网络（SN）和默认模式网络（DMN）之间的相互作用被认为对于认知控制很重要。"
+      }
+    ]
+  },
+  "Affective Salience": {
+    "ukphone": "əˈfektɪv ˈseɪliəns",
+    "usphone": "əˈfektɪv ˈseɪliəns",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "情感显著性"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Degree to which emotional arousal prioritizes encoding, recall, and dream plot selection."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "By contrast, the sensory properties of the SPL depended on affective salience and the integrity of relevant body representations.",
+        "zh": "相比之下，SPL 的感官特性取决于情感显着性和相关身体表征的完整性。"
+      },
+      {
+        "source": "Cerebral Cortex",
+        "en": "Here, we sought to elucidate the neural mechanisms underlying such affective salience in a combined behavioral and fMRI experiment.",
+        "zh": "在这里，我们试图在行为和功能磁共振成像实验相结合的实验中阐明这种情感显着性背后的神经机制。"
+      },
+      {
+        "source": "Journal of Vision",
+        "en": "An important characteristic of objects that may affect evidence accumulation is affective salience, which is known to affect object recognition.",
+        "zh": "可能影响证据积累的物体的一个重要特征是情感显着性，众所周知，它会影响物体识别。"
+      },
+      {
+        "source": "Psychophysiology",
+        "en": "While affective salience effects have been observed consistently in the late positive potential (LPP), no event-related potential (ERP) component has consistently shown ordered valence effects.",
+        "zh": "虽然在晚期正电位 (LPP) 中一致观察到情感显着效应，但没有事件相关电位 (ERP) 成分始终表现出有序的效价效应。"
+      }
+    ]
+  },
+  "Confabulation": {
+    "ukphone": "kənˌfæbjʊˈleɪʃən",
+    "usphone": "kənˌfæbjəˈleɪʃən",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "虚构症 / 记忆填补"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Spontaneous fabrication of plausible narratives bridging disconnected associative fragments."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Key failure modes, including bias, hallucination, confabulation, and sycophancy, are illustrated using realistic critical care nursing scenarios.",
+        "zh": "使用现实的重症监护护理场景来说明关键的失败模式，包括偏见、幻觉、虚构和阿谀奉承。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Anton syndrome is a rare neurobehavioral manifestation of cortical blindness characterized by visual anosognosia and, frequently, visual confabulation.",
+        "zh": "安东综合征是一种罕见的皮质盲神经行为表现，其特征是视觉失认，并且经常出现视觉虚构。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Dreaming is considered a type of natural confabulation, similar to the one that occurs in patients with frontal lobe damage or schizophrenia.",
+        "zh": "做梦被认为是一种自然的虚构，类似于额叶损伤或精神分裂症患者发生的情况。"
+      }
+    ]
+  },
+  "Schema": {
+    "ukphone": "ˈskiːmə",
+    "usphone": "ˈskiːmə",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "图式"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Organized mental scaffold guiding rapid comprehension, assimilation, and dreaming recombination."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Content was chunked by region and common injury types to promote schema development.",
+        "zh": "内容按地区和常见伤害类型进行分块，以促进图式开发。"
+      },
+      {
+        "source": "Psychoanalytic Inquiry",
+        "en": "Dreams reveal and simplify past happenings by generating tight fictional narratives around similar schemas, exposing by analogy the deep invariant structures of the stories by which people organize their lives.",
+        "zh": "梦通过围绕相似的图式产生严密的虚构叙事来揭示和简化过去发生的事情，通过类比揭示人们组织生活的故事的深层不变结构。"
+      }
+    ]
+  },
+  "Qualia": {
+    "ukphone": "ˈkwɑːliə",
+    "usphone": "ˈkwɑːliə",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "感质 / 主观体验质感"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Intrinsic felt qualities of subjective conscious experiences (redness, dream texture)."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Qualia have long occupied a central place in the science and philosophy of consciousness, often invoked as the subjective residue that eludes physical explanation.",
+        "zh": "感受质长期以来在意识科学和哲学中占据着中心地位，经常被视为无法解释物理解释的主观残留物。"
+      },
+      {
+        "source": "Dreaming",
+        "en": "What is known is that the qualia and neurophysiological signature of dreams and daydreaming share many features.",
+        "zh": "众所周知，梦和白日梦的感受性和神经生理学特征有许多共同特征。"
+      }
+    ]
+  },
+  "Systems Engineering": {
+    "ukphone": "ˈsɪstəmz ˌendʒɪˈnɪərɪŋ",
+    "usphone": "ˈsɪstəmz ˌendʒɪˈnɪrɪŋ",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "系统工程"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Interdisciplinary engineering governing integration, life cycles, feedback, and complex systems."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Patient journey mapping synthesised changes in tasks, thoughts, emotions and pain points, while the Systems Engineering Initiative for Patient Safety 3.0 informed interpretation of system interactions.",
+        "zh": "患者旅程地图综合了任务、想法、情绪和痛点的变化，而患者安全系统工程计划 3.0 则为系统交互的解释提供了信息。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "These are identified here as the Instructional Systems Development (ISD) approach, and the Systems Engineering approach.",
+        "zh": "这些在这里被称为教学系统开发（ISD）方法和系统工程方法。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Game-based learning has the potential to improve the education and performance of engineers and decision makers in the systems engineering field.",
+        "zh": "基于游戏的学习有潜力提高系统工程领域工程师和决策者的教育和绩效。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "The representation of women in systems engineering is very low, which indicates that the field is not utilizing the best possible talent.",
+        "zh": "系统工程领域的女性比例非常低，这表明该领域没有充分利用最优秀的人才。"
+      }
+    ]
+  },
+  "Active Inference": {
+    "ukphone": "ˈæktɪv ˈɪnfərəns",
+    "usphone": "ˈæktɪv ˈɪnfərəns",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "主动推理"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Bayesian framework where agents act to align future sensory observations with generative priors."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Neuro",
+        "en": "This paper offers an active inference account of choice behaviour and learning.",
+        "zh": "本文提供了选择行为和学习的主动推理说明。"
+      },
+      {
+        "source": "Neural Computation",
+        "en": "This article describes a process theory based on active inference and belief propagation.",
+        "zh": "本文描述了一种基于主动推理和置信传播的过程理论。"
+      },
+      {
+        "source": "Cortex",
+        "en": "In active inference, action fulfils predictions about how we will behave (e.g., predicting we will speak).",
+        "zh": "在主动推理中，行动实现了对我们将如何行为的预测（例如，预测我们将说话）。"
+      }
+    ]
+  },
+  "Free Energy Principle": {
+    "ukphone": "friː ˈenədʒi ˈprɪnsəpəl",
+    "usphone": "friː ˈenərdʒi ˈprɪnsəpəl",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "自由能原理"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Information-theoretic principle framing self-organizing systems as minimizing variational free energy."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "A common formalization of homeostasis is the free energy principle, a framework that defines a set of desired observation values, or critical states, that the agent should reach or remain close to.",
+        "zh": "稳态的常见形式是自由能原理，它是一个框架，定义了代理应达到或保持接近的一组所需观察值或临界状态。"
+      },
+      {
+        "source": "Entropy",
+        "en": "This paper describes a free energy principle that tries to explain the ability of biological systems to resist a natural tendency to disorder.",
+        "zh": "本文描述了一种自由能原理，试图解释生物系统抵抗自然紊乱倾向的能力。"
+      }
+    ]
+  },
+  "Bayesian Brain": {
+    "ukphone": "ˈbeɪziən breɪn",
+    "usphone": "ˈbeɪziən breɪn",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "贝叶斯大脑假说"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Hypothesis that neural circuits update probabilistic beliefs cleanly via Bayes' rule."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "More recently, a theory known as the Bayesian Brain hypothesis has focused on the brain's ability to integrate sensory and prior sources of information in order to perform Bayesian inference.",
+        "zh": "最近，一种称为贝叶斯大脑假说的理论重点关注大脑整合感官和先验信息源以执行贝叶斯推理的能力。"
+      },
+      {
+        "source": "NeuroImage",
+        "en": "The slight perversion of the original title of this piece (The Future of the Bayesian Brain) reflects my attempt to write prospectively about 'Science and Stories' over the past 20 years.",
+        "zh": "对这篇文章原标题（贝叶斯大脑的未来）的轻微歪曲反映了我在过去 20 年里对“科学与故事”进行前瞻性写作的尝试。"
+      }
+    ]
+  },
+  "Generative Model": {
+    "ukphone": "ˈdʒenərətɪv ˈmɒdəl",
+    "usphone": "ˈdʒenərətɪv ˈmɑːdəl",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "生成模型"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Internal statistical model simulating latent causes behind sensory observations or dream worlds."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Generative models are a class of computational models frequently used for classification.",
+        "zh": "生成模型是一类经常用于分类的计算模型。"
+      },
+      {
+        "source": "PubMed",
+        "en": "We aimed to develop a generative model for cross-scanner harmonization and evaluate its reliability through radiomics-based IDH prediction.",
+        "zh": "我们的目标是开发一种跨扫描仪协调的生成模型，并通过基于放射组学的 IDH 预测评估其可靠性。"
+      },
+      {
+        "source": "PubMed",
+        "en": "A three-dimensional U-Net-based generative model was trained on the BraTS 2024 dataset and evaluated at both centers.",
+        "zh": "在 BraTS 2024 数据集上训练了基于 U-Net 的三维生成模型，并在两个中心进行了评估。"
+      },
+      {
+        "source": "Nature Human Behaviour",
+        "en": "Overall, we believe hippocampal replay training generative models provides a comprehensive account of memory construction, imagination and consolidation.",
+        "zh": "总体而言，我们相信海马体重放训练生成模型提供了记忆构建、想象力和巩固的全面说明。"
+      }
+    ]
+  },
+  "Latent Space": {
+    "ukphone": "ˈleɪtənt speɪs",
+    "usphone": "ˈleɪtənt speɪs",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "潜在空间"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Low-dimensional learned manifold capturing semantic structure and smooth state interpolation."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Neuro",
+        "en": "It has been shown that DMP parameters can directly relate to task variables, when DMPs are learned in latent spaces resulting from dimensionality reduction of demonstrated trajectories.",
+        "zh": "事实证明，当在通过演示轨迹降维产生的潜在空间中学习 DMP 时，DMP 参数可以直接与任务变量相关。"
+      },
+      {
+        "source": "HAL",
+        "en": "The latent space can then be used to extract features and teach a classifier to discriminate segments of kinesthetic motor imagery (KMI) from those of a resting period.",
+        "zh": "然后，潜在空间可用于提取特征并教导分类器将动觉运动想象 (KMI) 的片段与休息期间的片段区分开来。"
+      }
+    ]
+  },
+  "Attractor Network": {
+    "ukphone": "əˈtræktər ˈnetwɜːk",
+    "usphone": "əˈtræktər ˈnetwɜːrk",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "吸引子网络"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Recurrent neural dynamics converging onto stable point, cyclic, or continuous memory manifolds."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Neuro",
+        "en": "An attractor network is a network of neurons with excitatory interconnections that can settle into a stable pattern of firing.",
+        "zh": "吸引子网络是具有兴奋性互连的神经元网络，可以形成稳定的放电模式。"
+      },
+      {
+        "source": "Neuro Glossary",
+        "en": "Attractor Network serves as a core concept in dynamical memory state: recurrent neural dynamics converging onto stable point, cyclic, or continuous memory manifolds.",
+        "zh": "吸引子网络是动态记忆状态的核心概念：递归神经动力学收敛到稳定点、循环或连续记忆流形。"
+      }
+    ]
+  },
+  "Feedback Loop": {
+    "ukphone": "ˈfiːdbæk luːp",
+    "usphone": "ˈfiːdbæk luːp",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "反馈回路"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Circular causal pathway where system outputs modulate subsequent inputs to stabilize or amplify."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Moreover, &#x3b2;-catenin increased ZEB2 promoter activity, upregulating ZEB2 expression and establishing a positive feedback loop.",
+        "zh": "此外，β-连环蛋白增加ZEB2启动子活性，上调ZEB2表达并建立正反馈环。"
+      },
+      {
+        "source": "Science",
+        "en": "FRQ thus plays dual roles in the Neurospora clock and thereby, with WC-1, forms a second feedback loop that would promote robustness and stability in this circadian system.",
+        "zh": "因此，FRQ 在脉孢菌时钟中发挥双重作用，从而与 WC-1 一起形成第二个反馈回路，从而促进该昼夜节律系统的稳健性和稳定性。"
+      }
+    ]
+  },
+  "Closed-Loop": {
+    "ukphone": "kləʊzd luːp",
+    "usphone": "kloʊzd luːp",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "闭环控制"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Adaptive neurotechnology sensing live biomarkers (e.g. EEG phase) to deliver timed stimulation."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "The Lyapunov stability theory is employed to rigorously prove the finite-time convergence of the closed-loop system.",
+        "zh": "利用Lyapunov稳定性理论严格证明了闭环系统的有限时间收敛性。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Here we use a precise closed-loop auditory stimulation (CLAS) procedure to causally test whether slow oscillations suppress dreaming.",
+        "zh": "在这里，我们使用精确的闭环听觉刺激（CLAS）程序来因果测试缓慢振荡是否会抑制做梦。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Here, we expanded the model-based closed-loop neurostimulation method to precisely forecast specific phases of theta (4 - 8 Hz) oscillations during REM sleep.",
+        "zh": "在这里，我们扩展了基于模型的闭环神经刺激方法，以精确预测 REM 睡眠期间 θ (4 - 8 Hz) 振荡的特定阶段。"
+      }
+    ]
+  },
+  "Homeostasis": {
+    "ukphone": "ˌhəʊmiəʊˈsteɪsɪs",
+    "usphone": "ˌhoʊmioʊˈsteɪsɪs",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "稳态"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Self-regulating physiological feedback preserving internal parameters within tight viable bounds."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Cancer cells can modulate protein synthesis to maintain homeostasis under oncogenic stress, which can be further complicated by the application of extrinsic therapeutic stressors.",
+        "zh": "癌细胞可以在致癌应激下调节蛋白质合成以维持体内平衡，而外在治疗应激源的应用可能会使情况变得更加复杂。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Agouti-related peptide (AgRP) neurons of the arcuate nucleus of the hypothalamus play a key role in regulating energy homeostasis.",
+        "zh": "下丘脑弓状核的刺鼠相关肽（AgRP）神经元在调节能量稳态中发挥着关键作用。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Visceral brain determines selection and implementation of adaptation forms of behavior, dynamics of innate forms of behavior, maintenance of homeostasis, generative processes.",
+        "zh": "内脏脑决定适应行为形式的选择和实施、先天行为形式的动态、体内平衡的维持、生成过程。"
+      },
+      {
+        "source": "SLEEP",
+        "en": "But we do know that sleep is homeostatically regulated, and we have discovered a great deal about the physiological mechanisms underlying sleep homeostasis.",
+        "zh": "但我们确实知道睡眠是受稳态调节的，并且我们已经发现了大量关于睡眠稳态的生理机制。"
+      }
+    ]
+  },
+  "Allostasis": {
+    "ukphone": "ˌæləʊˈsteɪsɪs",
+    "usphone": "ˌæloʊˈsteɪsɪs",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "动态平衡 / 应变稳态"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Predictive adjustment of physiological parameters ahead of anticipated environmental demands."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Neuro Glossary",
+        "en": "Allostasis serves as a core concept in predictive regulation: predictive adjustment of physiological parameters ahead of anticipated environmental demands.",
+        "zh": "动态平衡是预测调节的核心概念：在预期的环境需求之前对生理参数进行预测性调整。"
+      },
+      {
+        "source": "Domain Context",
+        "en": "Within 系统工程与计算神经 research, Allostasis links neural dynamics directly to subjective state modeling.",
+        "zh": "在系统工程与计算神经研究中，动态平衡将神经动力学直接与主观状态建模联系起来。"
+      }
+    ]
+  },
+  "State Transition": {
+    "ukphone": "steɪt trænˈzɪʃən",
+    "usphone": "steɪt trænˈzɪʃən",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "状态转移"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Discrete or continuous shift between macroscopic operating regimes (Wake -> NREM -> REM)."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "NeuroImage",
+        "en": "Here we address this question by drawing on recent advances in network control theory to model the underlying mechanisms of brain state transitions as elicited by the collective control of region sets.",
+        "zh": "在这里，我们通过利用网络控制理论的最新进展来模拟由区域集的集体控制引起的大脑状态转换的基本机制来解决这个问题。"
+      },
+      {
+        "source": "eLife",
+        "en": "Inhibitory regulation of state transition was observed under both natural and optogenetically-evoked conditions.",
+        "zh": "在自然条件和光遗传学诱发条件下都观察到状态转换的抑制性调节。"
+      },
+      {
+        "source": "eLife",
+        "en": "Fluctuations triggered state transitions, while adaptation in E cells paradoxically caused a marginal decay of E-rate but a marked decay of I-rate in UP periods, a prediction that we validated experimentally.",
+        "zh": "波动触发了状态转换，而 E 细胞的适应矛盾地导致了 E 速率的边际衰减，但在 UP 周期中 I 速率的显着衰减，这是我们通过实验验证的预测。"
+      }
+    ]
+  },
+  "Bifurcation": {
+    "ukphone": "ˌbaɪfəˈkeɪʃən",
+    "usphone": "ˌbaɪfərˈkeɪʃən",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "分岔 / 临界相变"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Qualitative topological reorganization in system attractors triggered by small parameter drift."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Neuro",
+        "en": "We also consider the possibility that discontinuities are the cognitive concomitant of sudden bifurcations or \"jumps\" in the responses of forebrain neuronal networks.",
+        "zh": "我们还考虑了以下可能性：不连续性是前脑神经网络反应中突然分叉或“跳跃”的认知伴随物。"
+      },
+      {
+        "source": "Dreaming",
+        "en": "From chaos-theoretic accounts of dream phenomenology, we take the observation that dreams have dynamical structure: attractor-like coherence, bifurcation-like transitions, sensitivity to subtle influence.",
+        "zh": "从梦现象学的混沌理论描述中，我们观察到梦具有动态结构：类似吸引子的连贯性、类似分叉的转变、对微妙影响的敏感性。"
+      }
+    ]
+  },
+  "Neuromodulation": {
+    "ukphone": "ˌnjʊərəʊˌmɒdʒʊˈleɪʃən",
+    "usphone": "ˌnʊroʊˌmɑːdʒəˈleɪʃən",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "神经调质调控"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Global gain modulation across neural populations via chemical tone or targeted stimulation."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "This critical perspective compares noninvasive neuromodulation modalities.",
+        "zh": "这个批判性的观点比较了非侵入性神经调节方式。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Noninvasive vagus nerve stimulation (nVNS), as a new neuromodulation technique, has shown great potential in the field of stroke rehabilitation.",
+        "zh": "无创迷走神经刺激（nVNS）作为一种新型神经调节技术，在脑卒中康复领域显示出巨大潜力。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Such differences in neuromodulation and regional brain activity help shed light on the neural processes producing phenomenological differences between dream and waking consciousness.",
+        "zh": "神经调节和区域大脑活动的这种差异有助于揭示在梦和清醒意识之间产生现象学差异的神经过程。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "The experimental work of Michel Jouvet in the mid-1950s, neuromodulation (control by neurons) and brain state, the biochemistry and pharmacology of REM sleep, and chemical stimulation of the brain are all discussed.",
+        "zh": "Michel Jouvet 在 20 世纪 50 年代中期的实验工作、神经调节（神经元控制）和大脑状态、快速眼动睡眠的生物化学和药理学以及大脑的化学刺激都进行了讨论。"
+      }
+    ]
+  },
+  "Synaptic Plasticity": {
+    "ukphone": "sɪˈnæptɪk plæˈstɪsəti",
+    "usphone": "sɪˈnæptɪk plæˈstɪsəti",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "突触可塑性"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Ability of synapses to strengthen or weaken over time in response to activity and sleep."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wiki · Function",
+        "en": "Two molecular mechanisms for synaptic plasticity involve the NMDA and AMPA glutamate receptors.",
+        "zh": "突触可塑性的两种分子机制涉及 NMDA 和 AMPA 谷氨酸受体。"
+      },
+      {
+        "source": "PubMed",
+        "en": "The relationship between sleep and cognition may be explained by shared biological pathways, including neuroinflammation, glymphatic dysfunction, and impaired synaptic plasticity.",
+        "zh": "睡眠和认知之间的关系可以通过共同的生物途径来解释，包括神经炎症、类淋巴功能障碍和突触可塑性受损。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Experimental studies support receptor-dependent effects on synaptic plasticity and stress-related dysfunction, whereas evidence linking CRF causally to accelerated physiological brain aging remains limited.",
+        "zh": "实验研究支持受体依赖性对突触可塑性和压力相关功能障碍的影响，而将 CRF 与加速的大脑生理老化联系起来的证据仍然有限。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Although numerous experiments show demonstrable effects of neurotrophins on synaptic plasticity, the rules and mechanisms by which they exert their effects remain intriguingly elusive.",
+        "zh": "尽管大量实验表明神经营养素对突触可塑性有明显的影响，但它们发挥作用的规则和机制仍然令人难以捉摸。"
+      }
+    ]
+  },
+  "Hebbian Learning": {
+    "ukphone": "ˈhebiən ˈlɜːnɪŋ",
+    "usphone": "ˈhebiən ˈlɜːrnɪŋ",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "赫布学习规则"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Plasticity rule stating neurons that fire together strengthen their mutual synaptic coupling."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wiki · Function",
+        "en": "Hebbian theory provides an explanation for how neurons might connect to become engrams, which may be stored in overlapping cell assemblies, or groups of neurons that encode specific information.",
+        "zh": "赫布理论解释了神经元如何连接成印迹，印迹可能存储在重叠的细胞组件或编码特定信息的神经元组中。"
+      },
+      {
+        "source": "PubMed",
+        "en": "NMDA receptors (NMDARs) regulate diverse forms of synaptic transmission, plasticity, and circuit development, yet are commonly viewed as postsynaptic and functionally uniform mediators of Hebbian learning.",
+        "zh": "NMDA 受体 (NMDAR) 调节多种形式的突触传递、可塑性和回路发育，但通常被视为赫布学习的突触后和功能一致的介质。"
+      },
+      {
+        "source": "Developmental Science",
+        "en": "Hebbian learning is a biologically plausible and ecologically valid learning mechanism.",
+        "zh": "赫布学习是一种生物学上合理且生态上有效的学习机制。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "A correlation-based (``Hebbian'') learning rule at a spike level with millisecond resolution is formulated, mathematically analyzed, and compared with learning in a firing-rate description.",
+        "zh": "制定了毫秒级分辨率的基于相关性（“赫布”）的学习规则，进行数学分析，并与放电率描述中的学习进行比较。"
+      }
+    ]
+  },
+  "Neural Oscillation": {
+    "ukphone": "ˈnjʊərəl ˌɒsɪˈleɪʃən",
+    "usphone": "ˈnʊrəl ˌɑːsəˈleɪʃən",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "神经振荡"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Rhythmic voltage fluctuations (theta, alpha, spindle, delta) coordinating distributed regions."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Neural oscillations, or brainwaves, are rhythmic or repetitive patterns of neural activity in the central nervous system.",
+        "zh": "神经振荡或脑电波是中枢神经系统中神经活动的节律或重复模式。"
+      },
+      {
+        "source": "Wiki · Function",
+        "en": "Neural oscillations and synchronization have been linked to many cognitive functions such as information transfer, perception, motor control and memory.",
+        "zh": "神经振荡和同步与许多认知功能有关，例如信息传递、感知、运动控制和记忆。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Finally, by applying TUS to APP/PS1 mice for four consecutive weeks, we demonstrated that TUS strengthens the inhibition within the network and achieves a regulatory effect on neural oscillations.",
+        "zh": "最后，通过连续四周对APP/PS1小鼠应用TUS，证明TUS增强了网络内的抑制作用，达到了对神经振荡的调节作用。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "Because of this, neural oscillations offer an exciting potential opportunity for linking theory, physiology and mechanisms of cognition.",
+        "zh": "正因为如此，神经振荡为连接理论、生理学和认知机制提供了令人兴奋的潜在机会。"
+      }
+    ]
+  },
+  "Phase Locking": {
+    "ukphone": "feɪz ˈlɒkɪŋ",
+    "usphone": "feɪz ˈlɑːkɪŋ",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "锁相"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Sustained alignment between periodic oscillatory phases, key for cross-regional communication."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "A phase-locked loop (PLL) is a control system that generates an output signal whose phase is fixed relative to the phase of an input signal.",
+        "zh": "锁相环 (PLL) 是一种生成输出信号的控制系统，该输出信号的相位相对于输入信号的相位是固定的。"
+      },
+      {
+        "source": "Wiki · Function",
+        "en": "Phase-locked loop mechanisms may be implemented as either analog or digital circuits.",
+        "zh": "锁相环机制可以被实现为模拟或数字电路。"
+      },
+      {
+        "source": "Wiki · Anatomy",
+        "en": "In analog television receivers since at least the late 1930s, phase-locked-loop horizontal and vertical sweep circuits are locked to synchronization pulses in the broadcast signal.",
+        "zh": "至少从 20 世纪 30 年代末开始，在模拟电视接收机中，锁相环水平和垂直扫描电路被锁定到广播信号中的同步脉冲。"
+      },
+      {
+        "source": "PubMed",
+        "en": "The forcing frequency and its harmonics are present in the modal spectra for all cases; however, cycle-to-cycle instantaneous fields are not identical, indicating organized dynamics without strict phase locking.",
+        "zh": "所有情况下的模态谱中都存在强迫频率及其谐波；然而，周期与周期之间的瞬时场并不相同，这表明没有严格锁相的有组织的动态。"
+      }
+    ]
+  },
+  "Polysomnography": {
+    "ukphone": "ˌpɒlɪsɒmˈnɒɡrəfi",
+    "usphone": "ˌpɑːlɪsɑːmˈnɑːɡrəfi",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "多导睡眠图 (PSG)"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Multi-channel sleep recording combining EEG, EOG, EMG, respiration, and heart signals."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Polysomnography (PSG) is a multi-parameter type of sleep study and a diagnostic tool in sleep medicine.",
+        "zh": "多导睡眠图（PSG）是一种多参数类型的睡眠研究，也是睡眠医学的诊断工具。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Our previously published study confirmed significant measurement bias in total sleep time (TST) between polysomnography (PSG) and consumer sleep-monitoring device represented by the Huawei Band 9 (HWB 9).",
+        "zh": "我们之前发表的研究证实，多导睡眠监测仪 (PSG) 和以华为手环 9 (HWB 9) 为代表的消费者睡眠监测设备在总睡眠时间 (TST) 方面存在显着的测量偏差。"
+      }
+    ]
+  },
+  "Electroencephalography": {
+    "ukphone": "ɪˌlektrəʊenˌsefəˈlɒɡrəfi",
+    "usphone": "ɪˌlektroʊenˌsefəˈlɑːɡrəfi",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "脑电图 (EEG)"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Non-invasive scalp recording of postsynaptic cortical electric potentials with millisecond precision."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Electroencephalography (EEG) is a method to record an electrogram of the spontaneous electrical activity of the brain.",
+        "zh": "脑电图（EEG）是一种记录大脑自发电活动电图的方法。"
+      },
+      {
+        "source": "PubMed",
+        "en": "We included patients with drug-resistant focal epilepsy related to NH who underwent extraoperative mapping of the subcortical visual pathways using direct electrical stimulation during stereo-electroencephalography.",
+        "zh": "我们纳入了与 NH 相关的耐药局灶性癫痫患者，他们在立体脑电图期间使用直接电刺激进行了皮层下视觉通路的术外绘图。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Electroencephalography (EEG) showed no documented epileptiform activity in any patient.",
+        "zh": "脑电图（EEG）显示任何患者均未记录癫痫样活动。"
+      },
+      {
+        "source": "IntechOpen eBooks",
+        "en": "Electroencephalography (EEG) is a fundamental method for registering and analyzing the electrical activity of the brain and is increasingly used both in clinical practice and in experimental studies in dogs.",
+        "zh": "脑电图（EEG）是记录和分析大脑电活动的基本方法，并且越来越多地用于临床实践和狗的实验研究中。"
+      }
+    ]
+  },
+  "Signal-to-Noise Ratio": {
+    "ukphone": "ˈsɪɡnəl tə nɔɪz ˈreɪʃiəʊ",
+    "usphone": "ˈsɪɡnəl tə nɔɪz ˈreɪʃoʊ",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "信噪比 (SNR)"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Ratio of informative physiological signal power to background interference in neural sensors."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Fluorescent organic nanoparticles (FONPs) exhibiting aggregation-induced emission (AIE) have gained significant attention owing to their easy synthesis, high signal-to-noise ratio, and potential biocompatibility.",
+        "zh": "具有聚集诱导发射（AIE）特性的荧光有机纳米粒子（FONP）由于其易于合成、高信噪比和潜在的生物相容性而受到广泛关注。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Analytical Cram&#xe9;r-Rao lower bounds (CRLBs) quantify the effects of laser linewidth, signal-to-noise ratio (SNR), distance, and observation time.",
+        "zh": "分析 Cramér-Rao 下限 (CRLB) 量化激光线宽、信噪比 (SNR)、距离和观察时间的影响。"
+      },
+      {
+        "source": "OpenAlex Neuro",
+        "en": "As the signal-to-noise ratio was lowered, the accuracy of localization judgments decreased nearly monotonically.",
+        "zh": "随着信噪比的降低，定位判断的准确性几乎单调下降。"
+      },
+      {
+        "source": "Human Brain Mapping",
+        "en": "The SNR maps for MEG and EEG were found to be complementary.",
+        "zh": "发现 MEG 和 EEG 的 SNR 图是互补的。"
+      }
+    ]
+  },
+  "Biomarker": {
+    "ukphone": "ˈbaɪəʊˌmɑːkər",
+    "usphone": "ˈbaɪoʊˌmɑːrkər",
+    "ec": [
+      {
+        "pos": "term.",
+        "tran": "生物标志物"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "term.",
+        "tran": "Quantifiable biological signature indexing normal physiology, sleep architecture, or pathology."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "PubMed",
+        "en": "Biomarker distributions in routine-care breast cancer cohorts remain incompletely characterized.",
+        "zh": "常规护理乳腺癌队列中的生物标志物分布仍未完全表征。"
+      },
+      {
+        "source": "PubMed",
+        "en": "Non-invasive monitoring of urinary biomarkers is essential for early diagnosis of metabolic and renal disorders, yet conventional detection methods are often complex, costly, and unsuitable for rapid screening.",
+        "zh": "尿液生物标志物的无创监测对于代谢和肾脏疾病的早期诊断至关重要，但传统的检测方法往往复杂、昂贵且不适合快速筛查。"
+      },
+      {
+        "source": "Nature/Frontiers",
+        "en": "This review summarizes what is known from experimental and cross-sectional studies about the association between sleep duration, cardiovascular disease, and proinflammatory biomarkers.",
+        "zh": "这篇综述总结了实验和横断面研究中关于睡眠持续时间、心血管疾病和促炎生物标志物之间关系的知识。"
+      }
+    ]
   }
 }

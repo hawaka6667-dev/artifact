@@ -215,7 +215,7 @@ function parseMathNodes(src) {
     if (cmd === 'arg') {
       return attachScripts('<mo>arg</mo>', 'arg');
     }
-    if (['lim', 'sup', 'inf', 'max', 'min', 'sin', 'cos', 'exp', 'log', 'det', 'Pr', 'Var', 'Cov', 'arg min', 'argmin', 'argmax'].includes(cmd)) {
+    if (['lim', 'sup', 'inf', 'max', 'min', 'sin', 'cos', 'exp', 'log', 'ln', 'det', 'Pr', 'Var', 'Cov', 'arg min', 'argmin', 'argmax'].includes(cmd)) {
       const isOp = UNDEROVER_OPS.has(cmd);
       return attachScripts(`<mo>${escXml(cmd)}</mo>`, isOp ? cmd : '');
     }
@@ -694,6 +694,10 @@ export const LATEX_FORMULAS = {
   'vector arrow': [
     { tex: '\\vec{F} = m \\vec{a},\\quad \\vec{v} = (v_x, v_y, v_z)', en: 'Spatial directed quantity with top arrow', zh: '物理空间矢量顶部箭头（有大小和方向）' },
     { tex: '\\vec{\\nabla} \\cdot \\vec{E} = \\frac{\\rho}{\\varepsilon_0}', en: 'Vector electric field in Gauss law', zh: '麦克斯韦方程组矢量电场' },
+  ],
+  logarithm: [
+    { tex: '\\log_b(x y) = \\log_b x + \\log_b y', en: 'Turning multiplication into addition (Napier 1614)', zh: '对数核心性质：乘积化为加法（纳皮尔 1614）' },
+    { tex: '\\ln(e^x) = x,\\quad H(p, q) = -\\sum_i p_i \\log q_i', en: 'Natural log & cross-entropy ML loss', zh: '自然对数与交叉熵信息论损失' },
   ],
 };
 

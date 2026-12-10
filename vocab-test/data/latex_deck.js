@@ -1733,5 +1733,22 @@ export const LATEX_DECK = [
     "host": "ML记号、定界符与排版",
     "freqTier": "high",
     "order": 102
+  },
+  {
+    "id": "latex:logarithm",
+    "run": 3,
+    "kind": "latex",
+    "word": "logarithm",
+    "symbol": "log",
+    "latexCmd": "\\log",
+    "cloakRegex": "\\b(?:logarithm|logarithms|log)\\b",
+    "ipa": "/ˈlɒɡərɪðəm/",
+    "respell": "",
+    "zh": "对数函数（log / ln）",
+    "en": "Inverse of exponentiation converting multiplicative scaling into additive logs.",
+    "catalogType": "Function & Operator · Analysis",
+    "host": "ML记号、定界符与排版",
+    "freqTier": "high",
+    "order": 103
   }
 ];

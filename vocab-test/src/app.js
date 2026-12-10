@@ -1437,7 +1437,11 @@ function renderCurrentCard() {
           return `<div class="etym-row"><span class="etym-src">${srcTag}</span><span class="etym-text${hasZh ? ' zh-maskable' : ''}">${escapeHtml(text)}</span></div>`;
         })
         .join('');
-      etymWrap.innerHTML = `<div class="etym-head"><span>🧬 ${escapeHtml(lang === 'en' ? 'Etymology' : '词源')}</span></div><div class="etym-list">${rowsHtml}</div>`;
+      const etymHeader =
+        card.kind === 'latex'
+          ? (lang === 'en' ? 'Symbol Etymology' : '符号考据')
+          : (lang === 'en' ? 'Etymology' : '词源');
+      etymWrap.innerHTML = `<div class="etym-head"><span>${card.kind === 'latex' ? '🏛' : '🧬'} ${escapeHtml(etymHeader)}</span></div><div class="etym-list">${rowsHtml}</div>`;
       etymWrap.querySelectorAll('.etym-text:not(.zh-maskable)').forEach((el) => {
         linkifyArtifactTerms(el, {
           excludeWords: hideSpoilerStage1 ? [card.word, ...String(card.word || '').split(/[\s-]+/)] : [],

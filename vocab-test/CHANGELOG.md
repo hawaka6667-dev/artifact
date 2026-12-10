@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.28.1 (2026-12-10)
+- **Symbol Etymology & Origin Lore (`🏛 符号考据`) Across All 103 LaTeX Cards + `\log`**:
+  - Added historically verified English & Chinese origin lore (`History` / `符号考据`) directly in `#card-etym-wrap` for every symbol in `LaTeX 符号` (Napier 1614 / Kepler 1624 for `log`, Leibniz 1675 for `∫`, Euler 1755 for `∑`/`π`, Wallis 1655 for `∞`, Robertson Smith & Maxwell ~1870 for `∇`, Peano 1889/1897 for `∈`/`∃`/`∪`/`∩`, Gentzen 1935 for `∀`, André Weil 1939 for `∅`, Dirac 1930 for `ℏ`, Iverson 1962 for `⌊x⌋`/`⌈x⌉`, Rudolff 1525 for `√`, plus Semitic/Phoenician lineage across all Greek letters).
+  - Added `logarithm` (`log`, `\log`) with formulas and historical origin directly to Run 3 (`102 → 103`).
+
 ## v0.28.0 (2026-12-10)
 - **Random Formula Preview Module (`LaTeX 符号`)**:
   - Added offline native MathML formula rendering (`src/latex_formulas.js`) with 209 concrete domain equations covering **all 102 LaTeX symbols** (calculus, linear algebra, probability/ML, quantum physics, algorithms, logic, set theory).

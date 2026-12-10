@@ -30673,6 +30673,18 @@
         "en": "In 2008 Wolfram Research unveiled Wolfram Alpha, an online publicly available knowledge base computational engine based on Mathematica.",
         "zh": "2008 年，Wolfram Research 推出了 Wolfram Alpha，这是一个基于 Mathematica 的在线公开知识库计算引擎。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician aleph ('ox'), adapted by ancient Greeks c. 8th century BCE for vowel /a/."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 aleph（原象“牛头”），公元前 8 世纪由古希腊人借用并改造为元音字母 A/α。"
+      }
     ]
   },
   "beta": {
@@ -30723,6 +30735,18 @@
         "source": "Math SE",
         "en": "Edit: The kind of explanation I'm looking for, as I described in the comments, is similar to this explanation of the beta integral.",
         "zh": "编辑：正如我在评论中所描述的，我正在寻找的解释与 beta 积分的解释类似。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician beth ('house'), adapted into Greek Β/β; Cyrillic В/Б derive from it."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 beth（“房屋”），演化为希腊字母 Β/β，也是西里尔字母 В 与 Б 的祖先。"
       }
     ]
   },
@@ -30783,6 +30807,18 @@
         "en": "This work presents a completely rigorous and self‑contained extension of the full apparatus of Meta‑Operational Mathematics to the Gamma function and its multi‑valued compositional inverse .",
         "zh": "这项工作提出了元运算数学的完整装置对伽马函数及其多值组合逆的完全严格且独立的扩展。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician gimel ('throwing stick / camel'); Etruscan rounded Γ gave Latin C and later G."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 gimel；伊特鲁里亚人将弯曲的 Γ 传给拉丁语并衍生出字母 C 与 G。"
+      }
     ]
   },
   "delta": {
@@ -30842,6 +30878,18 @@
         "en": "These are the Fundamentals of Neuromathematics, composed of Neuroscience, Delta Mathematics, Geometrical logic and Neurofantasy.",
         "zh": "这些是神经数学基础，由神经科学、Delta 数学、几何逻辑和神经幻想组成。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician daleth ('tent door'); triangle shape inspired mathematical 'difference' notation."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 daleth（“帐篷门”），其三角形外观后来启发微积分用 Δ/δ 表示“差值/变化量”。"
+      }
     ]
   },
   "epsilon": {
@@ -30888,6 +30936,18 @@
         "en": "Within optimization, probability, and linear algebra papers, epsilon serves as an essential building block in Greek letters & constants formulas.",
         "zh": "在优化、概率和线性代数论文中，epsilon 是希腊字母和常数公式中的基本构建块。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Named 'e psilon' ('bare/simple e') in Byzantine Greek; Lunate script ε traces back to cursive manuscript hands."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "拜占庭时期得名 e psilon（意为“简单的 e”），花体 ε 源于手写连笔，与 ϵ 共用于表示极小正数。"
+      }
     ]
   },
   "varepsilon": {
@@ -30924,6 +30984,18 @@
         "en": "In mathematical typesetting, varepsilon renders cleanly as the standard greek variant notation.",
         "zh": "在数学排版中，varepsilon 干净地呈现为标准希腊变体符号。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Script cursive variant of Greek ε popularized in European analysis typography alongside Georg Cantor & Weierstrass."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "希腊字母 ε 的手写花体变体，19 世纪实分析文献常用以区分“属于符号 ∈”。"
+      }
     ]
   },
   "zeta": {
@@ -30959,6 +31031,18 @@
         "source": "Math SE",
         "en": "(Bonus points if the text has a section on the Riemann Zeta function and the Prime Number Theorem.)",
         "zh": "（如果文本中有关于黎曼 Zeta 函数和素数定理的部分，则加分。）"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician zayin ('weapon'); named 'zeta' in classical Greece; Riemann's 1859 memoir made ζ(s) iconic."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 zayin；1859 年黎曼关于素数分布的著名论文让 ζ(s) 成为数论标志符号。"
       }
     ]
   },
@@ -31005,6 +31089,18 @@
         "source": "Math Usage",
         "en": "Writers invoke eta across equations to express concise structure: seventh Greek letter widely denoting gradient-descent step size, efficiency, or viscosity.",
         "zh": "作者在方程中引用 eta 来表达简洁的结构：第七个希腊字母广泛表示梯度下降步长、效率或粘度。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician heth ('fence'); originally aspirate /h/ (Latin H), shifted to long vowel /ē/ in East Greek."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 heth；早期表送气音 /h/（对应拉丁 H），东希腊语将其改作长元音 /ē/。"
       }
     ]
   },
@@ -31060,6 +31156,18 @@
         "en": "Writers invoke theta across equations to express concise structure: eighth Greek letter commonly representing plane angles and learnable parameter vectors.",
         "zh": "作者在方程中调用 theta 来表达简洁的结构：第八个希腊字母通常代表平面角度和可学习的参数向量。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician teth ('wheel'); circle-cross / crossbar glyph denoted aspirated /tʰ/; Θ notation popularized for asymptotics by Knuth (1976)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 teth（“轮子”）；算法渐近紧界记号 Big-Θ 由高德纳（Knuth）于 1976 年正式推广。"
+      }
     ]
   },
   "vartheta": {
@@ -31095,6 +31203,18 @@
         "source": "Stem Context",
         "en": "Within optimization, probability, and linear algebra papers, vartheta serves as an essential building block in Greek letters & constants formulas.",
         "zh": "在优化、概率和线性代数论文中，vartheta 是希腊字母和常数公式中的基本构建块。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Open cursive variant of θ common in spherical trigonometry and atmospheric physics."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "θ 的开口手写体变体，物理与流体力学中常用以将角度与位温 θ 区分开。"
       }
     ]
   },
@@ -31132,6 +31252,18 @@
         "en": "IOTA’s Coordicide proposes a reputation system based on an asset named Mana.",
         "zh": "IOTA 的 Coordicide 提出了一个基于名为 Mana 的资产的声誉系统。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician yodh ('hand/arm'); smallest Greek letter—basis of English idiom 'not one iota' (Matthew 5:18)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 yodh（“手”）；因是希腊字母中笔画最简短者，衍生出英文习语“丝毫（not an iota）”。"
+      }
     ]
   },
   "kappa": {
@@ -31167,6 +31299,18 @@
         "source": "arXiv",
         "en": "In the case of (quantum) kappa-Minkowski spacetime the symmetry group is described by the (quantum) kappa-Poincare Hopf algebra.",
         "zh": "在（量子）kappa-Minkowski 时空的情况下，对称群由（量子）kappa-Poincare Hopf 代数描述。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician kaph ('open palm'); passed into Latin K."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 kaph（“手掌”），直接演化为拉丁字母 K。"
       }
     ]
   },
@@ -31227,6 +31371,18 @@
         "en": "The Roman libra and Byzantine lítra (λίτρα), which served as both the pound mass unit and liter volume unit, were abbreviated in Greek using lambda with modified forms of the iota subscript ⟨λͅ⟩.",
         "zh": "罗马天秤座和拜占庭 lítra (λίτρα)，既充当磅质量单位又充当升体积单位，在希腊语中使用 lambda 缩写，并带有 iota 下标⟨λͅ⟩的修改形式。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician lamedh ('ox-goad'); Alonzo Church chose λ in 1930s lambda calculus (typographic shift from x̂ to ∧x to λx)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 lamedh；阿隆佐·丘奇 1930 年代创立 λ 演算（源自手写体从 x̂ 改为前标 ∧x 再排印为 λx）。"
+      }
     ]
   },
   "mu": {
@@ -31278,6 +31434,18 @@
         "en": "The lowercase mu (as \"micro sign\") appeared at 0xB5 in the 8-bit ISO-8859-1 encoding, from which Unicode and many other encodings inherited it.",
         "zh": "小写的 mu（作为“微符号”）出现在 8 位 ISO-8859-1 编码中的 0xB5 处，Unicode 和许多其他编码都继承了它。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician mem ('water ripples'); SI 'micro-' prefix (10⁻⁶) adopted from Greek μίκρος (mikros, 'small')."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 mem（象征“水波”）；国际单位制微（micro-）前缀取自希腊语“微小”的字头 μ。"
+      }
     ]
   },
   "nu": {
@@ -31314,6 +31482,18 @@
         "en": "Nga Nu, a pretender to the Ava throne (1367) Saya Gyi U Nu, a writer famous during King Bodawpaya's reign (r.",
         "zh": "Nga Nu，阿瓦王位的觊觎者（1367 年） Saya Gyi U Nu，Bodawpaya 国王统治时期的著名作家（1367 年）"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician nun ('fish/serpent'); Euler & Planck used ν for frequency/wave count."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 nun；欧拉与普朗克时代起常以 ν 记电磁波频率与统计自由度。"
+      }
     ]
   },
   "xi": {
@@ -31349,6 +31529,18 @@
         "source": "Wikipedia",
         "en": "Xi was derived from the Phoenician letter samekh (𐤎).",
         "zh": "Xi 源自腓尼基字母 Samekh (𐤎)。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician samekh ('pillar/prop'); adopted for consonant cluster /ks/ and later classicized into Latin X."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 samekh；古希腊用 Ξ/ξ 记 /ks/ 辅音群，最终演变为拉丁字母 X。"
       }
     ]
   },
@@ -31409,6 +31601,18 @@
         "en": "In the Palais de la Découverte (a science museum in Paris) there is a circular room known as the pi room.",
         "zh": "在巴黎科学博物馆 Palais de la Découverte（巴黎科学博物馆）中，有一个圆形房间，称为 pi 室。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "First letter of Greek περιφέρεια ('periphery') and περίμετρος ('perimeter'); introduced for ratio C/d by William Jones (1706) and popularized by Euler (1737)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自希腊语“圆周长（perimetros）”首字母；威廉·琼斯于 1706 年首用来表圆周率，经欧拉（1737）推广普及。"
+      }
     ]
   },
   "rho": {
@@ -31459,6 +31663,18 @@
         "source": "Wikipedia",
         "en": "In polytonic orthography, a rho at the beginning of a word is almost always written ⟨ῥ⟩ (rh) with a rough breathing mark, indicating that it is voiceless.",
         "zh": "在多音正字法中，单词开头的 rho 几乎总是写成 ⟨ῥ⟩ (rh)，并带有粗略的呼吸标记，表明它是清音。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician resh ('head'); Cyrillic Р preserves its classical Greek look while Latin added a leg to form R."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 resh（“头”）；保留古希腊字形传为西里尔字母 Р，拉丁语则添一斜笔成为 R。"
       }
     ]
   },
@@ -31519,6 +31735,18 @@
         "en": "Sigma's original name may have been san, but due to the complicated early history of the Greek epichoric alphabets, san came to be identified as a separate letter in the Greek alphabet, represented as Ϻ.",
         "zh": "西格玛的原名可能是 san，但由于希腊字母表的复杂早期历史，san 被认为是希腊字母表中的一个单独的字母，表示为 Ϻ。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician shin ('tooth'); two lowercase forms: medial σ and word-final ς (from Byzantine lunate ligatures)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 shin；词中作 σ、词尾作 ς，大写 Σ 则被欧拉（1755）选为求和符号。"
+      }
     ]
   },
   "tau": {
@@ -31565,6 +31793,18 @@
         "en": "In mathematical typesetting, tau renders cleanly as the standard lowercase greek notation.",
         "zh": "在数学排版中，tau 清晰地呈现为标准的小写希腊符号。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Phoenician taw ('cross/mark'); used by Euler/Laplace for time parameters and recently advocated as 2π (Michael Hartl 2010)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 taw（“十字标记”）；近代在力学表力矩、电路与微分方程中常表特征时间常数。"
+      }
     ]
   },
   "upsilon": {
@@ -31600,6 +31840,18 @@
         "source": "OpenAlex Math",
         "en": "We construct an infinite family of knots with vanishing Upsilon invariant ϒ , although their secondary Upsilon invariants ϒ 2 show that they are linearly independent in the smooth knot concordance group.",
         "zh": "我们构建了一个具有消失的 Upsilon 不变量 ϒ 的无限结族，尽管它们的次要 Upsilon 不变量 ϒ 2 显示它们在平滑结索引组中是线性独立的。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Adapted from Phoenician waw; literally Greek u psilon ('simple u'); ancestor of Latin U, V, Y, and W."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自腓尼基字母 waw，意为“裸/简单 u”；它同时分枝演化出拉丁字母 U、V、Y 与 W。"
       }
     ]
   },
@@ -31655,6 +31907,18 @@
         "en": "In mathematical typesetting, phi renders cleanly as the standard lowercase greek notation.",
         "zh": "在数学排版中，phi 干净地呈现为标准小写希腊符号。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Added in early Greek beyond Phoenician; letter Φ chosen by Mark Barr (~1909) for Golden Ratio after sculptor Phidias; φ also denotes Euler's totient (Gauss 1801)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "早期希腊人为补充送气唇音所造；20 世纪初 Mark Barr 取雕塑家菲迪亚斯（Phidias）首字母用 φ 表黄金分割。"
+      }
     ]
   },
   "varphi": {
@@ -31701,6 +31965,18 @@
         "en": "Spoken aloud in lectures as 'varphi', this notation pairs visual brevity with strict formal precision.",
         "zh": "这种符号在讲座中被大声朗读为“varphi”，它将视觉上的简洁性与严格的形式精确性结合在一起。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Curly open-loop variant of φ preferred in European mathematics and Knuth's TeX typesetting."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "φ 的连笔花体形式，欧陆数学与高德纳 TeX 排版中常作默认黄金比/特征函数记号。"
+      }
     ]
   },
   "chi": {
@@ -31736,6 +32012,18 @@
         "source": "Mathematics",
         "en": "In particular, we have taken a theoretical proposal of levels of inferential reasoning for the Chi-square statistic.",
         "zh": "特别是，我们对卡方统计量的推理水平提出了理论建议。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Late Greek addition for /kʰ/ (unrelated to Latin X, though identical in shape); Karl Pearson introduced χ² goodness-of-fit test in 1900."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "希腊人后加字母，仅字形偶同拉丁 X；英国统计学家卡尔·皮尔逊于 1900 年提出著名 χ²（卡方）检验。"
       }
     ]
   },
@@ -31782,6 +32070,18 @@
         "source": "Symbolic Ref",
         "en": "Spoken aloud in lectures as 'psi', this notation pairs visual brevity with strict formal precision.",
         "zh": "这种符号在讲座中大声朗读为“psi”，它将视觉上的简洁性与严格的形式精确性结合在一起。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Late Greek triad addition representing /ps/; Erwin Schrödinger (1926) used Ψ after de Broglie/Born for the quantum wave amplitude."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "希腊字母表后增三字母之一；1926 年薛定谔确立波动力学方程时采用 Ψ 作为量子波函数记号。"
       }
     ]
   },
@@ -31836,6 +32136,18 @@
         "source": "LaTeX Guide",
         "en": "Using the canonical macro for omega keeps multi-line proofs unambiguous across journal templates and slides.",
         "zh": "使用 omega 的规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Literally 'o mega' ('great/long O') added in Ionia; Paul Bachmann / Edmund Landau & Knuth (1976) formalized Big-Ω lower bounds; SI symbol for Ohm (Georg Ohm)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "意为“大 O（长音 O）”，约公元前 7 世纪加于爱奥尼亚；高德纳 1976 年正式确立算法下界记号 Ω，物理上表欧姆。"
       }
     ]
   },
@@ -32226,6 +32538,18 @@
         "en": "In locai-in-time unique existence of strong solutions was obtained for the rotating Navier-Stokes equations in for a class of initial data that contains some nondecreasing functions at space infinity.",
         "zh": "对于一类包含无限空间非递减函数的初始数据，获得了旋转纳维-斯托克斯方程的局部强解的唯一存在性。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Coined 'lemniscate infinity' by John Wallis in De sectionibus conicis (1655), possibly adapted from late-Roman numeral CIƆ/ↀ (1,000) or closed lowercase ω."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "由英国数学家约翰·沃利斯于 1655 年《论圆锥曲线》首次引入（一般认为改自古罗马大数符号 ↀ 或闭合的 ω）。"
+      }
     ]
   },
   "summation": {
@@ -32271,6 +32595,18 @@
         "source": "Stem Context",
         "en": "Within optimization, probability, and linear algebra papers, summation serves as an essential building block in operators, relations, logic & sets formulas.",
         "zh": "在优化、概率和线性代数论文中，求和是运算符、关系、逻辑和集合公式的基本构建块。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Introduced by Leonhard Euler in Institutiones calculi differentialis (1755), picking Greek Σ as initial of Latin summa ('sum')."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "由莱昂哈德·欧拉于 1755 年《微积分学原理》正式引入，取拉丁语 summa（总和）对应的希腊字母 Σ。"
       }
     ]
   },
@@ -32323,6 +32659,18 @@
         "en": "The aim of this paper is to provide a general overview of the product operators introduced in the literature as a tool to enhance the analysis accuracy in the Abstract Interpretation framework.",
         "zh": "本文的目的是对文献中介绍的乘积算子进行总体概述，作为提高抽象解释框架中分析准确性的工具。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Generalized by Carl Friedrich Gauss in his 1812 hypergeometric paper using Greek Π (initial of 'product')."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "由高斯在 1812 年超几何级数论文中系统使用，取“乘积（Product）”首字母对应的希腊大写字母 Π。"
+      }
     ]
   },
   "integral": {
@@ -32369,6 +32717,18 @@
         "en": "Within optimization, probability, and linear algebra papers, integral serves as an essential building block in operators, relations, logic & sets formulas.",
         "zh": "在优化、概率和线性代数论文中，积分是运算符、关系、逻辑和集合公式的基本构建块。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Invented by Gottfried Wilhelm Leibniz on Oct 29, 1675 as an elongated Latin 'long s' (ſ) standing for summa ('sum of infinitesimals')."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "由莱布尼茨于 1675 年 10 月 29 日手稿中首创，源自拉丁文 summa（总和）首字母拉长手写体“长 s（ſ）”。"
+      }
     ]
   },
   "double integral": {
@@ -32405,6 +32765,18 @@
         "en": "In this note, we establish a new inequality of Ostrowski-type for double integrals involving functions of two independent variables by using fairly elementary analysis.",
         "zh": "在这篇文章中，我们通过使用相当基本的分析，为涉及两个自变量的函数的二重积分建立了一个新的奥斯特洛夫斯基型不等式。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Repeated Leibniz elongated-S symbol standardized during 18th–19th century multivariable calculus (Euler, Gauss, Ostrogradsky)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "将莱布尼茨的积分号双写（∬），随 18–19 世纪欧拉、高斯的多重积分与散度定理发展定型。"
+      }
     ]
   },
   "contour integral": {
@@ -32440,6 +32812,18 @@
         "source": "OpenAlex Math",
         "en": "The methods are based on combining contour integrals evaluated by the periodic trapezoid rule with conformal maps involving Jacobi elliptic functions.",
         "zh": "该方法基于将周期梯形规则评估的轮廓积分与涉及雅可比椭圆函数的共形图相结合。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Circle-threaded integral loop popularized by Arnold Sommerfeld (1917) in quantum/electrodynamic contour integrals."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "在积分号上加闭合圆圈（∮），由物理学家索末菲于 1917 年左右推广用于表示闭合路径环流积分。"
       }
     ]
   },
@@ -32487,6 +32871,18 @@
         "en": "Writers invoke partial derivative across equations to express concise structure: rate of change of a multivariable function with respect to one variable, holding others fixed.",
         "zh": "作者通过方程调用偏导数来表达简洁的结构：在保持其他变量固定的情况下，多变量函数相对于一个变量的变化率。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Rounded script 'd' used by Condorcet (1770) & Legendre (1786) and standardized globally by Carl Jacobi in 1841 ('Jacobi's ∂')."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "弯体 ∂ 最早见于孔多塞（1770）与勒让德（1786），1841 年经雅可比大力提倡并统一为全球通用的偏导符号。"
+      }
     ]
   },
   "nabla": {
@@ -32532,6 +32928,18 @@
         "source": "Math Usage",
         "en": "Writers invoke nabla across equations to express concise structure: differential vector operator del forming gradients, divergence, and curl.",
         "zh": "作者在方程中调用 nabla 来表达简洁的结构：微分向量算子 del 形成梯度、散度和旋度。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Inverted delta introduced by William Rowan Hamilton (1853); Peter Guthrie Tait & James Clerk Maxwell (~1870) named it 'nabla' after an ancient triangular harp suggested by W. Robertson Smith."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "倒三角图形由哈密顿于 1853 年在四元数中引入；麦克斯韦与泰特（约 1870）采纳罗伯逊·史密斯建议，以形状酷似古希伯来三角竖琴命名为“Nabla”。"
       }
     ]
   },
@@ -32579,6 +32987,18 @@
         "en": "Using the canonical macro for plus-minus keeps multi-line proofs unambiguous across journal templates and slides.",
         "zh": "使用规范宏进行加减可以使多行校样在期刊模板和幻灯片中保持明确。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "First printed in modern form by William Oughtred in Clavis Mathematicae (1631) to pair dual signs."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "现代印刷体 ± 号最早见于英国数学家威廉·奥特雷德 1631 年著作《数学之钥》（Clavis Mathematicae）。"
+      }
     ]
   },
   "minus-plus": {
@@ -32614,6 +33034,18 @@
         "source": "Math Usage",
         "en": "Writers invoke minus-plus across equations to express concise structure: paired opposite-sign operator used alongside plus-minus in trigonometric identities.",
         "zh": "作者在方程中调用减加来表达简洁的结构：在三角恒等式中与加减一起使用的配对异号运算符。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Companion inverted sign paired with ± in trigonometric identities following Oughtred's 1631 dual-sign convention."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "作为 ± 的反相伴随符号，紧随奥特雷德 1631 年双符号惯例用于三角恒等式对称展开。"
       }
     ]
   },
@@ -32661,6 +33093,18 @@
         "en": "In mathematical typesetting, Cartesian product renders cleanly as the standard binary / set operator notation.",
         "zh": "在数学排版中，笛卡尔积清晰地呈现为标准二进制/集合运算符表示法。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Cross mark '×' introduced for multiplication by William Oughtred (1631); Descartes & Cantor later motivated 'Cartesian/set' product notation."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "乘号 × 由威廉·奥特雷德于 1631 年首创（取自圣安德鲁十字），20 世纪集合论用来命名笛卡尔积。"
+      }
     ]
   },
   "dot product": {
@@ -32706,6 +33150,18 @@
         "source": "OpenAlex Math",
         "en": "Defines and investigates the geometric and algebraic properties of the dot product.",
         "zh": "定义并研究点积的几何和代数性质。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Middle dot '·' advocated by Gottfried Leibniz in a 1698 letter to Johann Bernoulli to avoid confusing × with the letter x; inner dot formalized by J.W. Gibbs (1881)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "居中点乘 · 由莱布尼茨于 1698 年写给伯努利的信中倡导（免与未知数 x 混淆）；向量点积由吉布斯于 1881 年确立。"
       }
     ]
   },
@@ -32753,6 +33209,18 @@
         "en": "Writers invoke function composition across equations to express concise structure: ring operator combining two maps into a composite function (f of g) or Hadamard product.",
         "zh": "作者调用跨方程的函数组合来表达简洁的结构：环运算符将两个映射组合成复合函数（g 的 f）或哈达玛积。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Empty ring '∘' formalized for operation/function composition in early 20th-century algebra and Nicolas Bourbaki (1939)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "空心小圆圈 ∘ 于 20 世纪初抽象代数及布尔巴基学派（1939）统一为函数复合运算符号。"
+      }
     ]
   },
   "tensor product": {
@@ -32798,6 +33266,18 @@
         "source": "Math Usage",
         "en": "Writers invoke tensor product across equations to express concise structure: bilinear Kronecker or tensor product combining vector spaces, tensors, or quantum states.",
         "zh": "作者通过方程调用张量积来表达简洁的结构：双线性克罗内克或组合向量空间、张量或量子态的张量积。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Circled cross ⊗ emerged from early 20th-century multilinear algebra & Bourbaki to distinguish tensor spaces from scalar/Cartesian products."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "圆圈乘号 ⊗ 于 20 世纪初多重线性代数与布尔巴基学派文献中定型，专表张量直积与外积。"
       }
     ]
   },
@@ -32850,6 +33330,18 @@
         "en": "In this direct sum, the x and y axes intersect only at the origin (the zero vector).",
         "zh": "在此直接求和中，x 轴和 y 轴仅在原点（零向量）处相交。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Circled plus ⊕ introduced in abstract algebra (Weber/Noether/Bourbaki era) for vector-space direct sums and later adopted for XOR in Boolean logic."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "圆圈加号 ⊕ 源自近代抽象代数表示空间直和，后来也被计算机布尔代数借用来表示异或（XOR）。"
+      }
     ]
   },
   "less than or equal": {
@@ -32895,6 +33387,18 @@
         "source": "LaTeX Spec",
         "en": "In mathematical typesetting, less than or equal renders cleanly as the standard order relation notation.",
         "zh": "在数学排版中，小于或等于干净地呈现为标准顺序关系符号。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Horizontal bar variant '≤' popularized by Pierre Bouguer (1734), building upon Thomas Harriot's '>' and '<' published posthumously in 1631."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "≤ 在托马斯·哈里奥特 1631 年创立的 < 号基础上添横杠，由法国学者皮埃尔·布格于 1734 年率先定型。"
       }
     ]
   },
@@ -32942,6 +33446,18 @@
         "en": "Writers invoke greater than or equal across equations to express concise structure: partial-order inequality indicating left operand is at least as large as the right.",
         "zh": "作者在方程之间调用大于或等于来表达简洁的结构：偏序不等式表明左操作数至少与右操作数一样大。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Dual of Bouguer's 1734 bar-under-chevron notation (≥), refined from Harriot's 1631 strict inequality >."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自布格 1734 年在哈里奥特大于号 > 下方添置等号横杠的对称记法。"
+      }
     ]
   },
   "not equal": {
@@ -32987,6 +33503,18 @@
         "source": "LaTeX Guide",
         "en": "Using the canonical macro for not equal keeps multi-line proofs unambiguous across journal templates and slides.",
         "zh": "使用不等于的规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Modern slashed equals sign '≠' built on Robert Recorde's parallel-line '=' (1557) and became standard across 19th-century European/American algebra."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "以罗伯特·雷科德 1557 年发明的“天下再无比这更相等的两条平行线 =”为基础，在 19 世纪斜杠划掉即成 ≠。"
       }
     ]
   },
@@ -33039,6 +33567,18 @@
         "en": "There is no way for you to know if more students will come or not, so after each cut, the sausage should be cut into pieces of approximately equal length.",
         "zh": "你无法知道是否会有更多的学生来，所以每次切香肠后，应该将香肠切成大致相等长度的块。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Double wavy tilde '≈' introduced by British mathematician Alfred George Greenhill in 1892 (The Applications of Elliptic Functions)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "双波浪近似等号 ≈ 由英国数学家格林希尔（A.G. Greenhill）于 1892 年在其著作《椭圆函数应用》中首创。"
+      }
     ]
   },
   "identical equivalence": {
@@ -33085,6 +33625,18 @@
         "en": "Within optimization, probability, and linear algebra papers, identical equivalence serves as an essential building block in operators, relations, logic & sets formulas.",
         "zh": "在优化、概率和线性代数论文中，同等价是运算符、关系、逻辑和集合公式的基本构建块。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Three horizontal bars '≡' introduced for modular arithmetic congruence by Carl Friedrich Gauss in Disquisitiones Arithmeticae (1801); Riemann used it for identity."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "三横杠同余号 ≡ 由“数学王子”高斯于 1801 年《算术研究》发明（黎曼后来亦用来表示恒等式）。"
+      }
     ]
   },
   "congruent": {
@@ -33120,6 +33672,18 @@
         "source": "Math SE",
         "en": "Divide a square of side into any number of non-congruent rectangles.",
         "zh": "将一个正方形的边分成任意数量的不全等的矩形。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Combo of Leibniz's 1679 '∼' (similarity) stacked over Recorde's '=' (equality), standardized in geometry & isomorphism theory."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "将莱布尼茨 1679 年发明的相似号 ∼ 叠放在等号 = 之上，沿用为几何全等与代数同构记号。"
       }
     ]
   },
@@ -33166,6 +33730,18 @@
         "source": "Symbolic Ref",
         "en": "Spoken aloud in lectures as 'distributed as', this notation pairs visual brevity with strict formal precision.",
         "zh": "在讲座中大声说出“分布为”，这种表示法将视觉上的简洁性与严格的形式精确性结合在一起。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Reversed horizontal letter 'S' (Latin similis = 'similar') coined by Leibniz in 1679; 20th-century statistics adapted ∼ to mean 'distributed as'."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "相似号 ∼ 由莱布尼茨 1679 年将拉丁词 similis（相似）首字母 S 横卧简化而成，现代统计学借喻“服从某分布”。"
       }
     ]
   },
@@ -33218,6 +33794,18 @@
         "en": "Energy-proportional designs would enable large energy savings in servers, potentially doubling their efficiency in real-life use.",
         "zh": "能量均衡的设计可以大大节省服务器的能源，从而有可能使服务器在实际使用中的效率加倍。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Open-loop symbol '∝' first appeared in print in William Emerson's The Doctrine of Fluxions (1768), likely a modified ligature of 'ae'."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "正比号 ∝ 最早印见于英国学者威廉·埃默森 1768 年著作《流数论》（可能源自拉丁连接体 æ 的变体）。"
+      }
     ]
   },
   "much less than": {
@@ -33254,6 +33842,18 @@
         "en": "Writers invoke much less than across equations to express concise structure: signifies an order-of-magnitude dominance where the left side is negligible relative to the right.",
         "zh": "作者很少引用跨方程来表达简洁的结构：表示左侧相对于右侧可以忽略不计的数量级优势。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Doubled chevron '≪' adopted in 19th-century analysis for strict order gaps and popularized in analytic number theory by I.M. Vinogradov (1930s)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "双小于号 ≪ 兴起于 19 世纪渐近分析，并经苏联数论学家维诺格拉多夫于 1930 年代在解析数论中大规模推广。"
+      }
     ]
   },
   "much greater than": {
@@ -33289,6 +33889,18 @@
         "source": "LaTeX Spec",
         "en": "In mathematical typesetting, much greater than renders cleanly as the standard asymptotic order notation.",
         "zh": "在数学排版中，比标准渐近顺序符号清晰地呈现要大得多。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Symmetric partner to ≪ expressing orders-of-magnitude dominance in physics and algorithm scaling."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "与 ≪ 对称的双大于号，物理与算法分析中用以简洁声明量级上的压倒性差距。"
       }
     ]
   },
@@ -33341,6 +33953,18 @@
         "en": "Although I think writing as &quot;for all&quot; is the more natural way to reflect the logical structure, that is a universal quantifier , the popular style I have seen tends to use &quot;let&quot;.",
         "zh": "虽然我认为写成“for all”是反映逻辑结构的更自然的方式，即通用量词，但我看到的流行风格倾向于使用“let”。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Turned capital 'A' (English 'All' / German 'Alle') invented by Gerhard Gentzen in 1935 (Untersuchungen über das logische Schließen)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "倒写大写字母 ∀（源自德语 Alle / 英语 All）由德国数理逻辑学家根岑（Gentzen）于 1935 年首创。"
+      }
     ]
   },
   "existential quantifier": {
@@ -33387,6 +34011,18 @@
         "en": "Using the canonical macro for existential quantifier keeps multi-line proofs unambiguous across journal templates and slides.",
         "zh": "使用存在量词的规范宏可以使多行证明在期刊模板和幻灯片中保持明确。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Mirrored capital 'E' (from Italian esiste / 'exists') invented by Giuseppe Peano in Formulaire de mathématiques (1897)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "反写大写字母 ∃（源自存在 Esiste 首字母 E）由意大利数学家朱塞佩·皮亚诺于 1897 年在《数学公式汇编》中发明。"
+      }
     ]
   },
   "non-existence quantifier": {
@@ -33422,6 +34058,18 @@
         "source": "Math Usage",
         "en": "Writers invoke non-existence quantifier across equations to express concise structure: negated existential quantifier stating no element in the domain satisfies a property.",
         "zh": "作者在方程中调用不存在量词来表达简洁的结构：否定存在量词表明域中没有元素满足属性。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Strikethrough extension of Peano's 1897 existential quantifier (∃) following the slashed-negation rule of ≠ and ∉."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "在皮亚诺 1897 年发明的存在量词 ∃ 上加斜杠否定（沿袭 ≠ 与 ∉ 的加斜杠传统）。"
       }
     ]
   },
@@ -33474,6 +34122,18 @@
         "en": "In this work, we focus on the effectiveness of the prompt-based methods on first-order logical reasoning and find that the bottleneck lies in logical negation.",
         "zh": "在这项工作中，我们关注基于提示的方法在一阶逻辑推理上的有效性，发现瓶颈在于逻辑否定。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Cornered hook '¬' introduced by Dutch logician Arend Heyting (1930) for intuitionistic logic, replacing Russell's ~."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "折角非号 ¬ 由荷兰数学家阿伦德·海廷于 1930 年在直觉主义逻辑中引入，逐步取代早期的 ~。"
+      }
     ]
   },
   "logical conjunction": {
@@ -33519,6 +34179,18 @@
         "source": "LaTeX Spec",
         "en": "In mathematical typesetting, logical conjunction renders cleanly as the standard propositional logic notation.",
         "zh": "在数学排版中，逻辑合取干净地呈现为标准命题逻辑符号。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Wedge '∧' standardized by Bertrand Russell & Alfred North Whitehead in Principia Mathematica (1910), inverted from vee '∨'."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "逻辑与 ∧ 经罗素与怀特海 1910 年《数学原理》定型，与拉丁词 vel 取反的 ∨ 形成对偶。"
       }
     ]
   },
@@ -33566,6 +34238,18 @@
         "en": "In mathematical typesetting, logical disjunction renders cleanly as the standard propositional logic notation.",
         "zh": "在数学排版中，逻辑析取干净地呈现为标准命题逻辑符号。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Vee '∨' drawn from the initial letter of Latin 'vel' ('or' inclusive), formalized by Giuseppe Peano & Principia Mathematica (1910)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "逻辑或 ∨ 取自拉丁语连词 vel（包容性“或”）首字母 v，由皮亚诺至 1910 年《数学原理》确立。"
+      }
     ]
   },
   "logical implication": {
@@ -33611,6 +34295,18 @@
         "source": "OpenAlex Math",
         "en": "This is a survey paper of approaches to the concept of logical implication.",
         "zh": "这是一篇关于逻辑蕴涵概念方法的调查论文。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Double-shaft arrow '⟹' gained prominence in mid-20th-century logic & Bourbaki, gradually displacing Peano/Russell's horseshoe '⊃'."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "双线蕴含箭头 ⟹ 在 20 世纪中叶数理逻辑与布尔巴基学派文献中普及，渐替代早期马蹄形符号 ⊃。"
       }
     ]
   },
@@ -33658,6 +34354,18 @@
         "en": "Spoken aloud in lectures as 'if and only if', this notation pairs visual brevity with strict formal precision.",
         "zh": "在讲座中大声说出“当且仅当”时，这种表示法将视觉上的简洁性与严格的形式精确性结合在一起。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Double arrow '⟺' tracks 20th-century logic; the English abbreviation 'iff' ('if and only if') was coined by Paul Halmos in the 1950s."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "双向等价箭头 ⟺ 配套的英文简写 “iff”（if and only if）由数学家保罗·哈尔莫斯在 1950 年代首创。"
+      }
     ]
   },
   "element membership": {
@@ -33703,6 +34411,18 @@
         "source": "Math Usage",
         "en": "Writers invoke element membership across equations to express concise structure: set relation denoting an element belongs inside a set or manifold.",
         "zh": "作者跨方程调用元素成员资格来表达简洁的结构：表示元素属于集合或流形的集合关系。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Stylized Greek lowercase epsilon '∈'—first letter of Greek ἐστί (esti, 'is')—invented by Giuseppe Peano in Arithmetices principia (1889)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "属于符号 ∈ 源自希腊语系动词 ἐστί（意为“是”）首字母 ε，由皮亚诺于 1889 年《算术原理》发明。"
       }
     ]
   },
@@ -33750,6 +34470,18 @@
         "en": "Using the canonical macro for non-membership keeps multi-line proofs unambiguous across journal templates and slides.",
         "zh": "对非会员使用规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Peano's 1889 epsilon membership mark '∈' negated with a diagonal stroke (∉)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "在皮亚诺 1889 年创立的 ∈ 符号上加斜杠，构成简洁的“不属于”记号。"
+      }
     ]
   },
   "proper subset": {
@@ -33796,6 +34528,18 @@
         "en": "Using the canonical macro for proper subset keeps multi-line proofs unambiguous across journal templates and slides.",
         "zh": "使用规范宏作为正确的子集可以使多行证明在期刊模板和幻灯片中保持明确。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Adapted from Gergonne (1816) and Peano (1894) flipped C ('continet'), later split by Ernst Schröder into strict ⊂ vs ⊆."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "演变自热尔贡（1816）与皮亚诺（1894）的包含符号（Latin continet），后经施罗德区分出严格真子集 ⊂。"
+      }
     ]
   },
   "subset or equal": {
@@ -33841,6 +34585,18 @@
         "source": "Stem Context",
         "en": "Within optimization, probability, and linear algebra papers, subset or equal serves as an essential building block in operators, relations, logic & sets formulas.",
         "zh": "在优化、概率和线性代数论文中，子集或等式是运算符、关系、逻辑和集合公式中的基本构建块。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Underscored subset '⊆' formed analogously to ≤ (Bouguer) to explicitly allow set equality A = B."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "仿照 ≤ 在下方加等号底线形成 ⊆，避免 ⊂ 是否含等号的学界歧义。"
       }
     ]
   },
@@ -33893,6 +34649,18 @@
         "en": "This paper surveys algorithmic techniques and data structures that have been proposed to solve the set union problem and its variants.",
         "zh": "本文调查了为解决集合并集问题及其变体而提出的算法技术和数据结构。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Cup '∪' (mirror of cap '∩') introduced by Giuseppe Peano in Calcolo geometrico (1888)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "并集“杯形”符号 ∪ 由朱塞佩·皮亚诺于 1888 年在《几何演算》中正式引入。"
+      }
     ]
   },
   "set intersection": {
@@ -33944,6 +34712,18 @@
         "en": "Our purpose in this article is to explore these trade-offs, by investigating intersection techniques that make use of both uncompressed “integer” representations, as well as compressed arrangements.",
         "zh": "我们在本文中的目的是通过研究使用未压缩“整数”表示以及压缩排列的交叉技术来探索这些权衡。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Cap '∩' introduced alongside '∪' by Giuseppe Peano in Calcolo geometrico (1888)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "交集“帽形”符号 ∩ 与 ∪ 同由皮亚诺于 1888 年《几何演算》一并创造。"
+      }
     ]
   },
   "set difference": {
@@ -33979,6 +34759,18 @@
         "source": "Math Usage",
         "en": "Writers invoke set difference across equations to express concise structure: relative complement excluding elements of set B from set A.",
         "zh": "作者引用方程之间的集合差来表达简洁的结构：从集合 A 中排除集合 B 的元素的相对补集。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Set minus backslash '∖' codified by the Bourbaki group (mid-20th century) to avoid confusion with arithmetic subtraction '−'."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "集合差斜杠 ∖ 由布尔巴基学派在 20 世纪中叶推广，以免与实数减号 − 相混淆。"
       }
     ]
   },
@@ -34026,6 +34818,18 @@
         "en": "Spoken aloud in lectures as 'empty set', this notation pairs visual brevity with strict formal precision.",
         "zh": "这种符号在讲座中被大声朗读为“空集”，它将视觉上的简洁性与严格的形式精确性结合在一起。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Slashed circle '∅' introduced by André Weil (Nicolas Bourbaki group, 1939), borrowed directly from the Norwegian/Danish alphabet letter Ø."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "空集符号 ∅ 由布尔巴基核心成员安德烈·韦伊于 1939 年引入——灵感直接来自他熟悉的挪威/丹麦语字母 Ø。"
+      }
     ]
   },
   "maps into": {
@@ -34071,6 +34875,18 @@
         "source": "LaTeX Guide",
         "en": "Using the canonical macro for maps into keeps multi-line proofs unambiguous across journal templates and slides.",
         "zh": "使用映射的规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Mapping arrow 'f : X → Y' formalized in 1940s algebraic topology (Hurewicz / Steenrod / Bourbaki); limit arrow 'n → ∞' traces to Leathem (1905) & Hardy (1908)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "函数映射箭头 → 在 1940 年代代数拓扑与布尔巴基中定型；而极限趋向箭头 → 则始于 1905 年 Leathem 与 1908 年哈代。"
       }
     ]
   },
@@ -34118,6 +34934,18 @@
         "en": "Spoken aloud in lectures as 'maps to element', this notation pairs visual brevity with strict formal precision.",
         "zh": "这种符号在讲座中被大声朗读为“映射到元素”，它将视觉简洁性与严格的形式精确性结合在一起。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Barred tail arrow 'x ↦ f(x)' standardized by Bourbaki in the 1960s to distinguish an element rule from a set-level mapping →."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "带尾竖杠的 ↦ 由布尔巴基学派于 1960 年代定型，专门区分“元素映射规则”与“集合映射 →”。"
+      }
     ]
   },
   "bidirectional arrow": {
@@ -34153,6 +34981,18 @@
         "source": "Wiki · Math",
         "en": "With this terminology, a bijection is a function which is both a surjection and an injection, or using other words, a bijection is a function which is both \"one-to-one\" and \"onto\".",
         "zh": "对于这个术语，双射是一个既是满射又是注入的函数，或者换句话说，双射是一个既是“一对一”又是“到”的函数。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Two-headed arrow '↔' evolved across early 20th-century symbolic logic (Hilbert/Bernays) for mutual correspondence."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "双向箭头 ↔ 兴起于 20 世纪初希尔伯特学派形式逻辑，表示双射对应或互逆关系。"
       }
     ]
   },
@@ -34199,6 +35039,18 @@
         "source": "OpenAlex Math",
         "en": "We provide a detailed development of theL 1function-valued inner product onL 2(ℝ) known as the bracket product.",
         "zh": "我们提供了 L 1 函数值内积在 L 2(ℝ) 上的详细展开，称为括号积。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Angle inner-product/bra-ket splits the word 'bracket': Paul Dirac coined bra ⟨ψ| and ket |φ⟩ in 1939; ⟨u, v⟩ standard in Hilbert spaces."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "物理学家狄拉克于 1939 年将英文 bracket 拆成“左括 bra ⟨ | 与右括 ket | ⟩”，⟨u, v⟩ 亦成为希尔伯特空间内积标准记法。"
       }
     ]
   },
@@ -34251,6 +35103,18 @@
         "en": "Then it follows from the definition of floor function that this extended operation satisfies many natural properties.",
         "zh": "然后从下取函数的定义可以看出，这个扩展运算满足许多自然属性。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Crisp square-foot brackets '⌊x⌋' invented by Canadian computer scientist Kenneth E. Iverson in A Programming Language (APL, 1962)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "平底括号 ⌊x⌋ 由图灵奖得主肯尼斯·艾弗森于 1962 年创立 APL 语言时发明，一举取代了容易混淆的旧方括号 [x]。"
+      }
     ]
   },
   "ceiling function": {
@@ -34301,6 +35165,18 @@
         "source": "arXiv",
         "en": "In the following work, we first propose two (partial summation) formulas involving the floor and ceiling functions.",
         "zh": "在接下来的工作中，我们首先提出两个涉及下限和上限函数的（部分求和）公式。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Coined paired upside-down with '⌊x⌋' by Kenneth E. Iverson in 1962 (APL) to express rounding up cleanly."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "向上取整符号 ⌈x⌉ 同由肯尼斯·艾弗森于 1962 年与 ⌊x⌋ 成对创造，堪称极直观的视觉符号设计。"
       }
     ]
   },
@@ -34353,6 +35229,18 @@
         "en": "First, pick a norm for , say where , and is a basis for .",
         "zh": "首先，选择一个规范，说明在哪里，并且是 的基础。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Double vertical bar '‖x‖' for Hilbert-space length introduced by Erhard Schmidt (1908) expanding Hermann Grassmann/Peano length bars."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "双竖线范数 ‖x‖ 由德国数学家艾哈德·施密特于 1908 年在希尔伯特空间论文中引入。"
+      }
     ]
   },
   "orthogonal perpendicular": {
@@ -34404,6 +35292,18 @@
         "en": "From the equation if is orthogonal and square matrix, it seems that this is true but I still find it hard to believe.",
         "zh": "从方程 if 是正交的方阵来看，似乎这是真的，但我仍然觉得很难相信。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "T-shaped perpendicular '⊥' appeared in Pierre Hérigone's Cursus mathematicus (1634) and later denoted zero inner product & logic contradiction."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "倒 T 形垂直号 ⊥ 最早见于法国数学家皮埃尔·埃里戈纳 1634 年《数学教程》，后延展为内积正交与逻辑永假。"
+      }
     ]
   },
   "parallel relation": {
@@ -34439,6 +35339,18 @@
         "source": "Math SE",
         "en": "In school, we proved this by determining the planes' intersecting lines and showing that they are parallel, but not identical.",
         "zh": "在学校里，我们通过确定平面的相交线并证明它们是平行的但不相同来证明这一点。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Modern twin vertical lines '∥' introduced by John Kersey (1673) after William Oughtred used '||' horizontally."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "双竖线平行号 ∥ 由英国数学家约翰·克西于 1673 年定型；现代信息论借用来表示 KL 散度分布间距。"
       }
     ]
   },
@@ -34476,6 +35388,18 @@
         "en": "If asked to prove this, they often do something like this: We have and therefore is not linear.",
         "zh": "如果被要求证明这一点，他们经常会这样做：我们有，因此不是线性的。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Three-dot triangle '∴' introduced by Swiss mathematician Johann Rahn in Teutsche Algebra (1659) and brought to English by Thomas Brancker (1668)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "三点推论符号 ∴ 由瑞士数学家约翰·兰于 1659 年《德意志代数》发明（最初亦曾用来同时表除号 ÷）。"
+      }
     ]
   },
   "because symbol": {
@@ -34511,6 +35435,18 @@
         "source": "Math SE",
         "en": "Intuition also doesn't make sense because when mapping one element to another, how can there be different &quot;paths&quot;? goes to .",
         "zh": "直觉也是没有意义的，因为当将一个元素映射到另一个元素时，怎么可能有不同的“路径”呢？前往 。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Inverted dot triangle '∵' appeared in late-18th/19th-century British math textbooks as the logical converse of Rahn's '∴'."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "作为 ∴ 的倒置对偶，∵ 于 18 世纪末至 19 世纪初英国数学教材中流行，专表“因为”。"
       }
     ]
   },
@@ -34558,6 +35494,18 @@
         "en": "Using the canonical macro for conditional bar keeps multi-line proofs unambiguous across journal templates and slides.",
         "zh": "使用条件栏的规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Vertical stroke '∣' adopted for 'given' in probability (Kolmogorov/mid-20th c.) and divisibility/set-builder 'such that' by Bourbaki."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "竖线分隔符 ∣ 于 20 世纪在数论表整除、在集合论与概率论（柯尔莫哥洛夫体系之后）统一表“给定/满足条件”。"
+      }
     ]
   },
   "centered ellipsis": {
@@ -34593,6 +35541,18 @@
         "source": "LaTeX Spec",
         "en": "In mathematical typesetting, centered ellipsis renders cleanly as the standard typographic ellipsis notation.",
         "zh": "在数学排版中，居中省略号清晰地呈现为标准印刷省略号符号。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Inline binary-operator continuation dots formalized into TeX's \\cdots by Donald Knuth (1978) contrasting baseline \\ldots."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "居中省略号在数学印刷流传已久，1978 年由高德纳在 TeX 中严格分化为配合运算符中线的 \\cdots 与底线 \\ldots。"
       }
     ]
   },
@@ -34630,6 +35590,18 @@
         "en": "Within optimization, probability, and linear algebra papers, vertical ellipsis serves as an essential building block in ML notation, delimiters & typesetting formulas.",
         "zh": "在优化、概率和线性代数论文中，垂直省略号是 ML 符号、分隔符和排版公式中的基本构建块。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Standardized in 19th-century determinant/matrix notation (Cayley & Sylvester) and given dedicated TeX command \\vdots in 1978."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "伴随 19 世纪凯莱、西尔维斯特行列式与矩阵论定型，并在 1978 年 TeX 中获得独立排版命令 \\vdots。"
+      }
     ]
   },
   "diagonal ellipsis": {
@@ -34665,6 +35637,18 @@
         "source": "Stem Context",
         "en": "Within optimization, probability, and linear algebra papers, diagonal ellipsis serves as an essential building block in ML notation, delimiters & typesetting formulas.",
         "zh": "在优化、概率和线性代数论文中，对角省略号是 ML 符号、分隔符和排版公式中的基本构建块。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Emerged with large diagonal/identity matrices in linear algebra; TeX formalized three-dot slanted steps as \\ddots (1978)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "随大型对角矩阵书写需求诞生，1978 年由高德纳在 TeX 系统中正式命名为斜向省略号 \\ddots。"
       }
     ]
   },
@@ -34712,6 +35696,18 @@
         "en": "Within optimization, probability, and linear algebra papers, real number set serves as an essential building block in ML notation, delimiters & typesetting formulas.",
         "zh": "在优化、概率和线性代数论文中，实数集是 ML 符号、分隔符和排版公式中的基本构建块。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Blackboard bold (ℝ, ℕ, ℤ, ℚ) began on 1960s university chalkboards (Princeton & Bourbaki lectures) to imitate printed boldface, later baked into AMS-TeX."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "空心黑板粗体 ℝ 诞生于 1960 年代大学课堂——教授在黑板上写不出印刷粗体字只好双划加粗，后经 AMS-TeX 定为标准数集符号。"
+      }
     ]
   },
   "expected value": {
@@ -34757,6 +35753,18 @@
         "source": "LaTeX Guide",
         "en": "Using the canonical macro for expected value keeps multi-line proofs unambiguous across journal templates and slides.",
         "zh": "使用规范宏来获取预期值可以使多行证明在期刊模板和幻灯片中保持明确。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Blackboard bold 𝔼 traces to mid-20th-century probability texts adopting French 'Espérance' ('expectation', Pascal/Huygens tradition)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "期望符号 E 取自帕斯卡/惠更斯早期概率论法文词 Espérance（期望），1960 年代借黑板粗体写成 𝔼。"
       }
     ]
   },
@@ -34804,6 +35812,18 @@
         "en": "Spoken aloud in lectures as 'probability measure', this notation pairs visual brevity with strict formal precision.",
         "zh": "这种符号在讲座中被大声朗读为“概率度量”，它将视觉上的简洁性与严格的形式精确性结合在一起。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Axiomatized by Andrey Kolmogorov (1933) as P(A); styled in blackboard bold ℙ to avoid clash with polynomials or power sets."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "1933 年柯尔莫哥洛夫公理化概率论确立测度符号 P，现代论文常用黑板粗体 ℙ 与普通多项式 P 区分。"
+      }
     ]
   },
   "big O notation": {
@@ -34849,6 +35869,18 @@
         "source": "Math Usage",
         "en": "Writers invoke big O notation across equations to express concise structure: calligraphic O classifying worst-case asymptotic time or memory complexity upper bounds.",
         "zh": "作者在方程中引用大 O 符号来表达简洁的结构：书法 O 对最坏情况渐近时间或内存复杂性上限进行分类。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Introduced by Paul Bachmann in Zahlentheorie (1894, 'Ordnung' = 'order') and popularized as Landau notation by Edmund Landau (1909)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "大 O 记号由德国数论学家保罗·巴赫曼 1894 年提出（取德语“阶 Ordnung”首字母），经艾德蒙·兰道 1909 年普及。"
       }
     ]
   },
@@ -34896,6 +35928,18 @@
         "en": "Spoken aloud in lectures as 'loss functional', this notation pairs visual brevity with strict formal precision.",
         "zh": "这种符号在讲座中被大声称为“损失函数”，它将视觉简洁性与严格的形式精确性结合在一起。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Script capital ℒ honors Joseph-Louis Lagrange (1788 Mécanique analytique Lagrangian functional) & modern ML loss objectives."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "手写花体 ℒ 在力学与变分法中纪念拉格朗日（1788）泛函，并在深度学习时代广泛代指目标损失函数 Loss。"
+      }
     ]
   },
   "normal distribution": {
@@ -34942,6 +35986,18 @@
         "en": "Within optimization, probability, and linear algebra papers, normal distribution serves as an essential building block in ML notation, delimiters & typesetting formulas.",
         "zh": "在优化、概率和线性代数论文中，正态分布是 ML 符号、分隔符和排版公式的基本构建块。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "De Moivre (1733) and Gauss (1809) discovered the bell curve; Charles Peirce & Francis Galton popularized 'normal' (1870s–1880s), shortened to 𝒩(μ, σ²)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "棣莫弗（1733）与高斯（1809）揭示正态钟形曲线；皮尔士与高尔顿 1870 年代推广“Normal”一词，现代记作花体 𝒩。"
+      }
     ]
   },
   "reduced Planck constant": {
@@ -34978,6 +36034,18 @@
         "en": "In mathematical typesetting, reduced Planck constant renders cleanly as the standard physics constant notation.",
         "zh": "在数学排版中，简化的普朗克常数清晰地呈现为标准物理常数符号。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Coined by Paul Dirac in The Principles of Quantum Mechanics (1930) as 'h-bar' (h / 2π) to keep factors of 2π out of commutator equations."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "约化普朗克常数 ħ（读作 h-bar，即 h/2π）由保罗·狄拉克于 1930 年《量子力学原理》首创，用以简化对易子方程。"
+      }
     ]
   },
   "script letter ell": {
@@ -35013,6 +36081,18 @@
         "source": "Stem Context",
         "en": "Within optimization, probability, and linear algebra papers, script letter ell serves as an essential building block in ML notation, delimiters & typesetting formulas.",
         "zh": "在优化、概率和线性代数论文中，脚本字母 ell 是 ML 符号、分隔符和排版公式的基本构建块。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Loop cursive 'ℓ' adopted in European typesetting & Knuth's TeX (1978) to avoid mistaking lowercase 'l' for digit '1' or capital 'I'."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "花体 ℓ 兴起于欧洲数理排版（高德纳 1978 年收入 TeX 核心字库），专治小写字母 l 与数字 1、大写 I 相混的痛点。"
       }
     ]
   },
@@ -35060,6 +36140,18 @@
         "en": "Using the canonical macro for display fraction keeps multi-line proofs unambiguous across journal templates and slides.",
         "zh": "使用规范宏来显示分数可以使多行校样在期刊模板和幻灯片中保持明确。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Horizontal fraction bar (vinculum) was popularized in Europe by Fibonacci's Liber Abaci (1202) after observing North African Arabic notation."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "上下分式的水平横线源自中世纪北非阿拉伯算学，经斐波那契 1202 年名著《算盘书》引入并风靡欧洲。"
+      }
     ]
   },
   "square root": {
@@ -35105,6 +36197,18 @@
         "source": "Math Usage",
         "en": "Writers invoke square root across equations to express concise structure: radical root operator computing principal square root or optional nth root.",
         "zh": "作者在方程之间调用平方根来表达简洁的结构：根算子计算主平方根或可选的 n 次根。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Introduced by German algebraist Christoph Rudolff in Die Coss (1525) as a stylized cursive lowercase 'r' for Latin 'radix' ('root')."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "根号 √ 由德国代数学家克里斯托夫·鲁道夫在 1525 年著作中首创，原本是拉丁语词根 radix（根）首字母 r 的手写变形。"
       }
     ]
   },
@@ -35152,6 +36256,18 @@
         "en": "Using the canonical macro for binomial coefficient keeps multi-line proofs unambiguous across journal templates and slides.",
         "zh": "使用二项式系数的规范宏可以使多行证明在期刊模板和幻灯片中保持明确。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Vertical stacked parentheses (n k) were introduced by Austrian mathematician Andreas von Ettingshausen in 1826 (Die combinatorische Analysis)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "上下竖排二项式系数括号记号由奥地利数学家埃廷斯豪森于 1826 年《组合分析》首次引入。"
+      }
     ]
   },
   "limit operator": {
@@ -35197,6 +36313,18 @@
         "source": "Stem Context",
         "en": "Within optimization, probability, and linear algebra papers, limit operator serves as an essential building block in ML notation, delimiters & typesetting formulas.",
         "zh": "在优化、概率和线性代数论文中，极限运算符是 ML 符号、分隔符和排版公式中的基本构建块。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Abbreviation 'lim.' pioneered by Simon L'Huilier (1786) and Augustin Cauchy (1821); arrow subscript (lim_{n→∞}) introduced by J.G. Leathem (1905)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "lim 缩写始见于吕利耶（1786）与柯西（1821）；而右下方的箭头极限下标则于 1905 年由 Leathem 引入。"
       }
     ]
   },
@@ -35244,6 +36372,18 @@
         "en": "Writers invoke supremum across equations to express concise structure: least upper bound of a partially ordered set, generalizing maximum even for open intervals.",
         "zh": "作者在方程之间调用上界来表达简洁的结构：部分有序集的最小上界，即使对于开区间也可以推广最大值。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Formalized in set-theoretic topology (supremum = 'highest' in Latin) by Felix Hausdorff in Grundzüge der Mengenlehre (1914)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "上确界词源拉丁文 supremum（最高），由拓扑学先驱费利克斯·豪斯多夫在 1914 年《集合论基础》中系统形式化。"
+      }
     ]
   },
   "infimum": {
@@ -35279,6 +36419,18 @@
         "source": "LaTeX Spec",
         "en": "In mathematical typesetting, infimum renders cleanly as the standard upright math operator notation.",
         "zh": "在数学排版中，下确界清晰地呈现为标准的直立数学运算符符号。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Dual Latin term infimum ('lowest') paired with supremum by Hausdorff (1914) to handle open intervals lacking minima."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "下确界词源拉丁文 infimum（最低），1914 年与 sup 配对确立以严格刻画无最小值的开集合下界。"
       }
     ]
   },
@@ -35326,6 +36478,18 @@
         "en": "Spoken aloud in lectures as 'argument of minimum', this notation pairs visual brevity with strict formal precision.",
         "zh": "这种符号在讲座中被大声朗读为“最低限度的论证”，它将视觉上的简洁性与严格的形式精确性结合在一起。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Emerged in mid-20th-century mathematical optimization & statistics to isolate the minimizer x* separately from the minimum value min f(x)."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "20 世纪中叶随最优化理论与统计推断兴起，用于严格区分“取到最值的自变量 arg min”与“函数最值本身”。"
+      }
     ]
   },
   "estimator hat": {
@@ -35371,6 +36535,18 @@
         "source": "Stem Context",
         "en": "Within optimization, probability, and linear algebra papers, estimator hat serves as an essential building block in ML notation, delimiters & typesetting formulas.",
         "zh": "在优化、概率和线性代数论文中，估计器帽子充当 ML 符号、分隔符和排版公式的基本构建块。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Circumflex hat '^' popularized in 1940s–1950s mathematical statistics (Neyman/Wald/Tukey era) to tag estimated parameters θ̂ vs true θ."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "参数顶部的尖帽符号 ^ 于 1940–1950 年代数理统计学黄金期流行，专用以区分“样本估计量 θ̂”与“真实参数 θ”。"
       }
     ]
   },
@@ -35423,6 +36599,18 @@
         "en": "The reliability of the sample mean is estimated using the standard error, which in turn is calculated using the variance of the sample.",
         "zh": "样本平均值的可靠性是使用标准误差来估计的，而标准误差又是使用样本的方差来计算的。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Horizontal overbar for sample arithmetic mean traces to early 1900s Biometrika school (Karl Pearson / William Sealy Gosset 'Student')."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "样本均值顶横线 x̄ 源自 20 世纪初《生物统计学》（Biometrika）学派，经皮尔逊与“学生”（Gosset）推广定型。"
+      }
     ]
   },
   "tilde perturbation": {
@@ -35469,6 +36657,18 @@
         "en": "Microsoft also uses U+FF5E to map the KS X 1001 raised tilde (0xA2A6), while Apple uses U+02DC ˜ SMALL TILDE.",
         "zh": "微软还使用 U+FF5E 来映射 KS X 1001 凸起波浪线 (0xA2A6)，而苹果则使用 U+02DC ~ SMALL TILDE。"
       }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Spanish/Portuguese diacritic tilde '~' (from Latin titulus) borrowed in 20th-century math to mark transformed, noisy, or smoothed variables."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "源自中世纪拉丁手稿省略记号 titulus，20 世纪数学借用在字母上方标注扰动量或近似/经变换后的变量。"
+      }
     ]
   },
   "time derivative dot": {
@@ -35504,6 +36704,18 @@
         "source": "Math Usage",
         "en": "Writers invoke time derivative dot across equations to express concise structure: overdot notation introduced by Newton signifying differentiation with respect to time.",
         "zh": "作者在方程中引用时间导数点来表达简洁的结构：牛顿引入的过点符号表示相对于时间的微分。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Invented by Isaac Newton (1665–1693, 'pricked letters / fluxions')—still favored in classical mechanics & astronomy alongside Leibniz's dx/dt."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "一阶/二阶时间导数小圆点由牛顿在 1665–1693 年流数法手稿中发明（称“流数点号”），物理力学至今仍广泛沿用。"
       }
     ]
   },
@@ -35555,6 +36767,89 @@
         "source": "Wiki · History",
         "en": "The term vector was introduced by William Rowan Hamilton as part of a quaternion, which is a sum q = s + v of a real number s (also called scalar) and a 3-dimensional vector.",
         "zh": "术语“向量”由 William Rowan Hamilton 引入，作为四元数的一部分，四元数是实数 s（也称为标量）和 3 维向量的和 q = s + v。"
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Over-arrow vector notation grew out of 19th-century mechanics & vector calculus (Cauchy, Grassmann, Gibbs) replacing earlier heavy bold letters on chalkboards."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "箭头标记源自 19 世纪柯西、格拉斯曼与吉布斯力学矢量分析，在手写和板书时完美替代难以手涂的粗体字母。"
+      }
+    ]
+  },
+  "logarithm": {
+    "ukphone": "ˈlɒɡərɪðəm",
+    "usphone": "ˈlɔːɡərɪðəm",
+    "exams": [
+      "GRE",
+      "考研",
+      "ML"
+    ],
+    "star": 3,
+    "wfs": [
+      {
+        "name": "复数",
+        "value": "logarithms"
+      },
+      {
+        "name": "adj.",
+        "value": "logarithmic"
+      }
+    ],
+    "ec": [
+      {
+        "pos": "n.",
+        "tran": "对数；对数函数（\\log / \\ln）"
+      }
+    ],
+    "collins": [],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\log (log) — Inverse of exponentiation, turning multiplication into addition (Napier 1614)."
+      }
+    ],
+    "etym": [
+      {
+        "lang": "en",
+        "source": "History",
+        "text": "Word 'logarithm' (Greek logos 'ratio' + arithmos 'number') coined by John Napier in 1614 (Mirifici Logarithmorum Canonis Descriptio); abbreviated 'log.' by Johannes Kepler in 1624."
+      },
+      {
+        "lang": "zh",
+        "source": "符号考据",
+        "text": "对数（Logarithm，源自希腊语“比例 logos + 数 arithmos”）由苏格兰数学家约翰·纳皮尔于 1614 年发明以化乘除为加减；缩写 “log.” 则由天文学家开普勒于 1624 年率先启用。"
+      }
+    ],
+    "rel": [
+      {
+        "pos": "adj.",
+        "word": "logarithmic",
+        "tran": "对数的"
+      }
+    ],
+    "phrases": [
+      {
+        "phrase": "natural logarithm",
+        "tran": "自然对数 (ln)"
+      }
+    ],
+    "discriminate": [],
+    "examples": [
+      {
+        "source": "Math History",
+        "en": "John Napier invented the logarithm in 1614 to turn astronomical multiplications into simple additions, slashing years of orbital calculation.",
+        "zh": "约翰·纳皮尔在 1614 年发明了对数，将繁重的天文乘除法化简为加减法，把数年的轨道计算量缩短为几天。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "In information theory and machine learning, cross-entropy loss relies on the natural logarithm to score predicted probabilities.",
+        "zh": "在信息论与机器学习中，交叉熵损失函数依靠自然对数衡量预测概率分布的契合度。"
       }
     ]
   }

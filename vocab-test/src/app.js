@@ -34,6 +34,12 @@ import {
 } from './speech.js';
 import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js';
 import { renderRubySentenceHtml } from './reading.js';
+import {
+  createArtifactLinkEl,
+  initArtifactLinks,
+  linkifyArtifactTerms,
+  resolveChemTerm,
+} from '../../shared/artifact-link.js';
 
 function uiLang() {
   return state.uiLang === 'en' ? 'en' : 'zh';
@@ -1044,6 +1050,7 @@ function renderStage2Full(card) {
       </div>
       ${ex.zh ? `<div class="example-zh zh-maskable">${highlightChinese(ex.zh, card, lex)}</div>` : ''}
     `;
+    linkifyArtifactTerms(item.querySelector('.example-en'));
     item.querySelector('.sent-speak-btn').addEventListener('click', () => playExampleRow(item, ex.en, ex.source));
     return item;
   };
@@ -1276,6 +1283,29 @@ function renderCurrentCard() {
   const usIpa = lex.usphone ? `/${lex.usphone}/` : card.ipa || '—';
   const ukIpa = lex.ukphone ? `/${lex.ukphone}/` : card.ipa || '—';
   const hideSpoilerStage1 = reverseStarMode || latexSymMode;
+
+  const artLinkHost = $('#card-artifact-link');
+  if (artLinkHost) {
+    artLinkHost.innerHTML = '';
+    const chemHit = !(hideSpoilerStage1 && stage === 'recall') ? resolveChemTerm(card.word) : null;
+    if (chemHit) {
+      const label = chemHit.placeholder
+        ? (lang === 'en' ? `⬡ Mol Lib (Placeholder): ${chemHit.mol}` : `⬡ 分子库(占位) · ${chemHit.mol}`)
+        : (lang === 'en' ? `⬡ Mol Lib: ${chemHit.mol}` : `⬡ 分子库 · ${chemHit.mol}`);
+      artLinkHost.appendChild(
+        createArtifactLinkEl({
+          target: 'molecule-library',
+          query: chemHit.mol,
+          text: label,
+          placeholder: chemHit.placeholder,
+          pill: true,
+        })
+      );
+      artLinkHost.classList.remove('hidden');
+    } else {
+      artLinkHost.classList.add('hidden');
+    }
+  }
   const showIpa = (showIpaFront && !hideSpoilerStage1) || stage === 'detail';
   $('#phonetic-bar').classList.toggle('hidden', !showIpa);
   $('#ipa-uk').textContent = ukIpa;
@@ -1320,6 +1350,9 @@ function renderCurrentCard() {
         <div class="stage1-ex-body${rubyActive ? ' vt-scaffolded' : ''}">${displayHtml}${srcLabel ? `<span class="stage1-src-inline">${escapeHtml(srcLabel)}</span>` : ''}</div>
         <button type="button" class="sent-speak-btn" title="${lang === 'en' ? 'Play UK audio' : '英音朗读例句'}">🔊</button>
       `;
+      linkifyArtifactTerms(row.querySelector('.stage1-ex-body'), {
+        excludeWords: hideSpoilerStage1 ? [card.word, ...String(card.word || '').split(/[\s-]+/)] : [],
+      });
       row.querySelector('.sent-speak-btn').addEventListener('click', () => playExampleRow(row, speakable, ex.source));
       return row;
     };
@@ -2779,6 +2812,7 @@ function init() {
   $('#voice-mode-select').value = state.voiceMode || 'uk-neural';
   applyTransAndRubyState();
   syncVoiceLabel();
+  initArtifactLinks({ baseRoot: '../', fromArtifact: 'vocab-test', theme: 'dark' });
   bindEvents();
   applyUiLang(state.uiLang || 'zh');
   syncPrevWordButton();

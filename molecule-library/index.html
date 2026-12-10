@@ -81,6 +81,17 @@ button:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{out
 .rbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.rs{position:relative;flex:1}.rs input{width:100%;box-sizing:border-box}.rr{display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--ln);border-radius:12px;z-index:6;max-height:300px;overflow:auto}.ri{padding:7px 14px;cursor:pointer;font-size:14px}.ri:hover{background:var(--bg)}
 .ep{display:block;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:10px}.ep[hidden]{display:none}.eph{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}.seg{display:flex;border:1px solid var(--ln);border-radius:999px;overflow:hidden}.seg button{border:0;background:none;color:inherit;padding:3px 12px;font-size:12.5px;cursor:pointer}.seg button[aria-pressed="true"]{background:var(--ac);color:var(--acx)}.epg{display:flex;flex-wrap:wrap;gap:5px}.elb{display:flex;align-items:baseline;gap:5px;border:1px solid var(--ln);background:var(--bg);color:inherit;border-radius:8px;padding:3px 8px;cursor:pointer;font-size:13px}.elb span{font-size:10.5px;color:var(--mu)}.elb[aria-pressed="true"]{background:var(--ac);color:var(--acx);border-color:var(--ac)}.elb[aria-pressed="true"] span{color:inherit;opacity:.7}.bd{background:var(--acx);color:var(--ac);border-radius:999px;padding:0 6px;font-size:11px}
 .xh{font-size:15px;margin:18px 0 6px}.xf{margin:12px 0}.xf img{max-width:100%;border-radius:8px;border:1px solid var(--ln);display:block}.xf figcaption{font-size:13px;color:var(--mu);margin-top:6px;line-height:1.5}.xf .cr{font-size:12px}.xf a{color:inherit}.xadd{display:grid;gap:6px;margin-top:10px}.xadd input[type=text]{font:inherit;font-size:13px;color:inherit;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:5px 10px;width:100%;box-sizing:border-box}.xl{display:inline-block;width:max-content;cursor:pointer}.clip{position:absolute;left:8px;top:8px;font-size:13px;z-index:1}
+:root[data-embed="1"] .nav,
+:root[data-embed="1"] .rbar,
+:root[data-embed="1"] .sub,
+:root[data-embed="1"] .hint,
+:root[data-embed="1"] #hb,
+:root[data-embed="1"] #pos{display:none!important}
+:root[data-embed="1"] .view{padding:8px 10px 14px;max-width:none}
+:root[data-embed="1"] .vgrid{grid-template-columns:1fr;gap:10px}
+:root[data-embed="1"] canvas{aspect-ratio:16/10}
+:root[data-embed="1"] .info{margin-top:0;padding:12px 14px}
+:root[data-embed="1"] #cap{padding:6px 10px;bottom:4%}
 </style>
 </head>
 <body>
@@ -528,7 +539,8 @@ function wireExt(m){const f=$('#xf');if(f)f.onchange=e=>addImg(e.target.files[0]
  $('#info').querySelectorAll('[data-xd]').forEach(b=>b.onclick=()=>{UX[m.s].splice(+b.dataset.xd,1);if(!UX[m.s].length)delete UX[m.s];saveUX();grid();info()})}
 document.addEventListener('paste',e=>{if(view!='viewer'||!e.clipboardData)return;const it=[...e.clipboardData.items].find(i=>i.type.startsWith('image/'));if(it){e.preventDefault();addImg(it.getAsFile())}});
 function info(){const m=LIB[cur],T2=T[lang],A=m.g.A,B=m.g.B,bc=[1,2,3].map(o=>B.filter(b=>b[2]==o).length);
- $('#info').innerHTML=`<h2>${nm(m)}: ${m.f}</h2><dl class="kv"><div><dt>${T2.mm}</dt><dd>${(m.ph?m.mass:A.reduce((s,e)=>s+MASS[e],0)).toFixed(2)} g/mol</dd></div><div><dt>${T2.na}</dt><dd>${m.ph?'—':A.length}</dd></div><div><dt>${T2.bn}</dt><dd>${m.ph?'—':bc.join(' / ')}</dd></div></dl><ul class="facts">${(lang=='zh'?m.zfs:m.efs).map(x=>`<li>${x}</li>`).join('')}</ul>`+extHtml(m);wireExt(m)}
+ const mmText=m.ph?(m.mass?m.mass.toFixed(2)+' g/mol':'—'):A.reduce((s,e)=>s+MASS[e],0).toFixed(2)+' g/mol';
+ $('#info').innerHTML=`<h2>${nm(m)}: ${m.f}</h2><dl class="kv"><div><dt>${T2.mm}</dt><dd>${mmText}</dd></div><div><dt>${T2.na}</dt><dd>${m.ph?'—':A.length}</dd></div><div><dt>${T2.bn}</dt><dd>${m.ph?'—':bc.join(' / ')}</dd></div></dl><ul class="facts">${(lang=='zh'?m.zfs:m.efs).map(x=>`<li>${x}</li>`).join('')}</ul>`+extHtml(m);wireExt(m)}
 function caption(){const m=LIB[cur];$('#cap').innerHTML=`<div class="t">${nm(m)}: ${m.f}</div><div class="f clamp">${ft(m)}</div>`;const V=visIdx(),r=V.indexOf(cur);$('#pos').textContent=r<0?T[lang].h:(r+1)+' / '+V.length;$('#hb').textContent=isH(LIB[cur])?T[lang].unhide:T[lang].hide;info();legend()}
 function thumbs(){document.querySelectorAll('#grid canvas').forEach(c=>draw(c,LIB[+c.dataset.k],.55,.3,.5))}
 function grid(){const s=q.trim().toLowerCase();
@@ -593,7 +605,47 @@ $('#rb').onclick=()=>{location.hash='library'};
 let zr=0;function zq(){applyCls();cancelAnimationFrame(zr);zr=requestAnimationFrame(thumbs)}
 $('#tz').oninput=e=>{tsz=+e.target.value;zq()};$('#tm').onclick=()=>{tsz-=24;zq()};$('#tp').onclick=()=>{tsz+=24;zq()};$('#vg').onclick=()=>{vm='g';zq()};$('#vl').onclick=()=>{vm='l';zq()};
 $('#grid').addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();tsz-=Math.sign(e.deltaY)*16;zq()}},{passive:false});
-$('#sh').checked=showH;$('#cp').checked=compact;applyLang();route();
+const PH_FALLBACK_META={
+  acetylcholine:{z:'乙酰胆碱（占位）',e:'Acetylcholine',f:'C<sub>7</sub>H<sub>16</sub>NO<sub>2</sub><sup>+</sup>',mass:146.21,zh:'胆碱能神经递质，在突触传递、记忆与觉醒调控中起核心作用。',en:'Cholinergic neurotransmitter central to synaptic transmission, attention, and memory.'},
+  norepinephrine:{z:'去甲肾上腺素（占位）',e:'Norepinephrine',f:'C<sub>8</sub>H<sub>11</sub>NO<sub>3</sub>',mass:169.18,zh:'蓝斑核释放的儿茶酚胺类神经递质，调控警觉度、应激反应与注意增益。',en:'Catecholamine neurotransmitter released by the locus coeruleus regulating arousal and vigilance.'},
+  gaba:{z:'γ-氨基丁酸 GABA（占位）',e:'GABA',f:'C<sub>4</sub>H<sub>9</sub>NO<sub>2</sub>',mass:103.12,zh:'中枢神经系统最主要的抑制性神经递质，平衡谷氨酸兴奋信号。',en:'Primary inhibitory neurotransmitter in the mammalian central nervous system.'},
+  anorthosite:{z:'斜长岩（占位）',e:'Anorthosite',f:'CaAl<sub>2</sub>Si<sub>2</sub>O<sub>8</sub>',mass:278.21,zh:'月球高地的主要岩石类型，由富含钙长石的斜长石晶体构成（典型晶体矿物占位）。',en:'Plutonic rock rich in calcic plagioclase feldspar dominating the lunar highlands.'},
+  olivine:{z:'橄榄石（占位）',e:'Olivine',f:'(Mg,Fe)<sub>2</sub>SiO<sub>4</sub>',mass:140.69,zh:'镁铁硅酸盐矿物，常见于月幔及撞击坑中心峰挖掘出的深部月壳物质。',en:'Magnesium-iron silicate mineral common in planetary mantles and lunar basin ejecta.'},
+  basalt:{z:'玄武岩（占位）',e:'Basalt',f:'SiO<sub>2</sub> · FeO · MgO',mass:0,zh:'富含铁镁的火山岩，构成月球广阔的暗色月海平原。',en:'Mafic volcanic rock forming the dark mare plains of the Moon.'},
+  helium:{z:'氦（占位）',e:'Helium',f:'He',mass:4.00,zh:'宇宙第二丰富元素，由氢核聚变产生；单原子惰性气体。',en:'Second most abundant element in the universe, produced by stellar hydrogen fusion.'},
+  carbon:{z:'碳（占位）',e:'Carbon',f:'C',mass:12.01,zh:'构成有机分子、多环芳烃与星际尘埃骨架的四价非金属元素。',en:'Tetravalent element forming the backbone of organic molecules and interstellar PAHs.'},
+  silicon:{z:'硅（占位）',e:'Silicon',f:'Si',mass:28.09,zh:'类地行星与月球硅酸盐地壳的核心构成元素。',en:'Core constituent of terrestrial and lunar silicate crusts.'},
+  iron:{z:'铁（占位）',e:'Iron',f:'Fe',mass:55.85,zh:'行星金属核与月海玄武岩中含量丰富的过渡金属元素。',en:'Transition metal abundant in planetary cores and lunar mare basalts.'},
+  titanium:{z:'钛（占位）',e:'Titanium',f:'Ti',mass:47.87,zh:'高钛月海玄武岩（如静海）的特征标志元素，常见于钛铁矿。',en:'Diagnostic element of high-Ti lunar mare basalts such as Mare Tranquillitatis.'}
+};
+function openFromQuery(){
+  const qs=new URLSearchParams(location.search);
+  if(qs.get('embed')==='1')document.documentElement.dataset.embed='1';
+  const th=qs.get('theme');
+  if(th==='dark'||th==='light')document.documentElement.dataset.theme=th;
+  const qMol=(qs.get('mol')||'').trim();
+  if(!qMol)return false;
+  const norm=qMol.toLowerCase();
+  let idx=LIB.findIndex(m=>m.e.toLowerCase()===norm||m.z.toLowerCase()===norm||m.s.toLowerCase()===norm);
+  if(idx<0)idx=LIB.findIndex(m=>m.e.toLowerCase().split(' (')[0]===norm);
+  if(idx<0)idx=LIB.findIndex(m=>m.e.toLowerCase().includes(norm)||m.z.toLowerCase().includes(norm));
+  if(idx<0){
+    const meta=PH_FALLBACK_META[norm]||{z:qMol+'（占位）',e:qMol,f:'Placeholder',mass:0,zh:'跨 Artifact 占位条目：该化学物/矿物尚未在 Molecule Library (151) 建立 3D 模型。',en:'Cross-artifact placeholder: this chemical/mineral is not yet modeled in 3D inside Molecule Library (151).'};
+    const fromTag=qs.get('from')?`（来自 ${qs.get('from')}）`:'';
+    LIB.push({
+      z:meta.z,e:meta.e,
+      zf:`占位条目：尚未建模 3D 结构${fromTag}`,ef:`Placeholder: 3D model not built yet`,
+      zfs:[`占位条目：尚未在 Molecule Library (151) 建立 3D 模型${fromTag}。`,meta.zh],
+      efs:[`Placeholder: not yet modeled in Molecule Library (151).`,meta.en],
+      g:{A:[],B:[]},f:meta.f,s:'ph:dyn:'+norm,P:[],ext:1.6,ph:1,mass:meta.mass||0
+    });
+    idx=LIB.length-1;
+  }
+  cur=idx;ry=.6;rx=.35;pan=[0,0];caption();
+  location.hash='viewer';
+  return true;
+}
+$('#sh').checked=showH;$('#cp').checked=compact;applyLang();openFromQuery();route();
 </script>
 </body>
 </html>

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.27.3 (2026-12-10)
+- **POC: Global `/artifact` Cross-Artifact Link & Obsidian `Ctrl+Hover` Preview (`shared/artifact-link.js`)**:
+  - Added reusable `/artifact/shared/artifact-link.{js,css}` module supporting `_blank` click navigation and Obsidian-style `Ctrl+Hover` floating live iframe previews.
+  - Added `?mol=<query>&embed=1&theme=dark` deep-link + dynamic placeholder card rendering to `molecule-library/index.html`.
+  - Wired chemical headword pills and safe DOM-TextNode example linkification in `vocab-test` (`Dopamine`, `Serotonin`, `Ethanol`, `Methane`, `Water`, `Hydrogen`, `Oxygen`, etc., plus placeholders for `Acetylcholine`, `Norepinephrine`, `GABA`, `Anorthosite`, `Olivine`, `Basalt`, etc.).
+
 ## v0.27.2 (2026-12-10)
 - **MaiMemo 3×3 Definition Quick-Settings (`⚙ 释义选项`, matching `popup_advanced_interpretation_setting`)**:
   - Added an inline 3-row quick selector inside Stage 2 `#core-meaning`: **释义描述 (`简 | 适中 | 详`)**, **义项数量 (`少 | 适中 | 多`)**, and **释义语言 (`中文 | 英文 | 中英`)**, live-updating definitions and persisting globally in `localStorage`.

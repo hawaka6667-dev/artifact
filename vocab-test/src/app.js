@@ -24,7 +24,14 @@ import {
   saveState,
   todayKey,
 } from './srs.js';
-import { describeActiveUkVoice, getAudioSequence, speakSentence, speakTerm, stopAllAudio } from './speech.js';
+import {
+  describeActiveUkVoice,
+  getAudioSequence,
+  playGradeChime,
+  speakSentence,
+  speakTerm,
+  stopAllAudio,
+} from './speech.js';
 import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js';
 import { renderRubySentenceHtml } from './reading.js';
 
@@ -88,7 +95,11 @@ let activeRun = '1';
 let starDirection = 'star-to-bayer';
 let latexDirection = 'sym-to-cmd';
 let currentCard = null;
-let stage = 'recall'; // 'recall' (confirm Space) | 'detail' (grade 1/2/3)
+let stage = 'recall'; // 'recall' | 'detail'
+let pendingGrade = null; // 'know' | 'fuzzy' | 'forgot' | null
+let peekMeaning = false;
+let interpEditorOpen = false;
+let expandedOverflowCardId = null;
 let actionHistory = [];
 let autoExampleTimer = null;
 let pendingAudioUnlock = false;
@@ -401,7 +412,11 @@ function getCuratedExamples(card) {
 function switchView(viewName) {
   activeView = viewName;
   $$('.nav-btn[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === viewName));
-  $$('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${viewName}`));
+  $$('.view').forEach((v) => {
+    const isTarget = v.id === `view-${viewName}`;
+    v.classList.toggle('active', isTarget);
+    v.hidden = !isTarget;
+  });
   if (viewName === 'deck') {
     syncDeckFilterLabels();
     renderDeckList();
@@ -494,6 +509,14 @@ function applyUiLang(lang) {
   setText('#lbl-card-tags', tr(norm, 'lblCardTags'));
   setText('#lbl-autoplay', tr(norm, 'lblAutoplay'));
   setText('#lbl-autoplay-example', tr(norm, 'lblAutoplayEx'));
+  setText('#lbl-fast-know', tr(norm, 'lblFastKnow'));
+  setText('#lbl-memory-history', tr(norm, 'lblMemHistory'));
+  setText('#lbl-sound-effects', tr(norm, 'lblSoundEffects'));
+  setText('#lbl-pos-lang', tr(norm, 'lblPosLang'));
+  const posLabels = tr(norm, 'posLangOpts');
+  $$('#pos-lang-pills .zh-lvl-btn').forEach((b, i) => {
+    if (posLabels[i]) b.textContent = posLabels[i];
+  });
   setText('#lbl-voice-source', tr(norm, 'lblVoiceSource'));
   setText('#lbl-ext-dicts', tr(norm, 'lblExtDicts'));
   const vOpts = $('#voice-mode-select')?.options;
@@ -577,12 +600,37 @@ function splitCollinsBilingual(tran) {
   return { en: '', zh: raw };
 }
 
-function buildUnifiedMeaningRows(card, lex) {
+const POS_ZH_MAP = {
+  n: '名',
+  v: '动',
+  vt: '及物',
+  vi: '不及物',
+  adj: '形',
+  adv: '副',
+  prep: '介',
+  conj: '连',
+  pron: '代',
+  abbr: '缩',
+  num: '数',
+  int: '感',
+  aux: '助',
+  art: '冠',
+  phr: '短',
+};
+
+function formatPosTag(pos) {
+  const raw = String(pos || '').trim();
+  if (!raw || state.posDisplayLang !== 'zh') return raw;
+  const key = raw.toLowerCase().replace(/\.+$/, '');
+  return POS_ZH_MAP[key] || raw;
+}
+
+function getBaseMeaningRows(card, lex) {
   const cleanEe = (lex.ee || []).filter((s) => s.tran && !/https?:\/\//i.test(s.tran));
   const rows = [];
 
   if (lex.collins?.length) {
-    for (const s of lex.collins.slice(0, 3)) {
+    for (const s of lex.collins.slice(0, 6)) {
       const { en, zh } = splitCollinsBilingual(s.tran);
       rows.push({ pos: s.pos || 'n.', zh, en });
     }
@@ -591,7 +639,7 @@ function buildUnifiedMeaningRows(card, lex) {
 
   if (lex.ec?.length || cleanEe.length) {
     const ecList = lex.ec || [];
-    const maxLen = Math.min(3, Math.max(ecList.length, Math.min(2, cleanEe.length)));
+    const maxLen = Math.min(6, Math.max(ecList.length, Math.min(3, cleanEe.length)));
     for (let i = 0; i < maxLen; i++) {
       const ec = ecList[i];
       const ee = cleanEe[i] || cleanEe[0] || null;
@@ -617,10 +665,159 @@ function buildUnifiedMeaningRows(card, lex) {
   return rows;
 }
 
+function getCardDefOverride(word) {
+  return (state.customDefinitions && state.customDefinitions[word]) || null;
+}
+
+function buildUnifiedMeaningRows(card, lex) {
+  const baseRows = getBaseMeaningRows(card, lex);
+  const override = getCardDefOverride(card.word);
+  if (!override) return baseRows.slice(0, 3);
+
+  const disabled = new Set(Array.isArray(override.disabledIndices) ? override.disabledIndices : []);
+  const custom = Array.isArray(override.customSenses)
+    ? override.customSenses.filter((s) => s && (s.zh || s.en)).map((s) => ({ ...s, isCustom: true }))
+    : [];
+  const activeBase = baseRows
+    .map((r, idx) => ({ ...r, baseIdx: idx }))
+    .filter((r) => !disabled.has(r.baseIdx));
+
+  const combined = [...custom, ...activeBase];
+  if (combined.length > 0) return combined;
+  return baseRows.slice(0, 1);
+}
+
+function renderInterpEditor(card, lex, hostEl, lang) {
+  const baseRows = getBaseMeaningRows(card, lex);
+  const override = getCardDefOverride(card.word) || { disabledIndices: [], customSenses: [] };
+  const disabled = new Set(Array.isArray(override.disabledIndices) ? override.disabledIndices : []);
+  const custom = Array.isArray(override.customSenses) ? override.customSenses : [];
+  const activeCount = custom.length + baseRows.filter((_, i) => !disabled.has(i)).length;
+
+  const editor = document.createElement('div');
+  editor.className = 'interp-editor';
+
+  const customHtml = custom
+    .map(
+      (s, idx) => `
+      <div class="interp-sense-item" data-custom-idx="${idx}">
+        <span class="badge badge-sky">${lang === 'en' ? 'Custom' : '自建'}</span>
+        <div class="interp-sense-body">
+          ${s.pos ? `<span class="sense-pos">${escapeHtml(formatPosTag(s.pos))}</span>` : ''}
+          ${s.zh ? `<strong>${escapeHtml(s.zh)}</strong>` : ''}
+          ${s.en ? `<span class="muted">${escapeHtml(s.en)}</span>` : ''}
+        </div>
+        <div class="interp-sense-ops">
+          <button type="button" class="ghost-btn" data-del-custom="${idx}">${lang === 'en' ? 'Del' : '删除'}</button>
+        </div>
+      </div>`
+    )
+    .join('');
+
+  const baseHtml = baseRows
+    .map((r, idx) => {
+      const enabled = !disabled.has(idx);
+      return `
+      <label class="interp-sense-item${enabled ? '' : ' is-disabled'}">
+        <input type="checkbox" data-base-idx="${idx}" ${enabled ? 'checked' : ''} />
+        <div class="interp-sense-body">
+          ${r.pos ? `<span class="sense-pos">${escapeHtml(formatPosTag(r.pos))}</span>` : ''}
+          ${r.zh ? `<span>${escapeHtml(r.zh)}</span>` : ''}
+          ${r.en ? `<span class="muted">${escapeHtml(r.en)}</span>` : ''}
+        </div>
+      </label>`;
+    })
+    .join('');
+
+  editor.innerHTML = `
+    <div class="interp-editor-head">
+      <span>${lang === 'en' ? 'Customize active senses or add your own (MaiMemo-style)' : '勾选采纳官方义项，或添加你的自定义释义'}</span>
+      <button type="button" class="mini-tool-btn" data-restore-interp="1">${escapeHtml(tr(lang, 'interpRestoreBtn'))}</button>
+    </div>
+    <div class="interp-sense-list">${customHtml}${baseHtml}</div>
+    <div class="interp-add-form">
+      <input type="text" id="interp-new-pos" placeholder="${escapeHtml(tr(lang, 'interpPosPlaceholder'))}" value="n." />
+      <input type="text" id="interp-new-zh" placeholder="${escapeHtml(tr(lang, 'interpZhPlaceholder'))}" />
+      <input type="text" id="interp-new-en" placeholder="${escapeHtml(tr(lang, 'interpEnPlaceholder'))}" />
+      <button type="button" class="secondary-btn" data-add-interp="1">${escapeHtml(tr(lang, 'interpAddBtn'))}</button>
+    </div>
+    <div class="interp-err-msg hidden" id="interp-err-msg"></div>
+  `;
+
+  const saveOverride = (nextOverride) => {
+    if (!state.customDefinitions) state.customDefinitions = {};
+    const hasDisabled = (nextOverride.disabledIndices || []).length > 0;
+    const hasCustom = (nextOverride.customSenses || []).length > 0;
+    if (!hasDisabled && !hasCustom) {
+      delete state.customDefinitions[card.word];
+    } else {
+      state.customDefinitions[card.word] = nextOverride;
+    }
+    saveState(state);
+    renderStage2Full(card);
+  };
+
+  editor.querySelectorAll('[data-base-idx]').forEach((chk) => {
+    chk.addEventListener('change', (e) => {
+      const idx = Number(e.target.dataset.baseIdx);
+      if (!e.target.checked && activeCount <= 1) {
+        e.target.checked = true;
+        const err = editor.querySelector('#interp-err-msg');
+        if (err) {
+          err.textContent = tr(lang, 'interpMinWarning');
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+      const nextSet = new Set(disabled);
+      if (e.target.checked) nextSet.delete(idx);
+      else nextSet.add(idx);
+      saveOverride({ disabledIndices: [...nextSet], customSenses: [...custom] });
+    });
+  });
+
+  editor.querySelectorAll('[data-del-custom]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const delIdx = Number(btn.dataset.delCustom);
+      const nextCustom = custom.filter((_, i) => i !== delIdx);
+      if (nextCustom.length === 0 && baseRows.filter((_, i) => !disabled.has(i)).length === 0) {
+        saveOverride({ disabledIndices: [], customSenses: [] });
+        return;
+      }
+      saveOverride({ disabledIndices: [...disabled], customSenses: nextCustom });
+    });
+  });
+
+  editor.querySelector('[data-add-interp]')?.addEventListener('click', () => {
+    const pos = editor.querySelector('#interp-new-pos')?.value.trim() || '';
+    const zh = editor.querySelector('#interp-new-zh')?.value.trim() || '';
+    const en = editor.querySelector('#interp-new-en')?.value.trim() || '';
+    if (!zh && !en) {
+      const err = editor.querySelector('#interp-err-msg');
+      if (err) {
+        err.textContent = lang === 'en' ? 'Enter Chinese or English meaning first.' : '请至少输入中文或英文释义。';
+        err.classList.remove('hidden');
+      }
+      return;
+    }
+    saveOverride({
+      disabledIndices: [...disabled],
+      customSenses: [{ pos, zh, en }, ...custom],
+    });
+  });
+
+  editor.querySelector('[data-restore-interp]')?.addEventListener('click', () => {
+    saveOverride({ disabledIndices: [], customSenses: [] });
+  });
+
+  hostEl.appendChild(editor);
+}
+
 function attachOverflowCues(container, overflowExs, baseCount, renderRowFn, lang) {
   if (!overflowExs.length) return;
+  const isExpanded = Boolean(currentCard && expandedOverflowCardId === currentCard.id);
   const extraWrap = document.createElement('div');
-  extraWrap.className = 'ex-overflow-list hidden';
+  extraWrap.className = isExpanded ? 'ex-overflow-list' : 'ex-overflow-list hidden';
   overflowExs.forEach((ex, idx) => extraWrap.appendChild(renderRowFn(ex, baseCount + idx)));
 
   const toggleMoreBtn = document.createElement('button');
@@ -628,11 +825,12 @@ function attachOverflowCues(container, overflowExs, baseCount, renderRowFn, lang
   toggleMoreBtn.className = 'ex-overflow-toggle';
   const expandLabel = tr(lang, 'exExpandMore', { n: overflowExs.length });
   const collapseLabel = tr(lang, 'exCollapseMore');
-  toggleMoreBtn.textContent = expandLabel;
+  toggleMoreBtn.textContent = isExpanded ? collapseLabel : expandLabel;
   toggleMoreBtn.addEventListener('click', () => {
     const opening = extraWrap.classList.contains('hidden');
     extraWrap.classList.toggle('hidden', !opening);
     toggleMoreBtn.textContent = opening ? collapseLabel : expandLabel;
+    expandedOverflowCardId = opening && currentCard ? currentCard.id : null;
   });
 
   container.appendChild(toggleMoreBtn);
@@ -662,7 +860,7 @@ function renderStage2Full(card) {
     .map(
       (r) => `
       <div class="sense-line">
-        ${r.pos ? `<span class="sense-pos">${escapeHtml(r.pos)}</span>` : ''}
+        ${r.pos ? `<span class="sense-pos">${escapeHtml(formatPosTag(r.pos))}</span>` : ''}
         <span class="sense-pair">
           ${r.zh ? `<span class="sense-zh zh-maskable">${escapeHtml(r.zh)}</span>` : ''}
           ${r.en ? `<span class="sense-en">${escapeHtml(r.en)}</span>` : ''}
@@ -677,16 +875,25 @@ function renderStage2Full(card) {
   const zhToggleHtml = showZhToggle
     ? `<button type="button" class="mini-tool-btn${cardZhPeek ? ' active' : ''}" data-toggle-card-zh="1" title="${escapeHtml(tr(lang, 'peekBtnTitle'))}">${escapeHtml(tr(lang, 'peekBtnLabel'))} <kbd>T</kbd></button>`
     : '';
+  const hasCustomDef = Boolean(getCardDefOverride(card.word));
+  const interpEditBtnHtml = `<button type="button" class="mini-tool-btn${interpEditorOpen || hasCustomDef ? ' active' : ''}" data-toggle-interp-edit="1">${escapeHtml(tr(lang, 'interpEditBtn'))}</button>`;
   const kickerText = transMode !== 'show' ? tr(lang, 'coreKickerEnFirst') : tr(lang, 'coreKicker');
 
   $('#core-meaning').innerHTML = `
     <div class="core-head-row">
       <span class="core-kicker">${escapeHtml(kickerText)}${lex.star ? ` · Collins ★×${escapeHtml(lex.star)}` : ''}</span>
-      <span class="core-head-tools">${metaSubHtml}${zhToggleHtml}</span>
+      <span class="core-head-tools">${metaSubHtml}${interpEditBtnHtml}${zhToggleHtml}</span>
     </div>
     <div class="core-ec-list">${sensesHtml}</div>
   `;
   $('#core-meaning').querySelector('[data-toggle-card-zh]')?.addEventListener('click', toggleCardZhPeek);
+  $('#core-meaning').querySelector('[data-toggle-interp-edit]')?.addEventListener('click', () => {
+    interpEditorOpen = !interpEditorOpen;
+    renderStage2Full(card);
+  });
+  if (interpEditorOpen) {
+    renderInterpEditor(card, lex, $('#core-meaning'), lang);
+  }
 
   // 2. Frequency-Budgeted High-Signal Cues + Dynamic Domain Fetch + Collapsible Overflow
   const { freq, all: curatedAll, primary: primaryExs, overflow: overflowExs } = getCuratedExamples(card);
@@ -872,6 +1079,32 @@ function renderCurrentCard() {
     freqPill.className = `freq-pill ${freq.badgeClass}`;
   }
 
+  const memHistPill = $('#card-mem-history');
+  if (memHistPill) {
+    const showMemHist = state.showMemoryHistoryBeforeAnswer !== false || stage === 'detail';
+    if (showMemHist && (prog.reps > 0 || prog.lapses > 0 || intradayEntry)) {
+      let agoText = '';
+      if (prog.updatedAt) {
+        const diffDays = Math.floor((Date.now() - prog.updatedAt) / 86400_000);
+        if (diffDays <= 0) {
+          const diffHrs = Math.max(1, Math.floor((Date.now() - prog.updatedAt) / 3600_000));
+          agoText = lang === 'en' ? `${diffHrs}h ago` : `${diffHrs}小时前`;
+        } else {
+          agoText = lang === 'en' ? `${diffDays}d ago` : `${diffDays}天前`;
+        }
+      }
+      const totalMem = Math.max(prog.reps || 0, intradayEntry ? 1 : 0);
+      memHistPill.textContent =
+        prog.reps > 0 && agoText
+          ? tr(lang, 'memHistoryFmt', { count: totalMem, ago: agoText })
+          : tr(lang, 'memHistoryNewToday');
+      memHistPill.classList.remove('hidden');
+    } else {
+      memHistPill.classList.add('hidden');
+      memHistPill.textContent = '';
+    }
+  }
+
   const consPill = $('#card-consolidate-pill');
   if (consPill) {
     if (intradayEntry) {
@@ -943,6 +1176,33 @@ function renderCurrentCard() {
   $('#ipa-us').textContent = usIpa;
   $('#card-respell').textContent = state.showRespell && card.respell ? `(${card.respell})` : '';
 
+  const peekBar = $('#peek-meaning-bar');
+  if (peekBar) {
+    if (stage === 'recall' && peekMeaning) {
+      const peekRows = buildUnifiedMeaningRows(card, lex);
+      peekBar.innerHTML = `
+        <div class="peek-meaning-head">
+          <span>${escapeHtml(tr(lang, 'peekHead'))}</span>
+        </div>
+        ${peekRows
+          .map(
+            (r) => `<div class="sense-line">
+              ${r.pos ? `<span class="sense-pos">${escapeHtml(formatPosTag(r.pos))}</span>` : ''}
+              <span class="sense-pair">
+                ${r.zh ? `<span class="sense-zh">${escapeHtml(r.zh)}</span>` : ''}
+                ${r.en ? `<span class="sense-en">${escapeHtml(r.en)}</span>` : ''}
+              </span>
+            </div>`
+          )
+          .join('')}
+      `;
+      peekBar.classList.remove('hidden');
+    } else {
+      peekBar.classList.add('hidden');
+      peekBar.innerHTML = '';
+    }
+  }
+
   const exBox = $('#stage1-example-box');
   if (stage === 'recall') {
     const { all: s1All, primary: examples, overflow: s1Overflow } = getCuratedExamples(card);
@@ -1005,8 +1265,43 @@ function renderCurrentCard() {
   const hintBtn = $('#btn-toggle-hint');
   const hintTxt = $('#btn-toggle-hint-text');
   if (hintBtn && hintTxt) {
-    hintBtn.classList.toggle('active', stage === 'detail');
-    hintTxt.textContent = tr(lang, stage === 'detail' ? 'hintHideBtn' : 'hintShowBtn');
+    if (stage === 'detail') {
+      hintBtn.classList.add('active');
+      hintTxt.textContent = tr(lang, 'detailCollapseBtn');
+    } else {
+      hintBtn.classList.toggle('active', peekMeaning);
+      hintTxt.textContent = tr(lang, peekMeaning ? 'hintHideBtn' : 'hintShowBtn');
+    }
+  }
+
+  const wfBtn = $('#btn-well-familiar');
+  const wfTxt = $('#btn-well-familiar-text');
+  if (wfBtn && wfTxt) {
+    const alreadyWf = Boolean(prog.wellFamiliar);
+    wfBtn.classList.toggle('active', alreadyWf);
+    wfTxt.textContent = tr(lang, alreadyWf ? 'wellFamiliarDone' : 'wellFamiliarBtn');
+  }
+
+  const verifyBar = $('#verify-confirm-bar');
+  const verifyBadge = $('#verify-pending-badge');
+  const verifyHint = $('#verify-pending-hint');
+  const verifyNextTxt = $('#btn-verify-next-text');
+  if (verifyBar && verifyBadge && verifyHint && verifyNextTxt) {
+    if (stage === 'detail' && pendingGrade) {
+      const badgeKey =
+        pendingGrade === 'know'
+          ? 'verifyPendingKnow'
+          : pendingGrade === 'fuzzy'
+          ? 'verifyPendingFuzzy'
+          : 'verifyPendingForgot';
+      verifyBadge.textContent = tr(lang, badgeKey);
+      verifyBadge.className = `verify-pending-badge is-${pendingGrade}`;
+      verifyHint.textContent = tr(lang, 'verifyHint');
+      verifyNextTxt.textContent = tr(lang, 'verifyNextBtn');
+      verifyBar.classList.remove('hidden');
+    } else {
+      verifyBar.classList.add('hidden');
+    }
   }
 
   $('#know-btn-label').innerHTML = `${tr(lang, 'gradeKnow')} <kbd>1</kbd>`;
@@ -1015,6 +1310,10 @@ function renderCurrentCard() {
   $('#next-know').textContent = hints.know;
   $('#next-fuzzy').textContent = hints.fuzzy;
   $('#next-forgot').textContent = hints.forgot;
+
+  $$('#stage2-actions .grade-btn').forEach((btn) => {
+    btn.classList.toggle('grade-picked', stage === 'detail' && pendingGrade === btn.dataset.action);
+  });
 }
 
 function clearAudioTimers() {
@@ -1165,11 +1464,14 @@ async function fetchDynamicDomainCues(btnEl) {
   btnEl.textContent = tr(lang, 'dynFetching', { src: prof.shortLabel });
 
   try {
-    const res = await enrichDomainWord(card.word, {
-      domainId,
-      domainHint: `${prof.hint} ${card.host || ''} ${card.catalogType || ''}`.trim(),
-      zhHint: card.zh || '',
-    });
+    const res = await Promise.race([
+      enrichDomainWord(card.word, {
+        domainId,
+        domainHint: `${prof.hint} ${card.host || ''} ${card.catalogType || ''}`.trim(),
+        zhHint: card.zh || '',
+      }),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('domain_fetch_timeout')), 9000)),
+    ]);
     const baseLex = getLex(card);
     const prevExs = Array.isArray(baseLex.examples) ? baseLex.examples : [];
     const seen = new Set(prevExs.map((x) => String(x.en || '').toLowerCase().replace(/\W+/g, '').slice(0, 60)));
@@ -1259,6 +1561,10 @@ function inspectCardById(cardId) {
   switchView('study');
   currentCard = target;
   stage = 'detail';
+  pendingGrade = null;
+  peekMeaning = false;
+  interpEditorOpen = false;
+  expandedOverflowCardId = null;
   renderCurrentCard();
   playStudyAudioSequence(target, { withExample: true });
 }
@@ -1266,20 +1572,85 @@ function inspectCardById(cardId) {
 function toggleHintDetail() {
   if (!currentCard) return;
   if (stage === 'detail') {
+    if (pendingGrade) {
+      commitPendingGrade();
+      return;
+    }
     stage = 'recall';
+    peekMeaning = false;
+    interpEditorOpen = false;
     renderCurrentCard();
     return;
   }
-  const unlockedNow = pendingAudioUnlock;
-  stage = 'detail';
+  // Stage 1: Space / button triggers non-committal "瞄一眼" quick peek
+  peekMeaning = !peekMeaning;
   renderCurrentCard();
-  if (unlockedNow) {
-    playStudyAudioSequence(currentCard, { withExample: true });
-  } else if (state.autoPlayExample) {
-    playFirstExample();
-  } else if (state.autoPlayAudio) {
-    playCardAudio(currentCard, 'uk');
+  if (peekMeaning && pendingAudioUnlock) {
+    playStudyAudioSequence(currentCard, { withExample: false });
   }
+}
+
+function playFeedbackChime(rating) {
+  if (state.soundEffects !== false) {
+    playGradeChime(rating);
+  }
+}
+
+function handleGradePress(rating) {
+  if (!currentCard) return;
+
+  if (stage === 'recall') {
+    playFeedbackChime(rating);
+    if (rating === 'know' && state.fastKnow) {
+      gradeAndAdvance('know');
+      return;
+    }
+    const unlockedNow = pendingAudioUnlock;
+    pendingGrade = rating;
+    peekMeaning = false;
+    interpEditorOpen = false;
+    stage = 'detail';
+    renderCurrentCard();
+    if (unlockedNow) {
+      playStudyAudioSequence(currentCard, { withExample: true });
+    } else if (state.autoPlayExample) {
+      playFirstExample();
+    } else if (state.autoPlayAudio) {
+      playCardAudio(currentCard, 'uk');
+    }
+    return;
+  }
+
+  // Stage 2 ('detail')
+  if (pendingGrade) {
+    if (pendingGrade === rating) {
+      commitPendingGrade();
+    } else {
+      playFeedbackChime(rating);
+      pendingGrade = rating;
+      renderCurrentCard();
+    }
+    return;
+  }
+
+  playFeedbackChime(rating);
+  gradeAndAdvance(rating);
+}
+
+function commitPendingGrade() {
+  if (!currentCard || !pendingGrade) return;
+  const rating = pendingGrade;
+  pendingGrade = null;
+  gradeAndAdvance(rating);
+}
+
+function gradeWellFamiliar() {
+  if (!currentCard) return;
+  playFeedbackChime('wellFamiliar');
+  pendingGrade = null;
+  peekMeaning = false;
+  interpEditorOpen = false;
+  gradeAndAdvance('wellFamiliar');
 }
 
 function syncPrevWordButton() {
@@ -1332,6 +1703,10 @@ function gradeAndAdvance(rating) {
 
 function advanceNextWord() {
   stage = 'recall';
+  pendingGrade = null;
+  peekMeaning = false;
+  interpEditorOpen = false;
+  expandedOverflowCardId = null;
   currentCard = null;
   refreshQueueAndCard(false);
   playStudyAudioSequence(currentCard, { withExample: false });
@@ -1355,6 +1730,10 @@ function undoLastGrade() {
   syncPrevWordButton();
   currentCard = findCardById(snap.cardId);
   stage = 'detail';
+  pendingGrade = null;
+  peekMeaning = false;
+  interpEditorOpen = false;
+  expandedOverflowCardId = null;
   refreshQueueAndCard(true);
   playStudyAudioSequence(currentCard, { withExample: false });
 }
@@ -1406,14 +1785,18 @@ function renderDeckList() {
     row.className = 'deck-row';
 
     const ipaStr = lex.ukphone ? `/${lex.ukphone}/` : card.ipa || '';
+    const customRows = getCardDefOverride(card.word) ? buildUnifiedMeaningRows(card, lex) : null;
+    const displayZh = customRows?.length
+      ? customRows.map((r) => r.zh || r.en).filter(Boolean).slice(0, 2).join('；')
+      : card.zh;
     const subText =
       card.kind === 'constellation'
-        ? `${card.zh} · gen. ${card.genitive} (${card.abbr})`
+        ? `${displayZh} · gen. ${card.genitive} (${card.abbr})`
         : card.kind === 'star'
-        ? `${card.zh} · ${card.bayerShort} · mag ${card.mag}`
+        ? `${displayZh} · ${card.bayerShort} · mag ${card.mag}`
         : card.kind === 'region' || String(card.kind || '').startsWith('lunar')
-        ? `${card.zh} · ${card.host || card.group} · 例句 ${getAllExamples(card).length} 条`
-        : `${card.zh} · 例句 ${getAllExamples(card).length} 条`;
+        ? `${displayZh} · ${card.host || card.group} · 例句 ${getAllExamples(card).length} 条`
+        : `${displayZh} · 例句 ${getAllExamples(card).length} 条`;
 
     const catNames = tr(uiLang(), 'catShort');
     const runBadge = card.run === 1 ? catNames[0] : card.run === 2 ? catNames[1] : catNames[2];
@@ -1889,10 +2272,11 @@ function renderRefView() {
     </div>
 
     <div class="ref-card">
-      <h4>2. 键盘快捷键与语音流程</h4>
+      <h4>2. 墨墨风格 1-2-3 记忆交互与快捷键</h4>
       <div class="ref-kv-grid">
-        <div><kbd>Space</kbd><span>看提示 / 收起释义与词源详情（不触发评分）</span></div>
-        <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>认识 / 不确定 / 不认识 专用直接 Pass 并推进下一词</span></div>
+        <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>Stage 1 先判断（认识 / 模糊 / 忘记）→ 自动展开释义核对；再按同键或 <kbd>Space</kbd>/<kbd>Enter</kbd> 推进（或改判其他键）</span></div>
+        <div><kbd>Space</kbd><span>Stage 1：👁 瞄一眼（暂看释义不评分）；Stage 2：确认并推进下一词</span></div>
+        <div><kbd>W</kbd> / <kbd>4</kbd><span>✓ 熟知（直接标为已牢记并移出复习队列，支持 ← 撤销）</span></div>
         <div><kbd>R</kbd> / <kbd>E</kbd><span>英音 (Sonia) / 美音 (Jenny) 读单词</span></div>
         <div><kbd>S</kbd> / <kbd>G</kbd> / <kbd>T</kbd> / <kbd>Z</kbd><span>读例句 / 微上标 / 揭晓中文 / 返回上一词</span></div>
       </div>
@@ -1901,11 +2285,27 @@ function renderRefView() {
     <div class="ref-card">
       <h4>3. 多学科语料与界面体系 (v${escapeHtml(APP_VERSION)})</h4>
       <ul class="ref-ul">
-        <li><strong>动态领域语料引擎 (v${escapeHtml(APP_VERSION)})</strong>：每个词库与自定义导入自动绑定对应权威领域源——天文地质 (<code>NASA · Astro SE · Selenography</code>)、国家政区 (<code>Wiki Etymology/Geography/History · Wikivoyage · History SE</code>)、数理生化医 (<code>PubMed · PubChem · Math/Bio/Chem SE</code>) 与计算机 (<code>SO · CS SE</code>)；卡片内支持 <code>⚡ 动态扩充</code> 实时拉取。</li>
-        <li><strong>译文与 EN→EN 微上标体系 (v${escapeHtml(APP_VERSION)})</strong>：合并冗余遮蔽滑块为 <code>纯英 Hide / 遮罩 Veil / 对照 Show</code> 三态，统一 <code>行内微上标 (Off / EN→EN / ZH)</code>（背词保持清爽零主干框线）；默认用 <code>EN→EN</code> 简明英语同义上标构建纯英语义理解，防剧透目标词（快捷键 <kbd>G</kbd> / <kbd>T</kbd>）。</li>
+        <li><strong>动态领域语料引擎 (v${escapeHtml(APP_VERSION)})</strong>：每个词库与自定义导入自动绑定对应权威领域源——天文地质 (<code>NASA · Astro SE · Selenography</code>)、国家政区 (<code>Wiki Etymology/Geography/History · Wikivoyage · History SE</code>)、数理生化医 (<code>PubMed · PubChem · Math/Bio/Chem SE</code>) 与计算机 (<code>SO · CS SE</code>)；卡片内支持 <code>⚡ 动态扩充</code> 实时拉取（9s 超时保护）。</li>
+        <li><strong>译文策略与自定义释义 (v${escapeHtml(APP_VERSION)})</strong>：支持 <code>纯英 Hide / 淡化 Dim / 遮罩 Veil / 清晰 Show</code> 四态 + 线性微调与 <code>EN→EN / ZH</code> 微上标；Stage 2 内置 <code>✎ 调整释义</code>，支持勾选采纳官方义项、增删自定义释义及切换中/英文词性标签。</li>
       </ul>
     </div>
   `;
+}
+
+function positionSettingsPopover() {
+  const pop = $('#settings-pop');
+  const menu = pop?.querySelector('.pop-menu');
+  const sum = $('#nav-settings-summary');
+  if (!pop?.open || !menu || !sum) return;
+  const rect = sum.getBoundingClientRect();
+  const margin = 8;
+  const maxW = Math.min(322, window.innerWidth - margin * 2);
+  const top = Math.min(window.innerHeight - 140, Math.round(rect.bottom + 5));
+  const left = Math.max(margin, Math.min(window.innerWidth - maxW - margin, Math.round(rect.right - maxW)));
+  menu.style.width = `${maxW}px`;
+  menu.style.top = `${Math.max(margin, top)}px`;
+  menu.style.left = `${left}px`;
+  menu.style.maxHeight = `${Math.max(200, window.innerHeight - Math.max(margin, top) - 10)}px`;
 }
 
 function bindEvents() {
@@ -1921,6 +2321,10 @@ function bindEvents() {
     activeRun = '1';
     sessionOverrideQueue = null;
     stage = 'recall';
+    pendingGrade = null;
+    peekMeaning = false;
+    interpEditorOpen = false;
+    expandedOverflowCardId = null;
     currentCard = null;
     refreshQueueAndCard(false);
     playStudyAudioSequence(currentCard, { withExample: false });
@@ -1935,9 +2339,20 @@ function bindEvents() {
     activeRun = e.target.value;
     sessionOverrideQueue = null;
     stage = 'recall';
+    pendingGrade = null;
+    peekMeaning = false;
+    interpEditorOpen = false;
+    expandedOverflowCardId = null;
     currentCard = null;
     refreshQueueAndCard(false);
     playStudyAudioSequence(currentCard, { withExample: false });
+  });
+
+  $('#settings-pop')?.addEventListener('toggle', () => {
+    if ($('#settings-pop')?.open) positionSettingsPopover();
+  });
+  window.addEventListener('resize', () => {
+    if ($('#settings-pop')?.open) positionSettingsPopover();
   });
 
   document.addEventListener('click', (e) => {
@@ -2086,6 +2501,27 @@ function bindEvents() {
     state.autoPlayExample = e.target.checked;
     saveState(state);
   });
+  $('#toggle-fast-know')?.addEventListener('change', (e) => {
+    state.fastKnow = e.target.checked;
+    saveState(state);
+  });
+  $('#toggle-memory-history')?.addEventListener('change', (e) => {
+    state.showMemoryHistoryBeforeAnswer = e.target.checked;
+    saveState(state);
+    renderCurrentCard();
+  });
+  $('#toggle-sound-effects')?.addEventListener('change', (e) => {
+    state.soundEffects = e.target.checked;
+    saveState(state);
+  });
+  $$('#pos-lang-pills .zh-lvl-btn').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.posDisplayLang = btn.dataset.posLang === 'zh' ? 'zh' : 'en';
+      $$('#pos-lang-pills .zh-lvl-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      saveState(state);
+      renderCurrentCard();
+    })
+  );
   $('#voice-mode-select').addEventListener('change', (e) => {
     state.voiceMode = e.target.value;
     saveState(state);
@@ -2102,9 +2538,17 @@ function bindEvents() {
     e.currentTarget.blur();
     toggleHintDetail();
   });
-  $('#stage2-actions [data-action="know"]').addEventListener('click', () => gradeAndAdvance('know'));
-  $('#stage2-actions [data-action="fuzzy"]').addEventListener('click', () => gradeAndAdvance('fuzzy'));
-  $('#stage2-actions [data-action="forgot"]').addEventListener('click', () => gradeAndAdvance('forgot'));
+  $('#btn-well-familiar')?.addEventListener('click', (e) => {
+    e.currentTarget.blur();
+    gradeWellFamiliar();
+  });
+  $('#btn-verify-next')?.addEventListener('click', (e) => {
+    e.currentTarget.blur();
+    commitPendingGrade();
+  });
+  $('#stage2-actions [data-action="know"]').addEventListener('click', () => handleGradePress('know'));
+  $('#stage2-actions [data-action="fuzzy"]').addEventListener('click', () => handleGradePress('fuzzy'));
+  $('#stage2-actions [data-action="forgot"]').addEventListener('click', () => handleGradePress('forgot'));
 
   $('#btn-undo').addEventListener('click', undoLastGrade);
   $('#btn-study-again').addEventListener('click', () => {
@@ -2274,12 +2718,17 @@ function bindEvents() {
     if (e.code === 'Space') {
       e.preventDefault();
       toggleHintDetail();
+    } else if (e.key === 'Enter' && stage === 'detail' && pendingGrade) {
+      e.preventDefault();
+      commitPendingGrade();
     } else if (e.key === '1') {
-      gradeAndAdvance('know');
+      handleGradePress('know');
     } else if (e.key === '2') {
-      gradeAndAdvance('fuzzy');
+      handleGradePress('fuzzy');
     } else if (e.key === '3') {
-      gradeAndAdvance('forgot');
+      handleGradePress('forgot');
+    } else if (e.key === '4' || e.key === 'w' || e.key === 'W') {
+      gradeWellFamiliar();
     } else if (e.key === 'r' || e.key === 'R') {
       playCardAudio(currentCard, 'uk');
     } else if (e.key === 'e' || e.key === 'E') {
@@ -2317,6 +2766,12 @@ function init() {
   $('#toggle-card-tags').checked = Boolean(state.showCardTags);
   $('#toggle-autoplay').checked = Boolean(state.autoPlayAudio);
   $('#toggle-autoplay-example').checked = Boolean(state.autoPlayExample);
+  if ($('#toggle-fast-know')) $('#toggle-fast-know').checked = Boolean(state.fastKnow);
+  if ($('#toggle-memory-history')) $('#toggle-memory-history').checked = state.showMemoryHistoryBeforeAnswer !== false;
+  if ($('#toggle-sound-effects')) $('#toggle-sound-effects').checked = state.soundEffects !== false;
+  $$('#pos-lang-pills .zh-lvl-btn').forEach((btn) =>
+    btn.classList.toggle('active', btn.dataset.posLang === (state.posDisplayLang === 'zh' ? 'zh' : 'en'))
+  );
   $('#voice-mode-select').value = state.voiceMode || 'uk-neural';
   applyTransAndRubyState();
   syncVoiceLabel();

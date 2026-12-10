@@ -50,6 +50,9 @@ export function createDefaultState() {
     autoPlayAudio: true,
     autoPlayExample: true,
     fastKnow: false,
+    showMemoryHistoryBeforeAnswer: true,
+    soundEffects: true,
+    posDisplayLang: 'en',
     usePhoneticHintSpeech: false,
     voiceMode: 'uk-neural',
     progress: {},
@@ -58,6 +61,7 @@ export function createDefaultState() {
     feedbackNotes: [],
     customCards: [],
     customLexicon: {},
+    customDefinitions: {},
     dailyLogs: {},
   };
 }
@@ -107,6 +111,10 @@ export function loadState(now = Date.now()) {
       zhPeekOnClick: parsed?.zhPeekOnClick !== undefined ? Boolean(parsed.zhPeekOnClick) : true,
       zhHoverPeek: parsed?.zhHoverPeek !== undefined ? Boolean(parsed.zhHoverPeek) : false,
       autoPlayExample: parsed?.autoPlayExample !== undefined ? Boolean(parsed.autoPlayExample) : true,
+      fastKnow: Boolean(parsed?.fastKnow),
+      showMemoryHistoryBeforeAnswer: parsed?.showMemoryHistoryBeforeAnswer !== undefined ? Boolean(parsed.showMemoryHistoryBeforeAnswer) : true,
+      soundEffects: parsed?.soundEffects !== undefined ? Boolean(parsed.soundEffects) : true,
+      posDisplayLang: parsed?.posDisplayLang === 'zh' ? 'zh' : 'en',
       readingScaffoldInCards: parsed?.readingScaffoldInCards !== undefined ? Boolean(parsed.readingScaffoldInCards) : true,
       rubyMode: migratedRuby,
       readingDensity: ['light', 'normal', 'dense'].includes(parsed?.readingDensity) ? parsed.readingDensity : 'normal',
@@ -118,6 +126,7 @@ export function loadState(now = Date.now()) {
       feedbackNotes: rawAudit,
       customCards: Array.isArray(parsed?.customCards) ? parsed.customCards : [],
       customLexicon: parsed?.customLexicon && typeof parsed.customLexicon === 'object' ? parsed.customLexicon : {},
+      customDefinitions: parsed?.customDefinitions && typeof parsed.customDefinitions === 'object' ? parsed.customDefinitions : {},
       dailyLogs: parsed?.dailyLogs && typeof parsed.dailyLogs === 'object' ? parsed.dailyLogs : {},
       appVersion: APP_VERSION,
     };
@@ -188,6 +197,11 @@ export function computeNextProgress(prev, rating, now = Date.now()) {
       intervalDays = Math.max(1, Math.round(intervalDays * 0.65 * 10) / 10);
       reps += 1;
     }
+  } else if (rating === 'wellFamiliar') {
+    reps = Math.max(reps, 5);
+    ease = Math.min(2.8, Math.max(ease, 2.6));
+    intervalDays = Math.max(intervalDays || 0, 30);
+    status = 'mastered';
   } else if (rating === 'know') {
     ease = Math.min(2.8, ease + 0.05);
     if (reps === 0) {
@@ -208,6 +222,7 @@ export function computeNextProgress(prev, rating, now = Date.now()) {
     lapses,
     dueAt: now + intervalDays * DAY_MS,
     status,
+    wellFamiliar: rating === 'wellFamiliar' ? true : false,
     lastRating: rating,
     updatedAt: now,
   };
@@ -325,7 +340,19 @@ export function applyReview(state, cardMetaOrId, rating, now = Date.now(), scope
   const log = { ...prevLogSnapshot };
   let next = prev;
 
-  if (!inIntraday) {
+  if (rating === 'wellFamiliar') {
+    const wasNew = prev.status === 'new';
+    next = computeNextProgress(prev, 'wellFamiliar', now);
+    state.progress[cardId] = next;
+    if (inIntraday) {
+      state.intraday.splice(existingIdx, 1);
+      log.graduated = (log.graduated || 0) + 1;
+    } else {
+      log.reviewed += 1;
+      if (wasNew) log.newLearned += 1;
+      log.know += 1;
+    }
+  } else if (!inIntraday) {
     const wasNew = prev.status === 'new';
     next = computeNextProgress(prev, rating, now);
     state.progress[cardId] = next;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.26.0 · Word Recall</title>
+  <title>VocabTest [HACK] v0.27.0 · Word Recall</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -15,7 +15,7 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.26.0</span>
+          <span id="app-version-badge" class="proto-tag">v0.27.0</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -125,6 +125,15 @@
               <label class="pop-row"><input type="checkbox" id="toggle-card-tags" /> <span id="lbl-card-tags">显示顶栏词类/考纲标签</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-autoplay" checked /> <span id="lbl-autoplay">切词自动读单词</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-autoplay-example" checked /> <span id="lbl-autoplay-example">下一层自动读例句</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-fast-know" /> <span id="lbl-fast-know">极速过词 (按 1 认识直接跳转)</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-memory-history" checked /> <span id="lbl-memory-history">显示答案前展示记忆历史</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-sound-effects" checked /> <span id="lbl-sound-effects">1/2/3 轻触响应音效</span></label>
+
+              <div class="pop-sub-label" id="lbl-pos-lang" style="margin-top:2px">词性显示格式</div>
+              <div class="lang-switch-row" id="pos-lang-pills">
+                <button type="button" class="zh-lvl-btn active" data-pos-lang="en">英文 (n./v.)</button>
+                <button type="button" class="zh-lvl-btn" data-pos-lang="zh">中文 (名/动)</button>
+              </div>
 
               <div class="pop-field">
                 <span id="lbl-voice-source">英音女声音源</span>
@@ -164,6 +173,7 @@
                 <span id="card-respell" class="respell-text"></span>
                 <span id="card-subprompt" class="card-subprompt hidden"></span>
                 <span id="card-freq-badge" class="freq-pill hidden"></span>
+                <span id="card-mem-history" class="mem-history-pill hidden"></span>
                 <span id="card-consolidate-pill" class="consolidate-pill hidden"></span>
               </div>
               <div id="phonetic-bar" class="phonetic-bar">
@@ -175,6 +185,9 @@
                 </button>
               </div>
             </div>
+
+            <!-- Quick Peek Bar (Stage 1 non-committal meaning glance) -->
+            <div id="peek-meaning-bar" class="peek-meaning-bar hidden"></div>
 
             <!-- Stage 1: Untranslated English Context -->
             <div id="stage1-example-box" class="stage1-example hidden"></div>
@@ -193,11 +206,23 @@
             <button id="btn-study-again" class="primary-btn">提前复习当前分类</button>
           </div>
 
-          <!-- Decoupled Flow: Space = Toggle Hint | 1 / 2 / 3 = Grade & Pass -->
+          <!-- Maimemo 1-2-3 Flow: Stage 1 Recall (1/2/3 -> Reveal) | Stage 2 Verify (Confirm / Switch -> Next) -->
           <footer class="action-dock" id="action-dock">
-            <button id="btn-toggle-hint" type="button" class="hint-toggle-bar">
-              <span id="btn-toggle-hint-text">💡 看提示 · 展开释义与词源</span> <kbd>Space</kbd>
-            </button>
+            <div class="dock-tools-row">
+              <button id="btn-toggle-hint" type="button" class="hint-toggle-bar">
+                <span id="btn-toggle-hint-text">👁 瞄一眼 · 暂看释义</span> <kbd>Space</kbd>
+              </button>
+              <button id="btn-well-familiar" type="button" class="well-familiar-btn" title="标记为熟知词，不再安排复习 (W)">
+                <span id="btn-well-familiar-text">✓ 熟知</span> <kbd>W</kbd>
+              </button>
+            </div>
+            <div id="verify-confirm-bar" class="verify-confirm-bar hidden">
+              <span id="verify-pending-badge" class="verify-pending-badge">已选：认识</span>
+              <span id="verify-pending-hint" class="verify-pending-hint">核对释义后确认，或点下方改判</span>
+              <button id="btn-verify-next" type="button" class="verify-next-btn">
+                <span id="btn-verify-next-text">下一个</span> <kbd>Space</kbd>
+              </button>
+            </div>
             <div id="stage2-actions" class="stage2-grade-grid">
               <button class="grade-btn grade-know" data-action="know" type="button">
                 <span class="g-label" id="know-btn-label">认识 <kbd>1</kbd></span>
@@ -217,7 +242,7 @@
       </main>
 
       <!-- VIEW 2: DECK BROWSER -->
-      <main id="view-deck" class="view">
+      <main id="view-deck" class="view" hidden>
         <section class="deck-toolbar">
           <input id="deck-search" type="search" placeholder="搜索单词、音标、释义或例句..." />
           <select id="deck-filter-run" aria-label="Filter by Category">
@@ -237,7 +262,7 @@
       </main>
 
       <!-- VIEW 3: STATS & PERSONAL KNOWLEDGE MASTERY [HACK] -->
-      <main id="view-stats" class="view">
+      <main id="view-stats" class="view" hidden>
         <section class="stats-cards" id="stats-summary"></section>
         <section class="stats-split-grid">
           <section class="curve-panel">
@@ -278,7 +303,7 @@
       </main>
 
       <!-- VIEW 4: IMPORT / BACKUP -->
-      <main id="view-import" class="view">
+      <main id="view-import" class="view" hidden>
         <section class="import-grid">
           <div class="panel-card">
             <h3>快速范畴词表导入 &amp; 多源自动补全</h3>
@@ -327,7 +352,7 @@
       </main>
 
       <!-- VIEW 5: DEV AUDIT & ARCHITECTURE REF (STRICTLY SOFTWARE ENGINEERING / VERSION MGMT) -->
-      <main id="view-ref" class="view">
+      <main id="view-ref" class="view" hidden>
         <section class="ref-grid">
           <div class="panel-card ref-audit-col">
             <div class="panel-head">

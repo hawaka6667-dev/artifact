@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.27.0 (2026-12-10)
+- **MaiMemo-Aligned 1-2-3 Memory Interaction (`Recall → Verify → Advance`)**:
+  - **Two-Step Verify Flow**: Pressing `1` (`Know`), `2` (`Fuzzy`), or `3` (`Forgot`) in Stage 1 expands Stage 2 in-place instead of skipping blind, highlighting the pending selection and advancing on `Space` / `Enter` / pressing the same grade again (or switching grades mid-verify); added Settings toggle **`极速过词` (`fastKnow`)** for 1-tap `1` pass.
+  - **`👁 瞄一眼` (`Space`) & `✓ 熟知` (`W` / `4`)**: Non-committal Stage 1 quick-peek bar without grading, one-click `Well-Familiar` mastery graduation with full `← 上一词` undo rollback, toggleable pre-answer **Memory History** pill, and subtle Web Audio `1/2/3/熟知` tactile response chimes.
+- **MaiMemo-Style Definition Adjustment (`✎ 调整释义`)**:
+  - Added inline sense editor in Stage 2 allowing learners to toggle/adopt official senses (enforcing ≥1 active sense), add/delete custom definitions, restore official defaults, and switch POS labels between `n./v.` and `名/动` (`localStorage`-persisted & JSON-backup compatible).
+- **Live Audit Bugfixes**: Fixed `#settings-pop` viewport clipping via dynamic bounded positioning, added sticky-dock scroll clearance, enforced a 9s timeout guard on `⚡ 动态扩充`, preserved expanded overflow cues across re-renders, and enforced single active `<main>` landmark visibility.
+
 ## v0.26.0 (2026-12-10)
 - **New Domain Vocabulary Book: LaTeX Mathematical & Scientific Symbols (`LaTeX 符号`, 110 cards)**:
   - Curated 110 full-reference LaTeX & mathematical symbols across 3 categories:

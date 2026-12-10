@@ -341,6 +341,45 @@ export function getAudioSequence() {
   return playSeq;
 }
 
+let chimeCtx = null;
+
+/**
+ * Play a subtle tactile micro-chime for Maimemo-style 1/2/3/wellFamiliar responses.
+ */
+export function playGradeChime(rating = 'know') {
+  if (typeof window === 'undefined') return;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  try {
+    if (!chimeCtx) chimeCtx = new AudioCtx();
+    if (chimeCtx.state === 'suspended') chimeCtx.resume().catch(() => {});
+    const now = chimeCtx.currentTime;
+    const tones =
+      rating === 'wellFamiliar'
+        ? [587.33, 880]
+        : rating === 'know'
+        ? [523.25, 659.25]
+        : rating === 'fuzzy'
+        ? [415.3]
+        : [311.13, 246.94];
+    tones.forEach((freq, idx) => {
+      const osc = chimeCtx.createOscillator();
+      const gain = chimeCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.048);
+      gain.gain.setValueAtTime(0.001, now + idx * 0.048);
+      gain.gain.exponentialRampToValueAtTime(0.05, now + idx * 0.048 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.048 + 0.09);
+      osc.connect(gain);
+      gain.connect(chimeCtx.destination);
+      osc.start(now + idx * 0.048);
+      osc.stop(now + idx * 0.048 + 0.095);
+    });
+  } catch {
+    // Ignore audio context restrictions
+  }
+}
+
 if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => {
     pickFemaleVoice('uk', { strictNeural: true, excludeGoogle: true });

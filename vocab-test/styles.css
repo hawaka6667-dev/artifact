@@ -785,12 +785,48 @@ math.vt-math {
   font-weight: 600;
 }
 
-.stage1-src-inline {
-  margin-left: 8px;
-  font-size: 10.5px;
-  color: var(--sky);
-  opacity: 0.78;
+.stage1-src-inline,
+.example-src-inline,
+.ex-src-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 7px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.45;
+  vertical-align: baseline;
   white-space: nowrap;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+.ex-src-pill.src-web {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.26);
+}
+.ex-src-pill.src-paper {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.12);
+  border-color: rgba(167, 139, 250, 0.3);
+}
+.ex-src-pill.src-dict {
+  color: #5eead4;
+  background: rgba(20, 184, 166, 0.1);
+  border-color: rgba(45, 212, 191, 0.26);
+}
+.ex-src-pill.src-curated {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(251, 191, 36, 0.28);
+}
+.ex-src-pill.src-note {
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.08);
+  border-style: dashed;
+  border-color: rgba(148, 163, 184, 0.28);
+  font-style: italic;
 }
 
 /* Stage 2: 100% Full-Width Single-Column Reading Flow (Unified ZH-EN + All Examples + Compact Meta) */

@@ -290,6 +290,39 @@ function cleanDisplaySource(src) {
   return s;
 }
 
+function classifyExampleSource(src) {
+  const s = cleanDisplaySource(src);
+  if (!s) return null;
+  if (/^(Math Usage|LaTeX Spec|LaTeX Guide|Stem Context|Domain Context|Symbolic Ref|Neuro Glossary|Systems Note)$/i.test(s)) {
+    return { kind: 'note', cls: 'src-note', icon: '📝', label: s };
+  }
+  if (/^(Youdao|Bing|iCIBA|Collins|Cambridge|Dict\.cn|FreeDict)$/i.test(s)) {
+    return { kind: 'dict', cls: 'src-dict', icon: '📘', label: s };
+  }
+  if (/^(PubMed|PubChem|OpenAlex|arXiv|NASA|Apollo|IAU|Science$|Science\s|Nature|JGR|GRL|SLEEP|Bayer|Icarus|ApJ|MNRAS|A&A)/i.test(s)) {
+    return { kind: 'paper', cls: 'src-paper', icon: /^(NASA|Apollo|IAU)/i.test(s) ? '🛰' : '📄', label: s };
+  }
+  if (/^(Culture|Games|Film|Sports|Science ·|Landmark|Tech ·|Math History|Selenography|Geo Atlas)/i.test(s)) {
+    return { kind: 'curated', cls: 'src-curated', icon: '✦', label: s };
+  }
+  return { kind: 'web', cls: 'src-web', icon: '🌐', label: s };
+}
+
+function renderExampleSourceBadge(src, lang = uiLang()) {
+  if (!state.showExSource) return '';
+  const info = classifyExampleSource(src);
+  if (!info) return '';
+  const prefix = info.kind === 'note' ? (lang === 'en' ? 'Note · ' : '内置 · ') : '';
+  const titleMap = {
+    note: lang === 'en' ? 'Built-in usage note / template (not an external website)' : '内置用法说明 / 语境模板（非外部网站）',
+    dict: lang === 'en' ? 'Authoritative dictionary corpus' : '权威词典例句来源',
+    paper: lang === 'en' ? 'Academic paper / research / space agency database' : '学术期刊 / 科研机构数据库',
+    curated: lang === 'en' ? 'Curated cultural / historical memory cue' : '精选文化 / 史实记忆线索',
+    web: lang === 'en' ? 'External encyclopedia / Q&A website' : '外部百科 / 问答网站',
+  };
+  return ` <span class="ex-src-pill ${info.cls}" title="${escapeHtml(titleMap[info.kind])}">${info.icon} ${escapeHtml(prefix + info.label)}</span>`;
+}
+
 const CORE_HIGH_FREQ_ASTRO = new Set([
   'Sun', 'Earth', 'Moon', 'Andromeda', 'Orion', 'Ursa Major', 'Scorpius', 'Leo', 'Taurus', 'Cassiopeia',
   'Cygnus', 'Lyra', 'Aquila', 'Sirius', 'Polaris', 'Vega', 'Betelgeuse', 'nebula', 'galaxy', 'supernova',
@@ -1137,8 +1170,7 @@ function renderStage2Full(card) {
     const item = document.createElement('div');
     item.className = 'example-card';
     item.dataset.exIdx = String(idx);
-    const srcLabel = state.showExSource ? cleanDisplaySource(ex.source) : '';
-    const inlineSrc = srcLabel ? ` <span class="example-src-inline">${escapeHtml(srcLabel)}</span>` : '';
+    const inlineSrc = renderExampleSourceBadge(ex.source, lang);
     const enHtml = renderRubySentenceHtml(ex.en || '', {
       rubyMode: rubyActive ? (state.rubyMode || 'en') : 'off',
       density: state.readingDensity || 'normal',
@@ -1486,12 +1518,12 @@ function renderCurrentCard() {
       });
       const speakable = hideSpoilerStage1 ? rawSentence.replace(wordRegex, 'blank') : rawSentence;
 
-      const srcLabel = state.showExSource ? cleanDisplaySource(ex.source) : '';
+      const inlineSrc = renderExampleSourceBadge(ex.source, lang);
       const row = document.createElement('div');
       row.className = 'stage1-ex-row';
       row.dataset.exIdx = String(idx);
       row.innerHTML = `
-        <div class="stage1-ex-body${rubyActive ? ' vt-scaffolded' : ''}">${displayHtml}${srcLabel ? `<span class="stage1-src-inline">${escapeHtml(srcLabel)}</span>` : ''}</div>
+        <div class="stage1-ex-body${rubyActive ? ' vt-scaffolded' : ''}">${displayHtml}${inlineSrc}</div>
         <button type="button" class="sent-speak-btn" title="${lang === 'en' ? 'Play UK audio' : '英音朗读例句'}">🔊</button>
       `;
       linkifyArtifactTerms(row.querySelector('.stage1-ex-body'), {

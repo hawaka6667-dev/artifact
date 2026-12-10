@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.28.2 (2026-12-10)
+- **Clear Source Category Badges (Websites vs. Academic vs. Dicts vs. Curated vs. Built-in Notes)**:
+  - Replaced uniform blue inline source text (`cleanDisplaySource`) with color- and icon-coded category pills (`.ex-src-pill`):
+    - **External Websites / Q&A (`src-web`)**: `🌐 Wikipedia`, `🌐 Math SE` (sky blue)
+    - **Academic Papers / Agencies (`src-paper`)**: `📄 OpenAlex Math`, `📄 PubMed`, `🛰 NASA` (violet)
+    - **Dictionaries (`src-dict`)**: `📘 Collins`, `📘 Youdao`, `📘 Bing` (teal)
+    - **Curated Lore / History (`src-curated`)**: `✦ Math History`, `✦ Games · Culture` (amber)
+    - **Built-in App Usage Notes (`src-note`)**: dashed muted-slate `📝 内置 · Math Usage` / `📝 内置 · LaTeX Spec` / `📝 内置 · Stem Context` (`Note · ...` in EN) with explicit tooltips so built-in templates are never confused with external websites.
+
 ## v0.28.1 (2026-12-10)
 - **Symbol Etymology & Origin Lore (`🏛 符号考据`) Across All 103 LaTeX Cards + `\log`**:
   - Added historically verified English & Chinese origin lore (`History` / `符号考据`) directly in `#card-etym-wrap` for every symbol in `LaTeX 符号` (Napier 1614 / Kepler 1624 for `log`, Leibniz 1675 for `∫`, Euler 1755 for `∑`/`π`, Wallis 1655 for `∞`, Robertson Smith & Maxwell ~1870 for `∇`, Peano 1889/1897 for `∈`/`∃`/`∪`/`∩`, Gentzen 1935 for `∀`, André Weil 1939 for `∅`, Dirac 1930 for `ℏ`, Iverson 1962 for `⌊x⌋`/`⌈x⌉`, Rudolff 1525 for `√`, plus Semitic/Phoenician lineage across all Greek letters).

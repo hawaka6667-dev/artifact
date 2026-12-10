@@ -14,7 +14,8 @@ export const LATEX_DECK = [
     "en": "First Greek letter denoting angles, Type I error rate, or fine-structure constants.",
     "catalogType": "Lowercase Greek · 1st",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 1
   },
   {
     "id": "latex:beta",
@@ -30,7 +31,8 @@ export const LATEX_DECK = [
     "en": "Second Greek letter used for regression weights, inverse temperature, and beta distributions.",
     "catalogType": "Lowercase Greek · 2nd",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 2
   },
   {
     "id": "latex:gamma",
@@ -42,11 +44,12 @@ export const LATEX_DECK = [
     "cloakRegex": "\\bgamma\\b",
     "ipa": "/ˈɡæmə/",
     "respell": "",
-    "zh": "伽马（折扣因子 / 洛伦兹因子）",
-    "en": "Third Greek letter denoting RL discount factors, Euler-Mascheroni constant, or photon energy.",
+    "zh": "伽马（折扣因子 / 洛伦兹因子）；大写伽马（伽马函数 / 克里斯托费尔符号）",
+    "en": "Third Greek letter denoting RL discount factors, Euler-Mascheroni constant, or photon energy. Uppercase Gamma representing the factorial generalization Gamma(n) or Christoffel symbols.",
     "catalogType": "Lowercase Greek · 3rd",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 3
   },
   {
     "id": "latex:delta",
@@ -58,11 +61,12 @@ export const LATEX_DECK = [
     "cloakRegex": "\\bdelta\\b",
     "ipa": "/ˈdeltə/",
     "respell": "",
-    "zh": "德尔塔（微小变化 / 狄拉克函数）",
-    "en": "Fourth Greek letter indicating small perturbations, Kronecker delta, or Dirac impulse.",
+    "zh": "德尔塔（微小变化 / 狄拉克函数）；大写德尔塔（差值 / 拉普拉斯算子）",
+    "en": "Fourth Greek letter indicating small perturbations, Kronecker delta, or Dirac impulse. Uppercase Delta denoting finite differences, discriminants, or the Laplacian operator.",
     "catalogType": "Lowercase Greek · 4th",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 4
   },
   {
     "id": "latex:epsilon",
@@ -78,7 +82,8 @@ export const LATEX_DECK = [
     "en": "Arbitrarily small positive quantity in analysis limits, or residual noise in statistics.",
     "catalogType": "Lowercase Greek · 5th",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 5
   },
   {
     "id": "latex:varepsilon",
@@ -94,7 +99,8 @@ export const LATEX_DECK = [
     "en": "Lunate script variant of lowercase epsilon preferred in real analysis for tiny tolerances.",
     "catalogType": "Greek Variant · Analysis",
     "host": "希腊字母与常数",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 6
   },
   {
     "id": "latex:zeta",
@@ -110,7 +116,8 @@ export const LATEX_DECK = [
     "en": "Sixth Greek letter denoting the Riemann zeta function in number theory or damping ratio.",
     "catalogType": "Lowercase Greek · 6th",
     "host": "希腊字母与常数",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 7
   },
   {
     "id": "latex:eta",
@@ -126,7 +133,8 @@ export const LATEX_DECK = [
     "en": "Seventh Greek letter widely denoting gradient-descent step size, efficiency, or viscosity.",
     "catalogType": "Lowercase Greek · 7th",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 8
   },
   {
     "id": "latex:theta",
@@ -138,11 +146,12 @@ export const LATEX_DECK = [
     "cloakRegex": "\\btheta\\b",
     "ipa": "/ˈθiːtə/",
     "respell": "",
-    "zh": "西塔（平面角 / 模型参数向量）",
-    "en": "Eighth Greek letter commonly representing plane angles and learnable parameter vectors.",
+    "zh": "西塔（平面角 / 模型参数向量）；大写西塔（渐近紧界 Big-Theta）",
+    "en": "Eighth Greek letter commonly representing plane angles and learnable parameter vectors. Uppercase Theta denoting tight asymptotic growth bounds in algorithm analysis.",
     "catalogType": "Lowercase Greek · 8th",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 9
   },
   {
     "id": "latex:vartheta",
@@ -158,7 +167,8 @@ export const LATEX_DECK = [
     "en": "Script variant of lowercase theta used to distinguish angles from potential temperature.",
     "catalogType": "Greek Variant · Physics",
     "host": "希腊字母与常数",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 10
   },
   {
     "id": "latex:iota",
@@ -174,7 +184,8 @@ export const LATEX_DECK = [
     "en": "Ninth Greek letter signifying inclusion maps in topology or an infinitesimal amount.",
     "catalogType": "Lowercase Greek · 9th",
     "host": "希腊字母与常数",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 11
   },
   {
     "id": "latex:kappa",
@@ -190,7 +201,8 @@ export const LATEX_DECK = [
     "en": "Tenth Greek letter denoting geometric curvature, matrix condition number, or kappa statistic.",
     "catalogType": "Lowercase Greek · 10th",
     "host": "希腊字母与常数",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 12
   },
   {
     "id": "latex:lambda",
@@ -202,11 +214,12 @@ export const LATEX_DECK = [
     "cloakRegex": "\\blambda\\b",
     "ipa": "/ˈlæmdə/",
     "respell": "",
-    "zh": "拉姆达（特征值 / 波长 / 匿名函数）",
-    "en": "Eleventh Greek letter representing eigenvalues, regularization weight, wavelength, or lambda calculus.",
+    "zh": "拉姆达（特征值 / 波长 / 匿名函数）；大写拉姆达（对角特征值矩阵 / 宇宙常数）",
+    "en": "Eleventh Greek letter representing eigenvalues, regularization weight, wavelength, or lambda calculus. Uppercase Lambda denoting diagonal eigenvalue matrices or the cosmological constant.",
     "catalogType": "Lowercase Greek · 11th",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 13
   },
   {
     "id": "latex:mu",
@@ -222,7 +235,8 @@ export const LATEX_DECK = [
     "en": "Twelfth Greek letter denoting population mean, micro- prefix, or magnetic permeability.",
     "catalogType": "Lowercase Greek · 12th",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 14
   },
   {
     "id": "latex:nu",
@@ -238,7 +252,8 @@ export const LATEX_DECK = [
     "en": "Thirteenth Greek letter denoting wave frequency, degrees of freedom, or kinematic viscosity.",
     "catalogType": "Lowercase Greek · 13th",
     "host": "希腊字母与常数",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 15
   },
   {
     "id": "latex:xi",
@@ -254,7 +269,8 @@ export const LATEX_DECK = [
     "en": "Fourteenth Greek letter often denoting random outcomes, correlation length, or dummy coordinates.",
     "catalogType": "Lowercase Greek · 14th",
     "host": "希腊字母与常数",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 16
   },
   {
     "id": "latex:pi",
@@ -266,11 +282,12 @@ export const LATEX_DECK = [
     "cloakRegex": "\\bpi\\b",
     "ipa": "/paɪ/",
     "respell": "",
-    "zh": "派（圆周率 / 策略函数）",
-    "en": "Ratio of circle circumference to diameter (~3.14159), or Markov policy distribution.",
+    "zh": "派（圆周率 / 策略函数）；大写派（连乘记号 / 投影算子）",
+    "en": "Ratio of circle circumference to diameter (~3.14159), or Markov policy distribution. Uppercase Pi signifying iterated multiplication or projection mappings.",
     "catalogType": "Lowercase Greek · 16th",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 17
   },
   {
     "id": "latex:rho",
@@ -286,7 +303,8 @@ export const LATEX_DECK = [
     "en": "Seventeenth Greek letter denoting mass/charge density, Spearman correlation, or quantum density.",
     "catalogType": "Lowercase Greek · 17th",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 18
   },
   {
     "id": "latex:sigma",
@@ -298,11 +316,12 @@ export const LATEX_DECK = [
     "cloakRegex": "\\bsigma\\b|standard deviation",
     "ipa": "/ˈsɪɡmə/",
     "respell": "",
-    "zh": "西格玛（标准差 / S型函数）",
-    "en": "Eighteenth Greek letter representing standard deviation, logistic sigmoid, or Pauli matrices.",
+    "zh": "西格玛（标准差 / S型函数）；大写西格玛（求和符号 / 协方差矩阵）",
+    "en": "Eighteenth Greek letter representing standard deviation, logistic sigmoid, or Pauli matrices. Uppercase Sigma representing discrete summation, covariance matrices, or alphabets.",
     "catalogType": "Lowercase Greek · 18th",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 19
   },
   {
     "id": "latex:tau",
@@ -318,7 +337,8 @@ export const LATEX_DECK = [
     "en": "Nineteenth Greek letter denoting characteristic time constant, torque, or proper time.",
     "catalogType": "Lowercase Greek · 19th",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 20
   },
   {
     "id": "latex:upsilon",
@@ -334,7 +354,8 @@ export const LATEX_DECK = [
     "en": "Twentieth Greek letter appearing in particle physics for Upsilon mesons.",
     "catalogType": "Lowercase Greek · 20th",
     "host": "希腊字母与常数",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 21
   },
   {
     "id": "latex:phi",
@@ -346,11 +367,12 @@ export const LATEX_DECK = [
     "cloakRegex": "\\bphi\\b",
     "ipa": "/faɪ/",
     "respell": "",
-    "zh": "直体斐（电势 / 黄金分割）",
-    "en": "Twenty-first Greek letter representing scalar potential, golden ratio, or phase angle.",
+    "zh": "直体斐（电势 / 黄金分割）；大写斐（正态累积分布 / 磁通量）",
+    "en": "Twenty-first Greek letter representing scalar potential, golden ratio, or phase angle. Uppercase Phi denoting standard normal CDF, magnetic flux, or integrated information.",
     "catalogType": "Lowercase Greek · 21st",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 22
   },
   {
     "id": "latex:varphi",
@@ -366,7 +388,8 @@ export const LATEX_DECK = [
     "en": "Looped script variant of phi standard for Euler's totient, angles, and test functions.",
     "catalogType": "Greek Variant · Core Math",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 23
   },
   {
     "id": "latex:chi",
@@ -382,7 +405,8 @@ export const LATEX_DECK = [
     "en": "Twenty-second Greek letter denoting chi-squared statistic or Euler characteristic.",
     "catalogType": "Lowercase Greek · 22nd",
     "host": "希腊字母与常数",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 24
   },
   {
     "id": "latex:psi",
@@ -398,7 +422,8 @@ export const LATEX_DECK = [
     "en": "Twenty-third Greek letter denoting quantum wavefunctions or digamma functions.",
     "catalogType": "Lowercase Greek · 23rd",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 25
   },
   {
     "id": "latex:omega",
@@ -410,139 +435,12 @@ export const LATEX_DECK = [
     "cloakRegex": "\\bomega\\b",
     "ipa": "/əʊˈmeɡə/",
     "respell": "",
-    "zh": "欧米伽（角频率 / 样本点）",
-    "en": "Final lowercase Greek letter representing angular frequency or sample space outcomes.",
+    "zh": "欧米伽（角频率 / 样本点）；大写欧米伽（样本空间 / 算法下界 / 欧姆）",
+    "en": "Final lowercase Greek letter representing angular frequency or sample space outcomes. Uppercase Omega denoting probability sample spaces, Big-Omega lower bounds, or ohms.",
     "catalogType": "Lowercase Greek · 24th",
     "host": "希腊字母与常数",
-    "freqTier": "high"
-  },
-  {
-    "id": "latex:capital-gamma",
-    "run": 1,
-    "kind": "latex",
-    "word": "capital Gamma",
-    "symbol": "Γ",
-    "latexCmd": "\\Gamma",
-    "cloakRegex": "\\bGamma\\b",
-    "ipa": "/ˈkæpɪtəl ˈɡæmə/",
-    "respell": "",
-    "zh": "大写伽马（伽马函数 / 克里斯托费尔符号）",
-    "en": "Uppercase Gamma representing the factorial generalization Gamma(n) or Christoffel symbols.",
-    "catalogType": "Uppercase Greek",
-    "host": "希腊字母与常数",
-    "freqTier": "domain"
-  },
-  {
-    "id": "latex:capital-delta",
-    "run": 1,
-    "kind": "latex",
-    "word": "capital Delta",
-    "symbol": "Δ",
-    "latexCmd": "\\Delta",
-    "cloakRegex": "\\bDelta\\b",
-    "ipa": "/ˈkæpɪtəl ˈdeltə/",
-    "respell": "",
-    "zh": "大写德尔塔（差值 / 拉普拉斯算子）",
-    "en": "Uppercase Delta denoting finite differences, discriminants, or the Laplacian operator.",
-    "catalogType": "Uppercase Greek",
-    "host": "希腊字母与常数",
-    "freqTier": "high"
-  },
-  {
-    "id": "latex:capital-theta",
-    "run": 1,
-    "kind": "latex",
-    "word": "capital Theta",
-    "symbol": "Θ",
-    "latexCmd": "\\Theta",
-    "cloakRegex": "\\bTheta\\b",
-    "ipa": "/ˈkæpɪtəl ˈθiːtə/",
-    "respell": "",
-    "zh": "大写西塔（渐近紧界 Big-Theta）",
-    "en": "Uppercase Theta denoting tight asymptotic growth bounds in algorithm analysis.",
-    "catalogType": "Uppercase Greek",
-    "host": "希腊字母与常数",
-    "freqTier": "high"
-  },
-  {
-    "id": "latex:capital-lambda",
-    "run": 1,
-    "kind": "latex",
-    "word": "capital Lambda",
-    "symbol": "Λ",
-    "latexCmd": "\\Lambda",
-    "cloakRegex": "\\bLambda\\b",
-    "ipa": "/ˈkæpɪtəl ˈlæmdə/",
-    "respell": "",
-    "zh": "大写拉姆达（对角特征值矩阵 / 宇宙常数）",
-    "en": "Uppercase Lambda denoting diagonal eigenvalue matrices or the cosmological constant.",
-    "catalogType": "Uppercase Greek",
-    "host": "希腊字母与常数",
-    "freqTier": "domain"
-  },
-  {
-    "id": "latex:capital-pi",
-    "run": 1,
-    "kind": "latex",
-    "word": "capital Pi",
-    "symbol": "Π",
-    "latexCmd": "\\Pi",
-    "cloakRegex": "\\bPi\\b|product notation",
-    "ipa": "/ˈkæpɪtəl paɪ/",
-    "respell": "",
-    "zh": "大写派（连乘记号 / 投影算子）",
-    "en": "Uppercase Pi signifying iterated multiplication or projection mappings.",
-    "catalogType": "Uppercase Greek",
-    "host": "希腊字母与常数",
-    "freqTier": "domain"
-  },
-  {
-    "id": "latex:capital-sigma",
-    "run": 1,
-    "kind": "latex",
-    "word": "capital Sigma",
-    "symbol": "Σ",
-    "latexCmd": "\\Sigma",
-    "cloakRegex": "\\bSigma\\b|covariance matrix",
-    "ipa": "/ˈkæpɪtəl ˈsɪɡmə/",
-    "respell": "",
-    "zh": "大写西格玛（求和符号 / 协方差矩阵）",
-    "en": "Uppercase Sigma representing discrete summation, covariance matrices, or alphabets.",
-    "catalogType": "Uppercase Greek",
-    "host": "希腊字母与常数",
-    "freqTier": "high"
-  },
-  {
-    "id": "latex:capital-phi",
-    "run": 1,
-    "kind": "latex",
-    "word": "capital Phi",
-    "symbol": "Φ",
-    "latexCmd": "\\Phi",
-    "cloakRegex": "\\bPhi\\b",
-    "ipa": "/ˈkæpɪtəl faɪ/",
-    "respell": "",
-    "zh": "大写斐（正态累积分布 / 磁通量）",
-    "en": "Uppercase Phi denoting standard normal CDF, magnetic flux, or integrated information.",
-    "catalogType": "Uppercase Greek",
-    "host": "希腊字母与常数",
-    "freqTier": "domain"
-  },
-  {
-    "id": "latex:capital-omega",
-    "run": 1,
-    "kind": "latex",
-    "word": "capital Omega",
-    "symbol": "Ω",
-    "latexCmd": "\\Omega",
-    "cloakRegex": "\\bOmega\\b",
-    "ipa": "/ˈkæpɪtəl əʊˈmeɡə/",
-    "respell": "",
-    "zh": "大写欧米伽（样本空间 / 算法下界 / 欧姆）",
-    "en": "Uppercase Omega denoting probability sample spaces, Big-Omega lower bounds, or ohms.",
-    "catalogType": "Uppercase Greek",
-    "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 26
   },
   {
     "id": "latex:infinity",
@@ -558,7 +456,8 @@ export const LATEX_DECK = [
     "en": "Unbounded mathematical quantity larger than any real or natural number.",
     "catalogType": "Mathematical Constant",
     "host": "希腊字母与常数",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 27
   },
   {
     "id": "latex:summation",
@@ -574,7 +473,8 @@ export const LATEX_DECK = [
     "en": "Repeated addition over indexed sequences, series, or finite sets.",
     "catalogType": "Big Operator",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 28
   },
   {
     "id": "latex:product-operator",
@@ -590,7 +490,8 @@ export const LATEX_DECK = [
     "en": "Iterated multiplication across indexed terms, sequences, or likelihood factors.",
     "catalogType": "Big Operator",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 29
   },
   {
     "id": "latex:integral",
@@ -606,7 +507,8 @@ export const LATEX_DECK = [
     "en": "Continuous summation computing antiderivatives, signed area, or probability mass.",
     "catalogType": "Calculus Operator",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 30
   },
   {
     "id": "latex:double-integral",
@@ -622,7 +524,8 @@ export const LATEX_DECK = [
     "en": "Iterated two-dimensional integral over planar surfaces or joint densities.",
     "catalogType": "Calculus Operator",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 31
   },
   {
     "id": "latex:contour-integral",
@@ -638,7 +541,8 @@ export const LATEX_DECK = [
     "en": "Path integral evaluated along a closed curve in complex analysis or electromagnetism.",
     "catalogType": "Calculus Operator",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 32
   },
   {
     "id": "latex:partial-derivative",
@@ -654,7 +558,8 @@ export const LATEX_DECK = [
     "en": "Rate of change of a multivariable function with respect to one variable, holding others fixed.",
     "catalogType": "Calculus Operator",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 33
   },
   {
     "id": "latex:nabla",
@@ -670,7 +575,8 @@ export const LATEX_DECK = [
     "en": "Differential vector operator del forming gradients, divergence, and curl.",
     "catalogType": "Vector Calculus Operator · Gradient / Del",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 34
   },
   {
     "id": "latex:plus-minus",
@@ -686,7 +592,8 @@ export const LATEX_DECK = [
     "en": "Dual-sign symbol expressing both positive and negative values or measurement margins.",
     "catalogType": "Binary Arithmetic",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 35
   },
   {
     "id": "latex:minus-plus",
@@ -702,7 +609,8 @@ export const LATEX_DECK = [
     "en": "Paired opposite-sign operator used alongside plus-minus in trigonometric identities.",
     "catalogType": "Binary Arithmetic",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 36
   },
   {
     "id": "latex:cartesian-product",
@@ -718,7 +626,8 @@ export const LATEX_DECK = [
     "en": "Cross product of vectors or Cartesian product pairing elements across two sets.",
     "catalogType": "Binary / Set Operator",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 37
   },
   {
     "id": "latex:dot-product",
@@ -734,7 +643,8 @@ export const LATEX_DECK = [
     "en": "Centered dot denoting scalar multiplication, inner product, or omitted argument placeholder.",
     "catalogType": "Binary Operator",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 38
   },
   {
     "id": "latex:function-composition",
@@ -750,7 +660,8 @@ export const LATEX_DECK = [
     "en": "Ring operator combining two maps into a composite function (f of g) or Hadamard product.",
     "catalogType": "Binary Operator",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 39
   },
   {
     "id": "latex:tensor-product",
@@ -766,7 +677,8 @@ export const LATEX_DECK = [
     "en": "Bilinear Kronecker or tensor product combining vector spaces, tensors, or quantum states.",
     "catalogType": "Linear Algebra Operator",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 40
   },
   {
     "id": "latex:direct-sum",
@@ -782,7 +694,8 @@ export const LATEX_DECK = [
     "en": "Direct sum of vector subspaces or bitwise exclusive disjunction (XOR) in Boolean algebra.",
     "catalogType": "Algebra / Logic Operator · XOR",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 41
   },
   {
     "id": "latex:less-than-or-equal",
@@ -798,7 +711,8 @@ export const LATEX_DECK = [
     "en": "Partial-order inequality indicating left operand does not exceed the right.",
     "catalogType": "Order Relation",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 42
   },
   {
     "id": "latex:greater-than-or-equal",
@@ -814,7 +728,8 @@ export const LATEX_DECK = [
     "en": "Partial-order inequality indicating left operand is at least as large as the right.",
     "catalogType": "Order Relation",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 43
   },
   {
     "id": "latex:not-equal",
@@ -830,7 +745,8 @@ export const LATEX_DECK = [
     "en": "Logical inequality asserting two mathematical expressions have distinct values.",
     "catalogType": "Equivalence Relation",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 44
   },
   {
     "id": "latex:approximately-equal",
@@ -846,7 +762,8 @@ export const LATEX_DECK = [
     "en": "Indicates numerical closeness or asymptotic approximation between two quantities.",
     "catalogType": "Approximation Relation",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 45
   },
   {
     "id": "latex:identical-equivalence",
@@ -862,7 +779,8 @@ export const LATEX_DECK = [
     "en": "Denotes logical identity, modular congruence, or symbol definition.",
     "catalogType": "Equivalence Relation",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 46
   },
   {
     "id": "latex:congruent",
@@ -878,7 +796,8 @@ export const LATEX_DECK = [
     "en": "Geometric congruence of figures or structural isomorphism in abstract algebra.",
     "catalogType": "Geometric / Algebraic Relation",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 47
   },
   {
     "id": "latex:distributed-as",
@@ -894,7 +813,8 @@ export const LATEX_DECK = [
     "en": "Read as 'is distributed as' in probability (X ~ N(0,1)) or asymptotic equivalence.",
     "catalogType": "Probability / Relation",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 48
   },
   {
     "id": "latex:proportional-to",
@@ -910,7 +830,8 @@ export const LATEX_DECK = [
     "en": "Indicates one quantity scales by a constant factor with another.",
     "catalogType": "Scaling Relation",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 49
   },
   {
     "id": "latex:much-less-than",
@@ -926,7 +847,8 @@ export const LATEX_DECK = [
     "en": "Signifies an order-of-magnitude dominance where the left side is negligible relative to the right.",
     "catalogType": "Asymptotic Order",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 50
   },
   {
     "id": "latex:much-greater-than",
@@ -942,7 +864,8 @@ export const LATEX_DECK = [
     "en": "Signifies the left quantity vastly dominates the right in asymptotic regimes.",
     "catalogType": "Asymptotic Order",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 51
   },
   {
     "id": "latex:universal-quantifier",
@@ -958,7 +881,8 @@ export const LATEX_DECK = [
     "en": "Predicate-logic quantifier asserting a statement holds for every element in a domain.",
     "catalogType": "Predicate Logic",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 52
   },
   {
     "id": "latex:existential-quantifier",
@@ -974,7 +898,8 @@ export const LATEX_DECK = [
     "en": "Predicate-logic quantifier asserting at least one element satisfies a predicate.",
     "catalogType": "Predicate Logic",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 53
   },
   {
     "id": "latex:non-existence-quantifier",
@@ -990,7 +915,8 @@ export const LATEX_DECK = [
     "en": "Negated existential quantifier stating no element in the domain satisfies a property.",
     "catalogType": "Predicate Logic",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 54
   },
   {
     "id": "latex:logical-negation",
@@ -1006,7 +932,8 @@ export const LATEX_DECK = [
     "en": "Unary Boolean operator inverting truth value (True becomes False).",
     "catalogType": "Propositional Logic",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 55
   },
   {
     "id": "latex:logical-conjunction",
@@ -1022,7 +949,8 @@ export const LATEX_DECK = [
     "en": "Binary truth-functional operator returning true only when both operands hold.",
     "catalogType": "Propositional Logic",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 56
   },
   {
     "id": "latex:logical-disjunction",
@@ -1038,7 +966,8 @@ export const LATEX_DECK = [
     "en": "Binary logical operator returning true whenever at least one operand is true.",
     "catalogType": "Propositional Logic",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 57
   },
   {
     "id": "latex:logical-implication",
@@ -1054,7 +983,8 @@ export const LATEX_DECK = [
     "en": "Double-shaft implication arrow meaning if P holds then Q follows.",
     "catalogType": "Logical Connective",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 58
   },
   {
     "id": "latex:if-and-only-if",
@@ -1070,7 +1000,8 @@ export const LATEX_DECK = [
     "en": "Logical biconditional linking two statements that are mutually necessary and sufficient.",
     "catalogType": "Biconditional Logic",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 59
   },
   {
     "id": "latex:element-membership",
@@ -1086,7 +1017,8 @@ export const LATEX_DECK = [
     "en": "Set relation denoting an element belongs inside a set or manifold.",
     "catalogType": "Set Theory",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 60
   },
   {
     "id": "latex:non-membership",
@@ -1102,7 +1034,8 @@ export const LATEX_DECK = [
     "en": "Negated set relation asserting an item is excluded from a set.",
     "catalogType": "Set Theory",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 61
   },
   {
     "id": "latex:proper-subset",
@@ -1118,7 +1051,8 @@ export const LATEX_DECK = [
     "en": "Relation indicating every element of set A lies inside B, optionally strictly smaller.",
     "catalogType": "Set Theory",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 62
   },
   {
     "id": "latex:subset-or-equal",
@@ -1134,7 +1068,8 @@ export const LATEX_DECK = [
     "en": "Non-strict inclusion asserting all elements of A are contained in B.",
     "catalogType": "Set Theory",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 63
   },
   {
     "id": "latex:set-union",
@@ -1150,7 +1085,8 @@ export const LATEX_DECK = [
     "en": "Binary set operation combining all elements present in either A or B.",
     "catalogType": "Set Theory",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 64
   },
   {
     "id": "latex:set-intersection",
@@ -1166,7 +1102,8 @@ export const LATEX_DECK = [
     "en": "Binary set operation retaining only elements common to both A and B.",
     "catalogType": "Set Theory",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 65
   },
   {
     "id": "latex:set-difference",
@@ -1182,7 +1119,8 @@ export const LATEX_DECK = [
     "en": "Relative complement excluding elements of set B from set A.",
     "catalogType": "Set Theory",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 66
   },
   {
     "id": "latex:empty-set",
@@ -1198,7 +1136,8 @@ export const LATEX_DECK = [
     "en": "Unique set containing zero elements, identity element under union.",
     "catalogType": "Set Theory",
     "host": "算子、关系、逻辑与集合",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 67
   },
   {
     "id": "latex:maps-into",
@@ -1214,7 +1153,8 @@ export const LATEX_DECK = [
     "en": "Arrow specifying function codomain (f: X -> Y) or variable convergence limit.",
     "catalogType": "Function / Limit Arrow",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 68
   },
   {
     "id": "latex:maps-to-element",
@@ -1230,7 +1170,8 @@ export const LATEX_DECK = [
     "en": "Barred arrow defining the concrete transformation rule applied to an individual input element.",
     "catalogType": "Elementwise Map Arrow",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 69
   },
   {
     "id": "latex:bidirectional-arrow",
@@ -1246,7 +1187,8 @@ export const LATEX_DECK = [
     "en": "Symmetric arrow indicating bidirectional coupling, bijection, or logical equivalence.",
     "catalogType": "Arrow Notation",
     "host": "ML记号、定界符与排版",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 70
   },
   {
     "id": "latex:inner-product-brackets",
@@ -1262,7 +1204,8 @@ export const LATEX_DECK = [
     "en": "Angle brackets denoting Hilbert-space inner products, ensemble averages, or generated subgroups.",
     "catalogType": "Delimiters",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 71
   },
   {
     "id": "latex:floor-function",
@@ -1278,7 +1221,8 @@ export const LATEX_DECK = [
     "en": "Greatest integer less than or equal to real number x.",
     "catalogType": "Delimiters",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 72
   },
   {
     "id": "latex:ceiling-function",
@@ -1294,7 +1238,8 @@ export const LATEX_DECK = [
     "en": "Smallest integer greater than or equal to real number x.",
     "catalogType": "Delimiters",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 73
   },
   {
     "id": "latex:vector-norm",
@@ -1310,7 +1255,8 @@ export const LATEX_DECK = [
     "en": "Double vertical bars measuring vector magnitude or matrix operator norm.",
     "catalogType": "Delimiters · amsmath",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 74
   },
   {
     "id": "latex:orthogonal-perpendicular",
@@ -1326,7 +1272,8 @@ export const LATEX_DECK = [
     "en": "Denotes perpendicular vectors, orthogonal complements, or statistical independence.",
     "catalogType": "Geometric / Prob. Relation",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 75
   },
   {
     "id": "latex:parallel-relation",
@@ -1342,7 +1289,8 @@ export const LATEX_DECK = [
     "en": "Indicates parallel lines, collinear vectors, or KL-divergence separation bars.",
     "catalogType": "Geometric Relation",
     "host": "ML记号、定界符与排版",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 76
   },
   {
     "id": "latex:therefore-symbol",
@@ -1358,7 +1306,8 @@ export const LATEX_DECK = [
     "en": "Three-dot logical shorthand introducing a deduced conclusion.",
     "catalogType": "Proof Shorthand",
     "host": "ML记号、定界符与排版",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 77
   },
   {
     "id": "latex:because-symbol",
@@ -1374,7 +1323,8 @@ export const LATEX_DECK = [
     "en": "Inverted three-dot shorthand introducing a supporting premise in proofs.",
     "catalogType": "Proof Shorthand",
     "host": "ML记号、定界符与排版",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 78
   },
   {
     "id": "latex:conditional-bar",
@@ -1390,7 +1340,8 @@ export const LATEX_DECK = [
     "en": "Spaced vertical bar representing 'given' in conditional probability or divisibility.",
     "catalogType": "Delimiter / Relation",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 79
   },
   {
     "id": "latex:centered-ellipsis",
@@ -1406,7 +1357,8 @@ export const LATEX_DECK = [
     "en": "Midline three dots bridging repeated binary operations like addition or multiplication.",
     "catalogType": "Typographic Ellipsis",
     "host": "ML记号、定界符与排版",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 80
   },
   {
     "id": "latex:vertical-ellipsis",
@@ -1422,7 +1374,8 @@ export const LATEX_DECK = [
     "en": "Vertical three dots indicating omitted rows inside matrices or equation stacks.",
     "catalogType": "Typographic Ellipsis",
     "host": "ML记号、定界符与排版",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 81
   },
   {
     "id": "latex:diagonal-ellipsis",
@@ -1438,7 +1391,8 @@ export const LATEX_DECK = [
     "en": "Slanted three dots spanning diagonal entries across block or identity matrices.",
     "catalogType": "Typographic Ellipsis",
     "host": "ML记号、定界符与排版",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 82
   },
   {
     "id": "latex:real-number-set",
@@ -1454,7 +1408,8 @@ export const LATEX_DECK = [
     "en": "Blackboard bold R denoting the continuous set of all real numbers or d-dimensional Euclidean space.",
     "catalogType": "Blackboard Bold",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 83
   },
   {
     "id": "latex:expected-value",
@@ -1470,7 +1425,8 @@ export const LATEX_DECK = [
     "en": "Expectation operator averaging a random variable across its probability distribution.",
     "catalogType": "Blackboard Bold · ML Expectation",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 84
   },
   {
     "id": "latex:probability-measure",
@@ -1486,7 +1442,8 @@ export const LATEX_DECK = [
     "en": "Normalized measure assigning likelihood in [0, 1] to measurable sigma-algebra events.",
     "catalogType": "Blackboard Bold · Probability",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 85
   },
   {
     "id": "latex:big-o-notation",
@@ -1502,7 +1459,8 @@ export const LATEX_DECK = [
     "en": "Calligraphic O classifying worst-case asymptotic time or memory complexity upper bounds.",
     "catalogType": "Calligraphic Font · Complexity",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 86
   },
   {
     "id": "latex:loss-functional",
@@ -1518,7 +1476,8 @@ export const LATEX_DECK = [
     "en": "Script L representing training loss objectives, Lagrangians, or variational ELBO bounds.",
     "catalogType": "Calligraphic Font · ML / Physics",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 87
   },
   {
     "id": "latex:normal-distribution",
@@ -1534,7 +1493,8 @@ export const LATEX_DECK = [
     "en": "Script N parameterizing Gaussian probability densities with mean mu and variance sigma squared.",
     "catalogType": "Calligraphic Font · Gaussian",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 88
   },
   {
     "id": "latex:reduced-planck-constant",
@@ -1550,7 +1510,8 @@ export const LATEX_DECK = [
     "en": "Planck constant divided by 2*pi governing quantum uncertainty and action.",
     "catalogType": "Physics Constant · h-bar",
     "host": "ML记号、定界符与排版",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 89
   },
   {
     "id": "latex:script-letter-ell",
@@ -1566,7 +1527,8 @@ export const LATEX_DECK = [
     "en": "Cursive lowercase l avoiding visual ambiguity with digit 1 or capital I in indices and losses.",
     "catalogType": "Letterlike Symbol",
     "host": "ML记号、定界符与排版",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 90
   },
   {
     "id": "latex:display-fraction",
@@ -1582,7 +1544,8 @@ export const LATEX_DECK = [
     "en": "Core LaTeX structural macro rendering numerator a stacked cleanly above denominator b.",
     "catalogType": "Structural Command",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 91
   },
   {
     "id": "latex:square-root",
@@ -1598,7 +1561,8 @@ export const LATEX_DECK = [
     "en": "Radical root operator computing principal square root or optional nth root.",
     "catalogType": "Structural Command",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 92
   },
   {
     "id": "latex:binomial-coefficient",
@@ -1614,7 +1578,8 @@ export const LATEX_DECK = [
     "en": "Combinatorial count choosing k items from n without order ('n choose k').",
     "catalogType": "Combinatorics · amsmath",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 93
   },
   {
     "id": "latex:limit-operator",
@@ -1630,7 +1595,8 @@ export const LATEX_DECK = [
     "en": "Upright mathematical limit operator tracking behavior as inputs approach a point or infinity.",
     "catalogType": "Upright Math Operator",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 94
   },
   {
     "id": "latex:supremum",
@@ -1646,7 +1612,8 @@ export const LATEX_DECK = [
     "en": "Least upper bound of a partially ordered set, generalizing maximum even for open intervals.",
     "catalogType": "Upright Math Operator",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 95
   },
   {
     "id": "latex:infimum",
@@ -1662,7 +1629,8 @@ export const LATEX_DECK = [
     "en": "Greatest lower bound of a subset inside an ordered space.",
     "catalogType": "Upright Math Operator",
     "host": "ML记号、定界符与排版",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 96
   },
   {
     "id": "latex:argument-of-minimum",
@@ -1678,7 +1646,8 @@ export const LATEX_DECK = [
     "en": "Optimization operator returning the parameter vector x at which an objective hits its minimum.",
     "catalogType": "Optimization Operator",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 97
   },
   {
     "id": "latex:estimator-hat",
@@ -1694,7 +1663,8 @@ export const LATEX_DECK = [
     "en": "Circumflex accent marking statistical estimators, Fourier transforms, or unit direction vectors.",
     "catalogType": "Math Accent",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 98
   },
   {
     "id": "latex:sample-mean-bar",
@@ -1710,7 +1680,8 @@ export const LATEX_DECK = [
     "en": "Overbar accent denoting arithmetic sample mean, complex conjugate, or logical complement.",
     "catalogType": "Math Accent",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 99
   },
   {
     "id": "latex:tilde-perturbation",
@@ -1726,7 +1697,8 @@ export const LATEX_DECK = [
     "en": "Tilde accent denoting transformed variables, perturbed states, or asymptotic equivalence.",
     "catalogType": "Math Accent",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 100
   },
   {
     "id": "latex:time-derivative-dot",
@@ -1742,7 +1714,8 @@ export const LATEX_DECK = [
     "en": "Overdot notation introduced by Newton signifying differentiation with respect to time.",
     "catalogType": "Math Accent · Physics",
     "host": "ML记号、定界符与排版",
-    "freqTier": "domain"
+    "freqTier": "domain",
+    "order": 101
   },
   {
     "id": "latex:vector-arrow",
@@ -1758,6 +1731,7 @@ export const LATEX_DECK = [
     "en": "Overhead arrow marking spatial vectors cleanly in classical mechanics and geometry.",
     "catalogType": "Math Accent",
     "host": "ML记号、定界符与排版",
-    "freqTier": "high"
+    "freqTier": "high",
+    "order": 102
   }
 ];

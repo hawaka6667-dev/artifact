@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.27.10 (2026-12-10)
+- **Merged Redundant Capital Greek Cards into Unified Upper/Lowercase Cards (`110 → 102`)**:
+  - Removed the 8 duplicate standalone `capital Gamma` .. `capital Omega` cards from `latex_deck` and merged their uppercase mathematical uses (`Γ(n)`, `Δ` Laplacian, `Θ` Big-Theta, `Λ` eigenvalues, `Π` product, `Σ` summation, `Φ` normal CDF, `Ω` sample space / ohms) into the primary dual-case Greek letter cards (`Γ / γ`, `Δ / δ`, etc.).
+
 ## v0.27.9 (2026-12-10)
 - **Dual-Case Greek Letter Pairing (`Α / α` .. `Ω / ω`) & `xi` Audio Bug Fix**:
   - Updated Greek cards in `LaTeX 符号` to always show **both Uppercase + Lowercase symbols** (e.g., `Ξ / ξ`, `Γ / γ`, `Α / α`) alongside both typing commands (`\Xi / \xi`, `\Gamma / \gamma`, `A / \alpha`) directly on Stage 1.

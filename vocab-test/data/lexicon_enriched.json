@@ -30733,12 +30733,20 @@
       {
         "pos": "sym.",
         "tran": "伽马（折扣因子 / 洛伦兹因子）"
+      },
+      {
+        "pos": "sym.",
+        "tran": "大写伽马（伽马函数 / 克里斯托费尔符号）"
       }
     ],
     "ee": [
       {
         "pos": "sym.",
         "tran": "\\gamma (γ) — Third Greek letter denoting RL discount factors, Euler-Mascheroni constant, or photon energy."
+      },
+      {
+        "pos": "sym.",
+        "tran": "\\Gamma (Γ) — Uppercase Gamma representing the factorial generalization Gamma(n) or Christoffel symbols."
       }
     ],
     "wfs": [],
@@ -30784,12 +30792,20 @@
       {
         "pos": "sym.",
         "tran": "德尔塔（微小变化 / 狄拉克函数）"
+      },
+      {
+        "pos": "sym.",
+        "tran": "大写德尔塔（差值 / 拉普拉斯算子）"
       }
     ],
     "ee": [
       {
         "pos": "sym.",
         "tran": "\\delta (δ) — Fourth Greek letter indicating small perturbations, Kronecker delta, or Dirac impulse."
+      },
+      {
+        "pos": "sym.",
+        "tran": "\\Delta (Δ) — Uppercase Delta denoting finite differences, discriminants, or the Laplacian operator."
       }
     ],
     "wfs": [],
@@ -30999,12 +31015,20 @@
       {
         "pos": "sym.",
         "tran": "西塔（平面角 / 模型参数向量）"
+      },
+      {
+        "pos": "sym.",
+        "tran": "大写西塔（渐近紧界 Big-Theta）"
       }
     ],
     "ee": [
       {
         "pos": "sym.",
         "tran": "\\theta (θ) — Eighth Greek letter commonly representing plane angles and learnable parameter vectors."
+      },
+      {
+        "pos": "sym.",
+        "tran": "\\Theta (Θ) — Uppercase Theta denoting tight asymptotic growth bounds in algorithm analysis."
       }
     ],
     "wfs": [],
@@ -31153,12 +31177,20 @@
       {
         "pos": "sym.",
         "tran": "拉姆达（特征值 / 波长 / 匿名函数）"
+      },
+      {
+        "pos": "sym.",
+        "tran": "大写拉姆达（对角特征值矩阵 / 宇宙常数）"
       }
     ],
     "ee": [
       {
         "pos": "sym.",
         "tran": "\\lambda (λ) — Eleventh Greek letter representing eigenvalues, regularization weight, wavelength, or lambda calculus."
+      },
+      {
+        "pos": "sym.",
+        "tran": "\\Lambda (Λ) — Uppercase Lambda denoting diagonal eigenvalue matrices or the cosmological constant."
       }
     ],
     "wfs": [],
@@ -31327,12 +31359,20 @@
       {
         "pos": "sym.",
         "tran": "派（圆周率 / 策略函数）"
+      },
+      {
+        "pos": "sym.",
+        "tran": "大写派（连乘记号 / 投影算子）"
       }
     ],
     "ee": [
       {
         "pos": "sym.",
         "tran": "\\pi (π) — Ratio of circle circumference to diameter (~3.14159), or Markov policy distribution."
+      },
+      {
+        "pos": "sym.",
+        "tran": "\\Pi (Π) — Uppercase Pi signifying iterated multiplication or projection mappings."
       }
     ],
     "wfs": [],
@@ -31429,12 +31469,20 @@
       {
         "pos": "sym.",
         "tran": "西格玛（标准差 / S型函数）"
+      },
+      {
+        "pos": "sym.",
+        "tran": "大写西格玛（求和符号 / 协方差矩阵）"
       }
     ],
     "ee": [
       {
         "pos": "sym.",
         "tran": "\\sigma (σ) — Eighteenth Greek letter representing standard deviation, logistic sigmoid, or Pauli matrices."
+      },
+      {
+        "pos": "sym.",
+        "tran": "\\Sigma (Σ) — Uppercase Sigma representing discrete summation, covariance matrices, or alphabets."
       }
     ],
     "wfs": [],
@@ -31562,12 +31610,20 @@
       {
         "pos": "sym.",
         "tran": "直体斐（电势 / 黄金分割）"
+      },
+      {
+        "pos": "sym.",
+        "tran": "大写斐（正态累积分布 / 磁通量）"
       }
     ],
     "ee": [
       {
         "pos": "sym.",
         "tran": "\\phi (ϕ) — Twenty-first Greek letter representing scalar potential, golden ratio, or phase angle."
+      },
+      {
+        "pos": "sym.",
+        "tran": "\\Phi (Φ) — Uppercase Phi denoting standard normal CDF, magnetic flux, or integrated information."
       }
     ],
     "wfs": [],
@@ -31736,12 +31792,20 @@
       {
         "pos": "sym.",
         "tran": "欧米伽（角频率 / 样本点）"
+      },
+      {
+        "pos": "sym.",
+        "tran": "大写欧米伽（样本空间 / 算法下界 / 欧姆）"
       }
     ],
     "ee": [
       {
         "pos": "sym.",
         "tran": "\\omega (ω) — Final lowercase Greek letter representing angular frequency or sample space outcomes."
+      },
+      {
+        "pos": "sym.",
+        "tran": "\\Omega (Ω) — Uppercase Omega denoting probability sample spaces, Big-Omega lower bounds, or ohms."
       }
     ],
     "wfs": [],

@@ -23,7 +23,7 @@ export const DOMAIN_PROFILES = {
     label: '国家地理与政区 (Wiki 地缘/词源 · Wikivoyage · History SE)',
     hint: 'geography country history territory',
     seSites: ['history', 'politics'],
-    useWikiSections: ['Etymology', 'Name', 'Geography', 'History', 'Economy'],
+    useWikiSections: ['Culture', 'Sports', 'Geography', 'Etymology', 'Name', 'History', 'Economy'],
     useWikivoyage: true,
     oaField: '33',
   },

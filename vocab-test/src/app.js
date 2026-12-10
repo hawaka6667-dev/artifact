@@ -330,13 +330,20 @@ function scoreExampleCue(ex, card) {
   let score = 0;
 
   if (domainId === 'regions' || domainId === 'history' || domainId === 'econ') {
-    if (/Wiki · (Etymology|Geography|History|Economy)|Wikivoyage|History SE|Politics SE|Economics SE/i.test(src)) score += 45;
+    if (/Culture ·|Games ·|Film ·|Science ·|Sports ·|Landmark ·|Tech ·/i.test(src)) score += 65;
+    else if (/Wiki · (Culture|Sports|Geography|Etymology|History|Economy)|Wikivoyage|History SE|Politics SE|Economics SE/i.test(src)) score += 45;
     else if (/Wikipedia|Geo Atlas/i.test(src)) score += 26;
     else if (/OpenAlex|Collins/i.test(src)) score += 14;
     else if (/Youdao|iCIBA|Bing/i.test(src)) score -= 24;
 
+    if (/, officially the (?:Republic|Kingdom|Principality|State|Federation|Commonwealth|Sultanate|Emirate) of /i.test(en)) {
+      score -= 10;
+    }
+    if (/origin of the word .* is uncertain|origin is unknown|etymology is disputed/i.test(en)) {
+      score -= 48;
+    }
     if (/etymolog|named after|derived from|archipelago|peninsula|coast|border|sovereign|republic|independence|colonial|empire|kingdom|plateau|mountain|island|Caribbean|Pacific|Atlantic|Indian Ocean|Caucasus|Balkans|UNESCO|capital/i.test(en)) {
-      score += 24;
+      score += 20;
     }
     if (/landmines|evergreen tree|television screens|Safou/i.test(en)) score -= 40;
   } else if (domainId === 'neuro') {
@@ -1322,12 +1329,13 @@ function renderCurrentCard() {
 
   const etymWrap = $('#card-etym-wrap');
   if (etymWrap) {
+    const realEtyms = (lex.etym || []).filter((et) => et && et.source !== 'Geo Atlas' && String(et.text || '').trim());
     const showEtymDirect =
-      Boolean(lex.etym?.length) &&
+      Boolean(realEtyms.length) &&
       state.showMetaPanel !== false &&
       !(hideSpoilerStage1 && stage === 'recall');
     if (showEtymDirect) {
-      const rowsHtml = lex.etym
+      const rowsHtml = realEtyms
         .map((et) => {
           const text = String(et.text || '').trim();
           const hasZh = /[\u4e00-\u9fff]/.test(text);

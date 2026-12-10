@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.27.7 (2026-12-10)
+- **Vivid Real-World Scene Cues Across All 62 Countries/Regions & Unicode Tokenizer Fix**:
+  - Enriched every entry in `regions_deck` (62/62) with concrete, memorable real-world cultural, gaming (`Kingdom Rush` -> Uruguay), film (`Star Wars` -> Tunisia, `GoldenEye`/`Contact` -> Puerto Rico, `Pirates of the Caribbean` -> Saint Vincent), tech (`.tv` -> Tuvalu, ultrafast lasers -> Lithuania), science (Oklo natural reactor -> Gabon), sports (Monaco/Baku/Bahrain F1), and wildlife hooks prioritized directly at the top of Context Inference.
+  - Fixed `renderRubySentenceHtml()` (`src/reading.js`) Unicode tokenization so single-letter words (`a`, `I`) and accented proper nouns (`Río Paraguay`) never drop their leading letter (`is a landlocked...`, `Río Paraguay`).
+  - Filtered non-etymology `Geo Atlas` rows out of `#card-etym-wrap` and demoted empty `"The origin of the word ... is uncertain."` boilerplate in cue scoring.
+
 ## v0.27.6 (2026-12-10)
 - **Clean Word Family (`同根词族`) Without Redundant Translations**:
   - Removed noisy dictionary Chinese translations and `.zh-maskable` veil blocks from Stage 2 `同根词族` (`lex.rel`), rendering deduplicated cognate chips (`word (pos)`) alongside `词形变化`.

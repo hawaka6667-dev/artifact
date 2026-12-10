@@ -403,13 +403,13 @@ export function renderRubySentenceHtml(text, options = {}) {
 
   let rubyUsed = 0;
   const seenRubyWords = new Set();
-  const tokenRe = /[A-Za-z][A-Za-z'-]{1,}|[^A-Za-z]+/g;
+  const tokenRe = /[\p{L}][\p{L}\p{M}'-]*|[^\p{L}]+/gu;
   const out = [];
   let m;
 
   while ((m = tokenRe.exec(raw)) !== null) {
     const tok = m[0];
-    if (!/^[A-Za-z]/.test(tok)) {
+    if (!/^\p{L}/u.test(tok)) {
       out.push(escapeHtmlSafe(tok));
       continue;
     }

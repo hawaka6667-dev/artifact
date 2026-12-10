@@ -1,7 +1,7 @@
 {
   "title": "分子知识库 Molecule Library",
   "slug": "molecule-library",
-  "version": 12,
-  "note": "Self-contained 3D molecule library: 151 entries incl. a PAHs category; precomputed 3D layouts (no load-time lag, planar rings stay flat and untangled); multi-select category chips and a by-element filter; library-first layout, reader with search and random jump, size slider, quality monitor, glass/flat styles, bilingual trivia.",
+  "version": 13,
+  "note": "Self-contained 3D molecule library: 151 entries; new Extensions module (images with captions and sources per entry, plus paste or upload of your own screenshots, stored in the browser); precomputed 3D layouts; multi-select and by-element filters; library-first layout, reader with search and random jump, size slider, quality monitor, glass/flat styles, bilingual trivia.",
   "url": "https://claude.ai/artifact/C4sVgi61AypjiTTnAM8FA4"
 }

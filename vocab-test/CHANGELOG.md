@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.27.2 (2026-12-10)
+- **MaiMemo 3×3 Definition Quick-Settings (`⚙ 释义选项`, matching `popup_advanced_interpretation_setting`)**:
+  - Added an inline 3-row quick selector inside Stage 2 `#core-meaning`: **释义描述 (`简 | 适中 | 详`)**, **义项数量 (`少 | 适中 | 多`)**, and **释义语言 (`中文 | 英文 | 中英`)**, live-updating definitions and persisting globally in `localStorage`.
+
 ## v0.27.1 (2026-12-10)
 - **Restored `Space` & `1/2/3` Direct Interaction + Upgraded MaiMemo Anti-Repeat Fuzzy/Forgot Recall Engine**:
   - **Direct Ergonomics Restored**: `Space` cleanly toggles Stage 1 (`recall`) ↔ Stage 2 (`detail`) without grading; `1` (`Know`), `2` (`Fuzzy`), `3` (`Forgot`) immediately grade and advance in 1 tap (keeping `✓ 熟知 [W]` and Stage 2 `✎ 调整释义`).

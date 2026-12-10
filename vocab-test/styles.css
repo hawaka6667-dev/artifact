@@ -1027,6 +1027,47 @@ rt.vt-rt-en {
   font-size: 10.5px;
   color: #fbbf24;
 }
+
+/* MaiMemo popup_advanced_interpretation_setting 3x3 matrix */
+.interp-opts-panel {
+  margin: 6px 0 8px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 7px;
+  display: grid;
+  gap: 5px;
+}
+.interp-opts-row {
+  display: grid;
+  grid-template-columns: 62px repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 5px;
+}
+.interp-opts-lbl {
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.interp-opt-btn {
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 3px 6px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.interp-opt-btn:hover {
+  border-color: var(--sky);
+  color: var(--text);
+}
+.interp-opt-btn.active {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.55);
+  font-weight: 700;
+}
 .hint-toggle-bar:hover {
   border-color: var(--sky);
   background: rgba(56, 189, 248, 0.12);

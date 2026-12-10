@@ -97,6 +97,7 @@ let latexDirection = 'sym-to-cmd';
 let currentCard = null;
 let stage = 'recall'; // 'recall' (confirm Space) | 'detail' (grade 1/2/3)
 let interpEditorOpen = false;
+let interpOptsOpen = false;
 let expandedOverflowCardId = null;
 let actionHistory = [];
 let autoExampleTimer = null;
@@ -678,22 +679,104 @@ function getCardDefOverride(word) {
   return (state.customDefinitions && state.customDefinitions[word]) || null;
 }
 
+function condenseSenseText(text, scope, isEn = false) {
+  const raw = String(text || '').trim();
+  if (!raw || scope !== 'simple') return raw;
+  const noParen = raw.replace(/（[^）]*）|\([^)]*\)/g, '').trim() || raw;
+  if (isEn) {
+    const first = noParen.split(/[;]|,\s+(?:which|where|that|especially)\b/i)[0].trim();
+    return first.length > 68 ? `${first.slice(0, 65).trim()}…` : first || raw;
+  }
+  const firstZh = noParen.split(/[；;。]/)[0].trim();
+  return firstZh || noParen || raw;
+}
+
 function buildUnifiedMeaningRows(card, lex) {
   const baseRows = getBaseMeaningRows(card, lex);
   const override = getCardDefOverride(card.word);
-  if (!override) return baseRows.slice(0, 3);
+  let pool;
+  if (!override) {
+    pool = baseRows;
+  } else {
+    const disabled = new Set(Array.isArray(override.disabledIndices) ? override.disabledIndices : []);
+    const custom = Array.isArray(override.customSenses)
+      ? override.customSenses.filter((s) => s && (s.zh || s.en)).map((s) => ({ ...s, isCustom: true }))
+      : [];
+    const activeBase = baseRows
+      .map((r, idx) => ({ ...r, baseIdx: idx }))
+      .filter((r) => !disabled.has(r.baseIdx));
+    pool = [...custom, ...activeBase];
+    if (!pool.length) pool = baseRows.slice(0, 1);
+  }
 
-  const disabled = new Set(Array.isArray(override.disabledIndices) ? override.disabledIndices : []);
-  const custom = Array.isArray(override.customSenses)
-    ? override.customSenses.filter((s) => s && (s.zh || s.en)).map((s) => ({ ...s, isCustom: true }))
-    : [];
-  const activeBase = baseRows
-    .map((r, idx) => ({ ...r, baseIdx: idx }))
-    .filter((r) => !disabled.has(r.baseIdx));
+  const countScope = state.interpCountScope || 'middle';
+  const countLimit = countScope === 'simple' ? 1 : countScope === 'detail' ? pool.length : 3;
+  const contentScope = state.interpContentScope || 'middle';
+  const interpLang = state.interpLang || 'zh_en';
 
-  const combined = [...custom, ...activeBase];
-  if (combined.length > 0) return combined;
-  return baseRows.slice(0, 1);
+  return pool.slice(0, countLimit).map((r) => {
+    const zh = condenseSenseText(r.zh, contentScope, false);
+    const en = condenseSenseText(r.en, contentScope, true);
+    if (interpLang === 'zh' && zh) return { ...r, zh, en: '' };
+    if (interpLang === 'en' && en) return { ...r, zh: '', en };
+    return { ...r, zh, en };
+  });
+}
+
+function renderInterpOptionsPanel(card, hostEl, lang) {
+  const contentScope = state.interpContentScope || 'middle';
+  const countScope = state.interpCountScope || 'middle';
+  const interpLang = state.interpLang || 'zh_en';
+  const cOpts = tr(lang, 'interpContentOpts');
+  const nOpts = tr(lang, 'interpCountOpts');
+  const lOpts = tr(lang, 'interpLangOpts');
+
+  const panel = document.createElement('div');
+  panel.className = 'interp-opts-panel';
+  panel.innerHTML = `
+    <div class="interp-opts-row">
+      <span class="interp-opts-lbl">${escapeHtml(tr(lang, 'interpContentLbl'))}</span>
+      <button type="button" class="interp-opt-btn${contentScope === 'simple' ? ' active' : ''}" data-icontent="simple">${escapeHtml(cOpts[0])}</button>
+      <button type="button" class="interp-opt-btn${contentScope === 'middle' ? ' active' : ''}" data-icontent="middle">${escapeHtml(cOpts[1])}</button>
+      <button type="button" class="interp-opt-btn${contentScope === 'detail' ? ' active' : ''}" data-icontent="detail">${escapeHtml(cOpts[2])}</button>
+    </div>
+    <div class="interp-opts-row">
+      <span class="interp-opts-lbl">${escapeHtml(tr(lang, 'interpCountLbl'))}</span>
+      <button type="button" class="interp-opt-btn${countScope === 'simple' ? ' active' : ''}" data-icount="simple">${escapeHtml(nOpts[0])}</button>
+      <button type="button" class="interp-opt-btn${countScope === 'middle' ? ' active' : ''}" data-icount="middle">${escapeHtml(nOpts[1])}</button>
+      <button type="button" class="interp-opt-btn${countScope === 'detail' ? ' active' : ''}" data-icount="detail">${escapeHtml(nOpts[2])}</button>
+    </div>
+    <div class="interp-opts-row">
+      <span class="interp-opts-lbl">${escapeHtml(tr(lang, 'interpLangLbl'))}</span>
+      <button type="button" class="interp-opt-btn${interpLang === 'zh' ? ' active' : ''}" data-ilang="zh">${escapeHtml(lOpts[0])}</button>
+      <button type="button" class="interp-opt-btn${interpLang === 'en' ? ' active' : ''}" data-ilang="en">${escapeHtml(lOpts[1])}</button>
+      <button type="button" class="interp-opt-btn${interpLang === 'zh_en' ? ' active' : ''}" data-ilang="zh_en">${escapeHtml(lOpts[2])}</button>
+    </div>
+  `;
+
+  panel.querySelectorAll('[data-icontent]').forEach((b) =>
+    b.addEventListener('click', () => {
+      state.interpContentScope = b.dataset.icontent;
+      saveState(state);
+      renderStage2Full(card);
+    })
+  );
+  panel.querySelectorAll('[data-icount]').forEach((b) =>
+    b.addEventListener('click', () => {
+      state.interpCountScope = b.dataset.icount;
+      saveState(state);
+      renderStage2Full(card);
+    })
+  );
+  panel.querySelectorAll('[data-ilang]').forEach((b) =>
+    b.addEventListener('click', () => {
+      state.interpLang = b.dataset.ilang;
+      saveState(state);
+      renderStage2Full(card);
+    })
+  );
+
+  hostEl.appendChild(panel);
 }
 
 function renderInterpEditor(card, lex, hostEl, lang) {
@@ -861,9 +944,12 @@ function renderStage2Full(card) {
       ? `${card.catalogType || ''} · ${card.host || ''}`.replace(/^ · | · $/g, '')
       : '';
   const rows = buildUnifiedMeaningRows(card, lex);
-  const showMetaZh = card.zh && !rows.some((r) => r.zh && r.zh.includes(card.zh));
-  const metaSubHtml = showMetaZh || metaSubTail
-    ? `<span class="core-meta-sub">${showMetaZh ? `<span class="zh-maskable">${escapeHtml(card.zh)}</span>` : ''}${showMetaZh && metaSubTail ? ' · ' : ''}${escapeHtml(metaSubTail)}</span>`
+  const contentScope = state.interpContentScope || 'middle';
+  const interpLang = state.interpLang || 'zh_en';
+  const showMetaZh = contentScope !== 'simple' && interpLang !== 'en' && card.zh && !rows.some((r) => r.zh && r.zh.includes(card.zh));
+  const showTail = contentScope === 'detail' && metaSubTail;
+  const metaSubHtml = showMetaZh || showTail
+    ? `<span class="core-meta-sub">${showMetaZh ? `<span class="zh-maskable">${escapeHtml(card.zh)}</span>` : ''}${showMetaZh && showTail ? ' · ' : ''}${showTail ? escapeHtml(metaSubTail) : ''}</span>`
     : '';
   const sensesHtml = rows
     .map(
@@ -880,28 +966,39 @@ function renderStage2Full(card) {
 
   const lang = uiLang();
   const transMode = state.zhTransMode || 'veil';
-  const showZhToggle = transMode !== 'show';
+  const showZhToggle = transMode !== 'show' && interpLang !== 'en';
   const zhToggleHtml = showZhToggle
     ? `<button type="button" class="mini-tool-btn${cardZhPeek ? ' active' : ''}" data-toggle-card-zh="1" title="${escapeHtml(tr(lang, 'peekBtnTitle'))}">${escapeHtml(tr(lang, 'peekBtnLabel'))} <kbd>T</kbd></button>`
     : '';
   const hasCustomDef = Boolean(getCardDefOverride(card.word));
+  const hasNonDefaultOpt = (state.interpContentScope || 'middle') !== 'middle' || (state.interpCountScope || 'middle') !== 'middle' || (state.interpLang || 'zh_en') !== 'zh_en';
+  const interpOptsBtnHtml = `<button type="button" class="mini-tool-btn${interpOptsOpen || hasNonDefaultOpt ? ' active' : ''}" data-toggle-interp-opts="1">${escapeHtml(tr(lang, 'interpOptBtn'))}</button>`;
   const interpEditBtnHtml = `<button type="button" class="mini-tool-btn${interpEditorOpen || hasCustomDef ? ' active' : ''}" data-toggle-interp-edit="1">${escapeHtml(tr(lang, 'interpEditBtn'))}</button>`;
-  const kickerText = transMode !== 'show' ? tr(lang, 'coreKickerEnFirst') : tr(lang, 'coreKicker');
+  const kickerText = interpLang === 'en' ? 'English Definition · EN' : interpLang === 'zh' ? '中文释义 · ZH' : transMode !== 'show' ? tr(lang, 'coreKickerEnFirst') : tr(lang, 'coreKicker');
 
   $('#core-meaning').innerHTML = `
     <div class="core-head-row">
       <span class="core-kicker">${escapeHtml(kickerText)}${lex.star ? ` · Collins ★×${escapeHtml(lex.star)}` : ''}</span>
-      <span class="core-head-tools">${metaSubHtml}${interpEditBtnHtml}${zhToggleHtml}</span>
+      <span class="core-head-tools">${metaSubHtml}${interpOptsBtnHtml}${interpEditBtnHtml}${zhToggleHtml}</span>
     </div>
-    <div class="core-ec-list">${sensesHtml}</div>
+    <div class="core-ec-list"></div>
   `;
-  $('#core-meaning').querySelector('[data-toggle-card-zh]')?.addEventListener('click', toggleCardZhPeek);
-  $('#core-meaning').querySelector('[data-toggle-interp-edit]')?.addEventListener('click', () => {
+  const coreEl = $('#core-meaning');
+  if (interpOptsOpen) {
+    renderInterpOptionsPanel(card, coreEl, lang);
+  }
+  coreEl.querySelector('.core-ec-list').innerHTML = sensesHtml;
+  coreEl.querySelector('[data-toggle-card-zh]')?.addEventListener('click', toggleCardZhPeek);
+  coreEl.querySelector('[data-toggle-interp-opts]')?.addEventListener('click', () => {
+    interpOptsOpen = !interpOptsOpen;
+    renderStage2Full(card);
+  });
+  coreEl.querySelector('[data-toggle-interp-edit]')?.addEventListener('click', () => {
     interpEditorOpen = !interpEditorOpen;
     renderStage2Full(card);
   });
   if (interpEditorOpen) {
-    renderInterpEditor(card, lex, $('#core-meaning'), lang);
+    renderInterpEditor(card, lex, coreEl, lang);
   }
 
   // 2. Frequency-Budgeted High-Signal Cues + Dynamic Domain Fetch + Collapsible Overflow

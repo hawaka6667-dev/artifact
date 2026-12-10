@@ -62,6 +62,9 @@ export function createDefaultState() {
     showMemoryHistoryBeforeAnswer: true,
     soundEffects: true,
     posDisplayLang: 'en',
+    interpContentScope: 'middle', // 'simple' | 'middle' | 'detail'
+    interpCountScope: 'middle',   // 'simple' | 'middle' | 'detail'
+    interpLang: 'zh_en',          // 'zh' | 'en' | 'zh_en'
     usePhoneticHintSpeech: false,
     voiceMode: 'uk-neural',
     progress: {},
@@ -125,6 +128,9 @@ export function loadState(now = Date.now()) {
       showMemoryHistoryBeforeAnswer: parsed?.showMemoryHistoryBeforeAnswer !== undefined ? Boolean(parsed.showMemoryHistoryBeforeAnswer) : true,
       soundEffects: parsed?.soundEffects !== undefined ? Boolean(parsed.soundEffects) : true,
       posDisplayLang: parsed?.posDisplayLang === 'zh' ? 'zh' : 'en',
+      interpContentScope: ['simple', 'middle', 'detail'].includes(parsed?.interpContentScope) ? parsed.interpContentScope : 'middle',
+      interpCountScope: ['simple', 'middle', 'detail'].includes(parsed?.interpCountScope) ? parsed.interpCountScope : 'middle',
+      interpLang: ['zh', 'en', 'zh_en'].includes(parsed?.interpLang) ? parsed.interpLang : 'zh_en',
       readingScaffoldInCards: parsed?.readingScaffoldInCards !== undefined ? Boolean(parsed.readingScaffoldInCards) : true,
       rubyMode: migratedRuby,
       readingDensity: ['light', 'normal', 'dense'].includes(parsed?.readingDensity) ? parsed.readingDensity : 'normal',

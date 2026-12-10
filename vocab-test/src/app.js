@@ -8,6 +8,7 @@ import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
 import { APP_VERSION } from './version.js';
 import { I18N, tr } from './i18n.js';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js';
 import {
   applyReview,
   buildStudyQueue,
@@ -108,6 +109,8 @@ let actionHistory = [];
 let autoExampleTimer = null;
 let pendingAudioUnlock = false;
 let detailAutoPlayedCardId = null;
+let formulaPreviewCardId = null;
+let formulaPreviewIdx = 0;
 let sessionOverrideQueue = null;
 let lastGradedId = null;
 let recentCardIds = [];
@@ -972,6 +975,70 @@ function attachOverflowCues(container, overflowExs, baseCount, renderRowFn, lang
   container.appendChild(extraWrap);
 }
 
+function renderCardFormulaPreview(card, lang) {
+  const wrap = $('#card-formula-wrap');
+  if (!wrap) return;
+  if (card?.kind !== 'latex') {
+    wrap.classList.add('hidden');
+    wrap.innerHTML = '';
+    return;
+  }
+  const formulas = getFormulasForCard(card);
+  if (!formulas.length) {
+    wrap.classList.add('hidden');
+    wrap.innerHTML = '';
+    return;
+  }
+  if (formulaPreviewCardId !== card.id) {
+    formulaPreviewCardId = card.id;
+    formulaPreviewIdx = Math.floor(Math.random() * formulas.length);
+  } else if (formulaPreviewIdx >= formulas.length || formulaPreviewIdx < 0) {
+    formulaPreviewIdx = 0;
+  }
+  const f = formulas[formulaPreviewIdx];
+  const countStr = `${formulaPreviewIdx + 1} / ${formulas.length}`;
+  const shuffleLbl = lang === 'en' ? '🎲 Random Formula' : '🎲 换个公式';
+  const copyLbl = lang === 'en' ? '📋 Copy TeX' : '📋 复制 TeX';
+  wrap.innerHTML = `
+    <div class="formula-head">
+      <span class="formula-title"><span>📐 ${escapeHtml(lang === 'en' ? 'Formula Preview' : '公式实战预览')}</span><span class="formula-counter">${escapeHtml(countStr)}</span></span>
+      <span class="formula-actions">
+        ${formulas.length > 1 ? `<button type="button" class="mini-tool-btn" data-shuffle-formula="1" title="${escapeHtml(lang === 'en' ? 'Show another random formula (F)' : '随机切换示例公式 (F)')}">${escapeHtml(shuffleLbl)} <kbd>F</kbd></button>` : ''}
+        <button type="button" class="mini-tool-btn" data-copy-formula="1">${escapeHtml(copyLbl)}</button>
+      </span>
+    </div>
+    <div class="formula-math-box">${texToMathML(f.tex)}</div>
+    <div class="formula-caption">
+      <span class="formula-role">
+        ${f.en ? `<span>${escapeHtml(f.en)}</span>` : ''}
+        ${f.zh ? `<span class="zh-maskable">${escapeHtml(f.zh)}</span>` : ''}
+      </span>
+      <code class="formula-tex-code">${escapeHtml(f.tex)}</code>
+    </div>
+  `;
+  wrap.querySelector('[data-shuffle-formula]')?.addEventListener('click', () => cycleRandomFormula());
+  wrap.querySelector('[data-copy-formula]')?.addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(f.tex).catch(() => {});
+    }
+    btn.textContent = lang === 'en' ? '✓ Copied' : '✓ 已复制';
+    setTimeout(() => {
+      if (btn.isConnected) btn.textContent = copyLbl;
+    }, 1000);
+  });
+  wrap.classList.remove('hidden');
+}
+
+function cycleRandomFormula() {
+  if (!currentCard || currentCard.kind !== 'latex') return;
+  const formulas = getFormulasForCard(currentCard);
+  if (formulas.length <= 1) return;
+  const candidates = formulas.map((_, i) => i).filter((i) => i !== formulaPreviewIdx);
+  formulaPreviewIdx = candidates[Math.floor(Math.random() * candidates.length)];
+  renderCardFormulaPreview(currentCard, uiLang());
+}
+
 function renderStage2Full(card) {
   const lex = getLex(card);
 
@@ -1382,6 +1449,8 @@ function renderCurrentCard() {
       etymWrap.innerHTML = '';
     }
   }
+
+  renderCardFormulaPreview(card, lang);
 
   const exBox = $('#stage1-example-box');
   if (stage === 'recall') {
@@ -2854,6 +2923,8 @@ function bindEvents() {
       toggleInCardScaffold();
     } else if (e.key === 'z' || e.key === 'Z' || e.key === 'ArrowLeft') {
       undoLastGrade();
+    } else if ((e.key === 'f' || e.key === 'F') && currentCard?.kind === 'latex') {
+      cycleRandomFormula();
     } else if (stage === 'detail' && (e.key === 't' || e.key === 'T')) {
       toggleCardZhPeek();
     }

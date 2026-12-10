@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.28.0 (2026-12-10)
+- **Random Formula Preview Module (`LaTeX 符号`)**:
+  - Added offline native MathML formula rendering (`src/latex_formulas.js`) with 209 concrete domain equations covering **all 102 LaTeX symbols** (calculus, linear algebra, probability/ML, quantum physics, algorithms, logic, set theory).
+  - Rendered `#card-formula-wrap` directly on Stage 1 & Stage 2 of LaTeX cards with a randomized initial equation, `🎲 随机公式` switcher, one-click `📋 复制 TeX`, raw copyable LaTeX code, and a veil-aware functional role caption explaining what the symbol does in context.
+
 ## v0.27.10 (2026-12-10)
 - **Merged Redundant Capital Greek Cards into Unified Upper/Lowercase Cards (`110 → 102`)**:
   - Removed the 8 duplicate standalone `capital Gamma` .. `capital Omega` cards from `latex_deck` and merged their uppercase mathematical uses (`Γ(n)`, `Δ` Laplacian, `Θ` Big-Theta, `Λ` eigenvalues, `Π` product, `Σ` summation, `Φ` normal CDF, `Ω` sample space / ohms) into the primary dual-case Greek letter cards (`Γ / γ`, `Δ / δ`, etc.).

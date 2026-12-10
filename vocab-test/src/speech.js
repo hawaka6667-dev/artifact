@@ -127,6 +127,21 @@ function cleanSpeechText(raw) {
     .trim();
 }
 
+const SPEECH_TERM_ALIAS = {
+  xi: 'sigh',
+  'capital xi': 'capital sigh',
+};
+
+function resolveTermAudioQuery(cleanWord) {
+  const mapped = SPEECH_TERM_ALIAS[String(cleanWord || '').toLowerCase()];
+  return mapped || cleanWord;
+}
+
+function resolveSentenceTtsText(cleanSentence) {
+  // Prevent Youdao/OS TTS from reading standalone Greek "xi" as Roman numeral "eleven" or pinyin "xī"
+  return String(cleanSentence || '').replace(/\bxi\b/gi, 'sigh');
+}
+
 export function speakViaTTS(text, accent = 'uk', { seq = playSeq, onDone = null, onBlocked = null, excludeGoogle = false } = {}) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     if (seq === playSeq && onDone) onDone();
@@ -270,12 +285,13 @@ export function speakTerm(
   if (!clean) return;
 
   const seq = stopAllAudio();
-  const ttsFallback = () => speakViaTTS(clean, accent, { seq, onDone, onBlocked });
+  const audioWord = resolveTermAudioQuery(clean);
+  const ttsFallback = () => speakViaTTS(audioWord, accent, { seq, onDone, onBlocked });
   const bucket = accent === 'us' ? AUDIO_MANIFEST?.us : AUDIO_MANIFEST?.uk;
   const localAsset = bucket?.[clean];
 
   if (voiceMode === 'uk-google' && accent === 'uk') {
-    const gUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB&q=${encodeURIComponent(clean)}`;
+    const gUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB&q=${encodeURIComponent(audioWord)}`;
     playAudioUrl(gUrl, seq, onDone, localAsset ? () => playAudioUrl(localAsset, seq, onDone, ttsFallback, onBlocked) : ttsFallback, onBlocked);
     return;
   }
@@ -289,13 +305,13 @@ export function speakTerm(
   if (voiceMode === 'uk-neural') {
     const premiumNeural = pickFemaleVoice(accent, { strictNeural: true, excludeGoogle: true });
     if (premiumNeural) {
-      speakViaTTS(clean, accent, { seq, onDone, onBlocked, excludeGoogle: true });
+      speakViaTTS(audioWord, accent, { seq, onDone, onBlocked, excludeGoogle: true });
       return;
     }
   }
 
   const type = accent === 'us' ? 2 : 1;
-  const ydUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${type}`;
+  const ydUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(audioWord)}&type=${type}`;
   playAudioUrl(ydUrl, seq, onDone, ttsFallback, onBlocked);
 }
 
@@ -307,11 +323,12 @@ export function speakSentence(sentence, voiceMode = 'uk-neural', onDone = null, 
   if (!clean) return;
 
   const seq = stopAllAudio();
-  const ttsFallback = () => speakViaTTS(clean, 'uk', { seq, onDone, onBlocked });
+  const ttsClean = resolveSentenceTtsText(clean);
+  const ttsFallback = () => speakViaTTS(ttsClean, 'uk', { seq, onDone, onBlocked });
   const localAsset = AUDIO_MANIFEST?.ex?.[clean];
 
   if (voiceMode === 'uk-google') {
-    const gUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB&q=${encodeURIComponent(clean)}`;
+    const gUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB&q=${encodeURIComponent(ttsClean)}`;
     playAudioUrl(gUrl, seq, onDone, localAsset ? () => playAudioUrl(localAsset, seq, onDone, ttsFallback, onBlocked) : ttsFallback, onBlocked);
     return;
   }
@@ -324,12 +341,12 @@ export function speakSentence(sentence, voiceMode = 'uk-neural', onDone = null, 
 
   const premiumNeural = pickFemaleVoice('uk', { strictNeural: true, excludeGoogle: true });
   if (premiumNeural) {
-    speakViaTTS(clean, 'uk', { seq, onDone, onBlocked, excludeGoogle: true });
+    speakViaTTS(ttsClean, 'uk', { seq, onDone, onBlocked, excludeGoogle: true });
     return;
   }
 
-  if (preferAudio && clean.length <= 120 && !clean.includes("'")) {
-    const ydUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=1`;
+  if (preferAudio && ttsClean.length <= 120 && !ttsClean.includes("'")) {
+    const ydUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(ttsClean)}&type=1`;
     playAudioUrl(ydUrl, seq, onDone, ttsFallback, onBlocked);
     return;
   }

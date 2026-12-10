@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.9 (2026-12-10)
+- **Dual-Case Greek Letter Pairing (`Α / α` .. `Ω / ω`) & `xi` Audio Bug Fix**:
+  - Updated Greek cards in `LaTeX 符号` to always show **both Uppercase + Lowercase symbols** (e.g., `Ξ / ξ`, `Γ / γ`, `Α / α`) alongside both typing commands (`\Xi / \xi`, `\Gamma / \gamma`, `A / \alpha`) directly on Stage 1.
+  - Fixed the `xi` (`/saɪ/`) pronunciation bug where standalone `"xi"` resolved to Roman numeral `"eleven"` or Chinese pinyin in dictionary/OS TTS by aliasing `"xi"` audio synthesis/lookup cleanly to `/saɪ/`.
+
 ## v0.27.8 (2026-12-10)
 - **Unified LaTeX Symbol Cards + Greek→English Mapping & Audio/Cloze Fixes**:
   - Removed the two-part `∇→\nabla` / `\nabla→∇` direction split so every LaTeX card displays **symbol + `\command` + English word + IPA/audio** directly on Stage 1 (no more `______` cloze blanks or muted audio on LaTeX cards).

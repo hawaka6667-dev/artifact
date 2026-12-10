@@ -148,33 +148,33 @@ function escapeHtml(str) {
     .replaceAll('"', '&quot;');
 }
 
-const GREEK_LATIN_MAP = {
-  alpha: 'A / a',
-  beta: 'B / b',
-  gamma: 'G / g (Latin C, G)',
-  delta: 'D / d',
-  epsilon: 'E / e',
-  varepsilon: 'E / e',
-  zeta: 'Z / z',
-  eta: 'H / ē (long e)',
-  theta: 'Th / th',
-  vartheta: 'Th / th',
-  iota: 'I / i',
-  kappa: 'K / k',
-  lambda: 'L / l',
-  mu: 'M / m',
-  nu: 'N / n',
-  xi: 'X / x',
-  pi: 'P / p',
-  rho: 'R / r',
-  sigma: 'S / s',
-  tau: 'T / t',
-  upsilon: 'U, Y / u, y',
-  phi: 'Ph / ph',
-  varphi: 'Ph / ph',
-  chi: 'Ch, Kh / kh',
-  psi: 'Ps / ps',
-  omega: 'O / ō (long o)',
+const GREEK_ALPHABET_INFO = {
+  alpha: { upper: 'Α', lower: 'α', upperCmd: 'A', lowerCmd: '\\alpha', en: 'A / a' },
+  beta: { upper: 'Β', lower: 'β', upperCmd: 'B', lowerCmd: '\\beta', en: 'B / b' },
+  gamma: { upper: 'Γ', lower: 'γ', upperCmd: '\\Gamma', lowerCmd: '\\gamma', en: 'G / g (Latin C, G)' },
+  delta: { upper: 'Δ', lower: 'δ', upperCmd: '\\Delta', lowerCmd: '\\delta', en: 'D / d' },
+  epsilon: { upper: 'Ε', lower: 'ϵ', upperCmd: 'E', lowerCmd: '\\epsilon', en: 'E / e' },
+  varepsilon: { upper: 'Ε', lower: 'ε', upperCmd: 'E', lowerCmd: '\\varepsilon', en: 'E / e (lunate)' },
+  zeta: { upper: 'Ζ', lower: 'ζ', upperCmd: 'Z', lowerCmd: '\\zeta', en: 'Z / z' },
+  eta: { upper: 'Η', lower: 'η', upperCmd: 'H', lowerCmd: '\\eta', en: 'H / ē (long e)' },
+  theta: { upper: 'Θ', lower: 'θ', upperCmd: '\\Theta', lowerCmd: '\\theta', en: 'Th / th' },
+  vartheta: { upper: 'Θ', lower: 'ϑ', upperCmd: '\\Theta', lowerCmd: '\\vartheta', en: 'Th / th (script)' },
+  iota: { upper: 'Ι', lower: 'ι', upperCmd: 'I', lowerCmd: '\\iota', en: 'I / i' },
+  kappa: { upper: 'Κ', lower: 'κ', upperCmd: 'K', lowerCmd: '\\kappa', en: 'K / k' },
+  lambda: { upper: 'Λ', lower: 'λ', upperCmd: '\\Lambda', lowerCmd: '\\lambda', en: 'L / l' },
+  mu: { upper: 'Μ', lower: 'μ', upperCmd: 'M', lowerCmd: '\\mu', en: 'M / m' },
+  nu: { upper: 'Ν', lower: 'ν', upperCmd: 'N', lowerCmd: '\\nu', en: 'N / n' },
+  xi: { upper: 'Ξ', lower: 'ξ', upperCmd: '\\Xi', lowerCmd: '\\xi', en: 'X / x' },
+  pi: { upper: 'Π', lower: 'π', upperCmd: '\\Pi', lowerCmd: '\\pi', en: 'P / p' },
+  rho: { upper: 'Ρ', lower: 'ρ', upperCmd: 'P', lowerCmd: '\\rho', en: 'R / r' },
+  sigma: { upper: 'Σ', lower: 'σ', upperCmd: '\\Sigma', lowerCmd: '\\sigma', en: 'S / s (final ς)' },
+  tau: { upper: 'Τ', lower: 'τ', upperCmd: 'T', lowerCmd: '\\tau', en: 'T / t' },
+  upsilon: { upper: 'Υ', lower: 'υ', upperCmd: '\\Upsilon', lowerCmd: '\\upsilon', en: 'U, Y / u, y' },
+  phi: { upper: 'Φ', lower: 'ϕ', upperCmd: '\\Phi', lowerCmd: '\\phi', en: 'Ph / ph' },
+  varphi: { upper: 'Φ', lower: 'φ', upperCmd: '\\Phi', lowerCmd: '\\varphi', en: 'Ph / ph (open)' },
+  chi: { upper: 'Χ', lower: 'χ', upperCmd: 'X', lowerCmd: '\\chi', en: 'Ch, Kh / kh' },
+  psi: { upper: 'Ψ', lower: 'ψ', upperCmd: '\\Psi', lowerCmd: '\\psi', en: 'Ps / ps' },
+  omega: { upper: 'Ω', lower: 'ω', upperCmd: '\\Omega', lowerCmd: '\\omega', en: 'O / ō (long o)' },
 };
 
 function buildTargetRegex(word, card = null) {
@@ -1282,14 +1282,22 @@ function renderCurrentCard() {
         : escapeHtml(`所属星座: ${card.constellation} (${card.constellationZh})`);
     $('#card-subprompt').classList.remove('hidden');
   } else if (isLatexCard) {
-    promptEl.textContent = card.symbol || card.word;
-    promptEl.classList.add('card-latex-sym');
     const greekKey = String(card.word || '').replace(/^capital\s+/i, '').toLowerCase();
-    const enLetter = GREEK_LATIN_MAP[greekKey];
-    const cmdHtml = card.latexCmd ? `<code class="latex-cmd-chip" title="LaTeX command">${escapeHtml(card.latexCmd)}</code>` : '';
-    const wordHtml = `<strong class="latex-en-word">${escapeHtml(card.word)}</strong>`;
-    const greekHtml = enLetter ? `<span class="greek-en-map">EN: ${escapeHtml(enLetter)} · ${escapeHtml(card.catalogType || '')}</span>` : '';
-    $('#card-subprompt').innerHTML = [cmdHtml, wordHtml, greekHtml].filter(Boolean).join(' ');
+    const gInfo = GREEK_ALPHABET_INFO[greekKey];
+    if (gInfo) {
+      promptEl.innerHTML = `<span class="greek-case-pair"><span class="greek-upper">${escapeHtml(gInfo.upper)}</span><span class="greek-case-sep">/</span><span class="greek-lower">${escapeHtml(gInfo.lower)}</span></span>`;
+      promptEl.classList.add('card-latex-sym');
+      const cmdHtml = `<code class="latex-cmd-chip" title="Uppercase / Lowercase LaTeX commands">${escapeHtml(gInfo.upperCmd)} / ${escapeHtml(gInfo.lowerCmd)}</code>`;
+      const wordHtml = `<strong class="latex-en-word">${escapeHtml(card.word)}</strong>`;
+      const greekHtml = `<span class="greek-en-map">EN: ${escapeHtml(gInfo.en)} · ${escapeHtml(card.catalogType || '')}</span>`;
+      $('#card-subprompt').innerHTML = [cmdHtml, wordHtml, greekHtml].join(' ');
+    } else {
+      promptEl.textContent = card.symbol || card.word;
+      promptEl.classList.add('card-latex-sym');
+      const cmdHtml = card.latexCmd ? `<code class="latex-cmd-chip" title="LaTeX command">${escapeHtml(card.latexCmd)}</code>` : '';
+      const wordHtml = `<strong class="latex-en-word">${escapeHtml(card.word)}</strong>`;
+      $('#card-subprompt').innerHTML = [cmdHtml, wordHtml].filter(Boolean).join(' ');
+    }
     $('#card-subprompt').classList.remove('hidden');
   } else {
     promptEl.textContent = card.word;

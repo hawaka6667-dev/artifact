@@ -492,6 +492,22 @@ html[data-card-zh-peek="1"] .zh-maskable * {
   line-height: 1.05;
   color: #f8fafc;
 }
+.greek-case-pair {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.greek-upper {
+  color: #f8fafc;
+}
+.greek-case-sep {
+  font-size: 0.62em;
+  color: var(--muted);
+  font-weight: 400;
+}
+.greek-lower {
+  color: var(--sky);
+}
 
 .latex-cmd-chip {
   font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;

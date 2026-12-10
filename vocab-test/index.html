@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.27.0 · Word Recall</title>
+  <title>VocabTest [HACK] v0.27.1 · Word Recall</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -15,7 +15,7 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.27.0</span>
+          <span id="app-version-badge" class="proto-tag">v0.27.1</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -125,9 +125,16 @@
               <label class="pop-row"><input type="checkbox" id="toggle-card-tags" /> <span id="lbl-card-tags">显示顶栏词类/考纲标签</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-autoplay" checked /> <span id="lbl-autoplay">切词自动读单词</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-autoplay-example" checked /> <span id="lbl-autoplay-example">下一层自动读例句</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-fast-know" /> <span id="lbl-fast-know">极速过词 (按 1 认识直接跳转)</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-allow-fuzzy-graduate" checked /> <span id="lbl-allow-fuzzy-graduate">允许模糊完成复习 (多次模糊后结词)</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-memory-history" checked /> <span id="lbl-memory-history">显示答案前展示记忆历史</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-sound-effects" checked /> <span id="lbl-sound-effects">1/2/3 轻触响应音效</span></label>
+
+              <div class="pop-sub-label" id="lbl-study-order" style="margin-top:2px">出词与复习穿插策略</div>
+              <div class="pill-group-3" id="study-order-pills">
+                <button type="button" class="zh-lvl-btn active" data-order="balanced">交叉均衡</button>
+                <button type="button" class="zh-lvl-btn" data-order="review-first">先复习</button>
+                <button type="button" class="zh-lvl-btn" data-order="shuffle">随机</button>
+              </div>
 
               <div class="pop-sub-label" id="lbl-pos-lang" style="margin-top:2px">词性显示格式</div>
               <div class="lang-switch-row" id="pos-lang-pills">
@@ -186,9 +193,6 @@
               </div>
             </div>
 
-            <!-- Quick Peek Bar (Stage 1 non-committal meaning glance) -->
-            <div id="peek-meaning-bar" class="peek-meaning-bar hidden"></div>
-
             <!-- Stage 1: Untranslated English Context -->
             <div id="stage1-example-box" class="stage1-example hidden"></div>
 
@@ -206,21 +210,14 @@
             <button id="btn-study-again" class="primary-btn">提前复习当前分类</button>
           </div>
 
-          <!-- Maimemo 1-2-3 Flow: Stage 1 Recall (1/2/3 -> Reveal) | Stage 2 Verify (Confirm / Switch -> Next) -->
+          <!-- Decoupled Flow: Space = Toggle Hint | 1 / 2 / 3 = Direct Grade & Pass -->
           <footer class="action-dock" id="action-dock">
             <div class="dock-tools-row">
               <button id="btn-toggle-hint" type="button" class="hint-toggle-bar">
-                <span id="btn-toggle-hint-text">👁 瞄一眼 · 暂看释义</span> <kbd>Space</kbd>
+                <span id="btn-toggle-hint-text">💡 看提示 · 展开释义与词源</span> <kbd>Space</kbd>
               </button>
               <button id="btn-well-familiar" type="button" class="well-familiar-btn" title="标记为熟知词，不再安排复习 (W)">
                 <span id="btn-well-familiar-text">✓ 熟知</span> <kbd>W</kbd>
-              </button>
-            </div>
-            <div id="verify-confirm-bar" class="verify-confirm-bar hidden">
-              <span id="verify-pending-badge" class="verify-pending-badge">已选：认识</span>
-              <span id="verify-pending-hint" class="verify-pending-hint">核对释义后确认，或点下方改判</span>
-              <button id="btn-verify-next" type="button" class="verify-next-btn">
-                <span id="btn-verify-next-text">下一个</span> <kbd>Space</kbd>
               </button>
             </div>
             <div id="stage2-actions" class="stage2-grade-grid">

@@ -95,9 +95,7 @@ let activeRun = '1';
 let starDirection = 'star-to-bayer';
 let latexDirection = 'sym-to-cmd';
 let currentCard = null;
-let stage = 'recall'; // 'recall' | 'detail'
-let pendingGrade = null; // 'know' | 'fuzzy' | 'forgot' | null
-let peekMeaning = false;
+let stage = 'recall'; // 'recall' (confirm Space) | 'detail' (grade 1/2/3)
 let interpEditorOpen = false;
 let expandedOverflowCardId = null;
 let actionHistory = [];
@@ -105,6 +103,8 @@ let autoExampleTimer = null;
 let pendingAudioUnlock = false;
 let sessionOverrideQueue = null;
 let lastGradedId = null;
+let recentCardIds = [];
+let consecutiveIntraday = 0;
 let cardZhPeek = false;
 let cardZhPeekCardId = null;
 
@@ -509,7 +509,12 @@ function applyUiLang(lang) {
   setText('#lbl-card-tags', tr(norm, 'lblCardTags'));
   setText('#lbl-autoplay', tr(norm, 'lblAutoplay'));
   setText('#lbl-autoplay-example', tr(norm, 'lblAutoplayEx'));
-  setText('#lbl-fast-know', tr(norm, 'lblFastKnow'));
+  setText('#lbl-allow-fuzzy-graduate', tr(norm, 'lblAllowFuzzyGrad'));
+  setText('#lbl-study-order', tr(norm, 'lblStudyOrder'));
+  const orderLabels = tr(norm, 'studyOrderOpts');
+  $$('#study-order-pills .zh-lvl-btn').forEach((b, i) => {
+    if (orderLabels[i]) b.textContent = orderLabels[i];
+  });
   setText('#lbl-memory-history', tr(norm, 'lblMemHistory'));
   setText('#lbl-sound-effects', tr(norm, 'lblSoundEffects'));
   setText('#lbl-pos-lang', tr(norm, 'lblPosLang'));
@@ -568,7 +573,11 @@ function applyUiLang(lang) {
 function refreshQueueAndCard(keepCurrent = false) {
   updateRunPills();
   const cards = activeBookCards();
-  const { card: pickedCard, queueData } = pickNextStudyCard(cards, state, activeBook, activeRun, lastGradedId);
+  const { card: pickedCard, queueData } = pickNextStudyCard(cards, state, activeBook, activeRun, {
+    lastGradedId,
+    recentIds: recentCardIds,
+    consecutiveIntraday,
+  });
   const log = state.dailyLogs[todayKey()] || { reviewed: 0 };
 
   const meter = $('.meter-label');
@@ -1176,33 +1185,6 @@ function renderCurrentCard() {
   $('#ipa-us').textContent = usIpa;
   $('#card-respell').textContent = state.showRespell && card.respell ? `(${card.respell})` : '';
 
-  const peekBar = $('#peek-meaning-bar');
-  if (peekBar) {
-    if (stage === 'recall' && peekMeaning) {
-      const peekRows = buildUnifiedMeaningRows(card, lex);
-      peekBar.innerHTML = `
-        <div class="peek-meaning-head">
-          <span>${escapeHtml(tr(lang, 'peekHead'))}</span>
-        </div>
-        ${peekRows
-          .map(
-            (r) => `<div class="sense-line">
-              ${r.pos ? `<span class="sense-pos">${escapeHtml(formatPosTag(r.pos))}</span>` : ''}
-              <span class="sense-pair">
-                ${r.zh ? `<span class="sense-zh">${escapeHtml(r.zh)}</span>` : ''}
-                ${r.en ? `<span class="sense-en">${escapeHtml(r.en)}</span>` : ''}
-              </span>
-            </div>`
-          )
-          .join('')}
-      `;
-      peekBar.classList.remove('hidden');
-    } else {
-      peekBar.classList.add('hidden');
-      peekBar.innerHTML = '';
-    }
-  }
-
   const exBox = $('#stage1-example-box');
   if (stage === 'recall') {
     const { all: s1All, primary: examples, overflow: s1Overflow } = getCuratedExamples(card);
@@ -1260,18 +1242,15 @@ function renderCurrentCard() {
     renderStage2Full(card);
   }
 
-  const hints = previewButtonHints(prog, intradayEntry, lang);
+  const hints = previewButtonHints(prog, intradayEntry, lang, {
+    allowFuzzyGraduate: state.allowFuzzyGraduate !== false,
+  });
   const isFreshFirst = prog.status === 'new' && !intradayEntry;
   const hintBtn = $('#btn-toggle-hint');
   const hintTxt = $('#btn-toggle-hint-text');
   if (hintBtn && hintTxt) {
-    if (stage === 'detail') {
-      hintBtn.classList.add('active');
-      hintTxt.textContent = tr(lang, 'detailCollapseBtn');
-    } else {
-      hintBtn.classList.toggle('active', peekMeaning);
-      hintTxt.textContent = tr(lang, peekMeaning ? 'hintHideBtn' : 'hintShowBtn');
-    }
+    hintBtn.classList.toggle('active', stage === 'detail');
+    hintTxt.textContent = tr(lang, stage === 'detail' ? 'hintHideBtn' : 'hintShowBtn');
   }
 
   const wfBtn = $('#btn-well-familiar');
@@ -1282,38 +1261,12 @@ function renderCurrentCard() {
     wfTxt.textContent = tr(lang, alreadyWf ? 'wellFamiliarDone' : 'wellFamiliarBtn');
   }
 
-  const verifyBar = $('#verify-confirm-bar');
-  const verifyBadge = $('#verify-pending-badge');
-  const verifyHint = $('#verify-pending-hint');
-  const verifyNextTxt = $('#btn-verify-next-text');
-  if (verifyBar && verifyBadge && verifyHint && verifyNextTxt) {
-    if (stage === 'detail' && pendingGrade) {
-      const badgeKey =
-        pendingGrade === 'know'
-          ? 'verifyPendingKnow'
-          : pendingGrade === 'fuzzy'
-          ? 'verifyPendingFuzzy'
-          : 'verifyPendingForgot';
-      verifyBadge.textContent = tr(lang, badgeKey);
-      verifyBadge.className = `verify-pending-badge is-${pendingGrade}`;
-      verifyHint.textContent = tr(lang, 'verifyHint');
-      verifyNextTxt.textContent = tr(lang, 'verifyNextBtn');
-      verifyBar.classList.remove('hidden');
-    } else {
-      verifyBar.classList.add('hidden');
-    }
-  }
-
   $('#know-btn-label').innerHTML = `${tr(lang, 'gradeKnow')} <kbd>1</kbd>`;
   $('#fuzzy-btn-label').innerHTML = `${isFreshFirst ? tr(lang, 'gradeUnsure') : tr(lang, 'gradeFuzzy')} <kbd>2</kbd>`;
   $('#forgot-btn-label').innerHTML = `${isFreshFirst ? tr(lang, 'gradeUnknown') : tr(lang, 'gradeForgot')} <kbd>3</kbd>`;
   $('#next-know').textContent = hints.know;
   $('#next-fuzzy').textContent = hints.fuzzy;
   $('#next-forgot').textContent = hints.forgot;
-
-  $$('#stage2-actions .grade-btn').forEach((btn) => {
-    btn.classList.toggle('grade-picked', stage === 'detail' && pendingGrade === btn.dataset.action);
-  });
 }
 
 function clearAudioTimers() {
@@ -1561,8 +1514,6 @@ function inspectCardById(cardId) {
   switchView('study');
   currentCard = target;
   stage = 'detail';
-  pendingGrade = null;
-  peekMeaning = false;
   interpEditorOpen = false;
   expandedOverflowCardId = null;
   renderCurrentCard();
@@ -1572,21 +1523,21 @@ function inspectCardById(cardId) {
 function toggleHintDetail() {
   if (!currentCard) return;
   if (stage === 'detail') {
-    if (pendingGrade) {
-      commitPendingGrade();
-      return;
-    }
     stage = 'recall';
-    peekMeaning = false;
     interpEditorOpen = false;
     renderCurrentCard();
     return;
   }
-  // Stage 1: Space / button triggers non-committal "瞄一眼" quick peek
-  peekMeaning = !peekMeaning;
+  const unlockedNow = pendingAudioUnlock;
+  stage = 'detail';
+  interpEditorOpen = false;
   renderCurrentCard();
-  if (peekMeaning && pendingAudioUnlock) {
-    playStudyAudioSequence(currentCard, { withExample: false });
+  if (unlockedNow) {
+    playStudyAudioSequence(currentCard, { withExample: true });
+  } else if (state.autoPlayExample) {
+    playFirstExample();
+  } else if (state.autoPlayAudio) {
+    playCardAudio(currentCard, 'uk');
   }
 }
 
@@ -1596,59 +1547,8 @@ function playFeedbackChime(rating) {
   }
 }
 
-function handleGradePress(rating) {
-  if (!currentCard) return;
-
-  if (stage === 'recall') {
-    playFeedbackChime(rating);
-    if (rating === 'know' && state.fastKnow) {
-      gradeAndAdvance('know');
-      return;
-    }
-    const unlockedNow = pendingAudioUnlock;
-    pendingGrade = rating;
-    peekMeaning = false;
-    interpEditorOpen = false;
-    stage = 'detail';
-    renderCurrentCard();
-    if (unlockedNow) {
-      playStudyAudioSequence(currentCard, { withExample: true });
-    } else if (state.autoPlayExample) {
-      playFirstExample();
-    } else if (state.autoPlayAudio) {
-      playCardAudio(currentCard, 'uk');
-    }
-    return;
-  }
-
-  // Stage 2 ('detail')
-  if (pendingGrade) {
-    if (pendingGrade === rating) {
-      commitPendingGrade();
-    } else {
-      playFeedbackChime(rating);
-      pendingGrade = rating;
-      renderCurrentCard();
-    }
-    return;
-  }
-
-  playFeedbackChime(rating);
-  gradeAndAdvance(rating);
-}
-
-function commitPendingGrade() {
-  if (!currentCard || !pendingGrade) return;
-  const rating = pendingGrade;
-  pendingGrade = null;
-  gradeAndAdvance(rating);
-}
-
 function gradeWellFamiliar() {
   if (!currentCard) return;
-  playFeedbackChime('wellFamiliar');
-  pendingGrade = null;
-  peekMeaning = false;
   interpEditorOpen = false;
   gradeAndAdvance('wellFamiliar');
 }
@@ -1665,9 +1565,13 @@ function syncPrevWordButton() {
 
 function gradeAndAdvance(rating) {
   if (!currentCard) return;
+  playFeedbackChime(rating);
   const reviewedId = currentCard.id;
+  const wasIntradayCard = Boolean(getIntradayEntry(state, reviewedId));
   const prevOverride = sessionOverrideQueue ? [...sessionOverrideQueue] : null;
   const prevLastGraded = lastGradedId;
+  const prevRecentIds = [...recentCardIds];
+  const prevConsecIntraday = consecutiveIntraday;
   const { prev, prevLogSnapshot, prevIntradaySnapshot, dayKey } = applyReview(
     state,
     currentCard,
@@ -1685,10 +1589,14 @@ function gradeAndAdvance(rating) {
     prevIntraday: prevIntradaySnapshot,
     prevOverrideQueue: prevOverride,
     prevLastGradedId: prevLastGraded,
+    prevRecentIds,
+    prevConsecIntraday,
     dayKey,
   });
   if (actionHistory.length > 30) actionHistory.shift();
   lastGradedId = reviewedId;
+  recentCardIds = [...recentCardIds.filter((id) => id !== reviewedId), reviewedId].slice(-6);
+  consecutiveIntraday = wasIntradayCard ? consecutiveIntraday + 1 : 0;
   syncPrevWordButton();
 
   if (sessionOverrideQueue) {
@@ -1703,8 +1611,6 @@ function gradeAndAdvance(rating) {
 
 function advanceNextWord() {
   stage = 'recall';
-  pendingGrade = null;
-  peekMeaning = false;
   interpEditorOpen = false;
   expandedOverflowCardId = null;
   currentCard = null;
@@ -1727,11 +1633,11 @@ function undoLastGrade() {
   }
   sessionOverrideQueue = snap.prevOverrideQueue ? [...snap.prevOverrideQueue] : null;
   lastGradedId = snap.prevLastGradedId ?? null;
+  recentCardIds = Array.isArray(snap.prevRecentIds) ? [...snap.prevRecentIds] : [];
+  consecutiveIntraday = Number(snap.prevConsecIntraday || 0);
   syncPrevWordButton();
   currentCard = findCardById(snap.cardId);
   stage = 'detail';
-  pendingGrade = null;
-  peekMeaning = false;
   interpEditorOpen = false;
   expandedOverflowCardId = null;
   refreshQueueAndCard(true);
@@ -2250,32 +2156,32 @@ function renderRefView() {
   // MODULE 3: Bottom Reference Spec
   $('#ref-spec-content').innerHTML = `
     <div class="ref-card">
-      <h4>1. 墨墨风格 · 当日巩固与长期调度分离规则</h4>
+      <h4>1. 墨墨风格 · 防机械循环当日巩固与长期调度分离规则</h4>
       <table class="ref-table">
         <thead><tr><th>点击时机</th><th>认识 (1)</th><th>模糊 / 不确定 (2)</th><th>忘记 / 不认识 (3)</th></tr></thead>
         <tbody>
           <tr>
             <td><strong>当日初次判定</strong><br/><span class="muted">(决定长期天数)</span></td>
             <td>当日结束；<br/>间隔 <code>1d → 3d → I×E</code> (<code>≥14d</code> 牢记)</td>
-            <td>锁定短期复习 (<code>1d</code> 或原间隔 <code>×0.65</code>)；入巩固队列 <strong>隔 3 词</strong> 再现，需认识 2 次</td>
-            <td>锁定 <code>1天后</code> 重检 + <code>lapses+1</code>；入巩固队列 <strong>隔 1 词</strong> 快现，需认识 2 次</td>
+            <td>锁定短期复习 (<code>1d</code> 或原间隔 <code>×0.65</code>)；入巩固队列 <strong>隔 5~8 词</strong> 再现，巩固 <strong>1 次</strong> 即可</td>
+            <td>锁定 <code>1天后</code> 重检 + <code>lapses+1</code>；入巩固队列 <strong>隔 3~5 词</strong> 再现，需巩固 2 次</td>
           </tr>
           <tr>
-            <td><strong>当日巩固队列中</strong><br/><span class="muted">(仅调当日间距)</span></td>
-            <td>第1次通过 → <strong>隔 4/6 词</strong>再检；<br/>第2次通过 → <strong>当日巩固完成</strong></td>
-            <td>重置巩固计数 (<code>0/2</code>)，<strong>隔 3 词</strong> 再现；不二次破坏长期天数</td>
-            <td>重置巩固计数 (<code>0/2</code>)，降为急巩固 <strong>隔 1 词</strong> 快现；不重复累计遗忘</td>
+            <td><strong>当日巩固队列中</strong><br/><span class="muted">(弹性间距 + 冷却防连撞)</span></td>
+            <td>忘记词第1次通过 → <strong>隔 7~10 词</strong>再检；<br/>达标 → <strong>当日巩固完成</strong></td>
+            <td><strong>隔 6~9 词</strong>再见；开启「允许模糊完成」时，连续模糊达 <strong>3 次</strong>自动结词，避免死循环</td>
+            <td>重置巩固进度，<strong>隔 3~5 词</strong>（≥3次放宽至 <strong>6~9 词</strong>）再现；受最近3词冷却与穿插上限保护</td>
           </tr>
         </tbody>
       </table>
-      <p class="muted" style="margin-top:6px">所有巩固队列持久化于浏览器 <code>localStorage</code>（切换分类/刷新不丢失），顶栏 <code>← 上一词 (← / Z)</code> 支持连续多步返回前一个单词并完整回滚快照。</p>
+      <p class="muted" style="margin-top:6px">巩固队列与出词穿插均持久化/受最近冷却窗口保护（最多连出 2 条巩固词后穿插新词/待复习词，绝不机械死磕 A→B→A→B）。</p>
     </div>
 
     <div class="ref-card">
-      <h4>2. 墨墨风格 1-2-3 记忆交互与快捷键</h4>
+      <h4>2. 键盘快捷键与语音流程</h4>
       <div class="ref-kv-grid">
-        <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>Stage 1 先判断（认识 / 模糊 / 忘记）→ 自动展开释义核对；再按同键或 <kbd>Space</kbd>/<kbd>Enter</kbd> 推进（或改判其他键）</span></div>
-        <div><kbd>Space</kbd><span>Stage 1：👁 瞄一眼（暂看释义不评分）；Stage 2：确认并推进下一词</span></div>
+        <div><kbd>Space</kbd><span>看提示 / 收起释义与词源详情（不触发评分）</span></div>
+        <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>认识 / 不确定 / 不认识 专用直接 Pass 并推进下一词</span></div>
         <div><kbd>W</kbd> / <kbd>4</kbd><span>✓ 熟知（直接标为已牢记并移出复习队列，支持 ← 撤销）</span></div>
         <div><kbd>R</kbd> / <kbd>E</kbd><span>英音 (Sonia) / 美音 (Jenny) 读单词</span></div>
         <div><kbd>S</kbd> / <kbd>G</kbd> / <kbd>T</kbd> / <kbd>Z</kbd><span>读例句 / 微上标 / 揭晓中文 / 返回上一词</span></div>
@@ -2321,8 +2227,6 @@ function bindEvents() {
     activeRun = '1';
     sessionOverrideQueue = null;
     stage = 'recall';
-    pendingGrade = null;
-    peekMeaning = false;
     interpEditorOpen = false;
     expandedOverflowCardId = null;
     currentCard = null;
@@ -2339,8 +2243,6 @@ function bindEvents() {
     activeRun = e.target.value;
     sessionOverrideQueue = null;
     stage = 'recall';
-    pendingGrade = null;
-    peekMeaning = false;
     interpEditorOpen = false;
     expandedOverflowCardId = null;
     currentCard = null;
@@ -2501,10 +2403,19 @@ function bindEvents() {
     state.autoPlayExample = e.target.checked;
     saveState(state);
   });
-  $('#toggle-fast-know')?.addEventListener('change', (e) => {
-    state.fastKnow = e.target.checked;
+  $('#toggle-allow-fuzzy-graduate')?.addEventListener('change', (e) => {
+    state.allowFuzzyGraduate = e.target.checked;
     saveState(state);
+    renderCurrentCard();
   });
+  $$('#study-order-pills .zh-lvl-btn').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.studyOrderMode = ['balanced', 'review-first', 'shuffle'].includes(btn.dataset.order) ? btn.dataset.order : 'balanced';
+      $$('#study-order-pills .zh-lvl-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      saveState(state);
+      refreshQueueAndCard(true);
+    })
+  );
   $('#toggle-memory-history')?.addEventListener('change', (e) => {
     state.showMemoryHistoryBeforeAnswer = e.target.checked;
     saveState(state);
@@ -2542,13 +2453,9 @@ function bindEvents() {
     e.currentTarget.blur();
     gradeWellFamiliar();
   });
-  $('#btn-verify-next')?.addEventListener('click', (e) => {
-    e.currentTarget.blur();
-    commitPendingGrade();
-  });
-  $('#stage2-actions [data-action="know"]').addEventListener('click', () => handleGradePress('know'));
-  $('#stage2-actions [data-action="fuzzy"]').addEventListener('click', () => handleGradePress('fuzzy'));
-  $('#stage2-actions [data-action="forgot"]').addEventListener('click', () => handleGradePress('forgot'));
+  $('#stage2-actions [data-action="know"]').addEventListener('click', () => gradeAndAdvance('know'));
+  $('#stage2-actions [data-action="fuzzy"]').addEventListener('click', () => gradeAndAdvance('fuzzy'));
+  $('#stage2-actions [data-action="forgot"]').addEventListener('click', () => gradeAndAdvance('forgot'));
 
   $('#btn-undo').addEventListener('click', undoLastGrade);
   $('#btn-study-again').addEventListener('click', () => {
@@ -2718,15 +2625,12 @@ function bindEvents() {
     if (e.code === 'Space') {
       e.preventDefault();
       toggleHintDetail();
-    } else if (e.key === 'Enter' && stage === 'detail' && pendingGrade) {
-      e.preventDefault();
-      commitPendingGrade();
     } else if (e.key === '1') {
-      handleGradePress('know');
+      gradeAndAdvance('know');
     } else if (e.key === '2') {
-      handleGradePress('fuzzy');
+      gradeAndAdvance('fuzzy');
     } else if (e.key === '3') {
-      handleGradePress('forgot');
+      gradeAndAdvance('forgot');
     } else if (e.key === '4' || e.key === 'w' || e.key === 'W') {
       gradeWellFamiliar();
     } else if (e.key === 'r' || e.key === 'R') {
@@ -2766,7 +2670,10 @@ function init() {
   $('#toggle-card-tags').checked = Boolean(state.showCardTags);
   $('#toggle-autoplay').checked = Boolean(state.autoPlayAudio);
   $('#toggle-autoplay-example').checked = Boolean(state.autoPlayExample);
-  if ($('#toggle-fast-know')) $('#toggle-fast-know').checked = Boolean(state.fastKnow);
+  if ($('#toggle-allow-fuzzy-graduate')) $('#toggle-allow-fuzzy-graduate').checked = state.allowFuzzyGraduate !== false;
+  $$('#study-order-pills .zh-lvl-btn').forEach((btn) =>
+    btn.classList.toggle('active', btn.dataset.order === (state.studyOrderMode || 'balanced'))
+  );
   if ($('#toggle-memory-history')) $('#toggle-memory-history').checked = state.showMemoryHistoryBeforeAnswer !== false;
   if ($('#toggle-sound-effects')) $('#toggle-sound-effects').checked = state.soundEffects !== false;
   $$('#pos-lang-pills .zh-lvl-btn').forEach((btn) =>

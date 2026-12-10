@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.27.1 (2026-12-10)
+- **Restored `Space` & `1/2/3` Direct Interaction + Upgraded MaiMemo Anti-Repeat Fuzzy/Forgot Recall Engine**:
+  - **Direct Ergonomics Restored**: `Space` cleanly toggles Stage 1 (`recall`) ↔ Stage 2 (`detail`) without grading; `1` (`Know`), `2` (`Fuzzy`), `3` (`Forgot`) immediately grade and advance in 1 tap (keeping `✓ 熟知 [W]` and Stage 2 `✎ 调整释义`).
+  - **MaiMemo-Aligned Intraday Fuzzy/Forgot Engine (`src/srs.js`)**:
+    - Differentiated `Fuzzy` (`1×` consolidation pass, `5–8` card jittered gap, auto-graduates after `3` fuzzy touches via `允许模糊完成复习`) vs. `Forgot` (`2×` passes, `3–5` → `7–10` card escalating jittered gaps, widens to `6–9` after `≥3` misses).
+    - Added **3-card anti-repeat cooldown (`minAntiRepeatCooldown: 3`)**, **`maxConsecutiveIntraday: 2`** cap so fresh/due cards keep interleaving instead of `A → B → A → B` ping-pong, and **`出词与复习穿插策略`** (`交叉均衡` / `先复习` / `随机`).
+
 ## v0.27.0 (2026-12-10)
 - **MaiMemo-Aligned 1-2-3 Memory Interaction (`Recall → Verify → Advance`)**:
   - **Two-Step Verify Flow**: Pressing `1` (`Know`), `2` (`Fuzzy`), or `3` (`Forgot`) in Stage 1 expands Stage 2 in-place instead of skipping blind, highlighting the pending selection and advancing on `Space` / `Enter` / pressing the same grade again (or switching grades mid-verify); added Settings toggle **`极速过词` (`fastKnow`)** for 1-tap `1` pass.

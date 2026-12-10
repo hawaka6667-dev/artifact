@@ -10,12 +10,20 @@ const LEGACY_KEY = 'astro_memo_state_v1';
 const DAY_MS = 86400_000;
 
 export const INTRADAY_CONFIG = {
-  passesRequired: 2,
-  forgotInitialGap: 1,
-  forgotPassGap: 4,
-  fuzzyInitialGap: 3,
-  fuzzyPassGap: 6,
+  forgotPassesRequired: 2,
+  fuzzyPassesRequired: 1,
+  forgotInitialGapRange: [3, 5],
+  forgotPassGapRange: [7, 10],
+  fuzzyInitialGapRange: [5, 8],
+  fuzzyPassGapRange: [6, 9],
+  maxFuzzyTouchesPerDay: 3,
+  minAntiRepeatCooldown: 3,
+  maxConsecutiveIntraday: 2,
 };
+
+function randomGap([min, max]) {
+  return min + Math.floor(Math.random() * (max - min + 1));
+}
 
 export function todayKey(ts = Date.now()) {
   const d = new Date(ts);
@@ -49,7 +57,8 @@ export function createDefaultState() {
     zhHoverPeek: false,
     autoPlayAudio: true,
     autoPlayExample: true,
-    fastKnow: false,
+    allowFuzzyGraduate: true,
+    studyOrderMode: 'balanced', // 'balanced' (interleave due/new + jitter) | 'review-first' | 'shuffle'
     showMemoryHistoryBeforeAnswer: true,
     soundEffects: true,
     posDisplayLang: 'en',
@@ -111,7 +120,8 @@ export function loadState(now = Date.now()) {
       zhPeekOnClick: parsed?.zhPeekOnClick !== undefined ? Boolean(parsed.zhPeekOnClick) : true,
       zhHoverPeek: parsed?.zhHoverPeek !== undefined ? Boolean(parsed.zhHoverPeek) : false,
       autoPlayExample: parsed?.autoPlayExample !== undefined ? Boolean(parsed.autoPlayExample) : true,
-      fastKnow: Boolean(parsed?.fastKnow),
+      allowFuzzyGraduate: parsed?.allowFuzzyGraduate !== undefined ? Boolean(parsed.allowFuzzyGraduate) : true,
+      studyOrderMode: ['balanced', 'review-first', 'shuffle'].includes(parsed?.studyOrderMode) ? parsed.studyOrderMode : 'balanced',
       showMemoryHistoryBeforeAnswer: parsed?.showMemoryHistoryBeforeAnswer !== undefined ? Boolean(parsed.showMemoryHistoryBeforeAnswer) : true,
       soundEffects: parsed?.soundEffects !== undefined ? Boolean(parsed.soundEffects) : true,
       posDisplayLang: parsed?.posDisplayLang === 'zh' ? 'zh' : 'en',
@@ -251,46 +261,57 @@ export function previewIntervals(prev, lang = 'zh') {
   };
 }
 
-export function previewButtonHints(prev, intradayEntry, lang = 'zh') {
+export function previewButtonHints(prev, intradayEntry, lang = 'zh', opts = {}) {
+  const allowFuzzyGrad = opts.allowFuzzyGraduate !== false;
   if (lang === 'en') {
     if (intradayEntry) {
       const remainingAfterKnow = intradayEntry.passesRequired - (intradayEntry.passesDone + 1);
-      const passGap = intradayEntry.mode === 'forgot' ? INTRADAY_CONFIG.forgotPassGap : INTRADAY_CONFIG.fuzzyPassGap;
+      const passRange =
+        intradayEntry.mode === 'forgot' ? INTRADAY_CONFIG.forgotPassGapRange : INTRADAY_CONFIG.fuzzyPassGapRange;
       const lockedDays = formatIntervalLabel(prev.intervalDays || 1, 'en');
+      const fuzzyTouches = (intradayEntry.fuzzyTouches || 0) + 1;
+      const fuzzyGradNow = allowFuzzyGrad && fuzzyTouches >= INTRADAY_CONFIG.maxFuzzyTouchesPerDay;
       return {
         know:
           remainingAfterKnow <= 0
             ? `Graduated (${lockedDays} next)`
-            : `Pass ${intradayEntry.passesDone + 1}/${intradayEntry.passesRequired} · In ${passGap} cards`,
-        fuzzy: `Reset · In ${INTRADAY_CONFIG.fuzzyInitialGap} cards`,
-        forgot: `Reset · In ${INTRADAY_CONFIG.forgotInitialGap} card`,
+            : `Pass ${intradayEntry.passesDone + 1}/${intradayEntry.passesRequired} · In ${passRange[0]}–${passRange[1]} cards`,
+        fuzzy: fuzzyGradNow
+          ? `Max fuzzy (${fuzzyTouches}/${INTRADAY_CONFIG.maxFuzzyTouchesPerDay}) · Done today`
+          : `In ${INTRADAY_CONFIG.fuzzyPassGapRange[0]}–${INTRADAY_CONFIG.fuzzyPassGapRange[1]} cards`,
+        forgot: `Reset · In ${INTRADAY_CONFIG.forgotInitialGapRange[0]}–${INTRADAY_CONFIG.forgotInitialGapRange[1]} cards`,
       };
     }
     const nextMap = previewIntervals(prev, 'en');
     return {
       know: `${nextMap.know} · Done today`,
-      fuzzy: `In ${INTRADAY_CONFIG.fuzzyInitialGap} cards · Need ${INTRADAY_CONFIG.passesRequired}×`,
-      forgot: `In ${INTRADAY_CONFIG.forgotInitialGap} card · Need ${INTRADAY_CONFIG.passesRequired}×`,
+      fuzzy: `In ${INTRADAY_CONFIG.fuzzyInitialGapRange[0]}–${INTRADAY_CONFIG.fuzzyInitialGapRange[1]} cards · ${INTRADAY_CONFIG.fuzzyPassesRequired}× pass`,
+      forgot: `In ${INTRADAY_CONFIG.forgotInitialGapRange[0]}–${INTRADAY_CONFIG.forgotInitialGapRange[1]} cards · ${INTRADAY_CONFIG.forgotPassesRequired}× pass`,
     };
   }
   if (intradayEntry) {
     const remainingAfterKnow = intradayEntry.passesRequired - (intradayEntry.passesDone + 1);
-    const passGap = intradayEntry.mode === 'forgot' ? INTRADAY_CONFIG.forgotPassGap : INTRADAY_CONFIG.fuzzyPassGap;
+    const passRange =
+      intradayEntry.mode === 'forgot' ? INTRADAY_CONFIG.forgotPassGapRange : INTRADAY_CONFIG.fuzzyPassGapRange;
     const lockedDays = formatIntervalLabel(prev.intervalDays || 1, 'zh');
+    const fuzzyTouches = (intradayEntry.fuzzyTouches || 0) + 1;
+    const fuzzyGradNow = allowFuzzyGrad && fuzzyTouches >= INTRADAY_CONFIG.maxFuzzyTouchesPerDay;
     return {
       know:
         remainingAfterKnow <= 0
           ? `巩固完成 · 今日结束 (${lockedDays}复)`
-          : `巩固 ${intradayEntry.passesDone + 1}/${intradayEntry.passesRequired} · 隔${passGap}词再检`,
-      fuzzy: `重置进度 · 隔${INTRADAY_CONFIG.fuzzyInitialGap}词再见`,
-      forgot: `重置进度 · 隔${INTRADAY_CONFIG.forgotInitialGap}词重背`,
+          : `巩固 ${intradayEntry.passesDone + 1}/${intradayEntry.passesRequired} · 隔${passRange[0]}~${passRange[1]}词再检`,
+      fuzzy: fuzzyGradNow
+        ? `模糊达${INTRADAY_CONFIG.maxFuzzyTouchesPerDay}次 · 今日结词 (${lockedDays}复)`
+        : `隔${INTRADAY_CONFIG.fuzzyPassGapRange[0]}~${INTRADAY_CONFIG.fuzzyPassGapRange[1]}词再见`,
+      forgot: `重置巩固 · 隔${INTRADAY_CONFIG.forgotInitialGapRange[0]}~${INTRADAY_CONFIG.forgotInitialGapRange[1]}词重背`,
     };
   }
   const nextMap = previewIntervals(prev, 'zh');
   return {
     know: `${nextMap.know} · 今日结束`,
-    fuzzy: `隔${INTRADAY_CONFIG.fuzzyInitialGap}词再见 · 需巩固${INTRADAY_CONFIG.passesRequired}次`,
-    forgot: `隔${INTRADAY_CONFIG.forgotInitialGap}词重背 · 需巩固${INTRADAY_CONFIG.passesRequired}次`,
+    fuzzy: `隔${INTRADAY_CONFIG.fuzzyInitialGapRange[0]}~${INTRADAY_CONFIG.fuzzyInitialGapRange[1]}词再见 · 巩固${INTRADAY_CONFIG.fuzzyPassesRequired}次`,
+    forgot: `隔${INTRADAY_CONFIG.forgotInitialGapRange[0]}~${INTRADAY_CONFIG.forgotInitialGapRange[1]}词重背 · 巩固${INTRADAY_CONFIG.forgotPassesRequired}次`,
   };
 }
 
@@ -364,6 +385,7 @@ export function applyReview(state, cardMetaOrId, rating, now = Date.now(), scope
     else log.know += 1;
 
     if (rating === 'forgot' || rating === 'fuzzy') {
+      const isForgot = rating === 'forgot';
       state.intraday.push({
         id: cardId,
         book,
@@ -371,8 +393,10 @@ export function applyReview(state, cardMetaOrId, rating, now = Date.now(), scope
         mode: rating,
         initialRating: rating,
         passesDone: 0,
-        passesRequired: INTRADAY_CONFIG.passesRequired,
-        gap: rating === 'forgot' ? INTRADAY_CONFIG.forgotInitialGap : INTRADAY_CONFIG.fuzzyInitialGap,
+        passesRequired: isForgot ? INTRADAY_CONFIG.forgotPassesRequired : INTRADAY_CONFIG.fuzzyPassesRequired,
+        fuzzyTouches: isForgot ? 0 : 1,
+        forgotTouches: isForgot ? 1 : 0,
+        gap: randomGap(isForgot ? INTRADAY_CONFIG.forgotInitialGapRange : INTRADAY_CONFIG.fuzzyInitialGapRange),
         dayKey: key,
         updatedAt: now,
       });
@@ -387,19 +411,33 @@ export function applyReview(state, cardMetaOrId, rating, now = Date.now(), scope
         state.intraday.splice(existingIdx, 1);
         log.graduated = (log.graduated || 0) + 1;
       } else {
-        entry.gap = entry.mode === 'forgot' ? INTRADAY_CONFIG.forgotPassGap : INTRADAY_CONFIG.fuzzyPassGap;
+        const range = entry.mode === 'forgot' ? INTRADAY_CONFIG.forgotPassGapRange : INTRADAY_CONFIG.fuzzyPassGapRange;
+        entry.gap = randomGap(range);
         entry.updatedAt = now;
         state.intraday[existingIdx] = entry;
       }
     } else if (rating === 'fuzzy') {
-      entry.passesDone = 0;
-      entry.gap = INTRADAY_CONFIG.fuzzyInitialGap;
-      entry.updatedAt = now;
-      state.intraday[existingIdx] = entry;
+      entry.fuzzyTouches = (entry.fuzzyTouches || 0) + 1;
+      // MaiMemo "允许模糊完成复习": avoid endless 0/2 reset loops when fuzzy repeats
+      if (state.allowFuzzyGraduate !== false && entry.fuzzyTouches >= INTRADAY_CONFIG.maxFuzzyTouchesPerDay) {
+        state.intraday.splice(existingIdx, 1);
+        log.graduated = (log.graduated || 0) + 1;
+      } else {
+        entry.passesDone = 0;
+        entry.passesRequired = INTRADAY_CONFIG.fuzzyPassesRequired;
+        entry.gap = randomGap(INTRADAY_CONFIG.fuzzyPassGapRange);
+        entry.updatedAt = now;
+        state.intraday[existingIdx] = entry;
+      }
     } else {
+      entry.forgotTouches = (entry.forgotTouches || 0) + 1;
       entry.passesDone = 0;
       entry.mode = 'forgot';
-      entry.gap = INTRADAY_CONFIG.forgotInitialGap;
+      entry.passesRequired = INTRADAY_CONFIG.forgotPassesRequired;
+      // Gently widen gap after >=3 misses so learner isn't trapped hammering 1 card
+      const range =
+        entry.forgotTouches >= 3 ? [6, 9] : INTRADAY_CONFIG.forgotInitialGapRange;
+      entry.gap = randomGap(range);
       entry.updatedAt = now;
       state.intraday[existingIdx] = entry;
     }
@@ -444,6 +482,33 @@ export function getScopedIntradayItems(state, book, runFilter, now = Date.now())
   );
 }
 
+function interleaveBalancedQueue(dueCards, newCards, mode = 'balanced') {
+  if (mode === 'shuffle') {
+    const combined = [...dueCards, ...newCards];
+    for (let i = combined.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [combined[i], combined[j]] = [combined[j], combined[i]];
+    }
+    return combined;
+  }
+  if (mode === 'review-first' || !dueCards.length || !newCards.length) {
+    return [...dueCards, ...newCards];
+  }
+  // Balanced MaiMemo-style cross-interleaving: 2–3 due reviews, then 1 new card
+  const out = [];
+  let di = 0;
+  let ni = 0;
+  while (di < dueCards.length || ni < newCards.length) {
+    for (let k = 0; k < 2 && di < dueCards.length; k++) {
+      out.push(dueCards[di++]);
+    }
+    if (ni < newCards.length) {
+      out.push(newCards[ni++]);
+    }
+  }
+  return out;
+}
+
 export function buildStudyQueue(cards, state, runFilter, now = Date.now(), book = state.activeBook || 'astro') {
   pruneStaleIntraday(state, now);
   const scoped = runFilter === 'all' ? cards : cards.filter((c) => c.run === Number(runFilter));
@@ -457,46 +522,70 @@ export function buildStudyQueue(cards, state, runFilter, now = Date.now(), book 
     if (p.status === 'new') {
       fresh.push(card);
     } else if (p.dueAt <= now) {
-      due.push({ card, dueAt: p.dueAt });
+      due.push({ card, dueAt: p.dueAt, ease: p.ease ?? 2.5 });
     }
   }
 
-  due.sort((a, b) => a.dueAt - b.dueAt);
+  // Prioritize lower ease / more overdue cards without locking into strict static order
+  due.sort((a, b) => a.dueAt - b.dueAt || a.ease - b.ease);
+  const dueCards = due.map((x) => x.card);
   const consolidating = getScopedIntradayItems(state, book, runFilter, now);
+  const queue = interleaveBalancedQueue(dueCards, fresh, state.studyOrderMode || 'balanced');
   return {
-    dueCards: due.map((x) => x.card),
+    dueCards,
     newCards: fresh,
     consolidating,
-    queue: [...due.map((x) => x.card), ...fresh],
+    queue,
   };
 }
 
 /**
- * Selects next study card with MaiMemo intraday priority:
- * 1. Intraday items whose buffer gap <= 0 (avoiding the just-graded card if alternatives exist).
- * 2. Scheduled due cards, then fresh new cards.
- * 3. If main queue is empty, pull remaining intraday consolidation cards sorted by smallest gap.
+ * Selects next study card with MaiMemo intraday spacing & anti-repeat protection:
+ * 1. Ready intraday items (gap <= 0) not seen in the recent cooldown window, capped by maxConsecutiveIntraday
+ *    so fresh/due words keep flowing instead of trapping the user in an A-B-A-B loop.
+ * 2. Interleaved due/new queue cards.
+ * 3. Tail-end fallback when main queue is empty: avoid immediate back-to-back repeats whenever alternatives exist.
  */
-export function pickNextStudyCard(cards, state, book, runFilter, lastGradedId = null, now = Date.now()) {
+export function pickNextStudyCard(cards, state, book, runFilter, lastGradedIdOrCtx = null, now = Date.now()) {
+  const ctx =
+    lastGradedIdOrCtx && typeof lastGradedIdOrCtx === 'object'
+      ? lastGradedIdOrCtx
+      : { lastGradedId: lastGradedIdOrCtx, recentIds: lastGradedIdOrCtx ? [lastGradedIdOrCtx] : [], consecutiveIntraday: 0 };
+  const lastGradedId = ctx.lastGradedId || null;
+  const recentIds = Array.isArray(ctx.recentIds) ? ctx.recentIds : lastGradedId ? [lastGradedId] : [];
+  const consecutiveIntraday = Number(ctx.consecutiveIntraday || 0);
+  const recentCooldown = new Set(recentIds.slice(-INTRADAY_CONFIG.minAntiRepeatCooldown));
+
   const queueData = buildStudyQueue(cards, state, runFilter, now, book);
   const findById = (id) => cards.find((c) => c.id === id) || null;
   const items = queueData.consolidating;
 
-  const ready = items
-    .filter((i) => i.gap <= 0 && i.id !== lastGradedId)
-    .sort((a, b) => a.updatedAt - b.updatedAt);
-  if (ready.length > 0) {
-    const picked = findById(ready[0].id);
-    if (picked) return { card: picked, queueData, isIntraday: true };
+  const canPullIntraday =
+    queueData.queue.length === 0 || consecutiveIntraday < INTRADAY_CONFIG.maxConsecutiveIntraday;
+
+  if (canPullIntraday) {
+    const ready = items
+      .filter((i) => i.gap <= 0 && i.id !== lastGradedId && !recentCooldown.has(i.id))
+      .sort((a, b) => a.gap - b.gap || a.updatedAt - b.updatedAt);
+    if (ready.length > 0) {
+      const picked = findById(ready[0].id);
+      if (picked) return { card: picked, queueData, isIntraday: true };
+    }
   }
 
   if (queueData.queue.length > 0) {
-    return { card: queueData.queue[0], queueData, isIntraday: false };
+    const nextMain = queueData.queue.find((c) => c.id !== lastGradedId) || queueData.queue[0];
+    return { card: nextMain, queueData, isIntraday: false };
   }
 
   if (items.length > 0) {
-    const nonSame = items.filter((i) => i.id !== lastGradedId).sort((a, b) => a.gap - b.gap || a.updatedAt - b.updatedAt);
-    const chosen = nonSame[0] || items[0];
+    const cooled = items
+      .filter((i) => i.id !== lastGradedId && !recentCooldown.has(i.id))
+      .sort((a, b) => a.gap - b.gap || a.updatedAt - b.updatedAt);
+    const nonSame = items
+      .filter((i) => i.id !== lastGradedId)
+      .sort((a, b) => a.gap - b.gap || a.updatedAt - b.updatedAt);
+    const chosen = cooled[0] || nonSame[0] || items[0];
     const picked = findById(chosen.id);
     if (picked) return { card: picked, queueData, isIntraday: true };
   }

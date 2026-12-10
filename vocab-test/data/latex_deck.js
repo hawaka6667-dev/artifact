@@ -119,7 +119,7 @@ export const LATEX_DECK = [
     "word": "eta",
     "symbol": "η",
     "latexCmd": "\\eta",
-    "cloakRegex": "\\beta\\b",
+    "cloakRegex": "\\eta\\b",
     "ipa": "/ˈiːtə/",
     "respell": "",
     "zh": "伊塔（学习率 / 效率 / 黏度）",

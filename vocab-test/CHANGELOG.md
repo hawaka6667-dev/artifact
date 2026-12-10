@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.27.8 (2026-12-10)
+- **Unified LaTeX Symbol Cards + Greek→English Mapping & Audio/Cloze Fixes**:
+  - Removed the two-part `∇→\nabla` / `\nabla→∇` direction split so every LaTeX card displays **symbol + `\command` + English word + IPA/audio** directly on Stage 1 (no more `______` cloze blanks or muted audio on LaTeX cards).
+  - Added clear Greek-to-Latin/English alphabet mapping badges (`EN: a ↔ alpha`, `EN: b ↔ beta`, `EN: g ↔ gamma`, etc.) on all lowercase and uppercase Greek letter cards.
+  - Demoted noisy first-person forum chatter (`Edit:`, `alpha-maleness`, etc.) in cue ranking and fixed the `eta` `cloakRegex` typo.
+
 ## v0.27.7 (2026-12-10)
 - **Vivid Real-World Scene Cues Across All 62 Countries/Regions & Unicode Tokenizer Fix**:
   - Enriched every entry in `regions_deck` (62/62) with concrete, memorable real-world cultural, gaming (`Kingdom Rush` -> Uruguay), film (`Star Wars` -> Tunisia, `GoldenEye`/`Contact` -> Puerto Rico, `Pirates of the Caribbean` -> Saint Vincent), tech (`.tv` -> Tuvalu, ultrafast lasers -> Lithuania), science (Oklo natural reactor -> Gabon), sports (Monaco/Baku/Bahrain F1), and wildlife hooks prioritized directly at the top of Context Inference.

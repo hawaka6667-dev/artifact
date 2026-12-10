@@ -493,11 +493,30 @@ html[data-card-zh-peek="1"] .zh-maskable * {
   color: #f8fafc;
 }
 
-.card-word.card-latex-cmd {
+.latex-cmd-chip {
   font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-size: 13px;
   font-weight: 600;
   color: var(--sky);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 5px;
+  padding: 1px 7px;
+  user-select: all;
+}
+.latex-en-word {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f1f5fc;
+}
+.greek-en-map {
+  font-size: 11px;
+  font-weight: 600;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 999px;
+  padding: 1px 8px;
 }
 
 .deck-latex-badge {

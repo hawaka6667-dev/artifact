@@ -99,7 +99,6 @@ let activeBook = state.activeBook || 'astro';
 let activeView = 'study';
 let activeRun = '1';
 let starDirection = 'star-to-bayer';
-let latexDirection = 'sym-to-cmd';
 let currentCard = null;
 let stage = 'recall'; // 'recall' (confirm Space) | 'detail' (grade 1/2/3)
 let interpEditorOpen = false;
@@ -148,6 +147,35 @@ function escapeHtml(str) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 }
+
+const GREEK_LATIN_MAP = {
+  alpha: 'A / a',
+  beta: 'B / b',
+  gamma: 'G / g (Latin C, G)',
+  delta: 'D / d',
+  epsilon: 'E / e',
+  varepsilon: 'E / e',
+  zeta: 'Z / z',
+  eta: 'H / ē (long e)',
+  theta: 'Th / th',
+  vartheta: 'Th / th',
+  iota: 'I / i',
+  kappa: 'K / k',
+  lambda: 'L / l',
+  mu: 'M / m',
+  nu: 'N / n',
+  xi: 'X / x',
+  pi: 'P / p',
+  rho: 'R / r',
+  sigma: 'S / s',
+  tau: 'T / t',
+  upsilon: 'U, Y / u, y',
+  phi: 'Ph / ph',
+  varphi: 'Ph / ph',
+  chi: 'Ch, Kh / kh',
+  psi: 'Ps / ps',
+  omega: 'O / ō (long o)',
+};
 
 function buildTargetRegex(word, card = null) {
   if (card?.kind === 'latex' && card.cloakRegex) {
@@ -376,9 +404,12 @@ function scoreExampleCue(ex, card) {
   if (en.length >= 45 && en.length <= 165) score += 14;
   else if (en.length > 210 || en.length < 30) score -= 12;
 
-  // Demote dry academic boilerplate or generic weak photo/locator captions across all domains
-  if (/^\(\d+\)|^(We |Our |Here we|This study|In this paper|So far,|It is located in |Nearer the horizon|View of )|in this image taken by|unacceptable in Algol|Numbers are unacceptable/i.test(en)) {
-    score -= 35;
+  // Demote dry academic boilerplate or noisy first-person forum chatter across all domains
+  if (/^\(\d+\)|^(We |Our |Here we|This study|In this paper|So far,|It is located in |Nearer the horizon|View of |Edit:|I really |I do enjoy |I know the answer|Furthermore, I tried|Follow-up:)|alpha-maleness|in this image taken by|unacceptable in Algol|Numbers are unacceptable/i.test(en)) {
+    score -= 42;
+  }
+  if (/\s[.,;:]$/.test(en) || /told by me|tell me that/i.test(en)) {
+    score -= 14;
   }
   if (/^(In the Bayer catalog|Tonight astronomers|Astronomers catalog)/i.test(en)) {
     score -= 10;
@@ -475,7 +506,6 @@ function updateRunPills() {
   $('#run-select').value = activeRun;
 
   $('#star-direction-wrap').classList.toggle('hidden', !(activeBook === 'astro' && activeRun === '2'));
-  $('#latex-direction-wrap')?.classList.toggle('hidden', activeBook !== 'latex');
 }
 
 function applyUiLang(lang) {
@@ -499,8 +529,6 @@ function applyUiLang(lang) {
   setText('#btn-undo', tr(norm, 'prevWord'));
   setText('#btn-dir-s2b', tr(norm, 'starToBayer'));
   setText('#btn-dir-b2s', tr(norm, 'bayerToStar'));
-  setText('#btn-dir-s2c', tr(norm, 'symToCmd'));
-  setText('#btn-dir-c2s', tr(norm, 'cmdToSym'));
   setText('#empty-queue-title', tr(norm, 'emptyTitle'));
   setText('#empty-queue-sub', tr(norm, 'emptySub'));
   setText('#btn-study-again', tr(norm, 'emptyBtn'));
@@ -1164,8 +1192,7 @@ function renderCurrentCard() {
   const prog = getCardProgress(state, card.id);
   const showIpaFront = Boolean(state.showIpaFront);
   const reverseStarMode = card.kind === 'star' && activeBook === 'astro' && activeRun === '2' && starDirection === 'bayer-to-star';
-  const latexSymMode = card.kind === 'latex' && latexDirection !== 'cmd-to-sym';
-  const latexCmdMode = card.kind === 'latex' && latexDirection === 'cmd-to-sym';
+  const isLatexCard = card.kind === 'latex';
 
   const tags = [];
   if (card.kind === 'constellation') tags.push(`<span class="badge">星座</span>`);
@@ -1254,24 +1281,16 @@ function renderCurrentCard() {
         ? `${escapeHtml(card.word)} · <span class="zh-maskable">${escapeHtml(card.zh)}</span>`
         : escapeHtml(`所属星座: ${card.constellation} (${card.constellationZh})`);
     $('#card-subprompt').classList.remove('hidden');
-  } else if (latexSymMode) {
+  } else if (isLatexCard) {
     promptEl.textContent = card.symbol || card.word;
     promptEl.classList.add('card-latex-sym');
-    if (stage === 'detail') {
-      $('#card-subprompt').innerHTML = `<code>${escapeHtml(card.latexCmd || '')}</code> · ${escapeHtml(card.word)}`;
-      $('#card-subprompt').classList.remove('hidden');
-    } else {
-      $('#card-subprompt').classList.add('hidden');
-    }
-  } else if (latexCmdMode) {
-    promptEl.textContent = card.latexCmd || card.word;
-    promptEl.classList.add('card-latex-cmd');
-    if (stage === 'detail') {
-      $('#card-subprompt').innerHTML = `<strong style="font-size:13px">${escapeHtml(card.symbol || '')}</strong> · ${escapeHtml(card.word)}`;
-      $('#card-subprompt').classList.remove('hidden');
-    } else {
-      $('#card-subprompt').classList.add('hidden');
-    }
+    const greekKey = String(card.word || '').replace(/^capital\s+/i, '').toLowerCase();
+    const enLetter = GREEK_LATIN_MAP[greekKey];
+    const cmdHtml = card.latexCmd ? `<code class="latex-cmd-chip" title="LaTeX command">${escapeHtml(card.latexCmd)}</code>` : '';
+    const wordHtml = `<strong class="latex-en-word">${escapeHtml(card.word)}</strong>`;
+    const greekHtml = enLetter ? `<span class="greek-en-map">EN: ${escapeHtml(enLetter)} · ${escapeHtml(card.catalogType || '')}</span>` : '';
+    $('#card-subprompt').innerHTML = [cmdHtml, wordHtml, greekHtml].filter(Boolean).join(' ');
+    $('#card-subprompt').classList.remove('hidden');
   } else {
     promptEl.textContent = card.word;
     if (stage === 'detail' && card.kind === 'star') {
@@ -1297,7 +1316,7 @@ function renderCurrentCard() {
 
   const usIpa = lex.usphone ? `/${lex.usphone}/` : card.ipa || '—';
   const ukIpa = lex.ukphone ? `/${lex.ukphone}/` : card.ipa || '—';
-  const hideSpoilerStage1 = reverseStarMode || latexSymMode;
+  const hideSpoilerStage1 = reverseStarMode;
 
   const artLinkHost = $('#card-artifact-link');
   if (artLinkHost) {
@@ -1476,11 +1495,10 @@ function playFirstExample() {
   const first = primary[0] || getAllExamples(currentCard)[0];
   if (!first) return;
   const reverseHidden =
-    ((currentCard.kind === 'star' &&
+    (currentCard.kind === 'star' &&
       activeBook === 'astro' &&
       activeRun === '2' &&
-      starDirection === 'bayer-to-star') ||
-      (currentCard.kind === 'latex' && latexDirection !== 'cmd-to-sym')) &&
+      starDirection === 'bayer-to-star') &&
     stage === 'recall';
   const raw = first.en || '';
   const text = reverseHidden ? raw.replace(buildTargetRegex(currentCard.word, currentCard), 'blank') : raw;
@@ -1658,11 +1676,10 @@ function playStudyAudioSequence(card, { withExample = true } = {}) {
   pendingAudioUnlock = false;
   if (!card) return;
   const reverseHidden =
-    ((card.kind === 'star' &&
+    (card.kind === 'star' &&
       activeBook === 'astro' &&
       activeRun === '2' &&
-      starDirection === 'bayer-to-star') ||
-      (card.kind === 'latex' && latexDirection !== 'cmd-to-sym')) &&
+      starDirection === 'bayer-to-star') &&
     stage === 'recall';
   if (reverseHidden) return;
 
@@ -2460,15 +2477,6 @@ function bindEvents() {
     btn.addEventListener('click', () => {
       starDirection = btn.dataset.dir;
       $$('#star-direction-wrap .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
-      stage = 'recall';
-      renderCurrentCard();
-    })
-  );
-
-  $$('#latex-direction-wrap .seg-btn').forEach((btn) =>
-    btn.addEventListener('click', () => {
-      latexDirection = btn.dataset.dir;
-      $$('#latex-direction-wrap .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
       stage = 'recall';
       renderCurrentCard();
     })

@@ -392,12 +392,12 @@ var FEATURES=[
  {id:'riccioli',t:'crater',la:'Riccioli',lat:-3.3,lon:-74.6,d:146},
  {id:'hevelius',t:'crater',la:'Hevelius',lat:2.2,lon:-67.6,d:118},
  {id:'galilaei',t:'crater',la:'Galilaei',lat:10.5,lon:-62.7,d:15},
- {id:'a11',t:'mission',k:'crewed',la:'Apollo 11',lat:0.67,lon:23.47},
- {id:'a12',t:'mission',k:'crewed',la:'Apollo 12',lat:-3.01,lon:-23.42},
- {id:'a14',t:'mission',k:'crewed',la:'Apollo 14',lat:-3.65,lon:-17.47},
- {id:'a15',t:'mission',k:'crewed',la:'Apollo 15',lat:26.13,lon:3.63},
- {id:'a16',t:'mission',k:'crewed',la:'Apollo 16',lat:-8.97,lon:15.5},
- {id:'a17',t:'mission',k:'crewed',la:'Apollo 17',lat:20.19,lon:30.77},
+ {id:'a11',t:'mission',k:'crewed',ph:'https://apollojournals.org/alsj/a11/images11.html',la:'Apollo 11',lat:0.67,lon:23.47},
+ {id:'a12',t:'mission',k:'crewed',ph:'https://apollojournals.org/alsj/a12/images12.html',la:'Apollo 12',lat:-3.01,lon:-23.42},
+ {id:'a14',t:'mission',k:'crewed',ph:'https://apollojournals.org/alsj/a14/images14.html',la:'Apollo 14',lat:-3.65,lon:-17.47},
+ {id:'a15',t:'mission',k:'crewed',ph:'https://apollojournals.org/alsj/a15/images15.html',la:'Apollo 15',lat:26.13,lon:3.63},
+ {id:'a16',t:'mission',k:'crewed',ph:'https://apollojournals.org/alsj/a16/images16.html',la:'Apollo 16',lat:-8.97,lon:15.5},
+ {id:'a17',t:'mission',k:'crewed',ph:'https://apollojournals.org/alsj/a17/images17.html',la:'Apollo 17',lat:20.19,lon:30.77},
  {id:'luna9',t:'mission',k:'lander',la:'Luna 9',lat:7.08,lon:-64.37},
  {id:'surv1',t:'mission',k:'lander',la:'Surveyor 1',lat:-2.47,lon:-43.34},
  {id:'surv3',t:'mission',k:'lander',la:'Surveyor 3',lat:-3.02,lon:-23.42},
@@ -568,6 +568,7 @@ zh:{
  srcFeat:'地名的坐标与直径取自常见的 IAU/USGS 地名表并作了取整，约有零点几度的误差，不在 Wikipedia 该条目内。月相与天平动为示意模型：月龄决定日下点经度，天平动振幅取约 7.9°（经度）与 6.7°（纬度）。',
  srcColor:'满月的颜色：月面本身接近灰褐色（蓝光反射率约为红光的 80%），照片里的黄色主要来自月亮的高度。月亮越低，光穿过的大气越厚（大气质量 X），瑞利散射、臭氧和气溶胶按波长削弱光：透过率 = exp(−τ·X)。我用你的截图平均色拟合，得到约 8.9° 的高度，这只是估计，因为相机白平衡也会影响颜色。月食：地球本影与半影按几何计算（月球距离处本影半径约 2.65 个月球半径，半影约 4.71 个）。本影里的光是被地球大气折射的阳光，我沿着切线穿过大气的光线计算了瑞利散射、臭氧吸收（Chappuis 带）、气溶胶和云的透过率，并对太阳圆面积分。Danjon L 对应云量与平流层气溶胶。结果是全食时月面平均比满月暗约 11–15 星等，与观测的数量级一致，但没有计入大气散射的漫射光，细节不应当作测量值。',
  srcImg:'点击标签或列表里的名字，可飞到该处。',
+ cPhoto:'历史照片',phLink:'Apollo Lunar Surface Journal 图像库',
  ab:'审计',phb:'占位表面：未载入真实贴图',lRegion:'平原与区域',gRegion:'平原与区域',tRegion:'平原或区域',
  biR:'赤道半径',biP:'极半径',biF:'扁率',biRot:'自转周期',biTilt:'自转轴倾角',
  biFeat:'地名：目前有 {a} 条初始条目，坐标取整，东经为正，尚未逐条对照 IAU 地名表。',biNone:'地名：暂无。',
@@ -692,6 +693,7 @@ en:{
  srcFeat:'Feature coordinates and sizes are rounded values from the usual IAU/USGS gazetteer, good to a few tenths of a degree, and are not part of the Wikipedia article. Phase and libration are illustrative: lunar age sets the subsolar longitude, and libration amplitudes are about 7.9° (longitude) and 6.7° (latitude).',
  srcColor:'Full-moon colour: the lunar surface itself is a grey-brown (it reflects blue about 80% as well as red), and the yellow in the photo comes mostly from the Moon’s altitude. The lower the Moon, the more air the light crosses (airmass X), and Rayleigh scattering, ozone and aerosol remove light by wavelength: transmittance = exp(−τ·X). Fitting the mean colour of your screenshot gives an altitude of about 8.9°. That is only an estimate, since the camera’s white balance also shifts colour. Eclipse: Earth’s umbra and penumbra are geometric (at the Moon’s distance the umbra radius is about 2.65 Moon radii and the penumbra about 4.71). The light inside the umbra is sunlight refracted by Earth’s atmosphere. I traced rays along tangent paths through the atmosphere, including Rayleigh scattering, ozone absorption (Chappuis band), aerosol and cloud, and integrated over the Sun’s disc. Danjon L stands for cloud cover and stratospheric aerosol. In totality the Moon comes out about 11–15 magnitudes fainter than a full moon on average, the right order of magnitude, but diffuse scattered light is not modelled, so treat details as illustration, not measurement.',
  srcImg:'Click a label or a list entry to fly to it.',
+ cPhoto:'Historical photos',phLink:'Apollo Lunar Surface Journal image library',
  ab:'Audit',phb:'Placeholder surface: no real map loaded',lRegion:'Plains and regions',gRegion:'Plains and regions',tRegion:'Plain or region',
  biR:'Equatorial radius',biP:'Polar radius',biF:'flattening',biRot:'Rotation period',biTilt:'Axial tilt',
  biFeat:'Features: {a} seed entries so far, rounded coordinates, east-positive longitude, not yet checked one by one against the IAU gazetteer.',biNone:'Features: none yet.',
@@ -1277,6 +1279,7 @@ function showCard(id){
   if(f.d)dl+='<dt>'+(f.t==='mountain'?t('len'):t('diam'))+'</dt><dd>~'+f.d.toLocaleString('en-US')+' km</dd>';
   if(f.st==='plan'||f.st==='delay')dl+='<dt>'+t('cStatus')+'</dt><dd>'+t(f.st==='delay'?'stDelay':'stPlan')+'</dd>';
   if(ft.tgt)dl+='<dt>'+t('cTarget')+'</dt><dd>'+ft.tgt+'</dd>';
+  if(f.ph)dl+='<dt>'+t('cPhoto')+'</dt><dd><a href="'+f.ph+'" target="_blank" rel="noopener">'+t('phLink')+'</a></dd>';
   if(f.src)dl+='<dt>'+t('cSrc')+'</dt><dd><a href="'+f.src+'" target="_blank" rel="noopener">'+t('srcLink')+'</a>'+((f.st==='plan'||f.st==='delay')?' · '+t('cChecked')+' '+PLAN_ASOF:'')+'</dd>';
   $('cDl').innerHTML=dl;
   $('cNote').textContent=ft.note||'';$('cNote').hidden=!ft.note;

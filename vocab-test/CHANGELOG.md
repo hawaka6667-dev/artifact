@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.6 (2026-12-10)
+- **Clean Word Family (`同根词族`) Without Redundant Translations**:
+  - Removed noisy dictionary Chinese translations and `.zh-maskable` veil blocks from Stage 2 `同根词族` (`lex.rel`), rendering deduplicated cognate chips (`word (pos)`) alongside `词形变化`.
+  - Localized Stage 2 metadata headers (`Word Forms` / `Word Family` / `Collocations` / `Usage Notes`) and scoped `.zh-maskable` directly to `.etym-text` so the source badge (`wiktionary`) stays clean next to veiled Chinese etymology text.
+
 ## v0.27.5 (2026-12-10)
 - **Wikipedia Hover Previews, Moegirlpedia 黑幕 Veil, Space Audio Fix & Direct Etymology**:
   - **Wikipedia-Style Hovercards (`shared/artifact-link.js`)**: Removed the `Ctrl` modifier requirement so plain hover (`240ms` dwell, or `0ms` with `Ctrl`) opens the embedded cross-artifact preview card automatically while normal click still opens `_blank`.

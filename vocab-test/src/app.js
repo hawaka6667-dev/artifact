@@ -1076,23 +1076,40 @@ function renderStage2Full(card) {
   if (wfsItems.length) {
     metaCards.push(`
       <div class="detail-item">
-        <div class="detail-label">词形变化</div>
+        <div class="detail-label">${escapeHtml(lang === 'en' ? 'Word Forms' : '词形变化')}</div>
         <div class="wfs-inline">${wfsItems.map((w) => `<span class="wf-chip">${escapeHtml(w.name)}: <strong>${escapeHtml(w.value)}</strong></span>`).join('')}</div>
       </div>
     `);
   }
   if (lex.rel?.length) {
-    metaCards.push(`
-      <div class="detail-item">
-        <div class="detail-label">同根词族</div>
-        <div class="detail-val">${lex.rel.map((r) => `<strong>${escapeHtml(r.word)}</strong> (${escapeHtml(r.pos)} <span class="zh-maskable">${escapeHtml(r.tran)}</span>)`).join(' · ')}</div>
-      </div>
-    `);
+    const relGroups = new Map();
+    for (const r of lex.rel) {
+      const w = String(r?.word || '').trim();
+      if (!w) continue;
+      const posList = relGroups.get(w) || [];
+      const posTag = r.pos ? formatPosTag(r.pos) : '';
+      if (posTag && !posList.includes(posTag)) posList.push(posTag);
+      relGroups.set(w, posList);
+    }
+    if (relGroups.size) {
+      const relChips = Array.from(relGroups.entries())
+        .map(
+          ([w, posList]) =>
+            `<span class="wf-chip"><strong>${escapeHtml(w)}</strong>${posList.length ? ` <span>(${escapeHtml(posList.join('/'))})</span>` : ''}</span>`
+        )
+        .join('');
+      metaCards.push(`
+        <div class="detail-item">
+          <div class="detail-label">${escapeHtml(lang === 'en' ? 'Word Family' : '同根词族')}</div>
+          <div class="wfs-inline">${relChips}</div>
+        </div>
+      `);
+    }
   }
   if (lex.phrases?.length) {
     metaCards.push(`
       <div class="detail-item">
-        <div class="detail-label">常用搭配</div>
+        <div class="detail-label">${escapeHtml(lang === 'en' ? 'Collocations' : '常用搭配')}</div>
         <div class="detail-val">${lex.phrases.map((p) => `<strong>${escapeHtml(p.phrase)}</strong> — <span class="zh-maskable">${escapeHtml(p.tran)}</span>`).join(' · ')}</div>
       </div>
     `);
@@ -1100,7 +1117,7 @@ function renderStage2Full(card) {
   if (lex.discriminate?.length) {
     metaCards.push(`
       <div class="detail-item">
-        <div class="detail-label">近义辨析</div>
+        <div class="detail-label">${escapeHtml(lang === 'en' ? 'Usage Notes' : '近义辨析')}</div>
         <div class="detail-val">${lex.discriminate.map((d) => `<strong>${escapeHtml(d.word)}</strong>: ${escapeHtml(d.usage)}`).join(' · ')}</div>
       </div>
     `);
@@ -1315,11 +1332,11 @@ function renderCurrentCard() {
           const text = String(et.text || '').trim();
           const hasZh = /[\u4e00-\u9fff]/.test(text);
           const srcTag = escapeHtml(et.source || 'etym');
-          return `<div class="etym-row${hasZh ? ' zh-maskable' : ''}"><span class="etym-src">${srcTag}</span><span class="etym-text">${escapeHtml(text)}</span></div>`;
+          return `<div class="etym-row"><span class="etym-src">${srcTag}</span><span class="etym-text${hasZh ? ' zh-maskable' : ''}">${escapeHtml(text)}</span></div>`;
         })
         .join('');
       etymWrap.innerHTML = `<div class="etym-head"><span>🧬 ${escapeHtml(lang === 'en' ? 'Etymology' : '词源')}</span></div><div class="etym-list">${rowsHtml}</div>`;
-      etymWrap.querySelectorAll('.etym-row:not(.zh-maskable) .etym-text').forEach((el) => {
+      etymWrap.querySelectorAll('.etym-text:not(.zh-maskable)').forEach((el) => {
         linkifyArtifactTerms(el, {
           excludeWords: hideSpoilerStage1 ? [card.word, ...String(card.word || '').split(/[\s-]+/)] : [],
         });

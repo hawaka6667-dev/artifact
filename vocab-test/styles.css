@@ -375,7 +375,7 @@ html[data-zh-trans="veil"][data-has-veil="1"]:not([data-card-zh-peek="1"]) .etym
 html[data-zh-trans="hide"]:not([data-card-zh-peek="1"]) .zh-maskable:not(.zh-peeked) {
   display: none !important;
 }
-html[data-zh-trans="hide"]:not([data-card-zh-peek="1"]) .card-etym-wrap:not(:has(.etym-row:not(.zh-maskable))) {
+html[data-zh-trans="hide"]:not([data-card-zh-peek="1"]) .card-etym-wrap:not(:has(.etym-text:not(.zh-maskable))) {
   display: none !important;
 }
 

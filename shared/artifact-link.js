@@ -1,9 +1,9 @@
 /**
- * Universal Cross-Artifact Link & Obsidian-Style Ctrl+Hover Preview Module.
+ * Universal Cross-Artifact Link & Wikipedia-Style Hover Preview Module.
  * Lives at /artifact/shared/artifact-link.js so any sibling /artifact/<slug>/ app
  * can link into other same-origin artifacts:
  *   - Normal click -> opens target deep-link in a new tab (_blank)
- *   - Ctrl (or Meta) + Hover -> opens a live Obsidian-style embedded preview card
+ *   - Hover (240ms dwell, or instant with Ctrl/Meta) -> opens live preview card
  */
 
 export const ARTIFACT_TARGETS = {
@@ -102,6 +102,7 @@ let initialized = false;
 let ctrlDown = false;
 let hoveredLinkEl = null;
 let cardEl = null;
+let hoverOpenTimer = null;
 let hideTimer = null;
 let currentEmbedUrl = '';
 
@@ -147,7 +148,10 @@ export function createArtifactLinkEl({
   a.dataset.alTarget = target;
   a.dataset.alQuery = query;
   a.dataset.alPlaceholder = placeholder ? '1' : '0';
-  a.title = `${query}${placeholder ? ' (Placeholder)' : ''} · Ctrl+悬停预览 / 点击新标签页打开`;
+  a.title =
+    runtimeOpts.lang === 'en'
+      ? `${query}${placeholder ? ' (Placeholder)' : ''} · Hover to preview / Click to open in new tab`
+      : `${query}${placeholder ? ' (占位)' : ''} · 悬停预览 / 点击新标签页打开`;
   a.textContent = text || query;
   return a;
 }
@@ -324,14 +328,42 @@ function showPreviewFor(linkEl) {
   positionCardNear(linkEl);
 }
 
+function clearHoverOpenTimer() {
+  if (hoverOpenTimer) {
+    clearTimeout(hoverOpenTimer);
+    hoverOpenTimer = null;
+  }
+}
+
+function scheduleShowCard(linkEl, delayMs = 240) {
+  clearHoverOpenTimer();
+  if (hideTimer) {
+    clearTimeout(hideTimer);
+    hideTimer = null;
+  }
+  if (!linkEl) return;
+  if (delayMs <= 0) {
+    showPreviewFor(linkEl);
+    return;
+  }
+  hoverOpenTimer = setTimeout(() => {
+    hoverOpenTimer = null;
+    if (hoveredLinkEl === linkEl && linkEl.isConnected) {
+      showPreviewFor(linkEl);
+    }
+  }, delayMs);
+}
+
 function scheduleHideCard() {
+  clearHoverOpenTimer();
   if (hideTimer) clearTimeout(hideTimer);
   hideTimer = setTimeout(() => {
     hideCardNow();
-  }, 220);
+  }, 240);
 }
 
 function hideCardNow() {
+  clearHoverOpenTimer();
   if (hideTimer) {
     clearTimeout(hideTimer);
     hideTimer = null;
@@ -348,7 +380,7 @@ export function initArtifactLinks({ baseRoot = '../', fromArtifact = 'vocab-test
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Control' || e.key === 'Meta') {
       ctrlDown = true;
-      if (hoveredLinkEl) showPreviewFor(hoveredLinkEl);
+      if (hoveredLinkEl) scheduleShowCard(hoveredLinkEl, 0);
     } else if (e.key === 'Escape') {
       hideCardNow();
     }
@@ -362,26 +394,29 @@ export function initArtifactLinks({ baseRoot = '../', fromArtifact = 'vocab-test
 
   window.addEventListener('blur', () => {
     ctrlDown = false;
+    clearHoverOpenTimer();
   });
 
   document.addEventListener('pointerover', (e) => {
     const link = e.target?.closest?.('[data-al-target]');
     if (!link) return;
     hoveredLinkEl = link;
-    if (hideTimer) {
-      clearTimeout(hideTimer);
-      hideTimer = null;
-    }
-    if (e.ctrlKey || e.metaKey || ctrlDown) {
-      showPreviewFor(link);
-    }
+    const instant = e.ctrlKey || e.metaKey || ctrlDown;
+    scheduleShowCard(link, instant ? 0 : 240);
   });
 
   document.addEventListener('pointerout', (e) => {
     const link = e.target?.closest?.('[data-al-target]');
     if (!link) return;
     if (e.relatedTarget && link.contains(e.relatedTarget)) return;
+    clearHoverOpenTimer();
     if (hoveredLinkEl === link) hoveredLinkEl = null;
     scheduleHideCard();
+  });
+
+  document.addEventListener('click', (e) => {
+    const link = e.target?.closest?.('[data-al-target]');
+    if (!link) return;
+    hideCardNow();
   });
 }

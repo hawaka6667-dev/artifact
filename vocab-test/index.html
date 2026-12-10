@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.27.4 · Word Recall</title>
+  <title>VocabTest [HACK] v0.27.5 · Word Recall</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -15,7 +15,7 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.27.4</span>
+          <span id="app-version-badge" class="proto-tag">v0.27.5</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -121,7 +121,7 @@
               <label class="pop-row"><input type="checkbox" id="toggle-ipa-front" checked /> <span id="lbl-ipa-front">正面显示音标</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-respell" checked /> <span id="lbl-respell">显示音近拼读 (respell)</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-ex-source" checked /> <span id="lbl-ex-source">显示例句来源标签</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-stage2-meta" checked /> <span id="lbl-stage2-meta">显示底部词形/词源</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-stage2-meta" checked /> <span id="lbl-stage2-meta">显示词源与词形搭配</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-card-tags" /> <span id="lbl-card-tags">显示顶栏词类/考纲标签</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-autoplay" checked /> <span id="lbl-autoplay">切词自动读单词</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-autoplay-example" checked /> <span id="lbl-autoplay-example">下一层自动读例句</span></label>
@@ -194,6 +194,9 @@
               </div>
             </div>
 
+            <!-- Direct Etymology Scaffold (Visible immediately in Stage 1 & Stage 2) -->
+            <div id="card-etym-wrap" class="card-etym-wrap hidden"></div>
+
             <!-- Stage 1: Untranslated English Context -->
             <div id="stage1-example-box" class="stage1-example hidden"></div>
 
@@ -215,7 +218,7 @@
           <footer class="action-dock" id="action-dock">
             <div class="dock-tools-row">
               <button id="btn-toggle-hint" type="button" class="hint-toggle-bar">
-                <span id="btn-toggle-hint-text">💡 看提示 · 展开释义与词源</span> <kbd>Space</kbd>
+                <span id="btn-toggle-hint-text">💡 看提示 · 展开释义详情</span> <kbd>Space</kbd>
               </button>
               <button id="btn-well-familiar" type="button" class="well-familiar-btn" title="标记为熟知词，不再安排复习 (W)">
                 <span id="btn-well-familiar-text">✓ 熟知</span> <kbd>W</kbd>

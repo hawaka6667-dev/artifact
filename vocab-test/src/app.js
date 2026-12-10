@@ -108,6 +108,7 @@ let expandedOverflowCardId = null;
 let actionHistory = [];
 let autoExampleTimer = null;
 let pendingAudioUnlock = false;
+let detailAutoPlayedCardId = null;
 let sessionOverrideQueue = null;
 let lastGradedId = null;
 let recentCardIds = [];
@@ -1080,17 +1081,6 @@ function renderStage2Full(card) {
       </div>
     `);
   }
-  if (lex.etym?.length) {
-    for (const et of lex.etym) {
-      const hasZh = /[\u4e00-\u9fff]/.test(et.text || '');
-      metaCards.push(`
-        <div class="detail-item detail-item-wide">
-          <div class="detail-label">词源 (${escapeHtml(et.source)})</div>
-          <div class="detail-val${hasZh ? ' zh-maskable' : ''}">${escapeHtml(et.text)}</div>
-        </div>
-      `);
-    }
-  }
   if (lex.rel?.length) {
     metaCards.push(`
       <div class="detail-item">
@@ -1313,6 +1303,34 @@ function renderCurrentCard() {
   $('#ipa-us').textContent = usIpa;
   $('#card-respell').textContent = state.showRespell && card.respell ? `(${card.respell})` : '';
 
+  const etymWrap = $('#card-etym-wrap');
+  if (etymWrap) {
+    const showEtymDirect =
+      Boolean(lex.etym?.length) &&
+      state.showMetaPanel !== false &&
+      !(hideSpoilerStage1 && stage === 'recall');
+    if (showEtymDirect) {
+      const rowsHtml = lex.etym
+        .map((et) => {
+          const text = String(et.text || '').trim();
+          const hasZh = /[\u4e00-\u9fff]/.test(text);
+          const srcTag = escapeHtml(et.source || 'etym');
+          return `<div class="etym-row${hasZh ? ' zh-maskable' : ''}"><span class="etym-src">${srcTag}</span><span class="etym-text">${escapeHtml(text)}</span></div>`;
+        })
+        .join('');
+      etymWrap.innerHTML = `<div class="etym-head"><span>🧬 ${escapeHtml(lang === 'en' ? 'Etymology' : '词源')}</span></div><div class="etym-list">${rowsHtml}</div>`;
+      etymWrap.querySelectorAll('.etym-row:not(.zh-maskable) .etym-text').forEach((el) => {
+        linkifyArtifactTerms(el, {
+          excludeWords: hideSpoilerStage1 ? [card.word, ...String(card.word || '').split(/[\s-]+/)] : [],
+        });
+      });
+      etymWrap.classList.remove('hidden');
+    } else {
+      etymWrap.classList.add('hidden');
+      etymWrap.innerHTML = '';
+    }
+  }
+
   const exBox = $('#stage1-example-box');
   if (stage === 'recall') {
     const { all: s1All, primary: examples, overflow: s1Overflow } = getCuratedExamples(card);
@@ -1476,11 +1494,26 @@ function applyTransAndRubyState() {
   root.dataset.hasVeil = hasVeil ? '1' : '0';
   root.dataset.zhPeek = peek ? '1' : '0';
   root.dataset.zhHover = hover ? '1' : '0';
+  const isHeimuVeil = transMode === 'veil';
   root.style.setProperty('--ruby-color', color);
   root.style.setProperty('--zh-text-alpha', textAlpha.toFixed(3));
-  root.style.setProperty('--zh-veil-bg', hasVeil ? `rgba(148, 163, 184, ${(0.16 * veilRatio).toFixed(3)})` : 'transparent');
-  root.style.setProperty('--zh-veil-border', hasVeil ? `rgba(148, 163, 184, ${(0.22 * veilRatio).toFixed(3)})` : 'transparent');
-  root.style.setProperty('--zh-veil-pad', hasVeil ? '1px 7px' : '0px');
+  root.style.setProperty(
+    '--zh-veil-bg',
+    !hasVeil
+      ? 'transparent'
+      : isHeimuVeil
+      ? `rgba(6, 8, 12, ${(0.28 + 0.72 * veilRatio).toFixed(3)})`
+      : `rgba(148, 163, 184, ${(0.12 * veilRatio).toFixed(3)})`
+  );
+  root.style.setProperty(
+    '--zh-veil-border',
+    !hasVeil
+      ? 'transparent'
+      : isHeimuVeil
+      ? `rgba(255, 255, 255, ${(0.09 * veilRatio).toFixed(3)})`
+      : `rgba(148, 163, 184, ${(0.2 * veilRatio).toFixed(3)})`
+  );
+  root.style.setProperty('--zh-veil-pad', hasVeil ? (isHeimuVeil ? '0 5px' : '1px 7px') : '0px');
   root.style.setProperty('--zh-mark-line', `rgba(56, 189, 248, ${(0.65 * textAlpha).toFixed(3)})`);
 
   $$('#zh-trans-pills .zh-lvl-btn').forEach((btn) =>
@@ -1645,6 +1678,7 @@ function inspectCardById(cardId) {
   switchView('study');
   currentCard = target;
   stage = 'detail';
+  detailAutoPlayedCardId = target.id;
   interpEditorOpen = false;
   expandedOverflowCardId = null;
   renderCurrentCard();
@@ -1660,15 +1694,17 @@ function toggleHintDetail() {
     return;
   }
   const unlockedNow = pendingAudioUnlock;
+  const shouldPlayOnce = unlockedNow || (state.autoPlayExample && detailAutoPlayedCardId !== currentCard.id);
   stage = 'detail';
   interpEditorOpen = false;
   renderCurrentCard();
-  if (unlockedNow) {
-    playStudyAudioSequence(currentCard, { withExample: true });
-  } else if (state.autoPlayExample) {
-    playFirstExample();
-  } else if (state.autoPlayAudio) {
-    playCardAudio(currentCard, 'uk');
+  if (shouldPlayOnce) {
+    detailAutoPlayedCardId = currentCard.id;
+    if (unlockedNow) {
+      playStudyAudioSequence(currentCard, { withExample: true });
+    } else {
+      playFirstExample();
+    }
   }
 }
 
@@ -1742,6 +1778,7 @@ function gradeAndAdvance(rating) {
 
 function advanceNextWord() {
   stage = 'recall';
+  detailAutoPlayedCardId = null;
   interpEditorOpen = false;
   expandedOverflowCardId = null;
   currentCard = null;
@@ -1769,6 +1806,7 @@ function undoLastGrade() {
   syncPrevWordButton();
   currentCard = findCardById(snap.cardId);
   stage = 'detail';
+  detailAutoPlayedCardId = currentCard ? currentCard.id : null;
   interpEditorOpen = false;
   expandedOverflowCardId = null;
   refreshQueueAndCard(true);
@@ -2311,7 +2349,7 @@ function renderRefView() {
     <div class="ref-card">
       <h4>2. 键盘快捷键与语音流程</h4>
       <div class="ref-kv-grid">
-        <div><kbd>Space</kbd><span>看提示 / 收起释义与词源详情（不触发评分）</span></div>
+        <div><kbd>Space</kbd><span>看提示 / 收起释义详情（不触发评分）</span></div>
         <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>认识 / 不确定 / 不认识 专用直接 Pass 并推进下一词</span></div>
         <div><kbd>W</kbd> / <kbd>4</kbd><span>✓ 熟知（直接标为已牢记并移出复习队列，支持 ← 撤销）</span></div>
         <div><kbd>R</kbd> / <kbd>E</kbd><span>英音 (Sonia) / 美音 (Jenny) 读单词</span></div>
@@ -2752,6 +2790,7 @@ function bindEvents() {
     const tag = document.activeElement?.tagName;
     if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;
     if (e.key === 'Enter' && (tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY')) return;
+    if (e.repeat) return;
 
     if (e.code === 'Space') {
       e.preventDefault();

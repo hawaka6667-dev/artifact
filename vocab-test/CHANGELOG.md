@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.27.5 (2026-12-10)
+- **Wikipedia Hover Previews, Moegirlpedia 黑幕 Veil, Space Audio Fix & Direct Etymology**:
+  - **Wikipedia-Style Hovercards (`shared/artifact-link.js`)**: Removed the `Ctrl` modifier requirement so plain hover (`240ms` dwell, or `0ms` with `Ctrl`) opens the embedded cross-artifact preview card automatically while normal click still opens `_blank`.
+  - **Moegirlpedia-Style 黑幕 Veil (`styles.css` + `src/app.js`)**: Changed `veil` mode from washed-out gray translucency to a solid dark ink bar (`#06080c`) hiding Chinese text completely at `100%` veil until hovered or tapped (`.zh-peeked` / `T`).
+  - **No Repeat Audio on `Space` Toggle (`src/app.js`)**: Ignored key-repeat (`e.repeat`) on `Space` / study hotkeys and gated Stage 2 auto-example playback via `detailAutoPlayedCardId` so toggling `Space` (`Stage 1 ↔ Stage 2`) never re-pronounces the word or example repeatedly.
+  - **Direct Etymology Module (`index.html` + `src/app.js`)**: Promoted `#card-etym-wrap` (`词源 / Etymology`) directly under the phonetic hero so etymology roots appear immediately on Stage 1 (not hidden inside the `Space` hint), removing duplication from `#stage2-meta-wrap`.
+
 ## v0.27.4 (2026-12-10)
 - **Subtle Cross-Artifact Link Styling & Overall Study UI Polish**:
   - Replaced loud inline amber/purple text colors on `.al-link` with inherited text color + clean 1px dotted/dashed underline (harmonizing cleanly inside `<mark>` target highlights) and shortened the headword pill to `⬡ 3D 分子` / `⬡ 分子占位`.

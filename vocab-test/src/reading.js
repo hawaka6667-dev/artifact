@@ -265,6 +265,28 @@ export const CEFR_C1_C2_GLOSSARY = {
   tonic: { en: 'steady baseline', zh: '持续张力的' },
   phasic: { en: 'bursting phase', zh: '时相性的' },
   synchrony: { en: 'aligned timing', zh: '同步性' },
+
+  // Mathematics / LaTeX / Formal Notation
+  asymptotic: { en: 'limiting growth', zh: '渐近的' },
+  monotonic: { en: 'single-direction', zh: '单调的' },
+  orthogonal: { en: 'right-angle', zh: '正交的' },
+  orthonormal: { en: 'unit-orthogonal', zh: '标准正交的' },
+  bijection: { en: '1-to-1 pairing', zh: '双射' },
+  isomorphism: { en: 'structure match', zh: '同构' },
+  isomorphic: { en: 'same structure', zh: '同构的' },
+  surjective: { en: 'onto mapping', zh: '满射的' },
+  injective: { en: 'one-to-one', zh: '单射的' },
+  eigenvalue: { en: 'scaling factor', zh: '特征值' },
+  eigenvalues: { en: 'scaling factors', zh: '特征值' },
+  eigenvector: { en: 'invariant axis', zh: '特征向量' },
+  covariance: { en: 'joint variance', zh: '协方差' },
+  topological: { en: 'shape-invariant', zh: '拓扑的' },
+  manifold: { en: 'curved space', zh: '流形' },
+  discretization: { en: 'grid slicing', zh: '离散化' },
+  quotient: { en: 'division ratio', zh: '商' },
+  codomain: { en: 'target space', zh: '陪域' },
+  quantifier: { en: 'scope operator', zh: '量词' },
+  biconditional: { en: 'two-way logic', zh: '双条件' },
 };
 
 const STOP_WORDS = new Set([

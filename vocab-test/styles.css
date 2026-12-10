@@ -467,6 +467,43 @@ html[data-card-zh-peek="1"] .zh-maskable * {
   word-break: break-word;
 }
 
+.card-word.card-latex-sym {
+  font-family: "Cambria Math", "STIX Two Math", "Segoe UI Symbol", "Apple Symbols", Georgia, serif;
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: #f8fafc;
+}
+
+.card-word.card-latex-cmd {
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-weight: 600;
+  color: var(--sky);
+}
+
+.deck-latex-badge {
+  display: inline-block;
+  min-width: 1.8em;
+  text-align: center;
+  font-family: "Cambria Math", "STIX Two Math", "Segoe UI Symbol", serif;
+  font-size: 16px;
+  color: #f8fafc;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 5px;
+  padding: 0 6px;
+}
+
+.deck-latex-cmd {
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 12px;
+  color: var(--sky);
+  background: rgba(56, 189, 248, 0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
 .respell-text { font-size: 11px; color: var(--muted); }
 
 .card-subprompt {

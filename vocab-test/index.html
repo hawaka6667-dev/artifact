@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.25.1 · Word Recall</title>
+  <title>VocabTest [HACK] v0.26.0 · Word Recall</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -15,13 +15,14 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.25.1</span>
+          <span id="app-version-badge" class="proto-tag">v0.26.0</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
             <option value="lunar">月球地形 (80)</option>
             <option value="regions">国家与地区 (62)</option>
             <option value="neuro">梦境与神经 (70)</option>
+            <option value="latex">LaTeX 符号 (110)</option>
             <option value="claude">Claude 补充词 (35)</option>
           </select>
 
@@ -37,9 +38,14 @@
             <button class="seg-btn" id="btn-dir-b2s" data-dir="bayer-to-star">拜耳→星名</button>
           </div>
 
+          <div id="latex-direction-wrap" class="seg-switch hidden" aria-label="LaTeX Drill Direction">
+            <button class="seg-btn active" id="btn-dir-s2c" data-dir="sym-to-cmd">∇→\nabla</button>
+            <button class="seg-btn" id="btn-dir-c2s" data-dir="cmd-to-sym">\nabla→∇</button>
+          </div>
+
           <nav class="nav-tabs" aria-label="Main Navigation">
             <button class="nav-btn active" data-view="study" id="nav-study">背词</button>
-            <button class="nav-btn" data-view="deck" id="nav-deck"><span id="nav-deck-label">词库</span> (<span id="total-count-badge">504</span>)</button>
+            <button class="nav-btn" data-view="deck" id="nav-deck"><span id="nav-deck-label">词库</span> (<span id="total-count-badge">614</span>)</button>
             <button class="nav-btn" data-view="stats" id="nav-stats">统计</button>
             <button class="nav-btn" data-view="import" id="nav-import">导入</button>
             <button class="nav-btn" data-view="ref" id="nav-audit">软件审计</button>

@@ -11,6 +11,7 @@ export const BOOK_TO_DOMAIN = {
   lunar: 'lunar',
   regions: 'regions',
   neuro: 'neuro',
+  latex: 'math',
   claude: 'cs',
 };
 

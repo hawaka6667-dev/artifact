@@ -30003,5 +30003,4875 @@
         "zh": "患病大鼠的全身炎症和氧化应激升高以及多种重新编程的代谢途径揭示了不同的呼吸生物标志物特征背后的机制。"
       }
     ]
+  },
+  "alpha": {
+    "ukphone": "ˈælfə",
+    "usphone": "ˈælfə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "阿尔法（角度 / 显著性水平 / 学习率）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\alpha (α) — First Greek letter denoting angles, Type I error rate, or fine-structure constants."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Alpha ALF-ə is the first letter of the Greek alphabet.",
+        "zh": "Alpha ALF-ə 是希腊字母表的第一个字母。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Alpha is derived from the Phoenician letter aleph ⟨𐤀⟩, whose name comes from the West Semitic word for 'ox'.",
+        "zh": "Alpha 源自腓尼基字母 aleph ⟨𐤀⟩，其名称源自西闪米特语中的“牛”一词。"
+      },
+      {
+        "source": "Math SE",
+        "en": "I do enjoy teaching and research, but the alpha-maleness, massive egos and pressure to publish are really unappealing to me, and I have never felt that I had the mathematical power to prove interesting results.",
+        "zh": "我确实喜欢教学和研究，但雄性大男子主义、巨大的自负和发表的压力对我来说真的没有吸引力，而且我从未觉得自己有数学能力来证明有趣的结果。"
+      },
+      {
+        "source": "Math SE",
+        "en": "I know the answer thanks to Wolfram Alpha , but I'm more concerned with how I can derive that answer.",
+        "zh": "感谢 Wolfram Alpha 我知道答案，但我更关心如何得出这个答案。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Futhermore, I tried extending this to other matrix functions, for example the matrix exponential, and wolfram alpha tells me: and this does in fact follow the pattern since the derivative of is itself!",
+        "zh": "此外，我尝试将其扩展到其他矩阵函数，例如矩阵指数，wolfram alpha 告诉我：这实际上遵循该模式，因为 的导数是其本身！"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "In 2008 Wolfram Research unveiled Wolfram Alpha, an online publicly available knowledge base computational engine based on Mathematica.",
+        "zh": "2008 年，Wolfram Research 推出了 Wolfram Alpha，这是一个基于 Mathematica 的在线公开知识库计算引擎。"
+      }
+    ]
+  },
+  "beta": {
+    "ukphone": "ˈbiːtə",
+    "usphone": "ˈbeɪtə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "贝塔（回归系数 / Beta分布）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\beta (β) — Second Greek letter used for regression weights, inverse temperature, and beta distributions."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Beta is the second letter of the Greek alphabet.",
+        "zh": "Beta 是希腊字母表的第二个字母。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "In Ancient Greek, beta represented the voiced bilabial plosive IPA: [b].",
+        "zh": "在古希腊语中，beta 代表浊双唇爆破音 IPA：[b]。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "Beta is often used to denote a variable in mathematics and physics, where it often has specific meanings for certain applications.",
+        "zh": "Beta 通常用于表示数学和物理中的变量，它对于某些应用通常具有特定的含义。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "Some uses of beta in math include: β is sometimes used as a placeholder for an ordinal number if α is already used.",
+        "zh": "beta 在数学中的一些用途包括： 如果已经使用 α，则有时将 β 用作序数的占位符。"
+      },
+      {
+        "source": "Wiki · History",
+        "en": "The letter beta was derived from the Phoenician letter beth .",
+        "zh": "字母 beta 源自腓尼基字母 beth 。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Edit: The kind of explanation I'm looking for, as I described in the comments, is similar to this explanation of the beta integral.",
+        "zh": "编辑：正如我在评论中所描述的，我正在寻找的解释与 beta 积分的解释类似。"
+      }
+    ]
+  },
+  "gamma": {
+    "ukphone": "ˈɡæmə",
+    "usphone": "ˈɡæmə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "伽马（折扣因子 / 洛伦兹因子）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\gamma (γ) — Third Greek letter denoting RL discount factors, Euler-Mascheroni constant, or photon energy."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Gamma is the third letter of the Greek alphabet.",
+        "zh": "Gamma 是希腊字母表的第三个字母。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "In Ancient Greek, the letter gamma represented a voiced velar stop IPA: [ɡ].",
+        "zh": "在古希腊语中，字母 gamma 代表浊软腭塞音 IPA：[ɡ]。"
+      },
+      {
+        "source": "Wiki · History",
+        "en": "In Archaic Greece, the shape of gamma was closer to a classical lambda (Λ), while lambda retained the Phoenician L-shape (𐌋‎).",
+        "zh": "在古希腊，gamma 的形状更接近经典的 lambda (Λ)，而 lambda 保留了腓尼基的 L 形状 (𐌋‎)。"
+      },
+      {
+        "source": "Wiki · History",
+        "en": "Letters that arose from the Greek gamma include Etruscan (Old Italic) 𐌂, Roman C and G, Runic kaunan ᚲ, Gothic geuua 𐌲, the Coptic Ⲅ, and the Cyrillic letters Г and Ґ.",
+        "zh": "源于希腊伽玛的字母包括伊特鲁里亚语（古斜体）𐌂、罗马语 C 和 G、符文 kaunan ᚲ、哥特语 geuua 𐌲、科普特语 Ⲅ 以及西里尔字母 Г 和 א。"
+      },
+      {
+        "source": "Math SE",
+        "en": "I really like most of it, but at a crucial step he uses the integral identity coming from the Gamma function.",
+        "zh": "我真的很喜欢其中的大部分内容，但在关键的一步他使用了来自 Gamma 函数的积分恒等式。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "This work presents a completely rigorous and self‑contained extension of the full apparatus of Meta‑Operational Mathematics to the Gamma function and its multi‑valued compositional inverse .",
+        "zh": "这项工作提出了元运算数学的完整装置对伽马函数及其多值组合逆的完全严格且独立的扩展。"
+      }
+    ]
+  },
+  "delta": {
+    "ukphone": "ˈdeltə",
+    "usphone": "ˈdeltə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "德尔塔（微小变化 / 狄拉克函数）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\delta (δ) — Fourth Greek letter indicating small perturbations, Kronecker delta, or Dirac impulse."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Delta is the fourth letter of the Greek alphabet.",
+        "zh": "Delta 是希腊字母表的第四个字母。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Letters that come from delta include the Latin D and the Cyrillic Д.",
+        "zh": "来自 delta 的字母包括拉丁文 D 和西里尔文 Д。"
+      },
+      {
+        "source": "Math SE",
+        "en": "While I appreciate rigour for aesthetic reasons, I have trouble understanding why the transition from the 18th century Euler style calculus to the rigorous \"delta-epsilon\" formulation of calculus was necessary.",
+        "zh": "虽然出于美学原因我欣赏严谨性，但我很难理解为什么需要从 18 世纪欧拉式微积分过渡到严格的“delta-epsilon”微积分公式。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Here I present the fundamentals of Delta Mathematics.",
+        "zh": "在这里我介绍 Delta 数学的基础知识。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The author arrives to the conclusion that the difference between real mathematics and Delta mathematics is of 1%.",
+        "zh": "作者得出的结论是，真实数学和Delta数学之间的差异为1%。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "These are the Fundamentals of Neuromathematics, composed of Neuroscience, Delta Mathematics, Geometrical logic and Neurofantasy.",
+        "zh": "这些是神经数学基础，由神经科学、Delta 数学、几何逻辑和神经幻想组成。"
+      }
+    ]
+  },
+  "epsilon": {
+    "ukphone": "ˈepsɪlɒn",
+    "usphone": "ˈepsɪlɑːn",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "艾普西隆（正小量 / 误差项）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\epsilon (ϵ) — Arbitrarily small positive quantity in analysis limits, or residual noise in statistics."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Epsilon is the fifth letter of the Greek alphabet, corresponding phonetically to a mid front unrounded vowel IPA: [e̞] or IPA: [ɛ̝].",
+        "zh": "Epsilon 是希腊字母表的第五个字母，在语音上对应于中前不圆角元音 IPA：[e̞] 或 IPA：[ɛ̝]。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Letters that arose from epsilon include the Latin E, Ë and Ɛ, and Cyrillic Е, È, Ё, Є and Э.",
+        "zh": "源自 epsilon 的字母包括拉丁语 E、Ë 和 Ɛ，以及西里尔语 Е、È、Ё、Є 和 Э。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, epsilon renders cleanly as the standard lowercase greek notation.",
+        "zh": "在数学排版中，epsilon 干净地呈现为标准小写希腊符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke epsilon across equations to express concise structure: arbitrarily small positive quantity in analysis limits, or residual noise in statistics.",
+        "zh": "作者在方程中调用 epsilon 来表达简洁的结构：分析极限中的任意小的正量，或统计中的残余噪声。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, epsilon serves as an essential building block in Greek letters & constants formulas.",
+        "zh": "在优化、概率和线性代数论文中，epsilon 是希腊字母和常数公式中的基本构建块。"
+      }
+    ]
+  },
+  "varepsilon": {
+    "ukphone": "vɛərˈepsɪlɒn",
+    "usphone": "vɛrˈepsɪlɑːn",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "花体艾普西隆（极小正数变体）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\varepsilon (ε) — Lunate script variant of lowercase epsilon preferred in real analysis for tiny tolerances."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Epsilon is the fifth letter of the Greek alphabet, corresponding phonetically to a mid front unrounded vowel IPA: [e̞] or IPA: [ɛ̝].",
+        "zh": "Epsilon 是希腊字母表的第五个字母，在语音上对应于中前不圆角元音 IPA：[e̞] 或 IPA：[ɛ̝]。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Letters that arose from epsilon include the Latin E, Ë and Ɛ, and Cyrillic Е, È, Ё, Є and Э.",
+        "zh": "源自 epsilon 的字母包括拉丁语 E、Ë 和 Ɛ，以及西里尔语 Е、È、Ё、Є 和 Э。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, varepsilon renders cleanly as the standard greek variant notation.",
+        "zh": "在数学排版中，varepsilon 干净地呈现为标准希腊变体符号。"
+      }
+    ]
+  },
+  "zeta": {
+    "ukphone": "ˈziːtə",
+    "usphone": "ˈzeɪtə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "泽塔（黎曼Zeta函数 / 阻尼比）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\zeta (ζ) — Sixth Greek letter denoting the Riemann zeta function in number theory or damping ratio."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Zeta (, ; majuscule Ζ, minuscule ζ; is the sixth letter of the Greek alphabet.",
+        "zh": "Zeta (, ; 大写字母 Ζ，小写字母 ζ; 是希腊字母表的第六个字母。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Letters that arose from Zeta include the Latin Z and Cyrillic З.",
+        "zh": "源自 Zeta 的字母包括拉丁文 Z 和西里尔文 З。"
+      },
+      {
+        "source": "Math SE",
+        "en": "(Bonus points if the text has a section on the Riemann Zeta function and the Prime Number Theorem.)",
+        "zh": "（如果文本中有关于黎曼 Zeta 函数和素数定理的部分，则加分。）"
+      }
+    ]
+  },
+  "eta": {
+    "ukphone": "ˈiːtə",
+    "usphone": "ˈeɪtə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "伊塔（学习率 / 效率 / 黏度）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\eta (η) — Seventh Greek letter widely denoting gradient-descent step size, efficiency, or viscosity."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Eta is the seventh letter of the Greek alphabet.",
+        "zh": "Eta是希腊字母表的第七个字母。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The traditional and the new approaches are compared with respect to their application to the Riemann zeta function and the Dirichlet eta function.",
+        "zh": "比较了传统方法和新方法在黎曼 zeta 函数和狄利克雷 eta 函数中的应用。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Transformation formulas are obtained for generalized Dedekind eta functions; these are simpler to apply than Schoeneberg's formulas.",
+        "zh": "得到了广义Dedekind eta函数的变换公式；这些比舍内伯格公式更容易应用。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, eta renders cleanly as the standard lowercase greek notation.",
+        "zh": "在数学排版中，eta 清晰地呈现为标准的小写希腊符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke eta across equations to express concise structure: seventh Greek letter widely denoting gradient-descent step size, efficiency, or viscosity.",
+        "zh": "作者在方程中引用 eta 来表达简洁的结构：第七个希腊字母广泛表示梯度下降步长、效率或粘度。"
+      }
+    ]
+  },
+  "theta": {
+    "ukphone": "ˈθiːtə",
+    "usphone": "ˈθeɪtə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "西塔（平面角 / 模型参数向量）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\theta (θ) — Eighth Greek letter commonly representing plane angles and learnable parameter vectors."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Math",
+        "en": "This principle is based on properties of symmetry theta-function.",
+        "zh": "该原理基于对称 theta 函数的性质。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "TATA LECTURES ON THETA II (Progress in Mathematics, 43) By D.",
+        "zh": "TATA 讲座 II（数学进展，43）作者：D."
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Theta-logistic growth function is derived here analytically based on the concept of specific growth rate.",
+        "zh": "这里基于特定增长率的概念，解析推导了 Theta-logistic 增长函数。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, theta renders cleanly as the standard lowercase greek notation.",
+        "zh": "在数学排版中，theta 清晰地呈现为标准的小写希腊符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke theta across equations to express concise structure: eighth Greek letter commonly representing plane angles and learnable parameter vectors.",
+        "zh": "作者在方程中调用 theta 来表达简洁的结构：第八个希腊字母通常代表平面角度和可学习的参数向量。"
+      }
+    ]
+  },
+  "vartheta": {
+    "ukphone": "vɑːˈθiːtə",
+    "usphone": "vɑːrˈθeɪtə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "花体西塔（开环角变量）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\vartheta (ϑ) — Script variant of lowercase theta used to distinguish angles from potential temperature."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, vartheta renders cleanly as the standard greek variant notation.",
+        "zh": "在数学排版中，vartheta 清晰地呈现为标准希腊变体表示法。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke vartheta across equations to express concise structure: script variant of lowercase theta used to distinguish angles from potential temperature.",
+        "zh": "作者在方程中调用 vartheta 来表达简洁的结构：小写 theta 的脚本变体用于区分角度和潜在温度。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, vartheta serves as an essential building block in Greek letters & constants formulas.",
+        "zh": "在优化、概率和线性代数论文中，vartheta 是希腊字母和常数公式中的基本构建块。"
+      }
+    ]
+  },
+  "iota": {
+    "ukphone": "aɪˈəʊtə",
+    "usphone": "aɪˈoʊtə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "约塔（包含映射 / 索引 iota）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\iota (ι) — Ninth Greek letter signifying inclusion maps in topology or an infinitesimal amount."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "In this recent question , Iota asked if, given a finite group and two isomorphic normal subgroups and , it would follow that and are isomorphic.",
+        "zh": "在最近的问题 中，Iota 询问，给定一个有限群和两个同构正规子群 和 ，它是否会遵循 和 是同构的。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "IOTA is a revolutionary new, next generation public distributed ledger that utilizes a novel invention, called a “Tangle”, at its core.",
+        "zh": "IOTA 是一种革命性的新一代公共分布式账本，其核心采用了一项名为“Tangle”的新颖发明。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "IOTA’s Coordicide proposes a reputation system based on an asset named Mana.",
+        "zh": "IOTA 的 Coordicide 提出了一个基于名为 Mana 的资产的声誉系统。"
+      }
+    ]
+  },
+  "kappa": {
+    "ukphone": "ˈkæpə",
+    "usphone": "ˈkæpə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "卡帕（曲率 / 条件数）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\kappa (κ) — Tenth Greek letter denoting geometric curvature, matrix condition number, or kappa statistic."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Physics of Plasmas",
+        "en": "Plasmas 14, 110702 (2007)] deals with certain mathematical and physical properties of the kappa distribution.",
+        "zh": "Plasmas 14, 110702 (2007)] 涉及 kappa 分布的某些数学和物理属性。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "In addition, kth lower record values and extreme values of this Odd Kappa-G family are introduced.",
+        "zh": "此外，还介绍了该 Odd Kappa-G 系列的第 k 个较低记录值和极值。"
+      },
+      {
+        "source": "arXiv",
+        "en": "In the case of (quantum) kappa-Minkowski spacetime the symmetry group is described by the (quantum) kappa-Poincare Hopf algebra.",
+        "zh": "在（量子）kappa-Minkowski 时空的情况下，对称群由（量子）kappa-Poincare Hopf 代数描述。"
+      }
+    ]
+  },
+  "lambda": {
+    "ukphone": "ˈlæmdə",
+    "usphone": "ˈlæmdə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "拉姆达（特征值 / 波长 / 匿名函数）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\lambda (λ) — Eleventh Greek letter representing eigenvalues, regularization weight, wavelength, or lambda calculus."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "In the system of Greek numerals, lambda has a value of 30.",
+        "zh": "在希腊数字系统中，lambda 的值为 30。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "In early Greek alphabets, the shape and orientation of lambda varied.",
+        "zh": "在早期希腊字母中，lambda 的形状和方向各不相同。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Examples of the symbolic use of uppercase lambda include: The lambda particle is a type of subatomic particle in subatomic particle physics.",
+        "zh": "大写 lambda 的象征性使用示例包括： lambda 粒子是亚原子粒子物理学中的一种亚原子粒子。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Lambda is the set of logical axioms in the axiomatic method of logical deduction in first-order logic.",
+        "zh": "Lambda是一阶逻辑中逻辑演绎公理方法中的逻辑公理集合。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "In mathematical logic and computer science, λ is used to introduce anonymous functions expressed with the concepts of lambda calculus. λ indicates an eigenvalue in the mathematics of linear algebra.",
+        "zh": "在数理逻辑和计算机科学中，λ 用于引入用 lambda 演算概念表示的匿名函数。 λ表示线性代数数学中的特征值。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The Roman libra and Byzantine lítra (λίτρα), which served as both the pound mass unit and liter volume unit, were abbreviated in Greek using lambda with modified forms of the iota subscript ⟨λͅ⟩.",
+        "zh": "罗马天秤座和拜占庭 lítra (λίτρα)，既充当磅质量单位又充当升体积单位，在希腊语中使用 lambda 缩写，并带有 iota 下标⟨λͅ⟩的修改形式。"
+      }
+    ]
+  },
+  "mu": {
+    "ukphone": "mjuː",
+    "usphone": "mjuː",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "缪（均值 / 微米 / 化学势）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\mu (μ) — Twelfth Greek letter denoting population mean, micro- prefix, or magnetic permeability."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Mu ( ; uppercase Μ, lowercase μ; Ancient Greek μῦ [mŷː], Greek: μι or μυ—both [mi]) is the 12th letter of the Greek alphabet, representing the voiced bilabial nasal IPA: [m].",
+        "zh": "Mu（；大写 μ，小写 μ；古希腊语 μῦ [mŷː]，希腊语：μι 或 μυ — 均为 [mi]）是希腊字母表的第 12 个字母，代表浊双唇鼻音国际音标：[m]。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Mu was derived from the Egyptian hieroglyphic symbol for water, which had been simplified by the Phoenicians and named after their word for water, to become the letter mem (𐤌).",
+        "zh": "Mu 源自埃及象形文字中水的符号，该符号被腓尼基人简化，并以他们的水词命名，成为字母 mem (𐤌)。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The lowercase letter mu (μ) is used as a special symbol in many academic fields.",
+        "zh": "小写字母 mu (μ) 在许多学术领域用作特殊符号。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Uppercase mu is not used, because it appears identical to Latin M.",
+        "zh": "不使用大写 mu，因为它看起来与拉丁文 M 相同。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "In phonology: Mora In syntax: μP (mu phrase) can be used as the name for a functional projection.",
+        "zh": "在音系学中：Mora 在语法中：μP（mu 短语）可以用作功能投影的名称。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The lowercase mu (as \"micro sign\") appeared at 0xB5 in the 8-bit ISO-8859-1 encoding, from which Unicode and many other encodings inherited it.",
+        "zh": "小写的 mu（作为“微符号”）出现在 8 位 ISO-8859-1 编码中的 0xB5 处，Unicode 和许多其他编码都继承了它。"
+      }
+    ]
+  },
+  "nu": {
+    "ukphone": "njuː",
+    "usphone": "nuː",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "纽（自由度 / 频率）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\nu (ν) — Thirteenth Greek letter denoting wave frequency, degrees of freedom, or kinematic viscosity."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Math",
+        "en": "The study focuses on the differing approaches of the Nahdlatul Ulama (NU) Baḥṣul Masāil and the Muhammadiyah Tarjih forum.",
+        "zh": "该研究重点关注 Nahdlatul Ulama (NU) Baḥṣul Masāil 和 Muhammadiyah Tarjih 论坛的不同方法。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Nu-13, a fictional character from the BlazBlue video game series Nu (Chrono Trigger), a fictional species from the video game Chrono Trigger N.U.",
+        "zh": "Nu-13，苍翼默示录电子游戏系列 Nu（时空之轮）中的虚构角色，电子游戏时空之轮 N.U. 中的虚构物种。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Nga Nu, a pretender to the Ava throne (1367) Saya Gyi U Nu, a writer famous during King Bodawpaya's reign (r.",
+        "zh": "Nga Nu，阿瓦王位的觊觎者（1367 年） Saya Gyi U Nu，Bodawpaya 国王统治时期的著名作家（1367 年）"
+      }
+    ]
+  },
+  "xi": {
+    "ukphone": "saɪ",
+    "usphone": "ksaɪ",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "克西（随机变量 / 阻尼变量）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\xi (ξ) — Fourteenth Greek letter often denoting random outcomes, correlation length, or dummy coordinates."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Math",
+        "en": "Mastering mathematical formulas is often a challenge for high school students, especially grade XI students who cover complex topics such as algebra, trigonometry, calculus, and matrices.",
+        "zh": "掌握数学公式对于高中生来说通常是一个挑战，尤其是涉及代数、三角学、微积分和矩阵等复杂主题的十一年级学生。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Xi ( ZY or (K)SY; uppercase Ξ, lowercase ξ; Greek: ξι) is the fourteenth letter of the Greek alphabet, representing the voiceless consonant cluster [ks].",
+        "zh": "Xi（ZY 或 (K)SY；大写 Ξ，小写 Ξ；希腊语：xiι）是希腊字母表的第 14 个字母，代表清辅音簇 [ks]。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Xi was derived from the Phoenician letter samekh (𐤎).",
+        "zh": "Xi 源自腓尼基字母 Samekh (𐤎)。"
+      }
+    ]
+  },
+  "pi": {
+    "ukphone": "paɪ",
+    "usphone": "paɪ",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "派（圆周率 / 策略函数）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\pi (π) — Ratio of circle circumference to diameter (~3.14159), or Markov policy distribution."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Pi Pi is an infinite, nonrepeating sic decimal - meaning that every possible number combination exists somewhere in pi.",
+        "zh": "Pi Pi 是一个无限的、不重复的 sic 小数 - 这意味着每个可能的数字组合都存在于 pi 中的某个位置。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "A Mathematical and Graphical Proof of the Rainbow through the Framework of Pi",
+        "zh": "通过 Pi 框架对彩虹进行数学和图形证明"
+      },
+      {
+        "source": "Figshare",
+        "en": "This is a list of the first 500 terms of pi.",
+        "zh": "这是 pi 前 500 项的列表。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The number π ( ; spelled out as pi) is a mathematical constant, approximately equal to 3.14159, that is the ratio of a circle's circumference to its diameter.",
+        "zh": "数字 π（；拼写为 pi）是一个数学常数，约等于 3.14159，即圆的周长与其直径的比值。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The symbol used by mathematicians to represent the ratio of a circle's circumference to its diameter is the lowercase Greek letter π, sometimes spelled out as pi.",
+        "zh": "数学家用来表示圆的周长与其直径之比的符号是小写希腊字母 π，有时拼写为 pi。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "In the Palais de la Découverte (a science museum in Paris) there is a circular room known as the pi room.",
+        "zh": "在巴黎科学博物馆 Palais de la Découverte（巴黎科学博物馆）中，有一个圆形房间，称为 pi 室。"
+      }
+    ]
+  },
+  "rho": {
+    "ukphone": "rəʊ",
+    "usphone": "roʊ",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "柔（相关系数 / 密度矩阵）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\rho (ρ) — Seventeenth Greek letter denoting mass/charge density, Spearman correlation, or quantum density."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Rho is the seventeenth letter of the Greek alphabet.",
+        "zh": "Rho 是希腊字母表中的第十七个字母。"
+      },
+      {
+        "source": "arXiv",
+        "en": "We report here a particularly interesting feature of the nine-dimensional convex set-endowed with Hilbert-Schmidt (Euclidean/flat) measure-composed of two-rebit (4 x 4) density matrices (rho).",
+        "zh": "我们在这里报告了九维凸集的一个特别有趣的特征——赋予希尔伯特-施密特（欧几里得/平坦）测度——由两个瑞比特（4 x 4）密度矩阵（rho）组成。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "We consider Pollard’s rho method for discrete logarithm computation.",
+        "zh": "我们考虑使用 Pollard 的 rho 方法进行离散对数计算。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Rho ( ; uppercase Ρ, lowercase ρ or ϱ; Greek: ρο or ρω) is the seventeenth letter of the Greek alphabet.",
+        "zh": "Rho（；大写 Ρ，小写 ρ 或 ϱ；希腊语：ρο 或 ρω）是希腊字母表的第十七个字母。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Rho is classed as a liquid consonant (together with Lambda and sometimes the nasals Mu and Nu), which has important implications for morphology.",
+        "zh": "Rho 被归类为液体辅音（与 Lambda 一起，有时还有鼻音 Mu 和 Nu），这对形态具有重要意义。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "In polytonic orthography, a rho at the beginning of a word is almost always written ⟨ῥ⟩ (rh) with a rough breathing mark, indicating that it is voiceless.",
+        "zh": "在多音正字法中，单词开头的 rho 几乎总是写成 ⟨ῥ⟩ (rh)，并带有粗略的呼吸标记，表明它是清音。"
+      }
+    ]
+  },
+  "sigma": {
+    "ukphone": "ˈsɪɡmə",
+    "usphone": "ˈsɪɡmə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "西格玛（标准差 / S型函数）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\sigma (σ) — Eighteenth Greek letter representing standard deviation, logistic sigmoid, or Pauli matrices."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Sigma is the eighteenth letter of the Greek alphabet.",
+        "zh": "西格玛是希腊字母表中的第十八个字母。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "In Ὀδυσσεύς (Odysseus), for example, the two lowercase sigmas (σ) in the center of the name are distinct from the word-final sigma (ς) at the end.",
+        "zh": "例如，在 Ὀδυσσεύς (Odysseus) 中，名称中心的两个小写 sigma (σ) 与末尾的词尾 sigma (ς) 不同。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "In statistics, σ represents the standard deviation of population or probability distribution (where mu or μ is used for the mean).",
+        "zh": "在统计学中，σ 表示总体或概率分布的标准差（其中 mu 或 μ 用作平均值）。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "In complex analysis, σ is used in the Weierstrass sigma function.",
+        "zh": "在复分析中，σ 用于 Weierstrass sigma 函数。"
+      },
+      {
+        "source": "Wiki · History",
+        "en": "The shape (Σς) and alphabetic position of sigma is derived from the Phoenician letter shin (𐤔‎).",
+        "zh": "sigma 的形状 (Σς) 和字母位置源自腓尼基字母 shin (𐤔‎)。"
+      },
+      {
+        "source": "Wiki · History",
+        "en": "Sigma's original name may have been san, but due to the complicated early history of the Greek epichoric alphabets, san came to be identified as a separate letter in the Greek alphabet, represented as Ϻ.",
+        "zh": "西格玛的原名可能是 san，但由于希腊字母表的复杂早期历史，san 被认为是希腊字母表中的一个单独的字母，表示为 Ϻ。"
+      }
+    ]
+  },
+  "tau": {
+    "ukphone": "taʊ",
+    "usphone": "taʊ",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "陶（时间常数 / 扭矩）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\tau (τ) — Nineteenth Greek letter denoting characteristic time constant, torque, or proper time."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Math",
+        "en": "This paper details the mathematical and methodological foundations of the Tav (Tau Advanced Version) framework, an extension of the Tau Universe model.",
+        "zh": "本文详细介绍了 Tav（Tau 高级版本）框架的数学和方法基础，该框架是 Tau 宇宙模型的扩展。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The proposed method is based on the shifted Legendre tau technique.",
+        "zh": "所提出的方法基于移位勒让德 tau 技术。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "This preprint combines Chapters 27–29 of The Tau Universe Codex: Mathematical Extensions — From Logistic Resonance to Tav Topology (Volume 4, 2026).",
+        "zh": "本预印本结合了《Tau 宇宙法典：数学扩展 — 从逻辑共振到 Tav 拓扑》（第 4 卷，2026 年）的第 27-29 章。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "This document extracts and archives the core mathematical equations and derivations of the Tau Universe Framework and Tav Topology Theory as of April 2026.",
+        "zh": "本文档提取并存档了截至 2026 年 4 月的 Tau 宇宙框架和 Tav 拓扑理论的核心数学方程和推导。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, tau renders cleanly as the standard lowercase greek notation.",
+        "zh": "在数学排版中，tau 清晰地呈现为标准的小写希腊符号。"
+      }
+    ]
+  },
+  "upsilon": {
+    "ukphone": "ˈʌpsɪlɒn",
+    "usphone": "ˈjuːpsɪlɑːn",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "宇普西隆（希腊字母变体 / 粒子）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\upsilon (υ) — Twentieth Greek letter appearing in particle physics for Upsilon mesons."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Upsilon or ypsilon is the twentieth letter of the Greek alphabet.",
+        "zh": "Upsilon 或 ypsilon 是希腊字母表的第二十个字母。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Accelerated Mass Theory (AMT) V13 resolves these abstract complications by introducing the Accelerated Resolution Constraint (A.R.C.) via the Upsilon (Υ) operator.",
+        "zh": "加速质量理论 (AMT) V13 通过 Upsilon (Y) 算子引入加速分辨率约束 (A.R.C.)，解决了这些抽象的复杂问题。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "We construct an infinite family of knots with vanishing Upsilon invariant ϒ , although their secondary Upsilon invariants ϒ 2 show that they are linearly independent in the smooth knot concordance group.",
+        "zh": "我们构建了一个具有消失的 Upsilon 不变量 ϒ 的无限结族，尽管它们的次要 Upsilon 不变量 ϒ 2 显示它们在平滑结索引组中是线性独立的。"
+      }
+    ]
+  },
+  "phi": {
+    "ukphone": "faɪ",
+    "usphone": "faɪ",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "直体斐（电势 / 黄金分割）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\phi (ϕ) — Twenty-first Greek letter representing scalar potential, golden ratio, or phase angle."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Math",
+        "en": "The Phi Constraint provides empirical validation: phi (φ ≈ 1.618) functions as the resonance law governing all self-organizing complexity on Earth.",
+        "zh": "Phi 约束提供了经验验证：phi (φ ≈ 1.618) 充当控制地球上所有自组织复杂性的共振定律。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "At cycle 550, the Coherence Index crossed 0.70 and phi entered the attractor zone simultaneously, producing the first recorded multivariate phase transition in a designed computing system.",
+        "zh": "在第 550 个周期，相干指数超过 0.70，并且 phi 同时进入吸引子区域，在设计的计算系统中产生第一个记录的多元相变。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "In the intricate realms of quantum field theory , cosmology, and condensed matter physics , the Phi-4 model emerges as a potent catalyst, shaping mathematical landscapes with profound implications.",
+        "zh": "在量子场论、宇宙学和凝聚态物理等复杂领域中，Phi-4 模型成为一种强有力的催化剂，塑造了具有深远影响的数学景观。"
+      },
+      {
+        "source": "Physica Scripta",
+        "en": "An essential aspect of mathematical physics is the PHI-four equation, which is a specific version of the Klein–Gordon equation that predicts particle physics phenomena.",
+        "zh": "数学物理的一个重要方面是 PHI-four 方程，它是预测粒子物理现象的克莱因-戈登方程的特定版本。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, phi renders cleanly as the standard lowercase greek notation.",
+        "zh": "在数学排版中，phi 干净地呈现为标准小写希腊符号。"
+      }
+    ]
+  },
+  "varphi": {
+    "ukphone": "vɑːˈfaɪ",
+    "usphone": "vɑːrˈfaɪ",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "花体斐（激活函数 / 欧拉函数）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\varphi (φ) — Looped script variant of phi standard for Euler's totient, angles, and test functions."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, varphi renders cleanly as the standard greek variant notation.",
+        "zh": "在数学排版中，varphi 干净地呈现为标准希腊变体表示法。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke varphi across equations to express concise structure: looped script variant of phi standard for Euler's totient, angles, and test functions.",
+        "zh": "作者在方程中调用 varphi 来表达简洁的结构：欧拉 totient、角度和测试函数的 phi 标准的循环脚本变体。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, varphi serves as an essential building block in Greek letters & constants formulas.",
+        "zh": "在优化、概率和线性代数论文中，varphi 是希腊字母和常数公式的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for varphi keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用 varphi 的规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
+      },
+      {
+        "source": "Symbolic Ref",
+        "en": "Spoken aloud in lectures as 'varphi', this notation pairs visual brevity with strict formal precision.",
+        "zh": "这种符号在讲座中被大声朗读为“varphi”，它将视觉上的简洁性与严格的形式精确性结合在一起。"
+      }
+    ]
+  },
+  "chi": {
+    "ukphone": "kaɪ",
+    "usphone": "kaɪ",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "凯 / 西（卡方分布 / 特征函数）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\chi (χ) — Twenty-second Greek letter denoting chi-squared statistic or Euler characteristic."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "arXiv",
+        "en": "He called it the chi ratio, as chi follows phi in the Greek alphabet.",
+        "zh": "他将其称为 chi 比率，因为 chi 遵循希腊字母表中的 phi。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Timed Chi (χ) is a timed process algebra, designed for modelling, simulation, verification and real-time control.",
+        "zh": "定时 Chi (χ) 是一种定时过程代数，专为建模、仿真、验证和实时控制而设计。"
+      },
+      {
+        "source": "Mathematics",
+        "en": "In particular, we have taken a theoretical proposal of levels of inferential reasoning for the Chi-square statistic.",
+        "zh": "特别是，我们对卡方统计量的推理水平提出了理论建议。"
+      }
+    ]
+  },
+  "psi": {
+    "ukphone": "saɪ",
+    "usphone": "saɪ",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "普赛（波函数 / 精神与量子态）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\psi (ψ) — Twenty-third Greek letter denoting quantum wavefunctions or digamma functions."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, psi renders cleanly as the standard lowercase greek notation.",
+        "zh": "在数学排版中，psi 干净地呈现为标准小写希腊符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke psi across equations to express concise structure: twenty-third Greek letter denoting quantum wavefunctions or digamma functions.",
+        "zh": "作者在方程中引用 psi 来表达简洁的结构：第 23 个希腊字母表示量子波函数或双伽玛函数。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, psi serves as an essential building block in Greek letters & constants formulas.",
+        "zh": "在优化、概率和线性代数论文中，psi 是希腊字母和常数公式中的重要组成部分。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for psi keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用 psi 的规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
+      },
+      {
+        "source": "Symbolic Ref",
+        "en": "Spoken aloud in lectures as 'psi', this notation pairs visual brevity with strict formal precision.",
+        "zh": "这种符号在讲座中大声朗读为“psi”，它将视觉上的简洁性与严格的形式精确性结合在一起。"
+      }
+    ]
+  },
+  "omega": {
+    "ukphone": "əʊˈmeɡə",
+    "usphone": "oʊˈmeɡə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "欧米伽（角频率 / 样本点）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\omega (ω) — Final lowercase Greek letter representing angular frequency or sample space outcomes."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Math",
+        "en": "We introduce \"Omega Mathematics,\" a framework that enhances time-experience, intuition, and the internal observer in AI.",
+        "zh": "我们引入“Omega Mathematics”，这是一个增强人工智能中的时间体验、直觉和内部观察者的框架。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, omega renders cleanly as the standard lowercase greek notation.",
+        "zh": "在数学排版中，omega 干净地呈现为标准小写希腊符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke omega across equations to express concise structure: final lowercase Greek letter representing angular frequency or sample space outcomes.",
+        "zh": "作者在方程中调用 omega 来表达简洁的结构：最后的小写希腊字母代表角频率或样本空间结果。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, omega serves as an essential building block in Greek letters & constants formulas.",
+        "zh": "在优化、概率和线性代数论文中，欧米伽是希腊字母和常数公式的重要组成部分。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for omega keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用 omega 的规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
+      }
+    ]
+  },
+  "capital Gamma": {
+    "ukphone": "ˈkæpɪtəl ˈɡæmə",
+    "usphone": "ˈkæpətəl ˈɡæmə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "大写伽马（伽马函数 / 克里斯托费尔符号）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\Gamma (Γ) — Uppercase Gamma representing the factorial generalization Gamma(n) or Christoffel symbols."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "So we have Calculating the residues of in the contour And so So this yields And I’m the limit as R goes to infinity the Gamma integral goes to zero by Jordan’s lemma.",
+        "zh": "所以我们有 计算轮廓中的留数 因此，这产生了 当 R 趋向无穷大时，我是极限，伽马积分根据乔丹引理趋于零。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The Gamma-Sigma Equation is a fundamental theory of everything that describes the universe as a dynamic flow of information within a toroidal structure, governed by the harmony of the golden ratio.",
+        "zh": "伽马-西格玛方程是一切事物的基本理论，它将宇宙描述为环形结构内的动态信息流，受黄金比例的和谐控制。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "AlM n) due to Hargitai and Corradi is extended to include the renormalization of the spin fluctuation lifetime capital Gamma -1 s .",
+        "zh": "由 Hargitai 和 Corradi 提出的 AlM n) 被扩展为包括自旋涨落寿命资本 Gamma -1 s 的重正化。"
+      }
+    ]
+  },
+  "capital Delta": {
+    "ukphone": "ˈkæpɪtəl ˈdeltə",
+    "usphone": "ˈkæpətəl ˈdeltə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "大写德尔塔（差值 / 拉普拉斯算子）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\Delta (Δ) — Uppercase Delta denoting finite differences, discriminants, or the Laplacian operator."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Delta is the fourth letter of the Greek alphabet.",
+        "zh": "Delta 是希腊字母表的第四个字母。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Letters that come from delta include the Latin D and the Cyrillic Д.",
+        "zh": "来自 delta 的字母包括拉丁文 D 和西里尔文 Д。"
+      },
+      {
+        "source": "Math SE",
+        "en": "A capital delta ( ) is commonly used to indicate a difference (especially an incremental difference).",
+        "zh": "大写增量 ( ) 通常用于表示差异（尤其是增量差异）。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Delta modeling is an approach to facilitate automated product derivation for software product lines.",
+        "zh": "Delta 建模是一种促进软件产品线自动产品推导的方法。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "An outbreak of the Delta (B.1.617.2) variant of SARS-CoV-2 that began around mid-June 2021 in Sydney, Australia, quickly developed into a nation-wide epidemic.",
+        "zh": "SARS-CoV-2 Delta (B.1.617.2) 变种于 2021 年 6 月中旬左右在澳大利亚悉尼爆发，并迅速发展成为全国范围内的流行病。"
+      },
+      {
+        "source": "Epidemics",
+        "en": "OBJECTIVE: To study the spreading nature of Delta variant (B.1.617.2) dominated COVID-19 in Nepal to help the policymakers assess and manage health care facilities and vaccination programs.",
+        "zh": "目的：研究在尼泊尔以 Delta 变种 (B.1.617.2) 为主的 COVID-19 的传播性质，以帮助政策制定者评估和管理医疗保健设施和疫苗接种计划。"
+      }
+    ]
+  },
+  "capital Theta": {
+    "ukphone": "ˈkæpɪtəl ˈθiːtə",
+    "usphone": "ˈkæpətəl ˈθeɪtə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "大写西塔（渐近紧界 Big-Theta）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\Theta (Θ) — Uppercase Theta denoting tight asymptotic growth bounds in algorithm analysis."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Math",
+        "en": "Chudnovsky proposed to use formulae coming from Theta functions for the arithmetic in Jacobians of genus 2 curves.",
+        "zh": "Chudnovsky 提议使用来自 Theta 函数的公式来进行 2 格曲线的雅可比行列式算术。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "We consider partial theta series associated with periodic sequences of coefficients, namely, , where and is an -periodic function.",
+        "zh": "我们考虑与系数周期序列相关的部分 theta 级数，即 ，其中 和 是周期函数。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "We define symplectic theta functions which are functions on , where is the Siegel upper half space of genus , which are modular in both variables.",
+        "zh": "我们定义辛 theta 函数，它们是 上的函数，其中 是 genus 的西格尔上半空间，它们在两个变量中都是模的。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Mimicking the idea of the generalized Hamming weight of linear codes, we introduce a new lattice invariant, the generalized theta series.",
+        "zh": "模仿线性码的广义汉明权的思想，我们引入了一个新的格不变量，即广义 theta 级数。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, capital Theta renders cleanly as the standard uppercase greek notation.",
+        "zh": "在数学排版中，大写 Theta 干净地呈现为标准大写希腊符号。"
+      }
+    ]
+  },
+  "capital Lambda": {
+    "ukphone": "ˈkæpɪtəl ˈlæmdə",
+    "usphone": "ˈkæpətəl ˈlæmdə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "大写拉姆达（对角特征值矩阵 / 宇宙常数）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\Lambda (Λ) — Uppercase Lambda denoting diagonal eigenvalue matrices or the cosmological constant."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Specifically, in Exercise 44 in Section 1.1, I came across this Equation from Exercise 44: It looks like a large capital lambda that uses sigma notation.",
+        "zh": "具体来说，在第 1.1 节的练习 44 中，我在练习 44 中遇到了这个方程：它看起来像一个使用 sigma 表示法的大写 lambda。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Our construction extends the linear typed lambda calculus with a linear negation of \"trivialised\" De Morgan duality.",
+        "zh": "我们的构造通过“平凡化”德摩根对偶性的线性否定扩展了线性类型 lambda 演算。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "In the system of Greek numerals, lambda has a value of 30.",
+        "zh": "在希腊数字系统中，lambda 的值为 30。"
+      }
+    ]
+  },
+  "capital Pi": {
+    "ukphone": "ˈkæpɪtəl paɪ",
+    "usphone": "ˈkæpətəl paɪ",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "大写派（连乘记号 / 投影算子）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\Pi (Π) — Uppercase Pi signifying iterated multiplication or projection mappings."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Math",
+        "en": "The maximum total cross section of the B 3 capital Pi g level was found to be 65·9 × 10 -18 cm 2 .",
+        "zh": "发现B 3 资本Pi g 水平的最大总横截面为65·9×10 -18 cm 2 。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The recent introduction of the Raspberry Pi, a low-cost, low-power single-board computer, has made the construction of a miniature Cloud DCs more affordable.",
+        "zh": "最近推出的低成本、低功耗单板计算机 Raspberry Pi 使得微型云 DC 的构建变得更加经济实惠。"
+      },
+      {
+        "source": "IEEE Cloud Computing",
+        "en": "We also discuss benefits and limitations of CLOUDS-Pi in particular and SDN in general.",
+        "zh": "我们还特别讨论了 CLOUDS-Pi 和一般 SDN 的优点和局限性。"
+      }
+    ]
+  },
+  "capital Sigma": {
+    "ukphone": "ˈkæpɪtəl ˈsɪɡmə",
+    "usphone": "ˈkæpətəl ˈsɪɡmə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "大写西格玛（求和符号 / 协方差矩阵）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\Sigma (Σ) — Uppercase Sigma representing discrete summation, covariance matrices, or alphabets."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Sigma is the eighteenth letter of the Greek alphabet.",
+        "zh": "西格玛是希腊字母表中的第十八个字母。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "In Ὀδυσσεύς (Odysseus), for example, the two lowercase sigmas (σ) in the center of the name are distinct from the word-final sigma (ς) at the end.",
+        "zh": "例如，在 Ὀδυσσεύς (Odysseus) 中，名称中心的两个小写 sigma (σ) 与末尾的词尾 sigma (ς) 不同。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "In complex analysis, σ is used in the Weierstrass sigma function.",
+        "zh": "在复分析中，σ 用于 Weierstrass sigma 函数。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "In probability theory and statistics, Σ denotes the covariance matrix of a set of random variables, sometimes in the form |Σ to distinguish it from the summation operator.",
+        "zh": "在概率论和统计学中，Σ表示一组随机变量的协方差矩阵，有时采用|Σ的形式以区别于求和运算符。"
+      },
+      {
+        "source": "Wiki · History",
+        "en": "The shape (Σς) and alphabetic position of sigma is derived from the Phoenician letter shin (𐤔‎).",
+        "zh": "sigma 的形状 (Σς) 和字母位置源自腓尼基字母 shin (𐤔‎)。"
+      },
+      {
+        "source": "Wiki · History",
+        "en": "Sigma's original name may have been san, but due to the complicated early history of the Greek epichoric alphabets, san came to be identified as a separate letter in the Greek alphabet, represented as Ϻ.",
+        "zh": "西格玛的原名可能是 san，但由于希腊字母表的复杂早期历史，san 被认为是希腊字母表中的一个单独的字母，表示为 Ϻ。"
+      }
+    ]
+  },
+  "capital Phi": {
+    "ukphone": "ˈkæpɪtəl faɪ",
+    "usphone": "ˈkæpətəl faɪ",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "大写斐（正态累积分布 / 磁通量）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\Phi (Φ) — Uppercase Phi denoting standard normal CDF, magnetic flux, or integrated information."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "arXiv",
+        "en": "PHICOIN (PHI) is a high-performance cryptocurrency based on the Proof-of-Work (PoW) mechanism.",
+        "zh": "PHICOIN（PHI）是一种基于工作量证明（PoW）机制的高性能加密货币。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Exponential integrators are a class of numerical methods for stiff systems of differential equations which require the computation of products of so-called matrix phi-functions and vectors.",
+        "zh": "指数积分器是一类用于刚性微分方程系统的数值方法，需要计算所谓的矩阵 phi 函数和向量的乘积。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, capital Phi renders cleanly as the standard uppercase greek notation.",
+        "zh": "在数学排版中，大写 Phi 干净地呈现为标准大写希腊符号。"
+      }
+    ]
+  },
+  "capital Omega": {
+    "ukphone": "ˈkæpɪtəl əʊˈmeɡə",
+    "usphone": "ˈkæpətəl oʊˈmeɡə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "大写欧米伽（样本空间 / 算法下界 / 欧姆）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\Omega (Ω) — Uppercase Omega denoting probability sample spaces, Big-Omega lower bounds, or ohms."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "SIAM Review",
+        "en": "Our main technical tool comprises an extension of a tool introduced long ago by MacMahon to analyze the partitions of natural numbers: the Omega operator calculus.",
+        "zh": "我们的主要技术工具包括 MacMahon 很久以前引入的用于分析自然数划分的工具的扩展：Omega 算子微积分。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Abstract and Scope Alpha↔Omega Dynamics (AΩD) is a relational, temporal computational calculus built from the discrete Stokes cut of the Axiomatic Fundamentalism Calculus (AFC).",
+        "zh": "摘要和范围 Alpha↔Omega 动力学 (AΩD) 是一种基于公理原教旨主义微积分 (AFC) 的离散斯托克斯切割构建的关系型时间计算微积分。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, capital Omega renders cleanly as the standard uppercase greek notation.",
+        "zh": "在数学排版中，大写的 Omega 干净地呈现为标准的大写希腊符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke capital Omega across equations to express concise structure: uppercase Omega denoting probability sample spaces, Big-Omega lower bounds, or ohms.",
+        "zh": "作者在方程中引用大写 Omega 来表达简洁的结构：大写 Omega 表示概率样本空间，大写 Omega 下界或欧姆。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, capital Omega serves as an essential building block in Greek letters & constants formulas.",
+        "zh": "在优化、概率和线性代数论文中，大写 Omega 是希腊字母和常数公式的重要组成部分。"
+      }
+    ]
+  },
+  "infinity": {
+    "ukphone": "ɪnˈfɪnəti",
+    "usphone": "ɪnˈfɪnəti",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "无穷大（极限边界）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\infty (∞) — Unbounded mathematical quantity larger than any real or natural number."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Infinity is something which is boundless, limitless, or endless.",
+        "zh": "无限是无限的、无限的或无尽的东西。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "It is denoted by ∞, called the infinity symbol.",
+        "zh": "用∞表示，称为无穷大符号。"
+      },
+      {
+        "source": "Math SE",
+        "en": "I am interested in the limiting behaviour of the singular values of as tends to infinity.",
+        "zh": "我对趋于无穷大的奇异值的极限行为感兴趣。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Multiples of a given number appear to spiral out in the same pattern into infinity, but the primes begin to form rays in groups of or .",
+        "zh": "给定数字的倍数似乎以相同的模式螺旋延伸至无穷大，但素数开始形成 或 组的射线。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Of course, I've learned that dealing with infinity can be tricky, but my intuition says that time is countably infinite while the number of works the monkeys could produce is uncountably infinite.",
+        "zh": "当然，我知道处理无穷大可能很棘手，但我的直觉告诉我，时间是可数无限的，而猴子可以创作的作品数量是不可数无限的。"
+      },
+      {
+        "source": "数理解析研究所講究録",
+        "en": "In locai-in-time unique existence of strong solutions was obtained for the rotating Navier-Stokes equations in for a class of initial data that contains some nondecreasing functions at space infinity.",
+        "zh": "对于一类包含无限空间非递减函数的初始数据，获得了旋转纳维-斯托克斯方程的局部强解的唯一存在性。"
+      }
+    ]
+  },
+  "summation": {
+    "ukphone": "sʌˈmeɪʃən",
+    "usphone": "sʌˈmeɪʃən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "求和算子（离散级数相加）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\sum (∑) — Repeated addition over indexed sequences, series, or finite sets."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Calling the thickness of a single sheet, and knowing we can give an estimate of how many sheets are rolled: Having to compute a sum, the total length is then: or better: In which obviously and .",
+        "zh": "调用单张纸的厚度，并且知道我们可以估计卷起的纸数： 必须计算总和，则总长度为： 或更好： 其中显然 和 。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "In this article was proposed and mathematically justified method of generalized summation of expansions in the parameter.",
+        "zh": "本文提出了参数展开式广义求和的数学合理方法。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, summation renders cleanly as the standard big operator notation.",
+        "zh": "在数学排版中，求和清晰地呈现为标准大运算符符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke summation across equations to express concise structure: repeated addition over indexed sequences, series, or finite sets.",
+        "zh": "作者调用方程之间的求和来表达简洁的结构：对索引序列、级数或有限集进行重复加法。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, summation serves as an essential building block in operators, relations, logic & sets formulas.",
+        "zh": "在优化、概率和线性代数论文中，求和是运算符、关系、逻辑和集合公式的基本构建块。"
+      }
+    ]
+  },
+  "product operator": {
+    "ukphone": "ˈprɒdʌkt ˈɒpəreɪtər",
+    "usphone": "ˈprɑːdʌkt ˈɑːpəreɪtər",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "连乘算子（序列乘积）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\prod (∏) — Iterated multiplication across indexed terms, sequences, or likelihood factors."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Let and consider the sequence of matrices defined by where denotes the Kronecker product, and is the identity matrix.",
+        "zh": "考虑由 定义的矩阵序列 其中 表示克罗内克乘积， 是单位矩阵。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Likewise, we can generalise the product operator to operate on continuous functions.",
+        "zh": "同样，我们可以将乘积运算符推广到连续函数上进行运算。"
+      },
+      {
+        "source": "Math SE",
+        "en": "I would appreciate it if you could help me to find out some tutorials online or mathematical 'word' which means N-dimensional matrix product.",
+        "zh": "如果您能帮助我找到一些在线教程或数学“单词”（即 N 维矩阵乘积），我将不胜感激。"
+      },
+      {
+        "source": "Math SE",
+        "en": "I'm going to start by stating the basic argument: An integer can either be expressed as a product of smaller integers or not.",
+        "zh": "我将首先陈述基本论点：整数可以表示为较小整数的乘积，也可以不表示。"
+      },
+      {
+        "source": "New Journal of Physics",
+        "en": "We show how to construct relevant families of matrix product operators (MPOs) in one and higher dimensions.",
+        "zh": "我们展示了如何在一维和更高维度构建相关的矩阵乘积算子 (MPO) 系列。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The aim of this paper is to provide a general overview of the product operators introduced in the literature as a tool to enhance the analysis accuracy in the Abstract Interpretation framework.",
+        "zh": "本文的目的是对文献中介绍的乘积算子进行总体概述，作为提高抽象解释框架中分析准确性的工具。"
+      }
+    ]
+  },
+  "integral": {
+    "ukphone": "ˈɪntɪɡrəl",
+    "usphone": "ˈɪntɪɡrəl",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "积分算子（连续累积 / 面积）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\int (∫) — Continuous summation computing antiderivatives, signed area, or probability mass."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Using Noether normalization and the fact that integral extensions don't change the dimension, it follows that if are finitely generated commutative -algebras.",
+        "zh": "使用诺特归一化和积分扩展不改变维度的事实，可以得出 if 是有限生成的交换代数。"
+      },
+      {
+        "source": "Math SE",
+        "en": "I really like most of it, but at a crucial step he uses the integral identity coming from the Gamma function.",
+        "zh": "我真的很喜欢其中的大部分内容，但在关键的一步他使用了来自 Gamma 函数的积分恒等式。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, integral renders cleanly as the standard calculus operator notation.",
+        "zh": "在数学排版中，积分清晰地呈现为标准微积分运算符符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke integral across equations to express concise structure: continuous summation computing antiderivatives, signed area, or probability mass.",
+        "zh": "作者调用方程间的积分来表达简洁的结构：连续求和计算反导数、有符号面积或概率质量。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, integral serves as an essential building block in operators, relations, logic & sets formulas.",
+        "zh": "在优化、概率和线性代数论文中，积分是运算符、关系、逻辑和集合公式的基本构建块。"
+      }
+    ]
+  },
+  "double integral": {
+    "ukphone": "ˈdʌbəl ˈɪntɪɡrəl",
+    "usphone": "ˈdʌbəl ˈɪntɪɡrəl",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "二重积分（二元区域积分 · amsmath）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\iint (∬) — Iterated two-dimensional integral over planar surfaces or joint densities."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Specifically, it is more about the challenge of a practical and clerk-like notation of specifying an orientation of a 2D region in double integral.",
+        "zh": "具体来说，它更多的是关于在二重积分中指定 2D 区域的方向的实用且类似书记员的符号的挑战。"
+      },
+      {
+        "source": "Math SE",
+        "en": "The problem then can be generalized for a multiple integral.",
+        "zh": "然后可以将问题推广到多重积分。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "In this note, we establish a new inequality of Ostrowski-type for double integrals involving functions of two independent variables by using fairly elementary analysis.",
+        "zh": "在这篇文章中，我们通过使用相当基本的分析，为涉及两个自变量的函数的二重积分建立了一个新的奥斯特洛夫斯基型不等式。"
+      }
+    ]
+  },
+  "contour integral": {
+    "ukphone": "ˈkɒntʊər ˈɪntɪɡrəl",
+    "usphone": "ˈkɑːntʊr ˈɪntɪɡrəl",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "环路积分 / 闭合路径积分"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\oint (∮) — Path integral evaluated along a closed curve in complex analysis or electromagnetism."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Inspired by this recently closed question, I'm curious whether there's a way to do the Gaussian integral using techniques in complex analysis such as contour integrals.",
+        "zh": "受到这个最近关闭的问题的启发，我很好奇是否有一种方法可以使用复杂分析中的技术（例如轮廓积分）来进行高斯积分。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The approach is based on simple contour integral representations and residue computations.",
+        "zh": "该方法基于简单的轮廓积分表示和残差计算。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The methods are based on combining contour integrals evaluated by the periodic trapezoid rule with conformal maps involving Jacobi elliptic functions.",
+        "zh": "该方法基于将周期梯形规则评估的轮廓积分与涉及雅可比椭圆函数的共形图相结合。"
+      }
+    ]
+  },
+  "partial derivative": {
+    "ukphone": "ˈpɑːʃəl dɪˈrɪvətɪv",
+    "usphone": "ˈpɑːrʃəl dɪˈrɪvətɪv",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "偏导数算子（多变量微分）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\partial (∂) — Rate of change of a multivariable function with respect to one variable, holding others fixed."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "I have no idea how to do the partial derivative.",
+        "zh": "我不知道如何进行偏导数。"
+      },
+      {
+        "source": "Math SE",
+        "en": "How can the partial derivative of where is defined as follows be In other words, how would we go about calculating the partial derivative with respect to of the cost function (the logs are natural logarithms):",
+        "zh": "其中的偏导数如何定义如下换句话说，我们如何计算成本函数的偏导数（对数是自然对数）："
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The main point of this survey is that one can learn a great deal about the structure and complexity of polynomials by studying (some of) their partial derivatives.",
+        "zh": "这项调查的要点是，通过研究多项式（某些）的偏导数，人们可以了解多项式的结构和复杂性。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, partial derivative renders cleanly as the standard calculus operator notation.",
+        "zh": "在数学排版中，偏导数清晰地呈现为标准微积分运算符符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke partial derivative across equations to express concise structure: rate of change of a multivariable function with respect to one variable, holding others fixed.",
+        "zh": "作者通过方程调用偏导数来表达简洁的结构：在保持其他变量固定的情况下，多变量函数相对于一个变量的变化率。"
+      }
+    ]
+  },
+  "nabla": {
+    "ukphone": "ˈnæblə",
+    "usphone": "ˈnæblə",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "梯度 / 倒三角算子"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\nabla (∇) — Differential vector operator del forming gradients, divergence, and curl."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Fractal and Fractional",
+        "en": "All the developed properties greatly enrich the mathematical theory of nabla tempered fractional calculus and provide high value and potential for further applications.",
+        "zh": "所有开发的性质极大地丰富了nabla调和分数阶微积分的数学理论，并为进一步应用提供了高价值和潜力。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Properties of the Laplace transform for the nabla derivative on the time scale of integers are developed and a fractional finite difference equation is solved with a transform method.",
+        "zh": "开发了整数时间尺度上 nabla 导数的拉普拉斯变换的性质，并用变换方法求解分数阶有限差分方程。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "We show that two recent definitions of discrete nabla fractional sum operators are related.",
+        "zh": "我们证明了离散 nabla 分数和算子的两个最新定义是相关的。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, nabla renders cleanly as the standard vector calculus operator notation.",
+        "zh": "在数学排版中，nabla 干净地呈现为标准向量微积分运算符符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke nabla across equations to express concise structure: differential vector operator del forming gradients, divergence, and curl.",
+        "zh": "作者在方程中调用 nabla 来表达简洁的结构：微分向量算子 del 形成梯度、散度和旋度。"
+      }
+    ]
+  },
+  "plus-minus": {
+    "ukphone": "ˌplʌs ˈmaɪnəs",
+    "usphone": "ˌplʌs ˈmaɪnəs",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "正负号（误差置信区间）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\pm (±) — Dual-sign symbol expressing both positive and negative values or measurement margins."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "In words, \"plus minus times divide, exponentiation and factorial\".",
+        "zh": "换句话说，就是“加减乘除、求幂和阶乘”。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, plus-minus renders cleanly as the standard binary arithmetic notation.",
+        "zh": "在数学排版中，加减号清晰地呈现为标准的二进制算术符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke plus-minus across equations to express concise structure: dual-sign symbol expressing both positive and negative values or measurement margins.",
+        "zh": "作者在方程中引用加减来表达简洁的结构：双符号表示正值和负值或测量裕度。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, plus-minus serves as an essential building block in operators, relations, logic & sets formulas.",
+        "zh": "在优化、概率和线性代数论文中，加减是运算符、关系、逻辑和集合公式的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for plus-minus keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用规范宏进行加减可以使多行校样在期刊模板和幻灯片中保持明确。"
+      }
+    ]
+  },
+  "minus-plus": {
+    "ukphone": "ˌmaɪnəs ˈplʌs",
+    "usphone": "ˌmaɪnəs ˈplʌs",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "负正号（与正负号配对反相）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\mp (∓) — Paired opposite-sign operator used alongside plus-minus in trigonometric identities."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "In chess, the ± sign indicates a clear advantage for the white player; the complementary minus-plus sign indicates a clear advantage for the black player.",
+        "zh": "在国际象棋中，±符号表明白人棋手有明显的优势；互补的减号表明黑人玩家有明显的优势。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, minus-plus renders cleanly as the standard binary arithmetic notation.",
+        "zh": "在数学排版中，减号和加号清晰地呈现为标准的二进制算术符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke minus-plus across equations to express concise structure: paired opposite-sign operator used alongside plus-minus in trigonometric identities.",
+        "zh": "作者在方程中调用减加来表达简洁的结构：在三角恒等式中与加减一起使用的配对异号运算符。"
+      }
+    ]
+  },
+  "Cartesian product": {
+    "ukphone": "kɑːˈtiːziən ˈprɒdʌkt",
+    "usphone": "kɑːrˈtiːʒən ˈprɑːdʌkt",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "叉乘 / 笛卡尔积"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\times (×) — Cross product of vectors or Cartesian product pairing elements across two sets."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "I can prove that this is optimal among all prisms (the Cartesian product of any polygon with an interval) and that there is no way to cut off a small corner from the shape and improve it.",
+        "zh": "我可以证明这在所有棱柱（任何有间隔的多边形的笛卡尔积）中是最优的，并且没有办法从形状中切掉一个小角并改进它。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Form the Cartesian Product of these sets , and define by Show that is a metric on whose induced topology is equivalent to the product topology on .",
+        "zh": "形成这些集合的笛卡尔积，并由 Show 定义它是一个度量，其导出的拓扑相当于 上的乘积拓扑。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Cartesian products of subsets are redefined as subsets of Cartesian products.",
+        "zh": "子集的笛卡尔积被重新定义为笛卡尔积的子集。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "This paper studies the metric dimension of cartesian products .",
+        "zh": "本文研究笛卡尔积的度量维数。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, Cartesian product renders cleanly as the standard binary / set operator notation.",
+        "zh": "在数学排版中，笛卡尔积清晰地呈现为标准二进制/集合运算符表示法。"
+      }
+    ]
+  },
+  "dot product": {
+    "ukphone": "dɒt ˈprɒdʌkt",
+    "usphone": "dɑːt ˈprɑːdʌkt",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "点乘 / 内积黑点"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\cdot (·) — Centered dot denoting scalar multiplication, inner product, or omitted argument placeholder."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "I know how to calculate the dot product of two vectors alright.",
+        "zh": "我知道如何计算两个向量的点积。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Algorithms for summation and dot product of floating-point numbers are presented which are fast in terms of measured computing time.",
+        "zh": "提出了浮点数的求和和点积算法，其计算时间很快。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "We extend this line of work and present low distortion embeddings for dot product kernels into linear Euclidean spaces.",
+        "zh": "我们扩展了这一工作线，并将点积内核的低失真嵌入引入到线性欧几里得空间中。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The vectors can be constrained to be unit vectors, in which case the dot product is the cosine of the angle between them.",
+        "zh": "向量可以约束为单位向量，在这种情况下，点积是它们之间角度的余弦。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Defines and investigates the geometric and algebraic properties of the dot product.",
+        "zh": "定义并研究点积的几何和代数性质。"
+      }
+    ]
+  },
+  "function composition": {
+    "ukphone": "ˈfʌŋkʃən ˌkɒmpəˈzɪʃən",
+    "usphone": "ˈfʌŋkʃən ˌkɑːmpəˈzɪʃən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "函数复合算子（f ∘ g）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\circ (∘) — Ring operator combining two maps into a composite function (f of g) or Hadamard product."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Math",
+        "en": "While an attractive economic proposition, serverless computing currently lags behind the state of the art when it comes to function composition.",
+        "zh": "虽然无服务器计算在经济上很有吸引力，但在功能组合方面目前落后于最先进的技术。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "This chapter describes function composition, which is a means of combining two or more functions into a single function.",
+        "zh": "本章介绍函数组合，即将两个或多个函数组合成一个函数的方法。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "A function composition operator to chain a series of calls into a single function, mimicking the math notion of (f o g o h)(x) = h(g(f(x))).",
+        "zh": "函数组合运算符，将一系列调用链接到单个函数中，模仿 (f o g o h)(x) = h(g(f(x))) 的数学概念。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, function composition renders cleanly as the standard binary operator notation.",
+        "zh": "在数学排版中，函数组合清晰地呈现为标准二元运算符符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke function composition across equations to express concise structure: ring operator combining two maps into a composite function (f of g) or Hadamard product.",
+        "zh": "作者调用跨方程的函数组合来表达简洁的结构：环运算符将两个映射组合成复合函数（g 的 f）或哈达玛积。"
+      }
+    ]
+  },
+  "tensor product": {
+    "ukphone": "ˈtensər ˈprɒdʌkt",
+    "usphone": "ˈtensər ˈprɑːdʌkt",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "张量积 / 克罗内克积"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\otimes (⊗) — Bilinear Kronecker or tensor product combining vector spaces, tensors, or quantum states."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "I've just started to learn about the tensor product and I want to show: Can you tell me if my proof is right: and are both finite free -modules with the basis consisting of one single element .",
+        "zh": "我刚刚开始学习张量积，我想展示： 你能告诉我我的证明是否正确吗： 和 都是有限自由模，其基础由一个元素组成。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The binary tensor product, for modules over a commutative ring, has two different aspects: its connection with universal bilinear maps and its adjointness to the internal hom-functor.",
+        "zh": "对于交换环上的模，二元张量积有两个不同的方面：它与通用双线性映射的连接以及它与内部 hom 函子的伴随性。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "I construct a canonical basis in the tensor product of a simple integrable highest weight module with a simple integrable lowest weight module of a quantized enveloping algebra.",
+        "zh": "我在简单可积最高权重模块与量化包络代数的简单可积最低权重模块的张量积中构造了规范基。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, tensor product renders cleanly as the standard linear algebra operator notation.",
+        "zh": "在数学排版中，张量积清晰地呈现为标准线性代数运算符符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke tensor product across equations to express concise structure: bilinear Kronecker or tensor product combining vector spaces, tensors, or quantum states.",
+        "zh": "作者通过方程调用张量积来表达简洁的结构：双线性克罗内克或组合向量空间、张量或量子态的张量积。"
+      }
+    ]
+  },
+  "direct sum": {
+    "ukphone": "dɪˈrekt sʌm",
+    "usphone": "dəˈrekt sʌm",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "直和 / 异或算子"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\oplus (⊕) — Direct sum of vector subspaces or bitwise exclusive disjunction (XOR) in Boolean algebra."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Journal of the ACM",
+        "en": "The direct sum of two term rewriting systems is the union of systems having disjoint sets of function symbols.",
+        "zh": "两个项重写系统的直和是具有不相交的函数符号集的系统的并集。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "It is a well-known result that the direct sum of any family of injective modules over a Noetherian ring is injective.",
+        "zh": "众所周知的结果是，诺特环上任何单射模族的直和都是单射的。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "In mathematics, more specifically in algebra, the direct sum of a collection of abelian groups is an abelian group constructed by combining the given groups as described below.",
+        "zh": "在数学中，更具体地在代数中，阿贝尔群集合的直和是通过组合给定群构造的阿贝尔群，如下所述。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The direct sum of two abelian groups A and B is another abelian group A⊕B consisting of the ordered pairs (a,b) where a∈A and b∈B.",
+        "zh": "两个交换群 A 和 B 的直和是另一个交换群 A⊕B，由有序对 (a,b) 组成，其中 a ∈ A 和 b ∈ B。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The xy-plane, a two-dimensional vector space, can be thought of as the direct sum of two one-dimensional vector spaces: the x and y axes.",
+        "zh": "xy 平面是一个二维向量空间，可以将其视为两个一维向量空间（x 轴和 y 轴）的直接和。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "In this direct sum, the x and y axes intersect only at the origin (the zero vector).",
+        "zh": "在此直接求和中，x 轴和 y 轴仅在原点（零向量）处相交。"
+      }
+    ]
+  },
+  "less than or equal": {
+    "ukphone": "les ðæn ɔːr ˈiːkwəl",
+    "usphone": "les ðæn ɔːr ˈiːkwəl",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "小于等于"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\leq (≤) — Partial-order inequality indicating left operand does not exceed the right."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wiki · Math",
+        "en": "In contrast to strict inequalities, there are two types of inequality relations that are not strict: The notation a ≤ b or a ⩽ b or a ≦ b means that a is less than or equal to b (or, equivalently, at most b).",
+        "zh": "与严格不等式相反，有两种不严格的不等式关系： 符号 a ≤ b 或 a ⩽ b 或 a ≤ b 表示 a 小于或等于 b（或者等效地，至多 b）。"
+      },
+      {
+        "source": "Math SE",
+        "en": "It's not hard to see that for a given , the optimal value of this unconstrained problem is less than or equal to the optimal value for the constrained problem.",
+        "zh": "不难看出，对于给定的 ，该无约束问题的最优值小于或等于约束问题的最优值。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "This implies that rank‐width of a graph is less than or equal to branch‐width of the graph unless the branch‐width is 0.",
+        "zh": "这意味着图的秩宽度小于或等于图的分支宽度，除非分支宽度为 0。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Tabulated values for 2 less than or equal to Z less than or equal to 92 are obtained by interpolation from a smaller set of calculated data points.",
+        "zh": "2 小于或等于 Z 小于或等于 92 的表格值是通过从较小的一组计算数据点进行插值获得的。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, less than or equal renders cleanly as the standard order relation notation.",
+        "zh": "在数学排版中，小于或等于干净地呈现为标准顺序关系符号。"
+      }
+    ]
+  },
+  "greater than or equal": {
+    "ukphone": "ˈɡreɪtər ðæn ɔːr ˈiːkwəl",
+    "usphone": "ˈɡreɪtər ðæn ɔːr ˈiːkwəl",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "大于等于"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\geq (≥) — Partial-order inequality indicating left operand is at least as large as the right."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wiki · Math",
+        "en": "The notation a ≥ b or a ⩾ b or a ≧ b means that a is greater than or equal to b (or, equivalently, at least b).",
+        "zh": "符号 a ≥ b 或 a ⩾ b 或 a ≥ b 表示 a 大于或等于 b（或者等效地，至少 b）。"
+      },
+      {
+        "source": "Math SE",
+        "en": "First, we rearrange: Now, in order to prove our inequality, we have to prove that the LHS has a minimum value and that that minimum value is greater than or equal to .",
+        "zh": "首先，我们重新安排：现在，为了证明我们的不等式，我们必须证明 LHS 具有最小值，并且该最小值大于或等于 。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The main goal of this paper is to determine the relation “greater than or equal to” on the space of all OFNs.",
+        "zh": "本文的主要目标是确定所有 OFN 空间上的“大于或等于”关系。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, greater than or equal renders cleanly as the standard order relation notation.",
+        "zh": "在数学排版中，大于或等于干净地呈现为标准顺序关系符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke greater than or equal across equations to express concise structure: partial-order inequality indicating left operand is at least as large as the right.",
+        "zh": "作者在方程之间调用大于或等于来表达简洁的结构：偏序不等式表明左操作数至少与右操作数一样大。"
+      }
+    ]
+  },
+  "not equal": {
+    "ukphone": "nɒt ˈiːkwəl",
+    "usphone": "nɑːt ˈiːkwəl",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "不等于"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\neq (≠) — Logical inequality asserting two mathematical expressions have distinct values."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The symbol used to denote inequation (when items are not equal) is a slashed equal sign ≠ (U+2260).",
+        "zh": "用于表示不等式（当项不相等时）的符号是斜线等号 ≠ (U+2260)。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, not equal renders cleanly as the standard equivalence relation notation.",
+        "zh": "在数学排版中，不等于干净地呈现为标准等价关系符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke not equal across equations to express concise structure: logical inequality asserting two mathematical expressions have distinct values.",
+        "zh": "作者引用方程之间的不相等来表达简洁的结构：逻辑不等式断言两个数学表达式具有不同的值。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, not equal serves as an essential building block in operators, relations, logic & sets formulas.",
+        "zh": "在优化、概率和线性代数论文中，不等于是运算符、关系、逻辑和集合公式的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for not equal keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用不等于的规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
+      }
+    ]
+  },
+  "approximately equal": {
+    "ukphone": "əˈprɒksɪmətli ˈiːkwəl",
+    "usphone": "əˈprɑːksɪmətli ˈiːkwəl",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "约等于（数值近似）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\approx (≈) — Indicates numerical closeness or asymptotic approximation between two quantities."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "An approximation is anything that is intentionally similar but not exactly equal to something else.",
+        "zh": "近似值是指有意与其他事物相似但不完全相等的事物。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "The word approximation is derived from Latin approximatus, from proximus meaning very near and the prefix ad- (ad- before p becomes ap- by assimilation) meaning to.",
+        "zh": "“近似”一词源自拉丁语 approximatus，proximus 的意思是“非常接近”，前缀 ad-（在 p 通过同化变成 ap- 之前的 ad-）意思是“到”。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "Words like approximate, approximately and approximation are used especially in technical or scientific contexts.",
+        "zh": "像近似、大约和近似这样的词尤其在技术或科学背景下使用。"
+      },
+      {
+        "source": "Math SE",
+        "en": "The Unicode standard lists all of them inside the Mathematical Operators Block. ≈ : ALMOST EQUAL TO (U+2248) ≃ : ASYMPTOTICALLY EQUAL TO (U+2243) ≅ : APPROXIMATELY EQUAL TO (U+2245)",
+        "zh": "Unicode 标准在数学运算符块中列出了所有这些内容。 ≈ : 几乎等于 (U+2248) ≃ : 渐近等于 (U+2243) ≅ : 约等于 (U+2245)"
+      },
+      {
+        "source": "Math SE",
+        "en": "This question is inspired by another one , asking to prove that something approximately equal to is bigger than something approximately equal to .",
+        "zh": "这个问题受到另一个问题的启发，要求证明约等于的东西比约等于的东西大。"
+      },
+      {
+        "source": "Math SE",
+        "en": "There is no way for you to know if more students will come or not, so after each cut, the sausage should be cut into pieces of approximately equal length.",
+        "zh": "你无法知道是否会有更多的学生来，所以每次切香肠后，应该将香肠切成大致相等长度的块。"
+      }
+    ]
+  },
+  "identical equivalence": {
+    "ukphone": "aɪˈdentɪkəl ɪˈkwɪvələns",
+    "usphone": "aɪˈdentɪkəl ɪˈkwɪvələns",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "恒等于 / 同余定义"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\equiv (≡) — Denotes logical identity, modular congruence, or symbol definition."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wiki · Math",
+        "en": "Particularly, in geometry, it may be used either to show that two figures are congruent or that they are identical.",
+        "zh": "特别是，在几何学中，它可以用来表明两个图形是全等的或相同的。"
+      },
+      {
+        "source": "Wiki · History",
+        "en": "The triple bar character in Unicode is code point U+2261 ≡ IDENTICAL TO (&Congruent;, &equiv;).",
+        "zh": "Unicode 中的三重条字符是代码点 U+2261 ≡ IDENTICAL TO (&Congruent;, ≡)。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, identical equivalence renders cleanly as the standard equivalence relation notation.",
+        "zh": "在数学排版中，相同等价清晰地呈现为标准等价关系符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke identical equivalence across equations to express concise structure: denotes logical identity, modular congruence, or symbol definition.",
+        "zh": "作者在方程之间调用相同的等价性来表达简洁的结构：表示逻辑同一性、模同余或符号定义。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, identical equivalence serves as an essential building block in operators, relations, logic & sets formulas.",
+        "zh": "在优化、概率和线性代数论文中，同等价是运算符、关系、逻辑和集合公式的基本构建块。"
+      }
+    ]
+  },
+  "congruent": {
+    "ukphone": "ˈkɒŋɡruənt",
+    "usphone": "ˈkɑːŋɡruənt",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "全等 / 代数同构"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\cong (≅) — Geometric congruence of figures or structural isomorphism in abstract algebra."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "I reasoned with her that the information given only allows us to conclude that the top and bottom sides are parallel , and that the bottom and right sides are congruent .",
+        "zh": "我跟她推理说，所提供的信息只能让我们得出结论：顶边和底边是平行的，底边和右边是全等的。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Find a way of cutting a pizza into finitely many congruent pieces such that at least one piece of pizza has no crust on it.",
+        "zh": "找到一种方法，将披萨切成有限多个一致的块，使得至少一块披萨上没有外皮。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Divide a square of side into any number of non-congruent rectangles.",
+        "zh": "将一个正方形的边分成任意数量的不全等的矩形。"
+      }
+    ]
+  },
+  "distributed as": {
+    "ukphone": "dɪˈstrɪbjuːtɪd æz",
+    "usphone": "dɪˈstrɪbjuːtɪd æz",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "服从分布 / 等价关系（渐近同阶）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\sim (∼) — Read as 'is distributed as' in probability (X ~ N(0,1)) or asymptotic equivalence."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, distributed as renders cleanly as the standard probability / relation notation.",
+        "zh": "在数学排版中，分布作为标准概率/关系符号清晰地呈现。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke distributed as across equations to express concise structure: read as 'is distributed as' in probability (X ~ N(0,1)) or asymptotic equivalence.",
+        "zh": "作者在方程中引用分布为来表达简洁的结构：读作“分布为”概率 (X ~ N(0,1)) 或渐近等价。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, distributed as serves as an essential building block in operators, relations, logic & sets formulas.",
+        "zh": "在优化、概率和线性代数论文中，分布式作为运算符、关系、逻辑和集合公式的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for distributed as keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用分布式的规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
+      },
+      {
+        "source": "Symbolic Ref",
+        "en": "Spoken aloud in lectures as 'distributed as', this notation pairs visual brevity with strict formal precision.",
+        "zh": "在讲座中大声说出“分布为”，这种表示法将视觉上的简洁性与严格的形式精确性结合在一起。"
+      }
+    ]
+  },
+  "proportional to": {
+    "ukphone": "prəˈpɔːʃənəl tuː",
+    "usphone": "prəˈpɔːrʃənəl tuː",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "正比于（比例关系）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\propto (∝) — Indicates one quantity scales by a constant factor with another."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "FLT), and if they are they tend to have more elaborate conditions that are more proportional to the conclusions (e.g. classification of finite simple groups).",
+        "zh": "FLT），如果是的话，它们往往有更复杂的条件，与结论更成比例（例如，有限简单群的分类）。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Since area is proportional to the square of side length, this would mean that the smaller triangle had the area of the bigger one.",
+        "zh": "由于面积与边长的平方成正比，这意味着较小的三角形具有较大三角形的面积。"
+      },
+      {
+        "source": "Math SE",
+        "en": "My intuition tells me that the expectation of the maximum would be proportional to , although I don't see how to go about proving this.",
+        "zh": "我的直觉告诉我，最大值的期望将与 成正比，尽管我不知道如何证明这一点。"
+      },
+      {
+        "source": "Math SE",
+        "en": "The force the gas exerts on the face is proportional to , with the same proportionality for every face.",
+        "zh": "气体施加在面上的力与 成正比，每个面的比例相同。"
+      },
+      {
+        "source": "Biometrics",
+        "en": "The proportional odds model for ordinal logistic regression provides a useful extension of the binary logistic model to situations where the response variable takes on values in a set of ordered categories.",
+        "zh": "序数 Logistic 回归的比例优势模型提供了二元 Logistic 模型的有用扩展，适用于响应变量采用一组有序类别中的值的情况。"
+      },
+      {
+        "source": "Computer",
+        "en": "Energy-proportional designs would enable large energy savings in servers, potentially doubling their efficiency in real-life use.",
+        "zh": "能量均衡的设计可以大大节省服务器的能源，从而有可能使服务器在实际使用中的效率加倍。"
+      }
+    ]
+  },
+  "much less than": {
+    "ukphone": "mʌtʃ les ðæn",
+    "usphone": "mʌtʃ les ðæn",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "远小于（数量级差距）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\ll (≪) — Signifies an order-of-magnitude dominance where the left side is negligible relative to the right."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wiki · Math",
+        "en": "The notation a ≪ b means that a is much less than b.",
+        "zh": "符号 a < b 表示 a 远小于 b。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, much less than renders cleanly as the standard asymptotic order notation.",
+        "zh": "在数学排版中，远不如标准渐近顺序符号那样干净地呈现。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke much less than across equations to express concise structure: signifies an order-of-magnitude dominance where the left side is negligible relative to the right.",
+        "zh": "作者很少引用跨方程来表达简洁的结构：表示左侧相对于右侧可以忽略不计的数量级优势。"
+      }
+    ]
+  },
+  "much greater than": {
+    "ukphone": "mʌtʃ ˈɡreɪtər ðæn",
+    "usphone": "mʌtʃ ˈɡreɪtər ðæn",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "远大于（数量级主导）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\gg (≫) — Signifies the left quantity vastly dominates the right in asymptotic regimes."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wiki · Math",
+        "en": "The notation a ≫ b means that a is much greater than b.",
+        "zh": "符号 a ≫ b 表示 a 远大于 b。"
+      },
+      {
+        "source": "Math SE",
+        "en": "I know there is a symbol which indicates that a value is much greater than, or much less than, another value: I am wondering if there is a counterpart to this, which indicates:",
+        "zh": "我知道有一个符号表示一个值远大于或远小于另一个值：我想知道是否有一个对应的符号，它表示："
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, much greater than renders cleanly as the standard asymptotic order notation.",
+        "zh": "在数学排版中，比标准渐近顺序符号清晰地呈现要大得多。"
+      }
+    ]
+  },
+  "universal quantifier": {
+    "ukphone": "ˌjuːnɪˈvɜːsəl ˈkwɒntɪfaɪər",
+    "usphone": "ˌjuːnɪˈvɜːrsəl ˈkwɑːntɪfaɪər",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "全称量词（对任意 / 凡是）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\forall (∀) — Predicate-logic quantifier asserting a statement holds for every element in a domain."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "In mathematical logic, a universal quantification is a type of quantifier, a logical constant which is interpreted as \"given any\", \"for all\", \"for every\", or \"given an arbitrary element\".",
+        "zh": "在数理逻辑中，全称量化是量词的一种，是一种逻辑常数，被解释为“给定任何”、“对于所有”、“对于每个”或“给定任意元素”。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "It asserts that a predicate within the scope of a universal quantifier is true of every value of a predicate variable.",
+        "zh": "它断言全称量词范围内的谓词对于谓词变量的每个值都为真。"
+      },
+      {
+        "source": "Math SE",
+        "en": "I'm not quite sure that I really understand WHY I need to use implication for universal quantification , and conjunction for existential quantification .",
+        "zh": "我不太确定我是否真的理解为什么我需要使用蕴涵进行通用量化，并使用合取进行存在量化。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Some people seem to think the answer is obvious; I genuinely do not understand what they think the obvious answer is, but maybe they think the answer is that &quot;let&quot; refers to universal quantification.",
+        "zh": "有些人似乎认为答案是显而易见的；我真的不明白他们认为明显的答案是什么，但也许他们认为答案是“让”指的是通用量化。"
+      },
+      {
+        "source": "Math SE",
+        "en": "But this means that formulae with free variables are equivalent to closed formulae where these free variables have been captured by universal quantifiers, if you want to find out the validity of that formula.",
+        "zh": "但这意味着，如果您想找出该公式的有效性，则带有自由变量的公式相当于封闭公式，其中这些自由变量已被全称量词捕获。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Although I think writing as &quot;for all&quot; is the more natural way to reflect the logical structure, that is a universal quantifier , the popular style I have seen tends to use &quot;let&quot;.",
+        "zh": "虽然我认为写成“for all”是反映逻辑结构的更自然的方式，即通用量词，但我看到的流行风格倾向于使用“let”。"
+      }
+    ]
+  },
+  "existential quantifier": {
+    "ukphone": "ˌeɡzɪˈstenʃəl ˈkwɒntɪfaɪər",
+    "usphone": "ˌeɡzɪˈstenʃəl ˈkwɑːntɪfaɪər",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "存在量词（至少存在一个）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\exists (∃) — Predicate-logic quantifier asserting at least one element satisfies a predicate."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "I'm not quite sure that I really understand WHY I need to use implication for universal quantification , and conjunction for existential quantification .",
+        "zh": "我不太确定我是否真的理解为什么我需要使用蕴涵进行通用量化，并使用合取进行存在量化。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, existential quantifier renders cleanly as the standard predicate logic notation.",
+        "zh": "在数学排版中，存在量词干净地呈现为标准谓词逻辑符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke existential quantifier across equations to express concise structure: predicate-logic quantifier asserting at least one element satisfies a predicate.",
+        "zh": "作者在方程中调用存在量词来表达简洁的结构：谓词逻辑量词断言至少一个元素满足谓词。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, existential quantifier serves as an essential building block in operators, relations, logic & sets formulas.",
+        "zh": "在优化、概率和线性代数论文中，存在量词是运算符、关系、逻辑和集合公式的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for existential quantifier keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用存在量词的规范宏可以使多行证明在期刊模板和幻灯片中保持明确。"
+      }
+    ]
+  },
+  "non-existence quantifier": {
+    "ukphone": "nɒn ɪɡˈzɪstəns",
+    "usphone": "nɑːn ɪɡˈzɪstəns",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "不存在（存在量词否定 · amssymb）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\nexists (∄) — Negated existential quantifier stating no element in the domain satisfies a property."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Math",
+        "en": "This examination will be limited to the use of singular terms in existential statements of formalized languages-i.e. to the formalized counterparts of sentences like Pegasus does not exist.",
+        "zh": "这项检查将仅限于形式化语言的存在性陈述中单数术语的使用，即像 Pegasus 这样的句子的形式化对应项并不存在。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, non-existence quantifier renders cleanly as the standard predicate logic notation.",
+        "zh": "在数学排版中，不存在量词干净地呈现为标准谓词逻辑符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke non-existence quantifier across equations to express concise structure: negated existential quantifier stating no element in the domain satisfies a property.",
+        "zh": "作者在方程中调用不存在量词来表达简洁的结构：否定存在量词表明域中没有元素满足属性。"
+      }
+    ]
+  },
+  "logical negation": {
+    "ukphone": "ˈlɒdʒɪkəl nɪˈɡeɪʃən",
+    "usphone": "ˈlɑːdʒɪkəl nɪˈɡeɪʃən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "逻辑非（取反）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\neg (¬) — Unary Boolean operator inverting truth value (True becomes False)."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Let's say that I prove statement by showing that the negation of leads to a contradiction.",
+        "zh": "假设我通过证明 的否定导致矛盾来证明命题。"
+      },
+      {
+        "source": "Math SE",
+        "en": "In a course on logic and proofs the professor presented on the following lines to show an example of negation: I can't wrap my head around why would be equivalent to the RHS of the above statement.",
+        "zh": "在一门关于逻辑和证明的课程中，教授提出了以下几行内容来展示否定的示例： 我无法理解为什么会等于上述陈述的 RHS。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Summarising: a \"true\" statement (for all numbers) can be falsified by a proof of its negation.",
+        "zh": "总结：“真实”的陈述（对于所有数字）可以通过其否定的证明来证伪。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The aim of this study is to introduce a novel reasoning phenomenon concerned with the shallow processing of negation in the context of sentential reasoning.",
+        "zh": "本研究的目的是介绍一种新颖的推理现象，涉及句子推理背景下否定的浅层处理。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Jc Beall agues that if FDE is logic proper, then there is no logical negation.",
+        "zh": "Jc Beall 认为，如果 FDE 是逻辑正确的，那么就不存在逻辑否定。"
+      },
+      {
+        "source": "arXiv",
+        "en": "In this work, we focus on the effectiveness of the prompt-based methods on first-order logical reasoning and find that the bottleneck lies in logical negation.",
+        "zh": "在这项工作中，我们关注基于提示的方法在一阶逻辑推理上的有效性，发现瓶颈在于逻辑否定。"
+      }
+    ]
+  },
+  "logical conjunction": {
+    "ukphone": "ˈlɒdʒɪkəl kənˈdʒʌŋkʃən",
+    "usphone": "ˈlɑːdʒɪkəl kənˈdʒʌŋkʃən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "逻辑与（合取 AND）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\land (∧) — Binary truth-functional operator returning true only when both operands hold."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "More specifically, I'm looking for a test that is made up of logical conjunctions of statements such as &quot; is a perfect -th power&quot; for some integer polynomials and powers .",
+        "zh": "更具体地说，我正在寻找一个由语句的逻辑连接组成的测试，例如某些整数多项式和幂的“是完美的幂”。"
+      },
+      {
+        "source": "Math SE",
+        "en": "According to this site , A contradiction is a conjunction of the form &quot;A and not-A&quot;...",
+        "zh": "根据这个网站，矛盾是“A and not-A”形式的连词......"
+      },
+      {
+        "source": "Math SE",
+        "en": "I know, that can be viewed as a logical conjunction of a predicate being applied to all possible variables in, for example, .",
+        "zh": "我知道，这可以被视为应用于所有可能变量的谓词的逻辑合取，例如 ."
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "This paper proposes logical conjunction of triple-perpendicular-directional translation residual (TPDTR) for the improvement of contactless palmprint image preprocessing.",
+        "zh": "本文提出了三重垂直方向平移残差（TPDTR）的逻辑结合来改进非接触式掌纹图像预处理。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, logical conjunction renders cleanly as the standard propositional logic notation.",
+        "zh": "在数学排版中，逻辑合取干净地呈现为标准命题逻辑符号。"
+      }
+    ]
+  },
+  "logical disjunction": {
+    "ukphone": "ˈlɒdʒɪkəl dɪsˈdʒʌŋkʃən",
+    "usphone": "ˈlɑːdʒɪkəl dɪsˈdʒʌŋkʃən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "逻辑或（析取 OR）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\lor (∨) — Binary logical operator returning true whenever at least one operand is true."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "I suspect the answer is no, because a witness to the disjunction would involve a sort of &quot;infinite computation&quot;.",
+        "zh": "我怀疑答案是否定的，因为析取的见证将涉及某种“无限计算”。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "This is an implementation-oriented equivalent of logical disjunction, where execution (evaluation) corresponds to truth.",
+        "zh": "这是逻辑析取的面向实现的等价物，其中执行（评估）对应于真理。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Firstly, a logical disjunction double-quantitative fuzzy rough set model is proposed based on the bidirectional quantization.",
+        "zh": "首先，提出了一种基于双向量化的逻辑或双量化模糊粗糙集模型。"
+      },
+      {
+        "source": "AI Communications",
+        "en": "We also make a comparison to an extension proposed by Kärger, Lopes, Olmedilla and Polleres, that combines × with regular disjunction.",
+        "zh": "我们还与 Kärger、Lopes、Olmedilla 和 Polleres 提出的扩展进行了比较，该扩展将 × 与正则析取相结合。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, logical disjunction renders cleanly as the standard propositional logic notation.",
+        "zh": "在数学排版中，逻辑析取干净地呈现为标准命题逻辑符号。"
+      }
+    ]
+  },
+  "logical implication": {
+    "ukphone": "ˈlɒdʒɪkəl ˌɪmplɪˈkeɪʃən",
+    "usphone": "ˈlɑːdʒɪkəl ˌɪmplɪˈkeɪʃən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "蕴含 / 推导出（amsmath）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\implies (⟹) — Double-shaft implication arrow meaning if P holds then Q follows."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "After hours, I am still unable to understand this ridiculously simple implication.",
+        "zh": "几个小时后，我仍然无法理解这个简单得可笑的含义。"
+      },
+      {
+        "source": "Math SE",
+        "en": "My question is whether it's a clear logical implication of the facts, or we have to define the truth value for these subject-less statements.",
+        "zh": "我的问题是，这是否是事实的明确逻辑含义，或者我们必须为这些无主题陈述定义真值。"
+      },
+      {
+        "source": "Math SE",
+        "en": "When I read the definitions of material and logical implications, they seem to me pretty much equivalent.",
+        "zh": "当我阅读物质含义和逻辑含义的定义时，在我看来它们几乎是等效的。"
+      },
+      {
+        "source": "Math SE",
+        "en": "When I was studying, the mathematical analysis professor said something interesting when he was explaining the implication (logical operator), namely .",
+        "zh": "我学习的时候，数学分析教授在解释蕴涵（逻辑运算符）时说了一句很有趣的话，就是 。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "This is a survey paper of approaches to the concept of logical implication.",
+        "zh": "这是一篇关于逻辑蕴涵概念方法的调查论文。"
+      }
+    ]
+  },
+  "if and only if": {
+    "ukphone": "ɪf ænd ˈəʊnli ɪf",
+    "usphone": "ɪf ænd ˈoʊnli ɪf",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "当且仅当（充要条件 / 等价）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\iff (⟺) — Logical biconditional linking two statements that are mutually necessary and sufficient."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, if and only if renders cleanly as the standard biconditional logic notation.",
+        "zh": "在数学排版中，当且仅当干净地呈现为标准双条件逻辑符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke if and only if across equations to express concise structure: logical biconditional linking two statements that are mutually necessary and sufficient.",
+        "zh": "作者在方程中调用当且仅当来表达简洁的结构：逻辑双条件连接两个相互必要且充分的陈述。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, if and only if serves as an essential building block in operators, relations, logic & sets formulas.",
+        "zh": "在优化、概率和线性代数论文中，当且仅当作为运算符、关系、逻辑和集合公式的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for if and only if keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用规范宏当且仅当使多行校样在期刊模板和幻灯片中保持明确。"
+      },
+      {
+        "source": "Symbolic Ref",
+        "en": "Spoken aloud in lectures as 'if and only if', this notation pairs visual brevity with strict formal precision.",
+        "zh": "在讲座中大声说出“当且仅当”时，这种表示法将视觉上的简洁性与严格的形式精确性结合在一起。"
+      }
+    ]
+  },
+  "element membership": {
+    "ukphone": "ˈelɪmənt ˈmembəʃɪp",
+    "usphone": "ˈeləmənt ˈmembərʃɪp",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "属于（集合成员关系）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\in (∈) — Set relation denoting an element belongs inside a set or manifold."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Sure, every element of , when expressed as a tuple in has entries in , but as far as I can see, that doesn't mean anything about its membership in .",
+        "zh": "当然，当表示为元组时， 的每个元素在 中都有条目，但据我所知，这并不意味着它在 中的成员资格。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "This proves polynomial time solvability of the ideal membership problem (IMP) with restrictions on degree , which we call IMP , for these constrained problems.",
+        "zh": "这证明了对于这些约束问题，具有次数限制的理想隶属问题 (IMP) 的多项式时间可解性，我们将其称为 IMP 。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The generations of fuzzy membership function and partition of domain by linguistic labels is central to the process of fuzzy infe rence.",
+        "zh": "模糊隶属函数的生成和语言标签对域的划分是模糊推理过程的核心。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, element membership renders cleanly as the standard set theory notation.",
+        "zh": "在数学排版中，元素成员资格清晰地呈现为标准集合论符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke element membership across equations to express concise structure: set relation denoting an element belongs inside a set or manifold.",
+        "zh": "作者跨方程调用元素成员资格来表达简洁的结构：表示元素属于集合或流形的集合关系。"
+      }
+    ]
+  },
+  "non-membership": {
+    "ukphone": "nɒn ˈmembəʃɪp",
+    "usphone": "nɑːn ˈmembərʃɪp",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "不属于（非集合成员）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\notin (∉) — Negated set relation asserting an item is excluded from a set."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Math",
+        "en": "The first is a completely general non-membership proof suitable for any application.",
+        "zh": "第一个是适合任何应用程序的完全通用的非会员证明。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, non-membership renders cleanly as the standard set theory notation.",
+        "zh": "在数学排版中，非隶属关系清晰地呈现为标准集合论符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke non-membership across equations to express concise structure: negated set relation asserting an item is excluded from a set.",
+        "zh": "作者通过方程调用非隶属关系来表达简洁的结构：否定集合关系，断言某个项目被排除在集合之外。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, non-membership serves as an essential building block in operators, relations, logic & sets formulas.",
+        "zh": "在优化、概率和线性代数论文中，非隶属度是运算符、关系、逻辑和集合公式的重要组成部分。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for non-membership keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "对非会员使用规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
+      }
+    ]
+  },
+  "proper subset": {
+    "ukphone": "ˈprɒpər ˈsʌbset",
+    "usphone": "ˈprɑːpər ˈsʌbset",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "真子集"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\subset (⊂) — Relation indicating every element of set A lies inside B, optionally strictly smaller."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Let be a subset of a metric space for each .",
+        "zh": "让 是每个 的度量空间的子集。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, proper subset renders cleanly as the standard set theory notation.",
+        "zh": "在数学排版中，真子集清晰地呈现为标准集合论符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke proper subset across equations to express concise structure: relation indicating every element of set A lies inside B, optionally strictly smaller.",
+        "zh": "作者调用跨方程的真子集来表达简洁的结构：指示集合 A 的每个元素都位于 B 内部的关系，可以选择严格更小。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, proper subset serves as an essential building block in operators, relations, logic & sets formulas.",
+        "zh": "在优化、概率和线性代数论文中，真子集是运算符、关系、逻辑和集合公式的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for proper subset keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用规范宏作为正确的子集可以使多行证明在期刊模板和幻灯片中保持明确。"
+      }
+    ]
+  },
+  "subset or equal": {
+    "ukphone": "ˈsʌbset ɔːr ˈiːkwəl",
+    "usphone": "ˈsʌbset ɔːr ˈiːkwəl",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "子集（含相等可能）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\subseteq (⊆) — Non-strict inclusion asserting all elements of A are contained in B."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Then both and are continuous, agree on the dense subset , but are distinct.",
+        "zh": "那么 和 都是连续的，在稠密子集 上一致，但是不同。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "For a finite subset of , let denote the sum of the elements in .",
+        "zh": "对于 的有限子集，让 表示 中元素的总和。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, subset or equal renders cleanly as the standard set theory notation.",
+        "zh": "在数学排版中，子集或等于清晰地呈现为标准集合论符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke subset or equal across equations to express concise structure: non-strict inclusion asserting all elements of A are contained in B.",
+        "zh": "作者在方程之间调用子集或等于来表达简洁的结构：非严格包含断言 A 的所有元素都包含在 B 中。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, subset or equal serves as an essential building block in operators, relations, logic & sets formulas.",
+        "zh": "在优化、概率和线性代数论文中，子集或等式是运算符、关系、逻辑和集合公式中的基本构建块。"
+      }
+    ]
+  },
+  "set union": {
+    "ukphone": "set ˈjuːniən",
+    "usphone": "set ˈjuːnjən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "并集（集合合并）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\cup (∪) — Binary set operation combining all elements present in either A or B."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Then is a countable union of disjoint intervals.",
+        "zh": "然后是不相交区间的可数并集。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Here's the theorem (with proof) and two applications: (Baire) A non-empty complete metric space is not a countable union of nowhere dense sets.",
+        "zh": "这是定理（带有证明）和两个应用：（Baire）非空完整度量空间不是无处稠密集的可数并集。"
+      },
+      {
+        "source": "Math SE",
+        "en": "There is no standard notation for the union or intersection of multisets.",
+        "zh": "多重集的并集或交集没有标准符号。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "We study the basic operation of set union in the global model of differential privacy.",
+        "zh": "我们研究了差分隐私全局模型中集合并集的基本操作。"
+      },
+      {
+        "source": "Journal of the ACM",
+        "en": "This paper analyzes the asymptotic worst-case running time of a number of variants of the well-known method of path compression for maintaining a collection of disjoint sets under union.",
+        "zh": "本文分析了众所周知的路径压缩方法的多个变体的渐近最坏情况运行时间，该方法用于维护并集下的不相交集合的集合。"
+      },
+      {
+        "source": "ACM Computing Surveys",
+        "en": "This paper surveys algorithmic techniques and data structures that have been proposed to solve the set union problem and its variants.",
+        "zh": "本文调查了为解决集合并集问题及其变体而提出的算法技术和数据结构。"
+      }
+    ]
+  },
+  "set intersection": {
+    "ukphone": "set ˌɪntəˈsekʃən",
+    "usphone": "set ˌɪntərˈsekʃən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "交集（公共元素）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\cap (∩) — Binary set operation retaining only elements common to both A and B."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "This allows for the following identity: let , and be the Intersection of the Line with the border of D.",
+        "zh": "这允许以下恒等式：令 、 和 为线与 D 边界的交点。"
+      },
+      {
+        "source": "Math SE",
+        "en": "There is no standard notation for the union or intersection of multisets.",
+        "zh": "多重集的并集或交集没有标准符号。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Proof : Assume: . . [Note: ( - countable intersection].",
+        "zh": "证明： 假设： 。 。 [注：( - 可数交集]。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "It is shown that, for inputs of length n, the probabilistic (bounded error) communication complexity of set intersection is .",
+        "zh": "结果表明，对于长度为 n 的输入，集合交集的概率（有界误差）通信复杂度为 。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Set intersection is a fundamental operation in information retrieval and database systems.",
+        "zh": "集合交集是信息检索和数据库系统中的基本操作。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Our purpose in this article is to explore these trade-offs, by investigating intersection techniques that make use of both uncompressed “integer” representations, as well as compressed arrangements.",
+        "zh": "我们在本文中的目的是通过研究使用未压缩“整数”表示以及压缩排列的交叉技术来探索这些权衡。"
+      }
+    ]
+  },
+  "set difference": {
+    "ukphone": "set ˈdɪfrəns",
+    "usphone": "set ˈdɪfrəns",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "差集（相对补集 A \\ B）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\setminus (∖) — Relative complement excluding elements of set B from set A."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "OpenAlex Math",
+        "en": "Several constructions have been proposed for different metrics, and in particular, set difference.",
+        "zh": "已经针对不同的度量，特别是集合差异，提出了几种构造。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, set difference renders cleanly as the standard set theory notation.",
+        "zh": "在数学排版中，集合差清晰地呈现为标准集合论符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke set difference across equations to express concise structure: relative complement excluding elements of set B from set A.",
+        "zh": "作者引用方程之间的集合差来表达简洁的结构：从集合 A 中排除集合 B 的元素的相对补集。"
+      }
+    ]
+  },
+  "empty set": {
+    "ukphone": "ˈempti set",
+    "usphone": "ˈempti set",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "空集（零元素集合）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\emptyset (∅) — Unique set containing zero elements, identity element under union."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, empty set renders cleanly as the standard set theory notation.",
+        "zh": "在数学排版中，空集清晰地呈现为标准集合论符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke empty set across equations to express concise structure: unique set containing zero elements, identity element under union.",
+        "zh": "作者在方程中调用空集来表达简洁的结构：包含零个元素的唯一集合，并集下的单位元素。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, empty set serves as an essential building block in operators, relations, logic & sets formulas.",
+        "zh": "在优化、概率和线性代数论文中，空集是运算符、关系、逻辑和集合公式的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for empty set keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "对空集使用规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
+      },
+      {
+        "source": "Symbolic Ref",
+        "en": "Spoken aloud in lectures as 'empty set', this notation pairs visual brevity with strict formal precision.",
+        "zh": "这种符号在讲座中被大声朗读为“空集”，它将视觉上的简洁性与严格的形式精确性结合在一起。"
+      }
+    ]
+  },
+  "maps into": {
+    "ukphone": "mæps ˈɪntuː",
+    "usphone": "mæps ˈɪntuː",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "趋近于 / 映射到（函数值域箭头）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\to (→) — Arrow specifying function codomain (f: X -> Y) or variable convergence limit."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The set X is called the domain of the function and the set Y is called the codomain of the function.",
+        "zh": "集合X称为函数的域，集合Y称为函数的余域。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, maps into renders cleanly as the standard function / limit arrow notation.",
+        "zh": "在数学排版中，作为标准函数/极限箭头符号清晰地映射到渲染中。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke maps into across equations to express concise structure: arrow specifying function codomain (f: X -> Y) or variable convergence limit.",
+        "zh": "作者调用跨方程的映射来表达简洁的结构：指定函数余域 (f: X -> Y) 或变量收敛极限的箭头。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, maps into serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，映射是 ML 符号、分隔符和排版公式中的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for maps into keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用映射的规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
+      }
+    ]
+  },
+  "maps to element": {
+    "ukphone": "mæps tuː ˈelɪmənt",
+    "usphone": "mæps tuː ˈeləmənt",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "元素映射至（x ↦ f(x)）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\mapsto (↦) — Barred arrow defining the concrete transformation rule applied to an individual input element."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, maps to element renders cleanly as the standard elementwise map arrow notation.",
+        "zh": "在数学排版中，映射到元素清晰地呈现为标准的元素映射箭头表示法。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke maps to element across equations to express concise structure: barred arrow defining the concrete transformation rule applied to an individual input element.",
+        "zh": "作者调用跨方程的元素映射来表达简洁的结构：带线的箭头定义应用于单个输入元素的具体转换规则。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, maps to element serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，元素映射是 ML 符号、分隔符和排版公式中的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for maps to element keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用映射到元素的规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
+      },
+      {
+        "source": "Symbolic Ref",
+        "en": "Spoken aloud in lectures as 'maps to element', this notation pairs visual brevity with strict formal precision.",
+        "zh": "这种符号在讲座中被大声朗读为“映射到元素”，它将视觉简洁性与严格的形式精确性结合在一起。"
+      }
+    ]
+  },
+  "bidirectional arrow": {
+    "ukphone": "ˌbaɪdɪˈrekʃənəl ˈærəʊ",
+    "usphone": "ˌbaɪdɪˈrekʃənəl ˈeroʊ",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "双向箭头（双射 / 双向耦合）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\leftrightarrow (↔) — Symmetric arrow indicating bidirectional coupling, bijection, or logical equivalence."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "In mathematics, a bijection, bijective function, or one-to-one correspondence is a function between two sets such that each element of the second set is the image of exactly one element of the first set.",
+        "zh": "在数学中，双射、双射函数或一对一对应是两个集合之间的函数，使得第二个集合的每个元素恰好是第一个集合中的一个元素的图像。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Equivalently, a bijection is a relation between two sets such that each element of either set is paired with exactly one element of the other set.",
+        "zh": "同样，双射是两个集合之间的关系，其中任一集合的每个元素都与另一个集合的一个元素恰好配对。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "With this terminology, a bijection is a function which is both a surjection and an injection, or using other words, a bijection is a function which is both \"one-to-one\" and \"onto\".",
+        "zh": "对于这个术语，双射是一个既是满射又是注入的函数，或者换句话说，双射是一个既是“一对一”又是“到”的函数。"
+      }
+    ]
+  },
+  "inner product brackets": {
+    "ukphone": "ˈɪnər ˈprɒdʌkt ˈbrækɪts",
+    "usphone": "ˈɪnər ˈprɑːdʌkt ˈbrækɪts",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "尖括号（内积 / 期望 / Dirac 态矢）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\langle x \\rangle (⟨x⟩) — Angle brackets denoting Hilbert-space inner products, ensemble averages, or generated subgroups."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Let be an arbitrary real vector space with inner product and volume form .",
+        "zh": "让 是具有内积和体积形式 的任意实向量空间。"
+      },
+      {
+        "source": "Math SE",
+        "en": "In my calculus class we used angle brackets to describe vectors, .",
+        "zh": "在我的微积分课上，我们使用尖括号来描述向量。"
+      },
+      {
+        "source": "Math SE",
+        "en": "The inner product on is of course the natural one.",
+        "zh": "上面的内积当然是自然的。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "We define a new function-valued inner product on L2(G), called ?-bracket product, where G is a locally compact abelian group and ? is a topological isomorphism on G.",
+        "zh": "我们在 L2(G) 上定义了一个新的函数值内积，称为 ?-括号积，其中 G 是局部紧致阿贝尔群，而 ?是 G 上的拓扑同构。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "We provide a detailed development of theL 1function-valued inner product onL 2(ℝ) known as the bracket product.",
+        "zh": "我们提供了 L 1 函数值内积在 L 2(ℝ) 上的详细展开，称为括号积。"
+      }
+    ]
+  },
+  "floor function": {
+    "ukphone": "flɔː ˈfʌŋkʃən",
+    "usphone": "flɔːr ˈfʌŋkʃən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "向下取整函数"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\lfloor x \\rfloor (⌊x⌋) — Greatest integer less than or equal to real number x."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "In mathematics, the floor function is the function that takes a real number x as input and returns the greatest integer less than or equal to x, written ⌊x⌋ or floor(x).",
+        "zh": "在数学中，floor函数是以实数x为输入，返回小于或等于x的最大整数的函数，写作⌊x⌋或floor(x)。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "Denote by the number of primes in the floor function set and by the number of primes in the sequence .",
+        "zh": "用 下取函数集中的素数个数 和 序列 中的素数个数 来表示。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "We determine all pairs of real numbers (α, β) such that the dilated floor functions ⌊αx⌋ and ⌊βx⌋ commute under composition, i.e., such that ⌊α⌊βx⌋⌋ = ⌊β⌊αx⌋⌋ holds for all real x.",
+        "zh": "我们确定所有实数对 (α, β)，使得扩张下层函数 ⌊αx⌋ 和 ⌊βx⌋ 在组合下可交换，即，使得 ⌊α⌊βx⌋⌋ = ⌊β⌊αx⌋⌋ 对于所有实数 x 成立。"
+      },
+      {
+        "source": "arXiv",
+        "en": "We derive an expression for the Euler transform of a general binomial sum involving and weighted by the floor function.",
+        "zh": "我们推导出涉及下取函数并由其加权的一般二项式和的欧拉变换的表达式。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "However, the term \"integer part\" is ambiguous, as it can also mean truncation towards zero, which differs from the floor function for negative numbers.",
+        "zh": "然而，术语“整数部分”是不明确的，因为它也可以表示向零截断，这与负数的下取整函数不同。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Then it follows from the definition of floor function that this extended operation satisfies many natural properties.",
+        "zh": "然后从下取函数的定义可以看出，这个扩展运算满足许多自然属性。"
+      }
+    ]
+  },
+  "ceiling function": {
+    "ukphone": "ˈsiːlɪŋ ˈfʌŋkʃən",
+    "usphone": "ˈsiːlɪŋ ˈfʌŋkʃən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "向上取整函数"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\lceil x \\rceil (⌈x⌉) — Smallest integer greater than or equal to real number x."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Similarly, the ceiling function returns the least integer greater than or equal to x, written ⌈x⌉ or ceil(x).",
+        "zh": "类似地，ceiling 函数返回大于或等于 x 的最小整数，写作 ⌈x⌉ 或 ceil(x)。"
+      },
+      {
+        "source": "Math SE",
+        "en": "So like a mix between the floor and the ceiling function.",
+        "zh": "就像地板和天花板功能的混合一样。"
+      },
+      {
+        "source": "Math SE",
+        "en": "It took me till the iteration with replacing with to find that the square of the ceiling function of the square root of is , the integer responsible being .",
+        "zh": "我直到用 替换 的迭代才发现 的平方根的上限函数的平方是 ，负责的整数是 。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "We apply this algorithm to explore those ceiling functions that appear as solutions to .",
+        "zh": "我们应用此算法来探索那些作为 的解出现的上限函数。"
+      },
+      {
+        "source": "OpenAlex Math",
+        "en": "The analytical study of the Pell number and the role of floor and ceiling functions into their computation is examined.",
+        "zh": "对佩尔数以及下限和上限函数在其计算中的作用进行了分析研究。"
+      },
+      {
+        "source": "arXiv",
+        "en": "In the following work, we first propose two (partial summation) formulas involving the floor and ceiling functions.",
+        "zh": "在接下来的工作中，我们首先提出两个涉及下限和上限函数的（部分求和）公式。"
+      }
+    ]
+  },
+  "vector norm": {
+    "ukphone": "ˈvektər nɔːm",
+    "usphone": "ˈvektər nɔːrm",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "向量/矩阵范数（L2 模长）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\lVert x \\rVert (‖x‖) — Double vertical bars measuring vector magnitude or matrix operator norm."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "This norm can be defined as the square root of the inner product of a vector with itself.",
+        "zh": "该范数可以定义为向量与其自身的内积的平方根。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "A seminorm on X is a function p:X→ℝ that has properties (1.) and (2.) so that in particular, every norm is also a seminorm (and thus also a sublinear functional).",
+        "zh": "X 上的半范数是一个函数 p:X→ℝ，它具有属性 (1.) 和 (2.)，因此特别是，每个范数也是半范数（因此也是次线性泛函）。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "Properties (1.) and (2.) imply that if p is a norm (or more generally, a seminorm), then p(0)=0 and that p also has the following property: Non-negativity: p(x)≥0 for all x∈X.",
+        "zh": "属性 (1.) 和 (2.) 意味着如果 p 是范数（或更一般地，半范数），则 p(0)=0 并且 p 还具有以下属性： 非负性：对于所有 x ∈ X，p(x)≥0。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Let be a normed vector space (over , say, for simplicity) with norm .",
+        "zh": "令 为一个具有范数的赋范向量空间（为了简单起见，在 上）。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Whoever finds a norm for which is crowned nerd of the day!",
+        "zh": "谁找到了一个规范，谁就被加冕为当今的书呆子！"
+      },
+      {
+        "source": "Math SE",
+        "en": "First, pick a norm for , say where , and is a basis for .",
+        "zh": "首先，选择一个规范，说明在哪里，并且是 的基础。"
+      }
+    ]
+  },
+  "orthogonal perpendicular": {
+    "ukphone": "ɔːˈθɒɡənəl",
+    "usphone": "ɔːrˈθɑːɡənəl",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "正交 / 垂直 / 条件独立"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\perp (⊥) — Denotes perpendicular vectors, orthogonal complements, or statistical independence."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Orthogonality is a term with various meanings depending on the context.",
+        "zh": "正交性是一个根据上下文具有不同含义的术语。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "When performing statistical analysis, independent variables that affect a particular dependent variable are said to be orthogonal if they are uncorrelated, since the covariance forms an inner product.",
+        "zh": "在进行统计分析时，影响特定因变量的自变量如果不相关，则被称为正交，因为协方差形成内积。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "If correlation is present, the factors are not orthogonal and different results are obtained by the two methods.",
+        "zh": "如果存在相关性，则这些因素不正交，并且两种方法会得到不同的结果。"
+      },
+      {
+        "source": "Wiki · History",
+        "en": "In the 12th century, the post-classical Latin word orthogonalis came to mean a right angle or something related to a right angle.",
+        "zh": "在 12 世纪，后古典拉丁语单词 orthogonalis 的意思是直角或与直角相关的东西。"
+      },
+      {
+        "source": "Math SE",
+        "en": "I have often come across the concept of orthogonality and orthogonal functions e.g in fourier series the basis functions are cos and sine, and they are orthogonal.",
+        "zh": "我经常遇到正交性和正交函数的概念，例如在傅立叶级数中，基函数是余弦和正弦，并且它们是正交的。"
+      },
+      {
+        "source": "Math SE",
+        "en": "From the equation if is orthogonal and square matrix, it seems that this is true but I still find it hard to believe.",
+        "zh": "从方程 if 是正交的方阵来看，似乎这是真的，但我仍然觉得很难相信。"
+      }
+    ]
+  },
+  "parallel relation": {
+    "ukphone": "ˈpærəlel rɪˈleɪʃən",
+    "usphone": "ˈpærəlel rɪˈleɪʃən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "平行 / 并行关系"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\parallel (∥) — Indicates parallel lines, collinear vectors, or KL-divergence separation bars."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "In geometry, parallel lines are coplanar infinite straight lines that do not intersect at any point.",
+        "zh": "在几何中，平行线是共面的无限直线，不相交于任何点。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Parallel planes are infinite flat planes in the same three-dimensional space that never meet.",
+        "zh": "平行平面是同一三维空间中永不相交的无限平面。"
+      },
+      {
+        "source": "Math SE",
+        "en": "In school, we proved this by determining the planes' intersecting lines and showing that they are parallel, but not identical.",
+        "zh": "在学校里，我们通过确定平面的相交线并证明它们是平行的但不相同来证明这一点。"
+      }
+    ]
+  },
+  "therefore symbol": {
+    "ukphone": "ˈðeəfɔː ˈsɪmbəl",
+    "usphone": "ˈðerfɔːr ˈsɪmbəl",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "所以（三点推导结论 · amssymb）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\therefore (∴) — Three-dot logical shorthand introducing a deduced conclusion."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "And it always holds when , therefore the sentence is true.",
+        "zh": "当 时它总是成立，因此该句子为真。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Therefore for an arbitrarily large power we know that the conjecture will still hold.",
+        "zh": "因此，对于任意大的幂，我们知道该猜想仍然成立。"
+      },
+      {
+        "source": "Math SE",
+        "en": "If asked to prove this, they often do something like this: We have and therefore is not linear.",
+        "zh": "如果被要求证明这一点，他们经常会这样做：我们有，因此不是线性的。"
+      }
+    ]
+  },
+  "because symbol": {
+    "ukphone": "bɪˈkɒz ˈsɪmbəl",
+    "usphone": "bɪˈkɑːz ˈsɪmbəl",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "因为（倒三点引出前提 · amssymb）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\because (∵) — Inverted three-dot shorthand introducing a supporting premise in proofs."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "But I am confused because the numbers are comparitively.",
+        "zh": "但我很困惑，因为这些数字是可比较的。"
+      },
+      {
+        "source": "Math SE",
+        "en": "According to them, when is not equal to , also can't be and because isn't excluded as a possible value of , the sentence is false.",
+        "zh": "根据他们的说法，当 不等于 时，也不能是 并且因为 不被排除为 的可能值，所以该句子是错误的。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Intuition also doesn't make sense because when mapping one element to another, how can there be different &quot;paths&quot;? goes to .",
+        "zh": "直觉也是没有意义的，因为当将一个元素映射到另一个元素时，怎么可能有不同的“路径”呢？前往 。"
+      }
+    ]
+  },
+  "conditional bar": {
+    "ukphone": "kənˈdɪʃənəl bɑː",
+    "usphone": "kənˈdɪʃənəl bɑːr",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "条件分隔竖线 / 整除（P(A ∣ B)）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\mid (∣) — Spaced vertical bar representing 'given' in conditional probability or divisibility."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Frequently is used instead of . denotes expectation value for conditional probability.",
+        "zh": "经常用来代替 .表示条件概率的期望值。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, conditional bar renders cleanly as the standard delimiter / relation notation.",
+        "zh": "在数学排版中，条件条清晰地呈现为标准分隔符/关系符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke conditional bar across equations to express concise structure: spaced vertical bar representing 'given' in conditional probability or divisibility.",
+        "zh": "作者在方程中调用条件条来表达简洁的结构：间隔垂直条代表条件概率或整除性中的“给定”。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, conditional bar serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，条件栏是 ML 符号、分隔符和排版公式中的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for conditional bar keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用条件栏的规范宏可以使多行校样在期刊模板和幻灯片中保持明确。"
+      }
+    ]
+  },
+  "centered ellipsis": {
+    "ukphone": "ˈsentəd ɪˈlɪpsɪs",
+    "usphone": "ˈsentərd ɪˈlɪpsɪs",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "居中横向省略号（运算连写）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\cdots (⋯) — Midline three dots bridging repeated binary operations like addition or multiplication."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "If possible, I would like a formula for an ellipsis as well.",
+        "zh": "如果可能的话，我也想要一个省略号的公式。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Defining the Goal Given two arbitrary ellipsis, I would like to identify the cases and find their 1, 2, 3, 4 or infinitely many intersection points.",
+        "zh": "定义目标 给定两个任意省略号，我想识别案例并找到它们的 1、2、3、4 或无限多个交点。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, centered ellipsis renders cleanly as the standard typographic ellipsis notation.",
+        "zh": "在数学排版中，居中省略号清晰地呈现为标准印刷省略号符号。"
+      }
+    ]
+  },
+  "vertical ellipsis": {
+    "ukphone": "ˈvɜːtɪkəl ɪˈlɪpsɪs",
+    "usphone": "ˈvɜːrtɪkəl ɪˈlɪpsɪs",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "纵向省略号（矩阵列向量省略）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\vdots (⋮) — Vertical three dots indicating omitted rows inside matrices or equation stacks."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, vertical ellipsis renders cleanly as the standard typographic ellipsis notation.",
+        "zh": "在数学排版中，垂直省略号清晰地呈现为标准印刷省略号符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke vertical ellipsis across equations to express concise structure: vertical three dots indicating omitted rows inside matrices or equation stacks.",
+        "zh": "作者在方程中引用垂直省略号来表达简洁的结构：垂直的三个点表示矩阵或方程堆栈内省略的行。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, vertical ellipsis serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，垂直省略号是 ML 符号、分隔符和排版公式中的基本构建块。"
+      }
+    ]
+  },
+  "diagonal ellipsis": {
+    "ukphone": "daɪˈæɡənəl ɪˈlɪpsɪs",
+    "usphone": "daɪˈæɡənəl ɪˈlɪpsɪs",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "斜对角省略号（对角矩阵延伸）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\ddots (⋱) — Slanted three dots spanning diagonal entries across block or identity matrices."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, diagonal ellipsis renders cleanly as the standard typographic ellipsis notation.",
+        "zh": "在数学排版中，对角省略号清晰地呈现为标准印刷省略号符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke diagonal ellipsis across equations to express concise structure: slanted three dots spanning diagonal entries across block or identity matrices.",
+        "zh": "作者在方程中引用对角省略号来表达简洁的结构：倾斜的三个点跨越块或单位矩阵的对角条目。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, diagonal ellipsis serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，对角省略号是 ML 符号、分隔符和排版公式中的基本构建块。"
+      }
+    ]
+  },
+  "real number set": {
+    "ukphone": "rɪəl ˈnʌmbər set",
+    "usphone": "rɪəl ˈnʌmbər set",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "实数集（黑板粗体 R · amssymb）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\mathbb{R} (ℝ) — Blackboard bold R denoting the continuous set of all real numbers or d-dimensional Euclidean space."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "For example, a singleton consisting of a real number is a finite object, however, a real number simply encodes a sequence of natural numbers and hence contains an infinite amount of information.",
+        "zh": "例如，由实数组成的单例是有限对象，然而，实数只是对自然数序列进行编码，因此包含无限量的信息。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Claim: If is a collection of real numbers such that , then for all but at most countably many ( need not be countable).",
+        "zh": "声明：如果 是实数的集合，使得 ，则对于所有但至多可数多个（不必是可数的）。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, real number set renders cleanly as the standard blackboard bold notation.",
+        "zh": "在数学排版中，实数集清晰地呈现为标准黑板粗体符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke real number set across equations to express concise structure: blackboard bold R denoting the continuous set of all real numbers or d-dimensional Euclidean space.",
+        "zh": "作者在方程中调用实数集来表达简洁的结构：黑板粗体 R 表示所有实数或 d 维欧几里得空间的连续集。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, real number set serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，实数集是 ML 符号、分隔符和排版公式中的基本构建块。"
+      }
+    ]
+  },
+  "expected value": {
+    "ukphone": "ɪkˈspektɪd ˈvæljuː",
+    "usphone": "ɪkˈspektɪd ˈvæljuː",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "数学期望算子"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\mathbb{E} (𝔼) — Expectation operator averaging a random variable across its probability distribution."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "I'm struggling with the concept of conditional expectation.",
+        "zh": "我正在与条件期望的概念作斗争。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, expected value renders cleanly as the standard blackboard bold notation.",
+        "zh": "在数学排版中，期望值清晰地呈现为标准黑板粗体符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke expected value across equations to express concise structure: expectation operator averaging a random variable across its probability distribution.",
+        "zh": "作者通过方程调用期望值来表达简洁的结构：期望算子对随机变量的概率分布进行平均。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, expected value serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，期望值是 ML 符号、分隔符和排版公式中的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for expected value keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用规范宏来获取预期值可以使多行证明在期刊模板和幻灯片中保持明确。"
+      }
+    ]
+  },
+  "probability measure": {
+    "ukphone": "ˌprɒbəˈbɪləti ˈmeʒər",
+    "usphone": "ˌprɑːbəˈbɪləti ˈmeʒər",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "概率测度"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\mathbb{P} (ℙ) — Normalized measure assigning likelihood in [0, 1] to measurable sigma-algebra events."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, probability measure renders cleanly as the standard blackboard bold notation.",
+        "zh": "在数学排版中，概率度量清晰地呈现为标准黑板粗体符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke probability measure across equations to express concise structure: normalized measure assigning likelihood in [0, 1] to measurable sigma-algebra events.",
+        "zh": "作者调用跨方程的概率度量来表达简洁的结构：将 [0, 1] 中的可能性分配给可测量的西格玛代数事件的归一化度量。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, probability measure serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，概率度量是 ML 符号、分隔符和排版公式中的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for probability measure keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用规范宏进行概率测量可以使多行证明在期刊模板和幻灯片中保持明确。"
+      },
+      {
+        "source": "Symbolic Ref",
+        "en": "Spoken aloud in lectures as 'probability measure', this notation pairs visual brevity with strict formal precision.",
+        "zh": "这种符号在讲座中被大声朗读为“概率度量”，它将视觉上的简洁性与严格的形式精确性结合在一起。"
+      }
+    ]
+  },
+  "big O notation": {
+    "ukphone": "bɪɡ əʊ nəʊˈteɪʃən",
+    "usphone": "bɪɡ oʊ noʊˈteɪʃən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "大O渐近复杂度记号"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\mathcal{O} (𝒪) — Calligraphic O classifying worst-case asymptotic time or memory complexity upper bounds."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Example: you have two functions and Obviously is asymptotically faster than .",
+        "zh": "示例：您有两个函数，并且显然比 渐近更快。"
+      },
+      {
+        "source": "Math SE",
+        "en": "This question is about asymptotic notation in general.",
+        "zh": "这个问题一般是关于渐近符号的。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Two days ago I felt very uncomfortable with Big O notation.",
+        "zh": "两天前，我对大 O 表示法感到非常不舒服。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, big O notation renders cleanly as the standard calligraphic font notation.",
+        "zh": "在数学排版中，大 O 符号清晰地呈现为标准书法字体符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke big O notation across equations to express concise structure: calligraphic O classifying worst-case asymptotic time or memory complexity upper bounds.",
+        "zh": "作者在方程中引用大 O 符号来表达简洁的结构：书法 O 对最坏情况渐近时间或内存复杂性上限进行分类。"
+      }
+    ]
+  },
+  "loss functional": {
+    "ukphone": "lɒs ˈfʌŋkʃənəl",
+    "usphone": "lɔːs ˈfʌŋkʃənəl",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "损失泛函 / 拉格朗日量"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\mathcal{L} (ℒ) — Script L representing training loss objectives, Lagrangians, or variational ELBO bounds."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, loss functional renders cleanly as the standard calligraphic font notation.",
+        "zh": "在数学排版中，损失函数清晰地呈现为标准书法字体符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke loss functional across equations to express concise structure: script L representing training loss objectives, Lagrangians, or variational ELBO bounds.",
+        "zh": "作者跨方程调用损失函数来表达简洁的结构：脚本 L 代表训练损失目标、拉格朗日或变分 ELBO 界限。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, loss functional serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，损失函数是 ML 符号、分隔符和排版公式中的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for loss functional keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用损失函数的规范宏可以使多行证明在期刊模板和幻灯片中保持明确。"
+      },
+      {
+        "source": "Symbolic Ref",
+        "en": "Spoken aloud in lectures as 'loss functional', this notation pairs visual brevity with strict formal precision.",
+        "zh": "这种符号在讲座中被大声称为“损失函数”，它将视觉简洁性与严格的形式精确性结合在一起。"
+      }
+    ]
+  },
+  "normal distribution": {
+    "ukphone": "ˈnɔːməl ˌdɪstrɪˈbjuːʃən",
+    "usphone": "ˈnɔːrməl ˌdɪstrɪˈbjuːʃən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "高斯 / 正态分布"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\mathcal{N} (𝒩) — Script N parameterizing Gaussian probability densities with mean mu and variance sigma squared."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "I was in a seminar today and the lecturer said that the gaussian distribution is isotropic.",
+        "zh": "我今天参加一个研讨会，讲师说高斯分布是各向同性的。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Suppose is a random variable which follows standard normal distribution then how is ( is constant) defined.",
+        "zh": "假设 是一个服从标准正态分布的随机变量，那么它是如何定义的（是常数）。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, normal distribution renders cleanly as the standard calligraphic font notation.",
+        "zh": "在数学排版中，正态分布清晰地呈现为标准书法字体符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke normal distribution across equations to express concise structure: script N parameterizing Gaussian probability densities with mean mu and variance sigma squared.",
+        "zh": "作者调用方程之间的正态分布来表达简洁的结构：用均值 mu 和方差 sigma 平方参数化高斯概率密度的脚本 N。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, normal distribution serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，正态分布是 ML 符号、分隔符和排版公式的基本构建块。"
+      }
+    ]
+  },
+  "reduced Planck constant": {
+    "ukphone": "rɪˈdjuːst plæŋk ˈkɒnstənt",
+    "usphone": "rɪˈduːst plæŋk ˈkɑːnstənt",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "约化普朗克常数"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\hbar (ℏ) — Planck constant divided by 2*pi governing quantum uncertainty and action."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "The aformentioned inequality refered to as Heisenberg's since it is in consistency with the Heisenberg uncertainty principle which states that where is the reduced Planck constant, ).",
+        "zh": "上述不等式被称为海森堡不等式，因为它与海森堡不确定性原理一致，海森堡不确定性原理指出，其中 是约化的普朗克常数， ）。"
+      },
+      {
+        "source": "Math SE",
+        "en": "We know Moyal product for the smooth functions and on takes the form where each is a certain bidifferential operator of order with the following properties and also where is the reduced Planck constant.",
+        "zh": "我们知道平滑函数的 Moyal 乘积采用以下形式，其中每个都是具有以下属性的特定双微分算子，并且其中 是约简普朗克常数。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, reduced Planck constant renders cleanly as the standard physics constant notation.",
+        "zh": "在数学排版中，简化的普朗克常数清晰地呈现为标准物理常数符号。"
+      }
+    ]
+  },
+  "script letter ell": {
+    "ukphone": "skript el",
+    "usphone": "skrɪpt el",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "手写体小写 L（路径长度 / 对数似然）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\ell (ℓ) — Cursive lowercase l avoiding visual ambiguity with digit 1 or capital I in indices and losses."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, script letter ell renders cleanly as the standard letterlike symbol notation.",
+        "zh": "在数学排版中，脚本字母 ell 清晰地呈现为标准的类似字母的符号表示法。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke script letter ell across equations to express concise structure: cursive lowercase l avoiding visual ambiguity with digit 1 or capital I in indices and losses.",
+        "zh": "作者在方程中引用脚本字母 ell 来表达简洁的结构：草书小写 l 避免在索引和损失中与数字 1 或大写 I 产生视觉歧义。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, script letter ell serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，脚本字母 ell 是 ML 符号、分隔符和排版公式的基本构建块。"
+      }
+    ]
+  },
+  "display fraction": {
+    "ukphone": "dɪˈspleɪ ˈfrækʃən",
+    "usphone": "dɪˈspleɪ ˈfrækʃən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "标准竖式分式命令"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\frac{a}{b} (a/b) — Core LaTeX structural macro rendering numerator a stacked cleanly above denominator b."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "The denominators in odd positions corresponds to the successive .",
+        "zh": "奇数位置的分母对应于连续的 。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, display fraction renders cleanly as the standard structural command notation.",
+        "zh": "在数学排版中，显示分数清晰地呈现为标准结构命令符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke display fraction across equations to express concise structure: core LaTeX structural macro rendering numerator a stacked cleanly above denominator b.",
+        "zh": "作者在方程中调用显示分数来表达简洁的结构：核心 LaTeX 结构宏渲染分子 a 干净地堆叠在分母 b 之上。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, display fraction serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，显示分数是 ML 符号、分隔符和排版公式中的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for display fraction keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用规范宏来显示分数可以使多行校样在期刊模板和幻灯片中保持明确。"
+      }
+    ]
+  },
+  "square root": {
+    "ukphone": "skweər ruːt",
+    "usphone": "skwer ruːt",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "平方根 / n 次方根命令"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\sqrt{x} (√x) — Radical root operator computing principal square root or optional nth root."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Complex numbers involve the square root of negative one, and most non-mathematicians find it hard to accept that such a number is meaningful.",
+        "zh": "复数涉及负一的平方根，大多数非数学家很难接受这样的数字是有意义的。"
+      },
+      {
+        "source": "Math SE",
+        "en": "My teacher told us that an imaginary number is a number that has something to do with the square root of .",
+        "zh": "我的老师告诉我们，虚数是与 的平方根有关的数。"
+      },
+      {
+        "source": "Math SE",
+        "en": "It seems that any positive integer has a square root that is either an integer or irrational number.",
+        "zh": "似乎任何正整数都有一个平方根，该平方根要么是整数，要么是无理数。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, square root renders cleanly as the standard structural command notation.",
+        "zh": "在数学排版中，平方根清晰地呈现为标准结构命令符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke square root across equations to express concise structure: radical root operator computing principal square root or optional nth root.",
+        "zh": "作者在方程之间调用平方根来表达简洁的结构：根算子计算主平方根或可选的 n 次根。"
+      }
+    ]
+  },
+  "binomial coefficient": {
+    "ukphone": "baɪˈnəʊmiəl ˌkəʊɪˈfɪʃənt",
+    "usphone": "baɪˈnoʊmiəl ˌkoʊɪˈfɪʃənt",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "组合数记号（二项式系数 · amsmath）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\binom{n}{k} (C(n,k)) — Combinatorial count choosing k items from n without order ('n choose k')."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "With these interpretations of the central binomial coefficients could count (1) paths that do not return to the horizontal axis by the path's halfway point of , or (2) paths that touch the point .",
+        "zh": "通过对中心二项式系数的这些解释，可以计算 (1) 不通过 的路径中点返回水平轴的路径，或 (2) 接触该点 的路径。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, binomial coefficient renders cleanly as the standard combinatorics notation.",
+        "zh": "在数学排版中，二项式系数清晰地呈现为标准组合符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke binomial coefficient across equations to express concise structure: combinatorial count choosing k items from n without order ('n choose k').",
+        "zh": "作者在方程中调用二项式系数来表达简洁的结构：从 n 中无序地选择 k 个项目的组合计数（“n 选择 k”）。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, binomial coefficient serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，二项式系数是 ML 符号、分隔符和排版公式中的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for binomial coefficient keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用二项式系数的规范宏可以使多行证明在期刊模板和幻灯片中保持明确。"
+      }
+    ]
+  },
+  "limit operator": {
+    "ukphone": "ˈlɪmɪt ˈɒpəreɪtər",
+    "usphone": "ˈlɪmɪt ˈɑːpəreɪtər",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "极限算子（正体排版）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\lim (lim) — Upright mathematical limit operator tracking behavior as inputs approach a point or infinity."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "Some calculations indicate that the -matrix has non-zero singular values and that the empirical distribution of those nonzero singular values converges to some limit.",
+        "zh": "一些计算表明 - 矩阵具有非零奇异值，并且这些非零奇异值的经验分布收敛到某个极限。"
+      },
+      {
+        "source": "Math SE",
+        "en": "When we limit ourselves to real vector spaces, it's intuitively clear that rotations don't preserve direction of any non-zero vector.",
+        "zh": "当我们将自己限制在实向量空间时，直观上很明显旋转不会保留任何非零向量的方向。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, limit operator renders cleanly as the standard upright math operator notation.",
+        "zh": "在数学排版中，极限运算符清晰地呈现为标准的直立数学运算符符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke limit operator across equations to express concise structure: upright mathematical limit operator tracking behavior as inputs approach a point or infinity.",
+        "zh": "作者在方程中调用极限运算符来表达简洁的结构：当输入接近一点或无穷大时，直立的数学极限运算符跟踪行为。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, limit operator serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，极限运算符是 ML 符号、分隔符和排版公式中的基本构建块。"
+      }
+    ]
+  },
+  "supremum": {
+    "ukphone": "sjuːˈpriːməm",
+    "usphone": "suːˈpriːməm",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "上确界（最小上界）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\sup (sup) — Least upper bound of a partially ordered set, generalizing maximum even for open intervals."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "I accept that two numbers can have the same supremum depending on how you generate a decimal representation.",
+        "zh": "我接受两个数字可以具有相同的上界，具体取决于您生成十进制表示的方式。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Referring to this lecture , I want to know what is the difference between supremum and maximum.",
+        "zh": "参考这个讲座，我想知道supremum和maximum之间有什么区别。"
+      },
+      {
+        "source": "Math SE",
+        "en": "The only thing I was able to pick out of it was the concept of infimum (greatest lower bound) and supremum (least upper bound), as I had learned them previously in an intro discrete math course.",
+        "zh": "我唯一能从中挑选出来的是下确界（最大下界）和上界（最小上界）的概念，正如我之前在离散数学入门课程中学到的那样。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, supremum renders cleanly as the standard upright math operator notation.",
+        "zh": "在数学排版中，supremum 干净地呈现为标准的直立数学运算符符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke supremum across equations to express concise structure: least upper bound of a partially ordered set, generalizing maximum even for open intervals.",
+        "zh": "作者在方程之间调用上界来表达简洁的结构：部分有序集的最小上界，即使对于开区间也可以推广最大值。"
+      }
+    ]
+  },
+  "infimum": {
+    "ukphone": "ɪnˈfiːməm",
+    "usphone": "ɪnˈfiːməm",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "下确界（最大下界）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\inf (inf) — Greatest lower bound of a subset inside an ordered space."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "The only thing I was able to pick out of it was the concept of infimum (greatest lower bound) and supremum (least upper bound), as I had learned them previously in an intro discrete math course.",
+        "zh": "我唯一能从中挑选出来的是下确界（最大下界）和上界（最小上界）的概念，正如我之前在离散数学入门课程中学到的那样。"
+      },
+      {
+        "source": "Math SE",
+        "en": "So to satisfy my curiosity I also welcome \"your favorite example\" (one with a finite-dimensional would be nice to see), where we absolutely need the infimum here.",
+        "zh": "因此，为了满足我的好奇心，我也欢迎“你最喜欢的例子”（一个具有有限维的例子会很高兴看到），我们绝对需要这里的下确界。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, infimum renders cleanly as the standard upright math operator notation.",
+        "zh": "在数学排版中，下确界清晰地呈现为标准的直立数学运算符符号。"
+      }
+    ]
+  },
+  "argument of minimum": {
+    "ukphone": "ɑːɡ mɪn",
+    "usphone": "ɑːrɡ mɪn",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "使函数取最小值时的自变量集合"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\arg\\min (argmin) — Optimization operator returning the parameter vector x at which an objective hits its minimum."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, argument of minimum renders cleanly as the standard optimization operator notation.",
+        "zh": "在数学排版中，最小值参数清晰地呈现为标准优化运算符符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke argument of minimum across equations to express concise structure: optimization operator returning the parameter vector x at which an objective hits its minimum.",
+        "zh": "作者通过方程调用最小值参数来表达简洁的结构：优化运算符返回目标达到最小值时的参数向量 x。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, argument of minimum serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，最小值参数是 ML 符号、分隔符和排版公式中的基本构建块。"
+      },
+      {
+        "source": "LaTeX Guide",
+        "en": "Using the canonical macro for argument of minimum keeps multi-line proofs unambiguous across journal templates and slides.",
+        "zh": "使用规范宏作为最小值参数可以使多行证明在期刊模板和幻灯片中保持明确。"
+      },
+      {
+        "source": "Symbolic Ref",
+        "en": "Spoken aloud in lectures as 'argument of minimum', this notation pairs visual brevity with strict formal precision.",
+        "zh": "这种符号在讲座中被大声朗读为“最低限度的论证”，它将视觉上的简洁性与严格的形式精确性结合在一起。"
+      }
+    ]
+  },
+  "estimator hat": {
+    "ukphone": "ˈestɪmeɪtər hæt",
+    "usphone": "ˈestəmeɪtər hæt",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "估计值尖帽 / 单位向量上标"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\hat{x} (x̂) — Circumflex accent marking statistical estimators, Fourier transforms, or unit direction vectors."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Math SE",
+        "en": "For my current problem I am trying to find the estimated standard error of the estimator.",
+        "zh": "对于我当前的问题，我试图找到估计器的估计标准误差。"
+      },
+      {
+        "source": "Math SE",
+        "en": "Now I need to estimate based on observations and I want the estimator to be unbiased.",
+        "zh": "现在我需要根据观察进行估计，并且我希望估计器是无偏的。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, estimator hat renders cleanly as the standard math accent notation.",
+        "zh": "在数学排版中，估计器帽子干净地呈现为标准数学重音符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke estimator hat across equations to express concise structure: circumflex accent marking statistical estimators, Fourier transforms, or unit direction vectors.",
+        "zh": "作者在方程中调用估计器帽子来表达简洁的结构：扬抑符标记统计估计器、傅里叶变换或单位方向向量。"
+      },
+      {
+        "source": "Stem Context",
+        "en": "Within optimization, probability, and linear algebra papers, estimator hat serves as an essential building block in ML notation, delimiters & typesetting formulas.",
+        "zh": "在优化、概率和线性代数论文中，估计器帽子充当 ML 符号、分隔符和排版公式的基本构建块。"
+      }
+    ]
+  },
+  "sample mean bar": {
+    "ukphone": "ˈsɑːmpəl miːn bɑː",
+    "usphone": "ˈsæmpəl miːn bɑːr",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "样本均值 / 复共轭上划线"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\bar{x} (x̄) — Overbar accent denoting arithmetic sample mean, complex conjugate, or logical complement."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The sample mean or empirical mean, and the sample covariance or empirical covariance are statistics computed from a sample of data on one or more random variables.",
+        "zh": "样本平均值或经验平均值以及样本协方差或经验协方差是根据一个或多个随机变量的数据样本计算的统计量。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "The sample mean is the average of the values of a variable in a sample, which is the sum of those values divided by the number of values.",
+        "zh": "样本平均值是样本中变量值的平均值，它是这些值的总和除以值的数量。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "Using mathematical notation, if a sample of N observations on variable X is taken from the population, the sample mean is: X¯=1N∑i=1NXi.",
+        "zh": "使用数学符号，如果从总体中获取变量 X 的 N 个观测值的样本，则样本均值为：X¯=1NΣi=1NXi。"
+      },
+      {
+        "source": "Math SE",
+        "en": "I've been trying to establish that the sample mean and the sample variance are independent.",
+        "zh": "我一直试图确定样本均值和样本方差是独立的。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The sample mean (sample average) or empirical mean (empirical average), and the sample covariance or empirical covariance are statistics computed from a sample of data on one or more random variables.",
+        "zh": "样本平均值（样本平均值）或经验平均值（经验平均值）以及样本协方差或经验协方差是根据一个或多个随机变量的数据样本计算得出的统计数据。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The reliability of the sample mean is estimated using the standard error, which in turn is calculated using the variance of the sample.",
+        "zh": "样本平均值的可靠性是使用标准误差来估计的，而标准误差又是使用样本的方差来计算的。"
+      }
+    ]
+  },
+  "tilde perturbation": {
+    "ukphone": "ˈtɪldə pɜːtəˈbeɪʃən",
+    "usphone": "ˈtɪldə pɜːrtərˈbeɪʃən",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "波浪号修饰（近似 / 扰动变量）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\tilde{x} (x̃) — Tilde accent denoting transformed variables, perturbed states, or asymptotic equivalence."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "The tilde is a grapheme ⟨˜⟩ or ⟨~⟩ with a number of uses.",
+        "zh": "波形符是一个具有多种用途的字素 ⟨~⟩ 或 ⟨~⟩。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "The name of the character came into English from Spanish tilde, which, in turn, came from the Latin titulus, meaning 'title' or 'superscription'.",
+        "zh": "这个角色的名字来自西班牙语的波浪线，而波浪线又来自拉丁语的titulus，意思是“标题”或“上标”。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "For the variables in the original equation (for instance X) a substitution X→x+x~ can be made, where x is the equilibrium part and x~ is the perturbed part.",
+        "zh": "对于原方程中的变量（例如X），可以进行替代X→x+x~，其中x是平​​衡部分，x~是扰动部分。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "A tilde is also used in particle physics to denote the hypothetical supersymmetric partner.",
+        "zh": "波浪号也用于粒子物理学中来表示假设的超对称伙伴。"
+      },
+      {
+        "source": "Wiki · History",
+        "en": "Microsoft also uses U+FF5E to map the KS X 1001 raised tilde (0xA2A6), while Apple uses U+02DC ˜ SMALL TILDE.",
+        "zh": "微软还使用 U+FF5E 来映射 KS X 1001 凸起波浪线 (0xA2A6)，而苹果则使用 U+02DC ~ SMALL TILDE。"
+      }
+    ]
+  },
+  "time derivative dot": {
+    "ukphone": "taɪm dɪˈrɪvətɪv dɒt",
+    "usphone": "taɪm dɪˈrɪvətɪv dɑːt",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "牛顿记法时间导数点号"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\dot{x} (ẋ) — Overdot notation introduced by Newton signifying differentiation with respect to time."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "Isaac Newton's notation for differentiation (also called the dot notation, fluxions, or sometimes, crudely, the flyspeck notation for differentiation) places a dot over the dependent variable.",
+        "zh": "艾萨克·牛顿的微分表示法（也称为点表示法、流数，或者有时粗略地称为微分蝇斑表示法）在因变量上放置了一个点。"
+      },
+      {
+        "source": "LaTeX Spec",
+        "en": "In mathematical typesetting, time derivative dot renders cleanly as the standard math accent notation.",
+        "zh": "在数学排版中，时间导数点清晰地呈现为标准数学重音符号。"
+      },
+      {
+        "source": "Math Usage",
+        "en": "Writers invoke time derivative dot across equations to express concise structure: overdot notation introduced by Newton signifying differentiation with respect to time.",
+        "zh": "作者在方程中引用时间导数点来表达简洁的结构：牛顿引入的过点符号表示相对于时间的微分。"
+      }
+    ]
+  },
+  "vector arrow": {
+    "ukphone": "ˈvektər ˈærəʊ",
+    "usphone": "ˈvektər ˈeroʊ",
+    "ec": [
+      {
+        "pos": "sym.",
+        "tran": "向量顶部箭头"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "sym.",
+        "tran": "\\vec{x} (x⃗) — Overhead arrow marking spatial vectors cleanly in classical mechanics and geometry."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Wikipedia",
+        "en": "In mathematics, physics, and engineering, a Euclidean vector or simply a vector is a geometric object that has magnitude and direction.",
+        "zh": "在数学、物理和工程学中，欧几里得向量或简称向量是具有大小和方向的几何对象。"
+      },
+      {
+        "source": "Wikipedia",
+        "en": "Euclidean vectors can be added and scaled to form a vector space.",
+        "zh": "欧几里得向量可以相加并缩放以形成向量空间。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "They can be used to represent any quantity that has magnitude, has direction, and which adheres to the rules of vector addition.",
+        "zh": "它们可用于表示任何具有大小、方向且遵循矢量加法规则的量。"
+      },
+      {
+        "source": "Wiki · Math",
+        "en": "For instance, the velocity 5 meters per second upward could be represented by the vector (0, 5) (in 2 dimensions with the positive y-axis as 'up').",
+        "zh": "例如，每秒 5 米向上的速度可以用向量 (0, 5) 表示（在二维中，正 y 轴为“向上”）。"
+      },
+      {
+        "source": "Wiki · History",
+        "en": "The vector concept, as it is known today, is the result of a gradual development over a period of more than 200 years.",
+        "zh": "今天所熟知的矢量概念是200多年来逐步发展的结果。"
+      },
+      {
+        "source": "Wiki · History",
+        "en": "The term vector was introduced by William Rowan Hamilton as part of a quaternion, which is a sum q = s + v of a real number s (also called scalar) and a 3-dimensional vector.",
+        "zh": "术语“向量”由 William Rowan Hamilton 引入，作为四元数的一部分，四元数是实数 s（也称为标量）和 3 维向量的和 q = s + v。"
+      }
+    ]
   }
 }

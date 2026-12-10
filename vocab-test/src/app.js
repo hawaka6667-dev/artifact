@@ -2,6 +2,7 @@ import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { REGIONS_DECK } from '../data/regions_deck.js';
 import { NEURO_DECK } from '../data/neuro_deck.js';
+import { LATEX_DECK } from '../data/latex_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
@@ -47,6 +48,7 @@ const BOOKS = {
   lunar: { id: 'lunar', name: '月球地形', runs: I18N.zh.bookCats.lunar },
   regions: { id: 'regions', name: '国家与地区', runs: I18N.zh.bookCats.regions },
   neuro: { id: 'neuro', name: '梦境与神经', runs: I18N.zh.bookCats.neuro },
+  latex: { id: 'latex', name: 'LaTeX 符号', runs: I18N.zh.bookCats.latex },
   claude: { id: 'claude', name: 'Claude 补充词', runs: I18N.zh.bookCats.claude },
 };
 
@@ -67,6 +69,7 @@ const ASTRO_CARDS = INITIAL_DECK.map((c) => ({ ...c, book: 'astro' }));
 const LUNAR_CARDS = LUNAR_DECK.map((c) => ({ ...c, book: 'lunar' }));
 const REGIONS_CARDS = REGIONS_DECK.map((c) => ({ ...c, book: 'regions' }));
 const NEURO_CARDS = NEURO_DECK.map((c) => ({ ...c, book: 'neuro' }));
+const LATEX_CARDS = LATEX_DECK.map((c) => ({ ...c, book: 'latex' }));
 const CLAUDE_CARDS = CLAUDE_DECK.map((c) => ({ ...c, book: 'claude' }));
 
 const BOOK_CARD_MAP = {
@@ -74,6 +77,7 @@ const BOOK_CARD_MAP = {
   lunar: LUNAR_CARDS,
   regions: REGIONS_CARDS,
   neuro: NEURO_CARDS,
+  latex: LATEX_CARDS,
   claude: CLAUDE_CARDS,
 };
 
@@ -82,6 +86,7 @@ let activeBook = state.activeBook || 'astro';
 let activeView = 'study';
 let activeRun = '1';
 let starDirection = 'star-to-bayer';
+let latexDirection = 'sym-to-cmd';
 let currentCard = null;
 let stage = 'recall'; // 'recall' (confirm Space) | 'detail' (grade 1/2/3)
 let actionHistory = [];
@@ -96,7 +101,7 @@ const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
 function allCardsAllBooks() {
-  return [...ASTRO_CARDS, ...LUNAR_CARDS, ...REGIONS_CARDS, ...NEURO_CARDS, ...CLAUDE_CARDS, ...(state.customCards || [])];
+  return [...ASTRO_CARDS, ...LUNAR_CARDS, ...REGIONS_CARDS, ...NEURO_CARDS, ...LATEX_CARDS, ...CLAUDE_CARDS, ...(state.customCards || [])];
 }
 
 function cardsForBook(bookId) {
@@ -125,7 +130,15 @@ function escapeHtml(str) {
     .replaceAll('"', '&quot;');
 }
 
-function buildTargetRegex(word) {
+function buildTargetRegex(word, card = null) {
+  if (card?.kind === 'latex' && card.cloakRegex) {
+    try {
+      const escWord = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\ /g, '\\s+');
+      return new RegExp(`(?:${card.cloakRegex}|\\b${escWord}\\b)`, 'gi');
+    } catch {
+      // Fallback cleanly to standard matcher if custom regex fails
+    }
+  }
   const esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const flex = esc
     .replace(/e$/i, '[eéèê]')
@@ -314,9 +327,9 @@ function scoreExampleCue(ex, card) {
       score += 24;
     }
   } else if (domainId === 'math' || domainId === 'bio' || domainId === 'med' || domainId === 'chem' || domainId === 'cs') {
-    if (/PubMed|PubChem|Math SE|Biology SE|Chemistry SE|Medical SE|StackOverflow|CS SE|Oxford|Collins/i.test(src)) score += 40;
-    else if (/Wikipedia|OpenAlex/i.test(src)) score += 20;
-    if (/theorem|proof|molecule|synthesis|clinical|protein|cell|algorithm|complexity|reaction|pathway/i.test(en)) score += 22;
+    if (/PubMed|PubChem|Math SE|Wiki · Math|Biology SE|Chemistry SE|Medical SE|StackOverflow|CS SE|Oxford|Collins/i.test(src)) score += 40;
+    else if (/Wikipedia|OpenAlex|LaTeX Spec|Math Usage/i.test(src)) score += 22;
+    if (/theorem|proof|operator|gradient|integral|summation|notation|equation|matrix|molecule|synthesis|clinical|protein|cell|algorithm|complexity|reaction|pathway/i.test(en)) score += 22;
   } else {
     if (/Selenography|IAU|Etymology|Apollo|NASA \/ LRO/i.test(src)) score += 45;
     else if (/Bayer|Icarus|Science|Nature|ApJ|MNRAS|A&A|JGR/i.test(src)) score += 30;
@@ -432,6 +445,7 @@ function updateRunPills() {
   $('#run-select').value = activeRun;
 
   $('#star-direction-wrap').classList.toggle('hidden', !(activeBook === 'astro' && activeRun === '2'));
+  $('#latex-direction-wrap')?.classList.toggle('hidden', activeBook !== 'latex');
 }
 
 function applyUiLang(lang) {
@@ -455,6 +469,8 @@ function applyUiLang(lang) {
   setText('#btn-undo', tr(norm, 'prevWord'));
   setText('#btn-dir-s2b', tr(norm, 'starToBayer'));
   setText('#btn-dir-b2s', tr(norm, 'bayerToStar'));
+  setText('#btn-dir-s2c', tr(norm, 'symToCmd'));
+  setText('#btn-dir-c2s', tr(norm, 'cmdToSym'));
   setText('#empty-queue-title', tr(norm, 'emptyTitle'));
   setText('#empty-queue-sub', tr(norm, 'emptySub'));
   setText('#btn-study-again', tr(norm, 'emptyBtn'));
@@ -632,6 +648,8 @@ function renderStage2Full(card) {
       ? `${card.meaning} · gen. ${card.genitive} · ${card.abbr}`
       : card.kind === 'star'
       ? `${card.bayerShort} (${card.bayerFull}) · ${card.constellation} · mag ${card.mag}`
+      : card.kind === 'latex'
+      ? `${card.latexCmd || ''} · ${card.word || ''} · ${card.catalogType || ''}`.replace(/^ · | · $/g, '')
       : card.kind === 'object' || card.kind === 'region' || card.kind === 'neuro' || String(card.kind || '').startsWith('lunar')
       ? `${card.catalogType || ''} · ${card.host || ''}`.replace(/^ · | · $/g, '')
       : '';
@@ -680,7 +698,7 @@ function renderStage2Full(card) {
   const dynLabel = tr(lang, 'dynFetchBtn', { src: domainProf.shortLabel });
 
   const rubyActive = state.readingScaffoldInCards !== false && (state.rubyMode || 'en') !== 'off';
-  const wordRegex = buildTargetRegex(card.word);
+  const wordRegex = buildTargetRegex(card.word, card);
   exWrap.innerHTML = `
     <div class="section-heading">
       <span>${escapeHtml(headText)}</span>
@@ -811,6 +829,8 @@ function renderCurrentCard() {
   const prog = getCardProgress(state, card.id);
   const showIpaFront = Boolean(state.showIpaFront);
   const reverseStarMode = card.kind === 'star' && activeBook === 'astro' && activeRun === '2' && starDirection === 'bayer-to-star';
+  const latexSymMode = card.kind === 'latex' && latexDirection !== 'cmd-to-sym';
+  const latexCmdMode = card.kind === 'latex' && latexDirection === 'cmd-to-sym';
 
   const tags = [];
   if (card.kind === 'constellation') tags.push(`<span class="badge">星座</span>`);
@@ -821,6 +841,7 @@ function renderCurrentCard() {
   else if (card.kind === 'claude-verb') tags.push(`<span class="badge">Claude 词汇</span>`);
   else if (card.kind === 'region') tags.push(`<span class="badge">国家/地区</span>`);
   else if (card.kind === 'neuro') tags.push(`<span class="badge">神经/认知/梦境</span>`);
+  else if (card.kind === 'latex') tags.push(`<span class="badge">LaTeX 符号</span>`);
   else tags.push(`<span class="badge">${escapeHtml(card.group || '天体')}</span>`);
 
   if (stage === 'detail') {
@@ -863,15 +884,35 @@ function renderCurrentCard() {
     }
   }
 
+  const promptEl = $('#card-prompt');
+  promptEl.classList.remove('card-latex-sym', 'card-latex-cmd');
   if (reverseStarMode) {
-    $('#card-prompt').textContent = `${card.bayerShort} · ${card.bayerFull}`;
+    promptEl.textContent = `${card.bayerShort} · ${card.bayerFull}`;
     $('#card-subprompt').innerHTML =
       stage === 'detail'
         ? `${escapeHtml(card.word)} · <span class="zh-maskable">${escapeHtml(card.zh)}</span>`
         : escapeHtml(`所属星座: ${card.constellation} (${card.constellationZh})`);
     $('#card-subprompt').classList.remove('hidden');
+  } else if (latexSymMode) {
+    promptEl.textContent = card.symbol || card.word;
+    promptEl.classList.add('card-latex-sym');
+    if (stage === 'detail') {
+      $('#card-subprompt').innerHTML = `<code>${escapeHtml(card.latexCmd || '')}</code> · ${escapeHtml(card.word)}`;
+      $('#card-subprompt').classList.remove('hidden');
+    } else {
+      $('#card-subprompt').classList.add('hidden');
+    }
+  } else if (latexCmdMode) {
+    promptEl.textContent = card.latexCmd || card.word;
+    promptEl.classList.add('card-latex-cmd');
+    if (stage === 'detail') {
+      $('#card-subprompt').innerHTML = `<strong style="font-size:13px">${escapeHtml(card.symbol || '')}</strong> · ${escapeHtml(card.word)}`;
+      $('#card-subprompt').classList.remove('hidden');
+    } else {
+      $('#card-subprompt').classList.add('hidden');
+    }
   } else {
-    $('#card-prompt').textContent = card.word;
+    promptEl.textContent = card.word;
     if (stage === 'detail' && card.kind === 'star') {
       $('#card-subprompt').textContent = `${card.bayerShort} · mag ${card.mag}`;
       $('#card-subprompt').classList.remove('hidden');
@@ -895,7 +936,8 @@ function renderCurrentCard() {
 
   const usIpa = lex.usphone ? `/${lex.usphone}/` : card.ipa || '—';
   const ukIpa = lex.ukphone ? `/${lex.ukphone}/` : card.ipa || '—';
-  const showIpa = (showIpaFront && !reverseStarMode) || stage === 'detail';
+  const hideSpoilerStage1 = reverseStarMode || latexSymMode;
+  const showIpa = (showIpaFront && !hideSpoilerStage1) || stage === 'detail';
   $('#phonetic-bar').classList.toggle('hidden', !showIpa);
   $('#ipa-uk').textContent = ukIpa;
   $('#ipa-us').textContent = usIpa;
@@ -904,7 +946,7 @@ function renderCurrentCard() {
   const exBox = $('#stage1-example-box');
   if (stage === 'recall') {
     const { all: s1All, primary: examples, overflow: s1Overflow } = getCuratedExamples(card);
-    const wordRegex = buildTargetRegex(card.word);
+    const wordRegex = buildTargetRegex(card.word, card);
 
     const rubyActive = state.readingScaffoldInCards !== false && (state.rubyMode || 'en') !== 'off';
     exBox.innerHTML = `
@@ -927,9 +969,9 @@ function renderCurrentCard() {
         excludeWords: [card.word, ...String(card.word || '').split(/[\s-]+/)],
         customLexicon: state.customLexicon,
         targetRegex: wordRegex,
-        cloakTarget: reverseStarMode,
+        cloakTarget: hideSpoilerStage1,
       });
-      const speakable = reverseStarMode ? rawSentence.replace(wordRegex, 'blank') : rawSentence;
+      const speakable = hideSpoilerStage1 ? rawSentence.replace(wordRegex, 'blank') : rawSentence;
 
       const srcLabel = state.showExSource ? cleanDisplaySource(ex.source) : '';
       const row = document.createElement('div');
@@ -1008,13 +1050,14 @@ function playFirstExample() {
   const first = primary[0] || getAllExamples(currentCard)[0];
   if (!first) return;
   const reverseHidden =
-    currentCard.kind === 'star' &&
-    activeBook === 'astro' &&
-    activeRun === '2' &&
-    starDirection === 'bayer-to-star' &&
+    ((currentCard.kind === 'star' &&
+      activeBook === 'astro' &&
+      activeRun === '2' &&
+      starDirection === 'bayer-to-star') ||
+      (currentCard.kind === 'latex' && latexDirection !== 'cmd-to-sym')) &&
     stage === 'recall';
   const raw = first.en || '';
-  const text = reverseHidden ? raw.replace(buildTargetRegex(currentCard.word), 'blank') : raw;
+  const text = reverseHidden ? raw.replace(buildTargetRegex(currentCard.word, currentCard), 'blank') : raw;
   const selector = stage === 'detail' ? '#stage2-examples-wrap [data-ex-idx="0"]' : '#stage1-example-box [data-ex-idx="0"]';
   playExampleRow($(selector), text, first.source);
 }
@@ -1171,10 +1214,11 @@ function playStudyAudioSequence(card, { withExample = true } = {}) {
   pendingAudioUnlock = false;
   if (!card) return;
   const reverseHidden =
-    card.kind === 'star' &&
-    activeBook === 'astro' &&
-    activeRun === '2' &&
-    starDirection === 'bayer-to-star' &&
+    ((card.kind === 'star' &&
+      activeBook === 'astro' &&
+      activeRun === '2' &&
+      starDirection === 'bayer-to-star') ||
+      (card.kind === 'latex' && latexDirection !== 'cmd-to-sym')) &&
     stage === 'recall';
   if (reverseHidden) return;
 
@@ -1328,6 +1372,8 @@ function renderDeckList() {
     const lex = getLex(c);
     const hay = [
       c.word,
+      c.symbol,
+      c.latexCmd,
       c.ipa,
       lex.usphone,
       c.zh,
@@ -1378,10 +1424,14 @@ function renderDeckList() {
         : prog.status === 'mastered'
         ? tr(uiLang(), 'deckMastered')
         : tr(uiLang(), 'deckLearning');
+    const titleHead =
+      card.kind === 'latex'
+        ? `<span class="deck-latex-badge">${escapeHtml(card.symbol || '')}</span> <code class="deck-latex-cmd">${escapeHtml(card.latexCmd || '')}</code> <strong>${escapeHtml(card.word)}</strong>`
+        : `<strong>${escapeHtml(card.word)}</strong>`;
     row.innerHTML = `
       <div class="deck-row-main">
         <div class="deck-row-title">
-          <strong>${escapeHtml(card.word)}</strong>
+          ${titleHead}
           <span class="ipa-text">${escapeHtml(ipaStr)}</span>
           <span class="freq-pill ${freq.badgeClass}">${escapeHtml(tr(uiLang(), freq.i18nKey))}</span>
           <span class="badge">${escapeHtml(runBadge)}</span>
@@ -1899,6 +1949,15 @@ function bindEvents() {
     btn.addEventListener('click', () => {
       starDirection = btn.dataset.dir;
       $$('#star-direction-wrap .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      stage = 'recall';
+      renderCurrentCard();
+    })
+  );
+
+  $$('#latex-direction-wrap .seg-btn').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      latexDirection = btn.dataset.dir;
+      $$('#latex-direction-wrap .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
       stage = 'recall';
       renderCurrentCard();
     })

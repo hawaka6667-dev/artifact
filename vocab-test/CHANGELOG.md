@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.26.0 (2026-12-10)
+- **New Domain Vocabulary Book: LaTeX Mathematical & Scientific Symbols (`LaTeX 符号`, 110 cards)**:
+  - Curated 110 full-reference LaTeX & mathematical symbols across 3 categories:
+    1. **Greek Letters & Special Constants (`希腊字母与常数`, 35)**: lowercase & script variants (`\alpha`–`\omega`, `\varepsilon`, `\vartheta`, `\varphi`), uppercase (`\Gamma`, `\Delta`, `\Theta`, `\Lambda`, `\Pi`, `\Sigma`, `\Phi`, `\Omega`), and `\infty`.
+    2. **Operators, Relations, Logic & Sets (`算子、关系、逻辑与集合`, 40)**: big operators (`\sum`, `\prod`, `\int`, `\iint`, `\oint`), vector calculus (`\partial`, `\nabla`), algebra/tensors (`\times`, `\cdot`, `\circ`, `\otimes`, `\oplus`), order/scaling (`\leq`, `\geq`, `\neq`, `\approx`, `\equiv`, `\cong`, `\sim`, `\propto`, `\ll`, `\gg`), logic (`\forall`, `\exists`, `\nexists`, `\neg`, `\land`, `\lor`, `\implies`, `\iff`), and sets (`\in`, `\notin`, `\subset`, `\subseteq`, `\cup`, `\cap`, `\setminus`, `\emptyset`).
+    3. **ML Notation, Delimiters & Formatting (`ML记号、定界符与排版`, 35)**: arrows (`\to`, `\mapsto`, `\leftrightarrow`), brackets (`\langle`, `\rangle`, `\lfloor`, `\rfloor`, `\lceil`, `\rceil`, `\lVert`, `\rVert`), geometry/proofs (`\perp`, `\parallel`, `\therefore`, `\because`, `\mid`, `\cdots`, `\vdots`, `\ddots`), blackboard/calligraphic fonts (`\mathbb{R}`, `\mathbb{E}`, `\mathbb{P}`, `\mathcal{O}`, `\mathcal{L}`, `\mathcal{N}`), constants (`\hbar`, `\ell`), and macros/accents (`\frac{a}{b}`, `\sqrt{x}`, `\binom{n}{k}`, `\lim`, `\sup`, `\inf`, `\arg\min`, `\hat{x}`, `\bar{x}`, `\tilde{x}`, `\dot{x}`, `\vec{x}`).
+  - **Bidirectional Recall Switcher (`∇ → \nabla` vs `\nabla → ∇`)**: Default front renders large Unicode symbol glyph (anti-spoiler Stage 1 cloaking spoken macro names + muted spoiler audio until `Space`), while toggling `\nabla → ∇` drills LaTeX syntax first.
+  - Enforced domain-relative cue budgets (`high` core symbols 4–6 cues, `domain` variants 3 cues), Math SE & OpenAlex Math/CS corpora, Edge Neural audio, and 20 formal math Ruby glosses (614 total cards).
+
 ## v0.25.1 (2026-12-09)
 - **Domain-Relative Frequency Budgets & Deeper Neuro Corpora**:
   - Enforced the explicit cue budget convention calibrated to each book's domain: **`high` (Domain-Core / High-Freq / General) → `>3` sentences (`4` primary + overflow)**, **`domain` (Specialist / Domain-Niche) → `2–3` sentences (`3` primary)**, **`niche` (Ultra-Niche) → `2` sentences**.

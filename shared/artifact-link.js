@@ -11,11 +11,12 @@ export const ARTIFACT_TARGETS = {
     label: 'Molecule Library',
     labelZh: '分子知识库',
     path: 'molecule-library/',
-    buildUrl(query, { embed = false, from = '', theme = 'dark', placeholder = false } = {}) {
+    buildUrl(query, { embed = false, from = '', theme = 'dark', lang = '', placeholder = false } = {}) {
       const params = new URLSearchParams();
       if (query) params.set('mol', query);
       if (embed) params.set('embed', '1');
       if (theme) params.set('theme', theme);
+      if (lang) params.set('lang', lang);
       if (from) params.set('from', from);
       if (placeholder) params.set('placeholder', '1');
       return `${this._base}${this.path}?${params.toString()}`;
@@ -94,6 +95,7 @@ let runtimeOpts = {
   baseRoot: '../',
   fromArtifact: 'vocab-test',
   theme: 'dark',
+  lang: 'zh',
 };
 
 let initialized = false;
@@ -120,6 +122,7 @@ function buildTargetUrl(targetId, query, { embed = false, placeholder = false } 
     embed,
     from: runtimeOpts.fromArtifact,
     theme: runtimeOpts.theme,
+    lang: runtimeOpts.lang,
     placeholder,
   });
 }
@@ -336,8 +339,8 @@ function hideCardNow() {
   if (cardEl) cardEl.classList.add('hidden');
 }
 
-export function initArtifactLinks({ baseRoot = '../', fromArtifact = 'vocab-test', theme = 'dark' } = {}) {
-  runtimeOpts = { baseRoot, fromArtifact, theme };
+export function initArtifactLinks({ baseRoot = '../', fromArtifact = 'vocab-test', theme = 'dark', lang = 'zh' } = {}) {
+  runtimeOpts = { baseRoot, fromArtifact, theme, lang };
   ensureStylesheet();
   if (initialized) return;
   initialized = true;

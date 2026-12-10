@@ -623,6 +623,8 @@ function openFromQuery(){
   if(qs.get('embed')==='1')document.documentElement.dataset.embed='1';
   const th=qs.get('theme');
   if(th==='dark'||th==='light')document.documentElement.dataset.theme=th;
+  const ql=qs.get('lang');
+  if(ql==='zh'||ql==='en'){lang=ql;applyLang()}
   const qMol=(qs.get('mol')||'').trim();
   if(!qMol)return false;
   const norm=qMol.toLowerCase();

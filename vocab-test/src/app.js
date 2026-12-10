@@ -570,6 +570,7 @@ function applyUiLang(lang) {
   applyTransAndRubyState();
   syncDeckFilterLabels();
   syncPrevWordButton();
+  initArtifactLinks({ baseRoot: '../', fromArtifact: 'vocab-test', theme: 'dark', lang: norm });
   refreshQueueAndCard(true);
   if (activeView === 'deck') renderDeckList();
   if (activeView === 'stats') renderStats();
@@ -1290,8 +1291,8 @@ function renderCurrentCard() {
     const chemHit = !(hideSpoilerStage1 && stage === 'recall') ? resolveChemTerm(card.word) : null;
     if (chemHit) {
       const label = chemHit.placeholder
-        ? (lang === 'en' ? `⬡ Mol Lib (Placeholder): ${chemHit.mol}` : `⬡ 分子库(占位) · ${chemHit.mol}`)
-        : (lang === 'en' ? `⬡ Mol Lib: ${chemHit.mol}` : `⬡ 分子库 · ${chemHit.mol}`);
+        ? (lang === 'en' ? '⬡ 3D Molecule (Soon)' : '⬡ 分子占位')
+        : (lang === 'en' ? '⬡ 3D Molecule' : '⬡ 3D 分子');
       artLinkHost.appendChild(
         createArtifactLinkEl({
           target: 'molecule-library',
@@ -2812,7 +2813,7 @@ function init() {
   $('#voice-mode-select').value = state.voiceMode || 'uk-neural';
   applyTransAndRubyState();
   syncVoiceLabel();
-  initArtifactLinks({ baseRoot: '../', fromArtifact: 'vocab-test', theme: 'dark' });
+  initArtifactLinks({ baseRoot: '../', fromArtifact: 'vocab-test', theme: 'dark', lang: state.uiLang || 'zh' });
   bindEvents();
   applyUiLang(state.uiLang || 'zh');
   syncPrevWordButton();

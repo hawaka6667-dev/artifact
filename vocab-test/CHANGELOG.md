@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.27.4 (2026-12-10)
+- **Subtle Cross-Artifact Link Styling & Overall Study UI Polish**:
+  - Replaced loud inline amber/purple text colors on `.al-link` with inherited text color + clean 1px dotted/dashed underline (harmonizing cleanly inside `<mark>` target highlights) and shortened the headword pill to `⬡ 3D 分子` / `⬡ 分子占位`.
+  - Forwarded active UI language (`&lang=zh|en`) to embedded `molecule-library` hover previews.
+  - Polished `.flashcard`, `.stage1-ex-row`, `.example-card`, `rt.vt-rt`, and `.grade-btn` spacing, hover transitions, and `overflow-wrap: anywhere` so long sentences never squeeze the right-hand `🔊` button.
+
 ## v0.27.3 (2026-12-10)
 - **POC: Global `/artifact` Cross-Artifact Link & Obsidian `Ctrl+Hover` Preview (`shared/artifact-link.js`)**:
   - Added reusable `/artifact/shared/artifact-link.{js,css}` module supporting `_blank` click navigation and Obsidian-style `Ctrl+Hover` floating live iframe previews.

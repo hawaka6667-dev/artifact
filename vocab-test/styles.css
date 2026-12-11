@@ -1312,13 +1312,68 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 4px; 
 .empty-queue { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 16px; text-align: center; }
 
 /* Deck Browser, Stats & Import */
-.deck-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) 200px 130px; gap: 8px; }
+.deck-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) 190px 128px 136px; gap: 8px; }
+@media (max-width: 780px) {
+  .deck-toolbar { grid-template-columns: minmax(0, 1fr) 1fr; }
+}
+.deck-mgmt-bar {
+  margin-top: 7px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+.deck-mgmt-summary {
+  font-size: 11px;
+  color: var(--muted);
+}
+.deck-mgmt-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.mini-tool-btn.danger-outline {
+  border-color: rgba(244, 63, 94, 0.35);
+  color: #fda4af;
+}
+.mini-tool-btn.danger-outline:hover {
+  border-color: rgba(244, 63, 94, 0.72);
+  background: rgba(244, 63, 94, 0.14);
+}
+.mini-tool-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
 .deck-list { margin-top: 8px; display: grid; gap: 5px; }
 .deck-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; }
 .deck-row-main { min-width: 0; flex: 1 1 280px; }
 .deck-row-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 12px; }
 .deck-row-sub { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
 .deck-row-actions { display: flex; align-items: center; gap: 5px; }
+.deck-load-more {
+  margin-top: 4px;
+  justify-self: center;
+}
+.reset-options-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.reset-scope-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+@media (max-width: 560px) {
+  .reset-scope-row { grid-template-columns: 1fr; }
+}
 
 .stats-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }

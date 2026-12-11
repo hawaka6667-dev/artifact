@@ -23,10 +23,11 @@ import {
   loadState,
   pickNextStudyCard,
   previewButtonHints,
+  resetProgressScope,
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.28.4';
+} from './srs.js?v=0.29.0';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -36,7 +37,7 @@ import {
   stopAllAudio,
 } from './speech.js';
 import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js';
-import { renderRubySentenceHtml } from './reading.js?v=0.28.4';
+import { renderRubySentenceHtml } from './reading.js?v=0.29.0';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -113,6 +114,8 @@ let pendingAudioUnlock = false;
 let detailAutoPlayedCardId = null;
 let formulaPreviewCardId = null;
 let formulaPreviewIdx = 0;
+let deckVisibleLimit = 200;
+let lastFilteredDeckCards = [];
 let sessionOverrideQueue = null;
 let lastGradedId = null;
 let recentCardIds = [];
@@ -505,8 +508,37 @@ function switchView(viewName) {
     syncDeckFilterLabels();
     renderDeckList();
   }
+  if (viewName === 'import') syncResetScopeLabels();
   if (viewName === 'stats') renderStats();
   if (viewName === 'ref') renderRefView();
+}
+
+function syncResetScopeLabels() {
+  const sel = $('#reset-scope-select');
+  if (!sel || !sel.options?.length) return;
+  const lang = uiLang();
+  const cfg = getBookCfg(activeBook);
+  const bCards = activeBookCards();
+  const rCards = activeRun === 'all' ? bCards : bCards.filter((c) => c.run === Number(activeRun));
+  const rLabel = activeRun === 'all' ? cfg.runs.all : cfg.runs[activeRun];
+  const intradayCount = (state.intraday || []).length;
+  const customCount = (state.customCards || []).length;
+  const opts = sel.options;
+  if (lang === 'en') {
+    opts[0].textContent = `Clear Today's Holds Only (${intradayCount} items)`;
+    opts[1].textContent = `Reset Active Category (${rLabel} · ${rCards.length} cards)`;
+    opts[2].textContent = `Reset Active Book (${cfg.name} · ${bCards.length} cards)`;
+    opts[3].textContent = `Delete Custom Imported Cards (${customCount} cards)`;
+    opts[4].textContent = 'Reset All Progress (keep custom words & settings)';
+    opts[5].textContent = 'Full Factory Reset (clear everything)';
+  } else {
+    opts[0].textContent = `仅清空今日巩固队列（当前 ${intradayCount} 项，保留长期记忆）`;
+    opts[1].textContent = `仅重置当前分类 (${rLabel} · ${rCards.length} 词)`;
+    opts[2].textContent = `仅重置当前词书 (${cfg.name} · ${bCards.length} 词)`;
+    opts[3].textContent = `仅删除自建/导入词条 (${customCount} 词)`;
+    opts[4].textContent = '清空全部背词记录（保留自建词与设置）';
+    opts[5].textContent = '完全恢复出厂设置（含设置与自定义释义）';
+  }
 }
 
 function syncDeckFilterLabels() {
@@ -642,6 +674,20 @@ function applyUiLang(lang) {
     stOpts[3].textContent = tr(norm, 'deckMastered');
     if (stOpts[4]) stOpts[4].textContent = tr(norm, 'deckStubborn');
   }
+  const sortOpts = $('#deck-sort')?.options;
+  if (sortOpts && sortOpts.length >= 4) {
+    sortOpts[0].textContent = tr(norm, 'deckSortOrder');
+    sortOpts[1].textContent = tr(norm, 'deckSortHard');
+    sortOpts[2].textContent = tr(norm, 'deckSortAlpha');
+    sortOpts[3].textContent = tr(norm, 'deckSortDue');
+  }
+  setText('#btn-deck-study-filtered', tr(norm, 'deckStudyFiltered'));
+  setText('#btn-deck-copy-tsv', tr(norm, 'deckCopyTsv'));
+  setText('#btn-deck-reset-scope', tr(norm, 'deckResetScope'));
+  setText('#lbl-backup-title', tr(norm, 'resetSectionTitle'));
+  setText('#btn-reset-progress', tr(norm, 'resetExecBtn'));
+  setText('#lbl-reset-keep-stubborn', tr(norm, 'resetKeepStubbornLbl'));
+  syncResetScopeLabels();
 
   applyTransAndRubyState();
   syncDeckFilterLabels();
@@ -1996,7 +2042,11 @@ function renderDeckList() {
   const runF = $('#deck-filter-run').value;
   const statusF = $('#deck-filter-status').value;
 
-  const list = activeBookCards().filter((c) => {
+  const sortMode = $('#deck-sort')?.value || 'order';
+  const lang = uiLang();
+  const bookAll = activeBookCards();
+
+  let list = bookAll.filter((c) => {
     if (runF !== 'all' && c.run !== Number(runF)) return false;
     const prog = getCardProgress(state, c.id);
     if (statusF === 'stubborn') {
@@ -2031,11 +2081,57 @@ function renderDeckList() {
     return hay.includes(q);
   });
 
+  if (sortMode === 'hard') {
+    list = [...list].sort((a, b) => {
+      const pa = getCardProgress(state, a.id);
+      const pb = getCardProgress(state, b.id);
+      const sa = (pa.stubborn ? 100 : 0) + Math.max(pa.forgotCount || 0, pa.lapses || 0) * 5 + (2.5 - (pa.ease || 2.5)) * 4;
+      const sb = (pb.stubborn ? 100 : 0) + Math.max(pb.forgotCount || 0, pb.lapses || 0) * 5 + (2.5 - (pb.ease || 2.5)) * 4;
+      return sb - sa || (a.order || 0) - (b.order || 0);
+    });
+  } else if (sortMode === 'alpha') {
+    list = [...list].sort((a, b) => String(a.word || '').localeCompare(String(b.word || '')));
+  } else if (sortMode === 'due') {
+    list = [...list].sort((a, b) => {
+      const pa = getCardProgress(state, a.id);
+      const pb = getCardProgress(state, b.id);
+      const da = pa.status === 'new' ? Number.MAX_SAFE_INTEGER : pa.dueAt || 0;
+      const db = pb.status === 'new' ? Number.MAX_SAFE_INTEGER : pb.dueAt || 0;
+      return da - db || (a.order || 0) - (b.order || 0);
+    });
+  }
+
+  lastFilteredDeckCards = list;
+
+  let cntNew = 0;
+  let cntLearn = 0;
+  let cntMast = 0;
+  let cntStubborn = 0;
+  for (const c of list) {
+    const p = getCardProgress(state, c.id);
+    if (p.status === 'new') cntNew += 1;
+    else if (p.status === 'mastered') cntMast += 1;
+    else cntLearn += 1;
+    if (p.stubborn) cntStubborn += 1;
+  }
+
+  const sumEl = $('#deck-mgmt-summary');
+  if (sumEl) {
+    sumEl.textContent =
+      lang === 'en'
+        ? `Matched ${list.length}/${bookAll.length} · New ${cntNew} · Learning ${cntLearn} · Mastered ${cntMast} · Stubborn ${cntStubborn}`
+        : `匹配 ${list.length}/${bookAll.length} 词 · 未学 ${cntNew} · 在学 ${cntLearn} · 牢记 ${cntMast} · 顽固 ${cntStubborn}`;
+  }
+  const hasMatches = list.length > 0;
+  if ($('#btn-deck-study-filtered')) $('#btn-deck-study-filtered').disabled = !hasMatches;
+  if ($('#btn-deck-copy-tsv')) $('#btn-deck-copy-tsv').disabled = !hasMatches;
+  if ($('#btn-deck-reset-scope')) $('#btn-deck-reset-scope').disabled = !hasMatches;
+
   const container = $('#deck-list');
   container.innerHTML = '';
   const frag = document.createDocumentFragment();
 
-  for (const card of list.slice(0, 300)) {
+  for (const card of list.slice(0, deckVisibleLimit)) {
     const lex = getLex(card);
     const prog = getCardProgress(state, card.id);
     const row = document.createElement('div');
@@ -2046,34 +2142,40 @@ function renderDeckList() {
     const displayZh = customRows?.length
       ? customRows.map((r) => r.zh || r.en).filter(Boolean).slice(0, 2).join('；')
       : card.zh;
+    const srsNote =
+      prog.status !== 'new'
+        ? ` · ${lang === 'en' ? 'Next' : '下次'} ${formatIntervalLabel(prog.intervalDays || 1, lang)} · ease ${(prog.ease || 2.5).toFixed(2)}`
+        : '';
     const subText =
-      card.kind === 'constellation'
+      (card.kind === 'constellation'
         ? `${displayZh} · gen. ${card.genitive} (${card.abbr})`
         : card.kind === 'star'
         ? `${displayZh} · ${card.bayerShort} · mag ${card.mag}`
         : card.kind === 'region' || String(card.kind || '').startsWith('lunar')
         ? `${displayZh} · ${card.host || card.group} · 例句 ${getAllExamples(card).length} 条`
-        : `${displayZh} · 例句 ${getAllExamples(card).length} 条`;
+        : `${displayZh} · 例句 ${getAllExamples(card).length} 条`) + srsNote;
 
-    const catNames = tr(uiLang(), 'catShort');
+    const catNames = tr(lang, 'catShort');
     const runBadge = card.run === 1 ? catNames[0] : card.run === 2 ? catNames[1] : catNames[2];
     const freq = getWordFrequencyProfile(card, lex);
     const stLabel =
       prog.status === 'new'
-        ? tr(uiLang(), 'deckNew')
+        ? tr(lang, 'deckNew')
         : prog.status === 'mastered'
-        ? tr(uiLang(), 'deckMastered')
-        : tr(uiLang(), 'deckLearning');
+        ? tr(lang, 'deckMastered')
+        : tr(lang, 'deckLearning');
     const titleHead =
       card.kind === 'latex'
         ? `<span class="deck-latex-badge">${escapeHtml(card.symbol || '')}</span> <code class="deck-latex-cmd">${escapeHtml(card.latexCmd || '')}</code> <strong>${escapeHtml(card.word)}</strong>`
         : `<strong>${escapeHtml(card.word)}</strong>`;
+    const isCustom = String(card.id || '').startsWith('custom:');
+    const canReset = prog.status !== 'new' || prog.stubborn || (prog.forgotCount || 0) > 0;
     row.innerHTML = `
       <div class="deck-row-main">
         <div class="deck-row-title">
           ${titleHead}
           <span class="ipa-text">${escapeHtml(ipaStr)}</span>
-          <span class="freq-pill ${freq.badgeClass}">${escapeHtml(tr(uiLang(), freq.i18nKey))}</span>
+          <span class="freq-pill ${freq.badgeClass}">${escapeHtml(tr(lang, freq.i18nKey))}</span>
           <span class="badge">${escapeHtml(runBadge)}</span>
           <span class="badge badge-muted">${escapeHtml(stLabel)}</span>
           ${prog.stubborn ? `<span class="badge badge-rose">🧱 ×${Math.max(prog.forgotCount || 0, prog.lapses || 0)}</span>` : ''}
@@ -2081,19 +2183,54 @@ function renderDeckList() {
         <div class="deck-row-sub">${escapeHtml(subText)}</div>
       </div>
       <div class="deck-row-actions">
-        <button class="phone-btn" type="button" data-action="speak">🔊</button>
-        <button class="ghost-btn" type="button" data-action="study">${escapeHtml(tr(uiLang(), 'deckInspect'))}</button>
+        <button class="phone-btn" type="button" data-action="speak" title="${lang === 'en' ? 'Pronounce' : '朗读'}">🔊</button>
+        <button class="ghost-btn" type="button" data-action="study">${escapeHtml(tr(lang, 'deckInspect'))}</button>
+        ${canReset ? `<button class="ghost-btn" type="button" data-action="reset">${escapeHtml(tr(lang, 'deckResetCard'))}</button>` : ''}
+        ${isCustom ? `<button class="ghost-btn danger-outline" type="button" data-action="delete">${escapeHtml(tr(lang, 'deckDeleteCard'))}</button>` : ''}
       </div>
     `;
     row.querySelector('[data-action="speak"]').addEventListener('click', () => playCardAudio(card, 'uk'));
     row.querySelector('[data-action="study"]').addEventListener('click', () => inspectCardById(card.id));
+    row.querySelector('[data-action="reset"]')?.addEventListener('click', () => {
+      resetProgressScope(state, { scope: 'cards', cardIds: [card.id], keepStubborn: false });
+      renderDeckList();
+      refreshQueueAndCard(true);
+      renderStats();
+    });
+    row.querySelector('[data-action="delete"]')?.addEventListener('click', () => {
+      if (!window.confirm(lang === 'en' ? `Delete custom card "${card.word}"?` : `确认删除自定义词条「${card.word}」？`)) return;
+      state.customCards = (state.customCards || []).filter((c) => c.id !== card.id);
+      if (state.customLexicon && state.customLexicon[card.word]) {
+        delete state.customLexicon[card.word];
+      }
+      resetProgressScope(state, { scope: 'cards', cardIds: [card.id], keepStubborn: false });
+      if (currentCard?.id === card.id) currentCard = null;
+      syncDeckFilterLabels();
+      renderDeckList();
+      refreshQueueAndCard(false);
+      renderStats();
+    });
     frag.appendChild(row);
   }
 
   if (!list.length) {
-    container.innerHTML = `<div class="empty-queue"><p>${escapeHtml(tr(uiLang(), 'deckEmpty'))}</p></div>`;
+    container.innerHTML = `<div class="empty-queue"><p>${escapeHtml(tr(lang, 'deckEmpty'))}</p></div>`;
   } else {
     container.appendChild(frag);
+    if (list.length > deckVisibleLimit) {
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'secondary-btn deck-load-more';
+      moreBtn.textContent =
+        lang === 'en'
+          ? `Show more (${deckVisibleLimit}/${list.length})`
+          : `展开更多词条 (${deckVisibleLimit}/${list.length})`;
+      moreBtn.addEventListener('click', () => {
+        deckVisibleLimit += 200;
+        renderDeckList();
+      });
+      container.appendChild(moreBtn);
+    }
   }
 }
 
@@ -3107,9 +3244,76 @@ function bindEvents() {
     $('#fb-status-msg').textContent = uiLang() === 'en' ? 'Exported Audit Markdown.' : '已导出软件审计报告。';
   });
 
-  $('#deck-search').addEventListener('input', renderDeckList);
-  $('#deck-filter-run').addEventListener('change', renderDeckList);
-  $('#deck-filter-status').addEventListener('change', renderDeckList);
+  $('#deck-search').addEventListener('input', () => {
+    deckVisibleLimit = 200;
+    renderDeckList();
+  });
+  $('#deck-filter-run').addEventListener('change', () => {
+    deckVisibleLimit = 200;
+    renderDeckList();
+  });
+  $('#deck-filter-status').addEventListener('change', () => {
+    deckVisibleLimit = 200;
+    renderDeckList();
+  });
+  $('#deck-sort')?.addEventListener('change', renderDeckList);
+
+  $('#btn-deck-study-filtered')?.addEventListener('click', () => {
+    if (!lastFilteredDeckCards.length) return;
+    sessionOverrideQueue = [...lastFilteredDeckCards];
+    lastGradedId = null;
+    switchView('study');
+    stage = 'recall';
+    currentCard = null;
+    refreshQueueAndCard(false);
+    playStudyAudioSequence(currentCard, { withExample: false });
+  });
+
+  $('#btn-deck-copy-tsv')?.addEventListener('click', async (e) => {
+    if (!lastFilteredDeckCards.length) return;
+    const btn = e.currentTarget;
+    const lang = uiLang();
+    const tsv = [
+      '# word\tipa\tmeaning\tstatus',
+      ...lastFilteredDeckCards.map((c) => {
+        const p = getCardProgress(state, c.id);
+        return `${c.word}\t${c.ipa || ''}\t${c.zh || ''}\t${p.stubborn ? `stubborn(${p.forgotCount})` : p.status}`;
+      }),
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(tsv);
+      btn.textContent = lang === 'en' ? '✓ Copied TSV' : '✓ 已复制词表';
+    } catch {
+      btn.textContent = lang === 'en' ? 'Clipboard Blocked' : '剪贴板受限';
+    }
+    setTimeout(() => {
+      if (btn.isConnected) btn.textContent = tr(lang, 'deckCopyTsv');
+    }, 1200);
+  });
+
+  $('#btn-deck-reset-scope')?.addEventListener('click', () => {
+    if (!lastFilteredDeckCards.length) return;
+    const lang = uiLang();
+    const keepStubborn = Boolean($('#toggle-reset-keep-stubborn')?.checked ?? true);
+    const msg =
+      lang === 'en'
+        ? `Reset progress for the ${lastFilteredDeckCards.length} filtered cards in "${getBookCfg(activeBook).name}"?`
+        : `确认重置当前筛选出的 ${lastFilteredDeckCards.length} 条词卡进度（「${getBookCfg(activeBook).name}」）？`;
+    if (!window.confirm(msg)) return;
+    resetProgressScope(state, {
+      scope: 'cards',
+      cardIds: lastFilteredDeckCards.map((c) => c.id),
+      keepStubborn,
+    });
+    sessionOverrideQueue = null;
+    actionHistory = [];
+    lastGradedId = null;
+    currentCard = null;
+    syncPrevWordButton();
+    renderDeckList();
+    refreshQueueAndCard(false);
+    renderStats();
+  });
 
   $('#daily-goal-select').addEventListener('change', (e) => {
     state.dailyGoal = Number(e.target.value);
@@ -3167,20 +3371,56 @@ function bindEvents() {
     }
   });
   $('#btn-reset-progress').addEventListener('click', () => {
-    if (!window.confirm('确认清空全部背词学习记录？')) return;
-    state.progress = {};
-    state.dailyLogs = {};
-    state.intraday = [];
+    const scope = $('#reset-scope-select')?.value || 'all';
+    const keepStubborn = Boolean($('#toggle-reset-keep-stubborn')?.checked);
+    const lang = uiLang();
+    const cfg = getBookCfg(activeBook);
+    const bCards = activeBookCards();
+    const rCards = activeRun === 'all' ? bCards : bCards.filter((c) => c.run === Number(activeRun));
+
+    const confirmMap = {
+      intraday: lang === 'en' ? "Clear today's consolidation queue only?" : '确认仅清空今日待巩固队列（保留所有长期记忆）？',
+      run: lang === 'en' ? `Reset progress for active category (${rCards.length} cards)?` : `确认仅重置当前分类进度（共 ${rCards.length} 词）？`,
+      book: lang === 'en' ? `Reset progress for active book "${cfg.name}" (${bCards.length} cards)?` : `确认仅重置当前词书「${cfg.name}」（共 ${bCards.length} 词）的进度？`,
+      custom: lang === 'en' ? 'Delete all custom imported cards and lexicon entries?' : '确认删除全部自定义导入词条与扩展语料？',
+      all: lang === 'en' ? 'Reset ALL word learning progress (keeping custom cards & settings)?' : '确认清空全部背词学习记录（保留自建词与界面设置）？',
+      factory: lang === 'en' ? 'Full factory reset (clears ALL progress, custom words, custom defs, and settings)?' : '确认完全恢复出厂设置（将清除所有学习进度、自建词、自定义释义与设置）？',
+    };
+    if (!window.confirm(confirmMap[scope] || confirmMap.all)) return;
+
+    let affected = 0;
+    if (scope === 'run') {
+      affected = resetProgressScope(state, { scope: 'cards', cardIds: rCards.map((c) => c.id), keepStubborn });
+    } else if (scope === 'book') {
+      affected = resetProgressScope(state, { scope: 'cards', cardIds: bCards.map((c) => c.id), keepStubborn });
+    } else {
+      affected = resetProgressScope(state, { scope, keepStubborn });
+    }
+
+    if (scope === 'factory') {
+      applyFontSize(state.fontSize || 14.5);
+      applyTransAndRubyState();
+      state.uiLang = applyUiLang(state.uiLang || 'zh');
+      activeBook = state.activeBook || 'astro';
+      activeRun = '1';
+    }
+
     sessionOverrideQueue = null;
     actionHistory = [];
     lastGradedId = null;
+    detailAutoPlayedCardId = null;
     currentCard = null;
     stage = 'recall';
     syncPrevWordButton();
-    saveState(state);
+    syncDeckFilterLabels();
+    syncResetScopeLabels();
     refreshQueueAndCard(false);
+    renderDeckList();
     renderStats();
-    $('#backup-feedback').textContent = '已清空学习记录。';
+    $('#backup-feedback').textContent =
+      lang === 'en'
+        ? `Reset complete (${scope}, ${affected} affected).`
+        : `已完成选中重置（${scope}，影响 ${affected} 项）。`;
   });
 
   window.addEventListener('keydown', (e) => {

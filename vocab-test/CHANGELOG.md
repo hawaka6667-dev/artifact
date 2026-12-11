@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.29.0 (2026-12-11)
+- **Enhanced Deck Manager (`词库管理`) & Scoped Reset Progress Options (`重置进度选项`)**:
+  - **Deck Manager (`view-deck`)**: Added `#deck-sort` (`默认顺序`, `顽固/难度优先`, `字母 A → Z`, `到期时间优先`), live scoped stats summary (`#deck-mgmt-bar`), batch actions (**`▶ 专项背诵`**, **`📋 导出筛选词表`**, **`↺ 重置筛选范围`**), incremental pagination (`加载更多`), per-row single-card **`↺ 重置`** (`new`), and **`🗑 删除`** for custom imported cards.
+  - **Scoped Reset Progress Options (`srs.js` + `view-import`)**: Replaced the single all-or-nothing nuke with `resetProgressScope()` and `#reset-scope-select` covering 6 clear scopes (`仅清空今日巩固队列`, `仅重置当前分类`, `仅重置当前词书`, `仅清空自定义导入词条`, `清空全部背词记录`, `完全恢复出厂设置`), plus a **`保留顽固词/遗忘次数记录`** checkbox (`keepStubborn`) so foundational gap history can survive deck resets.
+
 ## v0.28.4 (2026-12-11)
 - **Optional Target-Word `<mark>` Highlight Toggle (Default OFF)**:
   - Added `highlightTargetInExamples` (`false` by default) in `src/srs.js` and `#toggle-highlight-target` (`例句高亮目标词` / `Highlight Target Word in Examples`) inside `⚙ 设置`.

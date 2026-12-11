@@ -205,6 +205,86 @@ export function dismissStubbornFlag(state, cardId) {
   saveState(state);
 }
 
+/**
+ * Resets SRS progress across a chosen scope ('intraday' | 'cards' | 'custom' | 'all' | 'factory')
+ * while optionally preserving stubborn-word & lapse telemetry for foundational dictionary building.
+ */
+export function resetProgressScope(state, { scope = 'all', cardIds = [], keepStubborn = false } = {}) {
+  const clearCardEntry = (id) => {
+    const cur = state.progress?.[id];
+    if (!cur) return false;
+    if (keepStubborn && (cur.stubborn || (cur.forgotCount || 0) > 0 || (cur.lapses || 0) > 0)) {
+      state.progress[id] = {
+        reps: 0,
+        intervalDays: 0,
+        ease: 2.5,
+        lapses: Number(cur.lapses || 0),
+        forgotCount: Math.max(Number(cur.forgotCount || 0), Number(cur.lapses || 0)),
+        stubborn: Boolean(cur.stubborn),
+        stubbornDismissed: Boolean(cur.stubbornDismissed),
+        dueAt: 0,
+        status: 'new',
+        lastRating: null,
+        updatedAt: 0,
+      };
+    } else {
+      delete state.progress[id];
+    }
+    return true;
+  };
+
+  let affected = 0;
+  if (scope === 'intraday') {
+    affected = (state.intraday || []).length;
+    state.intraday = [];
+    saveState(state);
+    return affected;
+  }
+
+  if (scope === 'cards') {
+    const idSet = new Set(cardIds);
+    const beforeIntraday = (state.intraday || []).length;
+    state.intraday = (state.intraday || []).filter((item) => !idSet.has(item.id));
+    for (const id of idSet) {
+      if (clearCardEntry(id)) affected += 1;
+    }
+    if (affected === 0) affected = beforeIntraday - state.intraday.length;
+    saveState(state);
+    return affected;
+  }
+
+  if (scope === 'custom') {
+    const customList = Array.isArray(state.customCards) ? state.customCards : [];
+    const customIds = new Set(customList.map((c) => c.id));
+    state.intraday = (state.intraday || []).filter((item) => !customIds.has(item.id));
+    for (const id of customIds) {
+      delete state.progress[id];
+    }
+    state.customCards = [];
+    state.customLexicon = {};
+    affected = customList.length;
+    saveState(state);
+    return affected;
+  }
+
+  if (scope === 'factory') {
+    const fresh = createDefaultState();
+    for (const k of Object.keys(state)) delete state[k];
+    Object.assign(state, fresh);
+    saveState(state);
+    return 1;
+  }
+
+  // Default: scope === 'all' (keeps customCards & UI settings)
+  state.intraday = [];
+  state.dailyLogs = {};
+  for (const id of Object.keys(state.progress || {})) {
+    if (clearCardEntry(id)) affected += 1;
+  }
+  saveState(state);
+  return affected;
+}
+
 export function getIntradayEntry(state, cardId, now = Date.now()) {
   const today = todayKey(now);
   return (state.intraday || []).find((item) => item.id === cardId && item.dayKey === today) || null;
@@ -697,7 +777,7 @@ export function computeDiagnostics(allCards, state, now = Date.now()) {
 
   for (const card of allCards) {
     const p = getCardProgress(state, card.id);
-    if (p.status === 'new') continue;
+    if (p.status === 'new' && !p.stubborn && (p.forgotCount || 0) === 0) continue;
     totalLapses += p.lapses || 0;
     if (p.stubborn) {
       stubbornCards.push({

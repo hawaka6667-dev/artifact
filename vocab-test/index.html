@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.28.4 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.28.4" />
+  <title>VocabTest [HACK] v0.29.0 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.29.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -15,7 +15,7 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.28.4</span>
+          <span id="app-version-badge" class="proto-tag">v0.29.0</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -259,6 +259,20 @@
             <option value="mastered">已掌握</option>
             <option value="stubborn">顽固词 (🧱)</option>
           </select>
+          <select id="deck-sort" aria-label="Sort Deck">
+            <option value="order">默认顺序</option>
+            <option value="hard">顽固/难度优先</option>
+            <option value="alpha">字母 A → Z</option>
+            <option value="due">到期时间优先</option>
+          </select>
+        </section>
+        <section id="deck-mgmt-bar" class="deck-mgmt-bar">
+          <span id="deck-mgmt-summary" class="deck-mgmt-summary"></span>
+          <div class="deck-mgmt-actions">
+            <button id="btn-deck-study-filtered" type="button" class="mini-tool-btn">▶ 专项背诵</button>
+            <button id="btn-deck-copy-tsv" type="button" class="mini-tool-btn">📋 导出筛选词表</button>
+            <button id="btn-deck-reset-scope" type="button" class="mini-tool-btn danger-outline">↺ 重置筛选范围</button>
+          </div>
         </section>
         <div id="deck-list" class="deck-list"></div>
       </main>
@@ -339,15 +353,30 @@
           </div>
 
           <div class="panel-card">
-            <h3>本地进度备份</h3>
-            <p class="muted">学习进度与自建词条保存在浏览器 <code>localStorage</code>，可随时导出 JSON 或重置。</p>
+            <h3 id="lbl-backup-title">本地进度备份与重置选项</h3>
+            <p class="muted">学习进度与自建词条保存在浏览器 <code>localStorage</code>，可导出 JSON 备份或按范围精细重置。</p>
             <div class="btn-row">
               <button id="btn-export-json" class="secondary-btn">导出进度 (.json)</button>
               <label class="secondary-btn file-label">
                 导入 JSON
                 <input id="input-import-json" type="file" accept="application/json" hidden />
               </label>
-              <button id="btn-reset-progress" class="danger-btn">清空记录</button>
+            </div>
+            <div class="pop-divider" style="margin:10px 0"></div>
+            <div class="reset-options-box">
+              <div class="detail-label" id="lbl-reset-scope">重置进度范围选项</div>
+              <div class="reset-scope-row">
+                <select id="reset-scope-select" aria-label="Reset Scope">
+                  <option value="intraday">仅清空今日巩固队列（保留长期记忆）</option>
+                  <option value="run">仅重置当前分类进度</option>
+                  <option value="book">仅重置当前词书进度</option>
+                  <option value="custom">仅清空自定义导入词条</option>
+                  <option value="all">清空全部背词记录（保留自建词与设置）</option>
+                  <option value="factory">完全恢复出厂设置（含设置与自定义释义）</option>
+                </select>
+                <button id="btn-reset-progress" type="button" class="danger-btn">执行选中重置</button>
+              </div>
+              <label class="pop-row" style="margin-top:6px"><input type="checkbox" id="toggle-reset-keep-stubborn" checked /> <span id="lbl-reset-keep-stubborn">重置时保留「顽固词 / 遗忘次数」记录（供下版建典）</span></label>
             </div>
             <p id="backup-feedback" class="feedback-msg" style="margin-top:8px"></p>
           </div>
@@ -400,6 +429,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.28.4"></script>
+  <script type="module" src="./src/app.js?v=0.29.0"></script>
 </body>
 </html>

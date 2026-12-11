@@ -1,7 +1,7 @@
 {
   "title": "分子知识库 Molecule Library",
   "slug": "molecule-library",
-  "version": 15,
-  "note": "Self-contained 3D molecule library: 182 entries (176 3D-modeled + 6 mixture/texture placeholders); formal charge badges and dashed coordination bonds; Vitamin B1, Vitamin B12 and Heme B 3D models; cross-artifact neurotransmitters (ACh, NE, GABA), elements (He, C, Si, Ti, Fe) and Olivine modeled in 3D; rocks, lipids, bio materials and fuels; 100% quality audit pass and responsive reader HUD.",
+  "version": 16,
+  "note": "Self-contained 3D molecule library: 182 entries (176 3D-modeled + 6 mixture/texture placeholders); element symbol toggle (pure ball-and-stick mode); formal charge badges and dashed coordination bonds; Vitamin B1, Vitamin B12 and Heme B 3D models; cross-artifact neurotransmitters, elements and Olivine modeled in 3D; rocks, lipids, bio materials and fuels; 100% quality audit pass.",
   "url": "https://claude.ai/artifact/C4sVgi61AypjiTTnAM8FA4"
 }

@@ -6,8 +6,8 @@ import { LATEX_DECK } from '../data/latex_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.29.4';
-import { I18N, tr } from './i18n.js?v=0.29.4';
+import { APP_VERSION } from './version.js?v=0.29.5';
+import { I18N, tr } from './i18n.js?v=0.29.5';
 import { getFormulasForCard, texToMathML } from './latex_formulas.js';
 import {
   STUBBORN_FORGOT_THRESHOLD,
@@ -28,7 +28,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.29.4';
+} from './srs.js?v=0.29.5';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -36,9 +36,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.29.4';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js?v=0.29.4';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.29.4';
+} from './speech.js?v=0.29.5';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.29.5';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.29.5';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -123,6 +123,8 @@ let recentCardIds = [];
 let consecutiveIntraday = 0;
 let cardZhPeek = false;
 let cardZhPeekCardId = null;
+let illusFetchSeq = 0;
+const brokenIllusUrls = new Set();
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -799,6 +801,7 @@ function applyUiLang(lang) {
   setText('#lbl-highlight-target', tr(norm, 'lblHighlightTarget'));
   setText('#lbl-sentence-structure', tr(norm, 'lblSentenceStructure'));
   setText('#lbl-stage2-meta', tr(norm, 'lblStage2Meta'));
+  setText('#lbl-illustrations', tr(norm, 'lblIllustrations'));
   setText('#lbl-card-tags', tr(norm, 'lblCardTags'));
   setText('#lbl-autoplay', tr(norm, 'lblAutoplay'));
   setText('#lbl-autoplay-example', tr(norm, 'lblAutoplayEx'));
@@ -1213,6 +1216,211 @@ function renderInterpEditor(card, lex, hostEl, lang) {
   hostEl.appendChild(editor);
 }
 
+function openIllusLightbox(item, word) {
+  const lb = $('#illus-lightbox');
+  if (!lb || !item) return;
+  const img = $('#illus-lightbox-img');
+  const cap = $('#illus-lightbox-caption');
+  const link = $('#illus-lightbox-link');
+  if (img) {
+    img.src = item.url || item.thumb || '';
+    img.alt = item.title || word || '';
+  }
+  if (cap) cap.textContent = `${word} — ${item.title || ''} (${item.source || 'Web'})`;
+  if (link) {
+    link.href = item.pageUrl || item.url || '#';
+    link.textContent = uiLang() === 'en' ? 'Open Original ↗' : '查看原图 ↗';
+  }
+  lb.classList.remove('hidden');
+}
+
+function closeIllusLightbox() {
+  const lb = $('#illus-lightbox');
+  if (!lb) return;
+  lb.classList.add('hidden');
+  const img = $('#illus-lightbox-img');
+  if (img) img.removeAttribute('src');
+}
+
+async function triggerCardIllustrationFetch(card, forceRefresh = false) {
+  if (!card) return;
+  const seq = ++illusFetchSeq;
+  const domainProf = getCardDomainProfile(card);
+  try {
+    const items = await fetchWordIllustrations(card.word, {
+      domainId: domainProf.id,
+      domainHint: domainProf.hint,
+      card,
+    });
+    if (!state.customIllustrations || typeof state.customIllustrations !== 'object') {
+      state.customIllustrations = {};
+    }
+    const prev = state.customIllustrations[card.word] || {};
+    state.customIllustrations[card.word] = {
+      items,
+      idx: 0,
+      hidden: forceRefresh ? false : Boolean(prev.hidden),
+      fetchedAt: Date.now(),
+    };
+    saveState(state);
+    if (seq === illusFetchSeq && currentCard?.id === card.id && stage === 'detail') {
+      renderStage2Illustration(card, uiLang());
+    }
+  } catch {
+    if (seq === illusFetchSeq && currentCard?.id === card.id && stage === 'detail') {
+      renderStage2Illustration(card, uiLang());
+    }
+  }
+}
+
+function renderStage2Illustration(card, lang) {
+  const wrap = $('#stage2-illus-wrap');
+  if (!wrap) return;
+  if (!card || state.showIllustrations === false) {
+    wrap.classList.add('hidden');
+    wrap.innerHTML = '';
+    return;
+  }
+
+  const cached = state.customIllustrations?.[card.word] || null;
+  if (card.kind === 'latex' && !cached) {
+    wrap.classList.add('hidden');
+    wrap.innerHTML = '';
+    return;
+  }
+
+  wrap.classList.remove('hidden');
+
+  if (cached?.hidden) {
+    wrap.innerHTML = `
+      <div class="illus-status-bar illus-hidden-bar">
+        <span>🖼 ${escapeHtml(lang === 'en' ? 'Illustration hidden for this card' : '已屏蔽当前词条配图')}</span>
+        <span class="illus-actions">
+          <button type="button" class="mini-tool-btn" data-unhide-illus="1">${escapeHtml(lang === 'en' ? 'Restore' : '恢复显示')}</button>
+        </span>
+      </div>
+    `;
+    wrap.querySelector('[data-unhide-illus]')?.addEventListener('click', () => {
+      state.customIllustrations[card.word].hidden = false;
+      saveState(state);
+      renderStage2Illustration(card, lang);
+    });
+    return;
+  }
+
+  if (!cached) {
+    wrap.innerHTML = `
+      <div class="illus-status-bar illus-loading">
+        <span>⏳ ${escapeHtml(lang === 'en' ? 'Fetching web illustration (NASA / Wikipedia / Openverse)...' : '正在联网检索配图 (NASA / Wikipedia / Openverse)...')}</span>
+      </div>
+    `;
+    triggerCardIllustrationFetch(card, false);
+    return;
+  }
+
+  const items = Array.isArray(cached.items) ? cached.items : [];
+  const validIndices = [];
+  for (let i = 0; i < items.length; i += 1) {
+    const u = items[i]?.thumb || items[i]?.url || '';
+    if (u && !brokenIllusUrls.has(u)) validIndices.push(i);
+  }
+
+  if (!validIndices.length) {
+    const emptyMsg = items.length
+      ? (lang === 'en' ? 'Image host unreachable or blocked; try refetching.' : '外部图床暂不可达（可能需代理），可点重搜或屏蔽。')
+      : (lang === 'en' ? 'No matching web illustration found.' : '暂未匹配到合适网络配图');
+    wrap.innerHTML = `
+      <div class="illus-status-bar illus-empty-bar">
+        <span>🖼 ${escapeHtml(emptyMsg)}</span>
+        <span class="illus-actions">
+          <button type="button" class="mini-tool-btn" data-refetch-illus="1">${escapeHtml(lang === 'en' ? '⚡ Refetch' : '⚡ 重搜')}</button>
+          <button type="button" class="mini-tool-btn" data-hide-illus="1">${escapeHtml(lang === 'en' ? '✕ Hide' : '✕ 屏蔽')}</button>
+        </span>
+      </div>
+    `;
+    wrap.querySelector('[data-refetch-illus]')?.addEventListener('click', () => {
+      items.forEach((it) => {
+        brokenIllusUrls.delete(it?.thumb || '');
+        brokenIllusUrls.delete(it?.url || '');
+      });
+      delete state.customIllustrations[card.word];
+      saveState(state);
+      renderStage2Illustration(card, lang);
+    });
+    wrap.querySelector('[data-hide-illus]')?.addEventListener('click', () => {
+      state.customIllustrations[card.word] = { ...(cached || {}), items, hidden: true };
+      saveState(state);
+      renderStage2Illustration(card, lang);
+    });
+    return;
+  }
+
+  const rawIdx = Math.max(0, Number(cached.idx || 0)) % items.length;
+  const activeIdx = validIndices.includes(rawIdx) ? rawIdx : validIndices[0];
+  if (activeIdx !== cached.idx) {
+    cached.idx = activeIdx;
+    saveState(state);
+  }
+  const activeItem = items[activeIdx];
+  const imgUrl = activeItem.thumb || activeItem.url;
+  const posInValid = validIndices.indexOf(activeIdx) + 1;
+  const countLabel = `${posInValid} / ${validIndices.length}`;
+
+  wrap.innerHTML = `
+    <div class="illus-card">
+      <button type="button" class="illus-thumb-btn" title="${escapeHtml(lang === 'en' ? 'Click to enlarge' : '点击查看大图')}">
+        <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(activeItem.title || card.word)}" loading="lazy" referrerpolicy="no-referrer" />
+      </button>
+      <div class="illus-body">
+        <div class="illus-head">
+          <span class="illus-title-grp">
+            <span>🖼 ${escapeHtml(lang === 'en' ? 'Illustration' : '词条配图')}</span>
+            <span class="illus-src-badge">${escapeHtml(activeItem.source || 'Web')}</span>
+            <span>${escapeHtml(countLabel)}</span>
+          </span>
+        </div>
+        <div class="illus-caption">${escapeHtml(activeItem.title || card.word)}</div>
+        <div class="illus-actions">
+          ${validIndices.length > 1 ? `<button type="button" class="mini-tool-btn" data-cycle-illus="1">${escapeHtml(lang === 'en' ? '🔄 Next Image' : '🔄 换图')}</button>` : ''}
+          <button type="button" class="mini-tool-btn" data-refetch-illus="1">${escapeHtml(lang === 'en' ? '⚡ Refetch' : '⚡ 重搜')}</button>
+          <button type="button" class="mini-tool-btn" data-hide-illus="1">${escapeHtml(lang === 'en' ? '✕ Hide' : '✕ 屏蔽')}</button>
+          <a class="illus-raw-link" href="${escapeHtml(activeItem.pageUrl || activeItem.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lang === 'en' ? 'Source ↗' : '↗ 原图')}</a>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const imgEl = wrap.querySelector('.illus-thumb-btn img');
+  imgEl?.addEventListener('error', () => {
+    brokenIllusUrls.add(imgUrl);
+    if (currentCard?.id === card.id && stage === 'detail') {
+      renderStage2Illustration(card, lang);
+    }
+  });
+  wrap.querySelector('.illus-thumb-btn')?.addEventListener('click', () => openIllusLightbox(activeItem, card.word));
+  wrap.querySelector('[data-cycle-illus]')?.addEventListener('click', () => {
+    const curPos = validIndices.indexOf(activeIdx);
+    const nextIdx = validIndices[(curPos + 1) % validIndices.length];
+    state.customIllustrations[card.word].idx = nextIdx;
+    saveState(state);
+    renderStage2Illustration(card, lang);
+  });
+  wrap.querySelector('[data-refetch-illus]')?.addEventListener('click', () => {
+    items.forEach((it) => {
+      brokenIllusUrls.delete(it?.thumb || '');
+      brokenIllusUrls.delete(it?.url || '');
+    });
+    delete state.customIllustrations[card.word];
+    saveState(state);
+    renderStage2Illustration(card, lang);
+  });
+  wrap.querySelector('[data-hide-illus]')?.addEventListener('click', () => {
+    state.customIllustrations[card.word].hidden = true;
+    saveState(state);
+    renderStage2Illustration(card, lang);
+  });
+}
+
 function attachOverflowCues(container, overflowExs, baseCount, renderRowFn, lang) {
   if (!overflowExs.length) return;
   const isExpanded = Boolean(currentCard && expandedOverflowCardId === currentCard.id);
@@ -1372,6 +1580,8 @@ function renderStage2Full(card) {
   if (interpEditorOpen) {
     renderInterpEditor(card, lex, coreEl, lang);
   }
+
+  renderStage2Illustration(card, lang);
 
   // 2. Frequency-Budgeted High-Signal Cues + Dynamic Domain Fetch + Collapsible Overflow
   const { freq, all: curatedAll, primary: primaryExs, overflow: overflowExs } = getCuratedExamples(card);
@@ -3329,6 +3539,15 @@ function bindEvents() {
     saveState(state);
     renderCurrentCard();
   });
+  $('#toggle-illustrations')?.addEventListener('change', (e) => {
+    state.showIllustrations = e.target.checked;
+    saveState(state);
+    renderCurrentCard();
+  });
+  $('#illus-lightbox-close')?.addEventListener('click', closeIllusLightbox);
+  $('#illus-lightbox')?.addEventListener('click', (e) => {
+    if (e.target === $('#illus-lightbox')) closeIllusLightbox();
+  });
   $('#toggle-card-tags').addEventListener('change', (e) => {
     state.showCardTags = e.target.checked;
     saveState(state);
@@ -3690,6 +3909,10 @@ function bindEvents() {
   });
 
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !$('#illus-lightbox')?.classList.contains('hidden')) {
+      closeIllusLightbox();
+      return;
+    }
     if (activeView !== 'study') return;
     const tag = document.activeElement?.tagName;
     if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;
@@ -3745,6 +3968,7 @@ function init() {
   if ($('#toggle-highlight-target')) $('#toggle-highlight-target').checked = Boolean(state.highlightTargetInExamples);
   if ($('#toggle-sentence-structure')) $('#toggle-sentence-structure').checked = state.sentenceStructure !== false;
   $('#toggle-stage2-meta').checked = state.showMetaPanel !== false;
+  if ($('#toggle-illustrations')) $('#toggle-illustrations').checked = state.showIllustrations !== false;
   $('#toggle-card-tags').checked = Boolean(state.showCardTags);
   $('#toggle-autoplay').checked = Boolean(state.autoPlayAudio);
   $('#toggle-autoplay-example').checked = Boolean(state.autoPlayExample);

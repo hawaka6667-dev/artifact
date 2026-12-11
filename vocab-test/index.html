@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.29.4 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.29.4" />
+  <title>VocabTest [HACK] v0.29.5 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.29.5" />
 </head>
 <body>
   <div class="app-shell">
@@ -15,7 +15,7 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.29.4</span>
+          <span id="app-version-badge" class="proto-tag">v0.29.5</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -119,6 +119,7 @@
               <label class="pop-row"><input type="checkbox" id="toggle-highlight-target" /> <span id="lbl-highlight-target">例句高亮目标词</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-sentence-structure" checked /> <span id="lbl-sentence-structure">句子结构视觉增强 (上色/粗斜体/波浪线)</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-stage2-meta" checked /> <span id="lbl-stage2-meta">显示词源与词形搭配</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-illustrations" checked /> <span id="lbl-illustrations">Stage 2 自动加载网络配图</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-card-tags" /> <span id="lbl-card-tags">显示顶栏词类/考纲标签</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-autoplay" checked /> <span id="lbl-autoplay">切词自动读单词</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-autoplay-example" checked /> <span id="lbl-autoplay-example">下一层自动读例句</span></label>
@@ -207,6 +208,7 @@
             <!-- Stage 2: Full-Width Unified ZH-EN Meaning + 1-Col Examples + Compact Meta -->
             <div id="card-detail" class="word-detail hidden">
               <div class="core-meaning" id="core-meaning"></div>
+              <div id="stage2-illus-wrap" class="illus-wrap hidden"></div>
               <div id="stage2-examples-wrap" class="detail-section"></div>
               <div id="stage2-meta-wrap" class="stage2-meta-grid hidden"></div>
             </div>
@@ -436,6 +438,17 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.29.4"></script>
+  <div id="illus-lightbox" class="illus-lightbox hidden" role="dialog" aria-modal="true" aria-label="Illustration Preview">
+    <div class="illus-lightbox-card">
+      <button type="button" id="illus-lightbox-close" class="illus-lightbox-close" aria-label="Close">✕</button>
+      <img id="illus-lightbox-img" alt="" referrerpolicy="no-referrer" />
+      <div class="illus-lightbox-foot">
+        <span id="illus-lightbox-caption"></span>
+        <a id="illus-lightbox-link" href="#" target="_blank" rel="noopener noreferrer">↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js?v=0.29.5"></script>
 </body>
 </html>

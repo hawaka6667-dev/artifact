@@ -499,3 +499,186 @@ export async function enrichDomainWord(word, { domainId = 'general', domainHint 
     sourcesHit,
   };
 }
+
+const ILLUS_QUERY_ALIASES = {
+  dlpfc: 'Dorsolateral prefrontal cortex',
+  vmpfc: 'Ventromedial prefrontal cortex',
+  'pgo waves': 'Ponto-geniculo-occipital',
+  'rem sleep': 'Rapid eye movement sleep',
+  gabaergic: 'GABA',
+  glutamatergic: 'Glutamate',
+  dopaminergic: 'Dopamine',
+  cholinergic: 'Acetylcholine',
+  noradrenergic: 'Norepinephrine',
+};
+
+const BAD_ILLUS_URL_RE = /\.(ogv|webm|mp3|ogg|pdf|tif|tiff)(\?|$)|commons-logo|wikipedia-logo|ambox|padlock|edit-clear|question_book|symbol_book|nuvola_apps|crystal_clear/i;
+
+function isUsableIllusUrl(url, allowSvg = false) {
+  const s = String(url || '').trim();
+  if (!/^https?:\/\//i.test(s)) return false;
+  if (BAD_ILLUS_URL_RE.test(s)) return false;
+  if (!allowSvg && /\.svg(\?|$)/i.test(s)) return false;
+  return true;
+}
+
+function buildIllusQuery(word, domainId, card = null) {
+  const clean = String(word || '').replace(/\*$/, '').trim();
+  const alias = ILLUS_QUERY_ALIASES[clean.toLowerCase()];
+  if (alias) return alias;
+  if (card?.kind === 'constellation') return `${clean} constellation`;
+  if (card?.kind === 'star') return `${clean} star`;
+  if (domainId === 'lunar' && !/mare|oceanus|montes|vallis|sinus|rupes|rima|basin|crater/i.test(clean)) {
+    return `${clean} moon crater`;
+  }
+  return clean;
+}
+
+async function queryNasaImages(query) {
+  const data = await fetchJsonSafe(
+    `https://images-api.nasa.gov/search?q=${encodeURIComponent(query)}&media_type=image&page_size=6`,
+    6500
+  );
+  const out = [];
+  for (const it of data?.collection?.items || []) {
+    const meta = it?.data?.[0] || {};
+    const links = (it?.links || []).filter((l) => /image/i.test(l?.render || l?.rel || '') && isUsableIllusUrl(l?.href));
+    if (!links.length) continue;
+    const thumbLink =
+      links.find((l) => l.rel === 'preview' || /~thumb\./i.test(l.href)) ||
+      links.find((l) => /~small\./i.test(l.href)) ||
+      links[0];
+    const fullLink =
+      links.find((l) => /~medium\./i.test(l.href)) ||
+      links.find((l) => /~large\./i.test(l.href)) ||
+      thumbLink;
+    const nasaId = meta.nasa_id || '';
+    out.push({
+      url: fullLink.href,
+      thumb: thumbLink.href,
+      title: String(meta.title || query).trim(),
+      source: 'NASA',
+      pageUrl: nasaId ? `https://images.nasa.gov/details-${encodeURIComponent(nasaId)}` : fullLink.href,
+    });
+    if (out.length >= 4) break;
+  }
+  return out;
+}
+
+async function queryWikiSummaryImage(query, allowSvg = false) {
+  const q = String(query || '').trim();
+  if (!q) return [];
+  const data = await fetchJsonSafe(
+    `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=4&prop=pageimages|info&inprop=url&piprop=thumbnail|original&pithumbsize=480&origin=*&format=json`,
+    6000
+  );
+  const pages = Object.values(data?.query?.pages || {}).sort((a, b) => (a.index || 99) - (b.index || 99));
+  const out = [];
+  for (const pg of pages) {
+    const thumb = pg?.thumbnail?.source || '';
+    const orig = pg?.original?.source || thumb;
+    if (!isUsableIllusUrl(thumb, allowSvg)) continue;
+    out.push({
+      url: isUsableIllusUrl(orig, allowSvg) ? orig : thumb,
+      thumb,
+      title: String(pg.title || q).trim(),
+      source: 'Wikipedia',
+      pageUrl: pg.fullurl || `https://en.wikipedia.org/?curid=${pg.pageid}`,
+    });
+    if (out.length >= 3) break;
+  }
+  return out;
+}
+
+async function queryWikimediaCommonsImages(query, allowSvg = false) {
+  const data = await fetchJsonSafe(
+    `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=6&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=480&origin=*&format=json`,
+    6500
+  );
+  const pages = Object.values(data?.query?.pages || {});
+  const out = [];
+  for (const pg of pages) {
+    const ii = pg?.imageinfo?.[0];
+    if (!ii) continue;
+    const mime = String(ii.mime || '');
+    if (!mime.startsWith('image/')) continue;
+    if (!allowSvg && mime.includes('svg')) continue;
+    const thumb = ii.thumburl || ii.url || '';
+    const full = ii.url || thumb;
+    if (!isUsableIllusUrl(thumb, allowSvg)) continue;
+    const rawDesc = ii?.extmetadata?.ImageDescription?.value || pg?.title || query;
+    const cleanTitle = stripMarkup(String(rawDesc).replace(/^File:/i, '').replace(/\.[a-z]{2,5}$/i, '')).slice(0, 90);
+    out.push({
+      url: full,
+      thumb,
+      title: cleanTitle || query,
+      source: 'Commons',
+      pageUrl: ii.descriptionurl || full,
+    });
+    if (out.length >= 4) break;
+  }
+  return out;
+}
+
+async function queryOpenverseImages(query) {
+  const data = await fetchJsonSafe(
+    `https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}&page_size=6`,
+    6500
+  );
+  const out = [];
+  for (const r of data?.results || []) {
+    const thumb = r?.thumbnail || r?.url || '';
+    const full = r?.url || thumb;
+    if (!isUsableIllusUrl(thumb)) continue;
+    out.push({
+      url: full,
+      thumb,
+      title: String(r.title || query).trim().slice(0, 90),
+      source: 'Openverse',
+      pageUrl: r?.foreign_landing_url || full,
+    });
+    if (out.length >= 4) break;
+  }
+  return out;
+}
+
+/**
+ * Fetches domain-matched illustrations from NASA, Wikipedia, Wikimedia Commons, and Openverse.
+ */
+export async function fetchWordIllustrations(word, { domainId = 'general', domainHint = '', card = null } = {}) {
+  const primaryQuery = buildIllusQuery(word, domainId, card);
+  const rawQuery = String(word || '').replace(/\*$/, '').trim();
+  const isSpace = domainId === 'astro' || domainId === 'lunar' || /moon|lunar|astro|star|nebula|space/i.test(domainHint);
+  const allowSvg = domainId === 'regions' || domainId === 'neuro' || domainId === 'bio' || domainId === 'med';
+
+  const settled = await Promise.allSettled([
+    isSpace ? queryNasaImages(primaryQuery) : Promise.resolve([]),
+    queryWikiSummaryImage(rawQuery, allowSvg),
+    primaryQuery !== rawQuery ? queryWikiSummaryImage(primaryQuery, allowSvg) : Promise.resolve([]),
+    queryWikimediaCommonsImages(primaryQuery, allowSvg),
+    queryOpenverseImages(primaryQuery),
+  ]);
+
+  const val = (idx) => (settled[idx]?.status === 'fulfilled' ? settled[idx].value : []);
+  const nasa = val(0);
+  const wiki = [...val(1), ...val(2)];
+  const commons = val(3);
+  const openverse = val(4);
+
+  const ordered = isSpace
+    ? [...nasa, ...wiki, ...commons, ...openverse]
+    : domainId === 'cs' || domainId === 'general'
+    ? [...openverse, ...wiki, ...commons]
+    : [...wiki, ...commons, ...openverse];
+
+  const seen = new Set();
+  const items = [];
+  for (const it of ordered) {
+    const key = String(it.thumb || it.url).split('?')[0];
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    items.push(it);
+    if (items.length >= 10) break;
+  }
+  return items;
+}

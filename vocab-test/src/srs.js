@@ -57,6 +57,7 @@ export function createDefaultState() {
     highlightTargetInExamples: false,
     sentenceStructure: true,
     showMetaPanel: true,
+    showIllustrations: true,
     readingScaffoldInCards: true,
     rubyMode: 'en',
     readingDensity: 'normal',
@@ -86,6 +87,7 @@ export function createDefaultState() {
     customCards: [],
     customLexicon: {},
     customDefinitions: {},
+    customIllustrations: {},
     dailyLogs: {},
   };
 }
@@ -157,6 +159,7 @@ export function loadState(now = Date.now()) {
       interpCountScope: ['simple', 'middle', 'detail'].includes(parsed?.interpCountScope) ? parsed.interpCountScope : 'middle',
       interpLang: ['zh', 'en', 'zh_en'].includes(parsed?.interpLang) ? parsed.interpLang : 'zh_en',
       readingScaffoldInCards: parsed?.readingScaffoldInCards !== undefined ? Boolean(parsed.readingScaffoldInCards) : true,
+      showIllustrations: parsed?.showIllustrations !== undefined ? Boolean(parsed.showIllustrations) : true,
       highlightTargetInExamples: Boolean(parsed?.highlightTargetInExamples),
       sentenceStructure: parsed?.sentenceStructure !== undefined ? Boolean(parsed.sentenceStructure) : true,
       rubyMode: migratedRuby,
@@ -175,6 +178,7 @@ export function loadState(now = Date.now()) {
       customCards: Array.isArray(parsed?.customCards) ? parsed.customCards : [],
       customLexicon: parsed?.customLexicon && typeof parsed.customLexicon === 'object' ? parsed.customLexicon : {},
       customDefinitions: parsed?.customDefinitions && typeof parsed.customDefinitions === 'object' ? parsed.customDefinitions : {},
+      customIllustrations: parsed?.customIllustrations && typeof parsed.customIllustrations === 'object' ? parsed.customIllustrations : {},
       dailyLogs: parsed?.dailyLogs && typeof parsed.dailyLogs === 'object' ? parsed.dailyLogs : {},
       appVersion: APP_VERSION,
     };

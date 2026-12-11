@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.29.5 (2026-12-11)
+- **Live Runtime Web-Image Illustrations Module (Stage 2)**:
+  - **Multi-Source Image Fetcher (`src/corpora.js`)**: Added `fetchWordIllustrations()` querying NASA Image Library (`astro` / `lunar`), Wikipedia Summary API, Wikimedia Commons Search API, and Openverse API with domain-smart alias normalization (`dlPFC` -> *Dorsolateral prefrontal cortex*, `REM Sleep`, `GABAergic`, etc.) and UI-chrome/icon filtering.
+  - **Stage 2 Illustration Card & Lightbox (`index.html`, `styles.css`, `src/app.js`, `src/srs.js`)**: Automatically loads and caches candidates per word in `state.customIllustrations` on Stage 2 reveal (`#stage2-illus-wrap`), with **`🔄 换图`**, **`⚡ 重搜`**, **`✕ 屏蔽` / `恢复显示`**, click-to-enlarge `#illus-lightbox` modal, resilient `onerror` auto-advancing across image hosts, and Settings toggle `#toggle-illustrations` (default ON).
+
 ## v0.29.4 (2026-12-11)
 - **Kokoro-82M Multi-Host Static Voice Packs (Test Slice) & TTS Pronunciation Fixes**:
   - **Offline Static Multi-Host Packs (`scripts/build_kokoro_audio.py`, `data/kokoro_manifest.js`)**: Pre-rendered 3 selectable `Kokoro-82M` (`kokoro-v1.0.int8.onnx`) host timbres at `48 kbps` mono MP3 (`kokoro-warm` `af_heart`, `kokoro-uk` `bf_emma`, `kokoro-bright` `af_sky`) across 19 curated multi-discipline showcase cards (`38` clips per pack: headwords + top examples covering `neuro`, `claude`, `latex`, `astro`, and `regions`).

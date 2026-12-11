@@ -253,7 +253,7 @@ section{display:flex;flex-direction:column;gap:16px}
           <p class="rd" data-i18n="eclHint"></p>
         </div>
       </div>
-      <div class="grp">
+      <div class="grp no">
         <h3 data-i18n="layersH">图层</h3>
         <label class="chk"><input type="checkbox" id="lGrid" checked><span data-i18n="lGrid">经纬网（30°）</span></label>
         <label class="chk mo"><input type="checkbox" id="lOct"><span data-i18n="lOct">Riccioli 八分区</span></label>
@@ -265,7 +265,7 @@ section{display:flex;flex-direction:column;gap:16px}
         <div class="topoleg" id="topoLeg" hidden><div class="bar" id="topoBar"></div><div class="ends"><span id="topoLo"></span><span id="topoHi"></span></div><p id="topoNote"></p></div>
         <label class="chk mo"><input type="checkbox" id="lRelief" checked><span data-i18n="lRelief">起伏明暗（由图像推算）</span></label>
       </div>
-      <div class="grp">
+      <div class="grp no">
         <h3 data-i18n="featH">地名</h3>
         <div class="tabs" role="tablist"><button type="button" role="tab" id="tabF" aria-selected="true" data-i18n="tabF">地名</button><button type="button" role="tab" id="tabM" aria-selected="false" data-i18n="tabM">探测器任务</button></div>
         <input type="search" id="fq" class="fq" autocomplete="off" spellcheck="false" aria-label="search" data-ph="searchPh">
@@ -474,10 +474,14 @@ var BODIES={
   src:{zh:'贴图：NASA-3D-Resources 的 “Jupiter”，只有 720×360，是单一时刻的云图。木星没有固体表面，本页的经纬度只是贴图坐标，不是 System I/II/III 经度；带与区、大红斑留给后续阶段。',en:'Texture: “Jupiter” from NASA-3D-Resources, only 720×360, a single-epoch cloud map. Jupiter has no solid surface; the lat/lon here are texture coordinates, not System I/II/III longitude. Belts, zones and the Great Red Spot are left for a later stage.'}},
  sky:{n:{zh:'天球（梅西耶）',en:'Sky (Messier)'},R:1,Rp:1,rot:'—',tilt:'—',tex:null,col:0x0d1626,emis:true,sky:true,
   src:{zh:'目录：OpenNGC（Mattia Verga 等，按仓库说明为 CC-BY-SA-4.0），J2000 赤道坐标，共 109 个梅西耶天体。M102 身份有争议（常被认为是 M101 的重复记录，或 NGC 5866），没有收。没有星图贴图，天球是暗色占位。中文名只给了少数熟知的天体。',en:'Catalogue: OpenNGC (Mattia Verga and contributors, CC-BY-SA-4.0 per the repository), J2000 equatorial coordinates, 109 Messier objects. M102 is left out because its identity is disputed (often taken as a duplicate of M101, or NGC 5866). There is no star-map texture; the sphere is a dark placeholder. Chinese names are given for a few well-known objects only.'}},
+ m1:{n:{zh:'M1 蟹状星云',en:'M1 Crab Nebula'},obj:true,mid:1,model:'crab.bin',col:0x2f3fb8,R:1,Rp:1,rot:'—',tilt:'—',
+  src:{zh:'模型：文件名 CrabNebulaXrayModel_OBJexport.obj，与 Chandra 3D files 页面列出的蟹状星云 X 射线三维模型同名，由你上传（署名应为 NASA/CXC/SAO，文件本身不带署名）。为了放进页面，我把 30.8 MB 的 OBJ 转成紧凑二进制：116,855 个顶点、176,630 个面（含四边形，拆成 233,366 个三角形），约 4.2 MB；颜色取自 MTL 的蓝色，法线在浏览器里重新算。原文件单位是厘米（任意单位），没有物理尺度。',en:'Model: the file CrabNebulaXrayModel_OBJexport.obj has the same name as the Crab Nebula X-ray 3D model listed on Chandra’s 3D files page, and you uploaded it (the credit should read NASA/CXC/SAO; the file itself carries no credit). To fit the page I converted the 30.8 MB OBJ into a compact binary: 116,855 vertices and 176,630 faces (quads included, split into 233,366 triangles), about 4.2 MB. The colour comes from the blue in the MTL and normals are recomputed in the browser. The original units are centimetres (arbitrary), so there is no physical scale.'}},
+ m16:{n:{zh:'M16 创生之柱',en:'M16 Pillars'},obj:true,mid:16,model:'pillars.bin',col:0xc98a4a,R:1,Rp:1,rot:'—',tilt:'—',
+  src:{zh:'模型：你上传的 Pillars_model.stl，1150 个三角形，文件头是 “Uranium STLWriter”（2018-06-27）。来源和署名我还不知道，需要你告诉我。它只是创生之柱这一小块，不是整个 M16 鹰状星云。我合并了重复顶点（554 个），并把 z 轴向上改成页面的 y 轴向上。颜色只是占位。',en:'Model: the Pillars_model.stl you uploaded, 1,150 triangles, header “Uranium STLWriter” (2018-06-27). I do not know its source or credit yet; please tell me. It covers only the Pillars of Creation, a small part of M16, not the whole Eagle Nebula. I merged duplicate vertices (554) and turned z-up into the page’s y-up. The colour is only a placeholder.'}},
  sun:{n:{zh:'太阳',en:'Sun'},R:695700,Rp:695700,rot:'≈25 d',tilt:'7.25°',tex:null,col:0xffb04a,emis:true,
   src:{zh:'占位：球体只用来占位。太阳是较差自转（赤道约 25 天，高纬更慢），以后做太阳黑子研究时才需要真数据；现在没有贴图。',en:'Placeholder sphere. The Sun rotates differentially (about 25 days at the equator, slower toward the poles); real data will be needed only if sunspot work is done. No texture yet.'}}
 };
-var BODY_ORDER=['moon','earth','mars','mercury','europa','jupiter','sun','sky'];
+var BODY_ORDER=['moon','earth','mars','mercury','europa','jupiter','sun','sky','m1','m16'];
 var BF={
  earth:[
   {id:'e_everest',t:'mountain',la:'Mount Everest',zh:'珠穆朗玛峰',lat:27.99,lon:86.93},
@@ -577,6 +581,8 @@ zh:{
  srcColor:'满月的颜色：月面本身接近灰褐色（蓝光反射率约为红光的 80%），照片里的黄色主要来自月亮的高度。月亮越低，光穿过的大气越厚（大气质量 X），瑞利散射、臭氧和气溶胶按波长削弱光：透过率 = exp(−τ·X)。我用你的截图平均色拟合，得到约 8.9° 的高度，这只是估计，因为相机白平衡也会影响颜色。月食：地球本影与半影按几何计算（月球距离处本影半径约 2.65 个月球半径，半影约 4.71 个）。本影里的光是被地球大气折射的阳光，我沿着切线穿过大气的光线计算了瑞利散射、臭氧吸收（Chappuis 带）、气溶胶和云的透过率，并对太阳圆面积分。Danjon L 对应云量与平流层气溶胶。结果是全食时月面平均比满月暗约 11–15 星等，与观测的数量级一致，但没有计入大气散射的漫射光，细节不应当作测量值。',
  srcImg:'点击标签或列表里的名字，可飞到该处。',
  cPhoto:'历史照片',phLink:'Apollo Lunar Surface Journal 图像库',
+ phbLoad:'正在载入三维模型…',phbModel:'三维模型载入失败',biObj:'梅西耶编号',biType:'类型',biConst:'星座 · 视星等',
+ objFw:'操作：拖动旋转，滚轮缩放。模型是示意性的三维结构，没有物理比例尺，位置与大小不对应天空中的真实视角；光照是固定方向的简单明暗。',
  phbSky:'没有星图贴图：暗色天球占位',gGal:'星系',gClu:'星团',gNeb:'星云',gOth:'星群与双星',
  cConst:'星座（IAU 缩写）',cMag:'视星等',skyN:'梅西耶天体',
  skyL:{lMare:'星系',lCrater:'星团与星云',lMtn:'星群与双星'},
@@ -630,7 +636,7 @@ zh:{
   ['贴图质量','Earth (A) 不是自然色；Europa 是灰度；Jupiter 只有 720×360。这些是仓库提供的上限，细看会糊。','中：需要更高分辨率时要另找来源'],
   ['水星贴图','仓库没有。USGS 与 NASA 网站从我的 shell 访问不到，我不会绕过限制。','中：占位，或由你上传'],
   ['高程、重力等数据图层','只有月球有。其他天体在 NASA 仓库没找到；MOLA、MLA 等是公开的，但在连不上的站点上。','中：默认只有颜色贴图'],
-  ['梅西耶天体的三维模型','按“数据明确、确为三维、NASA 已建模”筛选：<b>M1 蟹状星云</b>（Chandra 的 X 射线三维模型，OBJ + MTL + FBX + STL）和 <b>M16 鹰状星云</b>（Chandra，STL）有模型文件；<b>M57 环状星云</b>只有 NASA Goddard 的动画视频（Hubble + LBT 窄带数据，G. Bacon 与 F. Summers，STScI），没有可下载的模型。文件在 chandra.harvard.edu，我的 shell 连不上。','高：需要你上传文件；许可条款页面没写明，使用前要看 Chandra 的 Image Use Policy'],
+  ['梅西耶天体的三维模型','按“数据明确、确为三维、NASA 已建模”筛选：<b>M1 蟹状星云</b>（Chandra 的 X 射线三维模型，OBJ + MTL + FBX + STL）和 <b>M16 鹰状星云</b>（Chandra，STL）有模型文件；<b>M57 环状星云</b>只有 NASA Goddard 的动画视频（Hubble + LBT 窄带数据，G. Bacon 与 F. Summers，STScI），没有可下载的模型。文件在 chandra.harvard.edu，我的 shell 连不上，已由你上传 M1 的 OBJ + MTL 和一个 Pillars_model.stl（M16 的一部分，来源待确认）。','高：需要你上传文件；许可条款页面没写明，使用前要看 Chandra 的 Image Use Policy'],
   ['地名表','IAU 行星命名地名表是权威来源。WebFetch 能读单页，批量下载多半不通；每个天体手工整理，与月球相同。','中：每条要有来源和核实过的坐标']
  ],
  aPH:['#','阶段','产出','状态'],
@@ -643,7 +649,8 @@ zh:{
   ['5','欧罗巴与木星的经度约定','核实后才放地名；木星需 System I/II/III 与带区','pend'],
   ['6','自转轴倾角、昼夜界线、大气与云','框架已登记数据，尚未接入','pend'],
   ['7','梅西耶天球','109 个梅西耶天体，赤经赤纬，分类图层与搜索','done'],
-  ['8','梅西耶天体三维模型（优先）','先 M1 蟹状星云（OBJ + MTL），再 M16 鹰状星云（STL）；M57 只有视频，排后。等你上传文件','pend'],
+  ['8','梅西耶天体三维模型（优先）','M1 蟹状星云（OBJ 转二进制，4.2 MB）、M16 创生之柱（STL，20 KB）已接入天体切换','done'],
+  ['8b','M16 模型来源与署名；M57','Pillars_model.stl 的来源待你告知；M57 只有视频，没有模型文件','pend'],
   ['9','深入研究（科里奥利力、太阳黑子等）','需要时再做；框架里已有自转、倾角字段，太阳为占位','pend']
  ],
  aDecH:'需要你决定',
@@ -712,6 +719,8 @@ en:{
  srcColor:'Full-moon colour: the lunar surface itself is a grey-brown (it reflects blue about 80% as well as red), and the yellow in the photo comes mostly from the Moon’s altitude. The lower the Moon, the more air the light crosses (airmass X), and Rayleigh scattering, ozone and aerosol remove light by wavelength: transmittance = exp(−τ·X). Fitting the mean colour of your screenshot gives an altitude of about 8.9°. That is only an estimate, since the camera’s white balance also shifts colour. Eclipse: Earth’s umbra and penumbra are geometric (at the Moon’s distance the umbra radius is about 2.65 Moon radii and the penumbra about 4.71). The light inside the umbra is sunlight refracted by Earth’s atmosphere. I traced rays along tangent paths through the atmosphere, including Rayleigh scattering, ozone absorption (Chappuis band), aerosol and cloud, and integrated over the Sun’s disc. Danjon L stands for cloud cover and stratospheric aerosol. In totality the Moon comes out about 11–15 magnitudes fainter than a full moon on average, the right order of magnitude, but diffuse scattered light is not modelled, so treat details as illustration, not measurement.',
  srcImg:'Click a label or a list entry to fly to it.',
  cPhoto:'Historical photos',phLink:'Apollo Lunar Surface Journal image library',
+ phbLoad:'Loading the 3D model…',phbModel:'The 3D model failed to load',biObj:'Messier number',biType:'Type',biConst:'Constellation · magnitude',
+ objFw:'Controls: drag to rotate, scroll to zoom. The model is an illustrative 3D structure with no physical scale; its orientation does not match the view from Earth, and lighting is plain fixed-direction shading.',
  phbSky:'No star-map texture: dark placeholder sphere',gGal:'Galaxies',gClu:'Clusters',gNeb:'Nebulae',gOth:'Asterisms and doubles',
  cConst:'Constellation (IAU abbreviation)',cMag:'Magnitude',skyN:'Messier objects',
  skyL:{lMare:'Galaxies',lCrater:'Clusters and nebulae',lMtn:'Asterisms and doubles'},
@@ -765,7 +774,7 @@ en:{
   ['Texture quality','Earth (A) is not natural colour; Europa is greyscale; Jupiter is only 720×360. These are the repo’s limits and look soft up close.','Medium: a better source is needed for more detail'],
   ['Mercury texture','Not in the repo. USGS and NASA web hosts are unreachable from my shell and I will not route around that.','Medium: placeholder, or you upload one'],
   ['Elevation, gravity and other data layers','Moon only. For other bodies none was found in the NASA repo; MOLA, MLA and others are public but on hosts I cannot reach.','Medium: colour texture only by default'],
-  ['3D models of Messier objects','Filtered by “clear data, clearly three-dimensional, already modelled by NASA”: <b>M1 Crab Nebula</b> (Chandra X-ray 3D model; OBJ + MTL + FBX + STL) and <b>M16 Eagle Nebula</b> (Chandra; STL) have model files. <b>M57 Ring Nebula</b> has only an animation from NASA Goddard (Hubble and LBT narrow-band data; G. Bacon and F. Summers, STScI) and no downloadable model. The files are on chandra.harvard.edu, which my shell cannot reach.','High: you need to upload the files; the page states no licence, so check Chandra’s Image Use Policy before use'],
+  ['3D models of Messier objects','Filtered by “clear data, clearly three-dimensional, already modelled by NASA”: <b>M1 Crab Nebula</b> (Chandra X-ray 3D model; OBJ + MTL + FBX + STL) and <b>M16 Eagle Nebula</b> (Chandra; STL) have model files. <b>M57 Ring Nebula</b> has only an animation from NASA Goddard (Hubble and LBT narrow-band data; G. Bacon and F. Summers, STScI) and no downloadable model. The files are on chandra.harvard.edu, which my shell cannot reach; you uploaded the M1 OBJ + MTL and a Pillars_model.stl (part of M16, source to be confirmed).','High: you need to upload the files; the page states no licence, so check Chandra’s Image Use Policy before use'],
   ['Nomenclature','The IAU Gazetteer of Planetary Nomenclature is the authority. WebFetch reads single pages; bulk download probably fails. Entries are curated by hand per body, as for the Moon.','Medium: every entry needs a source and verified coordinates']
  ],
  aPH:['#','Stage','Output','Status'],
@@ -778,7 +787,8 @@ en:{
   ['5','Europa and Jupiter longitude conventions','Features only after verification; Jupiter needs System I/II/III and belts','pend'],
   ['6','Axial tilt, terminator, atmosphere and clouds','Data recorded in the registry, not yet wired','pend'],
   ['7','Messier sky','109 Messier objects, RA/Dec, layers by class and search','done'],
-  ['8','3D models of Messier objects (priority)','M1 Crab Nebula first (OBJ + MTL), then M16 Eagle Nebula (STL); M57 has video only, so later. Waiting for you to upload the files','pend'],
+  ['8','3D models of Messier objects (priority)','M1 Crab Nebula (OBJ converted to binary, 4.2 MB) and M16 Pillars (STL, 20 KB) are wired into the body switcher','done'],
+  ['8b','Source and credit of the M16 model; M57','The source of Pillars_model.stl is for you to tell me; M57 has video only, no model file','pend'],
   ['9','Deeper research (Coriolis force, sunspots and so on)','When needed; the registry already holds rotation and tilt, and the Sun is a placeholder','pend']
  ],
  aDecH:'Decisions needed',
@@ -1294,7 +1304,7 @@ function setEcl(on){
   updateReadouts();
 }
 function hud(){
-  $('hud').innerHTML=(BODY==='moon'?'<div>'+t('subEarth')+' <b>'+fmtLat(lock?libLat(age):0)+' '+fmtLon(lock?libLon(age):0)+'</b></div>':'<div><b>'+BODIES[BODY].n[lang]+'</b>'+(BODY==='sky'?' · J2000':' · R '+BODIES[BODY].R.toLocaleString('en-US')+' km')+'</div>')+
+  $('hud').innerHTML=(BODY==='moon'?'<div>'+t('subEarth')+' <b>'+fmtLat(lock?libLat(age):0)+' '+fmtLon(lock?libLon(age):0)+'</b></div>':'<div><b>'+BODIES[BODY].n[lang]+'</b>'+(BODY==='sky'?' · J2000':BODIES[BODY].obj?' · 3D':' · R '+BODIES[BODY].R.toLocaleString('en-US')+' km')+'</div>')+
     '<div>'+(lang==='zh'?'视线中心':'Centre')+' <b>'+posTxt(view.lat,view.lon)+'</b></div>'+
     '<div>'+t('cursor')+' <b>'+(cursorTxt||'—')+'</b></div>';
 }
@@ -1382,7 +1392,7 @@ var ray=glOK?new THREE.Raycaster():null,ndc=new THREE.Vector2();
 function probe(cx,cy){
   if(!glOK)return;
   var r=canvas.getBoundingClientRect();ndc.set(((cx-r.left)/r.width)*2-1,-((cy-r.top)/r.height)*2+1);
-  ray.setFromCamera(ndc,camera);var h=ray.intersectObject(BODY==='moon'?moon:bodyMesh);
+  ray.setFromCamera(ndc,camera);var h=BODIES[BODY].obj?[]:ray.intersectObject(BODY==='moon'?moon:bodyMesh);
   if(h.length){var p=h[0].point.clone();p.y/=BODYFL;p.normalize();cursorTxt=posTxt(Math.asin(p.y)/D2R,Math.atan2(-p.z,p.x)/D2R)+(BODY==='moon'?dataProbe(Math.asin(p.y)/D2R,Math.atan2(-p.z,p.x)/D2R):'')}else cursorTxt=t('off');
 }
 
@@ -1479,9 +1489,9 @@ function frame(now){
       var es=updateEcl();UN.uGain.value=Math.pow(1/Math.max(es.max,1e-9),ecl.A)}
     else if(full){tmp.copy(camera.position).normalize();tmp.add(new THREE.Vector3(.35,.45,0)).normalize();sun.position.copy(tmp).multiplyScalar(10);UN.uAmb.value=0;UN.uSunI.value=1.5;UN.uGain.value=1}
     else{var sl=180-(age/SYN)*360;sun.position.copy(ll(0,sl,10));UN.uAmb.value=.045;UN.uSunI.value=1.5;UN.uGain.value=1}
-    if(BODY!=='moon'){tmp.copy(camera.position).normalize();tmp.add(new THREE.Vector3(.35,.45,0)).normalize();sun.position.copy(tmp).multiplyScalar(10);sun.intensity=BODIES[BODY].emis?0:1.7;amb.intensity=.22}else{sun.intensity=2;amb.intensity=.05}
+    if(BODY!=='moon'){tmp.copy(camera.position).normalize();tmp.add(new THREE.Vector3(.35,.45,0)).normalize();sun.position.copy(tmp).multiplyScalar(10);sun.intensity=BODIES[BODY].emis?0:(BODIES[BODY].obj?1.5:1.7);amb.intensity=BODIES[BODY].obj?.4:.22}else{sun.intensity=2;amb.intensity=.05}
     moon.material.bumpScale=layers.lRelief?relief:0;
-    scene.userData.grid.visible=!!layers.lGrid;scene.userData.oct.visible=!!layers.lOct&&BODY==='moon';scene.userData.mare.visible=!!layers.lMare&&BODY==='moon';
+    scene.userData.grid.visible=!!layers.lGrid&&!BODIES[BODY].obj;scene.userData.oct.visible=!!layers.lOct&&BODY==='moon';scene.userData.mare.visible=!!layers.lMare&&BODY==='moon';
     renderer.render(scene,camera);
     placeLabels();
   }
@@ -1492,7 +1502,7 @@ function placeLabels(){
   camDir.copy(camera.position).normalize();
   var horizon=1/view.dist+0.035,placed=[];
   for(var i=0;i<labs.length;i++){
-    var o=labs[i],dp=o.n.dot(camDir),on=!!layers[o.layer]&&(!o.body||o.body===BODY)&&o.not!==BODY;
+    var o=labs[i],dp=o.n.dot(camDir),on=!!layers[o.layer]&&(!o.body||o.body===BODY)&&o.not!==BODY&&!(o.kind==='grid'&&BODIES[BODY].obj);
     if(!on||dp<horizon){o.el.classList.add('off');continue}
     tmp.copy(o.n).multiplyScalar(1.004);tmp.y*=BODYFL;tmp.project(camera);
     var x=(tmp.x*.5+.5)*W,y=(-tmp.y*.5+.5)*H+(o.dy||0);
@@ -1507,6 +1517,25 @@ function placeLabels(){
   }
 }
 
+/* ---------- 3D object models (binary: nV, nI, float32 xyz, uint32 index) ---------- */
+var objMesh=null,objCache={};
+function showObj(id){
+  var B=BODIES[id];
+  if(!objMesh){objMesh=new THREE.Mesh(objCache[id],new THREE.MeshStandardMaterial({roughness:.75,metalness:0,side:THREE.DoubleSide}));scene.add(objMesh)}
+  objMesh.geometry=objCache[id];objMesh.material.color.set(B.col).convertSRGBToLinear();objMesh.visible=BODY===id;
+  if(BODY===id)$('phb').hidden=true;
+}
+function loadModel(id){
+  if(objCache[id]){showObj(id);return}
+  $('phb').textContent=t('phbLoad');$('phb').hidden=false;
+  fetch(BODIES[id].model).then(function(r){if(!r.ok)throw new Error('http');return r.arrayBuffer()}).then(function(buf){
+    var h=new Uint32Array(buf,0,2),nv=h[0],ni=h[1];
+    var g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(buf,8,nv*3),3));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf,8+nv*12,ni),1));
+    g.computeVertexNormals();objCache[id]=g;showObj(id);
+  }).catch(function(){if(BODY===id){$('phb').textContent=t('phbModel');$('phb').hidden=false}});
+}
 /* ---------- body switch ---------- */
 function bodyTexture(id){
   var B=BODIES[id],m=bodyMesh.material;
@@ -1527,16 +1556,17 @@ function setBody(id,quiet){
   FEATURES=id==='moon'?MOON_FEATURES:(BF[id]||[]);
   $('cardx').click();
   document.querySelectorAll('.mo').forEach(function(e){e.hidden=id!=='moon'});
+  document.querySelectorAll('.no').forEach(function(e){e.hidden=!!B.obj});
   $('bodyInfo').hidden=id==='moon';
   if(id!=='moon'&&dataKey!=='none'){dataKey='none';dataBuild()}
   BODYFL=B.Rp/B.R;
   if(glOK){
-    moon.visible=id==='moon';bodyMesh.visible=id!=='moon';
+    moon.visible=id==='moon';bodyMesh.visible=id!=='moon'&&!B.obj;if(objMesh)objMesh.visible=false;
     bodyMesh.scale.set(1,BODYFL,1);scene.userData.grid.scale.set(1,BODYFL,1);
-    if(id!=='moon')bodyTexture(id);
+    if(B.obj)loadModel(id);else if(id!=='moon')bodyTexture(id);
   }
-  $('phb').hidden=true;
-  if(id!=='moon'&&!B.tex){$('phb').textContent=t(B.sky?'phbSky':'phb');$('phb').hidden=false}
+  if(!B.obj)$('phb').hidden=true;
+  if(id!=='moon'&&!B.tex&&!B.obj){$('phb').textContent=t(B.sky?'phbSky':'phb');$('phb').hidden=false}
   listTab='feat';$('tabF').setAttribute('aria-selected','true');$('tabM').setAttribute('aria-selected','false');fquery='';$('fq').value='';
   if(id==='moon'){lock=false;flyTo(libLat(age),libLon(age),4.8,function(){lock=true})}
   else{lock=false;flyTo(0,0,id==='jupiter'||id==='sun'?4.2:4.8)}
@@ -1557,6 +1587,9 @@ function buildBodyInfo(){
   if(BODY==='moon')return;
   var B=BODIES[BODY],U=UI[lang],fl=(B.R-B.Rp)/B.R,n=(BF[BODY]||[]).length;
   $('biH').textContent=B.n[lang];
+  if(B.obj){var m=MESSIER.filter(function(x){return x[0]===B.mid})[0];
+    $('biFigs').innerHTML=[['M'+m[0],U.biObj],[U.skyT[m[2]]||m[2],U.biType],[fmtRA(m[4])+' · '+(m[5]>=0?'+':'−')+Math.abs(m[5]).toFixed(1)+'°','RA · Dec (J2000)'],[m[3]+(m[6]==null?'':' · '+m[6].toFixed(1)+' mag'),U.biConst]].map(function(f){return '<div class="fig"><div class="n" style="font-size:22px">'+f[0]+'</div><div class="l">'+f[1]+'</div></div>'}).join('');
+    $('biTxt').innerHTML='<p>'+B.src[lang]+'</p><p>'+U.objFw+'</p>';return}
   if(B.sky){var cn={region:0,crater:0,basin:0,mountain:0};BF.sky.forEach(function(f){cn[f.t]++});
     $('biFigs').innerHTML=[[n,U.skyN],[cn.region,U.gGal],[cn.crater,U.gClu],[cn.basin+cn.mountain,U.gNeb+' + '+U.gOth]].map(function(f){return '<div class="fig"><div class="n" style="font-size:24px">'+f[0]+'</div><div class="l">'+f[1]+'</div></div>'}).join('');
     $('biTxt').innerHTML='<p>'+B.src[lang]+'</p><p>'+U.skyFw+'</p>';return}

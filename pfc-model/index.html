@@ -1,5 +1,5 @@
 <title>前额叶皮层模型 PFC</title>
-<meta name="claude:search" content="An interactive model of the human prefrontal cortex. Rotate a 3D brain, click PFC subregions such as dlPFC, vlPFC, OFC, vmPFC, ACC and frontal pole to see Brodmann areas, functions and their circuits to the thalamus, striatum and amygdala. A second section runs a ring-attractor working-memory simulation of a delayed-response trial with sliders for recurrent excitation, noise and dopamine. Bilingual Chinese and English, like a neuroanatomy atlas plus a computational neuroscience demo.">
+<meta name="claude:search" content="An interactive model of the human prefrontal cortex. Rotate a 3D brain, click PFC subregions such as dlPFC, vlPFC, OFC, vmPFC, ACC and frontal pole, or modelled deep structures such as the hippocampus, amygdala, caudate, nucleus accumbens, thalamus and VTA, to see functions and the circuits linking them. A second section runs a ring-attractor working-memory simulation of a delayed-response trial with sliders for recurrent excitation, noise and dopamine. Bilingual Chinese and English, like a neuroanatomy atlas plus a computational neuroscience demo.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
@@ -52,6 +52,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
   padding:1px 5px;border-radius:3px;transform:translate(-50%,-150%);white-space:nowrap}
 .vnote{position:absolute;left:10px;bottom:8px;font:11px var(--f-mono);color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chipgroup{display:flex;flex-direction:column;gap:6px}
+.chip-h{font:600 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .chip{display:inline-flex;align-items:center;gap:6px}
 .chip i{width:10px;height:10px;border-radius:2px;display:inline-block}
 .chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
@@ -118,6 +120,7 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
           <button type="button" id="v-med" data-view="med"></button>
           <button type="button" id="v-ven" data-view="ven"></button>
           <button type="button" id="v-front" data-view="front"></button>
+          <button type="button" id="t-deep" aria-pressed="false"></button>
           <button type="button" id="t-circ" aria-pressed="false"></button>
         </div>
         <div class="tip" id="tip" hidden></div>
@@ -126,7 +129,8 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
       </div>
       <div class="card" id="card"></div>
     </div>
-    <div class="chips" id="chips"></div>
+    <div class="chipgroup"><div class="chip-h" data-i="grpPfc"></div><div class="chips" id="chips"></div></div>
+    <div class="chipgroup"><div class="chip-h" data-i="grpDeep"></div><div class="chips" id="chips-deep"></div></div>
   </section>
 
   <section id="wm">
@@ -177,6 +181,13 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
       <li>Bechara A, Damasio AR, Damasio H, Anderson SW (1994). Insensitivity to future consequences following damage to human prefrontal cortex. <i>Cognition</i> 50.</li>
       <li>Mayberg HS et al. (2005). Deep brain stimulation for treatment-resistant depression. <i>Neuron</i> 45.</li>
       <li>Koechlin E, Hyafil A (2007). Anterior prefrontal function and the limits of human decision-making. <i>Science</i> 318.</li>
+      <li>Scoville WB, Milner B (1957). Loss of recent memory after bilateral hippocampal lesions. <i>J Neurol Neurosurg Psychiatry</i> 20.</li>
+      <li>Milad MR, Quirk GJ (2002). Neurons in medial prefrontal cortex signal memory for fear extinction. <i>Nature</i> 420.</li>
+      <li>Feinstein JS, Adolphs R, Damasio A, Tranel D (2011). The human amygdala and the induction and experience of fear. <i>Curr Biol</i> 21.</li>
+      <li>Schultz W, Dayan P, Montague PR (1997). A neural substrate of prediction and reward. <i>Science</i> 275.</li>
+      <li>Schmitt LI et al. (2017). Thalamic amplification of cortical connectivity sustains attentional control. <i>Nature</i> 545.</li>
+      <li>Menon V, Uddin LQ (2010). Saliency, switching, attention and control: a network model of insula function. <i>Brain Struct Funct</i> 214.</li>
+      <li>Middleton FA, Strick PL (2001). Cerebellar projections to the prefrontal cortex of the primate. <i>J Neurosci</i> 21.</li>
     </ol>
     <footer data-i="foot"></footer>
   </section>
@@ -187,29 +198,44 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
 <script>
 /* ---------- language-neutral data ---------- */
 const REGIONS=[
-  {id:'dlpfc',abbr:'dlPFC',color:'#d0743f',ba:'9, 46',links:['caudate','md','ppc','vta']},
+  {id:'dlpfc',abbr:'dlPFC',color:'#d0743f',ba:'9, 46',links:['caudate','thal','ppc','vta']},
   {id:'vlpfc',abbr:'vlPFC',color:'#c49a2c',ba:'44, 45, 47/12',links:['caudate','stn','tmp']},
-  {id:'ofc',abbr:'OFC',color:'#b4505a',ba:'11, 13, 47/12',links:['amyg','nacc','md']},
+  {id:'ofc',abbr:'OFC',color:'#b4505a',ba:'11, 13, 47/12',links:['amyg','nacc','thal']},
   {id:'vmpfc',abbr:'vmPFC',color:'#8a56a6',ba:'10m, 14, 32',links:['amyg','hipp','hyp','nacc','pcc']},
   {id:'sgacc',abbr:'sgACC',color:'#5257ad',ba:'25',links:['hyp','amyg','nacc']},
   {id:'acc',abbr:'ACC',color:'#2f88b0',ba:'24, 32',links:['caudate','amyg','ins','lc']},
-  {id:'dmpfc',abbr:'dmPFC',color:'#2f9a80',ba:'8, 9 (medial)',links:['tpj','pcc','md']},
-  {id:'fp',abbr:'FPC',color:'#74a034',ba:'10',links:['md','R:dlpfc','R:ofc']},
+  {id:'dmpfc',abbr:'dmPFC',color:'#2f9a80',ba:'8, 9 (medial)',links:['tpj','pcc','thal']},
+  {id:'fp',abbr:'FPC',color:'#74a034',ba:'10',links:['thal','R:dlpfc','R:ofc']},
   {id:'fef',abbr:'FEF',color:'#b56fa6',ba:'8 (posterior)',links:['sc','caudate','ppc']}
 ];
 const RMAP=Object.fromEntries(REGIONS.map(r=>[r.id,r]));
 const NEUTRAL={motor:'#b8b1a9',premotor:'#c6c0b8',parietal:'#d6d0c9',temporal:'#d2cdc5',occipital:'#cfcac3',cc:'#ebe5da',pcc:'#c9c3bb',other:'#d6d0c9'};
-const SUBCORT={caudate:[0.14,0.12,0.24],nacc:[0.1,-0.17,0.3],md:[0.07,-0.02,-0.08],amyg:[0.31,-0.36,0.18],hipp:[0.33,-0.32,-0.14],
-  hyp:[0.04,-0.29,0.1],vta:[0.04,-0.4,-0.12],lc:[0.05,-0.55,-0.34],stn:[0.12,-0.24,-0.02],sc:[0.04,-0.17,-0.3],ins:[0.4,-0.06,0.1]};
+// deep structures: shape in right-hemisphere coordinates (x lateral, y up, z anterior); mirrored for the left side
+const DEEP=[
+  {id:'hipp',abbr:'HPC',color:'#c98a3c',shape:['tube',[[0.34,-0.37,0.1],[0.33,-0.33,-0.08],[0.3,-0.27,-0.24],[0.22,-0.14,-0.36],[0.14,0,-0.3]],0.034],links:['R:vmpfc','R:acc','thal','amyg']},
+  {id:'amyg',abbr:'AMY',color:'#c4504a',shape:['ell',[0.3,-0.37,0.17],[0.05,0.045,0.06]],links:['R:vmpfc','R:ofc','R:acc','R:sgacc','hipp','hyp']},
+  {id:'caudate',abbr:'CdN',color:'#4f8cc0',shape:['caud'],links:['R:dlpfc','R:vlpfc','R:fef','thal','vta']},
+  {id:'putamen',abbr:'Put',color:'#7aa8c8',shape:['ell',[0.25,-0.03,0.08],[0.065,0.08,0.15]],links:['thal','stn','vta']},
+  {id:'nacc',abbr:'NAc',color:'#cc6f9c',shape:['ell',[0.12,-0.15,0.27],[0.045,0.04,0.05]],links:['R:ofc','R:vmpfc','R:sgacc','vta','amyg','hipp']},
+  {id:'thal',abbr:'Thal',color:'#4f9f83',shape:['ell',[0.08,0,-0.09],[0.065,0.07,0.13]],links:['R:dlpfc','R:ofc','R:fp','R:dmpfc','caudate']},
+  {id:'hyp',abbr:'Hyp',color:'#d4a032',shape:['ell',[0.04,-0.26,0.1],[0.035,0.04,0.055]],links:['R:vmpfc','R:sgacc','R:ofc','amyg']},
+  {id:'stn',abbr:'STN',color:'#8a74cc',shape:['ell',[0.12,-0.21,-0.03],[0.022,0.018,0.035]],links:['R:vlpfc','R:dmpfc','putamen']},
+  {id:'ins',abbr:'Ins',color:'#3faaa2',shape:['ell',[0.38,-0.06,0.08],[0.025,0.1,0.16]],links:['R:acc','R:ofc','amyg']},
+  {id:'vta',abbr:'VTA',color:'#e07a35',shape:['ell',[0.04,-0.4,-0.12],[0.03,0.025,0.035]],links:['R:dlpfc','R:vmpfc','R:acc','nacc']},
+  {id:'sc',abbr:'SC',color:'#999650',shape:['ell',[0.05,-0.18,-0.31],[0.03,0.025,0.03]],links:['R:fef']},
+  {id:'lc',abbr:'LC',color:'#3a69b5',shape:['ell',[0.05,-0.58,-0.36],[0.018,0.022,0.03]],links:['R:dlpfc','R:acc','amyg','hipp']},
+  {id:'cereb',abbr:'Cb',color:'#b9a68a',shape:['cereb'],links:['R:dlpfc','thal']}
+];
+const DEEPMAP=Object.fromEntries(DEEP.map(d=>[d.id,d]));
 
 /* ---------- one dictionary per language ---------- */
 const I18N={
 zh:{
   brand:'前额叶皮层模型',eyebrow:'解剖 + 计算模型',h1:'前额叶皮层：分区、通路与工作记忆',
-  lede:'前额叶皮层（PFC）位于额叶最前端，负责把目标保持在心里，并用它来调度其他脑区。上方是可旋转的分区模型，下方是一个能亲手调参数的工作记忆网络。',
-  anatH:'分区与通路',vnote:'示意模型，分区边界为近似 · 拖动旋转，滚轮缩放',
-  lat:'外侧面',med:'内侧面',ven:'腹侧面',front:'正前方',circ:'显示通路',
-  ba:'Brodmann 分区',func:'主要功能',links:'主要连接',notpfc:'这里不属于前额叶。点击彩色区域查看前额叶分区。',
+  lede:'前额叶皮层（PFC）位于额叶最前端，负责把目标保持在心里，并用它来调度其他脑区。上方是可旋转的分区模型，海马、杏仁核、纹状体、丘脑等皮层下结构也一起建了模；下方是一个能亲手调参数的工作记忆网络。',
+  anatH:'分区、深部结构与通路',deepBtn:'深部结构',grpPfc:'前额叶分区',grpDeep:'皮层下与其他结构',loc:'位置',vnote:'示意模型，分区边界为近似 · 拖动旋转，滚轮缩放',
+  lat:'外侧面',med:'内侧面',ven:'腹侧面',front:'正前方',circ:'通路',
+  ba:'Brodmann 分区',func:'主要功能',links:'主要连接',notpfc:'这里不属于前额叶。点击彩色区域查看前额叶分区，或打开“深部结构”。',
   wmEyebrow:'计算模型',wmH:'工作记忆：环形吸引子网络',
   wmLede:'猴子在“记住一个位置”的延迟期里，dlPFC 神经元会持续放电（Goldman-Rakic 的眼动延迟反应实验）。这里用 72 个按偏好方向排成一圈的神经元重现这一现象：方向相近的神经元互相兴奋，所有神经元共享抑制。提示消失后，如果循环兴奋足够强，活动“包”（bump）会自己维持下去，它所在的位置就是记住的方向。',
   j1:'循环兴奋 J₁',j1s:'相近神经元之间的兴奋性连接强度。',noise:'噪声 σ',noises:'越大，活动包越容易漂移。',
@@ -218,9 +244,24 @@ zh:{
   rCue:'提示方向',rRec:'记忆读出',rErr:'误差',rBump:'活动包',held:'维持',lost:'消失',
   ph:{idle:'待机',fix:'注视',cue:'提示',delay:'延迟',distract:'干扰',resp:'回答'},
   hint:'试试：把 J₁ 降到 8 以下，提示一撤掉活动包就熄灭；把多巴胺推到两端，记忆同样失败，这对应 Arnsten 描述的倒 U 曲线。开启干扰后，J₁ 越强，记忆被拖走得越少。',
-  refH:'参考文献',foot:'教学示意：皮层形状为程序生成的近似，分区和连接取自经典文献的概括，不是个体脑图谱。工作记忆网络是速率模型的简化版，参数为演示而调。',
+  refH:'参考文献',foot:'教学示意：皮层和深部结构的形状、位置都是程序生成的近似，分区和连接取自经典文献的概括，不是个体脑图谱。工作记忆网络是速率模型的简化版，参数为演示而调。',
   other:{motor:'初级运动皮层 M1（BA 4）',premotor:'运动前区 / 辅助运动区（BA 6）',parietal:'顶叶',temporal:'颞叶',occipital:'枕叶',cc:'胼胝体',pcc:'后扣带皮层',other:'其他皮层'},
-  nodes:{caudate:'尾状核',nacc:'伏隔核',md:'丘脑背内侧核',amyg:'杏仁核',hipp:'海马',hyp:'下丘脑',vta:'腹侧被盖区（多巴胺）',lc:'蓝斑（去甲肾上腺素）',stn:'丘脑底核',sc:'上丘',ins:'岛叶',ppc:'后顶叶皮层',tpj:'颞顶联合区',pcc:'后扣带皮层',tmp:'颞叶皮层'},
+  nodes:{ppc:'后顶叶皮层',tpj:'颞顶联合区',pcc:'后扣带皮层',tmp:'颞叶皮层'},
+  deep:{
+   hipp:{name:'海马',full:'hippocampus',loc:'颞叶内侧，侧脑室下角底部',func:['形成并巩固情景记忆','空间导航：位置细胞构成认知地图','给记忆加上情境：同一线索在不同场合含义不同'],note:'1957 年报告的 H.M. 双侧内侧颞叶切除后无法形成新的陈述性记忆。腹侧海马直接投射到内侧前额叶，海马与前额叶的 theta 同步和工作记忆、决策有关。'},
+   amyg:{name:'杏仁核',full:'amygdala',loc:'颞叶前内侧，海马前端',func:['检测威胁和显著刺激，驱动恐惧学习','给刺激标上情绪价值（正负都有）','经下丘脑和脑干触发应激反应'],note:'vmPFC 通过杏仁核内的中间细胞团抑制中央核输出，这是恐惧消退的回路基础。双侧杏仁核损伤的 S.M. 几乎感受不到恐惧。'},
+   caudate:{name:'尾状核',full:'caudate nucleus (dorsal striatum)',loc:'C 形环绕侧脑室，尾部延伸到杏仁核',func:['目标导向的动作选择','学习动作和结果之间的联系','认知回路的入口：接收 dlPFC 输入'],note:'Alexander 1986 的认知回路：dlPFC → 尾状核 → 苍白球内侧 / 黑质网状部 → 丘脑背内侧核 → 回到 dlPFC。亨廷顿病早期就累及尾状核。'},
+   putamen:{name:'壳核',full:'putamen (dorsal striatum)',loc:'岛叶深面，豆状核外侧部',func:['运动技能与习惯','接收运动皮层和运动前区输入'],note:'习惯形成时，控制逐渐从尾状核（目标导向）转到壳核（习惯）。帕金森病的多巴胺缺失最先影响壳核。'},
+   nacc:{name:'伏隔核',full:'nucleus accumbens (ventral striatum)',loc:'尾状核头与壳核在腹侧相接处',func:['奖赏预期与动机','把价值转成行动意愿'],note:'VTA 多巴胺在这里编码奖赏预测误差。几乎所有成瘾药物都会提高伏隔核的多巴胺。'},
+   thal:{name:'丘脑（背内侧核）',full:'thalamus, mediodorsal nucleus (MD)',loc:'第三脑室两侧，间脑',func:['在皮层之间中继和调节信息','MD 与前额叶互相投射，帮助维持 PFC 的持续活动'],note:'小鼠实验显示，MD 能放大前额叶内部的连接，维持注意任务中的规则表征（Schmitt 等 2017）。'},
+   hyp:{name:'下丘脑',full:'hypothalamus',loc:'丘脑下方，第三脑室底部',func:['维持稳态：体温、进食、睡眠','经 HPA 轴启动应激激素分泌'],note:'内侧前额叶通过下丘脑和脑干，对心率、血压等自主神经反应施加自上而下的控制。'},
+   stn:{name:'丘脑底核',full:'subthalamic nucleus',loc:'丘脑下方，中脑上端',func:['超直接通路的刹车','冲突出现时暂停反应'],note:'右侧额下回和 pre-SMA 直接投射到这里。它也是帕金森病脑深部电刺激最常用的靶点。'},
+   ins:{name:'岛叶',full:'insular cortex',loc:'外侧沟深处，被额叶、颞叶盖住',func:['内感受：感知心跳、呼吸等身体状态','厌恶、共情等情绪体验'],note:'前岛叶和背侧 ACC 组成突显网络，负责在默认模式网络和执行网络之间切换（Menon & Uddin 2010）。'},
+   vta:{name:'腹侧被盖区',full:'ventral tegmental area',loc:'中脑腹侧',func:['多巴胺神经元编码奖赏预测误差','中脑皮层通路调节前额叶工作记忆（D1 受体）'],note:'下方工作记忆模型里的“多巴胺”滑块，模拟的就是这条中脑皮层通路对 dlPFC 的倒 U 形调节。'},
+   sc:{name:'上丘',full:'superior colliculus',loc:'中脑背侧（顶盖）',func:['把注意和眼睛转向刺激','执行眼跳指令'],note:'FEF 直接投射到上丘，也经尾状核和黑质间接控制它。'},
+   lc:{name:'蓝斑',full:'locus coeruleus',loc:'脑桥背侧，第四脑室底',func:['全脑去甲肾上腺素的主要来源','调节警觉和觉醒水平'],note:'Arnsten 指出：适量去甲肾上腺素经 α2A 受体加强 dlPFC 网络；强烈应激时大量释放，经 α1 受体反而削弱前额叶，控制权转给杏仁核等更原始的回路。'},
+   cereb:{name:'小脑',full:'cerebellum',loc:'枕叶下方，脑干背侧',func:['运动协调与动作时机','也参与认知：经丘脑和前额叶相连'],note:'病毒跨突触示踪显示，小脑齿状核经丘脑投射到猴子的 46 区（Middleton & Strick 2001）。'}
+  },
   regions:{
    dlpfc:{name:'背外侧前额叶',full:'dorsolateral prefrontal cortex',func:['工作记忆：在延迟期用持续放电保持并操作信息','规则与任务集：按当前目标选择反应','计划，安排步骤的先后'],note:'损伤后常见执行功能障碍与固着，例如在威斯康星卡片分类测验（WCST）中无法切换规则。精神分裂症研究常报告此区在任务中激活不足。'},
    vlpfc:{name:'腹外侧前额叶',full:'ventrolateral prefrontal cortex / inferior frontal gyrus',func:['左侧 44、45 区即布罗卡区：语言产生与句法','右侧额下回：反应抑制（stop-signal 任务）','从记忆中挑选和提取语义信息'],note:'右侧额下回经“超直接通路”到达丘脑底核，可以快速刹停已经启动的动作。'},
@@ -235,10 +276,10 @@ zh:{
 },
 en:{
   brand:'Prefrontal cortex model',eyebrow:'Anatomy + computational model',h1:'The prefrontal cortex: areas, circuits and working memory',
-  lede:'The prefrontal cortex (PFC) is the front of the frontal lobe. It keeps goals in mind and uses them to steer the rest of the brain. Above is a rotatable map of its subregions; below is a working-memory network you can tune yourself.',
-  anatH:'Subregions and circuits',vnote:'Schematic model, approximate borders · drag to rotate, scroll to zoom',
-  lat:'Lateral',med:'Medial',ven:'Ventral',front:'Front',circ:'Show circuits',
-  ba:'Brodmann areas',func:'Main functions',links:'Main connections',notpfc:'This area is not part of the prefrontal cortex. Click a coloured area to see a PFC subregion.',
+  lede:'The prefrontal cortex (PFC) is the front of the frontal lobe. It keeps goals in mind and uses them to steer the rest of the brain. Above is a rotatable map of its subregions, with the hippocampus, amygdala, striatum, thalamus and other deep structures modelled alongside; below is a working-memory network you can tune yourself.',
+  anatH:'Subregions, deep structures and circuits',deepBtn:'Deep structures',grpPfc:'Prefrontal subregions',grpDeep:'Subcortical and other structures',loc:'Location',vnote:'Schematic model, approximate borders · drag to rotate, scroll to zoom',
+  lat:'Lateral',med:'Medial',ven:'Ventral',front:'Front',circ:'Circuits',
+  ba:'Brodmann areas',func:'Main functions',links:'Main connections',notpfc:'This area is not part of the prefrontal cortex. Click a coloured area to see a PFC subregion, or turn on Deep structures.',
   wmEyebrow:'Computational model',wmH:'Working memory: a ring attractor network',
   wmLede:'While a monkey holds a location in mind during a delay, dlPFC neurons keep firing (Goldman-Rakic\'s oculomotor delayed-response task). This network reproduces that with 72 neurons arranged in a ring by preferred direction: neurons with similar preferences excite each other, and all of them share inhibition. After the cue disappears, strong enough recurrent excitation keeps a bump of activity alive, and the bump\'s position is the remembered direction.',
   j1:'Recurrent excitation J₁',j1s:'Strength of excitatory links between similarly tuned neurons.',noise:'Noise σ',noises:'More noise makes the bump drift.',
@@ -247,9 +288,24 @@ en:{
   rCue:'Cue',rRec:'Recalled',rErr:'Error',rBump:'Bump',held:'held',lost:'lost',
   ph:{idle:'Idle',fix:'Fixation',cue:'Cue',delay:'Delay',distract:'Distractor',resp:'Response'},
   hint:'Try this: drop J₁ below 8 and the bump dies as soon as the cue goes off. Push dopamine to either end and memory fails too, the inverted-U that Arnsten describes. With the distractor on, a stronger J₁ lets the memory get pulled away less.',
-  refH:'References',foot:'For teaching only. The cortical shape is a procedural approximation, and the areas and connections summarise classic literature rather than an individual atlas. The working-memory network is a simplified rate model with parameters tuned for the demo.',
+  refH:'References',foot:'For teaching only. The shapes and positions of the cortex and deep structures are procedural approximations, and the areas and connections summarise classic literature rather than an individual atlas. The working-memory network is a simplified rate model with parameters tuned for the demo.',
   other:{motor:'Primary motor cortex M1 (BA 4)',premotor:'Premotor / supplementary motor area (BA 6)',parietal:'Parietal lobe',temporal:'Temporal lobe',occipital:'Occipital lobe',cc:'Corpus callosum',pcc:'Posterior cingulate cortex',other:'Other cortex'},
-  nodes:{caudate:'Caudate',nacc:'Nucleus accumbens',md:'MD thalamus',amyg:'Amygdala',hipp:'Hippocampus',hyp:'Hypothalamus',vta:'VTA (dopamine)',lc:'Locus coeruleus (noradrenaline)',stn:'Subthalamic nucleus',sc:'Superior colliculus',ins:'Insula',ppc:'Posterior parietal cortex',tpj:'Temporoparietal junction',pcc:'Posterior cingulate',tmp:'Temporal cortex'},
+  nodes:{ppc:'Posterior parietal cortex',tpj:'Temporoparietal junction',pcc:'Posterior cingulate',tmp:'Temporal cortex'},
+  deep:{
+   hipp:{name:'Hippocampus',full:'hippocampus',loc:'Medial temporal lobe, floor of the lateral ventricle\'s temporal horn',func:['Forms and consolidates episodic memories','Spatial navigation: place cells build a cognitive map','Adds context to memory, so the same cue can mean different things in different places'],note:'After bilateral medial temporal lobe removal, patient H.M. (reported in 1957) could no longer form new declarative memories. The ventral hippocampus projects directly to medial PFC, and theta synchrony between the two is linked to working memory and decisions.'},
+   amyg:{name:'Amygdala',full:'amygdala',loc:'Anterior medial temporal lobe, in front of the hippocampus',func:['Detects threats and salient stimuli and drives fear learning','Tags stimuli with emotional value, positive or negative','Triggers stress responses through the hypothalamus and brainstem'],note:'vmPFC damps the central nucleus through the intercalated cells of the amygdala, the circuit behind fear extinction. Patient S.M., with bilateral amygdala damage, feels almost no fear.'},
+   caudate:{name:'Caudate nucleus',full:'caudate nucleus (dorsal striatum)',loc:'C-shaped around the lateral ventricle, its tail reaching the amygdala',func:['Goal-directed action selection','Learns links between actions and outcomes','Entry point of the cognitive loop, receiving dlPFC input'],note:'Alexander\'s 1986 cognitive loop: dlPFC → caudate → internal globus pallidus / substantia nigra pars reticulata → MD thalamus → back to dlPFC. Huntington\'s disease hits the caudate early.'},
+   putamen:{name:'Putamen',full:'putamen (dorsal striatum)',loc:'Deep to the insula, outer part of the lentiform nucleus',func:['Motor skills and habits','Receives input from motor and premotor cortex'],note:'As a habit forms, control shifts from the caudate (goal-directed) to the putamen (habitual). Dopamine loss in Parkinson\'s disease hits the putamen first.'},
+   nacc:{name:'Nucleus accumbens',full:'nucleus accumbens (ventral striatum)',loc:'Where the caudate head and putamen meet ventrally',func:['Reward anticipation and motivation','Turns value into the drive to act'],note:'VTA dopamine signals reward prediction error here. Nearly all addictive drugs raise dopamine in the accumbens.'},
+   thal:{name:'Thalamus (MD)',full:'thalamus, mediodorsal nucleus (MD)',loc:'Diencephalon, on both sides of the third ventricle',func:['Relays and gates information between cortical areas','MD and PFC project to each other, helping sustain PFC activity'],note:'In mice, MD amplifies connectivity within prefrontal cortex and sustains rule representations during attention tasks (Schmitt et al. 2017).'},
+   hyp:{name:'Hypothalamus',full:'hypothalamus',loc:'Below the thalamus, floor of the third ventricle',func:['Homeostasis: temperature, feeding, sleep','Starts stress hormone release through the HPA axis'],note:'Medial PFC exerts top-down control over heart rate, blood pressure and other autonomic responses through the hypothalamus and brainstem.'},
+   stn:{name:'Subthalamic nucleus',full:'subthalamic nucleus',loc:'Below the thalamus, at the top of the midbrain',func:['The brake of the hyperdirect pathway','Pauses responding when there is conflict'],note:'The right inferior frontal gyrus and pre-SMA project here directly. It is also the most common deep brain stimulation target for Parkinson\'s disease.'},
+   ins:{name:'Insula',full:'insular cortex',loc:'Deep in the lateral sulcus, covered by frontal and temporal lobes',func:['Interoception: sensing heartbeat, breathing and other body states','Disgust, empathy and other felt emotions'],note:'The anterior insula and dorsal ACC form the salience network, which switches between the default mode and executive networks (Menon & Uddin 2010).'},
+   vta:{name:'Ventral tegmental area',full:'ventral tegmental area',loc:'Ventral midbrain',func:['Dopamine neurons signal reward prediction error','The mesocortical pathway tunes prefrontal working memory through D1 receptors'],note:'The dopamine slider in the working-memory model below stands for this mesocortical pathway and its inverted-U effect on dlPFC.'},
+   sc:{name:'Superior colliculus',full:'superior colliculus',loc:'Dorsal midbrain (tectum)',func:['Orients attention and gaze toward stimuli','Executes saccade commands'],note:'The FEF projects to the colliculus directly, and also controls it indirectly through the caudate and substantia nigra.'},
+   lc:{name:'Locus coeruleus',full:'locus coeruleus',loc:'Dorsal pons, floor of the fourth ventricle',func:['Main source of noradrenaline for the whole brain','Sets alertness and arousal'],note:'Arnsten showed that moderate noradrenaline strengthens dlPFC networks through α2A receptors, while the flood released under strong stress weakens PFC through α1 receptors and hands control to the amygdala and other older circuits.'},
+   cereb:{name:'Cerebellum',full:'cerebellum',loc:'Below the occipital lobe, behind the brainstem',func:['Motor coordination and timing','Also takes part in cognition through links to prefrontal cortex via the thalamus'],note:'Transneuronal virus tracing showed that the dentate nucleus projects through the thalamus to area 46 in monkeys (Middleton & Strick 2001).'}
+  },
   regions:{
    dlpfc:{name:'Dorsolateral PFC',full:'dorsolateral prefrontal cortex',func:['Working memory: holds and manipulates information with persistent firing during delays','Rules and task sets: picks the response that fits the current goal','Planning and putting steps in order'],note:'Damage causes dysexecutive problems and perseveration, such as failing to switch rules in the Wisconsin Card Sorting Test. Schizophrenia studies often report reduced activation here during tasks.'},
    vlpfc:{name:'Ventrolateral PFC',full:'ventrolateral prefrontal cortex / inferior frontal gyrus',func:['Left areas 44 and 45 form Broca\'s area: speech production and syntax','Right inferior frontal gyrus: response inhibition (stop-signal task)','Selecting and retrieving meaning from memory'],note:'The right inferior frontal gyrus reaches the subthalamic nucleus through the hyperdirect pathway and can stop an action that has already started.'},
@@ -347,14 +403,28 @@ left.scale.x=-1; scene.add(right,left);
 
 // cerebellum + brainstem for orientation
 const grey=new THREE.MeshLambertMaterial({color:0xbdb6ad,transparent:true});
-for(const s of [1,-1]){const c=new THREE.Mesh(new THREE.SphereGeometry(1,40,30),grey);c.scale.set(0.28,0.17,0.24);c.position.set(0.24*s,-0.5,-0.6);scene.add(c)}
+const deepObjs={},DEEPPOS={};
+function ellGeo(c,r){const g=new THREE.SphereGeometry(1,32,24);g.scale(r[0],r[1],r[2]);g.translate(c[0],c[1],c[2]);return g}
+function tubeGeo(pts,rad){return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),64,rad,12,false)}
+for(const d of DEEP){
+  const m=new THREE.MeshLambertMaterial({color:d.color,emissive:d.color,emissiveIntensity:0,transparent:true});
+  const o=deepObjs[d.id]={mat:m,meshes:[]};
+  const sh=d.shape,geos=[];let center;
+  if(sh[0]==='ell'){geos.push(ellGeo(sh[1],sh[2]));center=sh[1]}
+  else if(sh[0]==='tube'){geos.push(tubeGeo(sh[1],sh[2]));center=sh[1][2]}
+  else if(sh[0]==='caud'){geos.push(ellGeo([0.15,0.09,0.24],[0.06,0.07,0.085]));
+    geos.push(tubeGeo([[0.15,0.11,0.2],[0.15,0.15,0.04],[0.17,0.13,-0.15],[0.23,0,-0.3],[0.3,-0.2,-0.2],[0.31,-0.28,-0.05]],0.022));center=[0.15,0.09,0.24]}
+  else if(sh[0]==='cereb'){geos.push(ellGeo([0.24,-0.5,-0.6],[0.28,0.17,0.24]));center=[0.24,-0.5,-0.6]}
+  DEEPPOS[d.id]=center;
+  for(const g of geos)for(const side of [1,-1]){const mesh=new THREE.Mesh(g,m);mesh.scale.x=side;mesh.userData={deep:d.id,side};scene.add(mesh);o.meshes.push(mesh)}
+}
 const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.07,0.6,24),grey);stem.position.set(0,-0.62,-0.28);stem.rotation.x=0.25;scene.add(stem);
 
 // centroids
 function centroid(pred){let sx=0,sy=0,sz=0,c=0;for(let i=0;i<NV;i++){if(pred(i)){sx+=P.getX(i);sy+=P.getY(i);sz+=P.getZ(i);c++}}return c?[sx/c,sy/c,sz/c]:[0,0,0]}
 const CENT={};
 for(const r of REGIONS)CENT[r.id]=centroid(i=>reg[i]===r.id);
-const NODEPOS=Object.assign({},SUBCORT,{
+const NODEPOS=Object.assign({},{
   ppc:centroid(i=>reg[i]==='parietal'&&U[i*3]>0.45&&U[i*3+1]>0.15),
   tpj:centroid(i=>U[i*3]>0.55&&U[i*3+1]>-0.25&&U[i*3+1]<0.1&&(U[i*3+2]+0.15*U[i*3+1]-0.05)<-0.2&&(U[i*3+2]+0.15*U[i*3+1]-0.05)>-0.45),
   pcc:centroid(i=>reg[i]==='pcc'),
@@ -366,13 +436,21 @@ const hex=h=>new THREE.Color(h);
 const NCOL=Object.fromEntries(Object.entries(NEUTRAL).map(([k,v])=>[k,hex(v)]));
 const RCOL=Object.fromEntries(REGIONS.map(r=>[r.id,hex(r.color)]));
 const dimTo=hex('#d3cec7');
+const linksOf=id=>(RMAP[id]||DEEPMAP[id]||{links:[]}).links;
+const translucent=()=>circuits||deepOn;
 function paint(){
-  const c=new THREE.Color();
+  const c=new THREE.Color(),tr=translucent();
+  const focusR=new Set([selected]);for(const l of linksOf(selected))if(l.startsWith('R:'))focusR.add(l.slice(2));
+  const focusD=new Set([selected,...linksOf(selected)]);
+  for(const d of DEEP){const o=deepObjs[d.id],f=focusD.has(d.id);
+    o.mat.opacity=!tr?1:(f?1:0.35);o.mat.depthWrite=!tr||f;
+    o.mat.emissiveIntensity=d.id===selected?0.35:(d.id===hovered?0.22:0);
+    for(const m of o.meshes)m.visible=(tr||d.id==='cereb')&&(m.userData.side>0||leftWanted);}
   for(let i=0;i<NV;i++){
     const r=reg[i];
     if(RCOL[r]){
       c.copy(RCOL[r]);
-      if(r!==selected&&r!==hovered)c.lerp(dimTo,circuits?0.75:0.35);
+      if(!focusR.has(r)&&r!==hovered)c.lerp(dimTo,tr?0.75:0.35);
       if(r===hovered&&r!==selected)c.multiplyScalar(1.08);
     } else { c.copy(NCOL[r]||NCOL.other); if(r===hovered)c.multiplyScalar(1.05); }
     const s=shade[i];
@@ -385,41 +463,47 @@ function paint(){
 const circGroup=new THREE.Group();scene.add(circGroup);
 const labelsEl=document.getElementById('labels');
 let labelItems=[];
-function nodePos(id){ if(id.startsWith('R:'))return CENT[id.slice(2)]; return NODEPOS[id]; }
+function nodePos(id){ if(id.startsWith('R:'))return CENT[id.slice(2)]; return DEEPPOS[id]||NODEPOS[id]; }
+function lname(id){const t=T();if(id.startsWith('R:'))return RMAP[id.slice(2)].abbr+' · '+t.regions[id.slice(2)].name;if(DEEPMAP[id])return t.deep[id].name;return t.nodes[id]}
 function buildCircuits(){
   while(circGroup.children.length){const o=circGroup.children.pop();o.geometry&&o.geometry.dispose()}
   labelsEl.innerHTML='';labelItems=[];
-  const r=RMAP[selected]; if(!r||!circuits)return;
-  const src=new THREE.Vector3(...CENT[r.id]).multiplyScalar(0.96);
+  const r=RMAP[selected]||DEEPMAP[selected]; if(!r||!circuits)return;
+  const src=RMAP[selected]?new THREE.Vector3(...CENT[r.id]).multiplyScalar(0.96):new THREE.Vector3(...DEEPPOS[r.id]);
   const m=new THREE.MeshLambertMaterial({color:r.color,emissive:r.color,emissiveIntensity:0.25});
   const nm=new THREE.MeshLambertMaterial({color:0x2a3a36,emissive:0x2a3a36,emissiveIntensity:0.2});
-  const hub=new THREE.Mesh(new THREE.SphereGeometry(0.04,20,16),m);hub.position.copy(src);circGroup.add(hub);
+  if(RMAP[selected]){const hub=new THREE.Mesh(new THREE.SphereGeometry(0.04,20,16),m);hub.position.copy(src);circGroup.add(hub);}
   for(const id of r.links){
     const dst=new THREE.Vector3(...nodePos(id));
     const mid=src.clone().add(dst).multiplyScalar(0.5).multiplyScalar(0.65);
     const curve=new THREE.QuadraticBezierCurve3(src,mid,dst);
     circGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve,40,0.011,8,false),m));
-    const s=new THREE.Mesh(new THREE.SphereGeometry(0.032,18,14),id.startsWith('R:')?new THREE.MeshLambertMaterial({color:RMAP[id.slice(2)].color}):nm);
-    s.position.copy(dst);circGroup.add(s);
+    if(!DEEPMAP[id]){const s=new THREE.Mesh(new THREE.SphereGeometry(0.032,18,14),id.startsWith('R:')?new THREE.MeshLambertMaterial({color:RMAP[id.slice(2)].color}):nm);
+    s.position.copy(dst);circGroup.add(s);}
     const el=document.createElement('div');el.className='nlabel';labelsEl.appendChild(el);
     labelItems.push({id,el,pos:dst});
   }
   updateLabelText();
 }
-function updateLabelText(){for(const it of labelItems){it.el.textContent=it.id.startsWith('R:')?RMAP[it.id.slice(2)].abbr:T().nodes[it.id]}}
-function setCircuits(on){
-  circuits=on;document.getElementById('t-circ').setAttribute('aria-pressed',on);
-  mat.transparent=on;mat.opacity=on?0.22:1;mat.depthWrite=!on;mat.needsUpdate=true;
+function updateLabelText(){for(const it of labelItems){it.el.textContent=it.id.startsWith('R:')?RMAP[it.id.slice(2)].abbr:lname(it.id)}}
+let deepOn=false;
+function applyVisual(){
+  const on=translucent();
+  document.getElementById('t-circ').setAttribute('aria-pressed',circuits);
+  document.getElementById('t-deep').setAttribute('aria-pressed',deepOn);
+  mat.transparent=on;mat.opacity=on?0.2:1;mat.depthWrite=!on;mat.needsUpdate=true;
   grey.opacity=on?0.12:1;grey.depthWrite=!on;grey.needsUpdate=true;
   left.visible=on?false:leftWanted;
   buildCircuits();paint();
 }
+function setCircuits(on){circuits=on;applyVisual()}
+function setDeep(on){deepOn=on;applyVisual()}
 
 /* views */
 let leftWanted=true, tween=null;
 const VIEWS={lat:[2.7,0.45,0.9],med:[-2.6,0.25,0.5],ven:[0.5,-2.5,0.9],front:[0.5,0.35,2.7]};
 function setView(v){
-  leftWanted=v!=='med'; if(!circuits)left.visible=leftWanted;
+  leftWanted=v!=='med'; if(!translucent())left.visible=leftWanted; paint();
   tween={from:camera.position.clone(),to:new THREE.Vector3(...VIEWS[v]),t0:performance.now()};
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
 }
@@ -430,10 +514,13 @@ function pick(ev){
   const b=renderer.domElement.getBoundingClientRect();
   ndc.set(((ev.clientX-b.left)/b.width)*2-1,-((ev.clientY-b.top)/b.height)*2+1);
   ray.setFromCamera(ndc,camera);
-  const hit=ray.intersectObjects([right,left].filter(m=>m.visible))[0];
-  return hit?{r:reg[hit.face.a],x:ev.clientX-b.left,y:ev.clientY-b.top}:null;
+  const deepMeshes=[];for(const d of DEEP)for(const m of deepObjs[d.id].meshes)if(m.visible)deepMeshes.push(m);
+  const dh=ray.intersectObjects(deepMeshes)[0],ch=ray.intersectObjects([right,left].filter(m=>m.visible))[0];
+  const pos={x:ev.clientX-b.left,y:ev.clientY-b.top};
+  if(dh&&(translucent()||!ch||dh.distance<ch.distance))return {r:dh.object.userData.deep,...pos};
+  return ch?{r:reg[ch.face.a],...pos}:null;
 }
-function regionName(r){return RMAP[r]?`${RMAP[r].abbr} · ${T().regions[r].name}`:T().other[r]||T().other.other}
+function regionName(r){return RMAP[r]?`${RMAP[r].abbr} · ${T().regions[r].name}`:DEEPMAP[r]?`${DEEPMAP[r].abbr} · ${T().deep[r].name}`:T().other[r]||T().other.other}
 renderer.domElement.addEventListener('pointermove',ev=>{
   if(ev.buttons)return;
   const h=pick(ev); const r=h?h.r:null;
@@ -452,18 +539,20 @@ renderer.domElement.addEventListener('pointerup',ev=>{
 const card=document.getElementById('card'),chips=document.getElementById('chips');
 let lastNonPfc=null;
 function select(r){
-  if(RMAP[r]){selected=r;lastNonPfc=null;buildCircuits()} else {lastNonPfc=r}
-  paint();renderCard();renderChips();
+  if(RMAP[r]||DEEPMAP[r]){selected=r;lastNonPfc=null;
+    if(DEEPMAP[r]&&r!=='cereb'&&!translucent())deepOn=true;
+    applyVisual()} else {lastNonPfc=r;paint()}
+  renderCard();renderChips();
 }
 function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function renderCard(){
   const t=T();
   if(lastNonPfc){card.innerHTML=`<h3>${esc(t.other[lastNonPfc]||t.other.other)}</h3><p class="note" style="border:0;padding:0">${esc(t.notpfc)}</p>`;return}
-  const r=RMAP[selected],x=t.regions[selected];
+  const isD=!!DEEPMAP[selected],r=isD?DEEPMAP[selected]:RMAP[selected],x=isD?t.deep[selected]:t.regions[selected];
   card.innerHTML=`<h3>${esc(x.name)} <small>${esc(r.abbr)} · ${esc(x.full)}</small></h3>
-  <div class="ba"><b style="background:${r.color}">${esc(r.abbr)}</b>${esc(t.ba)} ${esc(r.ba)}</div>
+  <div class="ba"><b style="background:${r.color}">${esc(r.abbr)}</b>${isD?esc(t.loc)+' · '+esc(x.loc):esc(t.ba)+' '+esc(r.ba)}</div>
   <h4>${esc(t.func)}</h4><ul>${x.func.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
-  <h4>${esc(t.links)}</h4><ul class="links">${r.links.map(id=>`<li>${esc(id.startsWith('R:')?RMAP[id.slice(2)].abbr+' · '+t.regions[id.slice(2)].name:t.nodes[id])}</li>`).join('')}</ul>
+  <h4>${esc(t.links)}</h4><ul class="links">${r.links.map(id=>`<li>${esc(lname(id))}</li>`).join('')}</ul>
   <p class="note">${esc(x.note)}</p>`;
 }
 function renderChips(){
@@ -474,9 +563,17 @@ function renderChips(){
     b.innerHTML=`<i style="background:${r.color}"></i>${esc(r.abbr)} <span style="color:var(--muted)">${esc(T().regions[r.id].name)}</span>`;
     b.onclick=()=>select(r.id);chips.appendChild(b);
   }
+  const cd=document.getElementById('chips-deep');cd.innerHTML='';
+  for(const d of DEEP){
+    const b=document.createElement('button');b.type='button';b.className='chip';b.id='chip-'+d.id;
+    b.setAttribute('aria-pressed',d.id===selected&&!lastNonPfc);
+    b.innerHTML=`<i style="background:${d.color};border-radius:50%"></i>${esc(T().deep[d.id].name)}`;
+    b.onclick=()=>select(d.id);cd.appendChild(b);
+  }
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
 document.getElementById('t-circ').onclick=()=>setCircuits(!circuits);
+document.getElementById('t-deep').onclick=()=>setDeep(!deepOn);
 
 function resize(){const w=viewer.clientWidth,h=viewer.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(viewer);
@@ -588,6 +685,7 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(typeof v==='string')el.textContent=v});
   for(const v of ['lat','med','ven','front'])document.getElementById('v-'+v).textContent=t[v];
   document.getElementById('t-circ').textContent=t.circ;
+  document.getElementById('t-deep').textContent=t.deepBtn;
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   renderCard();renderChips();updateLabelText();updateReadout();drawRing();
 }

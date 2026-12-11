@@ -2,6 +2,6 @@
   "title": "前额叶皮层模型 PFC",
   "slug": "pfc-model",
   "url": "https://claude.ai/artifact/GUJDoY6TnCCqSA1vPSuYAM",
-  "version": 1,
-  "note": "Authoring source. Republish this file to the url above. v1: procedural 3D brain with 9 PFC subregions (Brodmann areas, functions, clinical notes), subcortical circuit view, ring-attractor working-memory simulation with J1 / noise / dopamine inverted-U / distractor, zh/EN."
+  "version": 2,
+  "note": "Authoring source. Republish this file to the url above. v1: procedural 3D brain with 9 PFC subregions (Brodmann areas, functions, clinical notes), subcortical circuit view, ring-attractor working-memory simulation with J1 / noise / dopamine inverted-U / distractor, zh/EN. v2: modelled deep structures (hippocampus, amygdala, caudate, putamen, nucleus accumbens, MD thalamus, hypothalamus, STN, insula, VTA, superior colliculus, locus coeruleus, cerebellum), each clickable with its own card and circuits back to PFC; Deep structures toggle."
 }

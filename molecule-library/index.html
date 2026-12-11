@@ -103,7 +103,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{out
 </head>
 <body>
 <header class="nav"><b class="brand" data-i="title"></b>
- <nav><a href="#library" data-v="library" data-i="nl"></a><a href="#viewer" data-v="viewer" data-i="nv"></a><a href="#composition" data-v="composition"><span data-i="nc"></span><span class="tag feat">feature</span></a><a href="#builder" data-v="builder"><span data-i="nb"></span><span class="tag">deferred</span></a><a href="#quality" data-v="quality" data-i="nq"></a></nav>
+ <nav><a href="#library" data-v="library" data-i="nl"></a><a href="#viewer" data-v="viewer" data-i="nv"></a><a href="#composition" data-v="composition"><span data-i="nc"></span><span class="tag">planned</span></a><a href="#builder" data-v="builder"><span data-i="nb"></span><span class="tag">deferred</span></a><a href="#quality" data-v="quality" data-i="nq"></a></nav>
  <div class="right"><button class="pill" id="sym" aria-pressed="true"></button><div class="lang" role="group" aria-label="Language"><button data-l="zh">中文</button><button data-l="en">English</button></div><button class="ic" id="th">◐</button></div>
 </header>
 <main>
@@ -600,14 +600,17 @@ function findConstit(q){
  let i=LIB.findIndex(m=>!m.ph&&(m.e.toLowerCase()===n||m.z.toLowerCase()===n));
  if(i<0)i=LIB.findIndex(m=>!m.ph&&m.e.toLowerCase().split(' (')[0]===n);
  return i}
+const COMP_SHOW=false;
 function cHtml(){
  const tx=(a,b)=>lang=='zh'?a:b,esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),pc=(a,b)=>b?Math.round(a/b*100):0;
+ const stub=`<div class="box defer"><h2>${tx('成分分析','Composition analysis')} <span class="tag">planned</span></h2><p class="sub">${tx('血液、唾液、岩石、矿物与燃料并不是单一分子，而是多组分混合物、纤维或晶格体系。后续将接入统一系统，在构建 3D 结构前先完成成分统计检查与组分关联。','Blood, saliva, rocks, minerals and fuels are not single molecules—they are multi-component mixtures, fibres or crystal lattices. A unified system will run a composition statistical check and link constituent species before 3D modelling.')}</p><ul><li>${tx('入库前置成分门禁：新增条目前自动判定“单一分子 / 晶体单元 / 混合物”，阻断把混合物误当作单一分子建模','Pre-ingestion composition gate: auto-classify new entries as single molecule, crystal unit or mixture before 3D modelling')}</li><li>${tx('定量占比可视化：为血液、黑火药、玄武岩等条目展示质量/体积百分比堆叠条','Quantitative breakdown bars: visualise mass/volume fractions for blood, black powder, basalt and similar entries')}</li><li>${tx('缺失组分自动入队：把未建模的组分（如淀粉酶、角蛋白、单质硫、石英）同步到质量监控待办清单','Missing-constituent queue: sync unmodeled components (e.g. amylase, keratin, sulfur, quartz) into the Quality checklist')}</li></ul></div>`;
+ if(!COMP_SHOW)return stub;
  const counts={single:0,cryst:0,frag:0,mix:0};
  LIB.forEach(m=>{counts[compBucket(m)]++});
  const n=LIB.length,nonSingle=n-counts.single;
  const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
  const card=(t,v,sub,p)=>`<div class="qc"><div class="qt">${t}</div><div class="qv">${v}</div><div class="qs">${sub}</div>${p==null?'':bar(p)}</div>`;
- let h=`<h2>${tx('成分分析','Composition analysis')} <span class="tag feat">feature</span></h2><p class="sub">${tx('血液、唾液、岩石、矿物与燃料并不是单一分子，而是多组分混合物、纤维或晶格体系。在构建 3D 结构前先做一遍成分统计检查，可明确每个条目的物质属性并关联已建模的组分。','Blood, saliva, rocks, minerals and fuels are not single molecules—they are multi-component mixtures, fibres or crystal lattices. Running a composition statistical check before 3D modelling classifies each entry and links its constituent species.')}</p>`;
+ let h=`<h2>${tx('成分分析','Composition analysis')} <span class="tag">planned</span></h2><p class="sub">${tx('血液、唾液、岩石、矿物与燃料并不是单一分子，而是多组分混合物、纤维或晶格体系。在构建 3D 结构前先做一遍成分统计检查，可明确每个条目的物质属性并关联已建模的组分。','Blood, saliva, rocks, minerals and fuels are not single molecules—they are multi-component mixtures, fibres or crystal lattices. Running a composition statistical check before 3D modelling classifies each entry and links its constituent species.')}</p>`;
  h+=`<div class="qgrid">`+card(tx('单一分子 / 单原子气体','Discrete molecules'),counts.single,tx(`占总库 ${pc(counts.single,n)}%`,`${pc(counts.single,n)}% of library`),pc(counts.single,n))
   +card(tx('晶体与岩石单元','Crystal & rock units'),counts.cryst,tx('矿物、岩石、离子晶体与固态单质','Minerals, rocks, ionic pairs & elements'),pc(counts.cryst,n))
   +card(tx('混合/聚合示意片段','Mixture & polymer fragments'),counts.frag,tx('燃料、塑料链段、煤/沥青/黑火药','Fuels, plastics, coal/asphalt/powder'),pc(counts.frag,n))
@@ -634,7 +637,7 @@ function cHtml(){
  }
  h+=`</table>`;
  h+=`<p class="mu" style="margin-top:10px">${tx(`成分组分已建模关联：${covOk}/${covAll}（实线按钮可点击跳转至 3D 阅读器，虚线胶囊为待补充组分）`,`Linked 3D constituents: ${covOk}/${covAll} (solid pills jump to 3D Reader; dashed pills are unmodeled constituents)`)}</p>`;
- h+=`<div class="box defer" style="margin-top:18px"><h3>${tx('模块后续规划','Planned feature scope')} <span class="tag feat">feature</span></h3><ul><li>${tx('入库前置成分门禁：新增条目前自动判定“单一分子 / 晶体单元 / 混合物”，阻断把混合物误当作单一分子建模','Pre-ingestion composition gate: auto-classify new entries as single molecule, crystal unit or mixture before 3D modelling')}</li><li>${tx('定量占比可视化：为血液、黑火药、玄武岩等条目展示质量/体积百分比堆叠条','Quantitative breakdown bars: visualise mass/volume fractions for blood, black powder, basalt and similar entries')}</li><li>${tx('缺失组分自动入队：把未建模的组分（如淀粉酶、角蛋白、单质硫、石英）同步到质量监控待办清单','Missing-constituent queue: sync unmodeled components (e.g. amylase, keratin, sulfur, quartz) into the Quality checklist')}</li></ul></div>`;
+ h+=`<div class="box defer" style="margin-top:18px"><h3>${tx('模块后续规划','Planned feature scope')} <span class="tag">planned</span></h3><ul><li>${tx('入库前置成分门禁：新增条目前自动判定“单一分子 / 晶体单元 / 混合物”，阻断把混合物误当作单一分子建模','Pre-ingestion composition gate: auto-classify new entries as single molecule, crystal unit or mixture before 3D modelling')}</li><li>${tx('定量占比可视化：为血液、黑火药、玄武岩等条目展示质量/体积百分比堆叠条','Quantitative breakdown bars: visualise mass/volume fractions for blood, black powder, basalt and similar entries')}</li><li>${tx('缺失组分自动入队：把未建模的组分（如淀粉酶、角蛋白、单质硫、石英）同步到质量监控待办清单','Missing-constituent queue: sync unmodeled components (e.g. amylase, keratin, sulfur, quartz) into the Quality checklist')}</li></ul></div>`;
  return h}
 function renderC(){const r=$('#croot');if(!r)return;r.innerHTML=cHtml();
  r.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{cFlt=b.dataset.cf;renderC()});

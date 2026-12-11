@@ -1,7 +1,7 @@
 {
   "title": "分子知识库 Molecule Library",
   "slug": "molecule-library",
-  "version": 17,
-  "note": "Self-contained 3D molecule library: 182 entries (176 3D-modeled + 6 mixture/texture placeholders); new Composition Analysis module (tagged feature) classifying discrete molecules, crystals/rocks, schematic fragments and mixtures with constituent links; element symbol toggle (pure ball-and-stick mode); formal charges and coordination bonds; 100% quality audit pass.",
+  "version": 18,
+  "note": "Self-contained 3D molecule library: 182 entries (176 3D-modeled + 6 mixture/texture placeholders); Composition module converted to a planned stub with prior statistical analysis preserved but hidden for future unified system integration; element symbol toggle (pure ball-and-stick mode); formal charges and coordination bonds; 100% quality audit pass.",
   "url": "https://claude.ai/artifact/C4sVgi61AypjiTTnAM8FA4"
 }

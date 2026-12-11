@@ -620,7 +620,7 @@ zh:{
   ['欧罗巴','平均半径约 1560.8 km','3.55 d，潮汐锁定；≈0°','Jupiter - Europa，1440×720，灰度','暂无：经度约定待核实'],
   ['木星','赤道 71,492 km，极 66,854 km（扁率 0.065）','9.93 h；3.13°','Jupiter，720×360，云图','暂无：无固体表面，需 System I/II/III 与带区'],
   ['太阳','695,700 km','约 25 d（赤道），较差自转；7.25°','没有','暂无：太阳黑子研究需要时再做'],
-  ['天球','无半径（单位球）','—','没有星图，暗色占位','109 个梅西耶天体（OpenNGC，J2000）'],
+  ['天球','无半径（单位球）','—','没有星图，暗色占位','109 个梅西耶天体（OpenNGC，J2000），只当导航用，不再扩展（YAGNI）'],
   ['其他','Io、Ganymede、Titan、Venus、Saturn、Pluto 等','各不相同','NASA 仓库里都有文件夹','后续']
  ],
  aDataH:'数据与许可',
@@ -630,6 +630,7 @@ zh:{
   ['贴图质量','Earth (A) 不是自然色；Europa 是灰度；Jupiter 只有 720×360。这些是仓库提供的上限，细看会糊。','中：需要更高分辨率时要另找来源'],
   ['水星贴图','仓库没有。USGS 与 NASA 网站从我的 shell 访问不到，我不会绕过限制。','中：占位，或由你上传'],
   ['高程、重力等数据图层','只有月球有。其他天体在 NASA 仓库没找到；MOLA、MLA 等是公开的，但在连不上的站点上。','中：默认只有颜色贴图'],
+  ['梅西耶天体的三维模型','按“数据明确、确为三维、NASA 已建模”筛选：<b>M1 蟹状星云</b>（Chandra 的 X 射线三维模型，OBJ + MTL + FBX + STL）和 <b>M16 鹰状星云</b>（Chandra，STL）有模型文件；<b>M57 环状星云</b>只有 NASA Goddard 的动画视频（Hubble + LBT 窄带数据，G. Bacon 与 F. Summers，STScI），没有可下载的模型。文件在 chandra.harvard.edu，我的 shell 连不上。','高：需要你上传文件；许可条款页面没写明，使用前要看 Chandra 的 Image Use Policy'],
   ['地名表','IAU 行星命名地名表是权威来源。WebFetch 能读单页，批量下载多半不通；每个天体手工整理，与月球相同。','中：每条要有来源和核实过的坐标']
  ],
  aPH:['#','阶段','产出','状态'],
@@ -642,7 +643,7 @@ zh:{
   ['5','欧罗巴与木星的经度约定','核实后才放地名；木星需 System I/II/III 与带区','pend'],
   ['6','自转轴倾角、昼夜界线、大气与云','框架已登记数据，尚未接入','pend'],
   ['7','梅西耶天球','109 个梅西耶天体，赤经赤纬，分类图层与搜索','done'],
-  ['8','梅西耶天体的三维结构','例如环状星云 M57；需要数据，尚未开始','pend'],
+  ['8','梅西耶天体三维模型（优先）','先 M1 蟹状星云（OBJ + MTL），再 M16 鹰状星云（STL）；M57 只有视频，排后。等你上传文件','pend'],
   ['9','深入研究（科里奥利力、太阳黑子等）','需要时再做；框架里已有自转、倾角字段，太阳为占位','pend']
  ],
  aDecH:'需要你决定',
@@ -754,7 +755,7 @@ en:{
   ['Europa','Mean radius about 1560.8 km','3.55 d, tidally locked; ≈0°','Jupiter - Europa, 1440×720, greyscale','None yet: longitude convention to verify'],
   ['Jupiter','Equatorial 71,492 km, polar 66,854 km (flattening 0.065)','9.93 h; 3.13°','Jupiter, 720×360, cloud map','None yet: no solid surface, needs System I/II/III and belts'],
   ['Sun','695,700 km','about 25 d (equator), differential; 7.25°','None','None yet: only if sunspot work is done'],
-  ['Sky','No radius (unit sphere)','—','No star map, dark placeholder','109 Messier objects (OpenNGC, J2000)'],
+  ['Sky','No radius (unit sphere)','—','No star map, dark placeholder','109 Messier objects (OpenNGC, J2000), navigation only, not extended (YAGNI)'],
   ['Others','Io, Ganymede, Titan, Venus, Saturn, Pluto and more','varies','The NASA repo has a folder for each','later']
  ],
  aDataH:'Data and licence',
@@ -764,6 +765,7 @@ en:{
   ['Texture quality','Earth (A) is not natural colour; Europa is greyscale; Jupiter is only 720×360. These are the repo’s limits and look soft up close.','Medium: a better source is needed for more detail'],
   ['Mercury texture','Not in the repo. USGS and NASA web hosts are unreachable from my shell and I will not route around that.','Medium: placeholder, or you upload one'],
   ['Elevation, gravity and other data layers','Moon only. For other bodies none was found in the NASA repo; MOLA, MLA and others are public but on hosts I cannot reach.','Medium: colour texture only by default'],
+  ['3D models of Messier objects','Filtered by “clear data, clearly three-dimensional, already modelled by NASA”: <b>M1 Crab Nebula</b> (Chandra X-ray 3D model; OBJ + MTL + FBX + STL) and <b>M16 Eagle Nebula</b> (Chandra; STL) have model files. <b>M57 Ring Nebula</b> has only an animation from NASA Goddard (Hubble and LBT narrow-band data; G. Bacon and F. Summers, STScI) and no downloadable model. The files are on chandra.harvard.edu, which my shell cannot reach.','High: you need to upload the files; the page states no licence, so check Chandra’s Image Use Policy before use'],
   ['Nomenclature','The IAU Gazetteer of Planetary Nomenclature is the authority. WebFetch reads single pages; bulk download probably fails. Entries are curated by hand per body, as for the Moon.','Medium: every entry needs a source and verified coordinates']
  ],
  aPH:['#','Stage','Output','Status'],
@@ -776,7 +778,7 @@ en:{
   ['5','Europa and Jupiter longitude conventions','Features only after verification; Jupiter needs System I/II/III and belts','pend'],
   ['6','Axial tilt, terminator, atmosphere and clouds','Data recorded in the registry, not yet wired','pend'],
   ['7','Messier sky','109 Messier objects, RA/Dec, layers by class and search','done'],
-  ['8','Three-dimensional structure of Messier objects','For example the Ring Nebula, M57; needs data, not started','pend'],
+  ['8','3D models of Messier objects (priority)','M1 Crab Nebula first (OBJ + MTL), then M16 Eagle Nebula (STL); M57 has video only, so later. Waiting for you to upload the files','pend'],
   ['9','Deeper research (Coriolis force, sunspots and so on)','When needed; the registry already holds rotation and tilt, and the Sun is a placeholder','pend']
  ],
  aDecH:'Decisions needed',

@@ -6,8 +6,8 @@ import { LATEX_DECK } from '../data/latex_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js';
-import { I18N, tr } from './i18n.js';
+import { APP_VERSION } from './version.js?v=0.29.2';
+import { I18N, tr } from './i18n.js?v=0.29.2';
 import { getFormulasForCard, texToMathML } from './latex_formulas.js';
 import {
   STUBBORN_FORGOT_THRESHOLD,
@@ -28,7 +28,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.29.1';
+} from './srs.js?v=0.29.2';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -36,9 +36,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js';
-import { renderRubySentenceHtml } from './reading.js?v=0.29.1';
+} from './speech.js?v=0.29.2';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js?v=0.29.2';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.29.2';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -150,7 +150,7 @@ function getLex(card) {
 }
 
 function escapeHtml(str) {
-  return String(str ?? '')
+  return decodeHtmlEntities(str)
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
@@ -701,6 +701,7 @@ function applyUiLang(lang) {
   setText('#lbl-respell', tr(norm, 'lblRespell'));
   setText('#lbl-ex-source', tr(norm, 'lblExSource'));
   setText('#lbl-highlight-target', tr(norm, 'lblHighlightTarget'));
+  setText('#lbl-sentence-structure', tr(norm, 'lblSentenceStructure'));
   setText('#lbl-stage2-meta', tr(norm, 'lblStage2Meta'));
   setText('#lbl-card-tags', tr(norm, 'lblCardTags'));
   setText('#lbl-autoplay', tr(norm, 'lblAutoplay'));
@@ -1311,6 +1312,7 @@ function renderStage2Full(card) {
       targetRegex: wordRegex,
       cloakTarget: false,
       highlightTarget: Boolean(state.highlightTargetInExamples),
+      structureHighlight: state.sentenceStructure !== false,
     });
     item.innerHTML = `
       <div class="example-top">
@@ -1695,8 +1697,9 @@ function renderCurrentCard() {
         targetRegex: wordRegex,
         cloakTarget: hideSpoilerStage1,
         highlightTarget: Boolean(state.highlightTargetInExamples),
+        structureHighlight: state.sentenceStructure !== false,
       });
-      const speakable = hideSpoilerStage1 ? rawSentence.replace(wordRegex, 'blank') : rawSentence;
+      const speakable = decodeHtmlEntities(hideSpoilerStage1 ? rawSentence.replace(wordRegex, 'blank') : rawSentence);
 
       const inlineSrc = renderExampleSourceBadge(ex.source, lang);
       const row = document.createElement('div');
@@ -1831,6 +1834,7 @@ function applyTransAndRubyState() {
   root.dataset.zhPeek = peek ? '1' : '0';
   root.dataset.zhHover = hover ? '1' : '0';
   root.dataset.highlightTarget = state.highlightTargetInExamples ? '1' : '0';
+  root.dataset.sentenceStructure = state.sentenceStructure !== false ? '1' : '0';
   const isHeimuVeil = transMode === 'veil';
   root.style.setProperty('--ruby-color', color);
   root.style.setProperty('--zh-text-alpha', textAlpha.toFixed(3));
@@ -3209,6 +3213,12 @@ function bindEvents() {
     saveState(state);
     renderCurrentCard();
   });
+  $('#toggle-sentence-structure')?.addEventListener('change', (e) => {
+    state.sentenceStructure = e.target.checked;
+    document.documentElement.dataset.sentenceStructure = state.sentenceStructure ? '1' : '0';
+    saveState(state);
+    renderCurrentCard();
+  });
   $('#toggle-stage2-meta').addEventListener('change', (e) => {
     state.showMetaPanel = e.target.checked;
     saveState(state);
@@ -3617,6 +3627,7 @@ function init() {
   $('#toggle-respell').checked = state.showRespell !== false;
   $('#toggle-ex-source').checked = state.showExSource !== false;
   if ($('#toggle-highlight-target')) $('#toggle-highlight-target').checked = Boolean(state.highlightTargetInExamples);
+  if ($('#toggle-sentence-structure')) $('#toggle-sentence-structure').checked = state.sentenceStructure !== false;
   $('#toggle-stage2-meta').checked = state.showMetaPanel !== false;
   $('#toggle-card-tags').checked = Boolean(state.showCardTags);
   $('#toggle-autoplay').checked = Boolean(state.autoPlayAudio);

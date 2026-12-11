@@ -8,6 +8,7 @@
  */
 
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
+import { decodeHtmlEntities } from './reading.js?v=0.29.2';
 
 let activeAudio = null;
 let activeUtter = null;
@@ -138,8 +139,8 @@ function resolveTermAudioQuery(cleanWord) {
 }
 
 function resolveSentenceTtsText(cleanSentence) {
-  // Prevent Youdao/OS TTS from reading standalone Greek "xi" as Roman numeral "eleven" or pinyin "xī"
-  return String(cleanSentence || '').replace(/\bxi\b/gi, 'sigh');
+  // Decode HTML entities so TTS never reads "&lt;", then prevent reading Greek "xi" as Roman numeral XI
+  return decodeHtmlEntities(cleanSentence).replace(/\bxi\b/gi, 'sigh');
 }
 
 export function speakViaTTS(text, accent = 'uk', { seq = playSeq, onDone = null, onBlocked = null, excludeGoogle = false } = {}) {

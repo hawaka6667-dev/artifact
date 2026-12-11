@@ -349,6 +349,160 @@ function getDynamicGlossary(customLexicon = {}) {
   return map;
 }
 
+const NAMED_HTML_ENTITIES = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  ensp: ' ',
+  emsp: ' ',
+  thinsp: ' ',
+  ndash: '–',
+  mdash: '—',
+  minus: '−',
+  times: '×',
+  divide: '÷',
+  plusmn: '±',
+  deg: '°',
+  sup1: '¹',
+  sup2: '²',
+  sup3: '³',
+  frac12: '½',
+  frac14: '¼',
+  frac34: '¾',
+  lsquo: '‘',
+  rsquo: '’',
+  ldquo: '“',
+  rdquo: '”',
+  hellip: '…',
+  bull: '•',
+  middot: '·',
+  prime: '′',
+  Prime: '″',
+  le: '≤',
+  ge: '≥',
+  ne: '≠',
+  approx: '≈',
+  equiv: '≡',
+  congruent: '≡',
+  sim: '∼',
+  prop: '∝',
+  infin: '∞',
+  sum: '∑',
+  prod: '∏',
+  radic: '√',
+  int: '∫',
+  part: '∂',
+  nabla: '∇',
+  forall: '∀',
+  exist: '∃',
+  isin: '∈',
+  notin: '∉',
+  sub: '⊂',
+  sup: '⊃',
+  cup: '∪',
+  cap: '∩',
+  and: '∧',
+  or: '∨',
+  not: '¬',
+  rarr: '→',
+  larr: '←',
+  harr: '↔',
+  uarr: '↑',
+  darr: '↓',
+  alpha: 'α',
+  beta: 'β',
+  gamma: 'γ',
+  delta: 'δ',
+  epsilon: 'ε',
+  zeta: 'ζ',
+  eta: 'η',
+  theta: 'θ',
+  iota: 'ι',
+  kappa: 'κ',
+  lambda: 'λ',
+  mu: 'μ',
+  nu: 'ν',
+  xi: 'ξ',
+  omicron: 'ο',
+  pi: 'π',
+  rho: 'ρ',
+  sigma: 'σ',
+  tau: 'τ',
+  upsilon: 'υ',
+  phi: 'φ',
+  chi: 'χ',
+  psi: 'ψ',
+  omega: 'ω',
+  Alpha: 'Α',
+  Beta: 'Β',
+  Gamma: 'Γ',
+  Delta: 'Δ',
+  Theta: 'Θ',
+  Lambda: 'Λ',
+  Sigma: 'Σ',
+  Phi: 'Φ',
+  Psi: 'Ψ',
+  Omega: 'Ω',
+  eacute: 'é',
+  egrave: 'è',
+  ecirc: 'ê',
+  euml: 'ë',
+  aacute: 'á',
+  agrave: 'à',
+  acirc: 'â',
+  auml: 'ä',
+  iacute: 'í',
+  igrave: 'ì',
+  icirc: 'î',
+  iuml: 'ï',
+  oacute: 'ó',
+  ograve: 'ò',
+  ocirc: 'ô',
+  ouml: 'ö',
+  uacute: 'ú',
+  ugrave: 'ù',
+  ucirc: 'û',
+  uuml: 'ü',
+  ccedil: 'ç',
+  ntilde: 'ñ',
+};
+
+/**
+ * Decodes HTML named, decimal, and hex entities (including double-encoded cases like &amp;sup2;)
+ * cleanly before HTML-escaping for DOM output.
+ */
+export function decodeHtmlEntities(str) {
+  let out = String(str ?? '');
+  if (!out) return '';
+  for (let pass = 0; pass < 2; pass += 1) {
+    if (!out.includes('&')) break;
+    const next = out.replace(/&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]{1,12});/g, (full, body) => {
+      if (body[0] === '#') {
+        const isHex = body[1] === 'x' || body[1] === 'X';
+        const cp = parseInt(isHex ? body.slice(2) : body.slice(1), isHex ? 16 : 10);
+        if (Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff) {
+          return String.fromCodePoint(cp);
+        }
+        return full;
+      }
+      if (Object.prototype.hasOwnProperty.call(NAMED_HTML_ENTITIES, body)) {
+        return NAMED_HTML_ENTITIES[body];
+      }
+      const lower = body.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(NAMED_HTML_ENTITIES, lower)) {
+        return NAMED_HTML_ENTITIES[lower];
+      }
+      return full;
+    });
+    if (next === out) break;
+    out = next;
+  }
+  return out.replace(/[\u00A0\u2009\u202F]/g, ' ');
+}
+
 function escapeHtmlSafe(str) {
   return String(str || '')
     .replace(/&/g, '&amp;')
@@ -357,6 +511,22 @@ function escapeHtmlSafe(str) {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 }
+
+const DISCOURSE_PIVOT_WORDS = new Set([
+  'however', 'although', 'though', 'whereas', 'while', 'therefore', 'moreover',
+  'furthermore', 'nevertheless', 'nonetheless', 'consequently', 'specifically',
+  'importantly', 'notably', 'conversely', 'meanwhile', 'thus', 'hence',
+  'because', 'despite', 'unless', 'instead', 'otherwise',
+]);
+
+const LATIN_PHRASE_SRC =
+  '(?:in\\s+vivo|in\\s+vitro|in\\s+situ|de\\s+novo|per\\s+se|vice\\s+versa|ad\\s+hoc|a\\s+priori|et\\s+al\\.?|e\\.g\\.,?|i\\.e\\.,?|viz\\.,?|vs\\.?)';
+const MULTI_PIVOT_SRC =
+  '(?:in\\s+contrast|on\\s+the\\s+other\\s+hand|as\\s+a\\s+result|in\\s+addition|for\\s+example|for\\s+instance|rather\\s+than|instead\\s+of|due\\s+to|such\\s+as|even\\s+though|even\\s+if|in\\s+particular|by\\s+contrast|as\\s+well\\s+as)';
+const QUANT_METRIC_SRC =
+  '(?:[<>≤≥≈±~]\\s*)?\\d[\\d,]*(?:\\.\\d+)?(?:\\s*(?:%|°|Hz|kHz|ms|min|hrs?|days?|yrs?|years?|ly|km|nm|mm|mg|mV|µV|μV|th|st|nd|rd))?';
+const QUANT_SIGNIFICANT_RE =
+  /\d{2,}|[<>≤≥≈±~.,%°]|(?:Hz|kHz|ms|min|hrs?|days?|yrs?|years?|ly|km|nm|mm|mg|mV|µV|μV|th|st|nd|rd)$/i;
 
 function buildExcludedSet(excludeWords = []) {
   const out = new Set();
@@ -377,8 +547,8 @@ function buildExcludedSet(excludeWords = []) {
 }
 
 /**
- * Renders an English sentence cleanly with optional word-top Ruby micro-glosses (<ruby><rt>)
- * and target-word highlighting or cloze masking, with zero syntactic-backbone boxes.
+ * Renders an English sentence cleanly with decoded HTML entities, optional word-top Ruby micro-glosses,
+ * optional bold/italic sentence-structure readability cues, and target-word highlighting or cloze masking.
  */
 export function renderRubySentenceHtml(text, options = {}) {
   const {
@@ -389,10 +559,11 @@ export function renderRubySentenceHtml(text, options = {}) {
     targetRegex = null,
     cloakTarget = false,
     highlightTarget = true,
+    structureHighlight = true,
   } = options;
 
-  const raw = String(text || '');
-  if (!raw) return '';
+  const decoded = decodeHtmlEntities(text);
+  if (!decoded) return '';
 
   const excluded = buildExcludedSet(excludeWords);
   const glossary = getDynamicGlossary(customLexicon);
@@ -404,23 +575,13 @@ export function renderRubySentenceHtml(text, options = {}) {
 
   let rubyUsed = 0;
   const seenRubyWords = new Set();
-  const tokenRe = /[\p{L}][\p{L}\p{M}'-]*|[^\p{L}]+/gu;
-  const out = [];
-  let m;
 
-  while ((m = tokenRe.exec(raw)) !== null) {
-    const tok = m[0];
-    if (!/^\p{L}/u.test(tok)) {
-      out.push(escapeHtmlSafe(tok));
-      continue;
-    }
-
+  const renderWordToken = (tok, insideSubSpan) => {
     const lower = tok.toLowerCase();
     const safeTok = escapeHtmlSafe(tok);
 
     if (cloakTarget && safeTargetRe && safeTargetRe.test(tok)) {
-      out.push('<mark>______</mark>');
-      continue;
+      return '<mark>______</mark>';
     }
 
     const isTargetWord = excluded.has(lower) || Boolean(safeTargetRe && safeTargetRe.test(tok));
@@ -442,13 +603,86 @@ export function renderRubySentenceHtml(text, options = {}) {
         seenRubyWords.add(lower);
         rubyUsed += 1;
         const rtCls = activeRubyMode === 'en' ? 'vt-rt vt-rt-en' : 'vt-rt vt-rt-zh';
-        out.push(`<ruby class="vt-ruby">${inner}<rt class="${rtCls}">${escapeHtmlSafe(gloss)}</rt></ruby>`);
-        continue;
+        inner = `<ruby class="vt-ruby">${inner}<rt class="${rtCls}">${escapeHtmlSafe(gloss)}</rt></ruby>`;
       }
     }
 
-    out.push(inner);
+    if (structureHighlight && !isTargetWord && !insideSubSpan && DISCOURSE_PIVOT_WORDS.has(lower)) {
+      return `<strong class="vt-conn">${inner}</strong>`;
+    }
+    return inner;
+  };
+
+  if (!structureHighlight) {
+    const tokenRe = /[\p{L}][\p{L}\p{M}'-]*|[^\p{L}]+/gu;
+    const out = [];
+    let m;
+    while ((m = tokenRe.exec(decoded)) !== null) {
+      const tok = m[0];
+      out.push(/^\p{L}/u.test(tok) ? renderWordToken(tok, false) : escapeHtmlSafe(tok));
+    }
+    return out.join('');
   }
 
-  return out.join('');
+  const inlineRe = new RegExp(
+    `(\\b${LATIN_PHRASE_SRC}(?![\\p{L}\\p{M}]))|(\\b${MULTI_PIVOT_SRC}\\b)|(${QUANT_METRIC_SRC}(?![A-Za-z0-9]))|([\\p{L}][\\p{L}\\p{M}'-]*)|([^\\p{L}\\d<>≤≥≈±~]+|.)`,
+    'giu'
+  );
+
+  const renderInlineRun = (segment, insideSubSpan) => {
+    const out = [];
+    inlineRe.lastIndex = 0;
+    let m;
+    while ((m = inlineRe.exec(segment)) !== null) {
+      const [full, latinTok, multiPivotTok, quantTok, wordTok] = m;
+      if (latinTok && !(safeTargetRe && safeTargetRe.test(full))) {
+        out.push(`<em class="vt-latin">${escapeHtmlSafe(full)}</em>`);
+      } else if (multiPivotTok && !(safeTargetRe && safeTargetRe.test(full))) {
+        out.push(`<strong class="vt-conn">${escapeHtmlSafe(full)}</strong>`);
+      } else if (quantTok) {
+        if (cloakTarget && safeTargetRe && safeTargetRe.test(full)) {
+          out.push('<mark>______</mark>');
+        } else if (QUANT_SIGNIFICANT_RE.test(full)) {
+          out.push(`<span class="vt-num">${escapeHtmlSafe(full)}</span>`);
+        } else {
+          out.push(escapeHtmlSafe(full));
+        }
+      } else if (wordTok) {
+        out.push(renderWordToken(full, insideSubSpan));
+      } else {
+        out.push(escapeHtmlSafe(full));
+      }
+    }
+    return out.join('');
+  };
+
+  const parts = [];
+  let cursor = 0;
+  const leadMatch = decoded.match(/^((?:Explanation|Summary|Note|Example|Definition|Tip|Context)\s*:)/);
+  if (leadMatch && !(safeTargetRe && safeTargetRe.test(leadMatch[1]))) {
+    parts.push(`<strong class="vt-lead">${escapeHtmlSafe(leadMatch[1])}</strong>`);
+    cursor = leadMatch[1].length;
+  }
+
+  const rest = decoded.slice(cursor);
+  const spanRe = /(\([^()\n]{1,75}\))|("[^"\n]{1,65}"|“[^”\n]{1,65}”)/g;
+  let lastIdx = 0;
+  let sm;
+  while ((sm = spanRe.exec(rest)) !== null) {
+    if (sm.index > lastIdx) {
+      parts.push(renderInlineRun(rest.slice(lastIdx, sm.index), false));
+    }
+    const [full, parenSpan] = sm;
+    if (parenSpan) {
+      parts.push(`<span class="vt-paren">${renderInlineRun(full, true)}</span>`);
+    } else {
+      parts.push(`<em class="vt-quote">${renderInlineRun(full, true)}</em>`);
+    }
+    lastIdx = spanRe.lastIndex;
+  }
+  if (lastIdx < rest.length) {
+    parts.push(renderInlineRun(rest.slice(lastIdx), false));
+  }
+
+  return parts.join('');
 }

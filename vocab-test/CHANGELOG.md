@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.29.2 (2026-12-11)
+- **Clean HTML Entity Decoding & Default-ON Sentence Structure Readability Styling**:
+  - **HTML Entity Rendering Fix (`reading.js`, `app.js`, `corpora.js`, `speech.js`)**: Added two-pass `decodeHtmlEntities()` across `renderRubySentenceHtml()`, `escapeHtml()`, `stripMarkup()`, and TTS sentence cleanup so raw entities in corpus/PubMed/OpenAlex/Math strings (e.g., `&lt;11`, `&#x202f;&lt;&#x202f;0.001`, `&#x3b2;`, `&quot;`, `&amp;sup2;`, `&equiv;`, `&#xb0;`) render cleanly as `<11`, `< 0.001`, `β`, `"`, `²`, `≡`, `°` without breaking bundled `AUDIO_MANIFEST` keys.
+  - **Sentence Structure Styling Toggle (Default ON)**: Added `sentenceStructure: true` (`srs.js`) and `#toggle-sentence-structure` (`⚙ 设置 → 句子结构增强 (粗/斜体可读性)`) with typographic hierarchy for discourse/clause connectors (`.vt-conn`, semi-bold), Latin editorial phrases (`in vivo`, `et al.`, `i.e.`, `e.g.`, `.vt-latin`, italic), quoted terms (`.vt-quote`, italic), parenthetical clarifiers (`.vt-paren`, recessed cool tone), and quantitative comparisons/metrics (`.vt-num`, tabular medium weight).
+
 ## v0.29.1 (2026-12-11)
 - **Next Category Shortcut, Stage 1 Acronym/Abbreviation Expansion, and Fuzzy-Driven Stubborn Words**:
   - **Next Category (`#btn-next-cat`)**: Added a one-click **`下一分类 → ...` / `Next Category → ...`** (or `下一词书 → ...` on final categories) button right beside `Review Category Early` in `#empty-queue`.

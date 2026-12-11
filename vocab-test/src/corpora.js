@@ -6,6 +6,8 @@
  *  - Math / Bio / Med / Chem / CS / History / Econ: StackExchange · PubMed · PubChem · OpenAlex · FreeDict · Wikipedia
  */
 
+import { decodeHtmlEntities } from './reading.js?v=0.29.2';
+
 export const BOOK_TO_DOMAIN = {
   astro: 'astro',
   lunar: 'lunar',
@@ -174,13 +176,10 @@ const SE_LABELS = {
 const BAD_SENTENCE_RE = /https?:\/\/|www\.|[{}$\\]|copyright|credit:|nasa\.gov|doi:|arxiv:|figure\s+\d|table\s+\d|section\s+\d|\[\d+\]|et al\.|we\s+(?:propose|present|investigate|examine)|in\s+this\s+(?:paper|study)|^what\s|^how\s|^why\s/i;
 
 function stripMarkup(raw) {
-  return String(raw || '')
+  const noTags = String(raw || '')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/\$\$[^$]+\$\$|\$[^$]{1,60}\$/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;/gi, "'")
+    .replace(/\$\$[^$]+\$\$|\$[^$]{1,60}\$/g, ' ');
+  return decodeHtmlEntities(noTags)
     .replace(/\s+/g, ' ')
     .trim();
 }

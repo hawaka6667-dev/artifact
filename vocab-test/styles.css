@@ -989,6 +989,68 @@ html[data-highlight-target="0"] .example-en mark {
   padding: 0;
   font-weight: inherit;
 }
+
+/* Sentence Structure Readability Cues (Default ON, Toggleable) */
+.stage1-ex-body .vt-conn,
+.example-en .vt-conn {
+  font-weight: 600;
+  color: #f8fafc;
+  text-decoration: underline;
+  text-decoration-color: rgba(148, 163, 184, 0.32);
+  text-underline-offset: 2px;
+}
+
+.stage1-ex-body .vt-lead,
+.example-en .vt-lead {
+  font-weight: 700;
+  color: #e2e8f0;
+  letter-spacing: 0.01em;
+}
+
+.stage1-ex-body .vt-latin,
+.example-en .vt-latin {
+  font-style: italic;
+  color: #cbd5e1;
+}
+
+.stage1-ex-body .vt-quote,
+.example-en .vt-quote {
+  font-style: italic;
+  color: #e2e8f0;
+}
+
+.stage1-ex-body .vt-paren,
+.example-en .vt-paren {
+  color: #9eb0c8;
+  font-size: 0.94em;
+}
+
+.stage1-ex-body .vt-num,
+.example-en .vt-num {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #e2e8f0;
+}
+
+html[data-sentence-structure="0"] .stage1-ex-body .vt-conn,
+html[data-sentence-structure="0"] .example-en .vt-conn,
+html[data-sentence-structure="0"] .stage1-ex-body .vt-lead,
+html[data-sentence-structure="0"] .example-en .vt-lead,
+html[data-sentence-structure="0"] .stage1-ex-body .vt-latin,
+html[data-sentence-structure="0"] .example-en .vt-latin,
+html[data-sentence-structure="0"] .stage1-ex-body .vt-quote,
+html[data-sentence-structure="0"] .example-en .vt-quote,
+html[data-sentence-structure="0"] .stage1-ex-body .vt-paren,
+html[data-sentence-structure="0"] .example-en .vt-paren,
+html[data-sentence-structure="0"] .stage1-ex-body .vt-num,
+html[data-sentence-structure="0"] .example-en .vt-num {
+  font-weight: inherit;
+  font-style: normal;
+  font-size: inherit;
+  color: inherit;
+  text-decoration: none;
+  letter-spacing: normal;
+}
 .example-zh { margin-top: 4px; font-size: var(--ex-zh-size); line-height: 1.42; color: #b7c4d8; overflow-wrap: anywhere; }
 .example-zh mark {
   background: transparent;

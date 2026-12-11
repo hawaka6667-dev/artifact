@@ -388,6 +388,7 @@ export function renderRubySentenceHtml(text, options = {}) {
     customLexicon = {},
     targetRegex = null,
     cloakTarget = false,
+    highlightTarget = true,
   } = options;
 
   const raw = String(text || '');
@@ -424,7 +425,7 @@ export function renderRubySentenceHtml(text, options = {}) {
 
     const isTargetWord = excluded.has(lower) || Boolean(safeTargetRe && safeTargetRe.test(tok));
     let inner = safeTok;
-    if (safeTargetRe && safeTargetRe.test(tok)) {
+    if (highlightTarget && safeTargetRe && safeTargetRe.test(tok)) {
       inner = `<mark>${safeTok}</mark>`;
     }
 

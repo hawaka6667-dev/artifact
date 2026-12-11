@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.28.3 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <title>VocabTest [HACK] v0.28.4 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.28.4" />
 </head>
 <body>
   <div class="app-shell">
@@ -15,7 +15,7 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.28.3</span>
+          <span id="app-version-badge" class="proto-tag">v0.28.4</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -116,6 +116,7 @@
               <label class="pop-row"><input type="checkbox" id="toggle-ipa-front" checked /> <span id="lbl-ipa-front">正面显示音标</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-respell" checked /> <span id="lbl-respell">显示音近拼读 (respell)</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-ex-source" checked /> <span id="lbl-ex-source">显示例句来源标签</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-highlight-target" /> <span id="lbl-highlight-target">例句高亮目标词</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-stage2-meta" checked /> <span id="lbl-stage2-meta">显示词源与词形搭配</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-card-tags" /> <span id="lbl-card-tags">显示顶栏词类/考纲标签</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-autoplay" checked /> <span id="lbl-autoplay">切词自动读单词</span></label>
@@ -399,6 +400,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js"></script>
+  <script type="module" src="./src/app.js?v=0.28.4"></script>
 </body>
 </html>

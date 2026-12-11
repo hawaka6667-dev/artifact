@@ -26,7 +26,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js';
+} from './srs.js?v=0.28.4';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -36,7 +36,7 @@ import {
   stopAllAudio,
 } from './speech.js';
 import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js';
-import { renderRubySentenceHtml } from './reading.js';
+import { renderRubySentenceHtml } from './reading.js?v=0.28.4';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -586,6 +586,7 @@ function applyUiLang(lang) {
   setText('#lbl-ipa-front', tr(norm, 'lblIpaFront'));
   setText('#lbl-respell', tr(norm, 'lblRespell'));
   setText('#lbl-ex-source', tr(norm, 'lblExSource'));
+  setText('#lbl-highlight-target', tr(norm, 'lblHighlightTarget'));
   setText('#lbl-stage2-meta', tr(norm, 'lblStage2Meta'));
   setText('#lbl-card-tags', tr(norm, 'lblCardTags'));
   setText('#lbl-autoplay', tr(norm, 'lblAutoplay'));
@@ -1181,6 +1182,7 @@ function renderStage2Full(card) {
       customLexicon: state.customLexicon,
       targetRegex: wordRegex,
       cloakTarget: false,
+      highlightTarget: Boolean(state.highlightTargetInExamples),
     });
     item.innerHTML = `
       <div class="example-top">
@@ -1534,6 +1536,7 @@ function renderCurrentCard() {
         customLexicon: state.customLexicon,
         targetRegex: wordRegex,
         cloakTarget: hideSpoilerStage1,
+        highlightTarget: Boolean(state.highlightTargetInExamples),
       });
       const speakable = hideSpoilerStage1 ? rawSentence.replace(wordRegex, 'blank') : rawSentence;
 
@@ -1669,6 +1672,7 @@ function applyTransAndRubyState() {
   root.dataset.hasVeil = hasVeil ? '1' : '0';
   root.dataset.zhPeek = peek ? '1' : '0';
   root.dataset.zhHover = hover ? '1' : '0';
+  root.dataset.highlightTarget = state.highlightTargetInExamples ? '1' : '0';
   const isHeimuVeil = transMode === 'veil';
   root.style.setProperty('--ruby-color', color);
   root.style.setProperty('--zh-text-alpha', textAlpha.toFixed(3));
@@ -2942,6 +2946,12 @@ function bindEvents() {
     saveState(state);
     renderCurrentCard();
   });
+  $('#toggle-highlight-target')?.addEventListener('change', (e) => {
+    state.highlightTargetInExamples = e.target.checked;
+    document.documentElement.dataset.highlightTarget = state.highlightTargetInExamples ? '1' : '0';
+    saveState(state);
+    renderCurrentCard();
+  });
   $('#toggle-stage2-meta').addEventListener('change', (e) => {
     state.showMetaPanel = e.target.checked;
     saveState(state);
@@ -3226,6 +3236,7 @@ function init() {
   $('#toggle-ipa-front').checked = Boolean(state.showIpaFront);
   $('#toggle-respell').checked = state.showRespell !== false;
   $('#toggle-ex-source').checked = state.showExSource !== false;
+  if ($('#toggle-highlight-target')) $('#toggle-highlight-target').checked = Boolean(state.highlightTargetInExamples);
   $('#toggle-stage2-meta').checked = state.showMetaPanel !== false;
   $('#toggle-card-tags').checked = Boolean(state.showCardTags);
   $('#toggle-autoplay').checked = Boolean(state.autoPlayAudio);

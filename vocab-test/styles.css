@@ -969,6 +969,14 @@ math.vt-math {
   padding: 0 3px;
   font-weight: 600;
 }
+html[data-highlight-target="0"] .stage1-ex-body mark,
+html[data-highlight-target="0"] .example-en mark {
+  background: transparent;
+  color: inherit;
+  border-radius: 0;
+  padding: 0;
+  font-weight: inherit;
+}
 .example-zh { margin-top: 4px; font-size: var(--ex-zh-size); line-height: 1.42; color: #b7c4d8; overflow-wrap: anywhere; }
 .example-zh mark {
   background: transparent;

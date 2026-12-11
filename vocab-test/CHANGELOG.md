@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.28.4 (2026-12-11)
+- **Optional Target-Word `<mark>` Highlight Toggle (Default OFF)**:
+  - Added `highlightTargetInExamples` (`false` by default) in `src/srs.js` and `#toggle-highlight-target` (`例句高亮目标词` / `Highlight Target Word in Examples`) inside `⚙ 设置`.
+  - Updated `renderRubySentenceHtml()` (`src/reading.js`) so example sentences no longer wrap the target word in a blue `<mark>` box by default (while still suppressing Ruby spoiler glosses on the target word), and live-toggles `<mark>` highlighting across Stage 1 and Stage 2 when enabled.
+
 ## v0.28.3 (2026-12-11)
 - **Stubborn Words (`顽固词`) & Foundational Dictionary Gap Analyzer (`底层基础词参考`)**:
   - Tracked cumulative `forgotCount` across both first-encounter and intraday retries in `src/srs.js`, automatically flagging words marked **Forgot (`不认识 / 3`) ≥ 3 times** as **Stubborn Words (`🧱 顽固词`)** with card-hero pill `#card-stubborn-pill` and a `Deck` status filter (`顽固词 (🧱)`).

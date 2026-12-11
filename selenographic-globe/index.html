@@ -474,9 +474,9 @@ var BODIES={
   src:{zh:'贴图：NASA-3D-Resources 的 “Jupiter”，只有 720×360，是单一时刻的云图。木星没有固体表面，本页的经纬度只是贴图坐标，不是 System I/II/III 经度；带与区、大红斑留给后续阶段。',en:'Texture: “Jupiter” from NASA-3D-Resources, only 720×360, a single-epoch cloud map. Jupiter has no solid surface; the lat/lon here are texture coordinates, not System I/II/III longitude. Belts, zones and the Great Red Spot are left for a later stage.'}},
  sky:{n:{zh:'天球（梅西耶）',en:'Sky (Messier)'},R:1,Rp:1,rot:'—',tilt:'—',tex:null,col:0x0d1626,emis:true,sky:true,
   src:{zh:'目录：OpenNGC（Mattia Verga 等，按仓库说明为 CC-BY-SA-4.0），J2000 赤道坐标，共 109 个梅西耶天体。M102 身份有争议（常被认为是 M101 的重复记录，或 NGC 5866），没有收。没有星图贴图，天球是暗色占位。中文名只给了少数熟知的天体。',en:'Catalogue: OpenNGC (Mattia Verga and contributors, CC-BY-SA-4.0 per the repository), J2000 equatorial coordinates, 109 Messier objects. M102 is left out because its identity is disputed (often taken as a duplicate of M101, or NGC 5866). There is no star-map texture; the sphere is a dark placeholder. Chinese names are given for a few well-known objects only.'}},
- m1:{n:{zh:'M1 蟹状星云',en:'M1 Crab Nebula'},obj:true,mid:1,model:'crab.bin',col:0x2f3fb8,R:1,Rp:1,rot:'—',tilt:'—',
-  src:{zh:'模型：文件名 CrabNebulaXrayModel_OBJexport.obj，与 Chandra 3D files 页面列出的蟹状星云 X 射线三维模型同名，由你上传（署名应为 NASA/CXC/SAO，文件本身不带署名）。为了放进页面，我把 30.8 MB 的 OBJ 转成紧凑二进制：116,855 个顶点、176,630 个面（含四边形，拆成 233,366 个三角形），约 4.2 MB；颜色取自 MTL 的蓝色，法线在浏览器里重新算。原文件单位是厘米（任意单位），没有物理尺度。',en:'Model: the file CrabNebulaXrayModel_OBJexport.obj has the same name as the Crab Nebula X-ray 3D model listed on Chandra’s 3D files page, and you uploaded it (the credit should read NASA/CXC/SAO; the file itself carries no credit). To fit the page I converted the 30.8 MB OBJ into a compact binary: 116,855 vertices and 176,630 faces (quads included, split into 233,366 triangles), about 4.2 MB. The colour comes from the blue in the MTL and normals are recomputed in the browser. The original units are centimetres (arbitrary), so there is no physical scale.'}},
- m16:{n:{zh:'M16 创生之柱',en:'M16 Pillars'},obj:true,mid:16,model:'pillars.bin',col:0xc98a4a,R:1,Rp:1,rot:'—',tilt:'—',
+ m1:{n:{zh:'M1 蟹状星云',en:'M1 Crab Nebula'},obj:true,mid:1,model:'crab.txt',col:0x2f3fb8,R:1,Rp:1,rot:'—',tilt:'—',
+  src:{zh:'模型：文件名 CrabNebulaXrayModel_OBJexport.obj，与 Chandra 3D files 页面列出的蟹状星云 X 射线三维模型同名，由你上传（署名应为 NASA/CXC/SAO，文件本身不带署名）。为了放进页面，我把 30.8 MB 的 OBJ 转成紧凑二进制：116,855 个顶点、176,630 个面（含四边形，拆成 233,366 个三角形），约 4.2 MB（以 base64 文本发布，约 5.6 MB）；颜色取自 MTL 的蓝色，法线在浏览器里重新算。原文件单位是厘米（任意单位），没有物理尺度。',en:'Model: the file CrabNebulaXrayModel_OBJexport.obj has the same name as the Crab Nebula X-ray 3D model listed on Chandra’s 3D files page, and you uploaded it (the credit should read NASA/CXC/SAO; the file itself carries no credit). To fit the page I converted the 30.8 MB OBJ into a compact binary: 116,855 vertices and 176,630 faces (quads included, split into 233,366 triangles), about 4.2 MB (published as base64 text, about 5.6 MB). The colour comes from the blue in the MTL and normals are recomputed in the browser. The original units are centimetres (arbitrary), so there is no physical scale.'}},
+ m16:{n:{zh:'M16 创生之柱',en:'M16 Pillars'},obj:true,mid:16,model:'pillars.txt',col:0xc98a4a,R:1,Rp:1,rot:'—',tilt:'—',
   src:{zh:'模型：你上传的 Pillars_model.stl，1150 个三角形，文件头是 “Uranium STLWriter”（2018-06-27）。来源和署名我还不知道，需要你告诉我。它只是创生之柱这一小块，不是整个 M16 鹰状星云。我合并了重复顶点（554 个），并把 z 轴向上改成页面的 y 轴向上。颜色只是占位。',en:'Model: the Pillars_model.stl you uploaded, 1,150 triangles, header “Uranium STLWriter” (2018-06-27). I do not know its source or credit yet; please tell me. It covers only the Pillars of Creation, a small part of M16, not the whole Eagle Nebula. I merged duplicate vertices (554) and turned z-up into the page’s y-up. The colour is only a placeholder.'}},
  sun:{n:{zh:'太阳',en:'Sun'},R:695700,Rp:695700,rot:'≈25 d',tilt:'7.25°',tex:null,col:0xffb04a,emis:true,
   src:{zh:'占位：球体只用来占位。太阳是较差自转（赤道约 25 天，高纬更慢），以后做太阳黑子研究时才需要真数据；现在没有贴图。',en:'Placeholder sphere. The Sun rotates differentially (about 25 days at the equator, slower toward the poles); real data will be needed only if sunspot work is done. No texture yet.'}}
@@ -1517,7 +1517,7 @@ function placeLabels(){
   }
 }
 
-/* ---------- 3D object models (binary: nV, nI, float32 xyz, uint32 index) ---------- */
+/* ---------- 3D object models (base64 of: nV, nI, float32 xyz, uint32 index) ---------- */
 var objMesh=null,objCache={};
 function showObj(id){
   var B=BODIES[id];
@@ -1528,7 +1528,8 @@ function showObj(id){
 function loadModel(id){
   if(objCache[id]){showObj(id);return}
   $('phb').textContent=t('phbLoad');$('phb').hidden=false;
-  fetch(BODIES[id].model).then(function(r){if(!r.ok)throw new Error('http');return r.arrayBuffer()}).then(function(buf){
+  fetch(BODIES[id].model).then(function(r){if(!r.ok)throw new Error('http');return r.text()}).then(function(b64){
+    var bin=atob(b64),u8=new Uint8Array(bin.length);for(var q=0;q<bin.length;q++)u8[q]=bin.charCodeAt(q);var buf=u8.buffer;
     var h=new Uint32Array(buf,0,2),nv=h[0],ni=h[1];
     var g=new THREE.BufferGeometry();
     g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(buf,8,nv*3),3));

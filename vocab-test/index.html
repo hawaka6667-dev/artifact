@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.29.0 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.29.0" />
+  <title>VocabTest [HACK] v0.29.1 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.29.1" />
 </head>
 <body>
   <div class="app-shell">
@@ -15,7 +15,7 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.29.0</span>
+          <span id="app-version-badge" class="proto-tag">v0.29.1</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -210,8 +210,11 @@
 
           <div id="empty-queue" class="empty-queue hidden">
             <h3 id="empty-queue-title">当前分类待学队列已清空 ✦</h3>
-            <p id="empty-queue-sub">当前分类暂无到期词条，可切换分类、词书，或提前复习。</p>
-            <button id="btn-study-again" class="primary-btn">提前复习当前分类</button>
+            <p id="empty-queue-sub">当前分类暂无到期词条，可切换下一分类、切换词书，或提前复习。</p>
+            <div class="empty-queue-actions">
+              <button id="btn-study-again" class="secondary-btn" type="button">提前复习当前分类</button>
+              <button id="btn-next-cat" class="primary-btn hidden" type="button">下一分类 →</button>
+            </div>
           </div>
 
           <!-- Decoupled Flow: Space = Toggle Hint | 1 / 2 / 3 = Direct Grade & Pass -->
@@ -429,6 +432,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.29.0"></script>
+  <script type="module" src="./src/app.js?v=0.29.1"></script>
 </body>
 </html>

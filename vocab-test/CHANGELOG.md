@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.29.1 (2026-12-11)
+- **Next Category Shortcut, Stage 1 Acronym/Abbreviation Expansion, and Fuzzy-Driven Stubborn Words**:
+  - **Next Category (`#btn-next-cat`)**: Added a one-click **`下一分类 → ...` / `Next Category → ...`** (or `下一词书 → ...` on final categories) button right beside `Review Category Early` in `#empty-queue`.
+  - **Direct Abbreviation Expansion (`WORD_ABBR_INFO` + `card.abbr`)**: Rendered crisp abbreviation/expansion badges directly on Stage 1 (e.g., `dlPFC → Dorsolateral Prefrontal Cortex`, `vmPFC → Ventromedial Prefrontal Cortex`, `PGO Waves → Ponto-Geniculo-Occipital`, `REM Sleep → Rapid Eye Movement`, `GABAergic → Gamma-Aminobutyric Acid`, plus `Abbr · DMN / EEG / PFC / UAE / And`).
+  - **Fuzzy Count Included in Stubborn Words (`srs.js`)**: Tracked cumulative `fuzzyCount` across both first-encounter and intraday fuzzy touches; words reaching `fuzzyCount ≥ 4` or `forgotCount × 2 + fuzzyCount ≥ 6` are now automatically surfaced in **Stubborn Words (`🧱 顽固词`)** and **Foundational Lexical Gap Analysis**.
+
 ## v0.29.0 (2026-12-11)
 - **Enhanced Deck Manager (`词库管理`) & Scoped Reset Progress Options (`重置进度选项`)**:
   - **Deck Manager (`view-deck`)**: Added `#deck-sort` (`默认顺序`, `顽固/难度优先`, `字母 A → Z`, `到期时间优先`), live scoped stats summary (`#deck-mgmt-bar`), batch actions (**`▶ 专项背诵`**, **`📋 导出筛选词表`**, **`↺ 重置筛选范围`**), incremental pagination (`加载更多`), per-row single-card **`↺ 重置`** (`new`), and **`🗑 删除`** for custom imported cards.

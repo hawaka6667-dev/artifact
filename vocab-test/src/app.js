@@ -11,6 +11,7 @@ import { I18N, tr } from './i18n.js';
 import { getFormulasForCard, texToMathML } from './latex_formulas.js';
 import {
   STUBBORN_FORGOT_THRESHOLD,
+  STUBBORN_FUZZY_THRESHOLD,
   applyReview,
   buildStudyQueue,
   computeDiagnostics,
@@ -27,7 +28,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.29.0';
+} from './srs.js?v=0.29.1';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,7 +38,7 @@ import {
   stopAllAudio,
 } from './speech.js';
 import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js';
-import { renderRubySentenceHtml } from './reading.js?v=0.29.0';
+import { renderRubySentenceHtml } from './reading.js?v=0.29.1';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -184,6 +185,87 @@ const GREEK_ALPHABET_INFO = {
   psi: { upper: 'Ψ', lower: 'ψ', upperCmd: '\\Psi', lowerCmd: '\\psi', en: 'Ps / ps' },
   omega: { upper: 'Ω', lower: 'ω', upperCmd: '\\Omega', lowerCmd: '\\omega', en: 'O / ō (long o)' },
 };
+
+const BOOK_ORDER = ['astro', 'lunar', 'regions', 'neuro', 'latex', 'claude'];
+
+const WORD_ABBR_INFO = {
+  // Acronyms / abbreviations -> full expansion (so user immediately knows what it abbreviates)
+  dlpfc: { zh: '缩写 · Dorsolateral Prefrontal Cortex', en: 'Expands: Dorsolateral Prefrontal Cortex' },
+  vmpfc: { zh: '缩写 · Ventromedial Prefrontal Cortex', en: 'Expands: Ventromedial Prefrontal Cortex' },
+  'rem sleep': { zh: 'REM = Rapid Eye Movement', en: 'REM = Rapid Eye Movement' },
+  'pgo waves': { zh: 'PGO = Ponto-Geniculo-Occipital', en: 'PGO = Ponto-Geniculo-Occipital' },
+  gabaergic: { zh: 'GABA = Gamma-Aminobutyric Acid', en: 'GABA = Gamma-Aminobutyric Acid' },
+
+  // Full terms -> standard abbreviation
+  'prefrontal cortex': { zh: 'Abbr · PFC', en: 'Abbr · PFC' },
+  'default mode network': { zh: 'Abbr · DMN', en: 'Abbr · DMN' },
+  'anterior cingulate cortex': { zh: 'Abbr · ACC', en: 'Abbr · ACC' },
+  'locus coeruleus': { zh: 'Abbr · LC', en: 'Abbr · LC' },
+  'ventral tegmental area': { zh: 'Abbr · VTA', en: 'Abbr · VTA' },
+  'suprachiasmatic nucleus': { zh: 'Abbr · SCN', en: 'Abbr · SCN' },
+  'slow-wave sleep': { zh: 'Abbr · SWS / N3', en: 'Abbr · SWS / N3' },
+  'sharp-wave ripple': { zh: 'Abbr · SWR', en: 'Abbr · SWR' },
+  polysomnography: { zh: 'Abbr · PSG', en: 'Abbr · PSG' },
+  electroencephalography: { zh: 'Abbr · EEG', en: 'Abbr · EEG' },
+  'signal-to-noise ratio': { zh: 'Abbr · SNR', en: 'Abbr · SNR' },
+  'united arab emirates': { zh: 'Abbr · UAE', en: 'Abbr · UAE' },
+  'papua new guinea': { zh: 'Abbr · PNG', en: 'Abbr · PNG' },
+  'large magellanic cloud': { zh: 'Abbr · LMC', en: 'Abbr · LMC' },
+  'small magellanic cloud': { zh: 'Abbr · SMC', en: 'Abbr · SMC' },
+  'sagittarius a*': { zh: 'Abbr · Sgr A*', en: 'Abbr · Sgr A*' },
+  'cygnus x-1': { zh: 'Abbr · Cyg X-1', en: 'Abbr · Cyg X-1' },
+};
+
+function getCardAbbrBadgeText(card, lang) {
+  if (!card) return '';
+  if (card.abbr) {
+    return `Abbr · ${card.abbr}`;
+  }
+  const hit = WORD_ABBR_INFO[String(card.word || '').trim().toLowerCase()];
+  if (hit) {
+    return lang === 'en' ? hit.en : hit.zh;
+  }
+  return '';
+}
+
+function getNextCategoryTarget() {
+  const curIdx = BOOK_ORDER.indexOf(activeBook);
+  const runs = ['1', '2', '3'];
+  if (activeRun !== 'all') {
+    const startIdx = Math.max(0, runs.indexOf(String(activeRun)));
+    const curCards = activeBookCards();
+    const curStats = computeRunStats(curCards, state);
+    for (let i = startIdx + 1; i < runs.length; i++) {
+      const r = runs[i];
+      if ((curStats[r]?.fresh || 0) + (curStats[r]?.dueNow || 0) > 0) {
+        return { book: activeBook, run: r, label: getBookCfg(activeBook).runs[r], isBookSwitch: false };
+      }
+    }
+    if (startIdx + 1 < runs.length) {
+      const r = runs[startIdx + 1];
+      return { book: activeBook, run: r, label: getBookCfg(activeBook).runs[r], isBookSwitch: false };
+    }
+  }
+  if (BOOK_ORDER.length > 1) {
+    for (let offset = 1; offset < BOOK_ORDER.length; offset++) {
+      const nextBook = BOOK_ORDER[(Math.max(0, curIdx) + offset) % BOOK_ORDER.length];
+      const nextStats = computeRunStats(cardsForBook(nextBook), state);
+      for (const r of runs) {
+        if ((nextStats[r]?.fresh || 0) + (nextStats[r]?.dueNow || 0) > 0) {
+          return {
+            book: nextBook,
+            run: r,
+            label: `${getBookCfg(nextBook).name} · ${getBookCfg(nextBook).runs[r]}`,
+            isBookSwitch: true,
+          };
+        }
+      }
+    }
+    const fallbackBook = BOOK_ORDER[(Math.max(0, curIdx) + 1) % BOOK_ORDER.length];
+    return { book: fallbackBook, run: '1', label: getBookCfg(fallbackBook).name, isBookSwitch: true };
+  }
+  return null;
+}
 
 function buildTargetRegex(word, card = null) {
   if (card?.kind === 'latex' && card.cloakRegex) {
@@ -1325,6 +1407,19 @@ function renderCurrentCard() {
     flashcard.classList.add('hidden');
     dock.classList.add('hidden');
     emptyEl.classList.remove('hidden');
+    const nextBtn = $('#btn-next-cat');
+    const nextTarget = getNextCategoryTarget();
+    if (nextBtn) {
+      if (nextTarget) {
+        const key = nextTarget.isBookSwitch ? 'nextBookBtn' : 'nextCatBtn';
+        nextBtn.textContent = tr(uiLang(), key, { target: nextTarget.label });
+        nextBtn.dataset.nextBook = nextTarget.book;
+        nextBtn.dataset.nextRun = nextTarget.run;
+        nextBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.add('hidden');
+      }
+    }
     return;
   }
 
@@ -1426,11 +1521,23 @@ function renderCurrentCard() {
   if (stubbornPill) {
     if (prog.stubborn) {
       const nForgot = Math.max(prog.forgotCount || 0, prog.lapses || 0);
-      stubbornPill.textContent = tr(lang, 'stubbornPillFmt', { n: nForgot });
+      const nFuzzy = Number(prog.fuzzyCount || 0);
+      const partsZh = [];
+      const partsEn = [];
+      if (nForgot > 0) {
+        partsZh.push(`忘×${nForgot}`);
+        partsEn.push(`Forgot×${nForgot}`);
+      }
+      if (nFuzzy > 0) {
+        partsZh.push(`模×${nFuzzy}`);
+        partsEn.push(`Fuzzy×${nFuzzy}`);
+      }
+      stubbornPill.textContent =
+        lang === 'en' ? `🧱 Stubborn · ${partsEn.join(' ')}` : `🧱 顽固词 · ${partsZh.join(' ')}`;
       stubbornPill.title =
         lang === 'en'
-          ? `Marked Forgot ${nForgot}× (>=${STUBBORN_FORGOT_THRESHOLD}). Saved as a stubborn word in Stats to surface missing foundational EN definition/example words for your next dictionary.`
-          : `已累计标为不认识 ${nForgot} 次（>=${STUBBORN_FORGOT_THRESHOLD}次）：已自动记为顽固词并分析释义/例句底层词汇缺口（见「统计」页）。`;
+          ? `Forgot ×${nForgot}, Fuzzy ×${nFuzzy} (threshold: Forgot >=${STUBBORN_FORGOT_THRESHOLD} or Fuzzy >=${STUBBORN_FUZZY_THRESHOLD}). Saved in Stats to surface missing foundational EN words for your next dictionary.`
+          : `不认识 ×${nForgot} · 模糊 ×${nFuzzy}（达到 不认识>=${STUBBORN_FORGOT_THRESHOLD} 或 模糊>=${STUBBORN_FUZZY_THRESHOLD} 即记为顽固词）：已沉淀底层词汇缺口至「统计」页。`;
       stubbornPill.classList.remove('hidden');
     } else {
       stubbornPill.classList.add('hidden');
@@ -1467,17 +1574,22 @@ function renderCurrentCard() {
     $('#card-subprompt').classList.remove('hidden');
   } else {
     promptEl.textContent = card.word;
+    const abbrText = getCardAbbrBadgeText(card, lang);
+    const abbrChip = abbrText ? `<span class="abbr-chip">${escapeHtml(abbrText)}</span>` : '';
+    let tailText = '';
     if (stage === 'detail' && card.kind === 'star') {
-      $('#card-subprompt').textContent = `${card.bayerShort} · mag ${card.mag}`;
-      $('#card-subprompt').classList.remove('hidden');
+      tailText = `${card.bayerShort} · mag ${card.mag}`;
     } else if (stage === 'detail' && card.kind === 'constellation') {
-      $('#card-subprompt').textContent = `gen. ${card.genitive} · ${card.abbr}`;
-      $('#card-subprompt').classList.remove('hidden');
+      tailText = `gen. ${card.genitive}`;
     } else if (stage === 'detail' && (card.kind === 'region' || card.kind === 'neuro' || String(card.kind || '').startsWith('lunar'))) {
-      $('#card-subprompt').textContent = `${card.catalogType || ''} · ${card.host || ''}`.replace(/^ · | · $/g, '');
-      $('#card-subprompt').classList.toggle('hidden', !$('#card-subprompt').textContent);
+      tailText = `${card.catalogType || ''} · ${card.host || ''}`.replace(/^ · | · $/g, '');
+    }
+    if (abbrChip || tailText) {
+      $('#card-subprompt').innerHTML = [abbrChip, tailText ? `<span>${escapeHtml(tailText)}</span>` : ''].filter(Boolean).join(' ');
+      $('#card-subprompt').classList.remove('hidden');
     } else {
       $('#card-subprompt').classList.add('hidden');
+      $('#card-subprompt').textContent = '';
     }
   }
 
@@ -2085,8 +2197,8 @@ function renderDeckList() {
     list = [...list].sort((a, b) => {
       const pa = getCardProgress(state, a.id);
       const pb = getCardProgress(state, b.id);
-      const sa = (pa.stubborn ? 100 : 0) + Math.max(pa.forgotCount || 0, pa.lapses || 0) * 5 + (2.5 - (pa.ease || 2.5)) * 4;
-      const sb = (pb.stubborn ? 100 : 0) + Math.max(pb.forgotCount || 0, pb.lapses || 0) * 5 + (2.5 - (pb.ease || 2.5)) * 4;
+      const sa = (pa.stubborn ? 100 : 0) + Math.max(pa.forgotCount || 0, pa.lapses || 0) * 5 + (pa.fuzzyCount || 0) * 2 + (2.5 - (pa.ease || 2.5)) * 4;
+      const sb = (pb.stubborn ? 100 : 0) + Math.max(pb.forgotCount || 0, pb.lapses || 0) * 5 + (pb.fuzzyCount || 0) * 2 + (2.5 - (pb.ease || 2.5)) * 4;
       return sb - sa || (a.order || 0) - (b.order || 0);
     });
   } else if (sortMode === 'alpha') {
@@ -2169,7 +2281,8 @@ function renderDeckList() {
         ? `<span class="deck-latex-badge">${escapeHtml(card.symbol || '')}</span> <code class="deck-latex-cmd">${escapeHtml(card.latexCmd || '')}</code> <strong>${escapeHtml(card.word)}</strong>`
         : `<strong>${escapeHtml(card.word)}</strong>`;
     const isCustom = String(card.id || '').startsWith('custom:');
-    const canReset = prog.status !== 'new' || prog.stubborn || (prog.forgotCount || 0) > 0;
+    const canReset = prog.status !== 'new' || prog.stubborn || (prog.forgotCount || 0) > 0 || (prog.fuzzyCount || 0) > 0;
+    const stubbornLabel = formatStubbornCounts(Math.max(prog.forgotCount || 0, prog.lapses || 0), prog.fuzzyCount || 0, lang);
     row.innerHTML = `
       <div class="deck-row-main">
         <div class="deck-row-title">
@@ -2178,7 +2291,7 @@ function renderDeckList() {
           <span class="freq-pill ${freq.badgeClass}">${escapeHtml(tr(lang, freq.i18nKey))}</span>
           <span class="badge">${escapeHtml(runBadge)}</span>
           <span class="badge badge-muted">${escapeHtml(stLabel)}</span>
-          ${prog.stubborn ? `<span class="badge badge-rose">🧱 ×${Math.max(prog.forgotCount || 0, prog.lapses || 0)}</span>` : ''}
+          ${prog.stubborn ? `<span class="badge badge-rose">🧱 ${escapeHtml(stubbornLabel)}</span>` : ''}
         </div>
         <div class="deck-row-sub">${escapeHtml(subText)}</div>
       </div>
@@ -2321,7 +2434,7 @@ function renderWordAnalytics() {
             ({ card, prog }) =>
               `<button type="button" class="weak-pill" data-card-id="${escapeHtml(card.id)}">
                 <strong>${escapeHtml(card.word)}</strong>
-                <span>${lang === 'en' ? 'L' : '忘'}${Math.max(prog.forgotCount || 0, prog.lapses || 0)} · ${escapeHtml(prog.lastRating === 'forgot' ? (lang === 'en' ? 'Forgot' : '忘') : prog.lastRating === 'fuzzy' ? (lang === 'en' ? 'Fuzzy' : '模') : formatIntervalLabel(prog.intervalDays, lang))}</span>
+                <span>${escapeHtml(formatStubbornCounts(Math.max(prog.forgotCount || 0, prog.lapses || 0), prog.fuzzyCount || 0, lang))} · ${escapeHtml(prog.lastRating === 'forgot' ? (lang === 'en' ? 'Forgot' : '忘') : prog.lastRating === 'fuzzy' ? (lang === 'en' ? 'Fuzzy' : '模') : formatIntervalLabel(prog.intervalDays, lang))}</span>
               </button>`
           )
           .join('')}
@@ -2424,10 +2537,17 @@ function analyzeStubbornLexicalGaps(stubbornCards, allCards, currentState) {
     .slice(0, 24);
 }
 
+function formatStubbornCounts(forgotCount, fuzzyCount, lang) {
+  const parts = [];
+  if (forgotCount > 0) parts.push(lang === 'en' ? `F${forgotCount}` : `忘×${forgotCount}`);
+  if (fuzzyCount > 0) parts.push(lang === 'en' ? `Z${fuzzyCount}` : `模×${fuzzyCount}`);
+  return parts.join('·') || (lang === 'en' ? 'Stubborn' : '顽固');
+}
+
 function buildNextDictSeedTsv(stubbornCards, gaps) {
   const lines = ['# word\tcategory\tsource_context'];
-  for (const { card, forgotCount } of stubbornCards) {
-    lines.push(`${card.word}\tstubborn_word (${forgotCount}x forgot)\t${card.zh || ''}`);
+  for (const { card, forgotCount, fuzzyCount = 0 } of stubbornCards) {
+    lines.push(`${card.word}\tstubborn_word (forgot:${forgotCount}, fuzzy:${fuzzyCount})\t${card.zh || ''}`);
   }
   for (const g of gaps) {
     const bucket = g.inDeck ? 'in_deck_unmastered' : 'missing_foundational_candidate';
@@ -2442,8 +2562,8 @@ function renderStubbornGapPanel(diag, allCards, lang) {
   const stubborn = diag.stubbornCards || [];
   if (!stubborn.length) {
     host.innerHTML = `
-      <div class="detail-label" style="margin-top:6px">${escapeHtml(lang === 'en' ? `🧱 Stubborn Words & Next-Dict Foundation (>=${STUBBORN_FORGOT_THRESHOLD}× Forgot)` : `🧱 顽固词沉淀与下版词典底层词汇缺口 (不认识 ≥${STUBBORN_FORGOT_THRESHOLD} 次)`)}</div>
-      <div class="muted" style="font-size:11px;margin-top:4px">${escapeHtml(lang === 'en' ? `Words marked Forgot ${STUBBORN_FORGOT_THRESHOLD}+ times automatically collect here, extracting underlying EN definition/example words to guide your next foundational dictionary.` : `累计标为「不认识」≥ ${STUBBORN_FORGOT_THRESHOLD} 次的词会自动沉淀于此，并提取其英文释义与例句中的未掌握底层词，作为下一次构建更基础词典的参考。`)}</div>
+      <div class="detail-label" style="margin-top:6px">${escapeHtml(lang === 'en' ? `🧱 Stubborn Words & Next-Dict Foundation (Forgot >=${STUBBORN_FORGOT_THRESHOLD} or Fuzzy >=${STUBBORN_FUZZY_THRESHOLD})` : `🧱 顽固词沉淀与下版词典底层词汇缺口 (不认识≥${STUBBORN_FORGOT_THRESHOLD} / 模糊≥${STUBBORN_FUZZY_THRESHOLD})`)}</div>
+      <div class="muted" style="font-size:11px;margin-top:4px">${escapeHtml(lang === 'en' ? `Words marked Forgot ${STUBBORN_FORGOT_THRESHOLD}+ times or Fuzzy ${STUBBORN_FUZZY_THRESHOLD}+ times automatically collect here, extracting underlying EN definition/example words to guide your next foundational dictionary.` : `累计标为「不认识」≥${STUBBORN_FORGOT_THRESHOLD} 次或「模糊」≥${STUBBORN_FUZZY_THRESHOLD} 次的词会自动沉淀于此，并提取其英文释义与例句中的未掌握底层词，作为下一次构建更基础词典的参考。`)}</div>
     `;
     return;
   }
@@ -2451,11 +2571,11 @@ function renderStubbornGapPanel(diag, allCards, lang) {
   const gaps = analyzeStubbornLexicalGaps(stubborn, allCards, state);
   const pillsHtml = stubborn
     .map(
-      ({ card, forgotCount }) => `
+      ({ card, forgotCount, fuzzyCount = 0 }) => `
       <span class="stubborn-pill-item">
         <button type="button" class="stubborn-jump-btn" data-stubborn-id="${escapeHtml(card.id)}">
           <strong>${escapeHtml(card.word)}</strong>
-          <span class="stubborn-count">${lang === 'en' ? `×${forgotCount}` : `忘×${forgotCount}`}</span>
+          <span class="stubborn-count">${escapeHtml(formatStubbornCounts(forgotCount, fuzzyCount, lang))}</span>
         </button>
         <button type="button" class="stubborn-dismiss-btn" data-dismiss-stubborn="${escapeHtml(card.id)}" title="${escapeHtml(lang === 'en' ? 'Dismiss stubborn tag' : '移出顽固词清单')}">✕</button>
       </span>`
@@ -3168,6 +3288,26 @@ function bindEvents() {
     lastGradedId = null;
     stage = 'recall';
     currentCard = null;
+    refreshQueueAndCard(false);
+    playStudyAudioSequence(currentCard, { withExample: false });
+  });
+
+  $('#btn-next-cat')?.addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    const nextBook = btn.dataset.nextBook || activeBook;
+    const nextRun = btn.dataset.nextRun || '1';
+    sessionOverrideQueue = null;
+    if (nextBook !== activeBook) {
+      activeBook = nextBook;
+      state.activeBook = nextBook;
+      saveState(state);
+    }
+    activeRun = nextRun;
+    stage = 'recall';
+    detailAutoPlayedCardId = null;
+    currentCard = null;
+    syncDeckFilterLabels();
+    syncResetScopeLabels();
     refreshQueueAndCard(false);
     playStudyAudioSequence(currentCard, { withExample: false });
   });

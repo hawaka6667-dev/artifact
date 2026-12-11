@@ -10,6 +10,7 @@ const LEGACY_KEY = 'astro_memo_state_v1';
 const DAY_MS = 86400_000;
 
 export const STUBBORN_FORGOT_THRESHOLD = 3;
+export const STUBBORN_FUZZY_THRESHOLD = 4;
 
 export const INTRADAY_CONFIG = {
   forgotPassesRequired: 2,
@@ -164,8 +165,14 @@ export function saveState(state) {
 
 export function isCardStubborn(prog) {
   if (!prog || prog.stubbornDismissed) return false;
-  const count = Math.max(Number(prog.forgotCount || 0), Number(prog.lapses || 0));
-  return Boolean(prog.stubborn || count >= STUBBORN_FORGOT_THRESHOLD);
+  const forgotCount = Math.max(Number(prog.forgotCount || 0), Number(prog.lapses || 0));
+  const fuzzyCount = Number(prog.fuzzyCount || 0);
+  return Boolean(
+    prog.stubborn ||
+      forgotCount >= STUBBORN_FORGOT_THRESHOLD ||
+      fuzzyCount >= STUBBORN_FUZZY_THRESHOLD ||
+      forgotCount * 2 + fuzzyCount >= 6
+  );
 }
 
 export function getCardProgress(state, cardId) {
@@ -177,6 +184,7 @@ export function getCardProgress(state, cardId) {
       ease: 2.5,
       lapses: 0,
       forgotCount: 0,
+      fuzzyCount: 0,
       stubborn: false,
       stubbornDismissed: false,
       dueAt: 0,
@@ -186,11 +194,13 @@ export function getCardProgress(state, cardId) {
     };
   }
   const forgotCount = Math.max(Number(raw.forgotCount || 0), Number(raw.lapses || 0));
+  const fuzzyCount = Number(raw.fuzzyCount || 0);
   return {
     ...raw,
     forgotCount,
+    fuzzyCount,
     stubbornDismissed: Boolean(raw.stubbornDismissed),
-    stubborn: isCardStubborn({ ...raw, forgotCount }),
+    stubborn: isCardStubborn({ ...raw, forgotCount, fuzzyCount }),
   };
 }
 
@@ -213,13 +223,16 @@ export function resetProgressScope(state, { scope = 'all', cardIds = [], keepStu
   const clearCardEntry = (id) => {
     const cur = state.progress?.[id];
     if (!cur) return false;
-    if (keepStubborn && (cur.stubborn || (cur.forgotCount || 0) > 0 || (cur.lapses || 0) > 0)) {
+    if (keepStubborn && (cur.stubborn || (cur.forgotCount || 0) > 0 || (cur.fuzzyCount || 0) > 0 || (cur.lapses || 0) > 0)) {
+      const fCount = Math.max(Number(cur.forgotCount || 0), Number(cur.lapses || 0));
+      const zCount = Number(cur.fuzzyCount || 0);
       state.progress[id] = {
         reps: 0,
         intervalDays: 0,
         ease: 2.5,
         lapses: Number(cur.lapses || 0),
-        forgotCount: Math.max(Number(cur.forgotCount || 0), Number(cur.lapses || 0)),
+        forgotCount: fCount,
+        fuzzyCount: zCount,
         stubborn: Boolean(cur.stubborn),
         stubbornDismissed: Boolean(cur.stubbornDismissed),
         dueAt: 0,
@@ -310,6 +323,7 @@ export function pruneStaleIntraday(state, now = Date.now()) {
 export function computeNextProgress(prev, rating, now = Date.now()) {
   let { reps, intervalDays, ease, lapses } = prev;
   let forgotCount = Math.max(Number(prev.forgotCount || 0), Number(lapses || 0));
+  let fuzzyCount = Number(prev.fuzzyCount || 0);
   let stubbornDismissed = Boolean(prev.stubbornDismissed);
   let status = 'learning';
 
@@ -321,6 +335,8 @@ export function computeNextProgress(prev, rating, now = Date.now()) {
     ease = Math.max(1.3, ease - 0.2);
     intervalDays = 1;
   } else if (rating === 'fuzzy') {
+    fuzzyCount += 1;
+    stubbornDismissed = false;
     ease = Math.max(1.3, ease - 0.08);
     if (reps === 0) {
       reps = 1;
@@ -353,8 +369,9 @@ export function computeNextProgress(prev, rating, now = Date.now()) {
     ease,
     lapses,
     forgotCount,
+    fuzzyCount,
     stubbornDismissed,
-    stubborn: !stubbornDismissed && Math.max(forgotCount, lapses) >= STUBBORN_FORGOT_THRESHOLD,
+    stubborn: isCardStubborn({ forgotCount, lapses, fuzzyCount, stubbornDismissed }),
     dueAt: now + intervalDays * DAY_MS,
     status,
     wellFamiliar: rating === 'wellFamiliar' ? true : false,
@@ -543,6 +560,16 @@ export function applyReview(state, cardMetaOrId, rating, now = Date.now(), scope
       }
     } else if (rating === 'fuzzy') {
       entry.fuzzyTouches = (entry.fuzzyTouches || 0) + 1;
+      const curProg = { ...getCardProgress(state, cardId) };
+      const nextFuzzy = Number(curProg.fuzzyCount || 0) + 1;
+      state.progress[cardId] = {
+        ...curProg,
+        fuzzyCount: nextFuzzy,
+        stubbornDismissed: false,
+        stubborn: isCardStubborn({ ...curProg, fuzzyCount: nextFuzzy, stubbornDismissed: false }),
+        lastRating: 'fuzzy',
+        updatedAt: now,
+      };
       // MaiMemo "允许模糊完成复习": avoid endless 0/2 reset loops when fuzzy repeats
       if (state.allowFuzzyGraduate !== false && entry.fuzzyTouches >= INTRADAY_CONFIG.maxFuzzyTouchesPerDay) {
         state.intraday.splice(existingIdx, 1);
@@ -572,7 +599,7 @@ export function applyReview(state, cardMetaOrId, rating, now = Date.now(), scope
         ...curProg,
         forgotCount: nextForgot,
         stubbornDismissed: false,
-        stubborn: Math.max(nextForgot, Number(curProg.lapses || 0)) >= STUBBORN_FORGOT_THRESHOLD,
+        stubborn: isCardStubborn({ ...curProg, forgotCount: nextForgot, stubbornDismissed: false }),
         lastRating: 'forgot',
         updatedAt: now,
       };
@@ -777,26 +804,30 @@ export function computeDiagnostics(allCards, state, now = Date.now()) {
 
   for (const card of allCards) {
     const p = getCardProgress(state, card.id);
-    if (p.status === 'new' && !p.stubborn && (p.forgotCount || 0) === 0) continue;
+    if (p.status === 'new' && !p.stubborn && (p.forgotCount || 0) === 0 && (p.fuzzyCount || 0) === 0) continue;
     totalLapses += p.lapses || 0;
+    const fCount = Math.max(p.forgotCount || 0, p.lapses || 0);
+    const zCount = Number(p.fuzzyCount || 0);
     if (p.stubborn) {
       stubbornCards.push({
         card,
         prog: p,
-        forgotCount: Math.max(p.forgotCount || 0, p.lapses || 0),
+        forgotCount: fCount,
+        fuzzyCount: zCount,
+        weight: fCount * 2 + zCount,
       });
     }
     if ((p.lapses || 0) >= 1 || p.lastRating === 'fuzzy' || p.lastRating === 'forgot' || p.ease <= 2.25 || p.stubborn) {
       hardCards.push({
         card,
         prog: p,
-        difficultyScore: (p.forgotCount || p.lapses || 0) * 3 + (p.lastRating === 'forgot' ? 2 : p.lastRating === 'fuzzy' ? 1 : 0) + (2.5 - p.ease) * 2,
+        difficultyScore: fCount * 3 + zCount * 1.4 + (p.lastRating === 'forgot' ? 2 : p.lastRating === 'fuzzy' ? 1 : 0) + (2.5 - p.ease) * 2,
       });
     }
   }
 
   hardCards.sort((a, b) => b.difficultyScore - a.difficultyScore || a.prog.ease - b.prog.ease);
-  stubbornCards.sort((a, b) => b.forgotCount - a.forgotCount || b.prog.lapses - a.prog.lapses || a.prog.ease - b.prog.ease);
+  stubbornCards.sort((a, b) => b.weight - a.weight || b.forgotCount - a.forgotCount || b.fuzzyCount - a.fuzzyCount || a.prog.ease - b.prog.ease);
 
   const today = todayKey(now);
   const activeIntraday = (state.intraday || []).filter((i) => i.dayKey === today);

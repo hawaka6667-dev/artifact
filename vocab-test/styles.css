@@ -990,38 +990,46 @@ html[data-highlight-target="0"] .example-en mark {
   font-weight: inherit;
 }
 
-/* Sentence Structure Readability Cues (Default ON, Toggleable) */
+/* Sentence Structure Readability Cues (Color + Bold/Italic + Wavy Underline, Default ON) */
 .stage1-ex-body .vt-conn,
 .example-en .vt-conn {
   font-weight: 600;
-  color: #f8fafc;
-  text-decoration: underline;
-  text-decoration-color: rgba(148, 163, 184, 0.32);
-  text-underline-offset: 2px;
+  color: #fcd34d;
+  text-decoration: underline wavy rgba(251, 191, 36, 0.56);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.2px;
+}
+
+.stage1-ex-body .vt-conn-flow,
+.example-en .vt-conn-flow {
+  color: #6ee7b7;
+  text-decoration: underline dotted rgba(110, 231, 183, 0.54);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.2px;
 }
 
 .stage1-ex-body .vt-lead,
 .example-en .vt-lead {
   font-weight: 700;
-  color: #e2e8f0;
+  color: #38bdf8;
   letter-spacing: 0.01em;
 }
 
 .stage1-ex-body .vt-latin,
 .example-en .vt-latin {
   font-style: italic;
-  color: #cbd5e1;
+  color: #c4b5fd;
 }
 
 .stage1-ex-body .vt-quote,
 .example-en .vt-quote {
   font-style: italic;
-  color: #e2e8f0;
+  color: #fed7aa;
 }
 
 .stage1-ex-body .vt-paren,
 .example-en .vt-paren {
-  color: #9eb0c8;
+  color: #93a8c7;
   font-size: 0.94em;
 }
 
@@ -1029,7 +1037,7 @@ html[data-highlight-target="0"] .example-en mark {
 .example-en .vt-num {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: #e2e8f0;
+  color: #a5f3fc;
 }
 
 html[data-sentence-structure="0"] .stage1-ex-body .vt-conn,

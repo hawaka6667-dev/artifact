@@ -6,8 +6,8 @@ import { LATEX_DECK } from '../data/latex_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.29.2';
-import { I18N, tr } from './i18n.js?v=0.29.2';
+import { APP_VERSION } from './version.js?v=0.29.3';
+import { I18N, tr } from './i18n.js?v=0.29.3';
 import { getFormulasForCard, texToMathML } from './latex_formulas.js';
 import {
   STUBBORN_FORGOT_THRESHOLD,
@@ -28,7 +28,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.29.2';
+} from './srs.js?v=0.29.3';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -36,9 +36,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.29.2';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js?v=0.29.2';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.29.2';
+} from './speech.js?v=0.29.3';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js?v=0.29.3';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.29.3';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -100,12 +100,12 @@ const BOOK_CARD_MAP = {
 };
 
 const state = loadState();
-let activeBook = state.activeBook || 'astro';
-let activeView = 'study';
-let activeRun = '1';
-let starDirection = 'star-to-bayer';
+let activeBook = BOOK_CARD_MAP[state.activeBook] ? state.activeBook : 'astro';
+let activeView = ['study', 'deck', 'stats', 'import', 'ref'].includes(state.activeView) ? state.activeView : 'study';
+let activeRun = state.activeRun || '1';
+let starDirection = state.starDirection === 'bayer-to-star' ? 'bayer-to-star' : 'star-to-bayer';
 let currentCard = null;
-let stage = 'recall'; // 'recall' (confirm Space) | 'detail' (grade 1/2/3)
+let stage = state.activeStage === 'detail' ? 'detail' : 'recall'; // 'recall' (confirm Space) | 'detail' (grade 1/2/3)
 let interpEditorOpen = false;
 let interpOptsOpen = false;
 let expandedOverflowCardId = null;
@@ -578,6 +578,101 @@ function getCuratedExamples(card) {
   };
 }
 
+function persistSessionPosition() {
+  const nextBook = activeBook || 'astro';
+  const nextRun = String(activeRun || '1');
+  const nextView = activeView || 'study';
+  const nextDir = starDirection === 'bayer-to-star' ? 'bayer-to-star' : 'star-to-bayer';
+  const nextCardId = currentCard ? currentCard.id : null;
+  const nextStage = currentCard && stage === 'detail' ? 'detail' : 'recall';
+  const nextOverride = Array.isArray(sessionOverrideQueue) ? sessionOverrideQueue.map((c) => c.id) : [];
+
+  const prevOverride = Array.isArray(state.sessionOverrideIds) ? state.sessionOverrideIds : [];
+  const sameOverride =
+    prevOverride.length === nextOverride.length && prevOverride.every((id, i) => id === nextOverride[i]);
+
+  if (
+    state.activeBook === nextBook &&
+    state.activeRun === nextRun &&
+    state.activeView === nextView &&
+    state.starDirection === nextDir &&
+    (state.activeCardId || null) === nextCardId &&
+    state.activeStage === nextStage &&
+    sameOverride
+  ) {
+    return;
+  }
+
+  state.activeBook = nextBook;
+  state.activeRun = nextRun;
+  state.activeView = nextView;
+  state.starDirection = nextDir;
+  state.activeCardId = nextCardId;
+  state.activeStage = nextStage;
+  state.sessionOverrideIds = nextOverride;
+  saveState(state);
+}
+
+function persistDeckFilters() {
+  state.deckFilters = {
+    search: $('#deck-search')?.value || '',
+    run: $('#deck-filter-run')?.value || 'all',
+    status: $('#deck-filter-status')?.value || 'all',
+    sort: $('#deck-sort')?.value || 'order',
+  };
+  saveState(state);
+}
+
+function restorePersistedSession() {
+  activeBook = BOOK_CARD_MAP[state.activeBook] ? state.activeBook : 'astro';
+  const runsCfg = getBookCfg(activeBook).runs || {};
+  activeRun = Object.prototype.hasOwnProperty.call(runsCfg, String(state.activeRun)) ? String(state.activeRun) : '1';
+  activeView = ['study', 'deck', 'stats', 'import', 'ref'].includes(state.activeView) ? state.activeView : 'study';
+  starDirection = state.starDirection === 'bayer-to-star' ? 'bayer-to-star' : 'star-to-bayer';
+  stage = state.activeStage === 'detail' ? 'detail' : 'recall';
+
+  $$('#star-direction-wrap .seg-btn').forEach((btn) =>
+    btn.classList.toggle('active', btn.dataset.dir === starDirection)
+  );
+
+  const df = state.deckFilters || {};
+  if ($('#deck-search')) $('#deck-search').value = typeof df.search === 'string' ? df.search : '';
+  if ($('#deck-filter-run') && ['all', '1', '2', '3'].includes(String(df.run))) {
+    $('#deck-filter-run').value = String(df.run);
+  }
+  if ($('#deck-filter-status') && ['all', 'new', 'learning', 'mastered', 'stubborn'].includes(df.status)) {
+    $('#deck-filter-status').value = df.status;
+  }
+  if ($('#deck-sort') && ['order', 'hard', 'alpha', 'due'].includes(df.sort)) {
+    $('#deck-sort').value = df.sort;
+  }
+
+  const savedOverrideIds = Array.isArray(state.sessionOverrideIds) ? state.sessionOverrideIds : [];
+  if (savedOverrideIds.length) {
+    const restoredQueue = savedOverrideIds.map((id) => findCardById(id)).filter(Boolean);
+    sessionOverrideQueue = restoredQueue.length ? restoredQueue : null;
+  } else {
+    sessionOverrideQueue = null;
+  }
+
+  if (sessionOverrideQueue?.length) {
+    currentCard = sessionOverrideQueue.find((c) => c.id === state.activeCardId) || sessionOverrideQueue[0];
+  } else if (state.activeCardId) {
+    const savedCard = findCardById(state.activeCardId);
+    const matchesBook = savedCard && (savedCard.book || 'astro') === activeBook;
+    const matchesRun = savedCard && (activeRun === 'all' || Number(savedCard.run) === Number(activeRun) || stage === 'detail');
+    if (matchesBook && matchesRun) {
+      currentCard = savedCard;
+    } else {
+      currentCard = null;
+      stage = 'recall';
+    }
+  } else {
+    currentCard = null;
+    stage = 'recall';
+  }
+}
+
 function switchView(viewName) {
   activeView = viewName;
   $$('.nav-btn[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === viewName));
@@ -593,6 +688,7 @@ function switchView(viewName) {
   if (viewName === 'import') syncResetScopeLabels();
   if (viewName === 'stats') renderStats();
   if (viewName === 'ref') renderRefView();
+  persistSessionPosition();
 }
 
 function syncResetScopeLabels() {
@@ -1422,9 +1518,11 @@ function renderCurrentCard() {
         nextBtn.classList.add('hidden');
       }
     }
+    persistSessionPosition();
     return;
   }
 
+  persistSessionPosition();
   flashcard.classList.remove('hidden');
   dock.classList.remove('hidden');
   emptyEl.classList.add('hidden');
@@ -3396,17 +3494,23 @@ function bindEvents() {
 
   $('#deck-search').addEventListener('input', () => {
     deckVisibleLimit = 200;
+    persistDeckFilters();
     renderDeckList();
   });
   $('#deck-filter-run').addEventListener('change', () => {
     deckVisibleLimit = 200;
+    persistDeckFilters();
     renderDeckList();
   });
   $('#deck-filter-status').addEventListener('change', () => {
     deckVisibleLimit = 200;
+    persistDeckFilters();
     renderDeckList();
   });
-  $('#deck-sort')?.addEventListener('change', renderDeckList);
+  $('#deck-sort')?.addEventListener('change', () => {
+    persistDeckFilters();
+    renderDeckList();
+  });
 
   $('#btn-deck-study-filtered')?.addEventListener('click', () => {
     if (!lastFilteredDeckCards.length) return;
@@ -3553,6 +3657,10 @@ function bindEvents() {
       state.uiLang = applyUiLang(state.uiLang || 'zh');
       activeBook = state.activeBook || 'astro';
       activeRun = '1';
+      activeView = 'study';
+      starDirection = 'star-to-bayer';
+    } else if (scope === 'all') {
+      activeRun = '1';
     }
 
     sessionOverrideQueue = null;
@@ -3561,6 +3669,7 @@ function bindEvents() {
     detailAutoPlayedCardId = null;
     currentCard = null;
     stage = 'recall';
+    persistSessionPosition();
     syncPrevWordButton();
     syncDeckFilterLabels();
     syncResetScopeLabels();
@@ -3645,11 +3754,17 @@ function init() {
   applyTransAndRubyState();
   syncVoiceLabel();
   initArtifactLinks({ baseRoot: '../', fromArtifact: 'vocab-test', theme: 'dark', lang: state.uiLang || 'zh' });
+  restorePersistedSession();
   bindEvents();
   applyUiLang(state.uiLang || 'zh');
+  if (activeView !== 'study') {
+    switchView(activeView);
+  }
   syncPrevWordButton();
-  refreshQueueAndCard(false);
-  playStudyAudioSequence(currentCard, { withExample: false });
+  refreshQueueAndCard(true);
+  if (activeView === 'study' && currentCard) {
+    playStudyAudioSequence(currentCard, { withExample: false });
+  }
 }
 
 init();

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.29.3 (2026-12-11)
+- **Colored + Wavy-Underline Sentence Structure Cues & Full Session Resume Across Refresh**:
+  - **Richer Semantic Colors & Short Wavy Underlines (`reading.js`, `styles.css`)**: Distinguished contrastive discourse pivots (amber `#fcd34d` bold + wavy underline `.vt-conn`) from causal/additive connectors (mint `#6ee7b7` bold + dotted underline `.vt-conn-flow`), paired with sky-blue lead-in labels (`.vt-lead`), lavender italic Latin terms (`.vt-latin`), warm-peach italic quotes (`.vt-quote`), cool-slate parentheticals (`.vt-paren`), and ice-cyan tabular metrics (`.vt-num`), all toggleable via `#toggle-sentence-structure` (default ON).
+  - **Seamless Reload / Refresh Resume (`srs.js`, `app.js`)**: Persisted `activeBook`, `activeRun`, `activeView`, `activeCardId`, `activeStage` (`recall` / `detail`), `starDirection`, `sessionOverrideIds`, and `deckFilters` in `localStorage` and restored the exact study position on page refresh.
+
 ## v0.29.2 (2026-12-11)
 - **Clean HTML Entity Decoding & Default-ON Sentence Structure Readability Styling**:
   - **HTML Entity Rendering Fix (`reading.js`, `app.js`, `corpora.js`, `speech.js`)**: Added two-pass `decodeHtmlEntities()` across `renderRubySentenceHtml()`, `escapeHtml()`, `stripMarkup()`, and TTS sentence cleanup so raw entities in corpus/PubMed/OpenAlex/Math strings (e.g., `&lt;11`, `&#x202f;&lt;&#x202f;0.001`, `&#x3b2;`, `&quot;`, `&amp;sup2;`, `&equiv;`, `&#xb0;`) render cleanly as `<11`, `< 0.001`, `β`, `"`, `²`, `≡`, `°` without breaking bundled `AUDIO_MANIFEST` keys.

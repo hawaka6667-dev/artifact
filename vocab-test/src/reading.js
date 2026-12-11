@@ -512,19 +512,24 @@ function escapeHtmlSafe(str) {
     .replace(/'/g, '&#39;');
 }
 
-const DISCOURSE_PIVOT_WORDS = new Set([
-  'however', 'although', 'though', 'whereas', 'while', 'therefore', 'moreover',
-  'furthermore', 'nevertheless', 'nonetheless', 'consequently', 'specifically',
-  'importantly', 'notably', 'conversely', 'meanwhile', 'thus', 'hence',
-  'because', 'despite', 'unless', 'instead', 'otherwise',
+const CONTRAST_PIVOT_WORDS = new Set([
+  'however', 'although', 'though', 'whereas', 'while', 'despite', 'unless',
+  'nevertheless', 'nonetheless', 'conversely', 'instead', 'otherwise',
+]);
+
+const FLOW_PIVOT_WORDS = new Set([
+  'therefore', 'moreover', 'furthermore', 'consequently', 'specifically',
+  'importantly', 'notably', 'meanwhile', 'thus', 'hence', 'because', 'since',
 ]);
 
 const LATIN_PHRASE_SRC =
   '(?:in\\s+vivo|in\\s+vitro|in\\s+situ|de\\s+novo|per\\s+se|vice\\s+versa|ad\\s+hoc|a\\s+priori|et\\s+al\\.?|e\\.g\\.,?|i\\.e\\.,?|viz\\.,?|vs\\.?)';
-const MULTI_PIVOT_SRC =
-  '(?:in\\s+contrast|on\\s+the\\s+other\\s+hand|as\\s+a\\s+result|in\\s+addition|for\\s+example|for\\s+instance|rather\\s+than|instead\\s+of|due\\s+to|such\\s+as|even\\s+though|even\\s+if|in\\s+particular|by\\s+contrast|as\\s+well\\s+as)';
+const CONTRAST_MULTI_SRC =
+  '(?:in\\s+contrast|on\\s+the\\s+other\\s+hand|rather\\s+than|instead\\s+of|even\\s+though|even\\s+if|by\\s+contrast)';
+const FLOW_MULTI_SRC =
+  '(?:as\\s+a\\s+result|in\\s+addition|for\\s+example|for\\s+instance|due\\s+to|such\\s+as|in\\s+particular|as\\s+well\\s+as)';
 const QUANT_METRIC_SRC =
-  '(?:[<>≤≥≈±~]\\s*)?\\d[\\d,]*(?:\\.\\d+)?(?:\\s*(?:%|°|Hz|kHz|ms|min|hrs?|days?|yrs?|years?|ly|km|nm|mm|mg|mV|µV|μV|th|st|nd|rd))?';
+  '(?:[<>≤≥≈±~]\\s*)?(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?(?:\\s*(?:%|°|Hz|kHz|ms|min|hrs?|days?|yrs?|years?|ly|km|nm|mm|mg|mV|µV|μV|th|st|nd|rd))?';
 const QUANT_SIGNIFICANT_RE =
   /\d{2,}|[<>≤≥≈±~.,%°]|(?:Hz|kHz|ms|min|hrs?|days?|yrs?|years?|ly|km|nm|mm|mg|mV|µV|μV|th|st|nd|rd)$/i;
 
@@ -607,8 +612,13 @@ export function renderRubySentenceHtml(text, options = {}) {
       }
     }
 
-    if (structureHighlight && !isTargetWord && !insideSubSpan && DISCOURSE_PIVOT_WORDS.has(lower)) {
-      return `<strong class="vt-conn">${inner}</strong>`;
+    if (structureHighlight && !isTargetWord && !insideSubSpan) {
+      if (CONTRAST_PIVOT_WORDS.has(lower)) {
+        return `<strong class="vt-conn vt-conn-contrast">${inner}</strong>`;
+      }
+      if (FLOW_PIVOT_WORDS.has(lower)) {
+        return `<strong class="vt-conn vt-conn-flow">${inner}</strong>`;
+      }
     }
     return inner;
   };
@@ -625,7 +635,7 @@ export function renderRubySentenceHtml(text, options = {}) {
   }
 
   const inlineRe = new RegExp(
-    `(\\b${LATIN_PHRASE_SRC}(?![\\p{L}\\p{M}]))|(\\b${MULTI_PIVOT_SRC}\\b)|(${QUANT_METRIC_SRC}(?![A-Za-z0-9]))|([\\p{L}][\\p{L}\\p{M}'-]*)|([^\\p{L}\\d<>≤≥≈±~]+|.)`,
+    `(\\b${LATIN_PHRASE_SRC}(?![\\p{L}\\p{M}]))|(\\b${CONTRAST_MULTI_SRC}\\b)|(\\b${FLOW_MULTI_SRC}\\b)|(${QUANT_METRIC_SRC}(?![A-Za-z0-9]))|([\\p{L}][\\p{L}\\p{M}'-]*)|([^\\p{L}\\d<>≤≥≈±~]+|.)`,
     'giu'
   );
 
@@ -634,11 +644,13 @@ export function renderRubySentenceHtml(text, options = {}) {
     inlineRe.lastIndex = 0;
     let m;
     while ((m = inlineRe.exec(segment)) !== null) {
-      const [full, latinTok, multiPivotTok, quantTok, wordTok] = m;
+      const [full, latinTok, contrastMultiTok, flowMultiTok, quantTok, wordTok] = m;
       if (latinTok && !(safeTargetRe && safeTargetRe.test(full))) {
         out.push(`<em class="vt-latin">${escapeHtmlSafe(full)}</em>`);
-      } else if (multiPivotTok && !(safeTargetRe && safeTargetRe.test(full))) {
-        out.push(`<strong class="vt-conn">${escapeHtmlSafe(full)}</strong>`);
+      } else if (contrastMultiTok && !(safeTargetRe && safeTargetRe.test(full))) {
+        out.push(`<strong class="vt-conn vt-conn-contrast">${escapeHtmlSafe(full)}</strong>`);
+      } else if (flowMultiTok && !(safeTargetRe && safeTargetRe.test(full))) {
+        out.push(`<strong class="vt-conn vt-conn-flow">${escapeHtmlSafe(full)}</strong>`);
       } else if (quantTok) {
         if (cloakTarget && safeTargetRe && safeTargetRe.test(full)) {
           out.push('<mark>______</mark>');

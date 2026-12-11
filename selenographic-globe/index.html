@@ -158,6 +158,9 @@ section{display:flex;flex-direction:column;gap:16px}
 #audModal .tbl td:first-child{white-space:normal}
 [hidden]{display:none!important}
 .btn.yagni{border-style:dashed;color:var(--muted)}
+.tg{font:600 9px/1 var(--mono);margin-left:5px;vertical-align:super;letter-spacing:.04em;opacity:.8}
+.bnote{margin-top:10px;max-width:760px;font:12px/1.55 var(--mono);color:var(--muted);border-left:3px solid var(--accent);padding:3px 10px}
+.btn[disabled]{opacity:.6;cursor:not-allowed;border-style:dotted}
 .bodies{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .phb{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:calc(100% - 24px);font:500 11px/1.4 var(--mono);color:var(--stage-fg);background:rgba(10,12,15,.8);border:1px dashed var(--stage-accent);padding:6px 10px;text-align:center;pointer-events:none}
 .modal{position:fixed;inset:0;z-index:40;background:rgba(5,7,9,.62);display:flex;justify-content:center;align-items:flex-start;overflow:auto;
@@ -189,6 +192,7 @@ section{display:flex;flex-direction:column;gap:16px}
     <h1 data-i18n="title">月面地理球仪</h1>
     <p class="lede" data-i18n="lede"></p>
     <div class="bodies" id="bodySw" role="group"></div>
+    <div class="bnote" id="bodyNote" hidden></div>
   </header>
 
   <div class="bench">
@@ -455,8 +459,8 @@ var MOON_FEATURES=FEATURES;
 /* ---------- body registry (framework): one record per body; features are seed lists, coordinates rounded, east-positive longitude ---------- */
 var BODY='moon',BODYFL=1;
 var BODIES={
- moon:{n:{zh:'月球',en:'Moon'},R:1737.4,Rp:1737.4},
- earth:{n:{zh:'地球',en:'Earth'},R:6378.137,Rp:6356.752,rot:'23.93 h',tilt:'23.44°',tex:'earth.jpg',col:0x2a5a8a,
+ moon:{n:{zh:'月球',en:'Moon'},R:1737.4,Rp:1737.4,tag:'fixme',note:{zh:'月球表面贴图质量太低：moon_1024.jpg 只有 1024×512，赤道约 10 km 每像素，只有反照率。需要换更高分辨率的来源（例如 LROC WAC 或 LOLA 的更大版本）。',en:'The Moon surface texture is far too low in quality: moon_1024.jpg is only 1024×512, about 10 km per pixel at the equator, albedo only. It needs a higher-resolution source (for example LROC WAC or a larger LOLA product).'}},
+ earth:{n:{zh:'地球',en:'Earth'},R:6378.137,Rp:6356.752,rot:'23.93 h',tilt:'23.44°',tex:'earth.jpg',col:0x2a5a8a,tag:'temp',note:{zh:'地球是临时的：现在只是一张带色标的地形水深图。以后要研究板块、洋流、海洋和大气，到时会整体重做，不在这张贴图上修补。',en:'Earth is temporary: for now it is only a colour-coded topography and bathymetry map. Plates, ocean currents, oceans and atmosphere are to be researched later and Earth will be rebuilt as a whole, not patched on this texture.'},
   src:{zh:'贴图：NASA-3D-Resources 的 “Earth (A)”，1440×720。它是带色标的地形与水深图，不是自然色照片。经度以 0° 为中心，东为正。',en:'Texture: “Earth (A)” from NASA-3D-Resources, 1440×720. It is a colour-coded topography and bathymetry map, not a natural-colour photograph. Longitude is centred on 0°, east positive.'}},
  mars:{n:{zh:'火星',en:'Mars'},R:3396.2,Rp:3376.2,rot:'24.62 h',tilt:'25.19°',tex:'mars.jpg',col:0xb5683c,
   src:{zh:'贴图：NASA-3D-Resources 的 “Mars”，1440×720，经度以 0° 为中心，东为正（与页面坐标一致，已对照 Syrtis Major 的位置）。',en:'Texture: “Mars” from NASA-3D-Resources, 1440×720, centred on 0° longitude, east positive (checked against the position of Syrtis Major).'}},
@@ -465,7 +469,29 @@ var BODIES={
  europa:{n:{zh:'欧罗巴',en:'Europa'},R:1560.8,Rp:1560.8,rot:'3.55 d',tilt:'≈0°',tex:'europa.jpg',col:0xd8d2c4,
   src:{zh:'贴图：NASA-3D-Resources 的 “Jupiter - Europa”，1440×720，灰度拼图。投影中心和经度方向（行星图心，可能向西为正）我还没核实，所以暂时不放地名，避免放错位置。',en:'Texture: “Jupiter - Europa” from NASA-3D-Resources, 1440×720, a greyscale mosaic. I have not yet verified its central meridian or longitude direction (planetographic, possibly west positive), so no features are placed yet rather than placing them wrongly.'}},
  jupiter:{n:{zh:'木星',en:'Jupiter'},R:71492,Rp:66854,rot:'9.93 h',tilt:'3.13°',tex:'jupiter.jpg',col:0xc9a47a,
-  src:{zh:'贴图：NASA-3D-Resources 的 “Jupiter”，只有 720×360，是单一时刻的云图。木星没有固体表面，本页的经纬度只是贴图坐标，不是 System I/II/III 经度；带与区、大红斑留给后续阶段。',en:'Texture: “Jupiter” from NASA-3D-Resources, only 720×360, a single-epoch cloud map. Jupiter has no solid surface; the lat/lon here are texture coordinates, not System I/II/III longitude. Belts, zones and the Great Red Spot are left for a later stage.'}},
+  src:{zh:'贴图：NASA-3D-Resources 的 “Jupiter”，只有 720×360，是单一时刻的云图。这是太阳系里的木星，不是热木星（hot Jupiter 是系外行星，轨道周期只有几天）。木星没有固体表面，本页的经纬度只是贴图坐标，不是 System I/II/III 经度；带与区、大红斑留给后续阶段。',en:'Texture: “Jupiter” from NASA-3D-Resources, only 720×360, a single-epoch cloud map. This is our own Jupiter, not a hot Jupiter (those are exoplanets orbiting in a few days). Jupiter has no solid surface; the lat/lon here are texture coordinates, not System I/II/III longitude. Belts, zones and the Great Red Spot are left for a later stage.'}},
+ venus:{n:{zh:'金星',en:'Venus'},R:6051.8,Rp:6051.8,rot:'243.02 d（逆行）',tilt:'2.64°',tex:'venus.jpg',col:0xc9a46a,
+  src:{zh:'贴图：NASA-3D-Resources 的 “Venus”，1440×720。金星表面被浓云遮住，肉眼看不到，所以这类图通常来自雷达高度测量，我没有核实它的数据来源，也不是肉眼颜色。经度约定同样没核实，暂不放地名。',en:'Texture: “Venus” from NASA-3D-Resources, 1440×720. Venus’s surface is hidden by thick cloud, so maps like this normally come from radar altimetry; I have not verified the data source, and it is not eye colour. The longitude convention is also unverified, so no features are placed yet.'}},
+ io:{n:{zh:'木卫一 Io',en:'Io'},R:1821.6,Rp:1821.6,rot:'1.77 d',tilt:'≈0°',tex:'io.jpg',col:0xd9c26a,
+  src:{zh:'NASA-3D-Resources 的 “Jupiter - Io (A)”，1440×720，拼图。经度与投影中心、方向我还没核实，所以暂时不放地名。',en:'“Jupiter - Io (A)” from NASA-3D-Resources, 1440×720 mosaic. I have not verified its central meridian or longitude direction, so no features are placed yet.'}},
+ ganymede:{n:{zh:'木卫三 Ganymede',en:'Ganymede'},R:2634.1,Rp:2634.1,rot:'7.15 d',tilt:'≈0°',tex:'ganymede.jpg',col:0xa89f94,
+  src:{zh:'NASA-3D-Resources 的 “Jupiter - Ganymede”，1440×720，拼图。经度与投影中心、方向我还没核实，所以暂时不放地名。',en:'“Jupiter - Ganymede” from NASA-3D-Resources, 1440×720 mosaic. I have not verified its central meridian or longitude direction, so no features are placed yet.'}},
+ callisto:{n:{zh:'木卫四 Callisto',en:'Callisto'},R:2410.3,Rp:2410.3,rot:'16.69 d',tilt:'≈0°',tex:'callisto.jpg',col:0x6f655a,
+  src:{zh:'NASA-3D-Resources 的 “Jupiter - Callisto”，1440×720，拼图。经度与投影中心、方向我还没核实，所以暂时不放地名。',en:'“Jupiter - Callisto” from NASA-3D-Resources, 1440×720 mosaic. I have not verified its central meridian or longitude direction, so no features are placed yet.'}},
+ saturn:{n:{zh:'土星',en:'Saturn'},R:60268,Rp:54364,rot:'10.66 h',tilt:'26.73°',tex:'saturn.jpg',col:0xd8c590,
+  src:{zh:'贴图：NASA-3D-Resources 的 “Saturn”，只有 720×360，云图。土星环没有建模（YAGNI，要研究时再做）；土星没有固体表面，经纬度只是贴图坐标。',en:'Texture: “Saturn” from NASA-3D-Resources, only 720×360, a cloud map. The rings are not modelled (YAGNI; to be done when needed). Saturn has no solid surface, so lat/lon are texture coordinates only.'}},
+ titan:{n:{zh:'土卫六 Titan',en:'Titan'},R:2574.7,Rp:2574.7,rot:'15.95 d',tilt:'≈0°',tex:'titan.jpg',col:0xc88f3a,
+  src:{zh:'NASA-3D-Resources 的 “Saturn - Titan”，720×360。经度与投影中心、方向我还没核实，所以暂时不放地名。',en:'“Saturn - Titan” from NASA-3D-Resources, 720×360. I have not verified its central meridian or longitude direction, so no features are placed yet.'}},
+ uranus:{n:{zh:'天王星',en:'Uranus'},R:25559,Rp:24973,rot:'17.24 h（逆行）',tilt:'97.77°',tex:null,col:0x9fd8e0,
+  src:{zh:'占位：NASA-3D-Resources 里只有天王星的卫星，没有天王星本体的贴图。',en:'Placeholder: NASA-3D-Resources has textures for Uranus’s moons only, none for Uranus itself.'}},
+ neptune:{n:{zh:'海王星',en:'Neptune'},R:24764,Rp:24341,rot:'16.11 h',tilt:'28.32°',tex:'neptune.jpg',col:0x3f6fd0,
+  src:{zh:'贴图：NASA-3D-Resources 的 “Neptune”，720×360，云图。没有固体表面，经纬度只是贴图坐标。',en:'Texture: “Neptune” from NASA-3D-Resources, 720×360, a cloud map. No solid surface; lat/lon are texture coordinates.'}},
+ triton:{n:{zh:'海卫一 Triton',en:'Triton'},R:1353.4,Rp:1353.4,rot:'5.88 d（逆行）',tilt:'≈0°',tex:'triton.jpg',col:0xcfc4b8,
+  src:{zh:'NASA-3D-Resources 的 “Neptune - Triton”，1440×720。经度与投影中心、方向我还没核实，所以暂时不放地名。',en:'“Neptune - Triton” from NASA-3D-Resources, 1440×720. I have not verified its central meridian or longitude direction, so no features are placed yet.'}},
+ pluto:{n:{zh:'冥王星',en:'Pluto'},R:1188.3,Rp:1188.3,rot:'6.39 d（逆行）',tilt:'122.5°',tex:'pluto.jpg',col:0xb59a82,
+  src:{zh:'NASA-3D-Resources 的 “Pluto”，720×360。经度与投影中心、方向我还没核实，所以暂时不放地名。',en:'“Pluto” from NASA-3D-Resources, 720×360. I have not verified its central meridian or longitude direction, so no features are placed yet.'}},
+ charon:{n:{zh:'冥卫一 Charon',en:'Charon'},R:606,Rp:606,rot:'6.39 d',tilt:'≈0°',tex:'charon.jpg',col:0x8c8a88,
+  src:{zh:'NASA-3D-Resources 的 “Pluto - Charon”，720×360。经度与投影中心、方向我还没核实，所以暂时不放地名。',en:'“Pluto - Charon” from NASA-3D-Resources, 720×360. I have not verified its central meridian or longitude direction, so no features are placed yet.'}},
  sky:{n:{zh:'天球 · YAGNI',en:'Sky · YAGNI'},R:1,Rp:1,rot:'—',tilt:'—',tex:null,col:0x0d1626,emis:true,sky:true,yagni:true,
   src:{zh:'目录：OpenNGC（Mattia Verga 等，按仓库说明为 CC-BY-SA-4.0），J2000 赤道坐标，共 109 个梅西耶天体。M102 身份有争议（常被认为是 M101 的重复记录，或 NGC 5866），没有收。没有星图贴图，天球是暗色占位。中文名只给了少数熟知的天体。',en:'Catalogue: OpenNGC (Mattia Verga and contributors, CC-BY-SA-4.0 per the repository), J2000 equatorial coordinates, 109 Messier objects. M102 is left out because its identity is disputed (often taken as a duplicate of M101, or NGC 5866). There is no star-map texture; the sphere is a dark placeholder. Chinese names are given for a few well-known objects only.'}},
  m1:{n:{zh:'M1 蟹状星云',en:'M1 Crab Nebula'},obj:true,mid:1,model:'crab.txt',warn:'phbPaint',R:1,Rp:1,rot:'—',tilt:'—',
@@ -477,7 +503,7 @@ var BODIES={
  sun:{n:{zh:'太阳',en:'Sun'},R:695700,Rp:695700,rot:'≈25 d',tilt:'7.25°',tex:null,col:0xffb04a,emis:true,
   src:{zh:'占位：球体只用来占位。太阳是较差自转（赤道约 25 天，高纬更慢），以后做太阳黑子研究时才需要真数据；现在没有贴图。',en:'Placeholder sphere. The Sun rotates differentially (about 25 days at the equator, slower toward the poles); real data will be needed only if sunspot work is done. No texture yet.'}}
 };
-var BODY_ORDER=['moon','earth','mars','mercury','europa','jupiter','sun','m1','m16','m57','sky'];
+var BODY_ORDER=['moon','earth','venus','mars','mercury','jupiter','io','europa','ganymede','callisto','saturn','titan','uranus','neptune','triton','pluto','charon','sun','m1','m16','m57','sky'];
 var BF={
  earth:[
   {id:'e_everest',t:'mountain',la:'Mount Everest',zh:'珠穆朗玛峰',lat:27.99,lon:86.93},
@@ -577,7 +603,7 @@ zh:{
  srcColor:'满月的颜色：月面本身接近灰褐色（蓝光反射率约为红光的 80%），照片里的黄色主要来自月亮的高度。月亮越低，光穿过的大气越厚（大气质量 X），瑞利散射、臭氧和气溶胶按波长削弱光：透过率 = exp(−τ·X)。我用你的截图平均色拟合，得到约 8.9° 的高度，这只是估计，因为相机白平衡也会影响颜色。月食：地球本影与半影按几何计算（月球距离处本影半径约 2.65 个月球半径，半影约 4.71 个）。本影里的光是被地球大气折射的阳光，我沿着切线穿过大气的光线计算了瑞利散射、臭氧吸收（Chappuis 带）、气溶胶和云的透过率，并对太阳圆面积分。Danjon L 对应云量与平流层气溶胶。结果是全食时月面平均比满月暗约 11–15 星等，与观测的数量级一致，但没有计入大气散射的漫射光，细节不应当作测量值。',
  srcImg:'点击标签或列表里的名字，可飞到该处。',
  cPhoto:'历史照片',phLink:'Apollo Lunar Surface Journal 图像库',
- phbLoad:'正在载入三维模型…',phbPaint:'着色为估计，不是观测颜色',phbWork:'示意模型（workaround）：由视频截图估计，不是 NASA 数据',phbModel:'三维模型载入失败',biObj:'梅西耶编号',biType:'类型',biConst:'星座 · 视星等',
+ phbLoad:'正在载入三维模型…',nasaB:'NASA 上色',nasaT:'待办：NASA 上色开关，用来研究化学元素的空间分布和真实颜色。还没有开始做。',phbPaint:'着色为估计，不是观测颜色',phbWork:'示意模型（workaround）：由视频截图估计，不是 NASA 数据',phbModel:'三维模型载入失败',biObj:'梅西耶编号',biType:'类型',biConst:'星座 · 视星等',
  objFw:'操作：拖动旋转，滚轮缩放。模型是示意性的三维结构，没有物理比例尺，位置与大小不对应天空中的真实视角；光照是固定方向的简单明暗。',
  phbSky:'没有星图贴图：暗色天球占位',gGal:'星系',gClu:'星团',gNeb:'星云',gOth:'星群与双星',
  cConst:'星座（IAU 缩写）',cMag:'视星等',skyN:'梅西耶天体',
@@ -616,14 +642,19 @@ zh:{
  ],
  aBH:['天体','形状（NASA 数据表）','自转 / 倾角','贴图','地名','状态'],
  aBodies:[
-  ['地球','赤道 6378.137 km，极约 6356.75 km（扁率 1/298）','23.93 h；23.44°','Earth (A)，1440×720，地形与水深色标图','3 条初始条目'],
+  ['月球','平均半径 1737.4 km','27.32 d，潮汐锁定；1.54°','moon_1024.jpg 1024×512，只有反照率（FIXME：太低）；另有 LOLA / GRAIL 四张数据图','月球专用：陨石坑、月海、探测器任务'],
+  ['地球','赤道 6378.137 km，极约 6356.75 km（扁率 1/298）','23.93 h；23.44°','Earth (A)，1440×720，地形与水深色标图（TEMP：以后整体重做）','3 条初始条目'],
   ['火星','赤道 3396.2 km，极 3376.2 km','24.62 h；25.19°','Mars，1440×720','12 条（地貌 5、着陆器与火星车 7）'],
   ['水星','2439.4 km，近球形','58.65 d（与公转 3:2 共振）；0.03°','没有。MESSENGER 拼图在 USGS，shell 连不上','1 条（卡洛里斯平原）'],
   ['欧罗巴','平均半径约 1560.8 km','3.55 d，潮汐锁定；≈0°','Jupiter - Europa，1440×720，灰度','暂无：经度约定待核实'],
   ['木星','赤道 71,492 km，极 66,854 km（扁率 0.065）','9.93 h；3.13°','Jupiter，720×360，云图','暂无：无固体表面，需 System I/II/III 与带区'],
   ['太阳','695,700 km','约 25 d（赤道），较差自转；7.25°','没有','暂无：太阳黑子研究需要时再做'],
   ['天球','无半径（单位球）','—','没有星图，暗色占位','109 个梅西耶天体（OpenNGC，J2000），只当导航用，不再扩展（YAGNI）'],
-  ['其他','Io、Ganymede、Titan、Venus、Saturn、Pluto 等','各不相同','NASA 仓库里都有文件夹','后续']
+  ['金星','6051.8 km','243.02 d（逆行）；2.64°','Venus，1440×720，数据来源未核实','暂无'],
+  ['木卫 Io、Ganymede、Callisto','1821.6、2634.1、2410.3 km','1.77、7.15、16.69 d，潮汐锁定','各 1440×720 拼图','暂无：经度约定待核实'],
+  ['土星、Titan、海王星、Triton','土星 60,268 / 54,364 km 等','10.66 h 等','土星、海王星、Titan 为 720×360；Triton 1440×720。土星环未建模','暂无'],
+  ['天王星','25,559 / 24,973 km','17.24 h（逆行）；97.77°','没有：NASA 仓库只有它的卫星','占位'],
+  ['冥王星、Charon','1188.3、606 km','6.39 d（互相潮汐锁定）','Pluto、Charon 各 720×360','暂无']
  ],
  aDataH:'数据与许可',
  aDH:['项目','现状','风险'],
@@ -649,6 +680,10 @@ zh:{
   ['8b','M16 署名核对','Pillars_model.stl 来自 Chandra tactile 页面，署名按来源推定为 NASA/CXC/SAO，待核对','pend'],
   ['8c','M57 示意模型（workaround）','没有真实模型文件：由视频截图的配色与结构手工生成约 8.6 万个点；拿到真实模型后替换','done'],
   ['8d','给 M1、M16 着色','按半径/高度上色并加边缘发光；不是观测颜色','done'],
+  ['8e','月球贴图 FIXME','moon_1024.jpg 太低；找更高分辨率的反照率来源','pend'],
+  ['8f','地球 TEMP','只是临时的色标图；板块、洋流、海洋、大气研究时整体重做','pend'],
+  ['8g','更多天体','已加金星、木卫三颗、土星、Titan、海王星、Triton、冥王星、Charon，天王星为占位；经度约定都未核实','done'],
+  ['8h','NASA 上色开关 #pending','研究化学元素的空间分布和真实颜色；还没开始，界面上只有一个禁用按钮','pend'],
   ['9','深入研究（科里奥利力、太阳黑子等）','需要时再做；框架里已有自转、倾角字段，太阳为占位','pend']
  ],
  aDecH:'需要你决定',
@@ -717,7 +752,7 @@ en:{
  srcColor:'Full-moon colour: the lunar surface itself is a grey-brown (it reflects blue about 80% as well as red), and the yellow in the photo comes mostly from the Moon’s altitude. The lower the Moon, the more air the light crosses (airmass X), and Rayleigh scattering, ozone and aerosol remove light by wavelength: transmittance = exp(−τ·X). Fitting the mean colour of your screenshot gives an altitude of about 8.9°. That is only an estimate, since the camera’s white balance also shifts colour. Eclipse: Earth’s umbra and penumbra are geometric (at the Moon’s distance the umbra radius is about 2.65 Moon radii and the penumbra about 4.71). The light inside the umbra is sunlight refracted by Earth’s atmosphere. I traced rays along tangent paths through the atmosphere, including Rayleigh scattering, ozone absorption (Chappuis band), aerosol and cloud, and integrated over the Sun’s disc. Danjon L stands for cloud cover and stratospheric aerosol. In totality the Moon comes out about 11–15 magnitudes fainter than a full moon on average, the right order of magnitude, but diffuse scattered light is not modelled, so treat details as illustration, not measurement.',
  srcImg:'Click a label or a list entry to fly to it.',
  cPhoto:'Historical photos',phLink:'Apollo Lunar Surface Journal image library',
- phbLoad:'Loading the 3D model…',phbPaint:'Colouring is an estimate, not observed colour',phbWork:'Sketch model (workaround): estimated from video screenshots, not NASA data',phbModel:'The 3D model failed to load',biObj:'Messier number',biType:'Type',biConst:'Constellation · magnitude',
+ phbLoad:'Loading the 3D model…',nasaB:'NASA colour',nasaT:'Pending: a NASA colouring toggle for studying the spatial distribution of chemical elements and true colour. Not started yet.',phbPaint:'Colouring is an estimate, not observed colour',phbWork:'Sketch model (workaround): estimated from video screenshots, not NASA data',phbModel:'The 3D model failed to load',biObj:'Messier number',biType:'Type',biConst:'Constellation · magnitude',
  objFw:'Controls: drag to rotate, scroll to zoom. The model is an illustrative 3D structure with no physical scale; its orientation does not match the view from Earth, and lighting is plain fixed-direction shading.',
  phbSky:'No star-map texture: dark placeholder sphere',gGal:'Galaxies',gClu:'Clusters',gNeb:'Nebulae',gOth:'Asterisms and doubles',
  cConst:'Constellation (IAU abbreviation)',cMag:'Magnitude',skyN:'Messier objects',
@@ -756,6 +791,7 @@ en:{
  ],
  aBH:['Body','Shape (NASA fact sheet)','Rotation / tilt','Texture','Features','Status'],
  aBodies:[
+  ['Moon','Mean radius 1737.4 km','27.32 d, tidally locked; 1.54°','moon_1024.jpg 1024×512, albedo only (FIXME: far too low); plus four LOLA / GRAIL data maps','Moon only: craters, maria, probe missions'],
   ['Earth','Equatorial 6378.137 km, polar about 6356.75 km (flattening 1/298)','23.93 h; 23.44°','Earth (A), 1440×720, colour-coded topography and bathymetry','3 seed entries'],
   ['Mars','Equatorial 3396.2 km, polar 3376.2 km','24.62 h; 25.19°','Mars, 1440×720','12 (5 terrain, 7 landers and rovers)'],
   ['Mercury','2439.4 km, nearly spherical','58.65 d (3:2 with its orbit); 0.03°','None. The MESSENGER mosaic is on USGS, unreachable from my shell','1 (Caloris Planitia)'],
@@ -763,7 +799,11 @@ en:{
   ['Jupiter','Equatorial 71,492 km, polar 66,854 km (flattening 0.065)','9.93 h; 3.13°','Jupiter, 720×360, cloud map','None yet: no solid surface, needs System I/II/III and belts'],
   ['Sun','695,700 km','about 25 d (equator), differential; 7.25°','None','None yet: only if sunspot work is done'],
   ['Sky','No radius (unit sphere)','—','No star map, dark placeholder','109 Messier objects (OpenNGC, J2000), navigation only, not extended (YAGNI)'],
-  ['Others','Io, Ganymede, Titan, Venus, Saturn, Pluto and more','varies','The NASA repo has a folder for each','later']
+  ['Venus','6,051.8 km','243.02 d (retrograde); 2.64°','Venus, 1440×720, data source not verified','none yet'],
+  ['Io, Ganymede, Callisto','1,821.6, 2,634.1, 2,410.3 km','1.77, 7.15, 16.69 d, tidally locked','1440×720 mosaics each','none yet: longitude convention unverified'],
+  ['Saturn, Titan, Neptune, Triton','Saturn 60,268 / 54,364 km, etc.','10.66 h, etc.','Saturn, Neptune, Titan 720×360; Triton 1440×720. Saturn’s rings are not modelled','none yet'],
+  ['Uranus','25,559 / 24,973 km','17.24 h (retrograde); 97.77°','None: the NASA repo has only its moons','placeholder'],
+  ['Pluto, Charon','1,188.3, 606 km','6.39 d (mutually tidally locked)','Pluto, Charon 720×360 each','none yet']
  ],
  aDataH:'Data and licence',
  aDH:['Item','Finding','Risk'],
@@ -789,6 +829,10 @@ en:{
   ['8b','Verify the M16 credit','Pillars_model.stl comes from Chandra’s tactile page; the credit is presumed NASA/CXC/SAO and still to be checked','pend'],
   ['8c','M57 sketch (workaround)','No real model file: about 86,000 points generated by hand from the colours and structure in the video screenshots; to be replaced when a real model exists','done'],
   ['8d','Colouring M1 and M16','A ramp by radius or height with a rim glow; not observed colour','done'],
+  ['8e','Moon texture FIXME','moon_1024.jpg is too low; find a higher-resolution albedo source','pend'],
+  ['8f','Earth TEMP','A stand-in colour map; Earth will be rebuilt as a whole when plates, currents, oceans and atmosphere are researched','pend'],
+  ['8g','More bodies','Added Venus, three Jovian moons, Saturn, Titan, Neptune, Triton, Pluto, Charon; Uranus is a placeholder; none has a verified longitude convention yet','done'],
+  ['8h','NASA colouring toggle #pending','To study the spatial distribution of chemical elements and true colour; not started, the UI has only a disabled button','pend'],
   ['9','Deeper research (Coriolis force, sunspots and so on)','When needed; the registry already holds rotation and tilt, and the Sun is a placeholder','pend']
  ],
  aDecH:'Decisions needed',
@@ -1621,8 +1665,9 @@ function setBody(id,quiet){
 }
 function bodyUI(){
   var U=UI[lang];
-  $('bodySw').innerHTML=BODY_ORDER.map(function(k){return '<button type="button" class="btn'+(BODIES[k].yagni?' yagni':'')+'" data-b="'+k+'" aria-pressed="'+(k===BODY)+'">'+BODIES[k].n[lang]+'</button>'}).join('');
-  document.querySelectorAll('#bodySw button').forEach(function(b){b.addEventListener('click',function(){setBody(b.getAttribute('data-b'))})});
+  $('bodySw').innerHTML=BODY_ORDER.map(function(k){var B=BODIES[k];return '<button type="button" class="btn'+(B.yagni?' yagni':'')+'" data-b="'+k+'" aria-pressed="'+(k===BODY)+'">'+B.n[lang]+(B.tag?'<span class="tg">'+B.tag.toUpperCase()+'</span>':'')+'</button>'}).join('')+'<button type="button" class="btn" disabled title="'+U.nasaT+'">'+U.nasaB+'<span class="tg">PENDING</span></button>';
+  var BN=BODIES[BODY];$('bodyNote').hidden=!BN.tag;if(BN.tag)$('bodyNote').innerHTML='<b>'+BN.tag.toUpperCase()+'</b> · '+BN.note[lang];
+  document.querySelectorAll('#bodySw button:not([disabled])').forEach(function(b){b.addEventListener('click',function(){setBody(b.getAttribute('data-b'))})});
   ['lMare','lCrater','lMtn'].forEach(function(id){var sp=$(id).parentNode.querySelector('span');sp.textContent=BODY==='sky'?U.skyL[id]:(BODY!=='moon'&&id==='lMare')?U.lRegion:U[id]});
   $('tabM').hidden=BODY!=='moon'&&!(BF[BODY]||[]).some(function(f){return f.t==='mission'});
   $('ab').textContent=U.ab;
@@ -1658,7 +1703,7 @@ function buildAudit(){
   $('aArchH').textContent=U.aArchH;$('audArch').innerHTML='<p>'+U.aArchP+'</p><p>'+U.aArchR+'</p>';
   $('aPolH').textContent=U.aPolH;$('audPol').innerHTML=U.aPol.map(function(x){return '<li>'+x+'</li>'}).join('');
   $('audLib').innerHTML='<tr>'+U.aLH.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+U.aLib.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r.slice(1).join('</td><td>')+'</td></tr>'}).join('');
-  var ST=['in','in','ph','part','part','ph','in','later'];
+  var ST=['part','part','in','ph','part','part','ph','in','part','part','part','ph','part'];
   $('audBodies').innerHTML='<tr>'+U.aBH.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+U.aBodies.map(function(r,i){return '<tr><th>'+r[0]+'</th><td>'+r.slice(1).join('</td><td>')+'</td><td>'+chip(ST[i])+'</td></tr>'}).join('');
   $('aDataH').textContent=U.aDataH;
   $('audData').innerHTML='<tr>'+U.aDH.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+U.aData.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');

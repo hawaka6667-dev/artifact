@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.29.3 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.29.3" />
+  <title>VocabTest [HACK] v0.29.4 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.29.4" />
 </head>
 <body>
   <div class="app-shell">
@@ -15,7 +15,7 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.29.3</span>
+          <span id="app-version-badge" class="proto-tag">v0.29.4</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -140,13 +140,16 @@
               </div>
 
               <div class="pop-field">
-                <span id="lbl-voice-source">英音女声音源</span>
+                <span id="lbl-voice-source">主播 / 合成声音源</span>
                 <select id="voice-mode-select">
+                  <option value="kokoro-warm">Kokoro · 温暖女主播 (Heart)</option>
+                  <option value="kokoro-uk">Kokoro · 英伦知性主播 (Emma)</option>
+                  <option value="kokoro-bright">Kokoro · 元气轻快女声 (Sky)</option>
                   <option value="uk-neural">神经女声 + 词典英音</option>
                   <option value="uk-dict">纯词典英音 (Youdao)</option>
                   <option value="uk-google">Google UK 女声</option>
                 </select>
-                <small id="active-uk-voice-label" class="pop-hint">英音女声就绪</small>
+                <small id="active-uk-voice-label" class="pop-hint">Kokoro 主播音库就绪</small>
               </div>
 
               <div class="pop-divider"></div>
@@ -433,6 +436,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.29.3"></script>
+  <script type="module" src="./src/app.js?v=0.29.4"></script>
 </body>
 </html>

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.29.4 (2026-12-11)
+- **Kokoro-82M Multi-Host Static Voice Packs (Test Slice) & TTS Pronunciation Fixes**:
+  - **Offline Static Multi-Host Packs (`scripts/build_kokoro_audio.py`, `data/kokoro_manifest.js`)**: Pre-rendered 3 selectable `Kokoro-82M` (`kokoro-v1.0.int8.onnx`) host timbres at `48 kbps` mono MP3 (`kokoro-warm` `af_heart`, `kokoro-uk` `bf_emma`, `kokoro-bright` `af_sky`) across 19 curated multi-discipline showcase cards (`38` clips per pack: headwords + top examples covering `neuro`, `claude`, `latex`, `astro`, and `regions`).
+  - **Speech Pipeline Fixes (`src/speech.js`, `src/srs.js`, `src/app.js`)**: Added synchronous SHA-1 canonical hash matching across raw/decoded cue text, decoded HTML entities and expanded `<N`, `>N`, `°`, `β`, `dlPFC`, `vmPFC`, `PGO`, `xi`, `varphi`, and `varepsilon` before TTS playback, upgraded default `voiceMode` to `kokoro-warm` with automatic fallback to Studio Sonia/Jenny + OS voices outside the test pack, and surfaced live clip coverage status in `⚙ 设置`.
+
 ## v0.29.3 (2026-12-11)
 - **Colored + Wavy-Underline Sentence Structure Cues & Full Session Resume Across Refresh**:
   - **Richer Semantic Colors & Short Wavy Underlines (`reading.js`, `styles.css`)**: Distinguished contrastive discourse pivots (amber `#fcd34d` bold + wavy underline `.vt-conn`) from causal/additive connectors (mint `#6ee7b7` bold + dotted underline `.vt-conn-flow`), paired with sky-blue lead-in labels (`.vt-lead`), lavender italic Latin terms (`.vt-latin`), warm-peach italic quotes (`.vt-quote`), cool-slate parentheticals (`.vt-paren`), and ice-cyan tabular metrics (`.vt-num`), all toggleable via `#toggle-sentence-structure` (default ON).

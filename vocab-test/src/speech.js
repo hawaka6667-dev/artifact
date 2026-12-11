@@ -8,7 +8,91 @@
  */
 
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { decodeHtmlEntities } from './reading.js?v=0.29.2';
+import { KOKORO_MANIFEST } from '../data/kokoro_manifest.js?v=0.29.4';
+import { decodeHtmlEntities } from './reading.js?v=0.29.4';
+
+const KOKORO_PACK_SETS = new Map(
+  Object.entries(KOKORO_MANIFEST?.hashes || {}).map(([id, list]) => [id, new Set(Array.isArray(list) ? list : [])])
+);
+
+function isKokoroMode(voiceMode) {
+  return KOKORO_PACK_SETS.has(voiceMode);
+}
+
+function sha1Hex12(str) {
+  const bytes = new TextEncoder().encode(String(str || ''));
+  const bitLen = bytes.length * 8;
+  const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+  const buf = new Uint8Array(paddedLen);
+  buf.set(bytes);
+  buf[bytes.length] = 0x80;
+  const view = new DataView(buf.buffer);
+  view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+  view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+  let h0 = 0x67452301;
+  let h1 = 0xefcdab89;
+  let h2 = 0x98badcfe;
+  let h3 = 0x10325476;
+  let h4 = 0xc3d2e1f0;
+  const w = new Int32Array(80);
+
+  for (let off = 0; off < paddedLen; off += 64) {
+    for (let i = 0; i < 16; i += 1) w[i] = view.getInt32(off + i * 4, false);
+    for (let i = 16; i < 80; i += 1) {
+      const x = w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16];
+      w[i] = (x << 1) | (x >>> 31);
+    }
+    let a = h0;
+    let b = h1;
+    let c = h2;
+    let d = h3;
+    let e = h4;
+    for (let i = 0; i < 80; i += 1) {
+      let f;
+      let k;
+      if (i < 20) {
+        f = (b & c) | (~b & d);
+        k = 0x5a827999;
+      } else if (i < 40) {
+        f = b ^ c ^ d;
+        k = 0x6ed9eba1;
+      } else if (i < 60) {
+        f = (b & c) | (b & d) | (c & d);
+        k = 0x8f1bbcdc;
+      } else {
+        f = b ^ c ^ d;
+        k = 0xca62c1d6;
+      }
+      const tmp = (((a << 5) | (a >>> 27)) + f + e + k + w[i]) | 0;
+      e = d;
+      d = c;
+      c = (b << 30) | (b >>> 2);
+      b = a;
+      a = tmp;
+    }
+    h0 = (h0 + a) | 0;
+    h1 = (h1 + b) | 0;
+    h2 = (h2 + c) | 0;
+    h3 = (h3 + d) | 0;
+    h4 = (h4 + e) | 0;
+  }
+  return (h0 >>> 0).toString(16).padStart(8, '0') + ((h1 >>> 16) & 0xffff).toString(16).padStart(4, '0');
+}
+
+export function canonicalSpeechKey(raw) {
+  return decodeHtmlEntities(raw)
+    .replace(/\*$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function resolveKokoroAsset(voiceMode, rawText) {
+  const set = KOKORO_PACK_SETS.get(voiceMode);
+  if (!set || !rawText) return null;
+  const h = sha1Hex12(canonicalSpeechKey(rawText));
+  return set.has(h) ? `./audio/packs/${voiceMode}/${h}.mp3` : null;
+}
 
 let activeAudio = null;
 let activeUtter = null;
@@ -113,7 +197,16 @@ export function pickFemaleVoice(accent = 'uk', { strictNeural = false, excludeGo
   return excludeGoogle ? enVoices.find(nonGoogle) || null : enVoices[0];
 }
 
-export function describeActiveUkVoice() {
+export function describeActiveUkVoice(voiceMode = 'kokoro-warm', activeWord = '', lang = 'zh') {
+  if (isKokoroMode(voiceMode)) {
+    const packMeta = KOKORO_MANIFEST?.packs?.[voiceMode] || {};
+    const packName = lang === 'en' ? packMeta.labelEn || voiceMode : packMeta.labelZh || voiceMode;
+    const hit = activeWord ? Boolean(resolveKokoroAsset(voiceMode, activeWord)) : false;
+    if (lang === 'en') {
+      return hit ? `${packName} · Clip Ready` : `${packName} · Test Pack (${KOKORO_PACK_SETS.get(voiceMode).size} clips, fallback active)`;
+    }
+    return hit ? `${packName} · 当前词已覆盖` : `${packName} · 测试集 (${KOKORO_PACK_SETS.get(voiceMode).size} 音频 · 其余回退原声)`;
+  }
   const neural = pickFemaleVoice('uk', { strictNeural: true, excludeGoogle: true });
   if (neural) return `${neural.name} + Studio MP3`;
   const localEn = pickFemaleVoice('uk', { strictNeural: false, excludeGoogle: true });
@@ -128,19 +221,45 @@ function cleanSpeechText(raw) {
     .trim();
 }
 
-const SPEECH_TERM_ALIAS = {
+const TERM_SPEECH_ALIASES = {
   xi: 'sigh',
   'capital xi': 'capital sigh',
+  varphi: 'phi',
+  varepsilon: 'epsilon',
+  dlpfc: 'D L P F C',
+  vmpfc: 'V M P F C',
+  'pgo waves': 'P G O waves',
+  'rem sleep': 'R E M sleep',
+  gabaergic: 'gamma-aminobutyric acid-ergic',
 };
 
 function resolveTermAudioQuery(cleanWord) {
-  const mapped = SPEECH_TERM_ALIAS[String(cleanWord || '').toLowerCase()];
-  return mapped || cleanWord;
+  const canon = canonicalSpeechKey(cleanWord);
+  const mapped = TERM_SPEECH_ALIASES[canon.toLowerCase()];
+  return mapped || canon;
 }
 
 function resolveSentenceTtsText(cleanSentence) {
-  // Decode HTML entities so TTS never reads "&lt;", then prevent reading Greek "xi" as Roman numeral XI
-  return decodeHtmlEntities(cleanSentence).replace(/\bxi\b/gi, 'sigh');
+  return canonicalSpeechKey(cleanSentence)
+    .replace(/<\s*(\d)/g, ' less than $1')
+    .replace(/>\s*(\d)/g, ' greater than $1')
+    .replace(/≤\s*(\d)/g, ' less than or equal to $1')
+    .replace(/≥\s*(\d)/g, ' greater than or equal to $1')
+    .replace(/(\d)\s*°/g, '$1 degrees')
+    .replace(/β-/g, 'beta ')
+    .replace(/β/g, ' beta ')
+    .replace(/α-/g, 'alpha ')
+    .replace(/α/g, ' alpha ')
+    .replace(/γ/g, ' gamma ')
+    .replace(/≡/g, ' identical to ')
+    .replace(/\bdlPFC\b/g, 'D L P F C')
+    .replace(/\bvmPFC\b/g, 'V M P F C')
+    .replace(/\bPGO\b/g, 'P G O')
+    .replace(/\bxi\b/gi, 'sigh')
+    .replace(/\bvarphi\b/gi, 'phi')
+    .replace(/\bvarepsilon\b/gi, 'epsilon')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 export function speakViaTTS(text, accent = 'uk', { seq = playSeq, onDone = null, onBlocked = null, excludeGoogle = false } = {}) {
@@ -278,7 +397,7 @@ export function speakTerm(
   _respellHint = '',
   accent = 'uk',
   _useHint = false,
-  voiceMode = 'uk-neural',
+  voiceMode = 'kokoro-warm',
   onDone = null,
   onBlocked = null
 ) {
@@ -290,6 +409,15 @@ export function speakTerm(
   const ttsFallback = () => speakViaTTS(audioWord, accent, { seq, onDone, onBlocked });
   const bucket = accent === 'us' ? AUDIO_MANIFEST?.us : AUDIO_MANIFEST?.uk;
   const localAsset = bucket?.[clean];
+  const kokoroAsset =
+    isKokoroMode(voiceMode) && (accent === 'uk' || voiceMode !== 'kokoro-uk')
+      ? resolveKokoroAsset(voiceMode, clean)
+      : null;
+
+  if (kokoroAsset) {
+    playAudioUrl(kokoroAsset, seq, onDone, localAsset ? () => playAudioUrl(localAsset, seq, onDone, ttsFallback, onBlocked) : ttsFallback, onBlocked);
+    return;
+  }
 
   if (voiceMode === 'uk-google' && accent === 'uk') {
     const gUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB&q=${encodeURIComponent(audioWord)}`;
@@ -303,7 +431,7 @@ export function speakTerm(
     return;
   }
 
-  if (voiceMode === 'uk-neural') {
+  if (voiceMode === 'uk-neural' || isKokoroMode(voiceMode)) {
     const premiumNeural = pickFemaleVoice(accent, { strictNeural: true, excludeGoogle: true });
     if (premiumNeural) {
       speakViaTTS(audioWord, accent, { seq, onDone, onBlocked, excludeGoogle: true });
@@ -317,9 +445,9 @@ export function speakTerm(
 }
 
 /**
- * Pronounce full English sentence using bundled Sonia Neural MP3 (Example #1) or local/neural TTS.
+ * Pronounce full English sentence using Kokoro-82M Host pack, bundled Sonia Neural MP3, or local/neural TTS.
  */
-export function speakSentence(sentence, voiceMode = 'uk-neural', onDone = null, { onBlocked = null, preferAudio = false } = {}) {
+export function speakSentence(sentence, voiceMode = 'kokoro-warm', onDone = null, { onBlocked = null, preferAudio = false } = {}) {
   const clean = cleanSpeechText(sentence);
   if (!clean) return;
 
@@ -327,6 +455,12 @@ export function speakSentence(sentence, voiceMode = 'uk-neural', onDone = null, 
   const ttsClean = resolveSentenceTtsText(clean);
   const ttsFallback = () => speakViaTTS(ttsClean, 'uk', { seq, onDone, onBlocked });
   const localAsset = AUDIO_MANIFEST?.ex?.[clean];
+  const kokoroAsset = isKokoroMode(voiceMode) ? resolveKokoroAsset(voiceMode, clean) : null;
+
+  if (kokoroAsset) {
+    playAudioUrl(kokoroAsset, seq, onDone, localAsset ? () => playAudioUrl(localAsset, seq, onDone, ttsFallback, onBlocked) : ttsFallback, onBlocked);
+    return;
+  }
 
   if (voiceMode === 'uk-google') {
     const gUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB&q=${encodeURIComponent(ttsClean)}`;

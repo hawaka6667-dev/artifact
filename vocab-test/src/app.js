@@ -6,8 +6,8 @@ import { LATEX_DECK } from '../data/latex_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.29.3';
-import { I18N, tr } from './i18n.js?v=0.29.3';
+import { APP_VERSION } from './version.js?v=0.29.4';
+import { I18N, tr } from './i18n.js?v=0.29.4';
 import { getFormulasForCard, texToMathML } from './latex_formulas.js';
 import {
   STUBBORN_FORGOT_THRESHOLD,
@@ -28,7 +28,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.29.3';
+} from './srs.js?v=0.29.4';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -36,9 +36,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.29.3';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js?v=0.29.3';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.29.3';
+} from './speech.js?v=0.29.4';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord } from './corpora.js?v=0.29.4';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.29.4';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -1523,6 +1523,7 @@ function renderCurrentCard() {
   }
 
   persistSessionPosition();
+  syncVoiceLabel();
   flashcard.classList.remove('hidden');
   dock.classList.remove('hidden');
   emptyEl.classList.add('hidden');
@@ -1797,7 +1798,7 @@ function renderCurrentCard() {
         highlightTarget: Boolean(state.highlightTargetInExamples),
         structureHighlight: state.sentenceStructure !== false,
       });
-      const speakable = decodeHtmlEntities(hideSpoilerStage1 ? rawSentence.replace(wordRegex, 'blank') : rawSentence);
+      const speakable = hideSpoilerStage1 ? rawSentence.replace(wordRegex, 'blank') : rawSentence;
 
       const inlineSrc = renderExampleSourceBadge(ex.source, lang);
       const row = document.createElement('div');
@@ -1870,7 +1871,7 @@ function playExampleRow(rowEl, text, source = '') {
   const seqAtStart = getAudioSequence() + 1;
   speakSentence(
     text,
-    state.voiceMode || 'uk-neural',
+    state.voiceMode || 'kokoro-warm',
     () => {
       if (rowEl && getAudioSequence() === seqAtStart) rowEl.classList.remove('playing');
     },
@@ -2063,7 +2064,7 @@ async function fetchDynamicDomainCues(btnEl) {
 function playCardAudio(card, accent = 'uk', onDone = null, onBlocked = null) {
   if (!card) return;
   clearAudioTimers();
-  speakTerm(card.word, '', accent, false, state.voiceMode || 'uk-neural', onDone, onBlocked);
+  speakTerm(card.word, '', accent, false, state.voiceMode || 'kokoro-warm', onDone, onBlocked);
 }
 
 function playStudyAudioSequence(card, { withExample = true } = {}) {
@@ -2864,7 +2865,13 @@ async function handleImportText() {
 
 function syncVoiceLabel() {
   const el = $('#active-uk-voice-label');
-  if (el) el.textContent = `当前: ${describeActiveUkVoice()}`;
+  const lang = uiLang();
+  const mode = state.voiceMode || 'kokoro-warm';
+  if (el) {
+    el.textContent =
+      (lang === 'en' ? 'Active: ' : '当前: ') +
+      describeActiveUkVoice(mode, currentCard?.word || '', lang);
+  }
 }
 
 function buildWordAdvisory(diag) {
@@ -3750,7 +3757,7 @@ function init() {
   $$('#pos-lang-pills .zh-lvl-btn').forEach((btn) =>
     btn.classList.toggle('active', btn.dataset.posLang === (state.posDisplayLang === 'zh' ? 'zh' : 'en'))
   );
-  $('#voice-mode-select').value = state.voiceMode || 'uk-neural';
+  $('#voice-mode-select').value = state.voiceMode || 'kokoro-warm';
   applyTransAndRubyState();
   syncVoiceLabel();
   initArtifactLinks({ baseRoot: '../', fromArtifact: 'vocab-test', theme: 'dark', lang: state.uiLang || 'zh' });

@@ -25,9 +25,8 @@ export const ARTIFACT_TARGETS = {
 };
 
 /**
- * Curated chemical / mineral mapping into molecule-library (covered 3D + placeholders).
- * Covered entries match existing 151 entries in molecule-library; placeholder entries
- * route cleanly to molecule-library's dynamic placeholder card.
+ * Curated chemical / mineral mapping into molecule-library.
+ * All listed entries are modeled in 3D inside molecule-library.
  */
 export const CHEM_TERM_MAP = {
   // Covered in molecule-library (3D models)
@@ -66,21 +65,19 @@ export const CHEM_TERM_MAP = {
   fluorine: { mol: 'Fluorine', zh: '氟', placeholder: false },
   argon: { mol: 'Argon', zh: '氩', placeholder: false },
   boron: { mol: 'Boron', zh: '硼', placeholder: false },
-
-  // Uncovered in molecule-library -> explicit Placeholder cards
-  acetylcholine: { mol: 'Acetylcholine', zh: '乙酰胆碱', placeholder: true },
-  cholinergic: { mol: 'Acetylcholine', zh: '胆碱能', placeholder: true },
-  norepinephrine: { mol: 'Norepinephrine', zh: '去甲肾上腺素', placeholder: true },
-  gaba: { mol: 'GABA', zh: 'γ-氨基丁酸', placeholder: true },
-  gabaergic: { mol: 'GABA', zh: 'GABA能', placeholder: true },
-  anorthosite: { mol: 'Anorthosite', zh: '斜长岩', placeholder: true },
-  olivine: { mol: 'Olivine', zh: '橄榄石', placeholder: true },
-  basalt: { mol: 'Basalt', zh: '玄武岩', placeholder: true },
-  helium: { mol: 'Helium', zh: '氦', placeholder: true },
-  carbon: { mol: 'Carbon', zh: '碳', placeholder: true },
-  silicon: { mol: 'Silicon', zh: '硅', placeholder: true },
-  iron: { mol: 'Iron', zh: '铁', placeholder: true },
-  titanium: { mol: 'Titanium', zh: '钛', placeholder: true },
+  acetylcholine: { mol: 'Acetylcholine', zh: '乙酰胆碱', placeholder: false },
+  cholinergic: { mol: 'Acetylcholine', zh: '胆碱能', placeholder: false },
+  norepinephrine: { mol: 'Norepinephrine', zh: '去甲肾上腺素', placeholder: false },
+  gaba: { mol: 'GABA', zh: 'γ-氨基丁酸', placeholder: false },
+  gabaergic: { mol: 'GABA', zh: 'GABA能', placeholder: false },
+  anorthosite: { mol: 'Anorthosite', zh: '斜长岩', placeholder: false },
+  olivine: { mol: 'Olivine', zh: '橄榄石', placeholder: false },
+  basalt: { mol: 'Basalt', zh: '玄武岩', placeholder: false },
+  helium: { mol: 'Helium', zh: '氦', placeholder: false },
+  carbon: { mol: 'Carbon', zh: '碳', placeholder: false },
+  silicon: { mol: 'Silicon', zh: '硅', placeholder: false },
+  iron: { mol: 'Iron', zh: '铁', placeholder: false },
+  titanium: { mol: 'Titanium', zh: '钛', placeholder: false },
 };
 
 const CHEM_REGEX = new RegExp(

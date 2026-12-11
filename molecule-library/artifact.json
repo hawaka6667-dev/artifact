@@ -1,7 +1,7 @@
 {
   "title": "分子知识库 Molecule Library",
   "slug": "molecule-library",
-  "version": 14,
-  "note": "Self-contained 3D molecule library: 173 entries incl. rocks, lipids, biological materials (blood, saliva, semen, hair, snake venom, firefly luciferin) and fuels (kerosene, diesel, gasoline reference); Extensions module with embedded images; placeholders; precomputed 3D layouts; multi-select and by-element filters; reader with search and random jump; quality monitor; bilingual trivia.",
+  "version": 15,
+  "note": "Self-contained 3D molecule library: 182 entries (176 3D-modeled + 6 mixture/texture placeholders); formal charge badges and dashed coordination bonds; Vitamin B1, Vitamin B12 and Heme B 3D models; cross-artifact neurotransmitters (ACh, NE, GABA), elements (He, C, Si, Ti, Fe) and Olivine modeled in 3D; rocks, lipids, bio materials and fuels; 100% quality audit pass and responsive reader HUD.",
   "url": "https://claude.ai/artifact/C4sVgi61AypjiTTnAM8FA4"
 }

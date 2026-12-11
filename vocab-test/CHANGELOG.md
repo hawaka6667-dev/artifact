@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.28.3 (2026-12-11)
+- **Stubborn Words (`顽固词`) & Foundational Dictionary Gap Analyzer (`底层基础词参考`)**:
+  - Tracked cumulative `forgotCount` across both first-encounter and intraday retries in `src/srs.js`, automatically flagging words marked **Forgot (`不认识 / 3`) ≥ 3 times** as **Stubborn Words (`🧱 顽固词`)** with card-hero pill `#card-stubborn-pill` and a `Deck` status filter (`顽固词 (🧱)`).
+  - Built `analyzeStubbornLexicalGaps()` (`src/app.js`) to extract recurring English words from Stubborn Words' **EN definitions** (`释义底层`) and **example sentences** (`例句语境`), tagging whether each prerequisite token is missing from current books (`🆕 未入库 · 下版候选`) or already in a deck but unmastered (`📖 在库未熟`).
+  - Added `#ref-stubborn-wrap` in `统计` (`Stats`) with one-click **`🧱 抽背顽固词`**, **`📋 复制建典候选词表 (TSV)`**, per-word dismiss controls, and Markdown report integration (`buildWordMemoryMarkdown`).
+
 ## v0.28.2 (2026-12-10)
 - **Clear Source Category Badges (Websites vs. Academic vs. Dicts vs. Curated vs. Built-in Notes)**:
   - Replaced uniform blue inline source text (`cleanDisplaySource`) with color- and icon-coded category pills (`.ex-src-pill`):

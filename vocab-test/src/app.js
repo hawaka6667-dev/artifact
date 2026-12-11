@@ -10,11 +10,13 @@ import { APP_VERSION } from './version.js';
 import { I18N, tr } from './i18n.js';
 import { getFormulasForCard, texToMathML } from './latex_formulas.js';
 import {
+  STUBBORN_FORGOT_THRESHOLD,
   applyReview,
   buildStudyQueue,
   computeDiagnostics,
   computeRunStats,
   createDefaultState,
+  dismissStubbornFlag,
   formatIntervalLabel,
   getCardProgress,
   getIntradayEntry,
@@ -637,6 +639,7 @@ function applyUiLang(lang) {
     stOpts[1].textContent = tr(norm, 'deckNew');
     stOpts[2].textContent = tr(norm, 'deckLearning');
     stOpts[3].textContent = tr(norm, 'deckMastered');
+    if (stOpts[4]) stOpts[4].textContent = tr(norm, 'deckStubborn');
   }
 
   applyTransAndRubyState();
@@ -1371,6 +1374,22 @@ function renderCurrentCard() {
     }
   }
 
+  const stubbornPill = $('#card-stubborn-pill');
+  if (stubbornPill) {
+    if (prog.stubborn) {
+      const nForgot = Math.max(prog.forgotCount || 0, prog.lapses || 0);
+      stubbornPill.textContent = tr(lang, 'stubbornPillFmt', { n: nForgot });
+      stubbornPill.title =
+        lang === 'en'
+          ? `Marked Forgot ${nForgot}× (>=${STUBBORN_FORGOT_THRESHOLD}). Saved as a stubborn word in Stats to surface missing foundational EN definition/example words for your next dictionary.`
+          : `已累计标为不认识 ${nForgot} 次（>=${STUBBORN_FORGOT_THRESHOLD}次）：已自动记为顽固词并分析释义/例句底层词汇缺口（见「统计」页）。`;
+      stubbornPill.classList.remove('hidden');
+    } else {
+      stubbornPill.classList.add('hidden');
+      stubbornPill.textContent = '';
+    }
+  }
+
   const promptEl = $('#card-prompt');
   promptEl.classList.remove('card-latex-sym', 'card-latex-cmd');
   if (reverseStarMode) {
@@ -1976,7 +1995,11 @@ function renderDeckList() {
   const list = activeBookCards().filter((c) => {
     if (runF !== 'all' && c.run !== Number(runF)) return false;
     const prog = getCardProgress(state, c.id);
-    if (statusF !== 'all' && prog.status !== statusF) return false;
+    if (statusF === 'stubborn') {
+      if (!prog.stubborn) return false;
+    } else if (statusF !== 'all' && prog.status !== statusF) {
+      return false;
+    }
     if (!q) return true;
     const lex = getLex(c);
     const hay = [
@@ -2049,6 +2072,7 @@ function renderDeckList() {
           <span class="freq-pill ${freq.badgeClass}">${escapeHtml(tr(uiLang(), freq.i18nKey))}</span>
           <span class="badge">${escapeHtml(runBadge)}</span>
           <span class="badge badge-muted">${escapeHtml(stLabel)}</span>
+          ${prog.stubborn ? `<span class="badge badge-rose">🧱 ×${Math.max(prog.forgotCount || 0, prog.lapses || 0)}</span>` : ''}
         </div>
         <div class="deck-row-sub">${escapeHtml(subText)}</div>
       </div>
@@ -2156,7 +2180,7 @@ function renderWordAnalytics() {
             ({ card, prog }) =>
               `<button type="button" class="weak-pill" data-card-id="${escapeHtml(card.id)}">
                 <strong>${escapeHtml(card.word)}</strong>
-                <span>${lang === 'en' ? 'L' : '忘'}${prog.lapses} · ${escapeHtml(prog.lastRating === 'forgot' ? (lang === 'en' ? 'Forgot' : '忘') : prog.lastRating === 'fuzzy' ? (lang === 'en' ? 'Fuzzy' : '模') : formatIntervalLabel(prog.intervalDays, lang))}</span>
+                <span>${lang === 'en' ? 'L' : '忘'}${Math.max(prog.forgotCount || 0, prog.lapses || 0)} · ${escapeHtml(prog.lastRating === 'forgot' ? (lang === 'en' ? 'Forgot' : '忘') : prog.lastRating === 'fuzzy' ? (lang === 'en' ? 'Fuzzy' : '模') : formatIntervalLabel(prog.intervalDays, lang))}</span>
               </button>`
           )
           .join('')}
@@ -2166,6 +2190,199 @@ function renderWordAnalytics() {
       btn.addEventListener('click', () => inspectCardById(btn.dataset.cardId))
     );
   }
+
+  renderStubbornGapPanel(diag, all, lang);
+}
+
+const GAP_BASIC_STOPWORDS = new Set([
+  'that', 'this', 'with', 'from', 'they', 'them', 'their', 'these', 'those', 'which', 'what', 'when', 'where',
+  'while', 'were', 'been', 'being', 'have', 'having', 'will', 'would', 'could', 'should', 'into', 'onto',
+  'upon', 'about', 'over', 'under', 'through', 'during', 'before', 'after', 'between', 'among', 'within',
+  'without', 'also', 'only', 'just', 'very', 'more', 'most', 'some', 'such', 'than', 'then', 'each', 'every',
+  'both', 'other', 'another', 'many', 'much', 'well', 'even', 'still', 'like', 'used', 'using', 'uses',
+  'make', 'made', 'makes', 'take', 'takes', 'taken', 'give', 'gives', 'given', 'call', 'called', 'known',
+  'form', 'forms', 'part', 'parts', 'type', 'types', 'kind', 'word', 'words', 'name', 'named', 'term',
+  'often', 'usually', 'especially', 'commonly', 'generally', 'typically', 'related', 'relating', 'associated',
+  'denoting', 'denote', 'referring', 'refers', 'refer', 'indicating', 'indicates', 'representing', 'represents',
+  'found', 'located', 'situated', 'first', 'second', 'third', 'large', 'small', 'high', 'long', 'main', 'one',
+  'two', 'three', 'four', 'five', 'same', 'including', 'includes', 'include', 'consists', 'consisting',
+]);
+
+function analyzeStubbornLexicalGaps(stubbornCards, allCards, currentState) {
+  if (!stubbornCards.length) return [];
+  const deckByWord = new Map();
+  for (const c of allCards) {
+    const key = String(c.word || '').trim().toLowerCase();
+    if (!key) continue;
+    const p = getCardProgress(currentState, c.id);
+    if (!deckByWord.has(key) || p.status === 'mastered') {
+      deckByWord.set(key, { card: c, prog: p });
+    }
+  }
+
+  const gapMap = new Map();
+  const collectTokens = (text, excludeSet, sourceKind, stubbornWord) => {
+    const tokens = String(text || '').toLowerCase().match(/[a-z]{4,}/g) || [];
+    const seenInField = new Set();
+    for (const tok of tokens) {
+      if (GAP_BASIC_STOPWORDS.has(tok) || excludeSet.has(tok) || seenInField.has(tok)) continue;
+      seenInField.add(tok);
+      const existingDeck = deckByWord.get(tok);
+      if (existingDeck && existingDeck.prog.status === 'mastered') continue;
+
+      let rec = gapMap.get(tok);
+      if (!rec) {
+        rec = {
+          word: tok,
+          defHits: 0,
+          exHits: 0,
+          inDeck: Boolean(existingDeck),
+          stubbornSet: new Set(),
+        };
+        gapMap.set(tok, rec);
+      }
+      if (sourceKind === 'def') rec.defHits += 1;
+      else rec.exHits += 1;
+      rec.stubbornSet.add(stubbornWord);
+    }
+  };
+
+  for (const { card } of stubbornCards) {
+    const lex = getLex(card);
+    const ownParts = new Set(
+      String(card.word || '')
+        .toLowerCase()
+        .split(/[\s-]+/)
+        .filter((x) => x.length >= 3)
+    );
+    const defText = [
+      card.en || '',
+      ...(lex.ee || []).map((x) => x.tran || ''),
+      ...(lex.collins || []).map((x) => x.tran || ''),
+    ].join(' ');
+    collectTokens(defText, ownParts, 'def', card.word);
+
+    const exText = getCuratedExamples(card)
+      .all.slice(0, 4)
+      .map((ex) => ex.en || '')
+      .join(' ');
+    collectTokens(exText, ownParts, 'ex', card.word);
+  }
+
+  return Array.from(gapMap.values())
+    .map((r) => ({
+      ...r,
+      sources: Array.from(r.stubbornSet),
+      score:
+        r.defHits * 3.5 +
+        r.exHits * 1.4 +
+        r.stubbornSet.size * 2.5 +
+        (r.inDeck ? 0 : 2.2),
+    }))
+    .sort((a, b) => b.score - a.score || b.defHits - a.defHits || a.word.localeCompare(b.word))
+    .slice(0, 24);
+}
+
+function buildNextDictSeedTsv(stubbornCards, gaps) {
+  const lines = ['# word\tcategory\tsource_context'];
+  for (const { card, forgotCount } of stubbornCards) {
+    lines.push(`${card.word}\tstubborn_word (${forgotCount}x forgot)\t${card.zh || ''}`);
+  }
+  for (const g of gaps) {
+    const bucket = g.inDeck ? 'in_deck_unmastered' : 'missing_foundational_candidate';
+    lines.push(`${g.word}\t${bucket} (def:${g.defHits}, ex:${g.exHits})\tfrom: ${g.sources.slice(0, 4).join(', ')}`);
+  }
+  return lines.join('\n');
+}
+
+function renderStubbornGapPanel(diag, allCards, lang) {
+  const host = $('#ref-stubborn-wrap');
+  if (!host) return;
+  const stubborn = diag.stubbornCards || [];
+  if (!stubborn.length) {
+    host.innerHTML = `
+      <div class="detail-label" style="margin-top:6px">${escapeHtml(lang === 'en' ? `🧱 Stubborn Words & Next-Dict Foundation (>=${STUBBORN_FORGOT_THRESHOLD}× Forgot)` : `🧱 顽固词沉淀与下版词典底层词汇缺口 (不认识 ≥${STUBBORN_FORGOT_THRESHOLD} 次)`)}</div>
+      <div class="muted" style="font-size:11px;margin-top:4px">${escapeHtml(lang === 'en' ? `Words marked Forgot ${STUBBORN_FORGOT_THRESHOLD}+ times automatically collect here, extracting underlying EN definition/example words to guide your next foundational dictionary.` : `累计标为「不认识」≥ ${STUBBORN_FORGOT_THRESHOLD} 次的词会自动沉淀于此，并提取其英文释义与例句中的未掌握底层词，作为下一次构建更基础词典的参考。`)}</div>
+    `;
+    return;
+  }
+
+  const gaps = analyzeStubbornLexicalGaps(stubborn, allCards, state);
+  const pillsHtml = stubborn
+    .map(
+      ({ card, forgotCount }) => `
+      <span class="stubborn-pill-item">
+        <button type="button" class="stubborn-jump-btn" data-stubborn-id="${escapeHtml(card.id)}">
+          <strong>${escapeHtml(card.word)}</strong>
+          <span class="stubborn-count">${lang === 'en' ? `×${forgotCount}` : `忘×${forgotCount}`}</span>
+        </button>
+        <button type="button" class="stubborn-dismiss-btn" data-dismiss-stubborn="${escapeHtml(card.id)}" title="${escapeHtml(lang === 'en' ? 'Dismiss stubborn tag' : '移出顽固词清单')}">✕</button>
+      </span>`
+    )
+    .join('');
+
+  const gapsHtml = gaps.length
+    ? `<div class="gap-list">${gaps
+        .map((g) => {
+          const badge = g.inDeck
+            ? `<span class="gap-status-deck">${escapeHtml(lang === 'en' ? 'In Deck · Unmastered' : '在库未熟')}</span>`
+            : `<span class="gap-status-missing">${escapeHtml(lang === 'en' ? 'Missing · Add Next' : '未入库 · 下版候选')}</span>`;
+          const hits = lang === 'en' ? `Def×${g.defHits} · Ex×${g.exHits}` : `释义×${g.defHits} · 例句×${g.exHits}`;
+          const from = `← ${g.sources.slice(0, 3).join(', ')}`;
+          return `
+            <div class="gap-chip">
+              <div class="gap-chip-top"><span class="gap-word">${escapeHtml(g.word)}</span>${badge}</div>
+              <div class="gap-meta">${escapeHtml(hits)} · ${escapeHtml(from)}</div>
+            </div>`;
+        })
+        .join('')}</div>`
+    : `<div class="muted" style="font-size:11px">${escapeHtml(lang === 'en' ? 'No missing foundational tokens detected yet.' : '暂未提取到未掌握的底层词条。')}</div>`;
+
+  host.innerHTML = `
+    <div class="stubborn-head-row">
+      <div class="detail-label">${escapeHtml(lang === 'en' ? `🧱 Stubborn Words (${stubborn.length}) & Foundational Gaps` : `🧱 顽固词沉淀 (${stubborn.length} 词) · 下版建典参考`)}</div>
+      <div class="stubborn-actions">
+        <button type="button" class="mini-tool-btn" id="btn-drill-stubborn">${escapeHtml(lang === 'en' ? '🧱 Drill Stubborn' : '🧱 专项抽背')}</button>
+        <button type="button" class="mini-tool-btn" id="btn-copy-gap-tsv">${escapeHtml(lang === 'en' ? '📋 Copy Next-Dict TSV' : '📋 复制建典词表')}</button>
+      </div>
+    </div>
+    <div class="weak-pills">${pillsHtml}</div>
+    <p class="gap-sub-note">${escapeHtml(lang === 'en' ? 'Underlying words extracted from EN definitions & example sentences of your stubborn words (prioritized for building your next foundational dictionary):' : '从上述顽固词的英文释义与例句中提取的高频底层词汇（EN→EN 语义卡壳时建议优先纳入下一版基础词典）：')}</p>
+    ${gapsHtml}
+  `;
+
+  host.querySelectorAll('[data-stubborn-id]').forEach((btn) =>
+    btn.addEventListener('click', () => inspectCardById(btn.dataset.stubbornId))
+  );
+  host.querySelectorAll('[data-dismiss-stubborn]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      dismissStubbornFlag(state, btn.dataset.dismissStubborn);
+      renderWordAnalytics();
+      if (currentCard?.id === btn.dataset.dismissStubborn) renderCurrentCard();
+    })
+  );
+  host.querySelector('#btn-drill-stubborn')?.addEventListener('click', () => {
+    sessionOverrideQueue = stubborn.map((x) => x.card);
+    lastGradedId = null;
+    switchView('study');
+    stage = 'recall';
+    currentCard = null;
+    refreshQueueAndCard(false);
+    playStudyAudioSequence(currentCard, { withExample: false });
+  });
+  host.querySelector('#btn-copy-gap-tsv')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const tsv = buildNextDictSeedTsv(stubborn, gaps);
+    try {
+      await navigator.clipboard.writeText(tsv);
+      btn.textContent = lang === 'en' ? '✓ Copied TSV' : '✓ 已复制词表';
+    } catch {
+      btn.textContent = lang === 'en' ? 'Clipboard Blocked' : '剪贴板受限';
+    }
+    setTimeout(() => {
+      if (btn.isConnected) btn.textContent = lang === 'en' ? '📋 Copy Next-Dict TSV' : '📋 复制建典词表';
+    }, 1200);
+  });
 }
 
 function renderRetentionSvg() {
@@ -2311,6 +2528,13 @@ function buildWordAdvisory(diag) {
         : `检测到 ${diag.hardCards.length} 个高频遗忘/模糊词：可点击右上「抽背易错词」做一轮定向集中突破。`
     );
   }
+  if (diag.stubbornCards?.length) {
+    tips.push(
+      lang === 'en'
+        ? `Detected ${diag.stubbornCards.length} Stubborn Words (>=${STUBBORN_FORGOT_THRESHOLD}× Forgot): check the foundational EN definition/example vocabulary gaps below before building your next dictionary.`
+        : `沉淀了 ${diag.stubbornCards.length} 个顽固词（≥${STUBBORN_FORGOT_THRESHOLD} 次不认识）：若 EN→EN 语义搭不起来，可优先查看下方「底层词汇缺口」并将未入库词纳入下版基础词典。`
+    );
+  }
   if (!tips.length) {
     tips.push(
       lang === 'en'
@@ -2325,11 +2549,12 @@ function buildWordMemoryMarkdown() {
   const all = allCardsAllBooks();
   const diag = computeDiagnostics(all, state);
   const tips = buildWordAdvisory(diag);
+  const gaps = analyzeStubbornLexicalGaps(diag.stubbornCards || [], all, state);
   return [
     `# VocabTest [HACK] v${APP_VERSION} 单词记忆分析与建议 (${todayKey()})`,
     '',
     `- 今日学习: ${diag.log.reviewed || 0} 词 (巩固操作 ${diag.log.consolidationTaps || 0} 次, 结业 ${diag.log.graduated || 0} 词)`,
-    `- 今日初见认识率: ${diag.knowRate === null ? '—' : `${diag.knowRate}%`} | 待巩固: ${diag.activeIntradayCount} 词 | 累计遗忘: ${diag.totalLapses}`,
+    `- 今日初见认识率: ${diag.knowRate === null ? '—' : `${diag.knowRate}%`} | 待巩固: ${diag.activeIntradayCount} 词 | 累计遗忘: ${diag.totalLapses} | 顽固词: ${(diag.stubbornCards || []).length} 词`,
     '',
     '## 学习策略建议 (HACK)',
     ...tips.map((t) => `- ${t}`),
@@ -2338,9 +2563,26 @@ function buildWordMemoryMarkdown() {
     ...(diag.hardCards.length
       ? diag.hardCards.map(
           ({ card, prog }) =>
-            `- **${card.word}** (${card.zh || ''}) · 遗忘 ${prog.lapses} 次 · ease ${prog.ease.toFixed(2)} · 下次 ${formatIntervalLabel(prog.intervalDays || 1, uiLang())}`
+            `- **${card.word}** (${card.zh || ''}) · 忘 ${Math.max(prog.forgotCount || 0, prog.lapses || 0)} 次 · ease ${prog.ease.toFixed(2)} · 下次 ${formatIntervalLabel(prog.intervalDays || 1, uiLang())}`
         )
       : ['- 暂无高难词条']),
+    '',
+    `## 顽固词沉淀 (>=${STUBBORN_FORGOT_THRESHOLD}次不认识) 与下版词典底层基础词缺口`,
+    ...(diag.stubbornCards?.length
+      ? [
+          ...diag.stubbornCards.map(
+            ({ card, forgotCount }) => `- **${card.word}** (${card.zh || ''}) · 累计不认识 ${forgotCount} 次`
+          ),
+          '',
+          '### 释义/例句底层未掌握候选词',
+          ...(gaps.length
+            ? gaps.map(
+                (g) =>
+                  `- \`${g.word}\` [${g.inDeck ? '在库未熟' : '未入库 · 下版候选'}] (释义×${g.defHits} · 例句×${g.exHits} · ← ${g.sources.slice(0, 3).join(', ')})`
+              )
+            : ['- 暂无缺口词条']),
+        ]
+      : ['- 暂无顽固词']),
   ].join('\n');
 }
 

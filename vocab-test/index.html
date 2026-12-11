@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest [HACK] v0.28.2 · Word Recall</title>
+  <title>VocabTest [HACK] v0.28.3 · Word Recall</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -15,7 +15,7 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
           <span class="hack-tag" title="Experimental Hack Build">HACK</span>
-          <span id="app-version-badge" class="proto-tag">v0.28.2</span>
+          <span id="app-version-badge" class="proto-tag">v0.28.3</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -178,6 +178,7 @@
                 <span id="card-artifact-link"></span>
                 <span id="card-mem-history" class="mem-history-pill hidden"></span>
                 <span id="card-consolidate-pill" class="consolidate-pill hidden"></span>
+                <span id="card-stubborn-pill" class="stubborn-pill hidden"></span>
               </div>
               <div id="phonetic-bar" class="phonetic-bar">
                 <button id="btn-speak-uk" class="phone-btn phone-btn-primary" type="button" title="英音朗读 (R)">
@@ -255,6 +256,7 @@
             <option value="new">未学</option>
             <option value="learning">学习中</option>
             <option value="mastered">已掌握</option>
+            <option value="stubborn">顽固词 (🧱)</option>
           </select>
         </section>
         <div id="deck-list" class="deck-list"></div>
@@ -297,6 +299,7 @@
             <div id="ref-diag-cards" class="stats-cards ref-diag-cards"></div>
             <div id="word-advisory-box" class="advisory-box"></div>
             <div id="ref-weak-wrap" class="ref-weak-wrap"></div>
+            <div id="ref-stubborn-wrap" class="ref-stubborn-wrap"></div>
           </section>
         </section>
       </main>

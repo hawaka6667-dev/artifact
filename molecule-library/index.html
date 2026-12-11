@@ -12,7 +12,7 @@ html{scroll-padding-top:60px}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 .nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 10px;background:var(--nav);border-bottom:1px solid var(--ln)}
 .brand{font-size:16px;letter-spacing:.02em}
-.nav nav{display:flex;gap:4px;flex:1 1 auto}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto;min-width:0}
 .nav a{color:var(--mu);text-decoration:none;padding:4px 12px;border-radius:999px;font-size:14px;white-space:nowrap}
 .nav a:hover{color:var(--tx)}.nav a[aria-current]{background:var(--ac);color:var(--acx)}
 .right{display:flex;gap:8px;align-items:center;margin-left:auto}
@@ -24,6 +24,9 @@ button{font:inherit;color:inherit}
 .pill{border:1px solid var(--ln);background:var(--card);color:var(--mu);border-radius:999px;padding:0 10px;height:28px;font-size:12.5px;cursor:pointer;white-space:nowrap}
 .pill[aria-pressed="true"]{background:var(--ac);color:var(--acx);border-color:var(--ac)}
 .tag{font-size:11px;border:1px dashed currentColor;border-radius:999px;padding:0 7px;margin-left:6px;opacity:.8}
+.tag.feat{border-style:solid;color:#4c7cc9;opacity:1}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag.feat{color:#7ba7ea}}
+:root[data-theme="dark"] .tag.feat{color:#7ba7ea}
 .view{display:none;max-width:860px;margin:0 auto;padding:22px 18px 56px}.view.on{display:block}
 .sub{margin:0 0 14px;color:var(--mu);font-size:14px}
 .stage{position:relative;border-radius:14px;overflow:hidden;background:var(--cv);border:1px solid var(--ln)}
@@ -63,7 +66,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{out
 .card canvas{border-radius:8px;cursor:pointer}
 .card .t{font-size:14.5px;margin-top:8px}.card .f{padding:0 6px}
 .nav{gap:4px 12px;padding:calc(7px + env(safe-area-inset-top,0px)) 14px 7px}.brand{font-size:14.5px}.nav a{padding:3px 10px;font-size:13.5px}.lang button{padding:2px 10px}.ic{width:28px;height:28px}
-#v-library{max-width:1320px;padding:14px 14px 40px}#v-quality{max-width:980px}
+#v-library{max-width:1320px;padding:14px 14px 40px}#v-quality,#v-composition{max-width:980px}
 .kh{gap:8px;margin-bottom:10px}.kh input[type=search]{width:200px;padding:5px 12px}.chips{flex-wrap:wrap;gap:5px}.chips button{font-size:12px;padding:3px 11px}
 #grid.c{grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
 #grid.c .card{padding:5px 5px 8px;border-radius:10px}#grid.c .card canvas{aspect-ratio:1/1;border-radius:7px}
@@ -75,6 +78,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{out
 .aud{width:100%;border-collapse:collapse;font-size:13px}.aud td{padding:6px 8px;border-top:1px solid var(--ln);vertical-align:top}.aud .an{max-width:240px}
 .lv{display:inline-block;font-size:12px;padding:0 8px;border-radius:999px;border:1px solid currentColor;margin:1px 2px 1px 0}.lv-fail{color:#c0553d}.lv-warn{color:#b88a1d}.lv-info{color:var(--mu)}.lv-ok{color:#5a8f4a}.lv-na{color:var(--mu)}
 .fb{display:grid;gap:8px;max-width:620px}.fb select,.fb textarea,#fbX{font:inherit;font-size:13px;color:inherit;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:6px 10px}#fbX,.fb textarea{width:100%;box-sizing:border-box}.fbl{padding-left:18px;font-size:13px}.fbl li{margin:6px 0}
+#croot h3{font-size:15px;margin:22px 0 8px}.clink{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--ln);background:var(--card);color:inherit;cursor:pointer;margin:2px 3px 2px 0;text-decoration:none;text-align:left}.clink:hover{border-color:var(--ac)}.clink.miss{border-style:dashed;color:var(--mu);cursor:default}.clink.miss:hover{border-color:var(--ln)}.aud .an .clink{border-radius:10px;padding:4px 8px}
 @media(max-width:560px){.brand{display:none}}
 #grid,#grid.c{grid-template-columns:repeat(auto-fill,minmax(var(--tw,128px),1fr));gap:9px}
 #grid.xs .card .t{display:none}
@@ -99,7 +103,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{out
 </head>
 <body>
 <header class="nav"><b class="brand" data-i="title"></b>
- <nav><a href="#library" data-v="library" data-i="nl"></a><a href="#viewer" data-v="viewer" data-i="nv"></a><a href="#builder" data-v="builder"><span data-i="nb"></span><span class="tag">deferred</span></a><a href="#quality" data-v="quality" data-i="nq"></a></nav>
+ <nav><a href="#library" data-v="library" data-i="nl"></a><a href="#viewer" data-v="viewer" data-i="nv"></a><a href="#composition" data-v="composition"><span data-i="nc"></span><span class="tag feat">feature</span></a><a href="#builder" data-v="builder"><span data-i="nb"></span><span class="tag">deferred</span></a><a href="#quality" data-v="quality" data-i="nq"></a></nav>
  <div class="right"><button class="pill" id="sym" aria-pressed="true"></button><div class="lang" role="group" aria-label="Language"><button data-l="zh">中文</button><button data-l="en">English</button></div><button class="ic" id="th">◐</button></div>
 </header>
 <main>
@@ -107,6 +111,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{out
  <div class="vgrid"><div class="vmain"><div class="stage"><canvas id="cv"></canvas><button class="arr l" id="prev">‹</button><button class="arr r" id="next">›</button><div class="zm"><button id="zi">+</button><button id="zo">−</button><button id="zr">⟲</button><button id="zs">◎</button><button id="zmv">✥</button></div><div id="cap"></div></div>
  <div class="row"><div class="lg" id="lg"></div><span id="pos"></span><button id="hb" class="mini"></button></div><p class="hint" data-i="drag"></p></div><div class="box info" id="info"></div></div></section>
 <section id="v-library" class="view"><div class="kh"><h2><span data-i="nl"></span><small id="cnt"></small></h2><input id="q" type="search"><label class="sw"><input type="checkbox" id="sh"><span data-i="sh"></span></label><label class="sw" style="display:none"><input type="checkbox" id="cp"><span data-i="cp"></span></label><div class="chips"><button data-f="all"></button><button id="eb"></button><button data-f="el"></button><button data-f="aa"></button><button data-f="vit"></button><button data-f="hm"></button><button data-f="iso"></button><button data-f="pl"></button><button data-f="mn"></button><button data-f="pah"></button><button data-f="lip"></button><button data-f="bio"></button><button data-f="rk"></button><button data-f="fuel"></button><button data-f="ex"></button><button data-f="ot"></button><button data-f="ph"></button><button data-f="h"></button></div></div><div id="ep" class="ep" hidden><div class="eph"><b data-i="ef"></b><div class="seg"><button data-fm="any"></button><button data-fm="all"></button><button data-fm="none"></button></div><button id="epc" class="mini" data-i="clr"></button></div><div id="epg" class="epg"></div></div><div id="grid"></div><div class="sbar"><span id="stat"></span><div class="zs"><button id="vg" aria-label="Grid">▦</button><button id="vl" aria-label="List">☰</button><span class="sp"></span><button id="tm" aria-label="Smaller">−</button><input type="range" id="tz" min="72" max="360" step="4" aria-label="Thumbnail size"><button id="tp" aria-label="Larger">+</button></div></div></section>
+<section id="v-composition" class="view"><div id="croot"></div></section>
 <section id="v-builder" class="view"><div class="box defer"><h2><span data-i="nb"></span><span class="tag">deferred</span></h2><p class="sub" data-i="bd"></p>
  <ul><li data-i="b1"></li><li data-i="b2"></li><li data-i="b3"></li></ul>
  <div class="pal" aria-hidden="true"><i style="background:#e8877b">H</i><i style="background:#e6c35c">C</i><i style="background:#96bf6c">N</i><i style="background:#8fb0e6">O</i></div></div></section>
@@ -114,8 +119,8 @@ button:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{out
 </main>
 <script>
 const EL={H:{c:'#e8877b',r:.26,v:1,z:'氢',e:'Hydrogen'},C:{c:'#e6c35c',r:.38,v:4,z:'碳',e:'Carbon'},N:{c:'#96bf6c',r:.36,v:3,z:'氮',e:'Nitrogen'},O:{c:'#8fb0e6',r:.35,v:2,z:'氧',e:'Oxygen'},P:{c:'#e0975f',r:.42,v:5,z:'磷',e:'Phosphorus'},S:{c:'#c3a6d6',r:.42,v:2,z:'硫',e:'Sulfur'},K:{c:'#d996a8',r:.45,v:1,z:'钾',e:'Potassium'},Cl:{c:'#6fc3b0',r:.42,v:1,z:'氯',e:'Chlorine'}};
-const T={zh:{title:'分子知识库',nv:'阅读器',back:'← 知识库',rnd:'随机',rsq:'搜索并跳转…',nl:'知识库',nb:'搭建器',sub:'阅读器：一次读一个条目的 3D 结构、详细信息和趣闻。从知识库选条目，或在上方搜索、随机跳转。',drag:'拖动旋转；按住 Shift 拖动、右键拖动、双指拖动或点 ✥ 按钮可以移动模型；滚轮或双指缩放；左右箭头切换分子。',bd:'自己搭建分子并收藏到知识库的功能，已推迟，当前版本不可用。',b1:'放置原子，自由连接单键、双键、三键',b2:'价键填满后自动识别分子',b3:'把搭好的分子收藏进知识库',q:'搜索名称、分子式、趣闻',all:'全部',c:'含碳',n:'无碳',h:'已隐藏',el:'单质',aa:'氨基酸',vit:'维生素',hm:'激素与神经递质',ef:'按元素筛选',fm_any:'含任一',fm_all:'含全部',fm_none:'不含',clr:'清除元素',ot:'其他',iso:'同位素',pl:'塑料',mn:'矿物',pah:'多环芳烃',lip:'脂质',bio:'生物材料',rk:'岩石',fuel:'燃料',ex:'有延伸',ext:'延伸素材',xadd:'添加图片',xcap:'说明（可不填）',xurl:'来源链接（可不填）',xhint:'也可以直接粘贴截图（Ctrl+V）。图片只保存在这个浏览器里。',xdel:'删除',xsrc:'来源',xfull:'浏览器存储已满，无法保存这张图片。',ph:'占位',nq:'质量监控',cp:'紧凑',sh:'显示已隐藏的分子',hide:'隐藏',unhide:'取消隐藏',det:'详细信息',fo:'分子式',mm:'摩尔质量',na:'原子数',bn:'键数（单 / 双 / 三）',none:'没有匹配的条目',prev:'上一个',next:'下一个',zin:'放大',zout:'缩小',zrs:'重置视图',zs:'切换玻璃 / 平面质感',zmv:'移动 / 旋转模式',th:'切换明暗',sym:'符号',symt:'显示 / 隐藏原子符号（纯球棍模式）'},
-en:{title:'Molecule Library',nv:'Reader',back:'← Library',rnd:'Random',rsq:'Search and jump…',nl:'Library',nb:'Builder',sub:'View molecules in 3D, with names, formulas and trivia.',drag:'Drag to rotate; Shift-drag, right-drag, two-finger drag or the ✥ button moves the model; scroll or pinch to zoom; arrows switch molecules.',bd:'Building your own molecules and saving them to the library is deferred and not available in this version.',b1:'Place atoms and connect them with single, double or triple bonds',b2:'Recognize the molecule once all valences are filled',b3:'Save finished molecules into the library',q:'Search name, formula, trivia',all:'All',c:'Carbon',n:'No carbon',h:'Hidden',el:'Pure elements',aa:'Amino acids',vit:'Vitamins',hm:'Hormones & transmitters',ef:'By element',fm_any:'Any of',fm_all:'All of',fm_none:'None of',clr:'Clear elements',ot:'Others',iso:'Isotopes',pl:'Plastics',mn:'Minerals',pah:'PAHs',lip:'Lipids',bio:'Biological materials',rk:'Rocks',fuel:'Fuels',ex:'With extensions',ext:'Extensions',xadd:'Add an image',xcap:'Caption (optional)',xurl:'Source link (optional)',xhint:'You can also paste a screenshot (Ctrl+V). Images stay in this browser only.',xdel:'Delete',xsrc:'Source',xfull:'Browser storage is full; this image could not be saved.',ph:'Placeholders',nq:'Quality',cp:'Compact',sh:'Show hidden molecules',hide:'Hide',unhide:'Unhide',det:'Details',fo:'Formula',mm:'Molar mass',na:'Atoms',bn:'Bonds (1 / 2 / 3)',none:'No matches',prev:'Previous',next:'Next',zin:'Zoom in',zout:'Zoom out',zrs:'Reset view',zs:'Toggle glass / flat look',zmv:'Move / rotate mode',th:'Toggle light or dark',sym:'Symbols',symt:'Show / hide element symbols (ball-and-stick only)'}};
+const T={zh:{title:'分子知识库',nv:'阅读器',back:'← 知识库',rnd:'随机',rsq:'搜索并跳转…',nl:'知识库',nb:'搭建器',sub:'阅读器：一次读一个条目的 3D 结构、详细信息和趣闻。从知识库选条目，或在上方搜索、随机跳转。',drag:'拖动旋转；按住 Shift 拖动、右键拖动、双指拖动或点 ✥ 按钮可以移动模型；滚轮或双指缩放；左右箭头切换分子。',bd:'自己搭建分子并收藏到知识库的功能，已推迟，当前版本不可用。',b1:'放置原子，自由连接单键、双键、三键',b2:'价键填满后自动识别分子',b3:'把搭好的分子收藏进知识库',q:'搜索名称、分子式、趣闻',all:'全部',c:'含碳',n:'无碳',h:'已隐藏',el:'单质',aa:'氨基酸',vit:'维生素',hm:'激素与神经递质',ef:'按元素筛选',fm_any:'含任一',fm_all:'含全部',fm_none:'不含',clr:'清除元素',ot:'其他',iso:'同位素',pl:'塑料',mn:'矿物',pah:'多环芳烃',lip:'脂质',bio:'生物材料',rk:'岩石',fuel:'燃料',ex:'有延伸',ext:'延伸素材',xadd:'添加图片',xcap:'说明（可不填）',xurl:'来源链接（可不填）',xhint:'也可以直接粘贴截图（Ctrl+V）。图片只保存在这个浏览器里。',xdel:'删除',xsrc:'来源',xfull:'浏览器存储已满，无法保存这张图片。',ph:'占位',nq:'质量监控',cp:'紧凑',sh:'显示已隐藏的分子',hide:'隐藏',unhide:'取消隐藏',det:'详细信息',fo:'分子式',mm:'摩尔质量',na:'原子数',bn:'键数（单 / 双 / 三）',none:'没有匹配的条目',prev:'上一个',next:'下一个',zin:'放大',zout:'缩小',zrs:'重置视图',zs:'切换玻璃 / 平面质感',zmv:'移动 / 旋转模式',th:'切换明暗',sym:'符号',symt:'显示 / 隐藏原子符号（纯球棍模式）',nc:'成分分析'},
+en:{title:'Molecule Library',nv:'Reader',back:'← Library',rnd:'Random',rsq:'Search and jump…',nl:'Library',nb:'Builder',sub:'View molecules in 3D, with names, formulas and trivia.',drag:'Drag to rotate; Shift-drag, right-drag, two-finger drag or the ✥ button moves the model; scroll or pinch to zoom; arrows switch molecules.',bd:'Building your own molecules and saving them to the library is deferred and not available in this version.',b1:'Place atoms and connect them with single, double or triple bonds',b2:'Recognize the molecule once all valences are filled',b3:'Save finished molecules into the library',q:'Search name, formula, trivia',all:'All',c:'Carbon',n:'No carbon',h:'Hidden',el:'Pure elements',aa:'Amino acids',vit:'Vitamins',hm:'Hormones & transmitters',ef:'By element',fm_any:'Any of',fm_all:'All of',fm_none:'None of',clr:'Clear elements',ot:'Others',iso:'Isotopes',pl:'Plastics',mn:'Minerals',pah:'PAHs',lip:'Lipids',bio:'Biological materials',rk:'Rocks',fuel:'Fuels',ex:'With extensions',ext:'Extensions',xadd:'Add an image',xcap:'Caption (optional)',xurl:'Source link (optional)',xhint:'You can also paste a screenshot (Ctrl+V). Images stay in this browser only.',xdel:'Delete',xsrc:'Source',xfull:'Browser storage is full; this image could not be saved.',ph:'Placeholders',nq:'Quality',cp:'Compact',sh:'Show hidden molecules',hide:'Hide',unhide:'Unhide',det:'Details',fo:'Formula',mm:'Molar mass',na:'Atoms',bn:'Bonds (1 / 2 / 3)',none:'No matches',prev:'Previous',next:'Next',zin:'Zoom in',zout:'Zoom out',zrs:'Reset view',zs:'Toggle glass / flat look',zmv:'Move / rotate mode',th:'Toggle light or dark',sym:'Symbols',symt:'Show / hide element symbols (ball-and-stick only)',nc:'Composition'}};
 const SRC=[
 ['HH','氢气','Hydrogen','氢是宇宙中含量最多的元素。','Hydrogen is the most abundant element in the universe.'],
 ['O','水','Water','地球表面约 71% 被水覆盖。','Water covers about 71% of Earth’s surface.'],
@@ -559,7 +564,81 @@ function renderQ(){const r=$('#qroot');if(!r)return;r.innerHTML=qHtml();
  r.querySelectorAll('[data-fd]').forEach(b=>b.onclick=()=>{FB.splice(+b.dataset.fd,1);try{localStorage.setItem('mol-fb',JSON.stringify(FB))}catch(e){}renderQ()})}
 const PAL={light:{bg:'#ece9de',bond:'#5f5b50',edge:'rgba(70,60,35,.5)',hi:'rgba(255,255,255,.2)',ring:{y:'#efe2b5',g:'#cde4d2',p:'#eccbc6'}},dark:{bg:'#222220',bond:'#b9b5a8',edge:'rgba(0,0,0,.45)',hi:'rgba(255,255,255,.14)',ring:{y:'#4a4326',g:'#2f4a3b',p:'#4f3433'}}};
 const dk=()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':matchMedia('(prefers-color-scheme: dark)').matches};
-const VIEWS=['viewer','library','builder','quality'];let style='glass',showSym=true;try{style=localStorage.getItem('mol-style')||'glass';showSym=localStorage.getItem('mol-sym')!='0'}catch(e){}
+const VIEWS=['viewer','library','composition','builder','quality'];let style='glass',showSym=true;try{style=localStorage.getItem('mol-style')||'glass';showSym=localStorage.getItem('mol-sym')!='0'}catch(e){}
+let cFlt='all';
+const COMP_SPEC={
+ 'Blood (mixture)':['mix','~55% 血浆（~90% 水）+ 红细胞（血红蛋白/血红素）+ 糖类、电解质与脂质','~55% plasma (~90% water) + red blood cells (hemoglobin/heme) + sugars, electrolytes & lipids',['Water','Heme B','Glucose','Urea','Sodium chloride','Cholesterol',['白蛋白（蛋白）','Albumin (protein)']]],
+ 'Saliva (mixture)':['mix','~99% 水 + 消化酶（淀粉酶）、抗菌蛋白（溶菌酶）、黏蛋白与碳酸氢盐','~99% water + digestive enzymes (amylase), lysozyme, mucins & bicarbonate',['Water',['淀粉酶','Amylase'],['溶菌酶','Lysozyme'],['黏蛋白','Mucin'],['碳酸氢盐','Bicarbonate']]],
+ 'Semen (mixture)':['mix','精浆（水、果糖、精胺、柠檬酸、前列腺素）+ 精子细胞','Seminal plasma (water, fructose, spermine, citrate) + sperm cells',['Water','Fructose','Spermine',['柠檬酸','Citric acid']]],
+ 'Hair (keratin fibre)':['mix','角蛋白纤维（富含半胱氨酸二硫键）+ 黑色素 + 微量水与矿物质','Keratin protein fibres (rich in cystine disulfide links) + melanin + trace water & minerals',['Cystine','Cysteine','Water',['角蛋白','Keratin'],['黑色素','Melanin']]],
+ 'Snake venom (mixture)':['mix','多肽与蛋白质毒素（磷脂酶 A₂、金属蛋白酶、三指毒素）+ 水与缓冲盐','Peptide & protein toxins (phospholipase A₂, metalloproteinases, three-finger toxins) + water & salts',['Water','Captopril',['磷脂酶 A₂','Phospholipase A2'],['金属蛋白酶','Metalloproteinase']]],
+ 'Breccia':['rk','棱角碎块（斜长岩/玄武岩角砾）+ 细粒矿物基质胶结','Angular rock clasts (anorthosite/basalt fragments) cemented in a fine-grained matrix',['Anorthosite','Basalt','Olivine','Enstatite',['石英','Quartz']]],
+ 'Anorthosite (main mineral: anorthite, CaAl₂Si₂O₈)':['rk','>90% 斜长石（钙长石 CaAl₂Si₂O₈ 为主）+ 少量辉石、橄榄石','>90% plagioclase feldspar (anorthite CaAl₂Si₂O₈ end-member) + minor pyroxene & olivine',['Anorthosite','Enstatite','Olivine']],
+ 'Basalt (a main mineral: pyroxene, shown as diopside, CaMgSi₂O₆)':['rk','斜长石 + 辉石（透辉石/顽火辉石）+ 橄榄石 + 钛铁氧化物','Plagioclase + pyroxene (diopside/enstatite) + olivine + Fe–Ti oxides',['Basalt','Anorthosite','Enstatite','Olivine','Titanium','Iron']],
+ 'Olivine (forsterite, Mg₂SiO₄)':['cryst','镁铁硅酸盐固溶体 (Mg,Fe)₂SiO₄（镁橄榄石–铁橄榄石端元）','Magnesium–iron silicate solid solution (Mg,Fe)₂SiO₄ (forsterite–fayalite series)',['Olivine','Silicon','Iron']],
+ 'Enstatite (MgSiO₃)':['cryst','链状硅酸盐辉石晶格（MgSiO₃ 单元）','Chain-silicate pyroxene crystal lattice (MgSiO₃ formula unit)',['Enstatite','Silicon']],
+ 'Corundum (Al₂O₃)':['cryst','氧化铝三方晶格（Al₂O₃ 单元；含微量 Cr/Fe/Ti 呈红/蓝宝石）','Trigonal aluminium oxide lattice (Al₂O₃ unit; trace Cr/Fe/Ti gives ruby/sapphire)',['Corundum','Chromium','Iron','Titanium']],
+ 'Spinel (MgAl₂O₄)':['cryst','尖晶石结构 AB₂O₄ 氧化物晶体（MgAl₂O₄ 单元）','AB₂O₄ spinel-type oxide crystal (MgAl₂O₄ formula unit)',['Spinel']],
+ 'Wollastonite (CaSiO₃)':['cryst','链状偏硅酸钙晶体（CaSiO₃ 单元）','Calcium inosilicate crystal (CaSiO₃ formula unit)',['Wollastonite','Silicon']],
+ 'Sodium chloride (NaCl)':['cryst','Na⁺ 与 Cl⁻ 交替排列的立方离子晶格（1:1 化学式单元）','Cubic ionic crystal lattice of alternating Na⁺ and Cl⁻ ions (1:1 unit)',['Sodium chloride','Chlorine']],
+ 'Black powder (potassium nitrate)':['frag','~75% 硝酸钾（氧化剂）+ ~15% 木炭 + ~10% 硫磺','~75% potassium nitrate (oxidizer) + ~15% charcoal + ~10% sulfur',['Black powder','Carbon',['单质硫','Sulfur (elemental)']]],
+ 'Coal (schematic fragment: polycyclic aromatic + hydroxyl + alkyl)':['frag','碳氢为主的多环芳烃大分子网络 + 杂原子（O/N/S）+ 无机灰分','Cross-linked polycyclic aromatic carbon network + O/N/S heteroatoms + mineral ash',['Coal','Carbon','Naphthalene','Anthracene','Phenanthrene']],
+ 'Asphalt / bitumen (schematic fragment: sulfur-containing aromatic core + alkyl chain)':['frag','饱和分 + 芳香分 + 胶质 + 沥青质（含 S/N/O 多环芳烃混合物）','Saturates + aromatics + resins + asphaltenes (S/N/O-bearing PAH mixture)',['Asphalt','Pyrene','Coronene']],
+ 'Tholins (schematic fragment)':['frag','紫外/辐射诱导 CH₄ + N₂ 形成的复杂含氮大分子聚合物混合物','UV/radiation-formed complex nitrogen-rich macromolecular haze mixture from CH₄ + N₂',['Tholins','Hydrogen cyanide','Cyanoacetylene','Acetonitrile','Acrylonitrile']],
+ 'Kerosene (schematic: n-dodecane)':['frag','C₁₀–C₁₆ 烷烃、环烷烃与少量芳香烃混合物（以正十二烷示意）','Mixture of C₁₀–C₁₆ alkanes, cycloalkanes & aromatics (shown as n-dodecane)',['Kerosene']],
+ 'Diesel (schematic: cetane, n-hexadecane)':['frag','C₁₂–C₂₀ 烷烃与芳香烃混合物（以十六烷示意）','Mixture of C₁₂–C₂₀ alkanes & aromatics (shown as cetane / n-hexadecane)',['Diesel']],
+ 'Gasoline reference: n-heptane (octane rating 0)':['frag','C₄–C₁₂ 轻质烷烃/烯烃/芳烃混合物（以正庚烷与异辛烷作辛烷值基准）','Mixture of C₄–C₁₂ hydrocarbons (n-heptane & isooctane set the octane scale)',['Gasoline','Isooctane','Toluene']]
+};
+function compBucket(m){
+ if(m.ph)return 'mix';
+ if(MIN.has(m.s)||RK.has(m.s)||m.s=='[Na]Cl'||(m.g.A.length==1&&!['Ar','Kr','Xe','He'].includes(m.e)))return 'cryst';
+ if(PLAS.has(m.s)||FUEL.has(m.s)||['N#CC1=CC=CC=C1N','C1=CC=C2C(=C1)C3=CC(CCCCCCCC)=CC=C3S2',COAL,'KON(=O)=O','KC#N'].includes(m.s))return 'frag';
+ return 'single'}
+function findConstit(q){
+ if(Array.isArray(q))return -1;
+ const n=q.toLowerCase();
+ let i=LIB.findIndex(m=>!m.ph&&(m.e.toLowerCase()===n||m.z.toLowerCase()===n));
+ if(i<0)i=LIB.findIndex(m=>!m.ph&&m.e.toLowerCase().split(' (')[0]===n);
+ return i}
+function cHtml(){
+ const tx=(a,b)=>lang=='zh'?a:b,esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),pc=(a,b)=>b?Math.round(a/b*100):0;
+ const counts={single:0,cryst:0,frag:0,mix:0};
+ LIB.forEach(m=>{counts[compBucket(m)]++});
+ const n=LIB.length,nonSingle=n-counts.single;
+ const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+ const card=(t,v,sub,p)=>`<div class="qc"><div class="qt">${t}</div><div class="qv">${v}</div><div class="qs">${sub}</div>${p==null?'':bar(p)}</div>`;
+ let h=`<h2>${tx('成分分析','Composition analysis')} <span class="tag feat">feature</span></h2><p class="sub">${tx('血液、唾液、岩石、矿物与燃料并不是单一分子，而是多组分混合物、纤维或晶格体系。在构建 3D 结构前先做一遍成分统计检查，可明确每个条目的物质属性并关联已建模的组分。','Blood, saliva, rocks, minerals and fuels are not single molecules—they are multi-component mixtures, fibres or crystal lattices. Running a composition statistical check before 3D modelling classifies each entry and links its constituent species.')}</p>`;
+ h+=`<div class="qgrid">`+card(tx('单一分子 / 单原子气体','Discrete molecules'),counts.single,tx(`占总库 ${pc(counts.single,n)}%`,`${pc(counts.single,n)}% of library`),pc(counts.single,n))
+  +card(tx('晶体与岩石单元','Crystal & rock units'),counts.cryst,tx('矿物、岩石、离子晶体与固态单质','Minerals, rocks, ionic pairs & elements'),pc(counts.cryst,n))
+  +card(tx('混合/聚合示意片段','Mixture & polymer fragments'),counts.frag,tx('燃料、塑料链段、煤/沥青/黑火药','Fuels, plastics, coal/asphalt/powder'),pc(counts.frag,n))
+  +card(tx('多组分混合物占位','Non-molecular mixtures'),counts.mix,tx(`共 ${nonSingle} 项非单一化合物需成分核查`,`${nonSingle} non-single entries tracked`),pc(counts.mix,n))+`</div>`;
+ const flts=[['all','全部非单一物','All non-single'],['mix','混合物与纤维','Mixtures & fibres'],['rk','岩石与矿物','Rocks & minerals'],['frag','燃料与材料','Fuels & materials'],['pl','聚合物示意','Polymers']];
+ h+=`<div class="chips" style="margin:14px 0">`+flts.map(([k,zh,en])=>`<button data-cf="${k}" aria-pressed="${cFlt==k}">${tx(zh,en)}</button>`).join('')+`</div>`;
+ const rows=LIB.map((m,i)=>({m,i,bk:compBucket(m)})).filter(r=>r.bk!='single').filter(r=>{
+  if(cFlt=='all')return true;
+  if(cFlt=='mix')return r.bk=='mix';
+  if(cFlt=='rk')return MIN.has(r.m.s)||RK.has(r.m.s);
+  if(cFlt=='pl')return PLAS.has(r.m.s);
+  if(cFlt=='frag')return r.bk=='frag'&&!PLAS.has(r.m.s);
+  return true});
+ const bkLab={mix:tx('混合物/纤维','Mixture / fibre'),rk:tx('岩石单元','Rock unit'),cryst:tx('晶体/晶格','Crystal lattice'),frag:tx('示意片段','Schematic')};
+ let covOk=0,covAll=0;
+ h+=`<table class="aud">`;
+ for(const {m,i,bk} of rows){
+  const spec=COMP_SPEC[m.e];
+  const tagKey=spec?spec[0]:bk;
+  const note=spec?tx(spec[1],spec[2]):(PLAS.has(m.s)?tx('高聚物重复单体片段示意，真实材料为多分散长链聚合物','Short polymer repeat-unit schematic; real plastic consists of polydisperse long chains'):tx('固态晶格以单原子或化学式单元作示意','Solid crystal lattice represented as single atom or formula unit'));
+  const comps=spec?spec[3]:[m.e];
+  const chips=comps.map(c=>{covAll++;const ti=findConstit(c);if(ti>=0){covOk++;return `<button class="clink" data-cj="${ti}">${esc(nm(LIB[ti]))}</button>`}const lbl=Array.isArray(c)?tx(c[0],c[1]):c;return `<span class="clink miss" title="${tx('尚未在库中建模','Not yet modeled in library')}">${esc(lbl)}</span>`}).join('');
+  h+=`<tr><td class="an"><button class="clink" data-cj="${i}"><b>${esc(nm(m))}</b></button><br><span class="lv lv-info">${bkLab[tagKey]||bkLab[bk]}</span></td><td><div>${esc(note)}</div><div style="margin-top:4px">${chips}</div></td></tr>`;
+ }
+ h+=`</table>`;
+ h+=`<p class="mu" style="margin-top:10px">${tx(`成分组分已建模关联：${covOk}/${covAll}（实线按钮可点击跳转至 3D 阅读器，虚线胶囊为待补充组分）`,`Linked 3D constituents: ${covOk}/${covAll} (solid pills jump to 3D Reader; dashed pills are unmodeled constituents)`)}</p>`;
+ h+=`<div class="box defer" style="margin-top:18px"><h3>${tx('模块后续规划','Planned feature scope')} <span class="tag feat">feature</span></h3><ul><li>${tx('入库前置成分门禁：新增条目前自动判定“单一分子 / 晶体单元 / 混合物”，阻断把混合物误当作单一分子建模','Pre-ingestion composition gate: auto-classify new entries as single molecule, crystal unit or mixture before 3D modelling')}</li><li>${tx('定量占比可视化：为血液、黑火药、玄武岩等条目展示质量/体积百分比堆叠条','Quantitative breakdown bars: visualise mass/volume fractions for blood, black powder, basalt and similar entries')}</li><li>${tx('缺失组分自动入队：把未建模的组分（如淀粉酶、角蛋白、单质硫、石英）同步到质量监控待办清单','Missing-constituent queue: sync unmodeled components (e.g. amylase, keratin, sulfur, quartz) into the Quality checklist')}</li></ul></div>`;
+ return h}
+function renderC(){const r=$('#croot');if(!r)return;r.innerHTML=cHtml();
+ r.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{cFlt=b.dataset.cf;renderC()});
+ r.querySelectorAll('[data-cj]').forEach(b=>b.onclick=()=>{pick(+b.dataset.cj)})}
 let lang='zh',cur=6,flt='all',q='',ry=.6,rx=.35,drag=null,view='viewer';
 try{lang=localStorage.getItem('mol-lang')||(/^zh/i.test(navigator.language)?'zh':'en');const th=localStorage.getItem('mol-theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
 const $=s=>document.querySelector(s),cv=$('#cv'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -657,11 +736,11 @@ function applyLang(){const t=T[lang];document.documentElement.lang=lang;document
  document.querySelectorAll('[data-f]').forEach(b=>{b.textContent=t[b.dataset.f]});document.querySelectorAll('[data-fm]').forEach(b=>{b.textContent=t['fm_'+b.dataset.fm]});syncF();renderEP();
  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
  
- caption();grid();if(view=='quality')renderQ()}
+ caption();grid();if(view=='quality')renderQ();if(view=='composition')renderC()}
 function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='library';view=v;
  VIEWS.forEach(n=>$('#v-'+n).classList.toggle('on',n==v));
  document.querySelectorAll('[data-v]').forEach(a=>a.dataset.v==v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v=='library')thumbs();if(v=='quality')renderQ();scrollTo(0,0)}
+ if(v=='library')thumbs();if(v=='quality')renderQ();if(v=='composition')renderC();scrollTo(0,0)}
 function step(d){do{cur=(cur+d+LIB.length)%LIB.length}while(!vis(LIB[cur]));ry=.6;rx=.35;pan=[0,0];caption();document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',+c.dataset.k==cur))}
 function toggleH(i){const s=LIB[i].s;hidSet.has(s)?hidSet.delete(s):hidSet.add(s);saveH();grid();caption()}
 function pick(k){cur=k;ry=.6;rx=.35;pan=[0,0];caption();document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',+c.dataset.k==k));location.hash='viewer';route()}

@@ -8,6 +8,7 @@ One folder per artifact, named `<slug>/` (without version suffixes in directory 
 
 | Folder | Artifact | Version | File size |
 | --- | --- | --- | --- |
+| `pfc-model/` | 前额叶皮层模型 PFC: rotatable procedural 3D brain with 9 prefrontal subregions (dlPFC, vlPFC, OFC, vmPFC, sgACC, ACC, dmPFC, frontal pole, FEF) — Brodmann areas, functions, clinical notes and subcortical circuits; ring-attractor working-memory simulation (recurrent strength, noise, dopamine inverted-U, distractor); zh/EN | 1 | 43.8 KB |
 | `platonic-solids/` | 柏拉图多面体 Platonic Solids: drag-to-rotate five solids, animated unfolding with alternative nets, dual and in/mid/circumspheres, why-only-five angle grid, comparison table, zh/EN | 1 | 25.0 KB |
 | `chaos-lab/` | Chaos Lab 混沌实验室: two copies of one system started a tiny gap apart — Lorenz, Rössler, double pendulum, logistic map, Hénon map, three bodies, Collatz; log-scale gap chart, parameter sliders, optional skip-the-quiet-start | 1 | 19.0 KB |
 | `sky-clocks/` | 四重天文钟: eccentric, lunar, 24-hour sky and Galilean moons clocks; Jupiter (岁星) and Saturn markers, Io/Europa/Ganymede/Callisto from Meeus E5 theory with an Earth-view strip; Earth and Moon both sun-lit on the lunar clock | 14 | 67.1 KB |

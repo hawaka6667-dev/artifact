@@ -1,7 +1,7 @@
 {
   "title": "分子知识库 Molecule Library",
   "slug": "molecule-library",
-  "version": 13,
-  "note": "Self-contained 3D molecule library: 151 entries; new Extensions module (images with captions and sources per entry, plus paste or upload of your own screenshots, stored in the browser); precomputed 3D layouts; multi-select and by-element filters; library-first layout, reader with search and random jump, size slider, quality monitor, glass/flat styles, bilingual trivia.",
+  "version": 14,
+  "note": "Self-contained 3D molecule library: 173 entries incl. rocks, lipids, biological materials (blood, saliva, semen, hair, snake venom, firefly luciferin) and fuels (kerosene, diesel, gasoline reference); Extensions module with embedded images; placeholders; precomputed 3D layouts; multi-select and by-element filters; reader with search and random jump; quality monitor; bilingual trivia.",
   "url": "https://claude.ai/artifact/C4sVgi61AypjiTTnAM8FA4"
 }

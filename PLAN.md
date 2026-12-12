@@ -1,0 +1,111 @@
+# Global Modules Plan (`/artifact`)
+
+> Persistent roadmap for defining, tracking, and gradually abstracting cross-artifact **Global Modules (`全局模块`)**.  
+> Strategy: **Manage locally per artifact first, then extract common `/shared/` modules later (`先各自管理，以后再抽象出通用的模块`).**  
+> Git Workflow: **Auto-managed** — commit verified changes cleanly and push to `origin/main` automatically without prompting each turn.  
+> Baseline audit date: `2026-12-12` (21 artifacts registered in `index.html`).
+
+---
+
+## 1. Concept Definition: What Is a "Global Module" (`全局模块`)?
+
+In this static, multi-page repository, each `<slug>/` folder is an independent interactive artifact. A **Global Module** operates across three layers:
+
+1. **Physical Shared Runtime (`/shared/`):** Reusable ES modules and CSS imported by sibling artifacts (currently `shared/artifact-link.js` and `shared/artifact-link.css`) plus standardized URL contracts (`?embed=1&lang=&theme=&from=`).
+2. **Cross-Artifact Capability Spec (`跨作品通用能力`):** Core UX/engineering modules needed across multiple artifacts—even while currently implemented locally inside individual `index.html` files with separate `localStorage` keys.
+3. **Root Portal Shell (`index.html` + `portal.js` + `portal.json`):** Catalog-level capabilities operating *across* all 21 cards (0.5★ rating, notes, custom drag-sort, `4.0★+` filter, JSON backup, dynamic `artifact.json` version hydration).
+
+---
+
+## 2. The 6 Target Global Modules & Baseline Status (21 Artifacts)
+
+| Module | Purpose | `/shared/` Runtime | In-Artifact Coverage (of 21) | Notes & Current Implementations |
+| :--- | :--- | :--- | :--- | :--- |
+| **`hide` (Info Management)** | Hide/defer entries, study cues, or visual noise to manage information density | None (0) | **3 / 21** persistent (`+ 7 / 21` ephemeral toggles) | **Persistent:** `molecule-library` (`mol-hid`, `mol-showh`, `mol-sym`), `solar-orbits` (`so_hid` + `fpOf` version auto-unhide), `vocab-test` (`Smart Dim & Veil`: `zhTransMode` `hide`/`dim`/`veil`/`show`).<br>**Ephemeral layer/focus toggles:** `selenographic-globe`, `star-globe`, `lagrange-points` (`#chkDim`, `#chkContours`), `pfc-model`, `retrograde-motion`, `newton-cannon`, `maze-lab`. |
+| **`favorites` (`收藏夹`)** | Bookmark or save scenes, entries, and presets locally | None (0) | **1 / 21** implemented (`+ 2 / 21` planned/deferred) | **Implemented:** `lagrange-points` (`cr3bp-lagrange-favorites-v1`, up to 40 saved CR3BP scenarios).<br>**Planned/Deferred:** `solar-orbits` (listed in `HACK · TODO`), `molecule-library` (Builder save marked `deferred`; `mol-fb` is feedback log, not favorites).<br>**Portal proxy:** `portal.js` `RatingStore` (`4.0★+` filter). |
+| **`i18n` (Language & Semantics)** | Bilingual switching, `en-zh` mixed presentation, and semantic building | None (0) | **14 / 21** `en zh i18n` (`+ 7 / 21` mixed/monolingual) | **Sub-modes:**<br>1. **`en zh i18n` mode (`en zh i18n模式`):** Standard `zh` ↔ `en` toggle — `globe-painter`, `hill-sphere`, `maze-lab`, `microbe-modeling-stack`, `molecule-library`, `periodic-table-evolution`, `pfc-model`, `platonic-solids`, `selenographic-globe`, `sky-clocks`, `solar-orbits` (UI only; prose zh-only), `star-globe`, `visible-cap-globe`, `vocab-test` (`src/i18n.js`).<br>2. **`en-zh mix` mode (`en-zh mix模式`):** Concurrent `en + zh` inline display (e.g., `vocab-test` `interpLang: 'zh_en'`, portal `index.html` bilingual titles, and mixed-label sims such as `fixed-clock-sky`, `gravity-runtime`, `newton-cannon`, `retrograde-motion`).<br>3. **`en-en en-zh build` semantic mode (`en-en en-zh build语义模式`) `[deferred]`:** Layered semantic construction (`EN→EN` gloss/paraphrase + `EN→ZH` support; seeded in `vocab-test` via `EN→EN` Ruby + `Smart Dim & Veil`, deferred for global module extraction). |
+| **`3d`** | Interactive 3D rendering, camera controls, or 3D→2D projection | None (0) | **9 / 21** interactive 3D (`+ 1 / 21` 3D→2D math) | **Three.js `r128` (4):** `pfc-model`, `microbe-modeling-stack`, `selenographic-globe`, `visible-cap-globe`.<br>**D3 `geoOrthographic` (1):** `globe-painter`.<br>**Custom 3D→2D Canvas (4):** `molecule-library`, `platonic-solids`, `solar-orbits`, `star-globe`.<br>**3D math → 2D plot (1):** `retrograde-motion`. |
+| **`cross-artifact`** | Deep-linking & hover-preview cards across sibling artifacts | **Yes** (`shared/artifact-link.js`) | **2 / 21** (`1` consumer + `1` target) | **Consumer:** `vocab-test` (`initArtifactLinks`, `linkifyArtifactTerms`, `#card-artifact-link`).<br>**Target:** `molecule-library` (`?mol=&embed=1&theme=&lang=&from=`, `:root[data-embed="1"]`, placeholder fallback).<br>**Unconnected:** 19 / 21 artifacts. |
+| **`audit`** | In-app data validation, runtime/geometry health checks, licensing & dev feedback | None (0) | **6 / 21** | `molecule-library` (`#v-quality` + `mol-fb`), `microbe-modeling-stack` (`#review` + `#monitor` + `runCheck`), `solar-orbits` (`#ev` / `evData` + Kepler audit), `star-globe` (`#auditp` / `runAudit`), `selenographic-globe` (`#audModal`), `vocab-test` (`#view-ref` Dev Self-Audit). |
+
+---
+
+## 3. Baseline Matrix (21 Artifacts)
+
+| Artifact (`<slug>/`) | `hide` | `favorites` | `i18n` | `3d` | `cross-artifact` | `audit` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `chaos-lab` | — | — | — | — | — | — |
+| `fixed-clock-sky` | — | — | — | — | — | — |
+| `globe-painter` | — | — | local | D3 Ortho | — | — |
+| `gravity-runtime` | — | — | — | — | — | — |
+| `hill-sphere` | — | — | local | — | — | — |
+| `lagrange-points` | layer/dim | local | — | — | — | — |
+| `maze-lab` | layer | — | local | — | — | — |
+| `microbe-modeling-stack` | — | — | local | Three.js | — | local |
+| `molecule-library` | local | deferred | local | custom 3D | shared-target | local |
+| `newton-cannon` | layer | — | — | — | — | — |
+| `periodic-table-evolution` | — | — | local | — | — | — |
+| `pfc-model` | layer/dim | — | local | Three.js | — | — |
+| `platonic-solids` | — | — | local | custom 3D | — | — |
+| `retrograde-motion` | layer | — | — | 3D→2D math | — | — |
+| `selenographic-globe` | layer | — | local | Three.js | — | local |
+| `sky-clocks` | — | — | local | — | — | — |
+| `solar-analemma` | — | — | — | — | — | — |
+| `solar-orbits` | local | planned | local (UI) | custom 3D | — | local |
+| `star-globe` | layer | — | local | custom 3D | — | local |
+| `visible-cap-globe` | — | — | local | Three.js | — | — |
+| `vocab-test` | local | — | local | — | shared-consumer | local |
+
+---
+
+## 4. Data Storage Strategy (SSOT vs. `README.md`)
+
+**Decision:** Do **not** use `README.md` as the primary database for the 21 × 6 module table (manual Markdown tables go stale as individual artifacts evolve).
+
+1. **Single Source of Truth (`<slug>/artifact.json`):**
+   - Add an optional `"modules"` block inside each artifact's `artifact.json` alongside `version` / `note`.
+   - `portal.js` (`hydrateArtifactVersions`) already fetches `./<slug>/artifact.json` on load, enabling future portal capability badges/filters with zero extra requests.
+   - Example schema:
+     ```json
+     "modules": {
+       "hide": { "state": "local", "scope": "entries+labels", "keys": ["mol-hid", "mol-showh", "mol-sym"] },
+       "favorites": { "state": "deferred" },
+       "i18n": {
+         "state": "local",
+         "modes": {
+           "enZhI18n": "local",
+           "enZhMix": "none",
+           "enEnEnZhBuild": "deferred"
+         },
+         "locales": ["zh", "en"],
+         "keys": ["mol-lang"]
+       },
+       "3d": { "state": "local", "engine": "custom-canvas" },
+       "crossArtifact": { "state": "shared-target", "contract": "?mol=&embed=1&theme=&lang=&from=" },
+       "audit": { "state": "local", "scope": "data+feedback", "keys": ["mol-fb"] }
+     }
+     ```
+   - Allowed `"state"` values: `"none"` | `"planned"` | `"deferred"` | `"local"` | `"shared-consumer"` | `"shared-target"` | `"shared"`.
+2. **Derived Human View (`README.md` / `PLAN.md`):**
+   - Treat tables in Markdown docs as **derived snapshots**, eventually auto-generated from `*/artifact.json` by a lightweight script.
+
+---
+
+## 5. Phased Execution Roadmap
+
+### Phase 1 — Local-First Standardization (Current)
+- [ ] Populate `"modules"` metadata in `<slug>/artifact.json` as artifacts are touched (or batch-seed all 21 from the baseline above).
+- [ ] Keep `hide`, `favorites`, `i18n`, `3d`, and `audit` self-contained inside individual artifacts when prototyping, while converging on consistent `localStorage` naming and URL query contracts (`?embed=1&lang=&theme=&from=`).
+- [ ] Backfill high-value local gaps where needed (e.g., `solar-orbits` Favorites TODO; `i18n` for the remaining 7 artifacts).
+
+### Phase 2 — Portal Visibility & Matrix Generation
+- [ ] Add a small script (e.g., under `scripts/` or root tooling) to generate/verify the capability matrix directly from `*/artifact.json`.
+- [ ] Update `portal.js` / `index.html` to optionally display module tags/filters (e.g., filter by `3D`, `i18n`, `cross-artifact`) from the already-fetched `artifact.json`.
+
+### Phase 3 — Abstract Common Modules into `/shared/`
+Extract only after patterns stabilize across multiple artifacts (preserving single-file Claude publishability where needed, or providing an inline/build step):
+1. **`shared/artifact-link.js` expansion:** Register more targets in `ARTIFACT_TARGETS` (`star-globe`, `selenographic-globe`, `solar-orbits`, `pfc-model`, `periodic-table-evolution`) and add `?embed=1` compact mode to those targets.
+2. **`shared/i18n.js`:** Tiny dictionary + `data-i18n` DOM binder + unified language persistence fallback, supporting `en zh i18n`, `en-zh mix`, and future `[deferred]` `en-en en-zh build` semantic modes.
+3. **`shared/store.js` (for `hide` & `favorites`):** Namespaced `localStorage` adapter with JSON export/import and optional version-fingerprint auto-restore (generalizing `solar-orbits`'s `fpOf` + `lagrange-points`'s `favorites` + `portal.js`'s `RatingStore`).
+4. **`shared/audit-panel.js`:** Common check-runner + feedback log + Markdown export pattern (unifying `vocab-test`, `molecule-library`, `solar-orbits`, `microbe-modeling-stack`).
+5. **`shared/canvas3d.js`:** Lightweight camera/quaternion/projection helpers for custom-canvas 3D artifacts (`platonic-solids`, `molecule-library`, `star-globe`, `solar-orbits`).

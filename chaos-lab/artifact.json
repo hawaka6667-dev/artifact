@@ -2,6 +2,6 @@
   "title": "混沌实验室",
   "slug": "chaos-lab",
   "url": "https://claude.ai/artifact/VUiPrHkgbZQMyiLvbajEPz",
-  "version": 1,
-  "note": "Authoring source. Republish this file to the url above. v1: Lorenz, Rössler, double pendulum, logistic map, Hénon map, three bodies, Collatz; each runs two copies started a tiny gap apart, with a log-scale gap chart and an optional skip-the-quiet-start switch."
+  "version": 2,
+  "note": "Authoring source. Republish this file to the url above. v1: Lorenz, Rössler, double pendulum, logistic map, Hénon map, three bodies, Collatz; each runs two copies started a tiny gap apart, with a log-scale gap chart and an optional skip-the-quiet-start switch. v2: double-pendulum tab gains a physics panel (Lagrangian, equations of motion, regimes, numerics) and a live energy-drift readout."
 }

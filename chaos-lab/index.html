@@ -35,6 +35,12 @@ input[type=range]{width:100%;accent-color:var(--b);margin:4px 0 0}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 0;vertical-align:-1px}
 #out{margin-top:6px;font-size:14px;font-variant-numeric:tabular-nums}
 .note{max-width:68ch;color:var(--mute);margin:18px 0 0}
+details#info{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+#info summary{cursor:pointer;font-weight:600}
+#info h3{font-size:15px;margin:16px 0 4px}
+#info p,#info li{color:var(--mute);max-width:78ch;margin:4px 0}
+#info ul{padding-left:20px;margin:4px 0}
+#info .eq{overflow-x:auto;white-space:pre;font:15px/1.6 'Cambria Math','STIX Two Math',Georgia,serif;color:var(--ink);background:var(--bg);border-radius:8px;padding:8px 12px;margin:6px 0}
 </style>
 </head>
 <body>
@@ -52,6 +58,22 @@ input[type=range]{width:100%;accent-color:var(--b);margin:4px 0 0}
   </aside>
 </div>
 <p class="note" id="note"></p>
+<details id="info" hidden open><summary>Double pendulum: the physics behind this tab</summary>
+<h3>Model</h3>
+<p>Two point masses on rigid, massless rods, frictionless pivots, uniform gravity g. The angles θ₁ and θ₂ are measured from the downward vertical. This tab uses m₁ = m₂ = L₁ = L₂ = 1 and g = 9.81. It is a two-degree-of-freedom Hamiltonian system: at low energy it behaves like an integrable one, at high energy it is chaotic.</p>
+<h3>Lagrangian</h3>
+<div class="eq">𝓛 = ½(m₁+m₂)L₁²θ̇₁² + ½ m₂L₂²θ̇₂² + m₂L₁L₂ θ̇₁θ̇₂ cos(θ₁−θ₂) + (m₁+m₂)gL₁ cosθ₁ + m₂gL₂ cosθ₂</div>
+<p>The Euler–Lagrange equations then give two coupled, nonlinear second-order ODEs, with Δ = θ₁−θ₂:</p>
+<div class="eq">θ̈₁ = [ −g(2m₁+m₂) sinθ₁ − m₂g sin(θ₁−2θ₂) − 2 sinΔ · m₂(θ̇₂²L₂ + θ̇₁²L₁ cosΔ) ] / [ L₁(2m₁+m₂ − m₂cos 2Δ) ]
+θ̈₂ = [ 2 sinΔ · (θ̇₁²L₁(m₁+m₂) + g(m₁+m₂) cosθ₁ + θ̇₂²L₂m₂ cosΔ) ] / [ L₂(2m₁+m₂ − m₂cos 2Δ) ]</div>
+<h3>Regimes</h3>
+<ul>
+<li><b>Small angles</b> (θ₁, θ₂ ≪ 1): with sinθ ≈ θ and cosΔ ≈ 1 the system splits into two linear normal modes, in phase and in antiphase, with closed-form solutions.</li>
+<li><b>High energy</b>: above a critical energy the invariant KAM tori break down and the system is no longer integrable. Nearby trajectories separate as |δ(t)| ≈ |δ₀| e<sup>λ₁t</sup>, with a positive maximal Lyapunov exponent λ₁. That is the straight climb in the small gap chart.</li>
+</ul>
+<h3>Numerics</h3>
+<p>Explicit Euler injects energy artificially and ruins long runs. This tab uses fourth-order Runge–Kutta with a fixed step of 0.002 s (the usual rule is Δt ≤ 0.005 s). The readout under the sliders shows the total energy E = T + V and how far it has drifted since the start, so you can see the integrator is behaving; symplectic integrators are the other standard fix.</p>
+</details>
 </div>
 <script>
 const $=s=>document.querySelector(s);
@@ -79,13 +101,14 @@ lorenz:{name:'Lorenz attractor',spark:1,
  out(){return gapOut(this)}},
 pendulum:{name:'Double pendulum',spark:1,
  ctl:[['t','start angle (°)',20,175,1,120],['e','initial gap',1,10,1,6],['v','speed',.2,3,.1,1],['w','skip the quiet start','chk',0,0,1]],live:['v'],th:.01,
- note:'Two rods, one hinge, no friction. Both pendulums start from the same angle except for a gap in the upper arm. Below about 60° the motion stays tame and the two stay together for a long time; start higher and the lower arm flips over the top and the pair separate within seconds.',
- reset(){const e=Math.pow(10,-P.e),t=P.t*Math.PI/180;this.A=[t,0,t,0];this.B=[t+e,0,t,0];this.ta=[];this.tb=[];this.h=[];this.t=0;this.split=null;this.d=e;ff(this)},
+ note:'Two rods, one hinge, no friction. Both pendulums start from the same angle except for a gap in the upper arm. Start low and the motion is nearly regular, two gentle normal modes; start high and there is enough energy for the lower arm to flip over the top, and the pair separate within seconds.',
+ reset(){const e=Math.pow(10,-P.e),t=P.t*Math.PI/180;this.A=[t,0,t,0];this.B=[t+e,0,t,0];this.ta=[];this.tb=[];this.h=[];this.t=0;this.split=null;this.d=e;this.E0=this.E();ff(this)},
  step(){const g=9.81,f=([a,w,b,u])=>{const d=a-b,D=3-Math.cos(2*d);return[w,(-3*g*Math.sin(a)-g*Math.sin(a-2*b)-2*Math.sin(d)*(u*u+w*w*Math.cos(d)))/D,u,2*Math.sin(d)*(2*w*w+2*g*Math.cos(a)+u*u*Math.cos(d))/D]},n=Math.round(8*P.v);for(let i=0;i<n;i++){this.A=rk4(f,this.A,.002);this.B=rk4(f,this.B,.002);this.t+=.002}
   this.d=Math.hypot(this.A[0]-this.B[0],this.A[2]-this.B[2]);if(this.d>.5&&this.split==null)this.split=this.t;const tip=v=>[Math.sin(v[0])+Math.sin(v[2]),Math.cos(v[0])+Math.cos(v[2])];this.ta.push(tip(this.A));this.tb.push(tip(this.B));if(this.ta.length>450){this.ta.shift();this.tb.shift()}this.h.push(Math.log10(this.d+1e-12));if(this.h.length>HN)this.h.shift()},
  draw(){ctx.clearRect(0,0,W,H);const k=Math.min(W/4.6,H*.46/2),ox=W/2,oy=H*.46,pr=p=>[ox+p[0]*k,oy+p[1]*k];trail(this.ta,C.a,pr);trail(this.tb,C.b,pr);
   [[this.A,C.a,5.5],[this.B,C.b,3.5]].forEach(([v,col,r])=>{const p1=[Math.sin(v[0]),Math.cos(v[0])],p2=[p1[0]+Math.sin(v[2]),p1[1]+Math.cos(v[2])];ctx.strokeStyle=col;ctx.lineWidth=r>5?1:2;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(...pr(p1));ctx.lineTo(...pr(p2));ctx.stroke();dot(pr(p1),col,r);dot(pr(p2),col,r)});dot([ox,oy],C.ink,3);spark(this.h,-7,1,'angle gap, log scale')},
- out(){return gapOut(this)}},
+ E(){const[a,w,b,u]=this.A;return w*w+u*u/2+w*u*Math.cos(a-b)-9.81*(2*Math.cos(a)+Math.cos(b))},
+ out(){return gapOut(this)+` · E = ${this.E().toFixed(3)}, drift ${Math.abs(this.E()-this.E0).toExponential(1)}`}},
 logistic:{name:'Logistic map',spark:1,
  ctl:[['r','growth rate r',2.5,4,.001,3.9],['e','initial gap',1,10,1,6]],
  note:'A population model: each year x becomes r·x·(1−x). The big picture shows where x settles for every r. Slide r through 3.0, 3.45 and 3.57 to watch one value split into two, four, then chaos. The small plot follows two seeds a hair apart; the Lyapunov exponent λ above zero means gaps grow.',
@@ -132,7 +155,7 @@ MODES.collatz={name:'Collatz',spark:0,
  draw(){ctx.clearRect(0,0,W,H);const ly=Math.log10(this.mx)||1,X=i=>30+i/((this.L-1)||1)*(W-50),Y=v=>H-26-Math.log10(v)/ly*(H-56);[[this.ob,C.b],[this.oa,C.a]].forEach(([o,col])=>{ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.beginPath();o.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke()});ctx.fillStyle=C.mute;ctx.font=FONT;ctx.fillText('value, log scale',10,16);ctx.textAlign='right';ctx.fillText('steps',W-10,H-8);ctx.textAlign='left'},
  out(){return this.txt}};
 function build(){const box=$('#ctl');box.innerHTML='';M.ctl.forEach(([k,lab,mn,mx,st,df])=>{if(P[k]==null)P[k]=df;const d=document.createElement('div');d.className='row';if(mn==='chk'){d.innerHTML=`<label><span><input id="i_${k}" type="checkbox"${P[k]?' checked':''}> ${lab}</span></label>`;d.querySelector('input').onchange=e=>{P[k]=e.target.checked?1:0;M.reset()};box.appendChild(d);return}d.innerHTML=`<label for="i_${k}">${lab}<output></output></label><input id="i_${k}" type="range" min="${mn}" max="${mx}" step="${st}" value="${P[k]}">`;const i=d.querySelector('input'),o=d.querySelector('output'),show=()=>{o.textContent=k=='e'?'10'+'⁻'+sup(P[k]):(+P[k]).toFixed(st<.01?3:st<1?2:0)};show();i.oninput=()=>{P[k]=+i.value;show();if(!(M.live||[]).includes(k))M.reset()};box.appendChild(d)})}
-function setMode(key){M=MODES[key];M.P=M.P||{};P=M.P;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==key));build();$('#note').textContent=M.note;sp.style.display=M.spark?'block':'none';M.reset();size()}
+function setMode(key){M=MODES[key];M.P=M.P||{};P=M.P;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==key));build();$('#note').textContent=M.note;sp.style.display=M.spark?'block':'none';$('#info').hidden=key!=='pendulum';M.reset();size()}
 Object.entries(MODES).forEach(([k,m])=>{const b=document.createElement('button');b.textContent=m.name;b.dataset.k=k;b.setAttribute('role','tab');b.onclick=()=>setMode(k);$('#tabs').appendChild(b)});
 $('#pp').onclick=e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause'};
 $('#rs').onclick=()=>M.reset();

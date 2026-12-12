@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar System Gravity Physics Simulation</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #040813;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: #e2e8f0;
+    }
+    #canvas-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    #canvas-container.panning {
+      cursor: grabbing;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Top Planet Selector Headers */
+    .planet-selector-bar {
+      position: absolute;
+      top: 14px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .planet-header-box {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(10, 18, 38, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 16px;
+      border-radius: 9999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .planet-select {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      outline: none;
+    }
+    .planet-select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    /* Modern Glassmorphic UI Controls */
+    .control-deck {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(10, 18, 38, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+      padding: 8px 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      z-index: 10;
+    }
+    .btn {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5);
+      filter: brightness(1.1);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      box-shadow: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .btn.secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+    .btn.active {
+      background: #10b981;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    .slider-group input[type="range"] {
+      width: 80px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    /* Camera Zoom Controls */
+    .camera-deck {
+      position: absolute;
+      right: 24px;
+      bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(10, 18, 38, 0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+      padding: 6px 14px;
+      z-index: 10;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .cam-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f1f5f9;
+      font-size: 14px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cam-btn:hover {
+      background: rgba(56, 189, 248, 0.3);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+    .cam-info {
+      font-size: 12px;
+      color: #94a3b8;
+      font-family: monospace;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    /* Telemetry HUD Cards */
+    .hud-panel {
+      position: absolute;
+      top: 68px;
+      padding: 12px 18px;
+      background: rgba(10, 18, 36, 0.75);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #94a3b8;
+      pointer-events: none;
+      z-index: 5;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .hud-left { left: 28px; }
+    .hud-right { right: 28px; }
+    .hud-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .hud-val {
+      color: #f8fafc;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    /* Presets floating ribbon */
+    .presets-ribbon {
+      position: absolute;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+    .preset-pill {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-pill:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38bdf8;
+      color: #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container">
+    <canvas id="simCanvas"></canvas>
+  </div>
+
+  <!-- Planet Selector Headers -->
+  <div class="planet-selector-bar">
+    <div class="planet-header-box">
+      <span style="font-size:12px; font-weight:bold; color:#94a3b8;">LEFT:</span>
+      <select class="planet-select" id="leftPlanetSelect"></select>
+    </div>
+
+    <div class="planet-header-box">
+      <span style="font-size:12px; font-weight:bold; color:#94a3b8;">RIGHT:</span>
+      <select class="planet-select" id="rightPlanetSelect"></select>
+    </div>
+  </div>
+
+  <!-- Preset Quick Switch Ribbon -->
+  <div class="presets-ribbon">
+    <span class="preset-pill" onclick="applyPreset('earth', 'moon')">🌍 Earth vs 🌕 Moon</span>
+    <span class="preset-pill" onclick="applyPreset('earth', 'mars')">🌍 Earth vs 🔴 Mars</span>
+    <span class="preset-pill" onclick="applyPreset('moon', 'pluto')">🌕 Moon vs ❄️ Pluto</span>
+    <span class="preset-pill" onclick="applyPreset('earth', 'ceres')">🌍 Earth vs 🪨 Ceres</span>
+    <span class="preset-pill" onclick="applyPreset('venus', 'titan')">🌋 Venus vs 🪐 Titan</span>
+  </div>
+
+  <!-- Left HUD -->
+  <div class="hud-panel hud-left">
+    <div class="hud-title" id="leftHudTitle" style="color:#60a5fa;">EARTH</div>
+    <div>Gravity: <span class="hud-val" id="leftGravity">9.81 m/s²</span> (<span id="leftGRatio">1.00g</span>)</div>
+    <div>Jump Apex: <span class="hud-val" id="leftApex">0.00 m</span></div>
+    <div>Hang Time: <span class="hud-val" id="leftHang">0.00 s</span></div>
+    <div>Vertical Vel: <span class="hud-val" id="leftVy">0.0 m/s</span></div>
+    <div>Atmosphere: <span class="hud-val" id="leftAtmo">1.0 atm (Air)</span></div>
+  </div>
+
+  <!-- Right HUD -->
+  <div class="hud-panel hud-right">
+    <div class="hud-title" id="rightHudTitle" style="color:#e2e8f0;">MOON</div>
+    <div>Gravity: <span class="hud-val" id="rightGravity">1.62 m/s²</span> (<span id="rightGRatio">0.165g</span>)</div>
+    <div>Jump Apex: <span class="hud-val" id="rightApex">0.00 m</span></div>
+    <div>Hang Time: <span class="hud-val" id="rightHang">0.00 s</span></div>
+    <div>Vertical Vel: <span class="hud-val" id="rightVy">0.0 m/s</span></div>
+    <div>Atmosphere: <span class="hud-val" id="rightAtmo">Vacuum</span></div>
+  </div>
+
+  <!-- Interactive Control Deck -->
+  <div class="control-deck">
+    <button class="btn" id="jumpBtn" title="Trigger synchronized jump">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      JUMP BOTH
+    </button>
+    
+    <button class="btn secondary" id="dropApolloBtn" title="Drop Hammer and Feather simultaneously">
+      🔨+🪶 DROP TEST
+    </button>
+
+    <button class="btn secondary" id="resetBtn" title="Reset both characters to scale">
+      ↺ RESET
+    </button>
+
+    <div class="slider-group">
+      <span>MASS:</span>
+      <input type="range" id="massSlider" min="30" max="150" value="72">
+      <span id="massVal" style="color:#f8fafc; font-weight:600; min-width:42px;">72 kg</span>
+    </div>
+
+    <div class="slider-group">
+      <span>BOUNCE:</span>
+      <input type="range" id="bounceSlider" min="0" max="80" value="45" title="Surface & spacesuit elasticity restitution">
+      <span id="bounceVal" style="color:#f8fafc; font-weight:600; min-width:32px;">0.45</span>
+    </div>
+
+    <div class="slider-group">
+      <span>SPEED:</span>
+      <select id="timeSpeedSelect" style="background:rgba(255,255,255,0.08); color:#f8fafc; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:3px 6px; font-size:12px; cursor:pointer;">
+        <option value="1.0">1.0x Realtime</option>
+        <option value="0.5">0.5x Slow-mo</option>
+        <option value="0.25">0.25x Ultra Slow</option>
+      </select>
+    </div>
+
+    <button class="btn secondary" id="soundToggle" title="Toggle audio feedback">
+      🔊 SFX
+    </button>
+  </div>
+
+  <!-- Camera Controls Floating Deck -->
+  <div class="camera-deck">
+    <button class="cam-btn" id="zoomOutBtn" title="Zoom Out (-)">−</button>
+    <span class="cam-info" id="camZoomInfo">100%</span>
+    <button class="cam-btn" id="zoomInBtn" title="Zoom In (+)">+</button>
+    <button class="cam-btn" id="zoomResetBtn" style="width:auto; border-radius:9999px; padding:0 8px; font-size:11px;" title="Reset Camera View">RESET</button>
+  </div>
+
+  <script>
+    // --- Planetary Database of Solid Worlds ---
+    const PLANETS = {
+      earth: {
+        id: 'earth',
+        name: 'Earth (地球)',
+        shortName: 'ON EARTH',
+        g: 9.80665,
+        hasAtmosphere: true,
+        atmoDesc: '1.0 atm (Nitrogen-Oxygen)',
+        themeColor: '#38bdf8',
+        surfaceGrad: ['#1d4ed8', '#2563eb', '#3b82f6'],
+        atmoColor: 'rgba(96, 165, 250, 0.75)',
+        terrainType: 'earth_ocean',
+        suitStyle: 'tech_blue'
+      },
+      venus: {
+        id: 'venus',
+        name: 'Venus (金星)',
+        shortName: 'ON VENUS',
+        g: 8.87,
+        hasAtmosphere: true,
+        atmoDesc: '92 atm (Dense CO2 & Sulfur)',
+        themeColor: '#fbbf24',
+        surfaceGrad: ['#78350f', '#b45309', '#d97706'],
+        atmoColor: 'rgba(251, 191, 36, 0.65)',
+        terrainType: 'volcanic_basalt',
+        suitStyle: 'eva_gold'
+      },
+      mars: {
+        id: 'mars',
+        name: 'Mars (火星)',
+        shortName: 'ON MARS',
+        g: 3.721,
+        hasAtmosphere: true,
+        atmoDesc: '0.006 atm (Thin CO2 Haze)',
+        themeColor: '#f87171',
+        surfaceGrad: ['#7f1d1d', '#991b1b', '#c2410c'],
+        atmoColor: 'rgba(248, 113, 113, 0.35)',
+        terrainType: 'mars_dunes',
+        suitStyle: 'eva_gold'
+      },
+      mercury: {
+        id: 'mercury',
+        name: 'Mercury (水星)',
+        shortName: 'ON MERCURY',
+        g: 3.7,
+        hasAtmosphere: false,
+        atmoDesc: 'Vacuum (< 10⁻¹⁴ bar)',
+        themeColor: '#94a3b8',
+        surfaceGrad: ['#334155', '#475569', '#64748b'],
+        atmoColor: null,
+        terrainType: 'cratered_charcoal',
+        suitStyle: 'eva_gold'
+      },
+      moon: {
+        id: 'moon',
+        name: 'Moon (月球)',
+        shortName: 'ON THE MOON',
+        g: 1.62,
+        hasAtmosphere: false,
+        atmoDesc: 'Vacuum (Hard Vacuum)',
+        themeColor: '#e2e8f0',
+        surfaceGrad: ['#64748b', '#cbd5e1', '#f1f5f9'],
+        atmoColor: null,
+        terrainType: 'lunar_regolith',
+        suitStyle: 'eva_gold'
+      },
+      titan: {
+        id: 'titan',
+        name: 'Titan (土卫六)',
+        shortName: 'ON TITAN',
+        g: 1.352,
+        hasAtmosphere: true,
+        atmoDesc: '1.45 atm (Dense Methane Fog)',
+        themeColor: '#f97316',
+        surfaceGrad: ['#431407', '#7c2d12', '#c2410c'],
+        atmoColor: 'rgba(249, 115, 22, 0.7)',
+        terrainType: 'hydrocarbon_lakes',
+        suitStyle: 'tech_blue'
+      },
+      europa: {
+        id: 'europa',
+        name: 'Europa (木卫二)',
+        shortName: 'ON EUROPA',
+        g: 1.315,
+        hasAtmosphere: false,
+        atmoDesc: 'Vacuum (Trace O2 exosphere)',
+        themeColor: '#38bdf8',
+        surfaceGrad: ['#0284c7', '#7dd3fc', '#f0f9ff'],
+        atmoColor: 'rgba(56, 189, 248, 0.25)',
+        terrainType: 'ice_fissures',
+        suitStyle: 'eva_gold'
+      },
+      pluto: {
+        id: 'pluto',
+        name: 'Pluto (冥王星)',
+        shortName: 'ON PLUTO',
+        g: 0.62,
+        hasAtmosphere: false,
+        atmoDesc: 'Ultra-thin N2 (~1 Pa)',
+        themeColor: '#f472b6',
+        surfaceGrad: ['#831843', '#be185d', '#fbcfe8'],
+        atmoColor: 'rgba(244, 114, 182, 0.2)',
+        terrainType: 'nitrogen_ice',
+        suitStyle: 'eva_gold'
+      },
+      ceres: {
+        id: 'ceres',
+        name: 'Ceres (谷神星)',
+        shortName: 'ON CERES',
+        g: 0.28,
+        hasAtmosphere: false,
+        atmoDesc: 'Vacuum (Asteroid Belt)',
+        themeColor: '#a1a1aa',
+        surfaceGrad: ['#27272a', '#3f3f46', '#71717a'],
+        atmoColor: null,
+        terrainType: 'asteroid_rock',
+        suitStyle: 'eva_gold'
+      }
+    };
+
+    // --- Web Audio Synthesizer (Zero Dependencies) ---
+    const AudioEngine = {
+      ctx: null,
+      enabled: true,
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+      playJump(gRatio = 1.0) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        
+        // Lower gravity = higher pitch floaty tone
+        const baseFreq = 160 + (1.0 - Math.min(1.0, gRatio)) * 140;
+        const endFreq = baseFreq * 2.2;
+        const dur = 0.2 + (1.0 - Math.min(1.0, gRatio)) * 0.25;
+
+        osc.type = gRatio < 0.5 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur * 0.9);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.start(now);
+        osc.stop(now + dur);
+      },
+      playThud(impact = 1) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(85, now);
+        osc.frequency.exponentialRampToValueAtTime(28, now + 0.15);
+        gain.gain.setValueAtTime(Math.min(0.28, 0.12 * impact), now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+    };
+
+    // --- Physics Simulation Constants ---
+    const PIXELS_PER_METER = 55;
+    const G_EARTH = 9.80665;
+    const JUMP_FORCE = 5.4;
+
+    const canvas = document.getElementById('simCanvas');
+    const container = document.getElementById('canvas-container');
+    const ctx = canvas.getContext('2d');
+
+    let width = 0, height = 0, groundY = 0;
+    let stars = [];
+    let timeScale = 1.0;
+    let characterMass = 72; // kg
+    let globalRestitution = 0.45; // Spacesuit + muscle + regolith elasticity
+
+    // --- 2D Camera Matrix System ---
+    const camera = {
+      x: 0,
+      y: 0,
+      zoom: 1.0,
+      targetZoom: 1.0,
+      minZoom: 0.35,
+      maxZoom: 2.2,
+      isPanning: false,
+      panStartX: 0,
+      panStartY: 0,
+      camStartX: 0,
+      camStartY: 0,
+      reset() {
+        this.x = 0;
+        this.y = 0;
+        this.targetZoom = 1.0;
+        this.zoom = 1.0;
+        updateZoomUI();
+      }
+    };
+
+    function updateZoomUI() {
+      document.getElementById('camZoomInfo').textContent = `${Math.round(camera.zoom * 100)}%`;
+    }
+
+    function screenToWorld(sx, sy) {
+      const cx = width / 2;
+      const cy = height / 2;
+      return {
+        x: (sx - cx - camera.x) / camera.zoom + cx,
+        y: (sy - cy - camera.y) / camera.zoom + cy
+      };
+    }
+
+    // --- Key Input State ---
+    const keys = { left: false, right: false, up: false };
+
+    window.addEventListener('keydown', (e) => {
+      AudioEngine.init();
+      if (e.code === 'Space' || e.code === 'KeyW' || e.code === 'ArrowUp') {
+        if (!keys.up) triggerJump();
+        keys.up = true;
+        e.preventDefault();
+      }
+      if (e.code === 'KeyA' || e.code === 'ArrowLeft') keys.left = true;
+      if (e.code === 'KeyD' || e.code === 'ArrowRight') keys.right = true;
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'Space' || e.code === 'KeyW' || e.code === 'ArrowUp') keys.up = false;
+      if (e.code === 'KeyA' || e.code === 'ArrowLeft') keys.left = false;
+      if (e.code === 'KeyD' || e.code === 'ArrowRight') keys.right = false;
+    });
+
+    // --- Starfield Initialization ---
+    function initStars() {
+      stars = [];
+      const numStars = 180;
+      for (let i = 0; i < numStars; i++) {
+        stars.push({
+          x: Math.random(),
+          y: Math.random() * 0.85,
+          size: Math.random() * 1.8 + 0.6,
+          alpha: Math.random() * 0.7 + 0.3,
+          twinkleSpeed: Math.random() * 0.03 + 0.01,
+          twinklePhase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    // --- Physical Subject Class with Dynamic Rebound Physics ---
+    class PhysicalSubject {
+      constructor(planetId, isRightSide, scaleXRatio) {
+        this.isRightSide = isRightSide;
+        this.scaleXRatio = scaleXRatio;
+        this.setPlanet(planetId);
+
+        this.x = 0;
+        this.y = 0;
+        this.vx = 0;
+        this.vy = 0;
+        this.isGrounded = true;
+        this.dragged = false;
+
+        this.jumpStartY = 0;
+        this.maxApexHeight = 0;
+        this.hangTimer = 0;
+        this.lastHangTime = 0;
+
+        this.runCycle = 0;
+        this.crouchCompression = 0;
+        this.trail = [];
+
+        this.scaleSpringCompression = 0;
+        this.scaleSpringVel = 0;
+        this.scaleForceReadout = 0;
+      }
+
+      setPlanet(planetId) {
+        this.planet = PLANETS[planetId] || PLANETS.earth;
+        this.g = this.planet.g;
+      }
+
+      reset(gY) {
+        this.x = width * this.scaleXRatio;
+        this.y = gY;
+        this.vx = 0;
+        this.vy = 0;
+        this.isGrounded = true;
+        this.dragged = false;
+        this.trail = [];
+        this.scaleSpringCompression = 0;
+        this.scaleSpringVel = 0;
+        this.runCycle = 0;
+        this.crouchCompression = 0;
+      }
+
+      jump() {
+        if (!this.isGrounded) return;
+        this.vy = -JUMP_FORCE;
+        this.isGrounded = false;
+        this.jumpStartY = this.y;
+        this.maxApexHeight = 0;
+        this.hangTimer = 0;
+        this.trail = [];
+        this.crouchCompression = 8;
+        AudioEngine.playJump(this.g / G_EARTH);
+      }
+
+      update(dt, gY) {
+        if (this.dragged) {
+          this.trail.push({ x: this.x, y: this.y, life: 1.0 });
+          return;
+        }
+
+        // Horizontal walking
+        const moveSpeed = 2.4;
+        if (keys.left) {
+          this.vx = -moveSpeed;
+          this.runCycle += dt * 10;
+        } else if (keys.right) {
+          this.vx = moveSpeed;
+          this.runCycle += dt * 10;
+        } else {
+          this.vx *= 0.85;
+          this.runCycle = 0;
+        }
+
+        // Update positions
+        this.x += (this.vx * PIXELS_PER_METER) * dt;
+
+        // Constrain to respective halves
+        const minX = this.isRightSide ? width * 0.52 : width * 0.05;
+        const maxX = this.isRightSide ? width * 0.95 : width * 0.48;
+        if (this.x < minX) { this.x = minX; this.vx = 0; }
+        if (this.x > maxX) { this.x = maxX; this.vx = 0; }
+
+        if (!this.isGrounded) {
+          // In air: integrate gravity
+          this.vy += this.g * dt;
+          this.y += (this.vy * PIXELS_PER_METER) * dt;
+
+          this.hangTimer += dt;
+          const currentHeightMeters = Math.max(0, (this.jumpStartY - this.y) / PIXELS_PER_METER);
+          if (currentHeightMeters > this.maxApexHeight) {
+            this.maxApexHeight = currentHeightMeters;
+          }
+
+          if (Math.abs(this.vy) > 0.1 || Math.abs(this.vx) > 0.1) {
+            this.trail.push({ x: this.x, y: this.y, life: 1.0 });
+          }
+
+          // --- REBOUND / BOUNCE PHYSICS ---
+          if (this.y >= gY) {
+            this.y = gY;
+            const impactVel = this.vy;
+            AudioEngine.playThud(Math.min(2.0, impactVel / 3));
+
+            // Spring scale compression shock
+            this.scaleSpringVel = Math.min(24, impactVel * 2.5);
+            this.crouchCompression = Math.min(10, impactVel * 1.5);
+
+            // Rebound threshold: if impact is strong enough, bounce back into the air!
+            const bounceVel = impactVel * globalRestitution;
+            if (bounceVel > 0.5) {
+              // Rebound upward!
+              this.vy = -bounceVel;
+              this.isGrounded = false;
+            } else {
+              // Settled on ground
+              this.vy = 0;
+              this.isGrounded = true;
+              this.lastHangTime = this.hangTimer;
+            }
+          }
+        } else {
+          this.y = gY;
+          this.vy = 0;
+          this.crouchCompression *= 0.82;
+        }
+
+        // Decay trajectory trails
+        for (let i = this.trail.length - 1; i >= 0; i--) {
+          this.trail[i].life -= dt * 0.55;
+          if (this.trail[i].life <= 0) this.trail.splice(i, 1);
+        }
+
+        // Spring scale dynamics
+        const k = 150;
+        const damping = 14;
+        const force = -k * this.scaleSpringCompression - damping * this.scaleSpringVel;
+        this.scaleSpringVel += force * dt;
+        this.scaleSpringCompression += this.scaleSpringVel * dt;
+
+        // Weight readout (mass * g_local / g_earth)
+        const staticKgEquivalent = characterMass * (this.g / G_EARTH);
+        const dynamicComponent = (this.scaleSpringCompression * 1.8);
+        this.scaleForceReadout = this.isGrounded 
+          ? Math.max(0, staticKgEquivalent + dynamicComponent)
+          : 0;
+      }
+    }
+
+    // --- Falling Test Objects ---
+    class TestObject {
+      constructor(type, x, y, subject) {
+        this.type = type; // 'hammer' or 'feather'
+        this.x = x;
+        this.y = y;
+        this.subject = subject;
+        this.vy = 0;
+        this.isGrounded = false;
+        this.rotation = 0;
+        this.rotSpeed = (Math.random() - 0.5) * 3.5;
+      }
+
+      update(dt, gY) {
+        if (this.isGrounded) return;
+
+        let drag = 0;
+        // Drag only occurs if planet has atmosphere!
+        if (this.subject.planet.hasAtmosphere) {
+          if (this.type === 'feather') {
+            drag = 3.2 * this.vy;
+          } else {
+            drag = 0.05 * this.vy;
+          }
+        }
+
+        const netAcc = Math.max(0, this.subject.g - drag);
+        this.vy += netAcc * dt;
+        this.y += (this.vy * PIXELS_PER_METER) * dt;
+        this.rotation += this.rotSpeed * dt;
+
+        if (this.y >= gY - 6) {
+          this.y = gY - 6;
+          // Rebound for hammer on rock/ice
+          if (this.type === 'hammer' && this.vy > 1.2) {
+            this.vy = -this.vy * 0.35;
+          } else {
+            this.isGrounded = true;
+            this.vy = 0;
+            this.rotSpeed = 0;
+          }
+          AudioEngine.playThud(0.6);
+        }
+      }
+
+      draw(ctx) {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+
+        if (this.type === 'hammer') {
+          const grad = ctx.createLinearGradient(-10, -10, 10, 0);
+          grad.addColorStop(0, '#94a3b8');
+          grad.addColorStop(1, '#475569');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect(-10, -11, 20, 8, 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#b45309';
+          ctx.fillRect(-2, -3, 4, 22);
+          ctx.fillStyle = '#78350f';
+          ctx.fillRect(-2, 14, 4, 5);
+        } else {
+          ctx.beginPath();
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1.2;
+          ctx.moveTo(0, 14);
+          ctx.quadraticCurveTo(7, 0, 0, -14);
+          ctx.quadraticCurveTo(-7, 0, 0, 14);
+          ctx.fillStyle = 'rgba(240, 249, 255, 0.9)';
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1;
+          ctx.moveTo(0, 16);
+          ctx.lineTo(0, -14);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    const leftChar = new PhysicalSubject('earth', false, 0.25);
+    const rightChar = new PhysicalSubject('moon', true, 0.75);
+    let testObjects = [];
+
+    // --- Stylized Character Renderer (105px base height) ---
+    function drawStylizedCharacter(ctx, p, scaleCompression) {
+      ctx.save();
+      const currentY = p.y + scaleCompression + p.crouchCompression;
+      ctx.translate(p.x, currentY);
+
+      const isAirborne = !p.isGrounded;
+      const isTech = p.planet.suitStyle === 'tech_blue';
+
+      let legAngleL = 0, legAngleR = 0;
+      let armAngleL = 0, armAngleR = 0;
+
+      if (isAirborne) {
+        legAngleL = 0.25;
+        legAngleR = -0.35;
+        armAngleL = -0.55;
+        armAngleR = 0.55;
+      } else if (Math.abs(p.vx) > 0.3) {
+        const cycle = p.runCycle;
+        legAngleL = Math.sin(cycle) * 0.65;
+        legAngleR = -Math.sin(cycle) * 0.65;
+        armAngleL = -Math.sin(cycle) * 0.55;
+        armAngleR = Math.sin(cycle) * 0.55;
+      }
+
+      // 1. Holographic "MASS" Badge
+      ctx.save();
+      ctx.translate(0, -125);
+      const pulse = Math.sin(Date.now() * 0.004) * 0.08 + 0.92;
+      
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.strokeStyle = p.planet.themeColor;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(-32 * pulse, -11 * pulse, 64 * pulse, 22 * pulse, 11);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = p.planet.themeColor;
+      ctx.font = 'bold 11px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.letterSpacing = '1.5px';
+      ctx.fillText('MASS', 0, 1);
+      ctx.restore();
+
+      const suitColor = isTech ? '#1e293b' : '#f8fafc';
+      const suitShadow = isTech ? '#0f172a' : '#cbd5e1';
+      const accentColor = p.planet.themeColor;
+
+      // 2. PLSS Backpack for EVA suits
+      if (!isTech) {
+        ctx.save();
+        ctx.fillStyle = '#e2e8f0';
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(-24, -84, 10, 48, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = accentColor;
+        ctx.beginPath();
+        ctx.arc(-19, -76, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawLeg(angle, isBack) {
+        ctx.save();
+        ctx.translate(isBack ? -8 : 8, -44);
+        ctx.rotate(angle);
+
+        ctx.fillStyle = suitColor;
+        ctx.beginPath();
+        ctx.roundRect(-5, 0, 10, 22, 4);
+        ctx.fill();
+
+        ctx.fillStyle = isTech ? '#0f172a' : '#64748b';
+        ctx.beginPath();
+        ctx.arc(0, 22, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.translate(0, 22);
+        ctx.fillStyle = suitShadow;
+        ctx.beginPath();
+        ctx.roundRect(-5, 0, 10, 20, 3);
+        ctx.fill();
+
+        ctx.fillStyle = isTech ? accentColor : '#475569';
+        ctx.beginPath();
+        ctx.roundRect(-6, 17, 14, 7, 3);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawArm(angle, isBack) {
+        ctx.save();
+        ctx.translate(isBack ? -16 : 16, -78);
+        ctx.rotate(angle);
+
+        ctx.fillStyle = accentColor;
+        ctx.beginPath();
+        ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = suitColor;
+        ctx.beginPath();
+        ctx.roundRect(-4, 0, 8, 24, 4);
+        ctx.fill();
+
+        ctx.fillStyle = isTech ? accentColor : '#475569';
+        ctx.beginPath();
+        ctx.roundRect(-4.5, 20, 9, 9, 3);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      drawLeg(legAngleL, true);
+      drawArm(armAngleL, true);
+
+      // 3. Torso
+      ctx.save();
+      ctx.translate(0, -64);
+      const torsoGrad = ctx.createLinearGradient(-16, -26, 16, 26);
+      torsoGrad.addColorStop(0, suitColor);
+      torsoGrad.addColorStop(1, suitShadow);
+      ctx.fillStyle = torsoGrad;
+      ctx.beginPath();
+      ctx.roundRect(-16, -24, 32, 46, 10);
+      ctx.fill();
+
+      // Chest Display Unit
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.roundRect(-9, -17, 18, 14, 3);
+      ctx.fill();
+      ctx.fillStyle = accentColor;
+      ctx.fillRect(-6, -13, 12, 4);
+
+      ctx.fillStyle = isTech ? accentColor : '#64748b';
+      ctx.fillRect(-15, 16, 30, 4);
+      ctx.restore();
+
+      drawLeg(legAngleR, false);
+      drawArm(armAngleR, false);
+
+      // 4. Helmet & Visor
+      ctx.save();
+      ctx.translate(0, -96);
+      ctx.fillStyle = suitColor;
+      ctx.beginPath();
+      ctx.arc(0, 0, 18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Visor Bubble
+      ctx.beginPath();
+      const visorGrad = ctx.createRadialGradient(-3, -3, 2, 0, 0, 15);
+      if (isTech) {
+        visorGrad.addColorStop(0, '#bae6fd');
+        visorGrad.addColorStop(0.4, '#0284c7');
+        visorGrad.addColorStop(1, '#0c4a6e');
+      } else {
+        visorGrad.addColorStop(0, '#fef08a');
+        visorGrad.addColorStop(0.4, '#f59e0b');
+        visorGrad.addColorStop(1, '#78350f');
+      }
+      ctx.fillStyle = visorGrad;
+      ctx.roundRect(-12, -10, 24, 20, 9);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.lineWidth = 1.8;
+      ctx.arc(-4, -4, 6, Math.PI * 0.9, Math.PI * 1.6);
+      ctx.stroke();
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    // --- Weighing Scale Platform ---
+    function drawWeighingScale(ctx, p, centerX, gY) {
+      const comp = p.scaleSpringCompression;
+      ctx.save();
+      ctx.translate(centerX, gY + comp);
+
+      const baseGrad = ctx.createLinearGradient(-60, 0, 60, 20);
+      baseGrad.addColorStop(0, '#1e293b');
+      baseGrad.addColorStop(0.5, '#334155');
+      baseGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = baseGrad;
+      ctx.strokeStyle = p.planet.themeColor;
+      ctx.lineWidth = 1.5;
+
+      ctx.beginPath();
+      ctx.roundRect(-64, 0, 128, 20, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#020617';
+      ctx.beginPath();
+      ctx.roundRect(-36, 3, 72, 14, 4);
+      ctx.fill();
+
+      ctx.fillStyle = p.planet.themeColor;
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const displayVal = Math.round(p.scaleForceReadout);
+      ctx.fillText(`${displayVal} KG`, 0, 10);
+
+      ctx.restore();
+    }
+
+    // --- Procedural Planetary Surface Renderer ---
+    function drawPlanetarySurface(ctx, planet, isRightSide, gY) {
+      const centerX = isRightSide ? width * 0.75 : width * 0.25;
+      const arcRadius = 1200;
+      const arcCenterY = height + 1100;
+
+      ctx.save();
+      ctx.beginPath();
+      if (isRightSide) {
+        ctx.rect(width * 0.5, -10000, width * 0.5 + 20000, height + 20000);
+      } else {
+        ctx.rect(-10000, -10000, width * 0.5 + 10000, height + 20000);
+      }
+      ctx.clip();
+
+      // Planet surface gradient
+      const grad = ctx.createRadialGradient(
+        centerX, arcCenterY, arcRadius - 200,
+        centerX, arcCenterY, arcRadius + 50
+      );
+      grad.addColorStop(0, planet.surfaceGrad[0]);
+      grad.addColorStop(0.85, planet.surfaceGrad[1]);
+      grad.addColorStop(1, planet.surfaceGrad[2]);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(centerX, arcCenterY, arcRadius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Atmospheric Rim or Crisp Vacuum Horizon
+      if (planet.atmoColor) {
+        ctx.strokeStyle = planet.atmoColor;
+        ctx.lineWidth = 4 / camera.zoom;
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+        ctx.lineWidth = 2 / camera.zoom;
+        ctx.stroke();
+      }
+
+      // Terrain visual features (Craters / Fissures / Dunes)
+      if (planet.terrainType === 'lunar_regolith' || planet.terrainType === 'cratered_charcoal') {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+        ctx.beginPath();
+        ctx.ellipse(centerX - 90, height - 38, 35, 12, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(centerX + 110, height - 52, 26, 9, -0.15, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (planet.terrainType === 'mars_dunes') {
+        ctx.fillStyle = 'rgba(127, 29, 29, 0.35)';
+        ctx.beginPath();
+        ctx.ellipse(centerX - 80, height - 35, 55, 10, 0.05, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(centerX + 90, height - 42, 45, 8, -0.05, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (planet.terrainType === 'ice_fissures') {
+        // Red-brown cracked lineae on Europa
+        ctx.strokeStyle = 'rgba(180, 83, 9, 0.6)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(centerX - 140, height - 20);
+        ctx.lineTo(centerX - 60, height - 60);
+        ctx.lineTo(centerX + 30, height - 40);
+        ctx.lineTo(centerX + 150, height - 70);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    // --- Main Render Cycle ---
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+
+      // 1. Clear Entire Physical Canvas
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = '#040813';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 2. Set DPR Screen Coordinate Space
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Starfield (Screen Space with Parallax)
+      for (const s of stars) {
+        const twinkle = Math.sin(Date.now() * s.twinkleSpeed + s.twinklePhase) * 0.3 + 0.7;
+        ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha * twinkle})`;
+        ctx.beginPath();
+        ctx.arc(s.x * width, s.y * height, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Apply Camera Matrix Transformation
+      ctx.save();
+      const cx = width / 2;
+      const cy = height / 2;
+      ctx.translate(cx + camera.x, cy + camera.y);
+      ctx.scale(camera.zoom, camera.zoom);
+      ctx.translate(-cx, -cy);
+
+      // 4. Center Vertical Dashed Divider
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+      ctx.lineWidth = 1.5 / camera.zoom;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.moveTo(width * 0.5, -10000);
+      ctx.lineTo(width * 0.5, height + 10000);
+      ctx.stroke();
+      ctx.restore();
+
+      const gY = height - 90;
+
+      // 5. Planetary Surfaces
+      drawPlanetarySurface(ctx, leftChar.planet, false, gY);
+      drawPlanetarySurface(ctx, rightChar.planet, true, gY);
+
+      // 6. Motion Trails
+      function drawTrail(trail, color) {
+        for (const pt of trail) {
+          ctx.beginPath();
+          ctx.fillStyle = color.replace('ALPHA', (pt.life * 0.5).toFixed(2));
+          ctx.arc(pt.x, pt.y - 50, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      drawTrail(leftChar.trail, `${leftChar.planet.themeColor.replace('rgb', 'rgba')}`);
+      drawTrail(rightChar.trail, `${rightChar.planet.themeColor.replace('rgb', 'rgba')}`);
+
+      // 7. Weighing Scales
+      drawWeighingScale(ctx, leftChar, width * 0.25, gY);
+      drawWeighingScale(ctx, rightChar, width * 0.75, gY);
+
+      // 8. Astronaut Characters
+      drawStylizedCharacter(ctx, leftChar, leftChar.scaleSpringCompression);
+      drawStylizedCharacter(ctx, rightChar, rightChar.scaleSpringCompression);
+
+      // 9. Falling Test Objects
+      for (const obj of testObjects) {
+        obj.draw(ctx);
+      }
+
+      ctx.restore();
+    }
+
+    // --- Telemetry HUD Updater ---
+    function updateHUD() {
+      // Left
+      document.getElementById('leftHudTitle').textContent = leftChar.planet.name;
+      document.getElementById('leftHudTitle').style.color = leftChar.planet.themeColor;
+      document.getElementById('leftGravity').textContent = `${leftChar.planet.g.toFixed(2)} m/s²`;
+      document.getElementById('leftGRatio').textContent = `${(leftChar.planet.g / G_EARTH).toFixed(3)}g`;
+      document.getElementById('leftApex').textContent = `${leftChar.maxApexHeight.toFixed(2)} m`;
+      document.getElementById('leftHang').textContent = `${(leftChar.isGrounded ? leftChar.lastHangTime : leftChar.hangTimer).toFixed(2)} s`;
+      document.getElementById('leftVy').textContent = `${(-leftChar.vy).toFixed(1)} m/s`;
+      document.getElementById('leftAtmo').textContent = leftChar.planet.atmoDesc;
+
+      // Right
+      document.getElementById('rightHudTitle').textContent = rightChar.planet.name;
+      document.getElementById('rightHudTitle').style.color = rightChar.planet.themeColor;
+      document.getElementById('rightGravity').textContent = `${rightChar.planet.g.toFixed(2)} m/s²`;
+      document.getElementById('rightGRatio').textContent = `${(rightChar.planet.g / G_EARTH).toFixed(3)}g`;
+      document.getElementById('rightApex').textContent = `${rightChar.maxApexHeight.toFixed(2)} m`;
+      document.getElementById('rightHang').textContent = `${(rightChar.isGrounded ? rightChar.lastHangTime : rightChar.hangTimer).toFixed(2)} s`;
+      document.getElementById('rightVy').textContent = `${(-rightChar.vy).toFixed(1)} m/s`;
+      document.getElementById('rightAtmo').textContent = rightChar.planet.atmoDesc;
+    }
+
+    // --- Actions ---
+    function triggerJump() {
+      leftChar.jump();
+      rightChar.jump();
+    }
+
+    function triggerDropTest() {
+      testObjects = [];
+      const dropY = 100;
+      testObjects.push(new TestObject('hammer', width * 0.18, dropY, leftChar));
+      testObjects.push(new TestObject('feather', width * 0.32, dropY, leftChar));
+      testObjects.push(new TestObject('hammer', width * 0.68, dropY, rightChar));
+      testObjects.push(new TestObject('feather', width * 0.82, dropY, rightChar));
+    }
+
+    function resetSimulation() {
+      leftChar.reset(groundY);
+      rightChar.reset(groundY);
+      testObjects = [];
+      camera.reset();
+    }
+
+    function applyPreset(p1, p2) {
+      document.getElementById('leftPlanetSelect').value = p1;
+      document.getElementById('rightPlanetSelect').value = p2;
+      leftChar.setPlanet(p1);
+      rightChar.setPlanet(p2);
+      resetSimulation();
+    }
+
+    // --- Populate Planet Selectors ---
+    const leftSelect = document.getElementById('leftPlanetSelect');
+    const rightSelect = document.getElementById('rightPlanetSelect');
+
+    Object.values(PLANETS).forEach(p => {
+      const optL = document.createElement('option');
+      optL.value = p.id;
+      optL.textContent = p.name;
+      leftSelect.appendChild(optL);
+
+      const optR = document.createElement('option');
+      optR.value = p.id;
+      optR.textContent = p.name;
+      rightSelect.appendChild(optR);
+    });
+
+    leftSelect.value = 'earth';
+    rightSelect.value = 'moon';
+
+    leftSelect.onchange = (e) => {
+      leftChar.setPlanet(e.target.value);
+      leftChar.reset(groundY);
+    };
+    rightSelect.onchange = (e) => {
+      rightChar.setPlanet(e.target.value);
+      rightChar.reset(groundY);
+    };
+
+    // --- Control Deck Bindings ---
+    document.getElementById('jumpBtn').onclick = () => { AudioEngine.init(); triggerJump(); };
+    document.getElementById('dropApolloBtn').onclick = () => { AudioEngine.init(); triggerDropTest(); };
+    document.getElementById('resetBtn').onclick = () => { resetSimulation(); };
+
+    const massSlider = document.getElementById('massSlider');
+    const massVal = document.getElementById('massVal');
+    massSlider.oninput = (e) => {
+      characterMass = parseInt(e.target.value);
+      massVal.textContent = `${characterMass} kg`;
+    };
+
+    const bounceSlider = document.getElementById('bounceSlider');
+    const bounceVal = document.getElementById('bounceVal');
+    bounceSlider.oninput = (e) => {
+      globalRestitution = parseInt(e.target.value) / 100;
+      bounceVal.textContent = globalRestitution.toFixed(2);
+    };
+
+    const speedSelect = document.getElementById('timeSpeedSelect');
+    speedSelect.onchange = (e) => { timeScale = parseFloat(e.target.value); };
+
+    const soundBtn = document.getElementById('soundToggle');
+    soundBtn.onclick = () => {
+      AudioEngine.enabled = !AudioEngine.enabled;
+      soundBtn.classList.toggle('active', AudioEngine.enabled);
+      soundBtn.textContent = AudioEngine.enabled ? '🔊 SFX' : '🔇 MUTED';
+    };
+
+    // --- Camera Bindings ---
+    document.getElementById('zoomInBtn').onclick = () => {
+      camera.targetZoom = Math.min(camera.maxZoom, camera.targetZoom * 1.25);
+    };
+    document.getElementById('zoomOutBtn').onclick = () => {
+      camera.targetZoom = Math.max(camera.minZoom, camera.targetZoom / 1.25);
+    };
+    document.getElementById('zoomResetBtn').onclick = () => { camera.reset(); };
+
+    window.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const zoomFactor = e.deltaY < 0 ? 1.15 : 0.87;
+      const newZoom = Math.max(camera.minZoom, Math.min(camera.maxZoom, camera.targetZoom * zoomFactor));
+
+      const rect = canvas.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+
+      const beforeWorld = screenToWorld(mouseX, mouseY);
+      camera.targetZoom = newZoom;
+      camera.zoom = newZoom;
+      const afterWorld = screenToWorld(mouseX, mouseY);
+
+      camera.x += (afterWorld.x - beforeWorld.x) * camera.zoom;
+      camera.y += (afterWorld.y - beforeWorld.y) * camera.zoom;
+      updateZoomUI();
+    }, { passive: false });
+
+    // Dragging & Panning
+    let draggedSubject = null;
+    let dragMouseHistory = [];
+
+    window.addEventListener('mousedown', (e) => {
+      AudioEngine.init();
+      const rect = canvas.getBoundingClientRect();
+      const screenX = e.clientX - rect.left;
+      const screenY = e.clientY - rect.top;
+      const worldPos = screenToWorld(screenX, screenY);
+
+      if (e.button === 2 || e.button === 1) {
+        camera.isPanning = true;
+        camera.panStartX = screenX;
+        camera.panStartY = screenY;
+        camera.camStartX = camera.x;
+        camera.camStartY = camera.y;
+        container.classList.add('panning');
+        return;
+      }
+
+      const checkHit = (p) => {
+        return Math.abs(worldPos.x - p.x) < 35 && worldPos.y < p.y && worldPos.y > p.y - 125;
+      };
+
+      if (checkHit(leftChar)) {
+        draggedSubject = leftChar;
+      } else if (checkHit(rightChar)) {
+        draggedSubject = rightChar;
+      } else {
+        camera.isPanning = true;
+        camera.panStartX = screenX;
+        camera.panStartY = screenY;
+        camera.camStartX = camera.x;
+        camera.camStartY = camera.y;
+        container.classList.add('panning');
+      }
+
+      if (draggedSubject) {
+        draggedSubject.dragged = true;
+        draggedSubject.isGrounded = false;
+        draggedSubject.jumpStartY = groundY;
+        dragMouseHistory = [{ x: worldPos.x, y: worldPos.y, t: performance.now() }];
+      }
+    });
+
+    window.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    window.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const screenX = e.clientX - rect.left;
+      const screenY = e.clientY - rect.top;
+
+      if (camera.isPanning) {
+        camera.x = camera.camStartX + (screenX - camera.panStartX);
+        camera.y = camera.camStartY + (screenY - camera.panStartY);
+        return;
+      }
+
+      if (draggedSubject) {
+        const worldPos = screenToWorld(screenX, screenY);
+        draggedSubject.x = worldPos.x;
+        draggedSubject.y = worldPos.y + 60;
+
+        const now = performance.now();
+        dragMouseHistory.push({ x: worldPos.x, y: worldPos.y, t: now });
+        if (dragMouseHistory.length > 5) dragMouseHistory.shift();
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (camera.isPanning) {
+        camera.isPanning = false;
+        container.classList.remove('panning');
+      }
+
+      if (draggedSubject) {
+        draggedSubject.dragged = false;
+        if (dragMouseHistory.length >= 2) {
+          const first = dragMouseHistory[0];
+          const last = dragMouseHistory[dragMouseHistory.length - 1];
+          const dt = (last.t - first.t) / 1000;
+          if (dt > 0.01) {
+            draggedSubject.vx = Math.min(10, Math.max(-10, (last.x - first.x) / dt / PIXELS_PER_METER));
+            draggedSubject.vy = Math.min(10, Math.max(-14, (last.y - first.y) / dt / PIXELS_PER_METER));
+          }
+        }
+        draggedSubject = null;
+      }
+    });
+
+    // --- Window Resize Handler ---
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+
+      groundY = height - 90;
+      leftChar.x = width * 0.25;
+      leftChar.y = groundY;
+      rightChar.x = width * 0.75;
+      rightChar.y = groundY;
+      initStars();
+    }
+    window.addEventListener('resize', resize);
+
+    // --- Main Game Loop (60FPS Delta Time) ---
+    let lastTime = performance.now();
+    function loop(currentTime) {
+      let dt = (currentTime - lastTime) / 1000;
+      lastTime = currentTime;
+      if (dt > 0.1) dt = 0.1;
+
+      const simDt = dt * timeScale;
+
+      if (Math.abs(camera.zoom - camera.targetZoom) > 0.002) {
+        camera.zoom += (camera.targetZoom - camera.zoom) * 0.12;
+        updateZoomUI();
+      }
+
+      leftChar.update(simDt, groundY);
+      rightChar.update(simDt, groundY);
+
+      for (const obj of testObjects) {
+        obj.update(simDt, groundY);
+      }
+
+      updateHUD();
+      draw();
+
+      requestAnimationFrame(loop);
+    }
+
+    // Startup
+    resize();
+    updateZoomUI();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

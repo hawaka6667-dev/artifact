@@ -1,0 +1,6 @@
+{
+  "title": "牛顿轨道大炮 Newton's Orbital Cannon",
+  "slug": "newton-cannon",
+  "version": 1,
+  "note": "Interactive 1687 Principia thought experiment and astrodynamics runtime with canonical A-E trajectories (crash to escape), live telemetry (v, h, e, T), and optional atmospheric drag."
+}

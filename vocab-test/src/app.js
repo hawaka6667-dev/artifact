@@ -6,8 +6,8 @@ import { LATEX_DECK } from '../data/latex_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.29.5';
-import { I18N, tr } from './i18n.js?v=0.29.5';
+import { APP_VERSION } from './version.js?v=0.30.0';
+import { I18N, tr } from './i18n.js?v=0.30.0';
 import { getFormulasForCard, texToMathML } from './latex_formulas.js';
 import {
   STUBBORN_FORGOT_THRESHOLD,
@@ -28,7 +28,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.29.5';
+} from './srs.js?v=0.30.0';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -36,9 +36,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.29.5';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.29.5';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.29.5';
+} from './speech.js?v=0.30.0';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.30.0';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.30.0';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -1951,19 +1951,17 @@ function renderCurrentCard() {
       state.showMetaPanel !== false &&
       !(hideSpoilerStage1 && stage === 'recall');
     if (showEtymDirect) {
+      const etymIcon = card.kind === 'latex' ? '🏛' : '🧬';
       const rowsHtml = realEtyms
-        .map((et) => {
+        .map((et, i) => {
           const text = String(et.text || '').trim();
           const hasZh = /[\u4e00-\u9fff]/.test(text);
-          const srcTag = escapeHtml(et.source || 'etym');
-          return `<div class="etym-row"><span class="etym-src">${srcTag}</span><span class="etym-text${hasZh ? ' zh-maskable' : ''}">${escapeHtml(text)}</span></div>`;
+          const srcTag = escapeHtml(et.source || (card.kind === 'latex' ? 'etym' : 'etym'));
+          const prefix = i === 0 ? `${etymIcon} ` : '';
+          return `<div class="etym-row"><span class="etym-src">${prefix}${srcTag}</span><span class="etym-text${hasZh ? ' zh-maskable' : ''}">${escapeHtml(text)}</span></div>`;
         })
         .join('');
-      const etymHeader =
-        card.kind === 'latex'
-          ? (lang === 'en' ? 'Symbol Etymology' : '符号考据')
-          : (lang === 'en' ? 'Etymology' : '词源');
-      etymWrap.innerHTML = `<div class="etym-head"><span>${card.kind === 'latex' ? '🏛' : '🧬'} ${escapeHtml(etymHeader)}</span></div><div class="etym-list">${rowsHtml}</div>`;
+      etymWrap.innerHTML = `<div class="etym-list">${rowsHtml}</div>`;
       etymWrap.querySelectorAll('.etym-text:not(.zh-maskable)').forEach((el) => {
         linkifyArtifactTerms(el, {
           excludeWords: hideSpoilerStage1 ? [card.word, ...String(card.word || '').split(/[\s-]+/)] : [],

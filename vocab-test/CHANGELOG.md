@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.30.0 (2026-12-12)
+- **Claude Dark Editorial UI Redesign & Core Workspace Expansion**:
+  - **Claude Dark Palette & Serif Typography (`styles.css`, `index.html`)**: Replaced cool navy/neon slate with Anthropic's warm charcoal (`#141413`), stone card surfaces (`#1d1c1a` / `#262522`), warm alabaster text (`#f3efe6`), subtle hairline borders, signature terracotta accent (`#d97757`), sage feedback (`#67b28a`), and `Newsreader`/`Georgia` editorial serif headwords.
+  - **Eliminated Redundant Single-Line Rows & Expanded Core Area**:
+    - Removed topbar `[HACK]` noise pill and tightened topbar geometry (`padding: 5px 12px`).
+    - Eliminated the dedicated `.etym-head` row in `#card-etym-wrap` by folding `🧬` / `🏛` inline into the source badge (`app.js`).
+    - Flattened Stage 1 nested card boxes so sentences sit cleanly inside the full-height `.flashcard` canvas (`flex: 1`) with wider text flow.
+    - Added desktop 2-column `.stage2-top-grid` putting `#core-meaning` and `#stage2-illus-wrap` side-by-side (auto-expanding `#core-meaning` to `100%` width when illustration is hidden), and converted `#stage2-meta-wrap` rows to inline label-chip flow.
+    - Compacted `.action-dock` so core card reading area fills noticeably more of the viewport.
+
 ## v0.29.5 (2026-12-11)
 - **Live Runtime Web-Image Illustrations Module (Stage 2)**:
   - **Multi-Source Image Fetcher (`src/corpora.js`)**: Added `fetchWordIllustrations()` querying NASA Image Library (`astro` / `lunar`), Wikipedia Summary API, Wikimedia Commons Search API, and Openverse API with domain-smart alias normalization (`dlPFC` -> *Dorsolateral prefrontal cortex*, `REM Sleep`, `GABAergic`, etc.) and UI-chrome/icon filtering.

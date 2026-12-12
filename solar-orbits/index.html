@@ -129,7 +129,7 @@ h4.ct{color:var(--ac);margin:14px 0 6px;font-size:14px;font-weight:600}
   <button id="ab" data-i="lib"></button>
 </div>
 <script>
-const R=Math.PI/180,AU=149597870.7,LY=63241.077,VER="0.19.0";
+const R=Math.PI/180,AU=149597870.7,LY=63241.077,VER="0.19.1";
 // ---------- orbital data (J2000, heliocentric) ----------
 const L=[
 ["Mercury","水星",0.3871,0.2056,7.005,48.331,29.124,217,"p"],["Venus","金星",0.7233,0.0068,3.395,76.680,54.884,245,"p"],["Earth","地球",1.0,0.0167,0,0,102.937,345,"p"],["Mars","火星",1.5237,0.0934,1.850,49.558,286.502,249,"p"],
@@ -517,8 +517,8 @@ function lgDraw(){const al=Math.max(0,Math.min(1,(Math.log10(D)-8.3)/.8));if(al<
  const sp=ctx.letterSpacing;
  bk.forEach(g=>{const q=P(g.p);if(q[2]<D*.05)return;const qa=P(g.p.map((x,k)=>x+g.R*g.m[k])),qb=P(g.p.map((x,k)=>x+g.R*g.q[k]));lgSprite(g,q,[qa[0]-q[0],qa[1]-q[1]],[qb[0]-q[0],qb[1]-q[1]],al);g.sx=q[0];g.sy=q[1];g.sr=Math.max(g.big?15:8,Math.hypot(qa[0]-q[0],qa[1]-q[1]))});
  ctx.globalAlpha=al;ctx.font='13px "Consolas","SF Mono","Courier New",monospace';ctx.textAlign='center';try{ctx.letterSpacing='3px'}catch(e){}
- bk.sort((x,y)=>y.R-x.R).forEach(g=>{if(g.sx==null||g.sx<-50||g.sx>W+50||g.sy<-50||g.sy>H+50)return;const tx=(loc=='zh'?g.z:g.n).toUpperCase(),tw=ctx.measureText(tx).width,rx=g.sx-tw/2,ry=g.sy+Math.min(g.sr,H)+8;
-  if(!g.big){let ov=false;for(const o of placed)if(rx<o[0]+o[2]&&o[0]<rx+tw&&ry<o[1]+o[3]&&o[1]<ry+14){ov=true;break}if(ov)return}
+ const dTg=g=>Math.hypot(g.p[0]-T[0],g.p[1]-T[1],g.p[2]-T[2])/g.R;bk.sort((x,y)=>(dTg(x)<3?0:1)-(dTg(y)<3?0:1)||y.R-x.R).forEach(g=>{if(g.sx==null||g.sx<-50||g.sx>W+50||g.sy<-50||g.sy>H+50)return;const tx=(loc=='zh'?g.z:g.n).toUpperCase(),tw=ctx.measureText(tx).width,rx=g.sx-tw/2,ry=g.sy+Math.min(g.sr,H)+8;
+  {let ov=false;for(const o of placed)if(rx<o[0]+o[2]&&o[0]<rx+tw&&ry<o[1]+o[3]&&o[1]<ry+14){ov=true;break}if(ov)return}
   ctx.fillStyle='rgba(235,240,250,.92)';ctx.fillText(tx,g.sx,ry+11);placed.push([rx,ry,tw,14])});
  try{ctx.letterSpacing=sp||'0px'}catch(e){}ctx.restore()}
 function lgUI(){const e=document.getElementById('sy'),zh=loc=='zh',asp=Math.max(1,H/W);e.style.display='block';
@@ -531,25 +531,26 @@ const MSD=[[1,"Crab Nebula","蟹状星云","snr",6.5,8.4,184.56,-5.78],[2,"","",
 const MSG={oc:'c',gc:'c',nb:'n',pn:'n',snr:'n',gx:'g',ot:'o'},MSC={oc:'255,211,106',gc:'255,176,102',nb:'255,127,176',pn:'111,227,200',snr:'255,154,122',gx:'183,156,255',ot:'200,208,224'},
  MST={oc:['疏散星团','Open cluster'],gc:['球状星团','Globular cluster'],nb:['星云','Nebula'],pn:['行星状星云','Planetary nebula'],snr:['超新星遗迹','Supernova remnant'],gx:['星系','Galaxy'],ot:['星群 / 其他','Asterism / other']};
 const MS=MSD.filter(r=>![31,32,33,110].includes(r[0])).map(r=>{const rk=r[4]*1000*LY;return{m:r[0],n:r[1],z:r[2],t:r[3],g:MSG[r[3]],kly:r[4],mag:r[5],rk,p:g2w(r[6],r[7],rk)}}).sort((a,b)=>a.mag-b.mag);
-const msOn={c:1,n:1,g:1,o:1};let msSel=null;
+const msOn={c:1,n:1,g:1,o:1};let msSel=null,msCommon=0;
 const msNm=o=>'M'+o.m+((loc=='zh'?o.z:o.n)?' '+(loc=='zh'?o.z:o.n):''),msDist=o=>o.kly>=1000?(o.kly/1000).toFixed(o.kly>=10000?0:1)+' Mly':(o.kly>=100?Math.round(o.kly):o.kly)+' kly';
 function msDraw(){MS.forEach(o=>{o.sx=null});if(D<2e4)return;ctx.save();ctx.font='11px "Consolas","SF Mono","Courier New",monospace';ctx.textAlign='left';ctx.lineWidth=1.2;const vis=[];
- MS.forEach(o=>{if(!msOn[o.g])return;const al=Math.max(0,Math.min(1,Math.log10(D/(o.rk*.002))/.7));if(al<=0)return;const q=P(o.p);if(q[2]<D*.05||q[0]<-30||q[0]>W+30||q[1]<-30||q[1]>H+30)return;o.sx=q[0];o.sy=q[1];
+ MS.forEach(o=>{if(!msOn[o.g])return;const dT=Math.hypot(o.p[0]-T[0],o.p[1]-T[1],o.p[2]-T[2]),al=Math.min(Math.max(0,Math.min(1,Math.log10(o.rk*600/D)/.5)),dT<D*8?1:Math.max(0,Math.min(1,Math.log10(D/(o.rk*.002))/.7)));if(al<=0)return;const q=P(o.p);if(q[2]<D*.05||q[0]<-30||q[0]>W+30||q[1]<-30||q[1]>H+30)return;o.sx=q[0];o.sy=q[1];
   const r=Math.max(3.5,Math.min(8,8-(o.mag-2)*.5)),sel=o===msSel;ctx.strokeStyle=sel?'#fff':`rgba(${MSC[o.t]},${.35+.6*al})`;ctx.globalAlpha=1;ctx.beginPath();
   if(o.t=='gx'){ctx.ellipse(q[0],q[1],r,r*.5,-.5,0,7)}else if(o.t=='nb'){ctx.rect(q[0]-r*.8,q[1]-r*.8,r*1.6,r*1.6)}else if(o.t=='pn'){ctx.arc(q[0],q[1],r,0,7);ctx.moveTo(q[0]+r*.4,q[1]);ctx.arc(q[0],q[1],r*.4,0,7)}
   else if(o.t=='snr'){ctx.moveTo(q[0],q[1]-r);ctx.lineTo(q[0]+r,q[1]);ctx.lineTo(q[0],q[1]+r);ctx.lineTo(q[0]-r,q[1]);ctx.closePath()}else if(o.t=='ot'){ctx.moveTo(q[0]-r*.7,q[1]-r*.7);ctx.lineTo(q[0]+r*.7,q[1]+r*.7);ctx.moveTo(q[0]+r*.7,q[1]-r*.7);ctx.lineTo(q[0]-r*.7,q[1]+r*.7)}
   else{if(o.t=='oc')ctx.setLineDash([2,2]);ctx.arc(q[0],q[1],r,0,7)}
   ctx.stroke();ctx.setLineDash([]);if(o.t=='gc'){ctx.beginPath();ctx.moveTo(q[0]-r,q[1]);ctx.lineTo(q[0]+r,q[1]);ctx.moveTo(q[0],q[1]-r);ctx.lineTo(q[0],q[1]+r);ctx.stroke()}o.sr=r;o.sa=al;vis.push(o)});
- vis.forEach(o=>{for(const tx of[msNm(o),'M'+o.m]){const tw=ctx.measureText(tx).width,rx=o.sx+o.sr+4,ry=o.sy-5;let ov=false;for(const pl of placed)if(rx<pl[0]+pl[2]&&pl[0]<rx+tw&&ry<pl[1]+pl[3]&&pl[1]<ry+13){ov=true;break}if(ov&&o!==msSel)continue;
+ vis.forEach(o=>{for(const tx of msCommon?[msNm(o),'M'+o.m]:['M'+o.m]){const tw=ctx.measureText(tx).width,rx=o.sx+o.sr+4,ry=o.sy-5;let ov=false;for(const pl of placed)if(rx<pl[0]+pl[2]&&pl[0]<rx+tw&&ry<pl[1]+pl[3]&&pl[1]<ry+13){ov=true;break}if(ov&&o!==msSel)continue;
    ctx.fillStyle=o===msSel?'#fff':`rgba(${MSC[o.t]},${.45+.5*o.sa})`;ctx.fillText(tx,rx,o.sy+4);placed.push([rx,ry,tw,13]);break}});ctx.restore()}
 const msHit=(x,y,r)=>{let b=null,d=r;for(const o of MS)if(o.sx!=null){const dd=Math.hypot(o.sx-x,o.sy-y);if(dd<d){d=dd;b=o}}return b};
 function msInfo(){const n=document.getElementById('msn');if(!n)return;const zh=loc=='zh';n.textContent=msSel?`${msNm(msSel)} · ${MST[msSel.t][zh?0:1]} · ${msDist(msSel)} · ${zh?'视星等':'mag'} ${msSel.mag}`:(zh?'点击标记或从列表选择；距离取自维基百科（范围取中值），位置为估计':'Tap a marker or pick from the list; distances from Wikipedia (range midpoints), positions are estimates');const s=document.getElementById('mss');if(s)s.value=msSel?msSel.m:''}
 function msFly(o){setFrame(G3);showGal=0;msSel=o;const d=o.t=='gx'?o.rk*.05:o.rk*.4;go(o.p,d,az,.45,'M'+o.m);msInfo()}
 function msUI(){const e=document.getElementById('sy'),zh=loc=='zh';e.style.display='block';const sorted=[...MS].sort((a,b)=>a.m-b.m),G=[['c',zh?'星团':'Clusters'],['n',zh?'星云':'Nebulae'],['g',zh?'星系':'Galaxies'],['o',zh?'其他':'Other']],
  V=[[zh?'银河系内':'In the Milky Way',[0,0,0],4e4*LY,.9],[zh?'近邻星系':'Nearby galaxies',[0,0,0],1.2e8*LY,.6],[zh?'室女座星系团':'Virgo cluster',MS.find(o=>o.m==87).p,1.6e7*LY,.5]];
- e.innerHTML=`<div class="nt" id="msn"></div><div class="ev">${V.map((v,i)=>`<button data-v="${i}">${v[0]}</button>`).join('')}${G.map(g=>`<button data-g="${g[0]}" class="${msOn[g[0]]?'on':''}">${g[1]}</button>`).join('')}</div><div class="ev" style="margin-top:5px"><select id="mss" style="max-width:100%;background:var(--pn);color:inherit;border:1px solid var(--bd);border-radius:6px;padding:3px 6px;font-size:12px"><option value="">${zh?'飞到某个梅西耶天体…':'Fly to a Messier object…'}</option>${sorted.map(o=>`<option value="${o.m}">${msNm(o)} · ${msDist(o)}</option>`).join('')}<option disabled>M31 / M32 / M33 / M110 ${zh?'见本星系群':'see Local Group'}</option></select></div>`;
+ e.innerHTML=`<div class="nt" id="msn"></div><div class="ev">${V.map((v,i)=>`<button data-v="${i}">${v[0]}</button>`).join('')}${G.map(g=>`<button data-g="${g[0]}" class="${msOn[g[0]]?'on':''}">${g[1]}</button>`).join('')}<button id="msc" class="${msCommon?'on':''}" title="${zh?'标签默认只显示正式编号（M13），打开后附带俗称':'Labels default to the formal designation (M13); turn on to add common names'}">${zh?'俗称':'Common names'}</button></div><div class="ev" style="margin-top:5px"><select id="mss" style="max-width:100%;background:var(--pn);color:inherit;border:1px solid var(--bd);border-radius:6px;padding:3px 6px;font-size:12px"><option value="">${zh?'飞到某个梅西耶天体…':'Fly to a Messier object…'}</option>${sorted.map(o=>`<option value="${o.m}">${msNm(o)} · ${msDist(o)}</option>`).join('')}<option disabled>M31 / M32 / M33 / M110 ${zh?'见本星系群':'see Local Group'}</option></select></div>`;
  e.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=V[+b.dataset.v];setFrame(G3);showGal=0;msSel=null;go(v[1],v[2],az,v[3],v[0].toUpperCase());msInfo();e.querySelectorAll('[data-v]').forEach(c=>c.classList.toggle('on',c===b))});
  e.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{msOn[b.dataset.g]^=1;b.classList.toggle('on',!!msOn[b.dataset.g])});
+ document.getElementById('msc').onclick=ev=>{msCommon^=1;ev.target.classList.toggle('on',!!msCommon)};
  document.getElementById('mss').onchange=ev=>{const o=MS.find(x=>x.m==+ev.target.value);if(o)msFly(o)};msInfo()}
 const i0=()=>0;
 function draw(){
@@ -807,12 +808,15 @@ function fbuild(){const chip=(on,col,txt,attr)=>`<button ${attr} style="opacity:
  flt.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{show[b.dataset.k]^=1;ch()});fltFit();flt.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{hid.delete(b.dataset.h);hidSave();ch()});flt.querySelectorAll('[data-ha]').forEach(b=>b.onclick=()=>{hid.clear();hidSave();ch()});flt.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{showC[b.dataset.c]^=1;ch()});flt.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{showS[+b.dataset.s]^=1;ch()});flt.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{showGal^=1;fbuild();dirty=true})}
 const qi=document.getElementById('q'),sg=document.getElementById('sg');
 function findBody(v){v=v.trim().toLowerCase();const ALL_=ALL.filter(b=>!isHid(b));return ALL_.find(b=>b.n.toLowerCase()==v||b.z==v||(b.alias&&b.alias.toLowerCase()==v))||ALL_.find(b=>b.n.toLowerCase().startsWith(v)||b.z.startsWith(v))||ALL_.find(b=>b.n.toLowerCase().includes(v)||b.z.includes(v))}
+const lgFly=g=>{setFrame(G3);showGal=0;msSel=null;go(g.p,Math.max(3.2*g.R,2e4*LY)*Math.max(1,H/W),az,.32,g.n.toUpperCase())},
+ SX=[...MSD.map(r=>{const o=MS.find(x=>x.m==r[0]),g=o?null:LG.find(x=>x.n==({31:"Andromeda Galaxy",32:"M32",33:"Triangulum Galaxy",110:"NGC 205"})[r[0]]);return{ext:1,n:'M'+r[0]+(r[1]?' '+r[1]:''),z:'M'+r[0]+(r[2]?' '+r[2]:''),keys:['m'+r[0],'m '+r[0],'messier '+r[0],'m'+r[0]+' '+r[1].toLowerCase(),r[1].toLowerCase(),r[2]],go:()=>o?msFly(o):lgFly(g)}}),
+ ...LG.filter(g=>!/^(M32|NGC 205|Andromeda Galaxy|Triangulum Galaxy)$/.test(g.n)).map(g=>({ext:1,n:g.n,z:g.z,keys:[g.n.toLowerCase(),g.z],go:()=>lgFly(g)}))];
 let sgI=-1,sgL=[];
 function sgHide(){sg.style.display='none';sgI=-1;sgL=[]}
-function sgGo(b){sgHide();qi.value='';pick(b);qi.blur()}
+function sgGo(b){sgHide();qi.value='';b.ext?b.go():pick(b);qi.blur()}
 function sgShow(){const v=qi.value.trim().toLowerCase();if(!v){sgHide();return}
- const sc=b=>{const k=[b.n.toLowerCase(),b.z,(b.alias||'').toLowerCase()];return k.some(x=>x==v)?0:k.some(x=>x&&x.startsWith(v))?1:k.some(x=>x&&x.includes(v))?2:9};
- sgL=ALL.filter(b=>!isHid(b)).map(b=>[sc(b),b]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||(b[1].t=='p')-(a[1].t=='p')).slice(0,8).map(x=>x[1]);
+ const sc=b=>{const k=b.keys||[b.n.toLowerCase(),b.z,(b.alias||'').toLowerCase()];return k.some(x=>x==v)?0:k.some(x=>x&&x.startsWith(v))?1:k.some(x=>x&&x.includes(v))?2:9};
+ sgL=[...ALL.filter(b=>!isHid(b)),...SX].map(b=>[sc(b),b]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||(b[1].t=='p')-(a[1].t=='p')).slice(0,8).map(x=>x[1]);
  if(!sgL.length){sg.innerHTML=`<div style="cursor:default"><small>—</small></div>`;}else sg.innerHTML=sgL.map((b,i)=>`<div data-i="${i}" class="${i==sgI?'on':''}"><span>${loc=='zh'?b.z:b.n}</span><small>${loc=='zh'?b.n:b.z}</small></div>`).join('');
  const r=qi.getBoundingClientRect();sg.style.display='block';sg.style.left=Math.max(6,Math.min(r.left,innerWidth-sg.offsetWidth-6))+'px';sg.style.bottom=(innerHeight-r.top+6)+'px';
  sg.querySelectorAll('[data-i]').forEach(d=>d.onmousedown=e=>{e.preventDefault();sgGo(sgL[+d.dataset.i])})}
@@ -968,7 +972,7 @@ function evLines(){const m=evData(),pc=x=>Math.round(x/m.n*100)+"%",A="信息库
  ["🟡","不规则卫星轨道面取母行星赤道面，逆行方向未体现；卫星位置相位非真实日期。",B],
  [ok(m.dedic/m.n>.5,"🟢","🟡"),`有专属配色的天体 ${m.dedic}/${m.n}，其余使用通用示意图（不代表真实外观）。`,C],
  ["🟢","示意图外形按形状分类绘制：球体 / 近似球体为圆或略扁，椭球体按轴比，不规则体为不规则形，形状未知为虚线圆。",C],
- ["🟢","梅西耶天体（“梅西耶天体”预设）：M1–M110 全部收录，标记符号按类型区分（疏散星团虚线圈、球状星团圈加十字、星云方框、行星状星云双环、超新星遗迹菱形、星系椭圆）。距离取自维基百科《梅西耶天体列表》（范围取中值，M24 等取概数），赤经赤纬来自 OpenNGC（CC BY-SA 4.0）并换算成银道坐标；M31 / M32 / M33 / M110 沿用本星系群条目不重复画；M40 为光学双星（Winnecke 4），M102 身份存疑，按 NGC 5866 放置。位置只是估计，目前没有资料卡和图像，只有标记、距离和视星等。",C],
+ ["🟢","梅西耶天体（“梅西耶天体”预设）：M1–M110 全部收录，标记符号按类型区分（疏散星团虚线圈、球状星团圈加十字、星云方框、行星状星云双环、超新星遗迹菱形、星系椭圆）。距离取自维基百科《梅西耶天体列表》（范围取中值，M24 等取概数），赤经赤纬来自 OpenNGC（CC BY-SA 4.0）并换算成银道坐标；M31 / M32 / M33 / M110 沿用本星系群条目不重复画；M40 为光学双星（Winnecke 4），M102 身份存疑，按 NGC 5866 放置。标签默认只显示正式编号（M13），面板里的“俗称”开关可附带俗称；搜索框可按 M 编号、俗称（中英文）搜索，也覆盖本星系群的星系。位置只是估计，目前没有资料卡和图像，只有标记、距离和视星等。",C],
  ["🟢","画风约定两条：① 画风统一——小图都用同一套扁平示意风格（深色底、单色或径向渐变的圆 / 轮廓、平滑的单向受光明暗、扁平陨石坑），新增天体不另起一套画法；② 向实际图片特征趋近——形状、颜色、标志性地貌尽量贴近真实照片 / 雷达图（恒星按温度着色并带光晕；奥陌陌雪茄状、2015 TB145 骷髅状、丝川花生状、贝努 / 龙宫陀螺状、唐纳德约翰逊双锥状、2024 ON 雪人状），暂时拿不准的允许先用占位图，之后再逐个修正。目前这六种的形状与坑位属占位 / 示意，不是实拍。",C],
  ["🟢","潮汐锁定标记：卡片与资料库详情里以蓝色 ◐ 徽章标出。已标：大多数规则卫星（月球、火卫、伽利略四卫、土卫一至六及土卫八、天卫一至五、海卫一 / 海卫八、木卫小内卫星）为同步自转；冥王星—卡戎为互相锁定；水星为 3:2 自转共振（未锁定）；TRAPPIST-1 b–h 与比邻星 b 为理论推测（无自转测量）。其余卫星（含 Hyperion 的混沌自转、不规则卫星）未标，不代表没有锁定，只是没有核实。",C],
  ["🟡","未绘制：木星环、海王星环、妊神星环、创神星环、表面真实地貌。",C],

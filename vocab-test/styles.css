@@ -1122,14 +1122,25 @@ math.vt-math {
   gap: 6px;
 }
 
-.stage1-ex-head {
+.stage1-ex-head,
+.stage1-ex-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 8px;
+  gap: 6px 10px;
   font-size: 11px;
   color: var(--muted);
+}
+.stage1-ex-footer-left {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+.stage1-ex-footer .ex-overflow-toggle {
+  margin-top: 0;
 }
 
 .stage1-ex-grid {
@@ -1156,9 +1167,8 @@ math.vt-math {
 
 .stage1-ex-body {
   font-size: var(--ex-en-size);
-  line-height: 1.62;
+  line-height: 1.60;
   color: var(--text);
-  max-width: 84ch;
   min-width: 0;
   flex: 1;
   overflow-wrap: anywhere;
@@ -1386,7 +1396,7 @@ math.vt-math {
 }
 
 .example-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.example-en { font-size: var(--ex-en-size); line-height: 1.62; color: var(--text); max-width: 84ch; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.example-en { font-size: var(--ex-en-size); line-height: 1.60; color: var(--text); min-width: 0; flex: 1; overflow-wrap: anywhere; }
 .example-en mark {
   background: var(--mark-bg);
   color: var(--mark-fg);

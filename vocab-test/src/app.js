@@ -6,9 +6,9 @@ import { LATEX_DECK } from '../data/latex_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.30.3';
-import { I18N, tr } from './i18n.js?v=0.30.3';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.30.3';
+import { APP_VERSION } from './version.js?v=0.30.4';
+import { I18N, tr } from './i18n.js?v=0.30.4';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.30.4';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -28,7 +28,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.30.3';
+} from './srs.js?v=0.30.4';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -36,9 +36,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.30.3';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.30.3';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.30.3';
+} from './speech.js?v=0.30.4';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.30.4';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.30.4';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -1434,7 +1434,7 @@ function renderStage2Illustration(card, lang) {
   });
 }
 
-function attachOverflowCues(container, overflowExs, baseCount, renderRowFn, lang) {
+function attachOverflowCues(container, overflowExs, baseCount, renderRowFn, lang, { footerLeftEl = null, insertBeforeEl = null } = {}) {
   if (!overflowExs.length) return;
   const isExpanded = Boolean(currentCard && expandedOverflowCardId === currentCard.id);
   const extraWrap = document.createElement('div');
@@ -1454,8 +1454,17 @@ function attachOverflowCues(container, overflowExs, baseCount, renderRowFn, lang
     expandedOverflowCardId = opening && currentCard ? currentCard.id : null;
   });
 
-  container.appendChild(toggleMoreBtn);
-  container.appendChild(extraWrap);
+  if (footerLeftEl) {
+    footerLeftEl.prepend(toggleMoreBtn);
+    if (insertBeforeEl) {
+      container.insertBefore(extraWrap, insertBeforeEl);
+    } else {
+      container.appendChild(extraWrap);
+    }
+  } else {
+    container.appendChild(toggleMoreBtn);
+    container.appendChild(extraWrap);
+  }
 }
 
 function renderCardFormulaPreview(card, lang) {
@@ -2000,16 +2009,20 @@ function renderCurrentCard() {
 
     const rubyActive = state.readingScaffoldInCards !== false && (state.rubyMode || 'en') !== 'off';
     exBox.innerHTML = `
-      <div class="stage1-ex-head">
-        <span>${escapeHtml(tr(lang, 'exHeadStage1', { shown: examples.length, total: s1All.length }))}</span>
+      <div class="stage1-ex-grid"></div>
+      <div class="stage1-ex-footer">
+        <span class="stage1-ex-footer-left">
+          <span class="stage1-ex-caption">${escapeHtml(tr(lang, 'exHeadStage1', { shown: examples.length, total: s1All.length }))}</span>
+        </span>
         <span class="ex-head-tools">
           <button type="button" class="mini-tool-btn${state.readingScaffoldInCards !== false ? ' active' : ''}" data-toggle-scaffold="1" title="${escapeHtml(tr(lang, 'scaffoldTitle'))}">${escapeHtml(tr(lang, 'scaffoldBtn'))} <kbd>G</kbd></button>
           <button type="button" class="mini-tool-btn" data-speak-ex1="1" title="${lang === 'en' ? 'Play top cue (S)' : '朗读第 1 条线索 (S)'}">${escapeHtml(tr(lang, 'speakEx1'))} <kbd>S</kbd></button>
         </span>
       </div>
-      <div class="stage1-ex-grid"></div>
     `;
     const grid = exBox.querySelector('.stage1-ex-grid');
+    const footerEl = exBox.querySelector('.stage1-ex-footer');
+    const footerLeftEl = exBox.querySelector('.stage1-ex-footer-left');
 
     const makeStage1Row = (ex, idx) => {
       const rawSentence = ex.en || '';
@@ -2041,7 +2054,10 @@ function renderCurrentCard() {
     };
 
     examples.forEach((ex, idx) => grid.appendChild(makeStage1Row(ex, idx)));
-    attachOverflowCues(exBox, s1Overflow, examples.length, makeStage1Row, lang);
+    attachOverflowCues(exBox, s1Overflow, examples.length, makeStage1Row, lang, {
+      footerLeftEl,
+      insertBeforeEl: footerEl,
+    });
     bindExampleHeadTools(exBox);
     exBox.classList.remove('hidden');
   } else {

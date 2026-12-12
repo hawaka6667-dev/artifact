@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.30.4 (2026-12-12)
+- **Full-Width Sentence Flow & Unified Stage 1 Bottom Footer (`styles.css`, `src/app.js`)**:
+  - **Fixed Half-Empty Right Gap (`styles.css`)**: Removed `max-width: 84ch` from `.stage1-ex-body` and `.example-en` so example sentences flow naturally across the full card width up to the `🔊` button instead of wrapping early and leaving dead space on the right.
+  - **Consolidated Stage 1 Toolbar Into Bottom Footer (`src/app.js`, `styles.css`)**: Replaced the top `.stage1-ex-head` bar with `.stage1-ex-footer` at the bottom of `#stage1-example-box`, aligning `Show N extra clues ▾` + `Context Inference (...)` on the left and `Ruby G` + `Play Ex 1 S` on the right on a single row so primary examples sit cleanly at the top.
+
 ## v0.30.3 (2026-12-12)
 - **Word -> Example Auto-Chain & Space Random Example Playback (`src/app.js`, `src/i18n.js`)**:
   - **Initial Study Audio Flow**: Every card start (`init`, `advanceNextWord`, `undoLastGrade`, book/category switches, filtered deck study, stubborn/weak drills) now runs `playStudyAudioSequence(card, { withExample: true })`, pronouncing the headword and chaining Example #1 (`240ms` after word finish) whenever `autoPlayExample` is enabled.

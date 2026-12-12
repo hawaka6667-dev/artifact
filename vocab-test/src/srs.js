@@ -41,6 +41,7 @@ export function createDefaultState() {
     version: 5,
     appVersion: APP_VERSION,
     uiLang: 'zh',
+    theme: 'claude-dark',
     activeBook: 'astro',
     activeRun: '1',
     activeView: 'study',
@@ -130,6 +131,9 @@ export function loadState(now = Date.now()) {
       ...createDefaultState(),
       ...parsed,
       uiLang: parsed?.uiLang === 'en' ? 'en' : 'zh',
+      theme: ['claude-dark', 'claude-light', 'paper-dict', 'linear-dark', 'everforest'].includes(parsed?.theme)
+        ? parsed.theme
+        : 'claude-dark',
       activeBook: typeof parsed?.activeBook === 'string' && parsed.activeBook ? parsed.activeBook : 'astro',
       activeRun: ['1', '2', '3', 'all'].includes(String(parsed?.activeRun)) ? String(parsed.activeRun) : '1',
       activeView: ['study', 'deck', 'stats', 'import', 'ref'].includes(parsed?.activeView) ? parsed.activeView : 'study',

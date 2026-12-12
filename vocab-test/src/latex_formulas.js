@@ -19,7 +19,8 @@ const SYMBOL_MAP = {
   forall: '∀', exists: '∃', nexists: '∄', neg: '¬', land: '∧', lor: '∨',
   implies: '⟹', iff: '⟺', in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆',
   cup: '∪', cap: '∩', setminus: '∖', emptyset: '∅', varnothing: '∅',
-  to: '→', rightarrow: '→', mapsto: '↦', leftrightarrow: '↔',
+  to: '→', rightarrow: '→', leftarrow: '←', gets: '←', Leftarrow: '⇐', Rightarrow: '⇒', mapsto: '↦', leftrightarrow: '↔', hookrightarrow: '↪', hookleftarrow: '↩',
+  triangle: '△', bmod: 'mod',
   langle: '⟨', rangle: '⟩', lfloor: '⌊', rfloor: '⌋', lceil: '⌈', rceil: '⌉',
   lVert: '‖', rVert: '‖', '|': '‖', perp: '⊥', parallel: '∥',
   therefore: '∴', because: '∵', mid: '∣',
@@ -215,7 +216,12 @@ function parseMathNodes(src) {
     if (cmd === 'arg') {
       return attachScripts('<mo>arg</mo>', 'arg');
     }
-    if (['lim', 'sup', 'inf', 'max', 'min', 'sin', 'cos', 'exp', 'log', 'ln', 'det', 'Pr', 'Var', 'Cov', 'arg min', 'argmin', 'argmax'].includes(cmd)) {
+    if (cmd === 'pmod') {
+      const [arg, n1] = readBraced(src, i);
+      i = n1;
+      return `<mo>(</mo><mo>mod</mo><mspace width="0.24em"/><mrow>${parseMathNodes(arg)}</mrow><mo>)</mo>`;
+    }
+    if (['lim', 'sup', 'inf', 'max', 'min', 'sin', 'cos', 'exp', 'log', 'ln', 'det', 'ker', 'Pr', 'Var', 'Cov', 'arg min', 'argmin', 'argmax'].includes(cmd)) {
       const isOp = UNDEROVER_OPS.has(cmd);
       return attachScripts(`<mo>${escXml(cmd)}</mo>`, isOp ? cmd : '');
     }

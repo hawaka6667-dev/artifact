@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.30.1 (2026-12-12)
+- **LaTeX MathML Symbol Bug Fix, De-Boxed Workspace & 5-Skin Theme System**:
+  - **MathML `\leftarrow` Fix (`src/latex_formulas.js`)**: Added `\leftarrow` / `\gets` (`←`), `\Leftarrow` (`⇐`), `\Rightarrow` (`⇒`), `\hookrightarrow` (`↪`), `\hookleftarrow` (`↩`), `\triangle` (`△`), `\bmod` (`mod`), `\pmod{...}`, and `ker` operator support in `texToMathML()` so expressions such as `w \leftarrow w - \eta \frac{\partial L}{\partial w}` render crisp `←` glyphs instead of literal `leftarrow`.
+  - **5 Curated Light & Dark Skins (`styles.css`, `index.html`, `src/app.js`, `src/srs.js`, `src/i18n.js`)**: Parameterized all surfaces, text tiers, formula boxes, grade buttons, `kbd` caps, and sentence structure cues across `claude-dark` (default), `claude-light`, `paper-dict` (warm Oxford ivory), `linear-dark`, and `everforest`, with a 5-pill switcher in `⚙ 设置`, a 1-click topbar skin cycler (`#btn-cycle-theme`), and `localStorage` persistence.
+  - **De-Boxed Tonal Hierarchy (`styles.css`)**: Replaced heavy `1px` wireframes around `.nav-tabs`, `.stage1-ex-row`, `.example-card`, `.core-meaning`, `.detail-item`, `.deck-row`, and `.wf-chip` with layered tonal surfaces and subtle hover hairlines.
+
 ## v0.30.0 (2026-12-12)
 - **Claude Dark Editorial UI Redesign & Core Workspace Expansion**:
   - **Claude Dark Palette & Serif Typography (`styles.css`, `index.html`)**: Replaced cool navy/neon slate with Anthropic's warm charcoal (`#141413`), stone card surfaces (`#1d1c1a` / `#262522`), warm alabaster text (`#f3efe6`), subtle hairline borders, signature terracotta accent (`#d97757`), sage feedback (`#67b28a`), and `Newsreader`/`Georgia` editorial serif headwords.

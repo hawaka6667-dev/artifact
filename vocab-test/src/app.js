@@ -6,9 +6,9 @@ import { LATEX_DECK } from '../data/latex_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.30.0';
-import { I18N, tr } from './i18n.js?v=0.30.0';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js';
+import { APP_VERSION } from './version.js?v=0.30.1';
+import { I18N, tr } from './i18n.js?v=0.30.1';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.30.1';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -28,7 +28,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.30.0';
+} from './srs.js?v=0.30.1';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -36,9 +36,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.30.0';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.30.0';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.30.0';
+} from './speech.js?v=0.30.1';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.30.1';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.30.1';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -784,6 +784,12 @@ function applyUiLang(lang) {
   setText('#btn-study-again', tr(norm, 'emptyBtn'));
 
   setText('#lbl-settings-lang', tr(norm, 'settingsLangTitle'));
+  setText('#lbl-settings-theme', tr(norm, 'settingsThemeTitle'));
+  const tNames = tr(norm, 'themeNames') || {};
+  $$('#theme-pills .theme-pill-btn').forEach((btn) => {
+    const lbl = btn.querySelector('.theme-pill-name');
+    if (lbl && tNames[btn.dataset.theme]) lbl.textContent = tNames[btn.dataset.theme];
+  });
   setText('#lbl-settings-font', tr(norm, 'settingsFontTitle'));
   setText('#btn-font-reset', tr(norm, 'settingsFontReset'));
   setText('#lbl-settings-trans', tr(norm, 'settingsTransTitle'));
@@ -872,9 +878,15 @@ function applyUiLang(lang) {
   syncResetScopeLabels();
 
   applyTransAndRubyState();
+  applyTheme(state.theme);
   syncDeckFilterLabels();
   syncPrevWordButton();
-  initArtifactLinks({ baseRoot: '../', fromArtifact: 'vocab-test', theme: 'dark', lang: norm });
+  initArtifactLinks({
+    baseRoot: '../',
+    fromArtifact: 'vocab-test',
+    theme: isLightTheme(state.theme) ? 'light' : 'dark',
+    lang: norm,
+  });
   refreshQueueAndCard(true);
   if (activeView === 'deck') renderDeckList();
   if (activeView === 'stats') renderStats();
@@ -2203,6 +2215,31 @@ function applyFontSize(px) {
   if (rangeEl) rangeEl.value = String(clamped);
   if (valEl) valEl.textContent = `${clamped}px`;
   return clamped;
+}
+
+const THEME_ORDER = ['claude-dark', 'claude-light', 'paper-dict', 'linear-dark', 'everforest'];
+
+function isLightTheme(themeId) {
+  return themeId === 'claude-light' || themeId === 'paper-dict';
+}
+
+function applyTheme(themeId) {
+  const norm = THEME_ORDER.includes(themeId) ? themeId : 'claude-dark';
+  state.theme = norm;
+  document.documentElement.dataset.theme = norm;
+  $$('#theme-pills .theme-pill-btn').forEach((btn) =>
+    btn.classList.toggle('active', btn.dataset.theme === norm)
+  );
+  const lang = uiLang();
+  const names = tr(lang, 'themeNames') || {};
+  const label = names[norm] || norm;
+  const nextId = THEME_ORDER[(THEME_ORDER.indexOf(norm) + 1) % THEME_ORDER.length];
+  const nextLabel = names[nextId] || nextId;
+  const cycleLbl = $('#btn-cycle-theme-label');
+  if (cycleLbl) cycleLbl.textContent = label;
+  const cycleBtn = $('#btn-cycle-theme');
+  if (cycleBtn) cycleBtn.title = tr(lang, 'cycleThemeTitle', { name: nextLabel });
+  return norm;
 }
 
 function bindExampleHeadTools(rootEl) {
@@ -3663,6 +3700,32 @@ function bindEvents() {
     })
   );
 
+  $$('#theme-pills .theme-pill-btn').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.theme = applyTheme(btn.dataset.theme);
+      saveState(state);
+      initArtifactLinks({
+        baseRoot: '../',
+        fromArtifact: 'vocab-test',
+        theme: isLightTheme(state.theme) ? 'light' : 'dark',
+        lang: uiLang(),
+      });
+    })
+  );
+
+  $('#btn-cycle-theme')?.addEventListener('click', () => {
+    const idx = THEME_ORDER.indexOf(state.theme);
+    const nextId = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+    state.theme = applyTheme(nextId);
+    saveState(state);
+    initArtifactLinks({
+      baseRoot: '../',
+      fromArtifact: 'vocab-test',
+      theme: isLightTheme(state.theme) ? 'light' : 'dark',
+      lang: uiLang(),
+    });
+  });
+
   $('#btn-mem-copy').addEventListener('click', async () => {
     const md = buildWordMemoryMarkdown();
     try {
@@ -3980,9 +4043,15 @@ function init() {
     btn.classList.toggle('active', btn.dataset.posLang === (state.posDisplayLang === 'zh' ? 'zh' : 'en'))
   );
   $('#voice-mode-select').value = state.voiceMode || 'kokoro-warm';
+  applyTheme(state.theme);
   applyTransAndRubyState();
   syncVoiceLabel();
-  initArtifactLinks({ baseRoot: '../', fromArtifact: 'vocab-test', theme: 'dark', lang: state.uiLang || 'zh' });
+  initArtifactLinks({
+    baseRoot: '../',
+    fromArtifact: 'vocab-test',
+    theme: isLightTheme(state.theme) ? 'light' : 'dark',
+    lang: state.uiLang || 'zh',
+  });
   restorePersistedSession();
   bindEvents();
   applyUiLang(state.uiLang || 'zh');

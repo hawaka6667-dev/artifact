@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest v0.30.0 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.30.0" />
+  <title>VocabTest v0.30.1 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.30.1" />
 </head>
 <body>
   <div class="app-shell">
@@ -14,7 +14,7 @@
         <div class="canvas-top-left">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
-          <span id="app-version-badge" class="proto-tag">v0.30.0</span>
+          <span id="app-version-badge" class="proto-tag">v0.30.1</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -45,6 +45,11 @@
             <button class="nav-btn" data-view="ref" id="nav-audit">软件审计</button>
           </nav>
 
+          <button type="button" class="nav-btn theme-cycle-btn" id="btn-cycle-theme" title="切换皮肤 · Switch Theme">
+            <span class="theme-cycle-dot" aria-hidden="true"></span>
+            <span id="btn-cycle-theme-label">Claude 深</span>
+          </button>
+
           <details class="settings-pop" id="settings-pop">
             <summary class="nav-btn" id="nav-settings-summary" title="界面语言、字体与显示设置">⚙ 设置</summary>
             <div class="pop-menu pop-settings-menu">
@@ -52,6 +57,31 @@
               <div class="lang-switch-row" id="ui-lang-switch">
                 <button type="button" class="zh-lvl-btn active" data-lang="zh">简体中文</button>
                 <button type="button" class="zh-lvl-btn" data-lang="en">English</button>
+              </div>
+
+              <div class="pop-divider"></div>
+              <div class="pop-section-title" id="lbl-settings-theme">界面皮肤 · Theme Skin</div>
+              <div class="theme-pills-grid" id="theme-pills">
+                <button type="button" class="theme-pill-btn active" data-theme="claude-dark">
+                  <span class="theme-swatch" style="--sw-bg:#141413; --sw-fg:#d97757;"></span>
+                  <span class="theme-pill-name">Claude 深</span>
+                </button>
+                <button type="button" class="theme-pill-btn" data-theme="claude-light">
+                  <span class="theme-swatch" style="--sw-bg:#faf9f5; --sw-fg:#c96442;"></span>
+                  <span class="theme-pill-name">Claude 浅</span>
+                </button>
+                <button type="button" class="theme-pill-btn" data-theme="paper-dict">
+                  <span class="theme-swatch" style="--sw-bg:#f6f2e9; --sw-fg:#1d4ed8;"></span>
+                  <span class="theme-pill-name">牛津纸感</span>
+                </button>
+                <button type="button" class="theme-pill-btn" data-theme="linear-dark">
+                  <span class="theme-swatch" style="--sw-bg:#0a0b10; --sw-fg:#6e8efb;"></span>
+                  <span class="theme-pill-name">Linear 极客</span>
+                </button>
+                <button type="button" class="theme-pill-btn" data-theme="everforest">
+                  <span class="theme-swatch" style="--sw-bg:#272e33; --sw-fg:#a7c080;"></span>
+                  <span class="theme-pill-name">森系护眼</span>
+                </button>
               </div>
 
               <div class="pop-divider"></div>
@@ -450,6 +480,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.30.0"></script>
+  <script type="module" src="./src/app.js?v=0.30.1"></script>
 </body>
 </html>

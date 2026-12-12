@@ -129,7 +129,7 @@ h4.ct{color:var(--ac);margin:14px 0 6px;font-size:14px;font-weight:600}
   <button id="ab" data-i="lib"></button>
 </div>
 <script>
-const R=Math.PI/180,AU=149597870.7,LY=63241.077,VER="0.20.1";
+const R=Math.PI/180,AU=149597870.7,LY=63241.077,VER="0.21.0";
 // ---------- orbital data (J2000, heliocentric) ----------
 const L=[
 ["Mercury","水星",0.3871,0.2056,7.005,48.331,29.124,217,"p"],["Venus","金星",0.7233,0.0068,3.395,76.680,54.884,245,"p"],["Earth","地球",1.0,0.0167,0,0,102.937,345,"p"],["Mars","火星",1.5237,0.0934,1.850,49.558,286.502,249,"p"],
@@ -417,7 +417,7 @@ const MASS={Sun:332946,Mercury:.0553,Venus:.815,Earth:1,Moon:.0123,Mars:.1075,Ju
 const SYM={Sun:"☉",Mercury:"☿",Venus:"♀",Earth:"⊕",Moon:"☽",Mars:"♂",Jupiter:"♃",Saturn:"♄",Uranus:"⛢",Neptune:"♆",Pluto:"♇",Ceres:"⚳",Pallas:"⚴",Vesta:"⚶"};
 // ---------- i18n ----------
 const I18N={zh:{
- p_all:"全景",p_inner:"内太阳系",p_earth:"地球 · 月球",p_tno:"外海王星天体",p_prox:"比邻星系统",p_trap:"TRAPPIST-1 系统",p_stars:"近邻恒星",p_lg:"本星系群",p_ms:"梅西耶天体",p_craft:"探测器 · 人造卫星",p_mission:"任务回溯",p_exo:"系外行星系统",syNote:"点击飞到该恒星系；轨道面朝向与部分半径为估计值",mrPlay:"播放",mrPause:"暂停",mrFit:"自动取景",mrRate:d=>`${d} 天/秒`,mrVel:v=>`速度 ${v} km/s（相对太阳）`,mrSun:(au,km)=>`距太阳 ${au} AU（${km} km）`,mrEarth:(au,lt)=>`距地球 ${au} AU · 单程光时 ${lt}`,mrNote:"行星位置由 JPL 近似星历按日期计算；探测器轨道是真实飞掠日期之间的两体（Lambert）拟合，飞掠后外推到现在，不是 Horizons 的实测轨道。",evLaunch:"发射",evFlyby:p=>`${p}飞掠`,evImpact:p=>`撞击 ${p}`,evPale:"暗淡蓝点",evHelio:"进入星际空间",evNow:"现在",evLost:"最后联系",evArrok:"飞越 Arrokoth",evNepx:"越过海王星轨道",ty_v:"人造卫星 / 探测器",lat:"黄纬",xRef:(n,r)=>`${r}的 ${n} 倍`,refE:"地球",refJ:"木星",refS:"太阳",cmpE:"地球尺度 · 类地天体（白圈 = 地球）",cmpJ:"木星尺度 · 巨行星与小恒星（白圈 = 木星）",cmpS:"太阳尺度 · 恒星（白圈 = 太阳）",gal:"银道面 · 垂线",gc:"银心方向",search:"搜索天体…",width:"线宽",lib:"信息库",size:"尺寸 · HACK",sizeTip:"天体真实尺寸渲染：HACK 占位，待做",eval:"评估",lockOn:n=>`🔒 ${n} · 点击解除`,
+ p_all:"全景",p_inner:"内太阳系",p_earth:"地球 · 月球",p_tno:"外海王星天体",p_prox:"比邻星系统",p_trap:"TRAPPIST-1 系统",p_stars:"近邻恒星",p_lg:"本星系群",p_ms:"梅西耶天体",p_craft:"探测器 · 人造卫星",p_mission:"任务回溯",p_exo:"系外行星系统",syNote:"点击飞到该恒星系；轨道面朝向与部分半径为估计值",mrPlay:"播放",mrPause:"暂停",mrFit:"自动取景",mrRate:d=>`${d} 天/秒`,mrVel:v=>`速度 ${v} km/s（相对太阳）`,mrSun:(au,km)=>`距太阳 ${au} AU（${km} km）`,mrEarth:(au,lt)=>`距地球 ${au} AU · 单程光时 ${lt}`,mrNote:"行星位置由 JPL 近似星历按日期计算；探测器轨道是真实飞掠日期之间的两体（Lambert）拟合，飞掠后外推到现在，不是 Horizons 的实测轨道。",evLaunch:"发射",evFlyby:p=>`${p}飞掠`,evImpact:p=>`撞击 ${p}`,evPale:"暗淡蓝点",evHelio:"进入星际空间",evNow:"现在",evLost:"最后联系",evArrok:"飞越 Arrokoth",evNepx:"越过海王星轨道",ty_v:"人造卫星 / 探测器",ty_g:"深空天体 / 星系",lat:"黄纬",xRef:(n,r)=>`${r}的 ${n} 倍`,refE:"地球",refJ:"木星",refS:"太阳",cmpE:"地球尺度 · 类地天体（白圈 = 地球）",cmpJ:"木星尺度 · 巨行星与小恒星（白圈 = 木星）",cmpS:"太阳尺度 · 恒星（白圈 = 太阳）",gal:"银道面 · 垂线",gc:"银心方向",search:"搜索天体…",width:"线宽",lib:"信息库",size:"尺寸 · HACK",sizeTip:"天体真实尺寸渲染：HACK 占位，待做",eval:"评估",lockOn:n=>`🔒 ${n} · 点击解除`,
  ty_p:"行星",ty_d:"矮行星",ty_a:"小行星",ty_c:"周期彗星",ty_n:"非周期彗星",ty_m:"卫星",ty_s:"恒星",ty_e:"系外行星",szH:"尺寸",hide:"隐藏",rst:"↺ 恢复",hideTip:"隐藏此天体（及其卫星/行星），可在筛选面板里恢复",hidH:"已隐藏",unhideAll:"全部恢复",spH:"恒星光谱型",spD:"白矮星",spD2:"白矮星 · 致密残骸，约 4000–10 万 K",spO:"O 型 · 蓝白 · 约 3 万 K 以上",spB:"B 型 · 蓝白 · 约 1–3 万 K",spA:"A 型 · 白色 · 约 7500–10000 K",spF:"F 型 · 黄白 · 约 6000–7500 K",spG:"G 型 · 黄色 · 约 5200–6000 K（如太阳）",spK:"K 型 · 橙色 · 约 3700–5200 K",spM:"M 型 · 红矮星 · 约 2400–3700 K",spD_:"",sz0:"大",sz1:"中",sz2:"小",sz3:"微",
  sh0:"球体",sh1:"近似球体",sh2:"椭球体",sh3:"不规则形状体",shNone:"形状未录入",tl1:"潮汐锁定",tl2:"互相潮汐锁定",tl3:"3:2 自转共振",tl4:"可能潮汐锁定（推测）",tlh1:"自转周期 = 公转周期，永远以同一面朝向母天体",tlh2:"两者互相以同一面相对，自转周期都等于共同公转周期",tlh3:"自转 2 圈对应公转 3 圈（尚未被锁定）",tlh4:"距离近、年龄久，理论上应被锁定；尚无自转测量",
  dSun:"距太阳",dEarth:"距地球",orbA:"轨道半长轴",per:"周期",yr:"年",day:"天",nonper:"非周期",fly:"飞到这里",detail:"详细资料",radius:"半径",
@@ -431,7 +431,7 @@ const I18N={zh:{
  cmpNote:n=>`按半径等比例绘制，分三个尺度：地球（类地天体）、木星（巨行星与小恒星）、太阳（恒星）。恒星一律与太阳比较；带 * 的半径为推定。`,
  count:(a,b)=>`已收录 ${a} / ${b} 个天体`,massE:"质量",tabGrid:"图鉴",filter:"筛选",lgsType:"按类型",lgsD:"按直径",lgsN:"按名称",diam:"直径",semiAxes:"半轴",xEarth:n=>`地球的 ${n} 倍`,evTitle:"评估与改进",evMine:"我的评价（哪里不好 / 想要的功能）",evGen:"生成可复制报告",evPh:"例如：某条数据不对、标签太挤、想看真实日期……"},
 en:{
- p_all:"Overview",p_inner:"Inner system",p_earth:"Earth · Moon",p_tno:"Trans-Neptunian",p_prox:"Proxima system",p_trap:"TRAPPIST-1 system",p_stars:"Nearby stars",p_lg:"Local Group",p_ms:"Messier",p_craft:"Spacecraft",p_mission:"Mission replay",p_exo:"Exoplanet systems",syNote:"Tap to fly to a system; orbit orientations and some radii are estimates",mrPlay:"Play",mrPause:"Pause",mrFit:"Auto-frame",mrRate:d=>`${d} d/s`,mrVel:v=>`Speed ${v} km/s (relative to the Sun)`,mrSun:(au,km)=>`${au} AU from the Sun (${km} km)`,mrEarth:(au,lt)=>`${au} AU from Earth · one-way light time ${lt}`,mrNote:"Planet positions are computed from JPL approximate ephemerides for the date; the spacecraft path is a two-body (Lambert) fit between the real flyby dates, extrapolated to today. It is not a Horizons trajectory.",evLaunch:"Launch",evFlyby:p=>`${p} flyby`,evImpact:p=>`Impact on ${p}`,evPale:"Pale Blue Dot",evHelio:"Interstellar space",evNow:"Today",evLost:"Last contact",evArrok:"Arrokoth flyby",evNepx:"Crosses Neptune's orbit",ty_v:"Spacecraft",lat:"ecl. lat.",xRef:(n,r)=>`${n}× ${r}`,refE:"Earth",refJ:"Jupiter",refS:"Sun",cmpE:"Earth scale · rocky bodies (white ring = Earth)",cmpJ:"Jupiter scale · giants and small stars (white ring = Jupiter)",cmpS:"Sun scale · stars (white ring = Sun)",gal:"Galactic plane · stems",gc:"Galactic Centre",search:"Search bodies…",width:"Line width",lib:"Library",size:"Size · HACK",sizeTip:"True-size rendering: HACK placeholder, TODO",eval:"Review",lockOn:n=>`🔒 ${n} · click to unlock`,
+ p_all:"Overview",p_inner:"Inner system",p_earth:"Earth · Moon",p_tno:"Trans-Neptunian",p_prox:"Proxima system",p_trap:"TRAPPIST-1 system",p_stars:"Nearby stars",p_lg:"Local Group",p_ms:"Messier",p_craft:"Spacecraft",p_mission:"Mission replay",p_exo:"Exoplanet systems",syNote:"Tap to fly to a system; orbit orientations and some radii are estimates",mrPlay:"Play",mrPause:"Pause",mrFit:"Auto-frame",mrRate:d=>`${d} d/s`,mrVel:v=>`Speed ${v} km/s (relative to the Sun)`,mrSun:(au,km)=>`${au} AU from the Sun (${km} km)`,mrEarth:(au,lt)=>`${au} AU from Earth · one-way light time ${lt}`,mrNote:"Planet positions are computed from JPL approximate ephemerides for the date; the spacecraft path is a two-body (Lambert) fit between the real flyby dates, extrapolated to today. It is not a Horizons trajectory.",evLaunch:"Launch",evFlyby:p=>`${p} flyby`,evImpact:p=>`Impact on ${p}`,evPale:"Pale Blue Dot",evHelio:"Interstellar space",evNow:"Today",evLost:"Last contact",evArrok:"Arrokoth flyby",evNepx:"Crosses Neptune's orbit",ty_v:"Spacecraft",ty_g:"Deep-sky / galaxies",lat:"ecl. lat.",xRef:(n,r)=>`${n}× ${r}`,refE:"Earth",refJ:"Jupiter",refS:"Sun",cmpE:"Earth scale · rocky bodies (white ring = Earth)",cmpJ:"Jupiter scale · giants and small stars (white ring = Jupiter)",cmpS:"Sun scale · stars (white ring = Sun)",gal:"Galactic plane · stems",gc:"Galactic Centre",search:"Search bodies…",width:"Line width",lib:"Library",size:"Size · HACK",sizeTip:"True-size rendering: HACK placeholder, TODO",eval:"Review",lockOn:n=>`🔒 ${n} · click to unlock`,
  ty_p:"Planets",ty_d:"Dwarf planets",ty_a:"Asteroids",ty_c:"Periodic comets",ty_n:"Non-periodic",ty_m:"Moons",ty_s:"Stars",ty_e:"Exoplanets",szH:"Size",hide:"Hide",rst:"↺ Restore",hideTip:"Hide this body (and its moons / planets); restore it from the filter panel",hidH:"Hidden",unhideAll:"Restore all",spH:"Stellar type",spD:"WD",spD2:"White dwarf · dense remnant, ~4,000–100,000 K",spO:"O · blue · above ~30,000 K",spB:"B · blue-white · ~10,000–30,000 K",spA:"A · white · ~7,500–10,000 K",spF:"F · yellow-white · ~6,000–7,500 K",spG:"G · yellow · ~5,200–6,000 K (like the Sun)",spK:"K · orange · ~3,700–5,200 K",spM:"M · red dwarf · ~2,400–3,700 K",sz0:"Large",sz1:"Medium",sz2:"Small",sz3:"Tiny",
  sh0:"Sphere",sh1:"Near-sphere",sh2:"Ellipsoid",sh3:"Irregular",shNone:"Shape not recorded",tl1:"Tidally locked",tl2:"Mutually locked",tl3:"3:2 spin–orbit resonance",tl4:"Probably locked (inferred)",tlh1:"Rotation period equals orbital period: always shows the same face to its parent",tlh2:"Each shows the same face to the other; both spin in the shared orbital period",tlh3:"Rotates 3 times per 2 orbits; not locked",tlh4:"Close-in and old, so theory says it should be locked; no rotation measurement yet",
  dSun:"Sun",dEarth:"Earth",orbA:"Orbit a",per:"P",yr:"yr",day:"d",nonper:"non-periodic",fly:"Fly to",detail:"Details",radius:"Radius",
@@ -448,11 +448,11 @@ let loc="zh";try{loc=localStorage.getItem('sol-loc')||((navigator.language||'').
 const t=(k,...a)=>{let s=I18N[loc][k];if(s==null)s=I18N.zh[k];if(s==null)return k;return typeof s=='function'?s(...a):s};
 const nm=b=>loc=='zh'?b.z:b.n,nm2=b=>loc=='zh'?b.n:b.z;
 // ---------- state ----------
-const TYPES=["p","d","a","c","n","m","s","e","v"];
-const CO={p:["#7dfc7d","#59f259"],d:["#55f0f0","#3fe0b0"],a:["#c9a86a","#d9b87a"],c:["#ff9a55","#ffae6e"],n:["#ff7ad9","#ff9be6"],m:["#f5e83a","#f0e040"],s:["#ffe9a8","#fff2c6"],e:["#8ab4ff","#a9c8ff"],v:["#b79cff","#cdb9ff"]};
-const LW={p:.9,d:.8,a:.7,c:.7,n:.7,s:.7,m:.7,e:.8,v:.9};
+const TYPES=["p","d","a","c","n","m","s","e","v","g"];
+const CO={p:["#7dfc7d","#59f259"],d:["#55f0f0","#3fe0b0"],a:["#c9a86a","#d9b87a"],c:["#ff9a55","#ffae6e"],n:["#ff7ad9","#ff9be6"],m:["#f5e83a","#f0e040"],s:["#ffe9a8","#fff2c6"],e:["#8ab4ff","#a9c8ff"],v:["#b79cff","#cdb9ff"],g:["#b79cff","#cdb8ff"]};
+const LW={p:.9,d:.8,a:.7,c:.7,n:.7,s:.7,m:.7,e:.8,v:.9,g:.7};
 const cv=document.getElementById('c'),ctx=cv.getContext('2d'),cap=document.getElementById('cap'),bg=document.createElement('canvas');
-let W,H,dpr,F,hits=[],t0=performance.now(),vaz=0,vth=0,gw=1,selO=null,ovw=true,lock=null,show={p:1,d:1,a:1,c:1,n:1,m:1,s:1,e:1,v:1},showS=[1,1,1,1],showC={O:1,B:1,A:1,F:1,G:1,K:1,M:1,D:1},dms=0,npts=0,placed=[],fl=null,fph=0,libSel=null;
+let W,H,dpr,F,hits=[],t0=performance.now(),vaz=0,vth=0,gw=1,selO=null,ovw=true,lock=null,show={p:1,d:1,a:1,c:1,n:1,m:1,s:1,e:1,v:1,g:1},showS=[1,1,1,1],showC={O:1,B:1,A:1,F:1,G:1,K:1,M:1,D:1},dms=0,npts=0,placed=[],fl=null,fph=0,libSel=null;
 let T=[20,0,0],D=175,az=0,th=.14,tT=T.slice(),tD=D,taz=0,tth=.14,dirty=true;
 const FOV=35*R,DMIN=2e-8,DMAX=3e13,CULL=60;
 function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;F=Math.min(W,H)/2/Math.tan(FOV/2);
@@ -468,9 +468,9 @@ try{const bar0=document.querySelector('.bar'),sb=()=>document.documentElement.st
 const wd=(b,w)=>w*gw*b.wm*(b===selO?1.8:1);
 const MR={on:false,m:null,jd:0,rate:180,playing:false,fit:true,cache:{},saved:null,craft:null,lastUI:0,lastK:-1};
 const IM={
- radius(b){const I=INFO[b.n];if(I&&I.ax){const[a,x,c]=I.ax;return{km:Math.cbrt(a*x*c),est:I.ct!="m"}}if(RAD[b.n]!=null)return{km:RAD[b.n],est:true};const d={a:100,c:3,n:1,m:50}[b.t];return d==null?null:{km:d,est:true,dflt:true}},
+ radius(b){if(b.dso)return null;const I=INFO[b.n];if(I&&I.ax){const[a,x,c]=I.ax;return{km:Math.cbrt(a*x*c),est:I.ct!="m"}}if(RAD[b.n]!=null)return{km:RAD[b.n],est:true};const d={a:100,c:3,n:1,m:50}[b.t];return d==null?null:{km:d,est:true,dflt:true}},
  size(b){const r=IM.radius(b);if(!r)return b.t=="s"?0:2;return r.km>=1000?0:r.km>=200?1:r.km>=20?2:3},
- visible(b){if(MR.on)return b===sun||b.t=='p'||b.n=='Pluto'||b.n=='Didymos'||b===MR.craft;return show[b.t]&&showS[IM.size(b)]&&(b.t!='s'||b===sun||showC[spCls(b)])&&!isHid(b)},
+ visible(b){if(MR.on)return b===sun||b.t=='p'||b.n=='Pluto'||b.n=='Didymos'||b===MR.craft;if(b.dso)return !!show.g&&!isHid(b);return show[b.t]&&showS[IM.size(b)]&&(b.t!='s'||b===sun||showC[spCls(b)])&&!isHid(b)},
  style(b){const s=IM.size(b),sel=b===selO;return{col:sel?"#fff":CO[b.t][0],w:wd(b,LW[b.t]*[1,1,.85,.7][s]),al:sel?1:[1,.8,.55,.35][s],dash:sel?[]:[[],[],[6,5],[2,4]][s]}},
  sym(b){return SYM[b.n]||(b.t=="c"||b.t=="n"?"☄":"")},
  ld(b){return(b.k=="m"?b.km:b.a*AU)/384400}
@@ -535,7 +535,7 @@ const MSG={oc:'c',gc:'c',nb:'n',pn:'n',snr:'n',gx:'g',ot:'o'},MSC={oc:'255,211,1
 const MS=MSD.filter(r=>![31,32,33,110].includes(r[0])).map(r=>{const rk=r[4]*1000*LY;return{m:r[0],c:MNG[r[0]-1],n:r[1],z:r[2],t:r[3],g:MSG[r[3]],kly:r[4],mag:r[5],rk,p:g2w(r[6],r[7],rk)}}).sort((a,b)=>a.mag-b.mag);
 const msOn={c:1,n:1,g:1,o:1};let msSel=null,msLm=0; // label mode: 0 NGC/IC (formal), 1 Messier number, 2 common name
 const msCn=o=>loc=='zh'?o.z:o.n,msNm=o=>'M'+o.m+(msCn(o)?' '+msCn(o):''),msLab=o=>msLm==1?'M'+o.m:msLm==2?(msCn(o)||o.c):o.c,msDist=o=>o.kly>=1000?(o.kly/1000).toFixed(o.kly>=10000?0:1)+' Mly':(o.kly>=100?Math.round(o.kly):o.kly)+' kly';
-function msDraw(){MS.forEach(o=>{o.sx=null});if(D<2e4)return;ctx.save();ctx.font='11px "Consolas","SF Mono","Courier New",monospace';ctx.textAlign='left';ctx.lineWidth=1.2;const vis=[];
+function msDraw(){MS.forEach(o=>{o.sx=null});if(D<2e4||!show.g)return;ctx.save();ctx.font='11px "Consolas","SF Mono","Courier New",monospace';ctx.textAlign='left';ctx.lineWidth=1.2;const vis=[];
  MS.forEach(o=>{if(!msOn[o.g])return;const dT=Math.hypot(o.p[0]-T[0],o.p[1]-T[1],o.p[2]-T[2]),al=Math.min(Math.max(0,Math.min(1,Math.log10(o.rk*600/D)/.5)),dT<D*8?1:Math.max(0,Math.min(1,Math.log10(D/(o.rk*.002))/.7)));if(al<=0)return;const q=P(o.p);if(q[2]<D*.05||q[0]<-30||q[0]>W+30||q[1]<-30||q[1]>H+30)return;if(o!==msSel&&!crowdTake(q[0],q[1],14))return;o.sx=q[0];o.sy=q[1];
   const r=Math.max(3.5,Math.min(8,8-(o.mag-2)*.5)),sel=o===msSel;ctx.strokeStyle=sel?'#fff':`rgba(${MSC[o.t]},${.35+.6*al})`;ctx.globalAlpha=1;ctx.beginPath();
   if(o.t=='gx'){ctx.ellipse(q[0],q[1],r,r*.5,-.5,0,7)}else if(o.t=='nb'){ctx.rect(q[0]-r*.8,q[1]-r*.8,r*1.6,r*1.6)}else if(o.t=='pn'){ctx.arc(q[0],q[1],r,0,7);ctx.moveTo(q[0]+r*.4,q[1]);ctx.arc(q[0],q[1],r*.4,0,7)}
@@ -546,7 +546,7 @@ function msDraw(){MS.forEach(o=>{o.sx=null});if(D<2e4)return;ctx.save();ctx.font
    ctx.fillStyle=o===msSel?'#fff':`rgba(${MSC[o.t]},${.45+.5*o.sa})`;ctx.fillText(tx,rx,o.sy+4);placed.push([rx,ry,tw,13]);break}});ctx.restore()}
 const msHit=(x,y,r)=>{let b=null,d=r;for(const o of MS)if(o.sx!=null){const dd=Math.hypot(o.sx-x,o.sy-y);if(dd<d){d=dd;b=o}}return b};
 function msInfo(){const n=document.getElementById('msn');if(!n)return;const zh=loc=='zh';n.textContent=msSel?`${msSel.c} · M${msSel.m}${msCn(msSel)?' · '+msCn(msSel):''} · ${MST[msSel.t][zh?0:1]} · ${msDist(msSel)} · ${zh?'视星等':'mag'} ${msSel.mag}`:(zh?'点击标记或从列表选择；距离取自维基百科（范围取中值），位置为估计':'Tap a marker or pick from the list; distances from Wikipedia (range midpoints), positions are estimates');const s=document.getElementById('mss');if(s)s.value=msSel?msSel.m:''}
-function msFly(o){setFrame(G3);showGal=0;msSel=o;const d=o.t=='gx'?o.rk*.05:o.rk*.4;go(o.p,d,az,.45,msLab(o));msInfo()}
+function msFly(o){setFrame(G3);showGal=0;msSel=o;selO=o.obj||null;card();const d=o.t=='gx'?o.rk*.05:o.rk*.4;go(o.p,d,az,.45,msLab(o));msInfo()}
 function msUI(){const e=document.getElementById('sy'),zh=loc=='zh';e.style.display='block';const sorted=[...MS].sort((a,b)=>a.m-b.m),G=[['c',zh?'星团':'Clusters'],['n',zh?'星云':'Nebulae'],['g',zh?'星系':'Galaxies'],['o',zh?'其他':'Other']],
  V=[[zh?'银河系内':'In the Milky Way',[0,0,0],4e4*LY,.9],[zh?'近邻星系':'Nearby galaxies',[0,0,0],1.2e8*LY,.6],[zh?'室女座星系团':'Virgo cluster',MS.find(o=>o.m==87).p,1.6e7*LY,.5]];
  e.innerHTML=`<div class="nt" id="msn"></div><div class="ev">${V.map((v,i)=>`<button data-v="${i}">${v[0]}</button>`).join('')}${G.map(g=>`<button data-g="${g[0]}" class="${msOn[g[0]]?'on':''}">${g[1]}</button>`).join('')}<span class="mu" style="margin-left:6px;align-self:center">${zh?'标签':'Labels'}</span>${[['NGC / IC'],['M'],[zh?'俗称':'Names']].map((x,i)=>`<button data-lm="${i}" class="${msLm==i?'on':''}">${x[0]}</button>`).join('')}</div><div class="ev" style="margin-top:5px"><select id="mss" style="max-width:100%;background:var(--pn);color:inherit;border:1px solid var(--bd);border-radius:6px;padding:3px 6px;font-size:12px"><option value="">${zh?'飞到某个梅西耶天体…':'Fly to a Messier object…'}</option>${sorted.map(o=>`<option value="${o.m}">${o.c} · M${o.m}${msCn(o)?' '+msCn(o):''} · ${msDist(o)}</option>`).join('')}<option disabled>M31 / M32 / M33 / M110 ${zh?'见本星系群':'see Local Group'}</option></select></div>`;
@@ -589,6 +589,32 @@ function ruler(){const pf=ctx.font,u=D/F,s=130*u,unit=s<.0013?"km":s<.15?"LD":s<
  ctx.textAlign="right";ctx.fillStyle="#e8fff0";ctx.font='600 13px "Segoe UI",sans-serif';ctx.fillText(main,xr,y-13);ctx.fillStyle="#8fb";ctx.font='11px "Segoe UI",sans-serif';ctx.fillText(sub,xr,y+17);ctx.textAlign="left";ctx.font=pf}
 // ---------- mission replay (任务回溯): planets from approximate ephemerides, spacecraft = Lambert arcs between real flyby dates ----------
 const AUKM=149597870.7,MUK=.01720209895**2,V1AU=42.12,J2000MS=Date.UTC(2000,0,1,12);
+// ---------- CAL: calendar foundation (日历底层). NOT wired into UI or missions yet; missions will later use it. Pure functions, no DOM. JD = absolute Julian Date (days, UTC), J2000 = 2451545.0 ----------
+const CAL=(()=>{const fl=Math.floor,GREG0=2299160.5,
+ // calendar systems: 'g' proleptic Gregorian, 'j' proleptic Julian, 'auto' Julian before 1582-10-15 and Gregorian after (historical default)
+ // date object: {y,m,d,h,mi,s,cal}; astronomical year numbering (1 BC = 0, 2 BC = -1)
+ toJD=(y,m,d=1,cal='auto')=>{if(cal=='auto'){const g=y>1582||(y==1582&&(m>10||(m==10&&d>=15)));cal=g?'g':'j'}
+  if(m<=2){y--;m+=12}const A=fl(y/100),B=cal=='g'?2-A+fl(A/4):0;return fl(365.25*(y+4716))+fl(30.6001*(m+1))+d+B-1524.5},
+ fromJD=(jd,cal='auto')=>{const z0=jd+.5,Z=fl(z0),F=z0-Z;let A=Z;if(cal=='g'||(cal=='auto'&&jd>=GREG0)){const a=fl((Z-1867216.25)/36524.25);A=Z+1+a-fl(a/4)}
+  const B=A+1524,C=fl((B-122.1)/365.25),Dd=fl(365.25*C),E=fl((B-Dd)/30.6001),day=B-Dd-fl(30.6001*E)+F,m=E<14?E-1:E-13,y=m>2?C-4716:C-4715,di=fl(day),fr=day-di;
+  return{y,m,d:di,fr,cal:cal=='auto'?(jd>=GREG0?'g':'j'):cal}},
+ // date+time <-> JD (UT); h/mi/s optional
+ dt2jd=(y,m,d,h=0,mi=0,s=0,cal='auto')=>toJD(y,m,d,cal)+(h+(mi+s/60)/60)/24,
+ jd2dt=(jd,cal='auto')=>{const r=fromJD(jd+1e-9,cal);let sec=Math.round(r.fr*86400*1e3)/1e3;return{y:r.y,m:r.m,d:r.d,h:fl(sec/3600),mi:fl(sec%3600/60),s:+(sec%60).toFixed(3),cal:r.cal}},
+ isLeap=(y,cal='auto')=>(cal=='j'||(cal=='auto'&&y<1583))?y%4==0:(y%4==0&&y%100!=0)||y%400==0,
+ dim=(y,m,cal='auto')=>[31,isLeap(y,cal)?29:28,31,30,31,30,31,31,30,31,30,31][m-1],
+ doy=(y,m,d,cal='auto')=>fl(toJD(y,m,d,cal)-toJD(y,1,1,cal))+1,
+ wd=jd=>((fl(jd+1.5)%7)+7)%7, // 0 = Sunday
+ // Unix time (ms, UTC) <-> JD
+ unix2jd=ms=>ms/864e5+2440587.5,jd2unix=jd=>(jd-2440587.5)*864e5,
+ // JD <-> days since J2000 (the unit used by the orbit code)
+ j2k=jd=>jd-2451545,fromJ2k=d=>d+2451545,
+ // Julian year / centuries (Meeus)
+ jy=jd=>2000+(jd-2451545)/365.25,jc=jd=>(jd-2451545)/36525,
+ // calendar registry: other calendars (Chinese lunisolar, Islamic, Hebrew, ...) plug in here as {toJD,fromJD,name}; none implemented yet
+ systems={g:{name:['格里高利历','Gregorian']},j:{name:['儒略历','Julian']}},
+ fmt=(jd,cal='auto')=>{const r=jd2dt(jd,cal),p=(n,k=2)=>String(n).padStart(k,'0');return(r.y<=0?'-'+p(1-r.y,4)+'*':p(r.y,4))+'-'+p(r.m)+'-'+p(r.d)+' '+p(r.h)+':'+p(r.mi)+' ('+r.cal+')'};
+ return{toJD,fromJD,dt2jd,jd2dt,isLeap,dim,doy,wd,unix2jd,jd2unix,j2k,fromJ2k,jy,jc,systems,fmt,GREG0}})();
 const jdOf=(y,mo,d,h=0,mi=0)=>(Date.UTC(y,mo-1,d,h,mi)-J2000MS)/864e5,dateTxt=jd=>new Date(J2000MS+jd*864e5).toISOString().slice(0,10);
 const EPH={Mercury:[[.38709927,.00000037],[.20563593,.00001906],[7.00497902,-.00594749],[252.25032350,149472.67411175],[77.45779628,.16047689],[48.33076593,-.12534081]],
  Venus:[[.72333566,.0000039],[.00677672,-.00004107],[3.39467605,-.0007889],[181.97909950,58517.81538729],[131.60246718,.00268329],[76.67984255,-.27769418]],
@@ -694,7 +720,7 @@ function preset(k){syUI(k=="exo");if(k=="lg"){if(MR.on)mrClose();lgUI();document
 const fw=(a,b)=>[M[0]*a+M[3]*b,M[1]*a+M[4]*b,M[2]*a+M[5]*b];
 function setFrame(m){if(M===m)return;const cv2=(a,h)=>{const v=[Math.sin(a)*Math.sin(h),Math.cos(a)*Math.sin(h),Math.cos(h)],w=[M[0]*v[0]+M[3]*v[1]+M[6]*v[2],M[1]*v[0]+M[4]*v[1]+M[7]*v[2],M[2]*v[0]+M[5]*v[1]+M[8]*v[2]],u=[m[0]*w[0]+m[1]*w[1]+m[2]*w[2],m[3]*w[0]+m[4]*w[1]+m[5]*w[2],m[6]*w[0]+m[7]*w[1]+m[8]*w[2]];return[Math.atan2(u[0],u[1]),Math.acos(Math.max(-1,Math.min(1,u[2])))]},c1=cv2(az,th),c2=cv2(taz,tth);az=c1[0];th=c1[1];taz=c2[0];tth=c2[1];M=m;vaz=vth=0;dirty=true}
 function focus(b){lockAuto=null;const d=b===sun?6:b.k=='m'?b.a*6:b.t=='s'?(b.ma?b.ma*5:b.a?b.a*3:30):b.kids.length?b.ma*9:b.hyp?Math.max(5,b.q*3):Math.max(.05,b.a*.25);go(b.p,d,taz,tth,"");lock=b;lockUI()}
-function pick(b){selO=b;show[b.t]=1;showS[IM.size(b)]=1;fbuild();focus(b);card()}
+function pick(b){if(b.dso){selO=b;show.g=1;fbuild();card();b.fly();return}selO=b;show[b.t]=1;showS[IM.size(b)]=1;fbuild();focus(b);card()}
 function lockUI(){const e=document.getElementById('lockb');e.style.display=lock?'':'none';if(lock)e.textContent=t('lockOn',nm(lock))}
 // ---------- portraits (shape follows the shape class) ----------
 const PV={Mercury:["#a8a8a8","#6e6e6e","rock"],Venus:["#e8cf8a","#c99b4a","cloud"],Earth:["#2f6fd6","#3f9e55","earth"],Mars:["#c9603e","#8a3a22","rock"],Ceres:["#8d8d86","#5f5f5a","rock"],Jupiter:["#dcb892","#b0683a","bands"],Saturn:["#ecd7a2","#c9a86a","bands"],Uranus:["#a6e6e8","#7fcfd6","ice"],Neptune:["#3e66da","#2a46a8","ice"],Pluto:["#d3bca0","#8e6b55","rock"],Haumea:["#e8e8e8","#b0b0b0","rock"],Makemake:["#bb6c4c","#8a4a30","rock"],Quaoar:["#a85c3c","#7a3a22","rock"],Eris:["#ececec","#bdbdbd","rock"],Sedna:["#a33a2a","#6a2218","rock"],Gonggong:["#9a4a3a","#6a2e22","rock"],Orcus:["#8a7a78","#5a4c4a","rock"],Moon:["#b9b9b9","#7c7c7c","rock"],Io:["#e8d35a","#c9722e","rock"],Europa:["#e6dccb","#a56a4a","ice"],Ganymede:["#a39a8c","#6d655a","rock"],Callisto:["#6f6558","#4a4238","rock"],Titan:["#d9a24a","#b57a2a","cloud"],Triton:["#e6d6cc","#b08a8a","ice"],Charon:["#a39a96","#7a5a5a","rock"],Enceladus:["#f4f8ff","#cfd8e6","ice"],Phobos:["#8a7f74","#5f554c","rock"],"TRAPPIST-1 b":["#f0802f","#a33b12","rock"],"TRAPPIST-1 c":["#d9a15a","#8b5a2b","rock"],"TRAPPIST-1 d":["#c9a37a","#7a5a3e","cloud"],"TRAPPIST-1 e":["#b8a79a","#6f5f55","rock"],"TRAPPIST-1 f":["#a89aa0","#5e4a52","ice"],"TRAPPIST-1 g":["#9cc27a","#4f7a3a","cloud"],"TRAPPIST-1 h":["#d0a070","#8a6040","rock"]};
@@ -752,7 +778,7 @@ const TL=(()=>{const m={};const add=(v,l)=>l.split(",").forEach(n=>m[n]=v);
  add(1,"Moon,Phobos,Deimos,Metis,Adrastea,Amalthea,Thebe,Io,Europa,Ganymede,Callisto,Mimas,Enceladus,Tethys,Dione,Rhea,Titan,Iapetus,Miranda,Ariel,Umbriel,Titania,Oberon,Triton,Proteus");
  add(2,"Pluto,Charon");add(3,"Mercury");add(4,"TRAPPIST-1 b,TRAPPIST-1 c,TRAPPIST-1 d,TRAPPIST-1 e,TRAPPIST-1 f,TRAPPIST-1 g,TRAPPIST-1 h,Proxima b");return m})();
 const tlBadge=b=>{const k=TL[b.n];return k?`<span class="bd" style="border-color:#7fb8ff;color:#9cc8ff" title="${t('tlh'+k)}">\u25d0 ${t('tl'+k)}</span>`:""};
-function portrait(b,cv,pk=1){const w=160,h=100;cv.width=160*pk;cv.height=100*pk;const g=cv.getContext('2d');g.scale(pk,pk);const sh=shapeOf(b),cx=80,cy=50;g.fillStyle="#02060a";g.fillRect(0,0,w,h);
+function portrait(b,cv,pk=1){if(b.dso){dsoPortrait(b,cv,pk);return}const w=160,h=100;cv.width=160*pk;cv.height=100*pk;const g=cv.getContext('2d');g.scale(pk,pk);const sh=shapeOf(b),cx=80,cy=50;g.fillStyle="#02060a";g.fillRect(0,0,w,h);
  if(b.t=="s"){starPortrait(b,g,w,h,pk);return}
  if(b.t=="a"||AST[b.n]){asteroidPortrait(b,g,w,h,pk);return}
  if(b.t=="v"){const kd=b.n=="JWST"?"hex":(b.n=="Hubble"||b.n=="ISS"||b.n=="SOHO")?"panel":"dish";g.save();g.translate(cx,cy);g.lineWidth=1.2;
@@ -788,6 +814,7 @@ const dimTxt=b=>{const I=INFO[b.n];if(I&&I.ax){const[x,y,z]=I.ax,es=I.ct!="m"?"*
 const shapeTxt=b=>{const s=shapeOf(b);return s?t('sh'+s.k)+(s.est?"*":""):`<span class="mu">${t('shNone')}</span>`};
 // ---------- card ----------
 function card(){const c=document.getElementById('card'),b=selO;dirty=true;if(!b){c.style.display='none';try{fltFit()}catch(e){}return}
+ if(b.dso){const lb=dsoLB(b);c.style.display='block';c.innerHTML=`<canvas id="pt"></canvas><b>${nm(b)}</b><span>${nm2(b)}</span><br><span class="bd" style="margin-left:0">${t('ty_g')}</span><span class="bd">${dsoTy(b)}</span><br>${L2('距离','Distance')} ${dsoDist(b)}${b.mag!=null?` · ${L2('视星等','mag')} ${b.mag}`:''}<br>l ${lb[0].toFixed(1)}° · b ${lb[1].toFixed(1)}°<br><span class="mu">${L2('占位条目','Placeholder entry')}</span><br><button id="fl">${t('fly')}</button> <button id="lb">${t('detail')}</button> <button id="cl">✕</button>`;dsoPortrait(b,document.getElementById('pt'),2);document.getElementById('fl').onclick=()=>b.fly();document.getElementById('lb').onclick=()=>{libSel=b;location.hash='library';route()};document.getElementById('cl').onclick=()=>{selO=null;card()};fltFit();return}
  const r=IM.radius(b),sy=IM.sym(b),dS=Math.hypot(b.p[0],b.p[1],b.p[2]),dE=Math.hypot(b.p[0]-earth.p[0],b.p[1]-earth.p[1],b.p[2]-earth.p[2]);
  c.style.display='block';
  c.innerHTML=`<canvas id="pt"${b.t=='s'?' class="wide"':''}></canvas><b>${nm(b)}${sy?" "+sy:""}</b><span>${nm2(b)}</span><br><span class="bd" style="margin-left:0">${t('ty_'+b.t)}</span>${b.t=='s'?'':`<span class="bd">${t('sz'+IM.size(b))}</span><span class="bd">${shapeTxt(b)}</span>`}${tlBadge(b)}${b.t=='s'&&b.sp?(()=>{const c=spCls(b),col=SPCC[c];return`<span class="bd" style="border-color:${col};color:${col}" title="${spT(c)}">● ${b.sp}</span>`})():''}<br>${t('dSun')} ${fd(dS)} · ${t('dEarth')} ${fd(dE)}<br>${b.t=='s'&&b!==sun?`l ${galLB(b.p)[0].toFixed(1)}° · b ${galLB(b.p)[1].toFixed(1)}°<br>${b.sp?spT(spCls(b))+'<br>':''}`:''}${t('diam')} ${dimTxt(b)} km${r?` · ${xs(b)}`:""}<br>${b.t=='s'&&!b.a?'':`${b.k=='m'?t('orbA'):"a"} ${aTxt(b)} · ${ldTxt(b)}<br>${`e ${b.e} · `}i ${b.i.toFixed(1)}° · ${t('per')} ${perTxt(b)}<br>`}<input id="ow" type="range" min=".3" max="4" step=".1" value="${b.wm}" style="width:90px"> <button id="fl">${t('fly')}</button> <button id="lb">${t('detail')}</button> ${b===sun?"":`<button id="hd" title="${t('hideTip')}">${t('hide')}</button> `}<button id="cl">✕</button>`;
@@ -811,15 +838,34 @@ function fbuild(){const chip=(on,col,txt,attr)=>`<button ${attr} style="opacity:
  flt.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{show[b.dataset.k]^=1;ch()});fltFit();flt.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{hid.delete(b.dataset.h);hidSave();ch()});flt.querySelectorAll('[data-ha]').forEach(b=>b.onclick=()=>{hid.clear();hidSave();ch()});flt.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{showC[b.dataset.c]^=1;ch()});flt.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{showS[+b.dataset.s]^=1;ch()});flt.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{showGal^=1;fbuild();dirty=true})}
 const qi=document.getElementById('q'),sg=document.getElementById('sg');
 function findBody(v){v=v.trim().toLowerCase();const ALL_=ALL.filter(b=>!isHid(b));return ALL_.find(b=>b.n.toLowerCase()==v||b.z==v||(b.alias&&b.alias.toLowerCase()==v))||ALL_.find(b=>b.n.toLowerCase().startsWith(v)||b.z.startsWith(v))||ALL_.find(b=>b.n.toLowerCase().includes(v)||b.z.includes(v))}
-const lgFly=g=>{setFrame(G3);showGal=0;msSel=null;go(g.p,Math.max(3.2*g.R,2e4*LY)*Math.max(1,H/W),az,.32,g.n.toUpperCase())},
- SX=[...MSD.map(r=>{const o=MS.find(x=>x.m==r[0]),g=o?null:LG.find(x=>x.n==({31:"Andromeda Galaxy",32:"M32",33:"Triangulum Galaxy",110:"NGC 205"})[r[0]]);return{ext:1,n:MNG[r[0]-1]+' · M'+r[0]+(r[1]?' '+r[1]:''),z:MNG[r[0]-1]+' · M'+r[0]+(r[2]?' '+r[2]:''),keys:[MNG[r[0]-1].toLowerCase(),MNG[r[0]-1].toLowerCase().replace(' ',''),'m'+r[0],'m '+r[0],'messier '+r[0],'m'+r[0]+' '+r[1].toLowerCase(),r[1].toLowerCase(),r[2]],go:()=>o?msFly(o):lgFly(g)}}),
- ...LG.filter(g=>!/^(M32|NGC 205|Andromeda Galaxy|Triangulum Galaxy)$/.test(g.n)).map(g=>({ext:1,n:g.n,z:g.z,keys:[g.n.toLowerCase(),g.z],go:()=>lgFly(g)}))];
+const lgFly=g=>{setFrame(G3);showGal=0;msSel=null;selO=g.obj||null;card();go(g.p,Math.max(3.2*g.R,2e4*LY)*Math.max(1,H/W),az,.32,g.n.toUpperCase())};
+
+// ---------- deep-sky objects as first-class bodies (大天体对象): every Messier object and Local Group galaxy is an entry in ALL (search, library, card). Data are PLACEHOLDERS: only type, distance, magnitude and position exist; etymology / history / sizes are not recorded yet ----------
+const L2=(z,e)=>loc=='zh'?z:e,DSOT={gx:['星系','Galaxy'],S:['旋涡星系','Spiral galaxy'],I:['不规则星系','Irregular galaxy'],E:['椭圆 / 矮椭球星系','Elliptical / dwarf spheroidal galaxy']};
+const DSO=[],dsoMk=(n,z,o)=>{const b=Object.assign({n,z,dso:1,t:'g',k:'b',wm:1,kids:[],ma:0,a:0,e:0,i:0,orb:[],al:1,keys:[]},o);b.keys=[n.toLowerCase(),z,...(o.keys||[])];ALL.push(b);byN[n]=b;DSO.push(b);return b};
+MSD.forEach(r=>{const m=r[0],c=MNG[m-1],o=MS.find(x=>x.m==m),lgn=({31:"Andromeda Galaxy",32:"M32",33:"Triangulum Galaxy",110:"NGC 205"})[m],g=o?null:LG.find(x=>x.n==lgn),p=(o||g).p;
+ const b=dsoMk(c+' (M'+m+')',(r[2]?r[2]+' ':'')+c+'（M'+m+'）',{p:p.slice(),cat:c,mn:m,en:r[1],zhn:r[2],dt:r[3],kly:r[4],mag:r[5],keys:[c.toLowerCase().replace(' ',''),c.toLowerCase(),'m'+m,'m '+m,'messier '+m,(r[1]||'').toLowerCase(),r[2]],fly:()=>o?msFly(o):lgFly(g)});if(o)o.obj=b;else g.obj=b});
+LG.forEach(g=>{if(g.obj)return;const b=dsoMk(g.n,g.z,{p:g.p.slice(),dt:g.c=='S'?'S':g.c=='E'?'E':'I',kly:g.d/(1000*LY),mag:null,en:g.n,zhn:g.z,fly:()=>lgFly(g)});g.obj=b});
+const dsoTy=b=>{const t_=MST[b.dt]||DSOT[b.dt]||DSOT.gx;return t_[loc=='zh'?0:1]},dsoDist=b=>b.kly>=1000?(b.kly/1000).toFixed(b.kly>=10000?0:2)+' Mly':(b.kly>=100?Math.round(b.kly):b.kly>=10?b.kly.toFixed(1):b.kly.toFixed(2))+' kly',dsoLB=b=>galLB(b.p);
+function dsoPortrait(b,cv,pk=1){const w=160,h=100;cv.width=w*pk;cv.height=h*pk;const g=cv.getContext('2d');g.scale(pk,pk);g.fillStyle="#02060a";g.fillRect(0,0,w,h);const col=MSC[b.dt]||'183,156,255',sd=nameSeed(b.n),cx=80,cy=50;
+ for(let q=0;q<26;q++){g.fillStyle='rgba(255,255,255,'+(.15+.5*hsh(q,1,sd))+')';g.fillRect(hsh(q,2,sd)*w,hsh(q,3,sd)*h,1,1)}
+ const gl=(r,a,x=cx,y=cy)=>{const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba('+col+','+a+')');gr.addColorStop(1,'rgba('+col+',0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+ if(b.dt=='gx'||b.dt=='S'||b.dt=='I'||b.dt=='E'){g.save();g.translate(cx,cy);g.rotate(-.5);g.scale(1,.45);gl(46,.7,0,0);g.restore();gl(10,.9)}
+ else if(b.dt=='gc'){gl(34,.55);for(let q=0;q<60;q++){const a=hsh(q,4,sd)*6.28,r=Math.pow(hsh(q,5,sd),1.6)*26;g.fillStyle='rgba(255,230,190,.85)';g.fillRect(cx+Math.cos(a)*r,cy+Math.sin(a)*r,1.4,1.4)}}
+ else if(b.dt=='oc'||b.dt=='ot'){for(let q=0;q<22;q++){const a=hsh(q,4,sd)*6.28,r=Math.sqrt(hsh(q,5,sd))*30;g.fillStyle='rgba(190,215,255,.95)';g.beginPath();g.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.8,1+hsh(q,6,sd)*1.4,0,7);g.fill()}}
+ else if(b.dt=='pn'){gl(30,.3);g.strokeStyle='rgba('+col+',.8)';g.lineWidth=7;g.beginPath();g.arc(cx,cy,18,0,7);g.stroke();g.fillStyle='#bfefff';g.fillRect(cx-1,cy-1,2,2)}
+ else{gl(44,.55);gl(22,.5)}}
+const dsoSec=(k,v)=>`<div class="sec"><b>${k}</b><br>${v==null||v===""?`<span class="mu">${t('unrec')}</span>`:v}</div>`;
+function dsoDetail(b){const lb=dsoLB(b),nmEn=b.en&&b.en!=b.n?b.en:'';
+ return dsoSec(L2('位置与距离','Position & distance'),`${L2('距离','Distance')} ${dsoDist(b)}${b.mag!=null?` · ${L2('视星等','mag')} ${b.mag}`:''}<br>l ${lb[0].toFixed(2)}° · b ${lb[1].toFixed(2)}°`)+
+  dsoSec(L2('编号与名称','Designations'),[b.cat?`${b.cat}${b.mn?' · M'+b.mn:''}`:b.n,b.en?b.en:'',b.zhn||''].filter(Boolean).join('<br>'))+
+  dsoSec(L2('大小 / 形态','Size & shape'),null)+dsoSec(L2('词源','Etymology'),null)+dsoSec(L2('历史','History'),null)+`<p class="mu" style="font-size:12px">${L2('占位条目：目前只有类型、距离、视星等和位置，其余资料待补。','Placeholder entry: only type, distance, magnitude and position are recorded so far; the rest is to be filled in.')}</p>`}
 let sgI=-1,sgL=[];
 function sgHide(){sg.style.display='none';sgI=-1;sgL=[]}
-function sgGo(b){sgHide();qi.value='';b.ext?b.go():pick(b);qi.blur()}
+function sgGo(b){sgHide();qi.value='';pick(b);qi.blur()}
 function sgShow(){const v=qi.value.trim().toLowerCase();if(!v){sgHide();return}
  const sc=b=>{const k=b.keys||[b.n.toLowerCase(),b.z,(b.alias||'').toLowerCase()];return k.some(x=>x==v)?0:k.some(x=>x&&x.startsWith(v))?1:k.some(x=>x&&x.includes(v))?2:9};
- sgL=[...ALL.filter(b=>!isHid(b)),...SX].map(b=>[sc(b),b]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||(b[1].t=='p')-(a[1].t=='p')).slice(0,8).map(x=>x[1]);
+ sgL=ALL.filter(b=>!isHid(b)).map(b=>[sc(b),b]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||(b[1].t=='p')-(a[1].t=='p')).slice(0,8).map(x=>x[1]);
  if(!sgL.length){sg.innerHTML=`<div style="cursor:default"><small>—</small></div>`;}else sg.innerHTML=sgL.map((b,i)=>`<div data-i="${i}" class="${i==sgI?'on':''}"><span>${loc=='zh'?b.z:b.n}</span><small>${loc=='zh'?b.n:b.z}</small></div>`).join('');
  const r=qi.getBoundingClientRect();sg.style.display='block';sg.style.left=Math.max(6,Math.min(r.left,innerWidth-sg.offsetWidth-6))+'px';sg.style.bottom=(innerHeight-r.top+6)+'px';
  sg.querySelectorAll('[data-i]').forEach(d=>d.onmousedown=e=>{e.preventDefault();sgGo(sgL[+d.dataset.i])})}
@@ -888,7 +934,7 @@ function libBuild(tab){libTab=tab||libTab;if(!hid.size)showHid=false;
  libTab=='grid'?libGrid():libTab=='tbl'?libTbl():libTab=='ld'?libLd():libCmp()}
 let lgs='type';
 const bindRst=r=>r.querySelectorAll('.rst').forEach(x=>x.onclick=e=>{e.stopPropagation();hid.delete(x.dataset.r);hidSave();fbuild();dirty=true;libBuild()}),rstB=b=>showHid?`<button class="rst" data-r="${b.n.replace(/"/g,'&quot;')}">${t('rst')}</button>`:'';
-const cellHtml=b=>`<div class="cell" data-n="${b.n}"><canvas></canvas><div class="cn">${nm(b)}${IM.sym(b)?" "+IM.sym(b):""}</div><div class="cs">${nm2(b)}</div><div class="cm"><span class="bd">${t('ty_'+b.t)}</span><span class="bd">${shapeTxt(b)}</span></div><div class="cd">${t('diam')} ${dimTxt(b)} km</div>${rstB(b)}</div>`;
+const cellHtml=b=>`<div class="cell" data-n="${b.n}"><canvas></canvas><div class="cn">${nm(b)}${IM.sym(b)?" "+IM.sym(b):""}</div><div class="cs">${nm2(b)}</div><div class="cm"><span class="bd">${t('ty_'+b.t)}</span><span class="bd">${b.dso?dsoTy(b):shapeTxt(b)}</span></div><div class="cd">${b.dso?L2('距离','Distance')+' '+dsoDist(b):t('diam')+' '+dimTxt(b)+' km'}</div>${rstB(b)}</div>`;
 function libGrid(){const v=document.getElementById('pgv');
  v.innerHTML=`<div class="chips">${TYPES.map(k=>`<button data-f="${k}" style="opacity:${lf.has(k)?1:.4};border-color:${CO[k][0]}">${t('ty_'+k)}</button>`).join('')}<select id="lgs"><option value="type">${t('lgsType')}</option><option value="d">${t('lgsD')}</option><option value="n">${t('lgsN')}</option></select></div><div class="lay"><div class="gal" id="gal"></div><div id="pgd"></div></div>`;
  v.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>{const k=x.dataset.f;lf.has(k)?lf.delete(k):lf.add(k);libGrid()});
@@ -905,9 +951,10 @@ function libTbl(){const v=document.getElementById('pgv');
  libRows();if(innerWidth>=760||libSel)libShow(libSel||earth)}
 function libRows(){const f=lq.toLowerCase(),s=lsort[0],list=ALL.filter(b=>lf.has(b.t)&&(showHid?hid.has(b.n):!isHid(b))&&(!f||b.n.toLowerCase().includes(f)||b.z.includes(f)||t('ty_'+b.t).toLowerCase().includes(f)));
  if(SORT[s])list.sort((x,y)=>{const a=SORT[s](x),b=SORT[s](y);return(a<b?-1:a>b?1:0)*lsort[1]});
- const tb=document.getElementById('tbd');tb.innerHTML=list.map(b=>{const r=IM.radius(b);return`<tr data-n="${b.n}"><td><canvas class="th"></canvas></td><td>${nm(b)}${IM.sym(b)?" "+IM.sym(b):""}<br><small class="mu">${nm2(b)}</small>${rstB(b)}</td><td>${t('ty_'+b.t)}<br><small class="mu">${t('sz'+IM.size(b))}</small></td><td>${shapeTxt(b)}</td><td>${dimTxt(b)}${r?`<br><small class="mu">${xs(b)}</small>`:""}</td><td>${aTxt(b).split(" (")[0].replace(" AU","")}</td><td>${ldTxt(b).replace(" LD","")}</td><td>${perTxt(b)}</td></tr>`}).join('');
+ const tb=document.getElementById('tbd');tb.innerHTML=list.map(b=>{if(b.dso)return`<tr data-n="${b.n}"><td><canvas class="th"></canvas></td><td>${nm(b)}<br><small class="mu">${nm2(b)}</small></td><td>${t('ty_g')}<br><small class="mu">${L2('占位','placeholder')}</small></td><td>${dsoTy(b)}</td><td>—</td><td>${dsoDist(b)}</td><td>—</td><td>—</td></tr>`;const r=IM.radius(b);return`<tr data-n="${b.n}"><td><canvas class="th"></canvas></td><td>${nm(b)}${IM.sym(b)?" "+IM.sym(b):""}<br><small class="mu">${nm2(b)}</small>${rstB(b)}</td><td>${t('ty_'+b.t)}<br><small class="mu">${t('sz'+IM.size(b))}</small></td><td>${shapeTxt(b)}</td><td>${dimTxt(b)}${r?`<br><small class="mu">${xs(b)}</small>`:""}</td><td>${aTxt(b).split(" (")[0].replace(" AU","")}</td><td>${ldTxt(b).replace(" LD","")}</td><td>${perTxt(b)}</td></tr>`}).join('');
  [...tb.rows].forEach((tr,i)=>{portrait(list[i],tr.querySelector('canvas'));tr.onclick=()=>libShow(ALL.find(b=>b.n==tr.dataset.n))});bindRst(tb)}
 function libShow(b){libSel=b;const d=document.getElementById('pgd');if(!d)return;[...document.querySelectorAll('.tb tbody tr,.cell')].forEach(e=>e.classList.toggle('on',e.dataset.n==b.n));
+ if(b.dso){d.style.display='block';d.classList.toggle('sheet',innerWidth<760);d.innerHTML=`${innerWidth<760?'<button id="dclose" style="float:right">✕</button>':''}<canvas id="lc"></canvas><h3>${nm(b)} <small class="mu">${nm2(b)}</small></h3><span class="bd">${t('ty_g')}</span><span class="bd">${dsoTy(b)}</span>${dsoDetail(b)}<div class="sec"><button id="l3d">${t('to3d')}</button></div>`;dsoPortrait(b,document.getElementById('lc'),2);const dc=document.getElementById('dclose');if(dc)dc.onclick=()=>{d.style.display='none'};document.getElementById('l3d').onclick=()=>{location.hash='';pick(b)};return}
  const I=INFO[b.n]||{},sh=shapeOf(b),r=IM.radius(b),mo=b.k=='m',list=a=>a==null?null:a.length?a.map(x=>"· "+x).join("<br>"):`<span class="mu">${t('none')}</span>`,row=(k,v)=>k=='secOrbit'&&b.t=='s'&&!b.a?'':`<div class="sec"><b>${t(k)}</b><br>${v==null||v===""?`<span class="mu">${t('unrec')}</span>`:v}</div>`;
  const shp=sh?`<span class="bd">${t('sh'+sh.k)}${sh.est?t('estTag'):""}</span>${sh.f==null?"":` ${(sh.f*100).toFixed(2)}%`}${sh.eb>.001?` · ${(sh.eb*100).toFixed(1)}%`:""}`:`<span class="bd mu">${t('shNone')}</span>`;
  const rel=(b.par?`<button data-n="${b.par.n}">↑ ${nm(b.par)}</button> `:"")+(b.kids&&b.kids.length?b.kids.map(m=>`<button data-n="${m.n}">${nm(m)}</button>`).join(" "):"");
@@ -953,7 +1000,7 @@ const lonOf=p=>(Math.atan2(p[1],p[0])/R+360)%360;
 function audit(){const bad=[];L.forEach(b=>{const I=INFO[b.n];if(I&&I.P&&!b.hyp){const d=Math.abs(Math.pow(b.a,1.5)/I.P-1);if(d>.03)bad.push(`${b.n} ${(d*100).toFixed(1)}%`)}});
  moons.forEach(m=>{const g=GM[m.par.n];if(!g||m.nk)return;const q=2*Math.PI*Math.sqrt(Math.pow(m.km,3)/g)/86400,d=Math.abs(q/m.per-1);if(d>.03)bad.push(`${m.n} ${(d*100).toFixed(1)}%`)});return bad}
 function evData(){const cnt=[0,0,0,0,0],noInfo=[],sz=[0,0,0,0];let est=0,noR=0;
- ALL.forEach(b=>{const I=INFO[b.n],sh=shapeOf(b),has=[sh,I&&I.e,I&&I.h,I&&Array.isArray(I.c),I&&Array.isArray(I.p)].map(Boolean);has.forEach((x,i)=>cnt[i]+=x);if(sh&&sh.est)est++;if(!I)noInfo.push(nm(b));const r=IM.radius(b);sz[IM.size(b)]++;if(!r||r.dflt)noR++});
+ ALL.filter(b=>!b.dso).forEach(b=>{const I=INFO[b.n],sh=shapeOf(b),has=[sh,I&&I.e,I&&I.h,I&&Array.isArray(I.c),I&&Array.isArray(I.p)].map(Boolean);has.forEach((x,i)=>cnt[i]+=x);if(sh&&sh.est)est++;if(!I)noInfo.push(nm(b));const r=IM.radius(b);sz[IM.size(b)]++;if(!r||r.dflt)noR++});
  let worst=0,wn="";for(const n in LON0){const b=byN[n],real=lonOf(at(b,kep((LON0[n]-b.O-b.w)*R,b.e))),d=Math.abs((lonOf(b.p)-real+540)%360-180);if(d>worst){worst=d;wn=n}}
  let ov=0;for(let i=0;i<placed.length;i++)for(let j=i+1;j<placed.length;j++){const a=placed[i],c=placed[j];if(a[0]<c[0]+c[2]&&c[0]<a[0]+a[2]&&a[1]<c[1]+c[3]&&c[1]<a[1]+a[3])ov++}
  const zk=Object.keys(I18N.zh),gap=zk.filter(k=>!(k in I18N.en)).length;
@@ -976,6 +1023,9 @@ function evLines(){const m=evData(),pc=x=>Math.round(x/m.n*100)+"%",A="信息库
  [ok(m.dedic/m.n>.5,"🟢","🟡"),`有专属配色的天体 ${m.dedic}/${m.n}，其余使用通用示意图（不代表真实外观）。`,C],
  ["🟢","示意图外形按形状分类绘制：球体 / 近似球体为圆或略扁，椭球体按轴比，不规则体为不规则形，形状未知为虚线圆。",C],
  ["🟢","点选规则（全局）：拉远后挤在一起的小天体按重要性只留一个（太阳 > 行星 > 矮行星 / 大卫星 > 其他），被藏起来的不再响应点击；点到重叠处时优先选更重要的天体；拉远到看不见轨道时不再选中轨道线。修复了点太阳会选到 ISON / Sedna / Donaldjohanson 的问题。",C],
+ ["🟢","大天体已作为正式对象：全部梅西耶天体与本星系群星系都在天体库里（类型“深空天体 / 星系”），可搜索、可在图鉴 / 表格 / 详情里查看、点 3D 标记会弹卡片。",C],
+ ["🟡","深空天体资料是占位：目前只有类型、距离、视星等、银道坐标；大小、形态、词源、历史、真实图像待补，示意图是按类型画的符号图。",C],
+ ["🟢","日历底层模块 CAL 已搭好但还没接入界面和任务：格里高利 / 儒略历与 JD 互转、星期、年积日、Unix 时间、J2000 天数、历法注册表（其它历法待加），往返测试通过。",C],
  ["🟢","梅西耶天体（“梅西耶天体”预设）：M1–M110 全部收录，标记符号按类型区分（疏散星团虚线圈、球状星团圈加十字、星云方框、行星状星云双环、超新星遗迹菱形、星系椭圆）。距离取自维基百科《梅西耶天体列表》（范围取中值，M24 等取概数），赤经赤纬来自 OpenNGC（CC BY-SA 4.0）并换算成银道坐标；M31 / M32 / M33 / M110 沿用本星系群条目不重复画；M40 为光学双星（Winnecke 4），M102 身份存疑，按 NGC 5866 放置。标签默认用正式星表编号（NGC / IC，来自 OpenNGC；M40 = WNC 4、M45 = Mel 22、M102 按 NGC 5866），面板里可切换为 M 编号或俗称；搜索框可按 NGC / IC / M 编号和俗称（中英文）搜索，也覆盖本星系群的星系。缩放拉远后，屏幕上挤在一起的小天体标记会按亮度优先只留一个，不再糊成一团（本星系群里的矮星系同理）。位置只是估计，目前没有资料卡和图像，只有标记、距离和视星等。",C],
  ["🟢","画风约定两条：① 画风统一——小图都用同一套扁平示意风格（深色底、单色或径向渐变的圆 / 轮廓、平滑的单向受光明暗、扁平陨石坑），新增天体不另起一套画法；② 向实际图片特征趋近——形状、颜色、标志性地貌尽量贴近真实照片 / 雷达图（恒星按温度着色并带光晕；奥陌陌雪茄状、2015 TB145 骷髅状、丝川花生状、贝努 / 龙宫陀螺状、唐纳德约翰逊双锥状、2024 ON 雪人状），暂时拿不准的允许先用占位图，之后再逐个修正。目前这六种的形状与坑位属占位 / 示意，不是实拍。",C],
  ["🟢","潮汐锁定标记：卡片与资料库详情里以蓝色 ◐ 徽章标出。已标：大多数规则卫星（月球、火卫、伽利略四卫、土卫一至六及土卫八、天卫一至五、海卫一 / 海卫八、木卫小内卫星）为同步自转；冥王星—卡戎为互相锁定；水星为 3:2 自转共振（未锁定）；TRAPPIST-1 b–h 与比邻星 b 为理论推测（无自转测量）。其余卫星（含 Hyperion 的混沌自转、不规则卫星）未标，不代表没有锁定，只是没有核实。",C],

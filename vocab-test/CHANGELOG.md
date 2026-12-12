@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.30.2 (2026-12-12)
+- **Inline Header TeX Code Placement & Visual Ergonomics Calibration**:
+  - **Compact Formula Header (`src/app.js`, `styles.css`)**: Moved `.formula-tex-code` from `.formula-caption` up into `.formula-head` between `.formula-title` and `.formula-actions` so the source snippet fills dead whitespace and keeps the formula explanation uncluttered.
+  - **Ergonomic Contrast & Anti-Glare Tuning (`styles.css`)**: Calibrated all 5 themes (`claude-dark`, `claude-light`, `paper-dict`, `linear-dark`, `everforest`) to reduce OLED halation (`#090a0f`/`#ffffff` extremes -> softened ink & paper luminance), raised `--muted` and `--accent` / `--accent-on` contrast across every theme to `>= 4.5:1` WCAG AA (fixing Everforest `--muted` from `3.48:1` -> `>= 4.7:1` and light/dark accent buttons from `~3.0:1` -> `>= 5.0:1`), and set `max-width: 84ch; line-height: 1.62` on `.stage1-ex-body` and `.example-en` for comfortable saccade return.
+
 ## v0.30.1 (2026-12-12)
 - **LaTeX MathML Symbol Bug Fix, De-Boxed Workspace & 5-Skin Theme System**:
   - **MathML `\leftarrow` Fix (`src/latex_formulas.js`)**: Added `\leftarrow` / `\gets` (`←`), `\Leftarrow` (`⇐`), `\Rightarrow` (`⇒`), `\hookrightarrow` (`↪`), `\hookleftarrow` (`↩`), `\triangle` (`△`), `\bmod` (`mod`), `\pmod{...}`, and `ker` operator support in `texToMathML()` so expressions such as `w \leftarrow w - \eta \frac{\partial L}{\partial w}` render crisp `←` glyphs instead of literal `leftarrow`.

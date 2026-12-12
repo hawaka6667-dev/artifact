@@ -6,9 +6,9 @@ import { LATEX_DECK } from '../data/latex_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.30.2';
-import { I18N, tr } from './i18n.js?v=0.30.2';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.30.2';
+import { APP_VERSION } from './version.js?v=0.30.3';
+import { I18N, tr } from './i18n.js?v=0.30.3';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.30.3';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -28,7 +28,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.30.2';
+} from './srs.js?v=0.30.3';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -36,9 +36,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.30.2';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.30.2';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.30.2';
+} from './speech.js?v=0.30.3';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.30.3';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.30.3';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -112,7 +112,8 @@ let expandedOverflowCardId = null;
 let actionHistory = [];
 let autoExampleTimer = null;
 let pendingAudioUnlock = false;
-let detailAutoPlayedCardId = null;
+let lastSpokenExampleCardId = null;
+let lastSpokenExampleIdx = -1;
 let formulaPreviewCardId = null;
 let formulaPreviewIdx = 0;
 let deckVisibleLimit = 200;
@@ -2091,6 +2092,10 @@ function clearAudioTimers() {
 
 function playExampleRow(rowEl, text, source = '') {
   clearAudioTimers();
+  if (currentCard && rowEl?.dataset?.exIdx !== undefined) {
+    lastSpokenExampleCardId = currentCard.id;
+    lastSpokenExampleIdx = Number(rowEl.dataset.exIdx);
+  }
   if (rowEl) rowEl.classList.add('playing');
   const seqAtStart = getAudioSequence() + 1;
   speakSentence(
@@ -2108,21 +2113,51 @@ function playExampleRow(rowEl, text, source = '') {
   );
 }
 
-function playFirstExample() {
+function playExampleAt(idx = 0) {
   if (!currentCard) return;
-  const { primary } = getCuratedExamples(currentCard);
-  const first = primary[0] || getAllExamples(currentCard)[0];
-  if (!first) return;
+  const { primary, all } = getCuratedExamples(currentCard);
+  const pool = primary.length ? primary : all;
+  if (!pool.length) return;
+  const safeIdx = idx >= 0 && idx < pool.length ? idx : 0;
+  const chosen = pool[safeIdx];
+  if (!chosen) return;
+  lastSpokenExampleCardId = currentCard.id;
+  lastSpokenExampleIdx = safeIdx;
   const reverseHidden =
     (currentCard.kind === 'star' &&
       activeBook === 'astro' &&
       activeRun === '2' &&
       starDirection === 'bayer-to-star') &&
     stage === 'recall';
-  const raw = first.en || '';
+  const raw = chosen.en || '';
   const text = reverseHidden ? raw.replace(buildTargetRegex(currentCard.word, currentCard), 'blank') : raw;
-  const selector = stage === 'detail' ? '#stage2-examples-wrap [data-ex-idx="0"]' : '#stage1-example-box [data-ex-idx="0"]';
-  playExampleRow($(selector), text, first.source);
+  const selector =
+    stage === 'detail'
+      ? `#stage2-examples-wrap [data-ex-idx="${safeIdx}"]`
+      : `#stage1-example-box [data-ex-idx="${safeIdx}"]`;
+  playExampleRow($(selector), text, chosen.source);
+}
+
+function playFirstExample() {
+  playExampleAt(0);
+}
+
+function playRandomExample() {
+  if (!currentCard) return;
+  const { primary, all } = getCuratedExamples(currentCard);
+  const pool = primary.length ? primary : all;
+  if (!pool.length) return;
+  if (pool.length === 1) {
+    playExampleAt(0);
+    return;
+  }
+  const sameCard = lastSpokenExampleCardId === currentCard.id;
+  const candidates = pool
+    .map((_, i) => i)
+    .filter((i) => !(sameCard && i === lastSpokenExampleIdx));
+  const list = candidates.length ? candidates : pool.map((_, i) => i);
+  const picked = list[Math.floor(Math.random() * list.length)];
+  playExampleAt(picked);
 }
 
 function syncCardZhPeek() {
@@ -2366,7 +2401,8 @@ function inspectCardById(cardId) {
   switchView('study');
   currentCard = target;
   stage = 'detail';
-  detailAutoPlayedCardId = target.id;
+  lastSpokenExampleCardId = null;
+  lastSpokenExampleIdx = -1;
   interpEditorOpen = false;
   expandedOverflowCardId = null;
   renderCurrentCard();
@@ -2375,24 +2411,13 @@ function inspectCardById(cardId) {
 
 function toggleHintDetail() {
   if (!currentCard) return;
-  if (stage === 'detail') {
-    stage = 'recall';
-    interpEditorOpen = false;
-    renderCurrentCard();
-    return;
-  }
   const unlockedNow = pendingAudioUnlock;
-  const shouldPlayOnce = unlockedNow || (state.autoPlayExample && detailAutoPlayedCardId !== currentCard.id);
-  stage = 'detail';
+  pendingAudioUnlock = false;
+  stage = stage === 'detail' ? 'recall' : 'detail';
   interpEditorOpen = false;
   renderCurrentCard();
-  if (shouldPlayOnce) {
-    detailAutoPlayedCardId = currentCard.id;
-    if (unlockedNow) {
-      playStudyAudioSequence(currentCard, { withExample: true });
-    } else {
-      playFirstExample();
-    }
+  if (state.autoPlayExample || unlockedNow) {
+    playRandomExample();
   }
 }
 
@@ -2466,12 +2491,13 @@ function gradeAndAdvance(rating) {
 
 function advanceNextWord() {
   stage = 'recall';
-  detailAutoPlayedCardId = null;
+  lastSpokenExampleCardId = null;
+  lastSpokenExampleIdx = -1;
   interpEditorOpen = false;
   expandedOverflowCardId = null;
   currentCard = null;
   refreshQueueAndCard(false);
-  playStudyAudioSequence(currentCard, { withExample: false });
+  playStudyAudioSequence(currentCard, { withExample: true });
 }
 
 function undoLastGrade() {
@@ -2494,11 +2520,12 @@ function undoLastGrade() {
   syncPrevWordButton();
   currentCard = findCardById(snap.cardId);
   stage = 'detail';
-  detailAutoPlayedCardId = currentCard ? currentCard.id : null;
+  lastSpokenExampleCardId = null;
+  lastSpokenExampleIdx = -1;
   interpEditorOpen = false;
   expandedOverflowCardId = null;
   refreshQueueAndCard(true);
-  playStudyAudioSequence(currentCard, { withExample: false });
+  playStudyAudioSequence(currentCard, { withExample: true });
 }
 
 function renderDeckList() {
@@ -2981,7 +3008,7 @@ function renderStubbornGapPanel(diag, allCards, lang) {
     stage = 'recall';
     currentCard = null;
     refreshQueueAndCard(false);
-    playStudyAudioSequence(currentCard, { withExample: false });
+    playStudyAudioSequence(currentCard, { withExample: true });
   });
   host.querySelector('#btn-copy-gap-tsv')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget;
@@ -3416,7 +3443,7 @@ function bindEvents() {
     expandedOverflowCardId = null;
     currentCard = null;
     refreshQueueAndCard(false);
-    playStudyAudioSequence(currentCard, { withExample: false });
+    playStudyAudioSequence(currentCard, { withExample: true });
     if (activeView === 'deck') {
       syncDeckFilterLabels();
       renderDeckList();
@@ -3432,7 +3459,7 @@ function bindEvents() {
     expandedOverflowCardId = null;
     currentCard = null;
     refreshQueueAndCard(false);
-    playStudyAudioSequence(currentCard, { withExample: false });
+    playStudyAudioSequence(currentCard, { withExample: true });
   });
 
   $('#settings-pop')?.addEventListener('toggle', () => {
@@ -3662,7 +3689,7 @@ function bindEvents() {
     stage = 'recall';
     currentCard = null;
     refreshQueueAndCard(false);
-    playStudyAudioSequence(currentCard, { withExample: false });
+    playStudyAudioSequence(currentCard, { withExample: true });
   });
 
   $('#btn-next-cat')?.addEventListener('click', (e) => {
@@ -3677,12 +3704,13 @@ function bindEvents() {
     }
     activeRun = nextRun;
     stage = 'recall';
-    detailAutoPlayedCardId = null;
+    lastSpokenExampleCardId = null;
+    lastSpokenExampleIdx = -1;
     currentCard = null;
     syncDeckFilterLabels();
     syncResetScopeLabels();
     refreshQueueAndCard(false);
-    playStudyAudioSequence(currentCard, { withExample: false });
+    playStudyAudioSequence(currentCard, { withExample: true });
   });
 
   $('#btn-practice-weak').addEventListener('click', () => {
@@ -3694,7 +3722,7 @@ function bindEvents() {
     stage = 'recall';
     currentCard = null;
     refreshQueueAndCard(false);
-    playStudyAudioSequence(currentCard, { withExample: false });
+    playStudyAudioSequence(currentCard, { withExample: true });
   });
 
   $$('#ui-lang-switch [data-lang]').forEach((btn) =>
@@ -3811,7 +3839,7 @@ function bindEvents() {
     stage = 'recall';
     currentCard = null;
     refreshQueueAndCard(false);
-    playStudyAudioSequence(currentCard, { withExample: false });
+    playStudyAudioSequence(currentCard, { withExample: true });
   });
 
   $('#btn-deck-copy-tsv')?.addEventListener('click', async (e) => {
@@ -3880,7 +3908,7 @@ function bindEvents() {
     stage = 'recall';
     currentCard = null;
     refreshQueueAndCard(false);
-    playStudyAudioSequence(currentCard, { withExample: false });
+    playStudyAudioSequence(currentCard, { withExample: true });
   });
   $('#btn-export-json').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -3957,7 +3985,8 @@ function bindEvents() {
     sessionOverrideQueue = null;
     actionHistory = [];
     lastGradedId = null;
-    detailAutoPlayedCardId = null;
+    lastSpokenExampleCardId = null;
+    lastSpokenExampleIdx = -1;
     currentCard = null;
     stage = 'recall';
     persistSessionPosition();
@@ -4065,7 +4094,7 @@ function init() {
   syncPrevWordButton();
   refreshQueueAndCard(true);
   if (activeView === 'study' && currentCard) {
-    playStudyAudioSequence(currentCard, { withExample: false });
+    playStudyAudioSequence(currentCard, { withExample: true });
   }
 }
 

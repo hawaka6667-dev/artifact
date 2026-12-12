@@ -136,7 +136,7 @@ export const I18N = {
     lblIllustrations: 'Stage 2 自动加载网络配图',
     lblCardTags: '显示顶栏词类/考纲标签',
     lblAutoplay: '切词自动读单词',
-    lblAutoplayEx: '下一层自动读例句',
+    lblAutoplayEx: '切词后/空格随机读例句',
     lblVoiceSource: '主播 / 合成声音源',
     voiceOpts: [
       'Kokoro · 温暖女主播 (Heart)',
@@ -314,7 +314,7 @@ export const I18N = {
     lblIllustrations: 'Auto-Fetch Web Illustrations (Stage 2)',
     lblCardTags: 'Show Top POS & Exam Tags',
     lblAutoplay: 'Auto-Play Word on Switch',
-    lblAutoplayEx: 'Auto-Play Ex 1 on Hint',
+    lblAutoplayEx: 'Auto-Play Ex (After Word & Space Random)',
     lblVoiceSource: 'Host / TTS Voice Source',
     voiceOpts: [
       'Kokoro · Warm Host (Heart)',

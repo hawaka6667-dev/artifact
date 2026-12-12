@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.30.3 (2026-12-12)
+- **Word -> Example Auto-Chain & Space Random Example Playback (`src/app.js`, `src/i18n.js`)**:
+  - **Initial Study Audio Flow**: Every card start (`init`, `advanceNextWord`, `undoLastGrade`, book/category switches, filtered deck study, stubborn/weak drills) now runs `playStudyAudioSequence(card, { withExample: true })`, pronouncing the headword and chaining Example #1 (`240ms` after word finish) whenever `autoPlayExample` is enabled.
+  - **Spacebar Random Example Trigger**: Added `playExampleAt(idx)` and `playRandomExample()` (no immediate repeat across visible cues while `primary.length > 1`, synced with `.playing` indicator across Stage 1 and Stage 2 rows); pressing `Space` toggles Recall/Hint and triggers a random example pronunciation.
+
 ## v0.30.2 (2026-12-12)
 - **Inline Header TeX Code Placement & Visual Ergonomics Calibration**:
   - **Compact Formula Header (`src/app.js`, `styles.css`)**: Moved `.formula-tex-code` from `.formula-caption` up into `.formula-head` between `.formula-title` and `.formula-actions` so the source snippet fills dead whitespace and keeps the formula explanation uncluttered.

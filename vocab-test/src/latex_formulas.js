@@ -22,24 +22,29 @@ const SYMBOL_MAP = {
   to: '→', rightarrow: '→', leftarrow: '←', gets: '←', Leftarrow: '⇐', Rightarrow: '⇒', mapsto: '↦', leftrightarrow: '↔', hookrightarrow: '↪', hookleftarrow: '↩',
   triangle: '△', bmod: 'mod',
   langle: '⟨', rangle: '⟩', lfloor: '⌊', rfloor: '⌋', lceil: '⌈', rceil: '⌉',
-  lVert: '‖', rVert: '‖', '|': '‖', perp: '⊥', parallel: '∥',
+  lVert: '‖', rVert: '‖', Vert: '‖', '|': '‖', perp: '⊥', parallel: '∥',
   therefore: '∴', because: '∵', mid: '∣',
   cdots: '⋯', vdots: '⋮', ddots: '⋱', dots: '…', ldots: '…',
   sum: '∑', prod: '∏', int: '∫', iint: '∬', oint: '∮',
   bigcup: '⋃', bigcap: '⋂', prime: '′', '{': '{', '}': '}',
 };
 
+const FENCE_SYMS = new Set(['|', '‖', '(', ')', '[', ']', '{', '}', '⟨', '⟩', '⌊', '⌋', '⌈', '⌉']);
 const UNDEROVER_OPS = new Set(['sum', 'prod', 'lim', 'sup', 'inf', 'max', 'min', 'argmax', 'argmin', 'bigcup', 'bigcap']);
 const SUBSUP_OPS = new Set(['int', 'iint', 'oint']);
 const ACCENT_MAP = {
-  hat: '^', widehat: '^', bar: '¯', overline: '¯', tilde: '~',
-  vec: '→', dot: '˙', ddot: '¨',
+  hat: '^', widehat: '^', bar: '¯', tilde: '~',
+  vec: '→', dot: '·', ddot: '··',
 };
 const BB_MAP = {
-  R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', E: '𝔼', P: 'ℙ', F: '𝔽', I: '𝕀',
+  A: '𝔸', B: '𝔹', C: 'ℂ', D: '𝔻', E: '𝔼', F: '𝔽', G: '𝔾', H: 'ℍ', I: '𝕀',
+  J: '𝕁', K: '𝕂', L: '𝕃', M: '𝕄', N: 'ℕ', O: '𝕆', P: 'ℙ', Q: 'ℚ', R: 'ℝ',
+  S: '𝕊', T: '𝕋', U: '𝕌', V: '𝕍', W: '𝕎', X: '𝕏', Y: '𝕐', Z: 'ℤ',
 };
 const CAL_MAP = {
-  O: '𝒪', L: 'ℒ', N: '𝒩', F: 'ℱ', H: 'ℋ', D: '𝒟', X: '𝒳', B: 'ℬ', M: 'ℳ',
+  A: '𝒜', B: 'ℬ', C: '𝒞', D: '𝒟', E: 'ℰ', F: 'ℱ', G: '𝒢', H: 'ℋ', I: 'ℐ',
+  J: '𝒥', K: '𝒦', L: 'ℒ', M: 'ℳ', N: '𝒩', O: '𝒪', P: '𝒫', Q: '𝒬', R: 'ℛ',
+  S: '𝒮', T: '𝒯', U: '𝒰', V: '𝒱', W: '𝒲', X: '𝒳', Y: '𝒴', Z: '𝒵',
 };
 
 function escXml(s) {
@@ -84,9 +89,29 @@ function readBracketed(src, i) {
   return [src.slice(i + 1, end), end + 1];
 }
 
-function parseMathNodes(src) {
+function parseMathNodes(src, stopAtRight = false) {
   const nodes = [];
   let i = 0;
+
+  const parseDelimToken = (stretchy = true) => {
+    while (i < src.length && /\s/.test(src[i])) i += 1;
+    if (i >= src.length) return '';
+    if (src[i] === '.') {
+      i += 1;
+      return '';
+    }
+    if (src[i] === '\\') {
+      const m = /^\\([A-Za-z]+|.)/.exec(src.slice(i));
+      if (m) {
+        i += m[0].length;
+        const sym = SYMBOL_MAP[m[1]] || m[1];
+        return `<mo stretchy="${stretchy ? 'true' : 'false'}">${escXml(sym)}</mo>`;
+      }
+    }
+    const ch = src[i];
+    i += 1;
+    return `<mo stretchy="${stretchy ? 'true' : 'false'}">${escXml(ch)}</mo>`;
+  };
 
   const parseNextAtom = () => {
     while (i < src.length && /\s/.test(src[i])) i += 1;
@@ -110,7 +135,7 @@ function parseMathNodes(src) {
       return `<mn>${escXml(num)}</mn>`;
     }
     if (/[A-Za-z]/.test(ch)) return `<mi>${escXml(ch)}</mi>`;
-    if ('()[]'.includes(ch)) return `<mo stretchy="false">${escXml(ch)}</mo>`;
+    if ('()[]|'.includes(ch)) return `<mo stretchy="false">${escXml(ch)}</mo>`;
     return `<mo>${escXml(ch)}</mo>`;
   };
 
@@ -157,13 +182,14 @@ function parseMathNodes(src) {
 
     if (cmd === 'quad') return '<mspace width="0.9em"/>';
     if (cmd === 'qquad') return '<mspace width="1.6em"/>';
-    if (cmd === 'left' || cmd === 'right') {
-      while (i < src.length && /\s/.test(src[i])) i += 1;
-      if (src[i] === '.') { i += 1; return ''; }
-      if (src[i] === '\\') return parseCommand();
-      const ch = src[i] || '';
-      i += 1;
-      return `<mo stretchy="true">${escXml(ch)}</mo>`;
+    if (cmd === 'left') {
+      const openDelim = parseDelimToken(true);
+      const inner = parseMathNodes(src.slice(i), true);
+      i += inner.consumed;
+      return attachScripts(`<mrow>${openDelim}${inner.html}${inner.closeDelim}</mrow>`);
+    }
+    if (cmd === 'right') {
+      return parseDelimToken(true);
     }
     if (cmd === 'frac' || cmd === 'dfrac' || cmd === 'tfrac') {
       const [num, n1] = readBraced(src, i);
@@ -186,10 +212,22 @@ function parseMathNodes(src) {
         : `<msqrt><mrow>${parseMathNodes(rad)}</mrow></msqrt>`;
       return attachScripts(body);
     }
+    if (cmd === 'overline') {
+      const [arg, n1] = readBraced(src, i);
+      i = n1;
+      return attachScripts(`<mrow class="vt-math-overline">${parseMathNodes(arg)}</mrow>`);
+    }
     if (ACCENT_MAP[cmd]) {
       const [arg, n1] = readBraced(src, i);
       i = n1;
-      return attachScripts(`<mover accent="true"><mrow>${parseMathNodes(arg)}</mrow><mo>${escXml(ACCENT_MAP[cmd])}</mo></mover>`);
+      const glyph = ACCENT_MAP[cmd];
+      const accentMo =
+        cmd === 'dot' || cmd === 'ddot'
+          ? `<mo lspace="0" rspace="0" class="vt-math-dot">${escXml(glyph)}</mo>`
+          : cmd === 'widehat'
+          ? `<mo stretchy="true">${escXml(glyph)}</mo>`
+          : `<mo>${escXml(glyph)}</mo>`;
+      return attachScripts(`<mover accent="true"><mrow>${parseMathNodes(arg)}</mrow>${accentMo}</mover>`);
     }
     if (cmd === 'mathbb') {
       const [arg, n1] = readBraced(src, i);
@@ -214,16 +252,16 @@ function parseMathNodes(src) {
       return attachScripts(`<mtext>${escXml(arg)}</mtext>`);
     }
     if (cmd === 'arg') {
-      return attachScripts('<mo>arg</mo>', 'arg');
+      return attachScripts('<mo lspace="0" rspace="0.16em">arg</mo>', 'arg');
     }
     if (cmd === 'pmod') {
       const [arg, n1] = readBraced(src, i);
       i = n1;
-      return `<mo>(</mo><mo>mod</mo><mspace width="0.24em"/><mrow>${parseMathNodes(arg)}</mrow><mo>)</mo>`;
+      return `<mo stretchy="false">(</mo><mo lspace="0" rspace="0.2em">mod</mo><mrow>${parseMathNodes(arg)}</mrow><mo stretchy="false">)</mo>`;
     }
     if (['lim', 'sup', 'inf', 'max', 'min', 'sin', 'cos', 'exp', 'log', 'ln', 'det', 'ker', 'Pr', 'Var', 'Cov', 'arg min', 'argmin', 'argmax'].includes(cmd)) {
       const isOp = UNDEROVER_OPS.has(cmd);
-      return attachScripts(`<mo>${escXml(cmd)}</mo>`, isOp ? cmd : '');
+      return attachScripts(`<mo lspace="0" rspace="0.16em">${escXml(cmd)}</mo>`, isOp ? cmd : '');
     }
     if (cmd === 'begin') {
       const [env, n1] = readBraced(src, i);
@@ -248,7 +286,14 @@ function parseMathNodes(src) {
 
     if (SYMBOL_MAP[cmd]) {
       const sym = SYMBOL_MAP[cmd];
-      const tag = /^[α-ωΑ-Ωℏℓ]$/.test(sym) ? `<mi>${escXml(sym)}</mi>` : `<mo>${escXml(sym)}</mo>`;
+      let tag;
+      if (/^[α-ωΑ-Ωℏℓ]$/.test(sym)) {
+        tag = `<mi>${escXml(sym)}</mi>`;
+      } else if (FENCE_SYMS.has(sym)) {
+        tag = `<mo stretchy="false">${escXml(sym)}</mo>`;
+      } else {
+        tag = `<mo>${escXml(sym)}</mo>`;
+      }
       const opKey = UNDEROVER_OPS.has(cmd) || SUBSUP_OPS.has(cmd) ? cmd : '';
       return attachScripts(tag, opKey);
     }
@@ -260,6 +305,11 @@ function parseMathNodes(src) {
     if (/\s/.test(src[i])) {
       i += 1;
       continue;
+    }
+    if (stopAtRight && /^\\right(?![A-Za-z])/.test(src.slice(i))) {
+      i += 6;
+      const closeDelim = parseDelimToken(true);
+      return { html: nodes.join(''), consumed: i, closeDelim };
     }
     if (src[i] === '{') {
       const [grp, next] = readBraced(src, i);
@@ -279,12 +329,15 @@ function parseMathNodes(src) {
     nodes.push(attachScripts(parseNextAtom()));
   }
 
+  if (stopAtRight) return { html: nodes.join(''), consumed: i, closeDelim: '' };
   return nodes.join('');
 }
 
-export function texToMathML(tex) {
+export function texToMathML(tex, { display = true } = {}) {
   const inner = parseMathNodes(String(tex || '').trim());
-  return `<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="vt-math">${inner}</math>`;
+  const mode = display ? 'block' : 'inline';
+  const cls = display ? 'vt-math' : 'vt-math vt-hero-math';
+  return `<math xmlns="http://www.w3.org/1998/Math/MathML" display="${mode}" class="${cls}">${inner}</math>`;
 }
 
 export const LATEX_FORMULAS = {

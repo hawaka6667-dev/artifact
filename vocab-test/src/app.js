@@ -6,9 +6,9 @@ import { LATEX_DECK } from '../data/latex_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.30.4';
-import { I18N, tr } from './i18n.js?v=0.30.4';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.30.4';
+import { APP_VERSION } from './version.js?v=0.30.5';
+import { I18N, tr } from './i18n.js?v=0.30.5';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.30.5';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -28,7 +28,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.30.4';
+} from './srs.js?v=0.30.5';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -36,9 +36,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.30.4';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.30.4';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.30.4';
+} from './speech.js?v=0.30.5';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.30.5';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.30.5';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -1467,6 +1467,18 @@ function attachOverflowCues(container, overflowExs, baseCount, renderRowFn, lang
   }
 }
 
+function renderLatexSymbolHtml(card) {
+  const cmd = String(card?.latexCmd || '').trim();
+  const sym = String(card?.symbol || '').trim();
+  const needsMathMl =
+    /^\\(?:vec|hat|widehat|bar|overline|tilde|dot|ddot)\{/.test(cmd) ||
+    /[\u0300-\u036f\u20d0-\u20ff]/.test(sym);
+  if (needsMathMl && cmd) {
+    return texToMathML(cmd, { display: false });
+  }
+  return escapeHtml(sym || card?.word || '');
+}
+
 function renderCardFormulaPreview(card, lang) {
   const wrap = $('#card-formula-wrap');
   if (!wrap) return;
@@ -1902,7 +1914,7 @@ function renderCurrentCard() {
       const greekHtml = `<span class="greek-en-map">EN: ${escapeHtml(gInfo.en)} · ${escapeHtml(card.catalogType || '')}</span>`;
       $('#card-subprompt').innerHTML = [cmdHtml, wordHtml, greekHtml].join(' ');
     } else {
-      promptEl.textContent = card.symbol || card.word;
+      promptEl.innerHTML = renderLatexSymbolHtml(card);
       promptEl.classList.add('card-latex-sym');
       const cmdHtml = card.latexCmd ? `<code class="latex-cmd-chip" title="LaTeX command">${escapeHtml(card.latexCmd)}</code>` : '';
       const wordHtml = `<strong class="latex-en-word">${escapeHtml(card.word)}</strong>`;
@@ -2673,7 +2685,7 @@ function renderDeckList() {
         : tr(lang, 'deckLearning');
     const titleHead =
       card.kind === 'latex'
-        ? `<span class="deck-latex-badge">${escapeHtml(card.symbol || '')}</span> <code class="deck-latex-cmd">${escapeHtml(card.latexCmd || '')}</code> <strong>${escapeHtml(card.word)}</strong>`
+        ? `<span class="deck-latex-badge">${renderLatexSymbolHtml(card)}</span> <code class="deck-latex-cmd">${escapeHtml(card.latexCmd || '')}</code> <strong>${escapeHtml(card.word)}</strong>`
         : `<strong>${escapeHtml(card.word)}</strong>`;
     const isCustom = String(card.id || '').startsWith('custom:');
     const canReset = prog.status !== 'new' || prog.stubborn || (prog.forgotCount || 0) > 0 || (prog.fuzzyCount || 0) > 0;

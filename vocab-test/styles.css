@@ -937,6 +937,16 @@ html[data-card-zh-peek="1"] .zh-maskable * {
   border-radius: 5px;
   padding: 0 6px;
 }
+.card-word.card-latex-sym math.vt-hero-math {
+  font-size: inherit;
+  color: inherit;
+  line-height: 1.05;
+}
+.deck-latex-badge math.vt-hero-math {
+  font-size: 1em;
+  color: inherit;
+  line-height: 1;
+}
 
 .deck-latex-cmd {
   font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
@@ -1078,6 +1088,15 @@ math.vt-math {
   font-size: clamp(1.06rem, 2vw, 1.32rem);
   line-height: 1.45;
   color: var(--text-strong);
+}
+math.vt-math .vt-math-overline {
+  border-top: 1.3px solid currentColor;
+  padding-top: 0.08em;
+  margin-top: 0.06em;
+}
+math.vt-math .vt-math-dot {
+  font-weight: 700;
+  line-height: 0.45;
 }
 .formula-caption {
   display: flex;

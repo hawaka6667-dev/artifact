@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.30.5 (2026-12-13)
+- **MathML Core Parser, Accented Headwords & Flattened Wikipedia Math Cleanup**:
+  - **Norm & Bar Delimiter Isolation (`src/latex_formulas.js`)**: Marked bare fences (`|`, `\|`, `(`, `)`, `[`, `]`, `{`, `}`, `\langle`, `\rangle`, `\lfloor`, `\rfloor`, `\lceil`, `\rceil`) with `stretchy="false"` so norms and absolute values inside equations (`\|x\|_1 = \sum_{i=1}^n |x_i|`, `x^* = \arg\min_{x \in \mathcal{C}} \|x - z\|_2`) never stretch unevenly to neighboring `\sum`/`\arg\min` height or trap subscripts; added `\left ... \right` `<mrow>` grouping so explicit stretchy delimiters scope cleanly.
+  - **Wide `\overline{...}`, Crisp `\dot`/`\ddot`, Full `\mathcal`/`\mathbb`, & Word Operator Spacing (`src/latex_formulas.js`, `styles.css`)**: Rendered `\overline{A \cup B}` via CSS `border-top` `.vt-math-overline` spanning the entire group instead of a narrow centered `¯` (`A Ū B`), replaced faint `˙`/`¨` with crisp `.vt-math-dot` dots, completed uppercase `A–Z` in `CAL_MAP` and `BB_MAP` (`\mathcal{C}` -> `𝒞`), and tightened `inf`/`sup`/`arg`/`min` horizontal operator spacing.
+  - **Accented MathML Hero & Deck Symbols (`src/app.js`, `styles.css`)**: Added `renderLatexSymbolHtml(card)` rendering `\hat{x}`, `\bar{x}`, `\tilde{x}`, `\dot{x}`, and `\vec{x}` via inline `<math display="inline" class="vt-math vt-hero-math">` instead of broken combining-diacritic text glyphs (`x⃗`).
+  - **Cleaned Stripped-HTML Wikipedia Math Artifacts (`data/lexicon_enriched.js`)**: Fixed `sample mean bar[2]` (`X¯=1N∑i=1NXi` -> `x̄ = (1/N) ∑ᵢ₌₁ᴺ Xᵢ`), `inner product brackets[4]` (`theL 1`/`onL 2` -> `L¹`/`L²`), `tilde perturbation[2]` (`x~` -> `x̃`), and blank paren placeholders in `mu[0]`, `pi[3]`, `rho[3]`, `zeta[0]`.
+
 ## v0.30.4 (2026-12-12)
 - **Full-Width Sentence Flow & Unified Stage 1 Bottom Footer (`styles.css`, `src/app.js`)**:
   - **Fixed Half-Empty Right Gap (`styles.css`)**: Removed `max-width: 84ch` from `.stage1-ex-body` and `.example-en` so example sentences flow naturally across the full card width up to the `🔊` button instead of wrapping early and leaving dead space on the right.

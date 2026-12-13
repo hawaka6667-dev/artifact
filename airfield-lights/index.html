@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>机坪闪光</title>
+<meta name="claude:search" content="夜间机场灯光的 3D 模型：客机、直升机、无人机和机坪楼标按各自颜色与节奏闪烁。可切换运行阶段、点选灯位看含义，并用时间条比较闪光频率。Airport apron and aircraft anti-collision lighting simulator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* layout: night scene with a light-timing strip under it; a column of flight-progress strips beside it */
+:root{--paper:#e7ebe2;--strip:#f6f7f1;--ink:#17211d;--soft:#566159;--rule:#17211d2e;--mark:#a8550a;
+  --disp:"Barlow Semi Condensed","Noto Sans SC",sans-serif;--body:"Noto Sans SC",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141a17;--strip:#1d2521;--ink:#e3e9e1;--soft:#98a69d;--rule:#e3e9e12e;--mark:#f0a54a;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#141a17;--strip:#1d2521;--ink:#e3e9e1;--soft:#98a69d;--rule:#e3e9e12e;--mark:#f0a54a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font:14px/1.6 var(--body)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 390px;height:100%}
+.stage{display:flex;flex-direction:column;min-width:0;min-height:0;background:#070b12;color:#dbe4ee}
+.tabs{display:flex;flex-wrap:wrap;gap:0 4px;padding:6px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid #ffffff1f;align-items:center}
+.tabs h1{font:700 20px var(--disp);letter-spacing:.06em;margin:0 14px 0 0}
+button{font:500 13px var(--body);cursor:pointer;background:transparent;color:inherit;border:0;padding:6px 10px}
+button:focus-visible{outline:2px solid var(--mark);outline-offset:1px}
+.tabs button{border-bottom:3px solid transparent;color:#93a3b5}
+.tabs button[aria-pressed="true"]{color:#fff;border-bottom-color:#f0a54a}
+.tabs .sp{flex:1}
+.view{position:relative;flex:1;min-height:0}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.hint{position:absolute;left:14px;bottom:8px;font-size:12px;color:#8291a3;pointer-events:none}
+#err{position:absolute;inset:30% 10%;text-align:center}
+.timing{border-top:1px solid #ffffff1f;padding:6px 16px 8px}
+.timing p{margin:0;font-size:12px;color:#8291a3}
+#strip{display:block;width:100%}
+.side{overflow:auto;min-height:0;padding:14px max(16px,env(safe-area-inset-right,0px)) 30px 16px;border-left:1px solid var(--rule)}
+h2{font:700 15px var(--disp);letter-spacing:.08em;margin:0 0 6px;color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.seg button{border:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.note{margin:0 0 14px;color:var(--soft)}
+.fs{background:var(--strip);border:1px solid var(--rule);margin-bottom:6px}
+.fs>button{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;align-items:center;padding:8px 10px}
+.lamp{width:14px;height:14px;border-radius:50%;border:1px solid var(--rule)}
+.fs b{display:block;font-weight:700}
+.fs small{display:block;font:500 12px var(--disp);color:var(--soft);letter-spacing:.03em}
+.state{font:700 13px var(--disp);color:var(--soft);border-left:1px solid var(--rule);padding-left:8px;min-width:3.4em;text-align:center}
+.fs.on .state{color:var(--mark)}
+.fs dl{margin:0;padding:0 10px 10px 34px;display:none}
+.fs.sel{border-color:var(--mark);box-shadow:0 0 0 1px var(--mark)}
+.fs.sel dl{display:block}
+dt{font-size:12px;color:var(--soft);margin-top:6px}dd{margin:0}
+details{margin-top:16px;border-top:1px solid var(--rule);padding-top:8px}
+summary{cursor:pointer;font-weight:700}
+details li{margin-bottom:6px}
+a{color:inherit;overflow-wrap:anywhere}
+@media (max-width:820px){html,body{height:auto}.app{display:block}.stage{height:78vh;min-height:520px}.side{overflow:visible;border-left:0;padding-left:max(16px,env(safe-area-inset-left,0px))}}
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="stage">
+    <nav class="tabs" aria-label="场景">
+      <h1>机坪闪光</h1>
+      <span id="zones"></span>
+      <span class="sp"></span>
+      <button id="slow" aria-pressed="false">慢放 ¼×</button>
+      <button id="pause" aria-pressed="false">暂停</button>
+    </nav>
+    <div class="view">
+      <canvas id="gl" aria-label="夜间机场灯光三维场景"></canvas>
+      <div class="hint">拖动旋转 · 滚轮或双指缩放 · 点灯看含义</div>
+      <div id="err" hidden></div>
+    </div>
+    <div class="timing"><p>闪光时间条：最近 6 秒，右端为现在</p><canvas id="strip"></canvas></div>
+  </main>
+  <aside class="side">
+    <div id="controls"></div>
+    <p class="note" id="note"></p>
+    <h2>灯位</h2>
+    <div id="list"></div>
+    <details>
+      <summary>核对与简化说明</summary>
+      <ul>
+        <li><b>直升机坪灯标有两套规则。</b>材料中的“白、绿、黄”是美国 FAA 的做法。ICAO 附件 14 第 II 卷规定为白色成组闪光。两种都可在“直升机”场景切换。</li>
+        <li><b>“双白一绿”</b>按 FAA 说明是军用机场灯标：两次快速白闪配一次绿闪。</li>
+        <li>闪光节奏取材料所给范围内的代表值，单次脉冲时长为便于看清而加长。真实灯具因机型而异。</li>
+        <li>模型尺寸、机位布局、跑道距离为示意，不按比例。位置灯未模拟各自的可见扇区。</li>
+      </ul>
+      <p>来源：用户提供的材料；<a href="https://en.wikipedia.org/wiki/Aerodrome_beacon" target="_blank" rel="noopener">Wikipedia: Aerodrome beacon</a>；<a href="https://www.bazl.admin.ch/dam/de/sd-web/AyUPxdA39-l2/AN14_V2_cons_en.pdf" target="_blank" rel="noopener">ICAO Annex 14 Vol. II</a></p>
+    </details>
+  </aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const RED='#ff3b30',GRN='#22e07a',WHT='#f4f7ff',YEL='#ffc83d';
+const S={zone:'jet',air:'taxi',heli:'start',cons:'ok',land:true,beacon:true,show:'show',hp:'icao',ab:'civil',sel:null};
+
+/* ---- patterns: (t) -> [brightness 0..1, color] ---- */
+const frac=(t,p)=>((t%p)+p)%p;
+const steady=c=>()=>[1,c];
+const pulse=(p,d,c,off=0)=>t=>[frac(t+off,p)<d?1:0,c];
+const redBeacon=pulse(1.2,.22,RED);
+const strobe=t=>{const x=frac(t,1.1);return[(x<.07||(x>.16&&x<.23))?1:0,WHT]};
+const aero=t=>{
+  if(S.ab==='civil'){const x=frac(t,5);return x<.4?[1,WHT]:(x>2.5&&x<2.9)?[1,GRN]:[0,WHT]}
+  const x=frac(t,5);return(x<.2||(x>.45&&x<.65))?[1,WHT]:(x>2.5&&x<2.95)?[1,GRN]:[0,WHT]};
+const heliBeacon=t=>{
+  if(S.hp==='icao'){const x=frac(t,2);return[(x<.8&&frac(x,.2)<.08)?1:0,WHT]}
+  const x=frac(t,5),i=Math.floor(x/(5/3));return[frac(x,5/3)<.35?1:0,[WHT,GRN,YEL][i]||WHT]};
+const rearBlink=t=>[frac(t,1.4)<.7?1:0,S.cons==='ok'?GRN:YEL];
+const showRGB=(i,j)=>t=>{
+  const w=Math.sin(t*1.4-Math.hypot(i-5.5,j-3)*.9);
+  const c=new THREE.Color().setHSL(frac(t*.07+i*.035,1),.95,.6);
+  return[w>-.3?1:.06,'#'+c.getHexString()]};
+
+/* ---- light types ---- */
+const air=()=>S.air, heli=()=>S.heli;
+const T=[
+ /* airliner */
+ {k:'pos',z:'jet',n:'位置灯（航行灯）',en:'Navigation lights',rate:'常亮',c:RED,on:()=>true,w:'飞机通电后即常亮。左翼尖红、右翼尖绿、翼尖后缘与尾锥白。',m:'让其他飞行器和管制员判断飞机的相对航向与姿态。'},
+ {k:'bcn',z:'jet',n:'红色防撞灯（信标）',en:'Red anti-collision beacon',rate:'约 50 次/分',c:RED,on:()=>['push','taxi','in','rwy','vac'].includes(air()),w:'发动机启动前或准备推出时开启，直到发动机完全关停。机身顶部与腹部各一盏。',m:'告诉地勤：发动机在运转或即将启动，进气道与尾喷口有吸入和灼伤风险。'},
+ {k:'str',z:'jet',n:'白色频闪灯',en:'White strobe lights',rate:'高强度双脉冲',c:WHT,on:()=>air()==='rwy',w:'仅进入跑道准备起飞时开启，落地脱离跑道后立即关闭。左右翼尖后缘与尾锥。',m:'亮度极高。在停机坪或滑行道打开会让周围机组和地勤严重眩目。'},
+ /* helicopter */
+ {k:'hpos',z:'heli',n:'航行灯',en:'Position lights',rate:'常亮',c:GRN,on:()=>true,w:'左红右绿（机身前部两侧或滑橇支架），尾锥末端白。',m:'悬停或低速侧飞时，地面和周边航空器靠它判断机头朝向与水平姿态。'},
+ {k:'hbcn',z:'heli',n:'红色防撞信标',en:'Anti-collision beacon',rate:'约 50 次/分',c:RED,on:()=>heli()!=='power',w:'启动发动机、接合旋翼离合器前开启，直到旋翼完全刹停。垂尾顶端与机腹。',m:'尾桨运转时几乎看不见。垂尾顶端的红灯在夜间标出尾桨危险区。'},
+ {k:'hstr',z:'heli',n:'白色频闪灯（部分机型）',en:'White strobe',rate:'高强度脉冲',c:WHT,on:()=>heli()==='hover',w:'部分机型在尾梁处配置。本模型在悬停时点亮。',m:'提高空中被发现的距离。'},
+ {k:'srch',z:'heli',n:'搜索灯',en:'Searchlight',rate:'常亮光束',c:'#cfe4ff',on:()=>heli()==='hover',w:'警用或海上救援型在机鼻下或机身侧面外挂，如 Spectrolab SX-16 Nightsun。',m:'照亮搜索目标。可切红外模式配合夜视仪使用。'},
+ {k:'hbn',z:'heli',n:'直升机坪识别灯标',en:'Heliport beacon',rate:()=>S.hp==='icao'?'白色四连闪':'白→绿→黄',c:WHT,on:()=>true,w:'直升机坪旁的灯杆上。',m:'让飞行员把直升机坪和固定翼机场区分开。'},
+ {k:'tlof',z:'heli',n:'TLOF 边界灯',en:'Touchdown and lift-off area lights',rate:'常亮',c:GRN,on:()=>true,w:'接地和离地区边缘的嵌入式灯。',m:'用绿色区别于固定翼跑道的白色边灯。'},
+ /* drones */
+ {k:'cfront',z:'uav',n:'航拍机前臂灯',en:'Front arm LEDs',rate:'常亮',c:RED,on:()=>true,w:'DJI Mavic 3 / Air 3 一类机型的两条前机臂。',m:'“前红后绿”的纵向区分，让目视飞手认出机头方向。'},
+ {k:'crear',z:'uav',n:'航拍机后臂状态灯',en:'Rear status LEDs',rate:'慢闪',c:GRN,on:()=>true,w:'后机臂。绿色或黄色慢闪。',m:'兼作飞控状态码，如 GPS 信号弱、低电量告警。'},
+ {k:'cdown',z:'uav',n:'机腹补光灯',en:'Auxiliary bottom light',rate:'常亮',c:WHT,on:()=>S.land,w:'夜间降落时自动亮起。',m:'辅助下视视觉传感器测距。'},
+ {k:'inav',z:'uav',n:'行业机臂端航行灯',en:'Arm-tip nav lights',rate:'常亮',c:GRN,on:()=>true,w:'DJI Matrice 300 / 350 RTK 四臂末端。',m:'红绿灯指示机身朝向。'},
+ {k:'ibcn',z:'uav',n:'行业机白色防撞信标',en:'Drone anti-collision beacon',rate:'频闪',c:WHT,on:()=>S.beacon,w:'机身顶部与腹部。夜间飞行通常须开启，飞控 App 里有独立开关。',m:'FAA Part 107.29 要求 3 法定英里（约 4.8 km）外可见。开关用于避免干扰光学与红外载荷。'},
+ {k:'fc',z:'uav',n:'表演机飞控状态灯',en:'Flight controller LEDs',rate:'常亮',c:YEL,on:()=>S.show==='pre',w:'起飞前检查时可见，起飞前关闭。',m:'避免杂散指示灯破坏空中图案的对比度。'},
+ {k:'rgb',z:'uav',n:'编队表演 RGB 灯阵',en:'RGB show matrix',rate:'逐帧编程',c:'#b98cff',on:()=>S.show==='show',w:'起飞后由地面站控制。',m:'靠 RTK 厘米级定位和无线电同步，逐帧控制每架机的亮灭与颜色。'},
+ /* apron */
+ {k:'ab',z:'apron',n:'机场旋转灯标',en:'Aerodrome beacon',rate:()=>S.ab==='civil'?'白绿交替':'双白一绿',c:GRN,on:()=>true,w:'塔台或航站楼最高处。',m:'夜间或低能见度时，让进近和目视飞行的飞行员从数公里外认出机场。'},
+ {k:'obs',z:'apron',n:'航空障碍灯（慢闪）',en:'Obstruction light, flashing',rate:'30 次/分',c:RED,on:()=>true,w:'航站楼屋顶边缘、登机桥顶部。',m:'标出地面建筑的最高轮廓和净空限制。'},
+ {k:'obs2',z:'apron',n:'航空障碍灯（恒亮）',en:'Obstruction light, steady',rate:'常亮',c:RED,on:()=>true,w:'机坪高杆照明灯柱顶端。',m:'防止滑行或低飞的航空器刮碰。'},
+ {k:'sign',z:'apron',n:'机位编号牌',en:'Stand sign',rate:'背光常亮',c:YEL,on:()=>true,w:'航站楼外墙，对应每个停机位。',m:'让机组确认自己进的是哪个机位。'},
+ {k:'vdgs',z:'apron',n:'目视停靠导引 VDGS',en:'Visual Docking Guidance System',rate:'箭头闪烁',c:YEL,on:()=>air()==='in',w:'编号牌上方。飞机滑入机位时工作。',m:'无人指挥时引导飞行员对准中心线，并在停止线刹停。'},
+ {k:'rwe',z:'apron',n:'跑道边灯（对照）',en:'Runway edge lights',rate:'常亮',c:WHT,on:()=>true,w:'固定翼跑道两侧。',m:'白色边灯，与直升机坪的绿色边界灯对照。'}
+];
+const byK=Object.fromEntries(T.map(t=>[t.k,t]));
+
+const ZONES={
+ jet:{n:'客机',t:[0,4,0],r:62,a:-.75,e:.32},
+ heli:{n:'直升机',t:[-8,5,42],r:40,a:.7,e:.26},
+ uav:{n:'无人机',t:[-34,13,-12],r:46,a:-1.35,e:.12},
+ apron:{n:'机坪楼标',t:[30,12,-8],r:92,a:-1.05,e:.3}
+};
+
+/* ---- scene ---- */
+let renderer;
+const canvas=$('gl');
+if(window.THREE){try{renderer=new THREE.WebGLRenderer({canvas,antialias:true})}catch(e){}}
+if(!renderer){$('err').hidden=false;$('err').textContent='三维场景无法启动（WebGL 或 three.js 不可用）。灯位说明仍可在列表中查看。'}
+const lights=[]; let scene,camera,jet,heliG,rotor,trotor,cone,vd=[],redPL,whitePL,ring;
+const fnOf=(k)=>({pos:null,bcn:redBeacon,str:strobe,hpos:null,hbcn:redBeacon,hstr:strobe,srch:steady('#cfe4ff'),hbn:heliBeacon,tlof:steady(GRN),cfront:steady(RED),crear:rearBlink,cdown:steady(WHT),ibcn:pulse(1,.09,WHT),fc:steady(YEL),ab:aero,obs:pulse(2,1,RED),obs2:steady(RED),sign:steady(YEL),rwe:steady(WHT)})[k];
+
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+scene=new THREE.Scene();scene.background=new THREE.Color('#070b12');scene.fog=new THREE.Fog('#070b12',140,330);
+camera=new THREE.PerspectiveCamera(42,1,.5,800);
+scene.add(new THREE.HemisphereLight('#8fa6c8','#10141c',.75));
+const moon=new THREE.DirectionalLight('#b9c8e6',.45);moon.position.set(-30,60,40);scene.add(moon);
+const mat=(c)=>new THREE.MeshLambertMaterial({color:c});
+const BODY=mat('#8d97a6'),DARK=mat('#3a424f'),WALL=mat('#232c3a');
+const add=(g,m,p,parent=scene,rot)=>{const o=new THREE.Mesh(g,m);o.position.set(...p);if(rot)o.rotation.set(...rot);parent.add(o);return o};
+const box=(s,p,m,par,rot)=>add(new THREE.BoxGeometry(...s),m,p,par,rot);
+const cyl=(a,b,h,p,m,par,rot)=>add(new THREE.CylinderGeometry(a,b,h,20),m,p,par,rot);
+const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+ g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.95)');g.addColorStop(.45,'rgba(255,255,255,.28)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+function lamp(k,p,parent=scene,size=2,color,fn){
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));
+ s.position.set(...p);s.scale.set(size,size,1);parent.add(s);
+ const core=add(new THREE.SphereGeometry(size*.08,8,6),new THREE.MeshBasicMaterial({color:'#222'}),p,parent);
+ lights.push({k,s,core,size,fn:fn||fnOf(k)||steady(color)});
+}
+
+/* ground, stand line, runway */
+add(new THREE.PlaneGeometry(700,700),mat('#10151d'),[0,0,0],scene,[-Math.PI/2,0,0]);
+const paint=new THREE.MeshBasicMaterial({color:'#6d5a22'});
+box([70,.05,.35],[-4,.05,0],paint);box([.5,.05,5],[19.5,.05,0],paint);
+box([220,.08,22],[0,.04,-90],mat('#1b212b'));
+for(let x=-100;x<=100;x+=12){box([5,.05,.4],[x,.12,-90],new THREE.MeshBasicMaterial({color:'#59616d'}))}
+for(let x=-105;x<=105;x+=15){lamp('rwe',[x,.6,-101.5],scene,2);lamp('rwe',[x,.6,-78.5],scene,2)}
+
+/* airliner: nose +x, right wing +z */
+jet=new THREE.Group();scene.add(jet);
+cyl(2,2,26,[0,4,0],BODY,jet,[0,0,Math.PI/2]);
+add(new THREE.SphereGeometry(2,20,14),BODY,[13,4,0],jet).scale.set(2.4,1,1);
+cyl(.45,2,10,[-18,4.6,0],BODY,jet,[0,0,Math.PI/2+.07]).rotation.z=Math.PI/2;
+const slab=(pts,th)=>{const s=new THREE.Shape();pts.forEach(([x,z],i)=>i?s.lineTo(x,z):s.moveTo(x,z));const g=new THREE.ExtrudeGeometry(s,{depth:th,bevelEnabled:false});g.rotateX(Math.PI/2);return g};
+for(const d of[1,-1]){
+ add(slab([[4,d*1.5],[-6,d*19],[-9,d*19],[-4,d*1.5]],.4),BODY,[0,3.6,0],jet);
+ add(slab([[-16,d*.5],[-21,d*7.5],[-23,d*7.5],[-21,d*.5]],.3),BODY,[0,5,0],jet);
+ cyl(1.3,1.1,5,[1.5,2.1,d*6.5],DARK,jet,[0,0,-Math.PI/2]);
+ cyl(.18,.18,2,[-1,1.3,d*2.4],DARK,jet);cyl(.7,.7,.6,[-1,.7,d*2.4],DARK,jet,[Math.PI/2,0,0]);
+}
+const fin=new THREE.Shape();[[-15,5],[-21.5,13],[-24,13],[-21.5,5]].forEach(([x,y],i)=>i?fin.lineTo(x,y):fin.moveTo(x,y));
+add(new THREE.ExtrudeGeometry(fin,{depth:.4,bevelEnabled:false}),BODY,[0,0,-.2],jet);
+cyl(.15,.15,2.6,[13,1.3,0],DARK,jet);cyl(.5,.5,.5,[13,.5,0],DARK,jet,[Math.PI/2,0,0]);
+lamp('pos',[-6,3.6,-19.2],jet,2.6,RED);lamp('pos',[-6,3.6,19.2],jet,2.6,GRN);
+for(const p of[[-9,3.6,-19],[-9,3.6,19],[-23.2,5.1,0]])lamp('pos',p,jet,2,WHT);
+lamp('bcn',[0,6.3,0],jet,5);lamp('bcn',[0,1.8,0],jet,4);
+for(const p of[[-8.2,3.8,-19.2],[-8.2,3.8,19.2],[-23.6,4.7,0]])lamp('str',p,jet,7);
+redPL=new THREE.PointLight(RED,0,32);redPL.position.set(0,7.5,0);jet.add(redPL);
+whitePL=new THREE.PointLight(WHT,0,70);whitePL.position.set(-8,8,0);jet.add(whitePL);
+
+/* terminal, jet bridge, tower, mast */
+box([10,11,66],[34,5.5,-6],WALL);
+for(let z=-36;z<=24;z+=4)box([.1,1.4,2.4],[28.95,4,z],new THREE.MeshBasicMaterial({color:'#3f4c5e'}));
+box([14,2.4,2.4],[21.5,4.4,-9],DARK,scene,[0,.2,0]);cyl(.5,.5,3.4,[17,1.7,-8],DARK);
+for(const z of[-38,-22,-6,10,26])lamp('obs',[29.4,11.5,z],scene,3);
+lamp('obs',[15.5,6.2,-7.8],scene,2.6);
+cyl(1.6,2.4,28,[46,14,-42],WALL);cyl(4,3,4,[46,30,-42],DARK);cyl(.3,.3,3,[46,33.5,-42],DARK);
+lamp('ab',[46,35.6,-42],scene,9);
+cyl(.3,.45,22,[24,11,28],DARK);box([1,.8,5],[24,22,28],DARK);lamp('obs2',[24,23,28],scene,3);
+/* stand sign + VDGS */
+const tex=(txt)=>{const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.fillStyle='#ffc83d';x.fillRect(0,0,256,128);x.fillStyle='#111';x.font='700 90px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,128,68);return new THREE.CanvasTexture(c)};
+add(new THREE.PlaneGeometry(5,2.5),new THREE.MeshBasicMaterial({map:tex('A12')}),[28.9,7,0],scene,[0,-Math.PI/2,0]);
+lamp('sign',[28.5,8.6,0],scene,1.6);
+box([.3,2,4],[28.8,9.8,0],DARK);
+for(const d of[-1,0,1]){lamp('vdgs',[28.4,9.8,d*1.2],scene,1.9,YEL,
+  d===0?()=>{const g=jet.position.x>-.3;return[1,g?RED:YEL]}:t=>[jet.position.x>-.3?1:(frac(t,.7)<.35&&d===1?1:.08),jet.position.x>-.3?RED:YEL])}
+
+/* helicopter */
+heliG=new THREE.Group();heliG.position.set(-6,0,42);scene.add(heliG);
+add(new THREE.SphereGeometry(2,20,14),BODY,[1,3,0],heliG).scale.set(1.9,1.05,1);
+cyl(.35,.8,8,[-6,3.5,0],BODY,heliG,[0,0,Math.PI/2]);
+box([1.4,3,.25],[-10.2,4.8,0],BODY,heliG,[0,0,.35]);box([1,.15,3],[-8.5,3.5,0],BODY,heliG);
+for(const d of[-1,1]){box([6,.2,.2],[.8,.4,d*1.8],DARK,heliG);for(const x of[-.6,2.4])box([.18,1.5,.18],[x,1.1,d*1.6],DARK,heliG,[-d*.3,0,0])}
+cyl(.25,.25,1.2,[.5,5.4,0],DARK,heliG);
+rotor=new THREE.Group();rotor.position.set(.5,6,0);heliG.add(rotor);
+for(let i=0;i<4;i++){const b=new THREE.Group();b.rotation.y=i*Math.PI/2;box([7.5,.08,.45],[3.8,0,0],DARK,b);rotor.add(b)}
+trotor=new THREE.Group();trotor.position.set(-10.3,4.4,.5);heliG.add(trotor);
+box([2.6,.22,.08],[0,0,0],DARK,trotor);box([.22,2.6,.08],[0,0,0],DARK,trotor);
+lamp('hpos',[2,3,-2.3],heliG,1.8,RED);lamp('hpos',[2,3,2.3],heliG,1.8,GRN);lamp('hpos',[-10.9,3.6,0],heliG,1.6,WHT);
+lamp('hbcn',[-10.9,6.6,0],heliG,3.6);lamp('hbcn',[0,.9,0],heliG,3);
+lamp('hstr',[-7,2.9,0],heliG,5);
+lamp('srch',[4.2,1.8,0],heliG,3.2);
+cone=add(new THREE.ConeGeometry(4,16,24,1,true),new THREE.MeshBasicMaterial({color:'#9fbfee',transparent:true,opacity:.11,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}),[0,0,0],heliG);
+{const dir=new THREE.Vector3(.55,-.83,0).normalize();cone.position.set(4.2,1.8,0).addScaledVector(dir,8);cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),dir)}
+add(new THREE.RingGeometry(9,9.5,48),paint,[-6,.06,42],scene,[-Math.PI/2,0,0]);
+for(const [x,w,h] of[[-8.2,.8,6],[-3.8,.8,6],[-6,3.6,.8]])box([w,.05,h],[x,.06,42],paint);
+for(let i=0;i<20;i++){const a=i/20*Math.PI*2;lamp('tlof',[-6+Math.cos(a)*10.5,.35,42+Math.sin(a)*10.5],scene,1.5)}
+cyl(.2,.3,7,[-21,3.5,50],DARK);lamp('hbn',[-21,7.5,50],scene,6);
+
+/* drones */
+function quad(p,sc){const g=new THREE.Group();g.position.set(...p);g.scale.setScalar(sc);scene.add(g);
+ box([1.8,.5,1],[0,0,0],BODY,g);
+ for(const x of[1,-1])for(const z of[1,-1]){box([2,.12,.14],[x*.9,0,z*.8],DARK,g,[0,-x*z*.72,0]);add(new THREE.TorusGeometry(.75,.03,6,24),DARK,[x*1.7,.25,z*1.5],g,[Math.PI/2,0,0])}
+ return g}
+const cons=quad([-32,8,-2],1.2);
+for(const z of[1,-1]){lamp('cfront',[1.7,-.05,z*1.5],cons,1.1);lamp('crear',[-1.7,-.05,z*1.5],cons,1.1)}
+lamp('cdown',[0,-.5,0],cons,1.7);
+const ind=quad([-36,11,-18],2);
+for(const z of[1,-1]){lamp('inav',[1.7,0,z*1.5],ind,.7,z<0?RED:GRN);lamp('inav',[-1.7,0,z*1.5],ind,.7,z<0?RED:GRN)}
+lamp('ibcn',[0,.6,0],ind,2.2);lamp('ibcn',[0,-.6,0],ind,1.8);
+for(let i=0;i<12;i++)for(let j=0;j<7;j++){const p=[-34+((i*7+j)%3-1)*.4,15+j*1.7,-22+i*1.9];
+ lamp('rgb',p,scene,1.6,null,showRGB(i,j));lamp('fc',p,scene,.6)}
+
+ring=new THREE.Group();scene.add(ring);
+}
+
+/* ---- camera ---- */
+const cam={a:-.75,e:.32,r:62,t:[0,4,0]}, goal={a:-.75,e:.32,r:62,t:[0,4,0]};
+function zoneTarget(){const z=ZONES[S.zone];const t=[...z.t];if(S.zone==='jet'){if(S.air==='rwy'){t[2]-=90}if(S.air==='vac'){t[2]-=55}}return t}
+function aim(full){const z=ZONES[S.zone];goal.t=zoneTarget();if(full){goal.a=z.a;goal.e=z.e;goal.r=z.r}}
+const ptr=new Map();let moved=0,pinch=0;
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1)moved=0;pinch=0});
+canvas.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+ if(ptr.size===1){goal.a-=dx*.006;goal.e=Math.max(-.02,Math.min(1.45,goal.e+dy*.005))}
+ else{const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)goal.r=clampR(goal.r*pinch/d);pinch=d}});
+const clampR=r=>Math.max(9,Math.min(220,r));
+const up=e=>{const was=ptr.delete(e.pointerId);pinch=0;if(was&&e.type==='pointerup'&&moved<6&&!ptr.size)pick(e)};
+canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+canvas.addEventListener('wheel',e=>{e.preventDefault();goal.r=clampR(goal.r*Math.exp(e.deltaY*.001))},{passive:false});
+function pick(e){if(!renderer)return;const r=canvas.getBoundingClientRect(),v=new THREE.Vector3();let best=null,bd=22;
+ for(const l of lights){if(!byK[l.k].on()&&l.k!=='str'&&l.k!=='bcn')continue;l.s.getWorldPosition(v).project(camera);if(v.z>1)continue;
+  const d=Math.hypot((v.x+1)/2*r.width-(e.clientX-r.left),(1-v.y)/2*r.height-(e.clientY-r.top));if(d<bd){bd=d;best=l.k}}
+ if(best){S.zone=byK[best].z;S.sel=best;ui();aim(false);const el=$('list').querySelector('.sel');if(el)el.scrollIntoView({block:'nearest'})}}
+
+/* ---- UI ---- */
+const CTRL={
+ jet:[['飞行阶段 flight phase','air',[['park','通电停机'],['push','推出·开车'],['taxi','滑行'],['rwy','进跑道起飞'],['vac','脱离跑道'],['in','滑入机位']]]],
+ heli:[['运行状态','heli',[['power','仅通电'],['start','旋翼运转'],['hover','悬停']]],['直升机坪灯标规则','hp',[['icao','ICAO 白色'],['faa','FAA 白绿黄']]]],
+ uav:[['航拍机状态','cons',[['ok','正常（绿）'],['gps','GPS 弱（黄）']]],['航拍机降落补光','land',[[true,'开'],[false,'关']]],['行业机防撞信标','beacon',[[true,'开'],[false,'关']]],['表演机','show',[['pre','起飞前'],['show','空中表演']]]],
+ apron:[['机场灯标类型','ab',[['civil','民用 白绿'],['mil','军用 双白一绿']]],['停靠导引','air',[['park','待机'],['in','飞机滑入']]]]
+};
+const NOTE={
+ park:'只有位置灯常亮。发动机未启动，红色信标关闭。',push:'红色信标开启：地勤应离开进气道和尾喷口区域。',taxi:'信标与位置灯工作，频闪灯保持关闭，避免眩目。',
+ rwy:'飞机已移到跑道上，白色频闪灯开启。',vac:'刚脱离跑道，频闪灯已关闭，信标仍亮。',in:'VDGS 引导飞机滑入 A12。到停止线时导引变红。'};
+function seg(label,key,opts){const d=document.createElement('div');d.innerHTML=`<h2>${label}</h2>`;const s=document.createElement('div');s.className='seg';
+ for(const[v,n]of opts){const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',S[key]===v);
+  b.onclick=()=>{S[key]=v;if(key==='air'&&jet){jet.position.x=v==='in'?-24:0}ui();aim(false)};s.append(b)}
+ d.append(s);return d}
+let rows=[];
+function ui(){
+ $('zones').replaceChildren(...Object.entries(ZONES).map(([k,z])=>{const b=document.createElement('button');b.textContent=z.n;b.setAttribute('aria-pressed',S.zone===k);b.onclick=()=>{S.zone=k;S.sel=null;ui();aim(true)};return b}));
+ $('controls').replaceChildren(...CTRL[S.zone].map(c=>seg(...c)));
+ $('note').textContent=S.zone==='jet'?NOTE[S.air]:S.zone==='uav'?'从低到高：航拍机、行业巡检机、编队表演机群。':'';
+ rows=T.filter(t=>t.z===S.zone).map(t=>{const d=document.createElement('div');d.className='fs'+(S.sel===t.k?' sel':'');
+  const rate=typeof t.rate==='function'?t.rate():t.rate;
+  d.innerHTML=`<button aria-expanded="${S.sel===t.k}"><span class="lamp"></span><span><b>${t.n}</b><small>${t.en} · ${rate}</small></span><span class="state">${t.on()?'工作':'关闭'}</span></button><dl><dt>位置与时机</dt><dd>${t.w}</dd><dt>含义</dt><dd>${t.m}</dd></dl>`;
+  d.classList.toggle('on',t.on());d.querySelector('button').onclick=()=>{S.sel=S.sel===t.k?null:t.k;ui()};return{t,el:d,lamp:d.querySelector('.lamp')}});
+ $('list').replaceChildren(...rows.map(r=>r.el));
+ sizeStrip();
+}
+let speed=1,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('slow').onclick=e=>{speed=speed===1?.25:1;e.target.setAttribute('aria-pressed',speed<1);e.target.textContent=speed<1?'恢复 1×':'慢放 ¼×'};
+const pb=$('pause'),pl=()=>{pb.textContent=paused?'播放闪光':'暂停'};pb.onclick=()=>{paused=!paused;pl()};pl();
+
+/* representative pattern for list lamp and timing strip */
+const REP={pos:()=>[1,RED],hpos:()=>[1,GRN],inav:()=>[1,GRN],rgb:t=>showRGB(5,3)(t),vdgs:t=>[frac(t,.7)<.35?1:0,YEL]};
+const rep=t=>REP[t.k]||fnOf(t.k);
+const sc=$('strip'),sx=sc.getContext('2d');let sw=0,sh=0;
+function sizeStrip(){const n=T.filter(t=>t.z===S.zone).length,d=Math.min(devicePixelRatio,2),rh=n>6?11:15;sw=sc.clientWidth;sh=n*rh;sc.style.height=sh+'px';sc.width=sw*d;sc.height=sh*d;sx.setTransform(d,0,0,d,0,0)}
+function drawStrip(now){sx.clearRect(0,0,sw,sh);const list=T.filter(t=>t.z===S.zone),rh=sh/list.length,L=Math.min(150,sw*.36),W=sw-L;
+ sx.font=`${rh>12?11:9.5}px "Noto Sans SC",sans-serif`;sx.textBaseline='middle';
+ list.forEach((t,i)=>{const y=i*rh,on=t.on(),f=rep(t);sx.fillStyle=t.k===S.sel?'#f0a54a':on?'#c3cfdc':'#5d6b7c';sx.fillText(t.n,0,y+rh/2,L-8);
+  sx.fillStyle='#ffffff12';sx.fillRect(L,y+rh/2,W,1);if(!on)return;
+  for(let x=0;x<W;x+=2){const[b,c]=f(now-6*(1-x/W));if(b>.3){sx.fillStyle=c;sx.fillRect(L+x,y+2,2,rh-4)}}})}
+
+let t=.05,last=performance.now();
+function frame(ms){const dt=Math.min(.05,(ms-last)/1000);last=ms;if(!paused)t+=dt*speed;
+ for(const r of rows){const[b,c]=r.t.on()?rep(r.t)(t):[0,'#000'];r.lamp.style.background=b>.3?c:'transparent'}
+ drawStrip(t);
+ if(renderer){
+  const k=1-Math.pow(.002,dt);cam.a+=(goal.a-cam.a)*k;cam.e+=(goal.e-cam.e)*k;cam.r+=(goal.r-cam.r)*k;cam.t=cam.t.map((v,i)=>v+(goal.t[i]-v)*k);
+  const d=paused?0:dt*speed;
+  jet.position.z=S.air==='rwy'?-90:S.air==='vac'?-55:0;
+  if(S.air==='in'){jet.position.x=Math.min(0,jet.position.x+d*4)}else jet.position.x=0;
+  heliG.position.y+=((S.heli==='hover'?8:0)-heliG.position.y)*k;
+  if(S.heli!=='power'){rotor.rotation.y+=d*11;trotor.rotation.z+=d*23}
+  cone.visible=S.heli==='hover';
+  for(const l of lights){const ty=byK[l.k],[b,c]=ty.on()?l.fn(t):[0,'#000'],sel=S.sel===l.k;
+   l.s.visible=b>0;l.s.material.color.set(c);l.s.material.opacity=b;const z=l.size*(sel?1.5:1);l.s.scale.set(z,z,1);
+   l.core.material.color.set(b>.3?c:sel?'#f0a54a':'#232a34');l.core.scale.setScalar(sel&&b<=.3?2.2:1)}
+  redPL.intensity=byK.bcn.on()?redBeacon(t)[0]*2.2:0;whitePL.intensity=byK.str.on()?strobe(t)[0]*2.5:0;
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(canvas.width!==Math.floor(w*renderer.getPixelRatio())||canvas.height!==Math.floor(h*renderer.getPixelRatio())){renderer.setSize(w,h,false)}
+  camera.aspect=w/h;camera.updateProjectionMatrix();const fit=Math.max(1,1.15/camera.aspect);
+  const R=cam.r*fit,[tx,ty,tz]=cam.t;camera.position.set(tx+R*Math.cos(cam.e)*Math.sin(cam.a),ty+R*Math.sin(cam.e),tz+R*Math.cos(cam.e)*Math.cos(cam.a));camera.lookAt(tx,ty,tz);
+  renderer.render(scene,camera)}
+ requestAnimationFrame(frame)}
+addEventListener('resize',sizeStrip);
+ui();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

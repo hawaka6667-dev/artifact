@@ -27,6 +27,7 @@ export const I18N = {
       neuro: '梦境与神经',
       latex: 'LaTeX 符号',
       claude: 'Claude 补充词',
+      meteo: '大气与观星气象',
     },
     bookCats: {
       astro: { 1: '分类 1 · 88星座', 2: '分类 2 · 恒星拜耳', 3: '分类 3 · 其他天体', all: '全部分类' },
@@ -35,6 +36,7 @@ export const I18N = {
       regions: { 1: '分类 1 · 非洲与中东', 2: '分类 2 · 欧亚与拉美', 3: '分类 3 · 加勒比与大洋洲', all: '全部地区' },
       neuro: { 1: '分类 1 · 神经解剖与递质', 2: '分类 2 · 认知、心理与现象学', 3: '分类 3 · 系统工程与计算神经', all: '全部术语' },
       latex: { 1: '分类 1 · 希腊字母与常数', 2: '分类 2 · 算子、关系、逻辑与集合', 3: '分类 3 · ML记号、定界符与排版', all: '全部符号' },
+      meteo: { 1: '分类 1 · 大气分层与流星物理', 2: '分类 2 · WMO云属与观星窗口', 3: '分类 3 · 大气光学与气象判读', all: '全部术语' },
     },
     catShort: ['分类 1', '分类 2', '分类 3'],
     allCatsFilter: '{book} · 全部 ({total})',
@@ -205,6 +207,7 @@ export const I18N = {
       neuro: 'Dreams & Neuro',
       latex: 'LaTeX Symbols',
       claude: 'Claude CS Verbs',
+      meteo: 'Atmosphere & Meteo',
     },
     bookCats: {
       astro: { 1: 'Cat 1 · 88 Constellations', 2: 'Cat 2 · Bayer Stars', 3: 'Cat 3 · Deep Sky', all: 'All Categories' },
@@ -213,6 +216,7 @@ export const I18N = {
       regions: { 1: 'Cat 1 · Africa & MidEast', 2: 'Cat 2 · Eurasia & LatAm', 3: 'Cat 3 · Caribbean & Oceania', all: 'All Regions' },
       neuro: { 1: 'Cat 1 · Neurobiology & Anatomy', 2: 'Cat 2 · Cognition & Phenomenology', 3: 'Cat 3 · Systems & Comp. Neuro', all: 'All Neuro' },
       latex: { 1: 'Cat 1 · Greek & Constants', 2: 'Cat 2 · Operators, Logic & Sets', 3: 'Cat 3 · ML Notation & Formatting', all: 'All Symbols' },
+      meteo: { 1: 'Cat 1 · Layers & Meteor Physics', 2: 'Cat 2 · WMO Clouds & Windows', 3: 'Cat 3 · Optics & Forecasting', all: 'All Meteo' },
     },
     catShort: ['Cat 1', 'Cat 2', 'Cat 3'],
     allCatsFilter: '{book} · All ({total})',

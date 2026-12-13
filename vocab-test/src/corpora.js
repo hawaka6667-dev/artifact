@@ -15,6 +15,7 @@ export const BOOK_TO_DOMAIN = {
   neuro: 'neuro',
   latex: 'math',
   claude: 'cs',
+  meteo: 'meteo',
 };
 
 export const DOMAIN_PROFILES = {
@@ -145,6 +146,17 @@ export const DOMAIN_PROFILES = {
     seSites: [],
     useFreeDict: true,
     oaField: '',
+  },
+  meteo: {
+    id: 'meteo',
+    shortLabel: 'Atmosphere & Meteo',
+    sourceTag: 'WMO Cloud Atlas · NASA · Earth/Astro SE',
+    label: '大气分层、WMO云属与观星气象 (WMO · NASA · Earth/Astro SE)',
+    hint: 'atmosphere meteorology clouds optical depth skyglow',
+    seSites: ['astronomy', 'earthscience', 'physics'],
+    useNasa: true,
+    useWikiSections: ['Formation', 'Appearance', 'Observation', 'Forecasting', 'Properties', 'Etymology'],
+    oaField: '19',
   },
 };
 
@@ -510,6 +522,28 @@ const ILLUS_QUERY_ALIASES = {
   dopaminergic: 'Dopamine',
   cholinergic: 'Acetylcholine',
   noradrenergic: 'Norepinephrine',
+  nimbostratus: 'Nimbostratus cloud',
+  cumulonimbus: 'Cumulonimbus cloud',
+  stratus: 'Stratus cloud',
+  stratocumulus: 'Stratocumulus cloud',
+  altostratus: 'Altostratus cloud',
+  altocumulus: 'Altocumulus cloud',
+  cirrus: 'Cirrus cloud',
+  cirrostratus: 'Cirrostratus halo cloud',
+  cirrocumulus: 'Cirrocumulus cloud',
+  cumulus: 'Cumulus cloud',
+  virga: 'Virga cloud rain',
+  skyglow: 'Light pollution skyglow Milky Way',
+  'bortle scale': 'Bortle scale night sky Milky Way',
+  'meteor train': 'Persistent meteor train Perseids',
+  'optical depth': 'Atmospheric scattering sunlight clouds',
+  'mie scattering': 'Crepuscular rays Mie scattering',
+  'rayleigh scattering': 'Rayleigh scattering blue sky sunset',
+  'infrared imagery': 'Satellite infrared weather cloud map',
+  'visible imagery': 'Earth clouds satellite visible view',
+  'astronomical seeing': 'Astronomical observatory telescope night sky',
+  'temperature inversion': 'Temperature inversion valley fog clouds',
+  'dew point': 'Dew drops morning condensation',
 };
 
 const BAD_ILLUS_URL_RE = /\.(ogv|webm|mp3|ogg|pdf|tif|tiff)(\?|$)|commons-logo|wikipedia-logo|ambox|padlock|edit-clear|question_book|symbol_book|nuvola_apps|crystal_clear/i;

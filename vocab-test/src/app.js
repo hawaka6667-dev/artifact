@@ -4,11 +4,12 @@ import { REGIONS_DECK } from '../data/regions_deck.js';
 import { NEURO_DECK } from '../data/neuro_deck.js';
 import { LATEX_DECK } from '../data/latex_deck.js';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
+import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.30.5';
-import { I18N, tr } from './i18n.js?v=0.30.5';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.30.5';
+import { APP_VERSION } from './version.js?v=0.31.0';
+import { I18N, tr } from './i18n.js?v=0.31.0';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.31.0';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -28,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.30.5';
+} from './srs.js?v=0.31.0';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -36,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.30.5';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.30.5';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.30.5';
+} from './speech.js?v=0.31.0';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.31.0';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.31.0';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -68,6 +69,7 @@ const BOOKS = {
   neuro: { id: 'neuro', name: '梦境与神经', runs: I18N.zh.bookCats.neuro },
   latex: { id: 'latex', name: 'LaTeX 符号', runs: I18N.zh.bookCats.latex },
   claude: { id: 'claude', name: 'Claude 补充词', runs: I18N.zh.bookCats.claude },
+  meteo: { id: 'meteo', name: '大气与观星气象', runs: I18N.zh.bookCats.meteo },
 };
 
 const EXTERNAL_DICTS = [
@@ -89,6 +91,7 @@ const REGIONS_CARDS = REGIONS_DECK.map((c) => ({ ...c, book: 'regions' }));
 const NEURO_CARDS = NEURO_DECK.map((c) => ({ ...c, book: 'neuro' }));
 const LATEX_CARDS = LATEX_DECK.map((c) => ({ ...c, book: 'latex' }));
 const CLAUDE_CARDS = CLAUDE_DECK.map((c) => ({ ...c, book: 'claude' }));
+const METEO_CARDS = METEO_DECK.map((c) => ({ ...c, book: 'meteo' }));
 
 const BOOK_CARD_MAP = {
   astro: ASTRO_CARDS,
@@ -97,6 +100,7 @@ const BOOK_CARD_MAP = {
   neuro: NEURO_CARDS,
   latex: LATEX_CARDS,
   claude: CLAUDE_CARDS,
+  meteo: METEO_CARDS,
 };
 
 const state = loadState();
@@ -131,7 +135,7 @@ const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
 function allCardsAllBooks() {
-  return [...ASTRO_CARDS, ...LUNAR_CARDS, ...REGIONS_CARDS, ...NEURO_CARDS, ...LATEX_CARDS, ...CLAUDE_CARDS, ...(state.customCards || [])];
+  return [...ASTRO_CARDS, ...LUNAR_CARDS, ...REGIONS_CARDS, ...NEURO_CARDS, ...LATEX_CARDS, ...CLAUDE_CARDS, ...METEO_CARDS, ...(state.customCards || [])];
 }
 
 function cardsForBook(bookId) {
@@ -189,7 +193,7 @@ const GREEK_ALPHABET_INFO = {
   omega: { upper: 'Ω', lower: 'ω', upperCmd: '\\Omega', lowerCmd: '\\omega', en: 'O / ō (long o)' },
 };
 
-const BOOK_ORDER = ['astro', 'lunar', 'regions', 'neuro', 'latex', 'claude'];
+const BOOK_ORDER = ['astro', 'lunar', 'regions', 'neuro', 'latex', 'claude', 'meteo'];
 
 const WORD_ABBR_INFO = {
   // Acronyms / abbreviations -> full expansion (so user immediately knows what it abbreviates)
@@ -504,6 +508,12 @@ function scoreExampleCue(ex, card) {
     if (/PubMed|Biology SE|Medical SE|CogSci SE|Wiki · (Function|Anatomy)/i.test(src)) score += 44;
     else if (/Wikipedia|Nature|Frontiers|OpenAlex/i.test(src)) score += 26;
     if (/neuron|synap|cortex|hippocamp|amygdala|REM|sleep|dream|cholinergic|dopamin|consolidation|oscillation|attractor|inference|phenomenol/i.test(en)) {
+      score += 24;
+    }
+  } else if (domainId === 'meteo') {
+    if (/WMO|METAR|IMO|AMS|Observing|Windy|ALMA|NASA/i.test(src)) score += 45;
+    else if (/Meteor|Optics|Radiative|Wikipedia|OpenAlex/i.test(src)) score += 28;
+    if (/troposphere|mesosphere|cumulonimbus|nimbostratus|stratus|optical depth|skyglow|mie scattering|cloud base|dew point|airmass|bortle|seeing|transparency/i.test(en)) {
       score += 24;
     }
   } else if (domainId === 'math' || domainId === 'bio' || domainId === 'med' || domainId === 'chem' || domainId === 'cs') {

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.31.0 (2026-12-13)
+- **New Book · Atmospheric Layers, WMO Clouds & Observing Meteorology (`meteo`, 52 terms)**:
+  - **Structured 3-Category Curriculum (`data/meteo_deck.js`, `data/lexicon_enriched.js`)**:
+    - **Cat 1 · 大气分层与流星物理 (`18` terms)**: `Troposphere`, `Tropopause`, `Stratosphere`, `Stratopause`, `Mesosphere`, `Mesopause`, `Thermosphere`, `Exosphere`, `Ionosphere`, `Kármán line`, `Ablation`, `Meteoroid`, `Meteor train`, `Bolide`, `Radiant`, `Lapse rate`, `ZHR`, `Limiting magnitude`.
+    - **Cat 2 · WMO 云属与观星窗口 (`17` terms)**: All 10 WMO cloud genera with official abbreviations (`Nimbostratus` `Ns`, `Cumulonimbus` `Cb`, `Stratus` `St`, `Stratocumulus` `Sc`, `Altostratus` `As`, `Altocumulus` `Ac`, `Cirrus` `Ci`, `Cirrostratus` `Cs`, `Cirrocumulus` `Cc`, `Cumulus` `Cu`) plus `Cloud base`, `Ceiling` (`CIG · >4/8` polysemy warning vs indoor ceiling), `Overcast` (`OVC · 8/8`), `Cloud-free corridor`, `Low clouds`, `Virga`, and `Temperature inversion`.
+    - **Cat 3 · 大气光学与气象判读 (`17` terms)**: `Optical depth` (`τ`), `Optical thickness`, `Mie scattering`, `Rayleigh scattering`, `Skyglow`, `Atmospheric extinction`, `Airmass` (`X = sec z`), `Astronomical seeing`, `Transparency`, `Bortle scale`, `Scintillation`, `Infrared imagery` (`IR`), `Visible imagery` (`VIS`), `Dew point` (`Td`), `Precipitable water` (`PWV`), `Oktas`, and `METAR`.
+  - **Live Corpus & Illustration Integration (`src/corpora.js`, `src/app.js`, `src/i18n.js`, `index.html`)**: Added `meteo` domain profile (`WMO Cloud Atlas · NASA · Earth/Astro SE`), `ILLUS_QUERY_ALIASES` for live Stage 2 cloud/sky photos, bilingual category metadata, and example relevance scoring.
+
 ## v0.30.5 (2026-12-13)
 - **MathML Core Parser, Accented Headwords & Flattened Wikipedia Math Cleanup**:
   - **Norm & Bar Delimiter Isolation (`src/latex_formulas.js`)**: Marked bare fences (`|`, `\|`, `(`, `)`, `[`, `]`, `{`, `}`, `\langle`, `\rangle`, `\lfloor`, `\rfloor`, `\lceil`, `\rceil`) with `stretchy="false"` so norms and absolute values inside equations (`\|x\|_1 = \sum_{i=1}^n |x_i|`, `x^* = \arg\min_{x \in \mathcal{C}} \|x - z\|_2`) never stretch unevenly to neighboring `\sum`/`\arg\min` height or trap subscripts; added `\left ... \right` `<mrow>` grouping so explicit stretchy delimiters scope cleanly.

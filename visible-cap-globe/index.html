@@ -39,6 +39,9 @@
   .custom input { width: 9em; font-variant-numeric: tabular-nums; }
   .custom button { border: 0; background: var(--accent2); color: #04121c; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
   .custom .err { color: var(--accent); }
+  #panel { max-height: 64vh; overflow-y: auto; }
+  .cloudbox { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .cloudbox .note { font-size: 11px; color: var(--muted); margin-top: 6px; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
   .stats div { background: rgba(127,127,127,.12); border-radius: 8px; padding: 6px 8px; }
   .stats b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; }
@@ -82,6 +85,21 @@
     <div><span class="lbl" data-i18n="capArea"></span><b id="sOut"></b></div>
   </div>
   <div class="chips" id="chips"></div>
+  <div class="cloudbox">
+    <div class="lbl" data-i18n="cloudTitle"></div>
+    <div class="custom">
+      <label for="cNum" data-i18n="cloudH"></label>
+      <input id="cNum" type="number" min="0.05" step="any" inputmode="decimal" value="2">
+      <span>km</span>
+    </div>
+    <div class="chips" id="cChips"></div>
+    <div class="stats">
+      <div><span class="lbl" data-i18n="cloudR"></span><b id="cR"></b></div>
+      <div><span class="lbl" data-i18n="cloudF"></span><b id="cF"></b></div>
+      <div><span class="lbl" data-i18n="cloudA"></span><b id="cA"></b></div>
+    </div>
+    <div class="note" data-i18n="cloudNote"></div>
+  </div>
   <div class="tog">
     <label><input type="checkbox" id="tCone" checked><span data-i18n="cone"></span></label>
     <label><input type="checkbox" id="tGrid" checked><span data-i18n="grid"></span></label>
@@ -113,6 +131,9 @@ const I18N = {
     title: '可见球冠地球', subtitle: '站得越高，看到的地球表面占比越大 · 拖动旋转，滚轮缩放',
     height: '观察高度', custom: '自定义高度', go: '设定', range: '范围 1 m – 400,000 km', frac: '可见表面占比', horizonDist: '地平线距离', halfAngle: '球冠半角', capArea: '可见面积',
     cone: '视线锥', grid: '经纬网', spin: '自转',
+    cloudTitle: '云层（天空盒）：从你的海拔能看到多少云', cloudH: '云层高度', cloudR: '可见云层半径', cloudF: '占整层云', cloudA: '可见云层面积',
+    cloudNote: '几何上限：只算地球曲率遮挡，不计雾霾、能见度和大气折射。球上白色罩面为示意，高度已放大。',
+    cu: '积云 2 km', as: '高层云 5 km', ci: '卷云 10 km', nlc: '夜光云 82 km',
     person: '人 1.7 m', pyramid: '吉萨金字塔', tower: '哈利法塔', hotair: '热气球 1 km', plane: '客机', balloon: '平流层气球', iss: '空间站', geo: '同步轨道', moon: '月球距离',
     km: 'km', m: 'm',
   },
@@ -120,6 +141,9 @@ const I18N = {
     title: 'Visible-Cap Globe', subtitle: 'The higher you go, the larger the share of Earth you can see · drag to rotate, scroll to zoom',
     height: 'Altitude', custom: 'Custom altitude', go: 'Set', range: 'Range 1 m – 400,000 km', frac: 'Visible surface', horizonDist: 'Horizon distance', halfAngle: 'Cap half-angle', capArea: 'Visible area',
     cone: 'Sight cone', grid: 'Graticule', spin: 'Auto-spin',
+    cloudTitle: 'Cloud layer (skybox): how much cloud can you see from here', cloudH: 'Cloud height', cloudR: 'Visible cloud radius', cloudF: 'Share of layer', cloudA: 'Visible cloud area',
+    cloudNote: 'Geometric upper bound: Earth\'s curvature only, ignoring haze, visibility and refraction. The white veil on the globe is schematic, with height exaggerated.',
+    cu: 'Cumulus 2 km', as: 'Altostratus 5 km', ci: 'Cirrus 10 km', nlc: 'Noctilucent 82 km',
     person: 'Person 1.7 m', pyramid: 'Great Pyramid', tower: 'Burj Khalifa', hotair: 'Hot-air balloon', plane: 'Airliner', balloon: 'Stratospheric balloon', iss: 'ISS', geo: 'Geostationary', moon: 'Moon distance',
     km: 'km', m: 'm',
   },
@@ -198,7 +222,16 @@ const coneMat = new THREE.LineBasicMaterial({ color: 0x5ec8ff, transparent: true
 const obsGeo = new THREE.BufferGeometry(); obsGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 1, 0], 3));
 const obs = new THREE.Points(obsGeo, new THREE.PointsMaterial({ color: 0xff4d6d, size: 11, sizeAttenuation: false }));
 scene.add(obs);
-let capMesh, rim, cone;
+let capMesh, rim, cone, cloudMesh, cloudRim;
+let curC = 2;                                   // cloud layer height, km
+const CLOUDS = [{ id: 'cu', h: 2 }, { id: 'as', h: 5 }, { id: 'ci', h: 10 }, { id: 'nlc', h: 82 }];
+const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false });
+const cloudRimMat = new THREE.LineBasicMaterial({ color: 0xffffff });
+// two points at heights h and c see each other when central angle <= acos(R/(R+h)) + acos(R/(R+c))
+function calcCloud(h, c) {
+  const phi = Math.acos(R / (R + h)) + Math.acos(R / (R + c)), frac = (1 - Math.cos(phi)) / 2;
+  return { phi, ground: R * phi, frac, area: 4 * Math.PI * (R + c) * (R + c) * frac };
+}
 
 function rebuild(h) {
   const { theta } = calc(h);
@@ -206,6 +239,8 @@ function rebuild(h) {
   if (capMesh) { dyn.remove(capMesh); capMesh.geometry.dispose(); }
   if (rim) { dyn.remove(rim); rim.geometry.dispose(); }
   if (cone) { dyn.remove(cone); cone.geometry.dispose(); }
+  if (cloudMesh) { dyn.remove(cloudMesh); cloudMesh.geometry.dispose(); }
+  if (cloudRim) { dyn.remove(cloudRim); cloudRim.geometry.dispose(); }
   const th = Math.max(theta, 1e-5);
   capMesh = new THREE.Mesh(new THREE.SphereGeometry(1.0015, 96, 8, 0, Math.PI * 2, 0, th), capMat);
   dyn.add(capMesh);
@@ -216,6 +251,10 @@ function rebuild(h) {
   cone = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(cp), coneMat);
   cone.visible = document.getElementById('tCone').checked; dyn.add(cone);
   obs.position.set(0, D, 0);
+  const cph = Math.min(Math.max(calcCloud(h, curC).phi, 1e-5), Math.PI), rc = 1 + Math.max(curC / R, 0.006);
+  cloudMesh = new THREE.Mesh(new THREE.SphereGeometry(rc, 96, 12, 0, Math.PI * 2, 0, cph), cloudMat); dyn.add(cloudMesh);
+  const cp2 = []; for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; cp2.push(new THREE.Vector3(Math.sin(cph) * rc * Math.cos(a), Math.cos(cph) * rc, Math.sin(cph) * rc * Math.sin(a))); }
+  cloudRim = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(cp2), cloudRimMat); dyn.add(cloudRim);
 }
 
 /* ---------- UI ---------- */
@@ -232,6 +271,11 @@ function update(h, fromSlider) {
   $('dOut').textContent = fmtLen(r.dist);
   $('aOut').textContent = (r.theta * 180 / Math.PI).toFixed(r.theta < 0.01 ? 4 : 2) + '°';
   $('sOut').textContent = fmt(r.area, 4) + ' ' + t('km') + '²';
+  const cl = calcCloud(curH, curC);
+  $('cR').textContent = fmtLen(cl.ground);
+  $('cF').textContent = fmtPct(cl.frac);
+  $('cA').textContent = fmt(cl.area, 4) + ' ' + t('km') + '²';
+  document.querySelectorAll('#cChips button').forEach(b => b.classList.toggle('on', +b.dataset.h === curC));
   document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('on', b.dataset.id === activePreset));
   drawCurve();
 }
@@ -243,11 +287,20 @@ function buildChips() {
     $('chips').appendChild(b);
   });
 }
+function buildCloudChips() {
+  $('cChips').innerHTML = '';
+  CLOUDS.forEach(p => {
+    const b = document.createElement('button'); b.dataset.h = p.h; b.textContent = t(p.id);
+    b.onclick = () => { curC = p.h; $('cNum').value = p.h; update(curH, true); };
+    $('cChips').appendChild(b);
+  });
+}
+$('cNum').addEventListener('input', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 0.05) { curC = Math.min(v, 1000); update(curH, true); } });
 function applyLang() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));
   document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
-  document.title = t('title'); buildChips(); update(curH, true);
+  document.title = t('title'); buildChips(); buildCloudChips(); update(curH, true);
   try { localStorage.setItem('vcg-lang', lang); } catch (e) {}
 }
 document.querySelectorAll('#lang button').forEach(b => b.onclick = () => { lang = b.dataset.l; applyLang(); });

@@ -163,6 +163,11 @@ section{display:flex;flex-direction:column;gap:16px}
 .cp{padding:0 4px;border:1px solid var(--rule);color:var(--fg)}
 .cp.unknown{border-style:dashed}
 .cp.natural{border-color:var(--accent)}
+.orbl{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.orbl .btn{text-align:left}
+.orbl .btn[disabled]{opacity:.6;cursor:not-allowed;border-style:dotted}
+.orbi{font:12px/1.55 var(--mono);color:var(--muted);margin-top:10px}
+.orbi b{color:var(--fg);font-weight:600}
 .bodies{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .phb{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:calc(100% - 24px);font:500 11px/1.4 var(--mono);color:var(--stage-fg);background:rgba(10,12,15,.8);border:1px dashed var(--stage-accent);padding:6px 10px;text-align:center;pointer-events:none}
 .modal{position:fixed;inset:0;z-index:40;background:rgba(5,7,9,.62);display:flex;justify-content:center;align-items:flex-start;overflow:auto;
@@ -264,6 +269,12 @@ section{display:flex;flex-direction:column;gap:16px}
         <label class="sel mo"><span data-i18n="dataL">数据图层</span><select id="dataSel"></select></label>
         <div class="topoleg" id="topoLeg" hidden><div class="bar" id="topoBar"></div><div class="ends"><span id="topoLo"></span><span id="topoHi"></span></div><p id="topoNote"></p></div>
         <label class="chk mo"><input type="checkbox" id="lRelief" checked><span data-i18n="lRelief">起伏明暗（由图像推算）</span></label>
+      </div>
+      <div class="grp" id="orbGrp" hidden>
+        <h3 data-i18n="orbH">轨道</h3>
+        <label class="chk"><input type="checkbox" id="lOrb" checked><span data-i18n="lOrb">显示轨道</span></label>
+        <div class="orbl" id="orbList"></div>
+        <div class="orbi" id="orbInfo"></div>
       </div>
       <div class="grp no">
         <h3 data-i18n="featH">地名</h3>
@@ -480,7 +491,7 @@ var BODIES={
   src:{zh:'NASA-3D-Resources 的 “Jupiter - Ganymede”，1440×720，拼图。经度与投影中心、方向我还没核实，所以暂时不放地名。',en:'“Jupiter - Ganymede” from NASA-3D-Resources, 1440×720 mosaic. I have not verified its central meridian or longitude direction, so no features are placed yet.'}},
  callisto:{n:{zh:'木卫四 Callisto',en:'Callisto'},cp:'unknown',R:2410.3,Rp:2410.3,rot:'16.69 d',tilt:'≈0°',tex:'callisto.jpg',col:0x6f655a,
   src:{zh:'NASA-3D-Resources 的 “Jupiter - Callisto”，1440×720，拼图。经度与投影中心、方向我还没核实，所以暂时不放地名。',en:'“Jupiter - Callisto” from NASA-3D-Resources, 1440×720 mosaic. I have not verified its central meridian or longitude direction, so no features are placed yet.'}},
- saturn:{n:{zh:'土星',en:'Saturn'},tag:'workaround',note:{zh:'土星环和北极六边形是示意（workaround）：环的半径来自维基百科的环表，明暗和颜色是我估计的；六边形是按纬度约 78°、边长约 14,500 km 画出的线，经度相位随意。没有环影与行星影。',en:'Saturn’s rings and north polar hexagon are sketches (workaround): ring radii come from Wikipedia’s ring table, brightness and colour are my estimate; the hexagon is a line drawn at about 78° latitude with sides of about 14,500 km, with an arbitrary longitude phase. There are no ring or planet shadows.'},cp:'unknown',cpn:{zh:'渲染出来是偏饱和的黄；就我所知，卡西尼拍到的自然色是偏淡的金黄、奶油色。这张图是否增强过，我没核实。',en:'It renders as a fairly saturated yellow; as far as I know, Cassini’s natural colour is a paler gold and cream. Whether this map was enhanced, I have not verified.'},R:60268,Rp:54364,rot:'10.66 h',tilt:'26.73°',tex:'saturn.jpg',col:0xd8c590,
+ saturn:{n:{zh:'土星',en:'Saturn'},tag:'workaround',note:{zh:'土星环和北极六边形是示意（workaround）：环的半径来自维基百科的环表，明暗和颜色是我估计的；六边形是按纬度约 78°、边长约 14,500 km 画出的线，经度相位随意。没有环影与行星影。',en:'Saturn’s rings and north polar hexagon are sketches (workaround): ring radii come from Wikipedia’s ring table, brightness and colour are my estimate; the hexagon is a line drawn at about 78° latitude with sides of about 14,500 km, with an arbitrary longitude phase. There are no ring or planet shadows.'},cp:'unknown',cpn:{zh:'渲染出来是偏饱和的黄；就我所知，卡西尼拍到的自然色是偏淡的金黄、奶油色。这张图是否增强过，我没核实。',en:'It renders as a fairly saturated yellow; as far as I know, Cassini’s natural colour is a paler gold and cream. Whether this map was enhanced, I have not verified.'},R:60268,Rp:54364,rot:'10.66 h',tilt:'26.73°',GM:37931187,tex:'saturn.jpg',col:0xd8c590,
   src:{zh:'贴图：NASA-3D-Resources 的 “Saturn”，只有 720×360，云图。土星环和北极六边形是示意线条与贴片（见上方 WORKAROUND）。土星没有固体表面，经纬度只是贴图坐标。',en:'Texture: “Saturn” from NASA-3D-Resources, only 720×360, a cloud map. The rings and the north polar hexagon are schematic overlays (see WORKAROUND above). Saturn has no solid surface, so lat/lon are texture coordinates only.'}},
  titan:{n:{zh:'土卫六 Titan',en:'Titan'},cp:'unknown',cpn:{zh:'Titan 的表面被橙色雾霾遮住，红外波段才看得到地面；这张图的波段没核实。',en:'Titan’s surface is hidden under orange haze and shows only in infrared; the band of this map is unverified.'},R:2574.7,Rp:2574.7,rot:'15.95 d',tilt:'≈0°',tex:'titan.jpg',col:0xc88f3a,
   src:{zh:'NASA-3D-Resources 的 “Saturn - Titan”，720×360。经度与投影中心、方向我还没核实，所以暂时不放地名。',en:'“Saturn - Titan” from NASA-3D-Resources, 720×360. I have not verified its central meridian or longitude direction, so no features are placed yet.'}},
@@ -606,7 +617,7 @@ zh:{
  srcColor:'满月的颜色：月面本身接近灰褐色（蓝光反射率约为红光的 80%），照片里的黄色主要来自月亮的高度。月亮越低，光穿过的大气越厚（大气质量 X），瑞利散射、臭氧和气溶胶按波长削弱光：透过率 = exp(−τ·X)。我用你的截图平均色拟合，得到约 8.9° 的高度，这只是估计，因为相机白平衡也会影响颜色。月食：地球本影与半影按几何计算（月球距离处本影半径约 2.65 个月球半径，半影约 4.71 个）。本影里的光是被地球大气折射的阳光，我沿着切线穿过大气的光线计算了瑞利散射、臭氧吸收（Chappuis 带）、气溶胶和云的透过率，并对太阳圆面积分。Danjon L 对应云量与平流层气溶胶。结果是全食时月面平均比满月暗约 11–15 星等，与观测的数量级一致，但没有计入大气散射的漫射光，细节不应当作测量值。',
  srcImg:'点击标签或列表里的名字，可飞到该处。',
  cPhoto:'历史照片',phLink:'Apollo Lunar Surface Journal 图像库',
- phbLoad:'正在载入三维模型…',cpL:'颜色性质',cp:{natural:'自然色',enhanced:'增强色',false:'假色（科学上色）',coded:'数据色标',albedo:'反照率（灰度）',mine:'我加的着色',unknown:'存疑，未核实'},phbPaint:'着色为估计，不是观测颜色',phbWork:'示意模型（workaround）：由视频截图估计，不是 NASA 数据',phbModel:'三维模型载入失败',biObj:'梅西耶编号',biType:'类型',biConst:'星座 · 视星等',
+ phbLoad:'正在载入三维模型…',orbH:'轨道',lOrb:'显示轨道',orbSt:{sk:'示意',ref:'参考值',pend:'待数据'},orbK:{a:'半长轴',e:'偏心率',i:'倾角',rp:'近点距心',ra:'远点距心',P:'周期'},cpL:'颜色性质',cp:{natural:'自然色',enhanced:'增强色',false:'假色（科学上色）',coded:'数据色标',albedo:'反照率（灰度）',mine:'我加的着色',unknown:'存疑，未核实'},phbPaint:'着色为估计，不是观测颜色',phbWork:'示意模型（workaround）：由视频截图估计，不是 NASA 数据',phbModel:'三维模型载入失败',biObj:'梅西耶编号',biType:'类型',biConst:'星座 · 视星等',
  objFw:'操作：拖动旋转，滚轮缩放。模型是示意性的三维结构，没有物理比例尺，位置与大小不对应天空中的真实视角；光照是固定方向的简单明暗。',
  phbSky:'没有星图贴图：暗色天球占位',gGal:'星系',gClu:'星团',gNeb:'星云',gOth:'星群与双星',
  cConst:'星座（IAU 缩写）',cMag:'视星等',skyN:'梅西耶天体',
@@ -688,6 +699,8 @@ zh:{
   ['8g','更多天体','已加金星、木卫三颗、土星、Titan、海王星、Triton、冥王星、Charon，天王星为占位；经度约定都未核实','done'],
   ['8h','颜色性质模块','每个天体登记“自然色 / 增强色 / 假色 / 数据色标 / 灰度 / 存疑”，显示在天体说明行；木星、土星等标存疑。研究化学元素的分布时再往深做','done'],
   ['8i','土星环与北极六边形（workaround）','环半径取自维基百科环表，明暗是估计；六边形按纬度约 78°、边长约 14,500 km 画线','done'],
+  ['8j','轨道框架 + 卡西尼轨道','ORBITS[天体] 登记开普勒根数（半长轴或周期、偏心率或近点、倾角、Ω、ω），按天体赤道系画椭圆和近远点；以后的月球卫星、地球卫星和其他卫星都登记在这里。已画卡西尼大结局轨道（示意）和 Titan 轨道（对照）','done'],
+  ['8k','真实轨迹（SPICE）','卡西尼入轨与 294 圈，以及以后的卫星，要 NAIF 的 .bsp 星历；需要文件来源','pend'],
   ['9','深入研究（科里奥利力、太阳黑子等）','需要时再做；框架里已有自转、倾角字段，太阳为占位','pend']
  ],
  aDecH:'需要你决定',
@@ -756,7 +769,7 @@ en:{
  srcColor:'Full-moon colour: the lunar surface itself is a grey-brown (it reflects blue about 80% as well as red), and the yellow in the photo comes mostly from the Moon’s altitude. The lower the Moon, the more air the light crosses (airmass X), and Rayleigh scattering, ozone and aerosol remove light by wavelength: transmittance = exp(−τ·X). Fitting the mean colour of your screenshot gives an altitude of about 8.9°. That is only an estimate, since the camera’s white balance also shifts colour. Eclipse: Earth’s umbra and penumbra are geometric (at the Moon’s distance the umbra radius is about 2.65 Moon radii and the penumbra about 4.71). The light inside the umbra is sunlight refracted by Earth’s atmosphere. I traced rays along tangent paths through the atmosphere, including Rayleigh scattering, ozone absorption (Chappuis band), aerosol and cloud, and integrated over the Sun’s disc. Danjon L stands for cloud cover and stratospheric aerosol. In totality the Moon comes out about 11–15 magnitudes fainter than a full moon on average, the right order of magnitude, but diffuse scattered light is not modelled, so treat details as illustration, not measurement.',
  srcImg:'Click a label or a list entry to fly to it.',
  cPhoto:'Historical photos',phLink:'Apollo Lunar Surface Journal image library',
- phbLoad:'Loading the 3D model…',cpL:'COLOUR',cp:{natural:'natural',enhanced:'enhanced',false:'false colour (scientific)',coded:'data colour scale',albedo:'albedo (grey)',mine:'my own colouring',unknown:'doubtful, unverified'},phbPaint:'Colouring is an estimate, not observed colour',phbWork:'Sketch model (workaround): estimated from video screenshots, not NASA data',phbModel:'The 3D model failed to load',biObj:'Messier number',biType:'Type',biConst:'Constellation · magnitude',
+ phbLoad:'Loading the 3D model…',orbH:'Orbits',lOrb:'Show orbits',orbSt:{sk:'sketch',ref:'reference',pend:'pending data'},orbK:{a:'semi-major axis',e:'eccentricity',i:'inclination',rp:'periapsis (from centre)',ra:'apoapsis (from centre)',P:'period'},cpL:'COLOUR',cp:{natural:'natural',enhanced:'enhanced',false:'false colour (scientific)',coded:'data colour scale',albedo:'albedo (grey)',mine:'my own colouring',unknown:'doubtful, unverified'},phbPaint:'Colouring is an estimate, not observed colour',phbWork:'Sketch model (workaround): estimated from video screenshots, not NASA data',phbModel:'The 3D model failed to load',biObj:'Messier number',biType:'Type',biConst:'Constellation · magnitude',
  objFw:'Controls: drag to rotate, scroll to zoom. The model is an illustrative 3D structure with no physical scale; its orientation does not match the view from Earth, and lighting is plain fixed-direction shading.',
  phbSky:'No star-map texture: dark placeholder sphere',gGal:'Galaxies',gClu:'Clusters',gNeb:'Nebulae',gOth:'Asterisms and doubles',
  cConst:'Constellation (IAU abbreviation)',cMag:'Magnitude',skyN:'Messier objects',
@@ -838,6 +851,8 @@ en:{
   ['8g','More bodies','Added Venus, three Jovian moons, Saturn, Titan, Neptune, Triton, Pluto, Charon; Uranus is a placeholder; none has a verified longitude convention yet','done'],
   ['8h','Colour-provenance module','Each body records natural, enhanced, false colour, data colour scale, albedo grey or doubtful, shown in the note line; Jupiter, Saturn and others are marked doubtful. Goes deeper when element distribution is studied','done'],
   ['8i','Saturn’s rings and north polar hexagon (workaround)','Ring radii from the Wikipedia ring table, brightness estimated; the hexagon is a line at about 78° latitude with sides of about 14,500 km','done'],
+  ['8j','Orbit framework + Cassini’s orbit','ORBITS[body] registers Kepler elements (semi-major axis or period, eccentricity or periapsis, inclination, Ω, ω) and draws the ellipse with its periapsis and apoapsis in the body’s equatorial frame; later lunar, Earth and other satellites register here. Drawn: Cassini’s Grand Finale orbit (sketch) and Titan’s orbit (reference)','done'],
+  ['8k','Real trajectories (SPICE)','Cassini’s insertion and 294 orbits, and later satellites, need NAIF .bsp ephemerides; a file source is needed','pend'],
   ['9','Deeper research (Coriolis force, sunspots and so on)','When needed; the registry already holds rotation and tilt, and the Sun is a placeholder','pend']
  ],
  aDecH:'Decisions needed',
@@ -1094,7 +1109,7 @@ try{
   renderer.outputEncoding=THREE.sRGBEncoding;
   renderer.setClearColor(0x0a0c0f,1);
   scene=new THREE.Scene();
-  camera=new THREE.PerspectiveCamera(30,1,0.1,200);
+  camera=new THREE.PerspectiveCamera(30,1,0.1,500);
   var tex=new THREE.TextureLoader().load('moon_1024.jpg',function(){},undefined,function(){});
   var DFILE={topo:'ldem.jpg',free:'free.jpg',bouguer:'bouguer.jpg',crust:'crust.jpg'},dTex={};
   dataLoad=function(k){if(!DFILE[k])return;if(!dTex[k]){var x=new THREE.TextureLoader().load(DFILE[k],function(){},undefined,function(){});x.encoding=THREE.sRGBEncoding;x.anisotropy=4;dTex[k]=x}UN.uTopo.value=dTex[k]};
@@ -1142,7 +1157,7 @@ try{
   sun=new THREE.DirectionalLight(0xffffff,2.0); scene.add(sun);
   amb=new THREE.AmbientLight(0x8fa0b8,0.05); scene.add(amb);
   // stars
-  var sp=[];for(var i=0;i<900;i++){var u=Math.random()*2-1,a=Math.random()*6.2832,r=Math.sqrt(1-u*u);sp.push(40*r*Math.cos(a),40*u,40*r*Math.sin(a))}
+  var sp=[];for(var i=0;i<900;i++){var u=Math.random()*2-1,a=Math.random()*6.2832,r=Math.sqrt(1-u*u);sp.push(150*r*Math.cos(a),150*u,150*r*Math.sin(a))}
   var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
   scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xb9c6d0,size:1.3,sizeAttenuation:false,transparent:true,opacity:.7})));
   // graticule
@@ -1397,7 +1412,8 @@ function flyTo(lat,lon,dist,done){
   anim={t0:performance.now(),dur:850,f:{lat:view.lat,lon:view.lon,dist:view.dist},to:{lat:lat,lon:view.lon+d,dist:dist},done:done};
   vel.lat=vel.lon=0;
 }
-function clampView(){view.lat=Math.max(-88,Math.min(88,view.lat));view.dist=Math.max(1.55,Math.min(8,view.dist));view.lon=wrap(view.lon)}
+var maxD=8;
+function clampView(){view.lat=Math.max(-88,Math.min(88,view.lat));view.dist=Math.max(1.55,Math.min(maxD,view.dist));view.lon=wrap(view.lon)}
 function degPerPx(){return 57.3*Math.tan(camera.fov/2*D2R)*Math.sqrt(Math.max(.2,view.dist*view.dist-1))/(H/2)}
 var ptrs={},nptr=0,pinch0=0,moved=0,hoverX=-1,hoverY=-1;
 canvas.addEventListener('pointerdown',function(e){
@@ -1698,6 +1714,53 @@ function buildSat(){
     pts.push(new THREE.Vector3(Math.cos(la)*Math.cos(ph)*1.004,Math.sin(la)*fl*1.004,-Math.cos(la)*Math.sin(ph)*1.004))}}
   g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x7fe0ff})));
   return g}
+
+/* ---------- orbits registry: ORBITS[body] = [{a|P, e|rp, i, om, w}] (km, days, degrees; frame = body equator, x toward lon 0) ---------- */
+var ORBITS={saturn:[
+ {id:'cas_gf',craft:true,col:0xff8a4c,st:'sk',P:6.5,rp:1.063769*60268,i:62,om:0,w:0,
+  n:{zh:'卡西尼 · 大结局轨道',en:'Cassini · Grand Finale orbit'},
+  src:{zh:'大结局（Grand Finale）共 22 圈，Rev 271 的远点（2017-04-23）到 Rev 293 的近点（2017-09-15），周期约 6.5 天，倾角约 62°，近点距土星中心 1.064 到 1.021 个土星半径（1 R_S = 60,268 km；这里取 Rev 276 的 1.0638），远点在 Titan 轨道附近。来源：Cassini 大结局磁场论文 arXiv:1911.06952 第 2 节，以及 NASA 的大结局轨道指南。半长轴由周期和土星 GM 推算，GM 用的是标准值，没有在来源里核对。升交点经度 Ω 随意取 0；ω 取 0 是我从“在环与云顶之间穿过环面”推的，没有来源。卡西尼的轨道被一次次 Titan 飞掠改变，所以这只是一圈有代表性的开普勒椭圆，不是 SPICE 轨迹。',
+      en:'The Grand Finale had 22 orbits, from the apoapsis of Rev 271 (2017-04-23) to the periapsis of Rev 293 (2017-09-15): a period of about 6.5 days, an inclination of about 62°, a periapsis of 1.064 to 1.021 Saturn radii from the centre (1 R_S = 60,268 km; Rev 276’s 1.0638 is used here), and an apoapsis near Titan’s orbit. Sources: the Cassini Grand Finale magnetic-field paper, arXiv:1911.06952 section 2, and NASA’s Grand Finale orbit guide. The semi-major axis is derived from the period and Saturn’s GM; the GM is a standard value that I did not check against the sources. The node longitude Ω is arbitrarily 0; ω = 0 is my inference from the crossing of the ring plane between the rings and the cloud tops, and has no source. Cassini’s orbit was changed again and again by Titan flybys, so this is one representative Kepler ellipse, not a SPICE trajectory.'}},
+ {id:'ttn',col:0xe8c35e,st:'ref',a:1221870,e:.0288,i:.34854,om:0,w:0,
+  n:{zh:'Titan 的轨道（对照）',en:'Titan’s orbit (reference)'},
+  src:{zh:'Wikipedia（Titan）：半长轴 1,221,870 km，偏心率 0.0288，对土星赤道的倾角 0.34854°，周期 15.945 d。Ω、ω 随意。画在这里是为了对照：大结局轨道的远点在它附近。',en:'Wikipedia (Titan): semi-major axis 1,221,870 km, eccentricity 0.0288, inclination to Saturn’s equator 0.34854°, period 15.945 d. Ω and ω are arbitrary. It is drawn for comparison: the Grand Finale apoapsis lies near it.'}},
+ {id:'cas_soi',craft:true,st:'pend',
+  n:{zh:'卡西尼 · 入轨（SOI）与 294 圈',en:'Cassini · SOI and all 294 orbits'},
+  src:{zh:'2004-07-01 的入轨点火持续 96 分钟，近点高于云顶约 20,000 km（JPL），减速 622 m/s（Wikipedia）。第一圈的周期、远点和倾角我没有找到来源，所以没画。完整的 294 圈需要 NAIF 的 SPICE 星历（.bsp）；据我之前的测试，这里的 shell 只通 GitHub、npm、pip，没有测过 NAIF，所以可以由你上传文件，或指一个能下载的地方。',en:'The orbit-insertion burn on 2004-07-01 lasted 96 minutes, with a periapsis about 20,000 km above the cloud tops (JPL) and a deceleration of 622 m/s (Wikipedia). I found no source for the first orbit’s period, apoapsis or inclination, so it is not drawn. The full 294 orbits need NAIF’s SPICE ephemerides (.bsp); in my earlier tests the shell reached only GitHub, npm and pip and I have not tested NAIF, so you can upload a file or point me to a downloadable place.'}}
+]};
+var orbObj={},orbSel=null;
+function orbEl(o,B){var a=o.a||Math.cbrt(B.GM*Math.pow(o.P*86400,2)/(4*Math.PI*Math.PI)),rp=o.rp||a*(1-o.e),e=o.e!=null?o.e:1-rp/a;
+  return {a:a,e:e,rp:rp,ra:a*(1+e),P:o.P||2*Math.PI*Math.sqrt(a*a*a/B.GM)/86400}}
+function orbPt(el,o,B,nu){var r=el.a*(1-el.e*el.e)/(1+el.e*Math.cos(nu)),xp=r*Math.cos(nu),yp=r*Math.sin(nu),
+  O=o.om*D2R,w=o.w*D2R,ci=Math.cos(o.i*D2R),si=Math.sin(o.i*D2R),cO=Math.cos(O),sO=Math.sin(O),cw=Math.cos(w),sw=Math.sin(w);
+  var X=xp*(cO*cw-sO*sw*ci)-yp*(cO*sw+sO*cw*ci),Y=xp*(sO*cw+cO*sw*ci)-yp*(sO*sw-cO*cw*ci),Z=xp*sw*si+yp*cw*si;
+  return new THREE.Vector3(X/B.R,Z/B.R,-Y/B.R)}
+function buildOrbits(id){var B=BODIES[id],g=new THREE.Group(),lines={};
+  ORBITS[id].forEach(function(o){if(o.st==='pend')return;var el=orbEl(o,B),pts=[];
+    for(var k=0;k<=720;k++)pts.push(orbPt(el,o,B,k/720*Math.PI*2));
+    var ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:o.col,transparent:true,opacity:.9}));
+    g.add(ln);lines[o.id]=ln;
+    var pg=new THREE.BufferGeometry().setFromPoints([orbPt(el,o,B,0),orbPt(el,o,B,Math.PI)]);
+    g.add(new THREE.Points(pg,new THREE.PointsMaterial({color:o.col,size:7,sizeAttenuation:false})));});
+  g.userData.lines=lines;scene.add(g);return g}
+function orbInfo(o){var B=BODIES[BODY],U=UI[lang],h='<b>'+o.n[lang]+'</b> · '+U.orbSt[o.st]+'<br>';
+  if(o.st!=='pend'){var e=orbEl(o,B),f=function(x){return Math.round(x).toLocaleString('en-US')+' km'},rs=function(x){return (x/B.R).toFixed(2)+' R'};
+    h+=U.orbK.a+' '+f(e.a)+' · '+U.orbK.e+' '+e.e.toFixed(3)+' · '+U.orbK.i+' '+o.i+'°<br>'+U.orbK.rp+' '+f(e.rp)+' ('+rs(e.rp)+') · '+U.orbK.ra+' '+f(e.ra)+' ('+rs(e.ra)+') · '+U.orbK.P+' '+e.P.toFixed(2)+' d<br>'}
+  return h+o.src[lang]}
+function orbitsUI(){var L=ORBITS[BODY],U=UI[lang],has=!!L&&glOK;$('orbGrp').hidden=!has;
+  Object.keys(orbObj).forEach(function(k){orbObj[k].visible=false});
+  if(!has){maxD=8;if(view.dist>maxD)view.dist=maxD;return}
+  if(!orbObj[BODY])orbObj[BODY]=buildOrbits(BODY);
+  var on=$('lOrb').checked;orbObj[BODY].visible=on;maxD=on?90:8;if(view.dist>maxD)view.dist=maxD;
+  if(!orbSel||!L.some(function(o){return o.id===orbSel}))orbSel=L[0].id;
+  $('orbList').innerHTML=L.map(function(o){return '<button type="button" class="btn" data-o="'+o.id+'"'+(o.st==='pend'?'':' aria-pressed="'+(o.id===orbSel)+'"')+'>'+o.n[lang]+'<span class="tg">'+(o.st==='pend'?'PENDING':o.st==='sk'?'SKETCH':'REF')+'</span></button>'}).join('');
+  var lines=orbObj[BODY].userData.lines;Object.keys(lines).forEach(function(k){lines[k].material.opacity=k===orbSel?1:.45});
+  $('orbInfo').innerHTML=orbInfo(L.filter(function(o){return o.id===orbSel})[0]);
+  document.querySelectorAll('#orbList button').forEach(function(b){b.addEventListener('click',function(){
+    var id=b.getAttribute('data-o'),o=L.filter(function(x){return x.id===id})[0];orbSel=id;orbitsUI();
+    if(o.st!=='pend'&&on){var ra=orbEl(o,BODIES[BODY]).ra/BODIES[BODY].R;lock=false;flyTo(28,-35,Math.min(maxD,ra*1.12/(Math.tan(15*D2R)*Math.min(W/H,1.2))))}})});
+}
+$('lOrb').addEventListener('change',orbitsUI);
 function bodyUI(){
   var U=UI[lang];
   $('bodySw').innerHTML=BODY_ORDER.map(function(k){var B=BODIES[k];return '<button type="button" class="btn'+(B.yagni?' yagni':'')+'" data-b="'+k+'" aria-pressed="'+(k===BODY)+'">'+B.n[lang]+(B.tag?'<span class="tg">'+B.tag.toUpperCase()+'</span>':'')+'</button>'}).join('');
@@ -1708,6 +1771,7 @@ function bodyUI(){
   $('ab').textContent=U.ab;
   if(BODY!=='moon'){var BB=BODIES[BODY];$('phb').textContent=BB.obj?U[BB.warn]:BB.sky?U.phbSky:U.phb}
   buildList();buildBodyInfo();buildSources();
+  orbitsUI();
 }
 function buildBodyInfo(){
   if(BODY==='moon')return;

@@ -1,0 +1,39 @@
+{
+  "title": "SymStudio 符号与微积分分析工坊",
+  "slug": "mathlab",
+  "version": "1.0.0",
+  "note": "Migrated static frontend from hawaka6667-dev/mathlab (MCP server deprecated). Features 0th–5th numerical differentiation matrix, additive superposition decomposition, hierarchical bookmarks (favorites.json + localStorage), zh/en i18n with hover term glosses, 4 themes, client-side Copilot analyzer, and local diagnostics HUD.",
+  "mcpDeprecated": true,
+  "modules": {
+    "hide": {
+      "state": "local",
+      "scope": "panels",
+      "description": "Collapsible HUD console, favorites, notes, and AI copilot drawers"
+    },
+    "favorites": {
+      "state": "local",
+      "keys": ["mathlab_favs_v2"],
+      "seed": "favorites.json"
+    },
+    "i18n": {
+      "state": "local",
+      "modes": {
+        "enZhI18n": "local",
+        "enZhMix": "local",
+        "enEnEnZhBuild": "deferred"
+      },
+      "locales": ["en", "zh"],
+      "keys": ["mathlab_locale"]
+    },
+    "3d": {
+      "state": "none"
+    },
+    "crossArtifact": {
+      "state": "none"
+    },
+    "audit": {
+      "state": "local",
+      "scope": "diagnostics-hud"
+    }
+  }
+}

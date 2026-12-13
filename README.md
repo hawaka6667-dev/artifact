@@ -30,6 +30,7 @@ One folder per artifact, named `<slug>/` (without version suffixes in directory 
 | `vocab-test/` | VocabTest [HACK] · 全学科领域背词引擎: **LaTeX Symbols (`110` cards: Greek, Operators/Logic/Sets, ML Notation & Formatting w/ `∇ ↔ \nabla` toggle) + Dreams & Neuroscience (`70` cards) + Domain-Relative Cue Budgets + Smart Dim/Veil & EN→EN Ruby** (`Dynamic Domain-Driven Corpus Engine`, 614 cards across 6 books) | 0.26.0 | 35.6 MB |
 | `gravity-runtime/` | 太阳系重力对比模拟 Gravity Runtime: side-by-side solid-world gravity comparison (Earth, Moon, Mars, Venus, Mercury, Titan, Europa, Ganymede, Io, Pluto, Ceres), synchronized jump apex/hang time/velocity HUD, Apollo hammer-feather drop test, mass & restitution sliders, slow-motion & Web Audio SFX | 1 | 46.4 KB |
 | `newton-cannon/` | 牛顿轨道大炮 Newton's Orbital Cannon: 1687 Principia mountain cannon thought experiment & astrodynamics runtime; canonical A–E trajectories (sub-orbital crash to parabolic escape) + 5-shot demo, live telemetry (`v`, `h`, `e`, `T`), muzzle velocity/altitude/pitch sliders, optional atmospheric drag | 1 | 55.4 KB |
+| `mathlab/` | SymStudio 微积分工坊 MathLab: static client-side calculus & superposition studio (0th–5th numerical derivatives matrix, additive basis decomposition, 4-category bookmarks, local Markdown notes, zh/EN hover glosses, 4 themes, local analyzer; MCP backend deprecated) | 1.0.0 | ~92 KB |
 
 ## Rights
 

@@ -1,5 +1,5 @@
 <title>前额叶皮层模型 PFC</title>
-<meta name="claude:search" content="An interactive model of the human prefrontal cortex. Rotate a 3D brain, click PFC subregions such as dlPFC, vlPFC, OFC, vmPFC, ACC and frontal pole, or modelled deep structures such as the hippocampus, amygdala, caudate, nucleus accumbens, thalamus and VTA, to see functions and the circuits linking them. A second section runs a ring-attractor working-memory simulation of a delayed-response trial with sliders for recurrent excitation, noise and dopamine. Bilingual Chinese and English, like a neuroanatomy atlas plus a computational neuroscience demo.">
+<meta name="claude:search" content="An interactive model of the human prefrontal cortex. Rotate a 3D brain, click PFC subregions such as dlPFC, vlPFC, OFC, vmPFC, ACC and frontal pole, or modelled deep structures such as the hippocampus, amygdala, caudate, nucleus accumbens, thalamus and VTA, to see functions and the circuits linking them. A basal ganglia section models the direct, indirect and hyperdirect pathways with a dopamine slider. A further section runs a ring-attractor working-memory simulation of a delayed-response trial with sliders for recurrent excitation, noise and dopamine. Bilingual Chinese and English, like a neuroanatomy atlas plus a computational neuroscience demo.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
@@ -68,6 +68,24 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .links li{font-size:13px;border:1px solid var(--line);border-radius:3px;padding:2px 7px;background:var(--bg)}
 .note{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin:0}
 
+/* basal ganglia */
+.sub{font:700 17px var(--f-display);font-stretch:85%;margin:10px 0 0}
+.bgviz{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bgviz svg{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px;display:block}
+.bgviz text{font:500 11px var(--f-mono);fill:var(--ink)}
+.bgviz text.mut{fill:var(--muted);font-size:10px}
+.meters{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:6px 10px;align-items:center;font:12.5px var(--f-mono);font-variant-numeric:tabular-nums}
+.track{position:relative;height:12px;background:var(--line);border-radius:2px}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:2px;width:0}
+.track b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);left:30%}
+.verdict{font:600 13.5px var(--f-body)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.loops{border-collapse:collapse;width:100%;font-size:13.5px;min-width:600px}
+.loops th,.loops td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.loops tr:last-child td{border-bottom:0}
+.loops th{font:600 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.clin{display:flex;flex-direction:column;gap:6px;padding-left:18px;margin:0;max-width:80ch}
+
 /* working memory */
 .bench{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:860px){.bench{grid-template-columns:minmax(0,1fr)}}
@@ -121,6 +139,7 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
           <button type="button" id="v-ven" data-view="ven"></button>
           <button type="button" id="v-front" data-view="front"></button>
           <button type="button" id="t-deep" aria-pressed="false"></button>
+          <button type="button" id="t-bg" aria-pressed="false"></button>
           <button type="button" id="t-circ" aria-pressed="false"></button>
         </div>
         <div class="tip" id="tip" hidden></div>
@@ -131,6 +150,38 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
     </div>
     <div class="chipgroup"><div class="chip-h" data-i="grpPfc"></div><div class="chips" id="chips"></div></div>
     <div class="chipgroup"><div class="chip-h" data-i="grpDeep"></div><div class="chips" id="chips-deep"></div></div>
+  </section>
+
+  <section id="bg">
+    <div class="eyebrow" data-i="bgEyebrow"></div>
+    <h2 data-i="bgH"></h2>
+    <p class="lede" data-i="bgLede"></p>
+    <div class="bench">
+      <div class="ctrls">
+        <div class="ctrl"><label for="s-ca"><b data-i="ca"></b><span id="o-ca"></span></label>
+          <input type="range" id="s-ca" min="0" max="1" step="0.05" value="0.9"></div>
+        <div class="ctrl"><label for="s-cb"><b data-i="cb"></b><span id="o-cb"></span></label>
+          <input type="range" id="s-cb" min="0" max="1" step="0.05" value="0.5"></div>
+        <div class="ctrl"><label for="s-bda"><b data-i="bda"></b><span id="o-bda"></span></label>
+          <input type="range" id="s-bda" min="0" max="1" step="0.05" value="0.5"><small data-i="bdas"></small></div>
+        <div class="ctrl"><label for="s-bst"><b data-i="bst"></b><span id="o-bst"></span></label>
+          <input type="range" id="s-bst" min="0" max="1" step="0.05" value="0.5"><small data-i="bsts"></small></div>
+        <div class="chips" id="bg-presets"></div>
+      </div>
+      <div class="bgviz">
+        <svg id="bgsvg" viewBox="0 0 640 316" role="img" aria-label="Basal ganglia circuit"></svg>
+        <div class="meters">
+          <span>A</span><div class="track"><i id="m-a"></i><b></b></div><span id="mv-a">0</span>
+          <span>B</span><div class="track"><i id="m-b"></i><b></b></div><span id="mv-b">0</span>
+        </div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+    </div>
+    <p class="hint" data-i="bgHint"></p>
+    <h3 class="sub" data-i="loopH"></h3>
+    <div class="tablewrap"><table class="loops" id="loops"></table></div>
+    <h3 class="sub" data-i="clinH"></h3>
+    <ul class="clin" id="clin"></ul>
   </section>
 
   <section id="wm">
@@ -187,6 +238,9 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
       <li>Schultz W, Dayan P, Montague PR (1997). A neural substrate of prediction and reward. <i>Science</i> 275.</li>
       <li>Schmitt LI et al. (2017). Thalamic amplification of cortical connectivity sustains attentional control. <i>Nature</i> 545.</li>
       <li>Menon V, Uddin LQ (2010). Saliency, switching, attention and control: a network model of insula function. <i>Brain Struct Funct</i> 214.</li>
+      <li>Albin RL, Young AB, Penney JB (1989). The functional anatomy of basal ganglia disorders. <i>Trends Neurosci</i> 12.</li>
+      <li>Nambu A, Tokuno H, Takada M (2002). Functional significance of the cortico-subthalamo-pallidal "hyperdirect" pathway. <i>Neurosci Res</i> 43.</li>
+      <li>Frank MJ, Seeberger LC, O'Reilly RC (2004). By carrot or by stick: cognitive reinforcement learning in parkinsonism. <i>Science</i> 306.</li>
       <li>Middleton FA, Strick PL (2001). Cerebellar projections to the prefrontal cortex of the primate. <i>J Neurosci</i> 21.</li>
     </ol>
     <footer data-i="foot"></footer>
@@ -214,12 +268,16 @@ const NEUTRAL={motor:'#b8b1a9',premotor:'#c6c0b8',parietal:'#d6d0c9',temporal:'#
 const DEEP=[
   {id:'hipp',abbr:'HPC',color:'#c98a3c',shape:['tube',[[0.34,-0.37,0.1],[0.33,-0.33,-0.08],[0.3,-0.27,-0.24],[0.22,-0.14,-0.36],[0.14,0,-0.3]],0.034],links:['R:vmpfc','R:acc','thal','amyg']},
   {id:'amyg',abbr:'AMY',color:'#c4504a',shape:['ell',[0.3,-0.37,0.17],[0.05,0.045,0.06]],links:['R:vmpfc','R:ofc','R:acc','R:sgacc','hipp','hyp']},
-  {id:'caudate',abbr:'CdN',color:'#4f8cc0',shape:['caud'],links:['R:dlpfc','R:vlpfc','R:fef','thal','vta']},
-  {id:'putamen',abbr:'Put',color:'#7aa8c8',shape:['ell',[0.25,-0.03,0.08],[0.065,0.08,0.15]],links:['thal','stn','vta']},
+  {id:'caudate',abbr:'CdN',color:'#4f8cc0',shape:['caud'],links:['R:dlpfc','R:vlpfc','R:fef','gpi','snr','snc','thal']},
+  {id:'putamen',abbr:'Put',color:'#7aa8c8',shape:['ell',[0.25,-0.03,0.08],[0.065,0.08,0.15]],links:['gpe','gpi','snc','thal']},
   {id:'nacc',abbr:'NAc',color:'#cc6f9c',shape:['ell',[0.12,-0.15,0.27],[0.045,0.04,0.05]],links:['R:ofc','R:vmpfc','R:sgacc','vta','amyg','hipp']},
   {id:'thal',abbr:'Thal',color:'#4f9f83',shape:['ell',[0.08,0,-0.09],[0.065,0.07,0.13]],links:['R:dlpfc','R:ofc','R:fp','R:dmpfc','caudate']},
   {id:'hyp',abbr:'Hyp',color:'#d4a032',shape:['ell',[0.04,-0.26,0.1],[0.035,0.04,0.055]],links:['R:vmpfc','R:sgacc','R:ofc','amyg']},
-  {id:'stn',abbr:'STN',color:'#8a74cc',shape:['ell',[0.12,-0.21,-0.03],[0.022,0.018,0.035]],links:['R:vlpfc','R:dmpfc','putamen']},
+  {id:'stn',abbr:'STN',color:'#8a74cc',shape:['ell',[0.12,-0.21,-0.03],[0.022,0.018,0.035]],links:['R:vlpfc','R:dmpfc','gpe','gpi']},
+  {id:'gpe',abbr:'GPe',color:'#5a8fd0',shape:['ell',[0.19,-0.04,0.03],[0.026,0.055,0.085]],links:['putamen','stn','gpi']},
+  {id:'gpi',abbr:'GPi',color:'#2f5fa8',shape:['ell',[0.145,-0.07,0.0],[0.02,0.04,0.05]],links:['caudate','putamen','stn','thal']},
+  {id:'snr',abbr:'SNr',color:'#7b6aa8',shape:['ell',[0.1,-0.34,-0.1],[0.045,0.018,0.05]],links:['caudate','thal','sc']},
+  {id:'snc',abbr:'SNc',color:'#d9822b',shape:['ell',[0.1,-0.385,-0.1],[0.045,0.015,0.05]],links:['caudate','putamen']},
   {id:'ins',abbr:'Ins',color:'#3faaa2',shape:['ell',[0.38,-0.06,0.08],[0.025,0.1,0.16]],links:['R:acc','R:ofc','amyg']},
   {id:'vta',abbr:'VTA',color:'#e07a35',shape:['ell',[0.04,-0.4,-0.12],[0.03,0.025,0.035]],links:['R:dlpfc','R:vmpfc','R:acc','nacc']},
   {id:'sc',abbr:'SC',color:'#999650',shape:['ell',[0.05,-0.18,-0.31],[0.03,0.025,0.03]],links:['R:fef']},
@@ -227,13 +285,26 @@ const DEEP=[
   {id:'cereb',abbr:'Cb',color:'#b9a68a',shape:['cereb'],links:['R:dlpfc','thal']}
 ];
 const DEEPMAP=Object.fromEntries(DEEP.map(d=>[d.id,d]));
+const BG=['caudate','putamen','nacc','gpe','gpi','stn','snr','snc'];
 
 /* ---------- one dictionary per language ---------- */
 const I18N={
 zh:{
   brand:'前额叶皮层模型',eyebrow:'解剖 + 计算模型',h1:'前额叶皮层：分区、通路与工作记忆',
   lede:'前额叶皮层（PFC）位于额叶最前端，负责把目标保持在心里，并用它来调度其他脑区。上方是可旋转的分区模型，海马、杏仁核、纹状体、丘脑等皮层下结构也一起建了模；下方是一个能亲手调参数的工作记忆网络。',
-  anatH:'分区、深部结构与通路',deepBtn:'深部结构',grpPfc:'前额叶分区',grpDeep:'皮层下与其他结构',loc:'位置',vnote:'示意模型，分区边界为近似 · 拖动旋转，滚轮缩放',
+  anatH:'分区、深部结构与通路',deepBtn:'深部结构',bgBtn:'基底节',
+  bgEyebrow:'计算模型',bgH:'基底节：动作选择与三条通路',
+  bgLede:'基底节不直接发出动作，而是给丘脑踩刹车或松刹车。输出核团 GPi/SNr 平时持续抑制丘脑；纹状体的直接通路（D1 神经元）抑制 GPi，松开刹车，让动作通过；间接通路（D2 神经元，经 GPe）和 STN 的超直接通路则加强刹车。下面让两个动作互相竞争：调多巴胺和 STN 驱动，看哪个动作被放行。',
+  ca:'动作 A 的皮层驱动',cb:'动作 B 的皮层驱动',bda:'多巴胺（SNc）',bdas:'D1 神经元增益随多巴胺升高，D2 神经元增益降低。',bst:'STN 超直接通路驱动',bsts:'类似 stop-signal 时右侧额下回对 STN 的输入。',
+  tout:'丘脑输出',eDirect:'直接',eIndirect:'间接',eHyper:'超直接',
+  vA:'动作 A 被放行',vB:'动作 B 被放行',vBoth:'两个动作同时被放行：选择性丧失',vNone:'没有动作被放行',
+  presets:{normal:'正常',pd:'帕金森样（多巴胺 0.1）',exc:'多巴胺过多（0.9）',stop:'Stop 信号（STN 1.0）'},
+  bgHint:'试试：多巴胺降到 0.1，两个动作都放不出来；升到 0.9，两个动作一起被放行，选择性丧失；把 STN 驱动推到 1，原本被选中的动作也会被拦下，对应 stop-signal 的快速刹车。模型是教学简化，系数为演示而取。',
+  loopH:'五条皮层–基底节–丘脑环路',clinH:'临床对照',
+  loopCols:['环路','皮层','纹状体','苍白球 / 黑质','丘脑'],
+  loops:{motor:{name:'运动环路',str:'壳核',gp:'GPi / SNr'},ocul:{name:'眼动环路',str:'尾状核体部',gp:'GPi / SNr'},dl:{name:'背外侧前额叶环路',str:'尾状核头部（背外侧）',gp:'GPi / SNr'},ofc:{name:'外侧眶额环路',str:'尾状核头部（腹内侧）',gp:'GPi / SNr'},acc:{name:'前扣带（边缘）环路',str:'腹侧纹状体（伏隔核）',gp:'腹侧苍白球 / GPi'}},
+  clin:['帕金森病：SNc 多巴胺神经元丧失，直接通路减弱、间接通路增强，GPi 过度抑制丘脑，表现为动作启动困难和运动迟缓。左旋多巴或 STN 脑深部电刺激可缓解。','亨廷顿病：纹状体中投射到 GPe 的 D2 神经元先丧失，间接通路减弱，多余动作被放出，出现舞蹈样动作。','偏侧投掷症：对侧 STN 受损，GPi 得不到兴奋，丘脑被过度放行，出现大幅度不自主投掷动作。','强迫症等：研究提示 OFC 和 ACC 与尾状核、腹侧纹状体的环路活动过度；腹侧囊 / 腹侧纹状体的深部电刺激已用于难治性病例。','反应抑制：右侧额下回经超直接通路直接兴奋 STN，几十毫秒内加强对丘脑的抑制，把已经启动的动作刹住。'],
+  grpPfc:'前额叶分区',grpDeep:'皮层下与其他结构',loc:'位置',vnote:'示意模型，分区边界为近似 · 拖动旋转，滚轮缩放',
   lat:'外侧面',med:'内侧面',ven:'腹侧面',front:'正前方',circ:'通路',
   ba:'Brodmann 分区',func:'主要功能',links:'主要连接',notpfc:'这里不属于前额叶。点击彩色区域查看前额叶分区，或打开“深部结构”。',
   wmEyebrow:'计算模型',wmH:'工作记忆：环形吸引子网络',
@@ -260,6 +331,10 @@ zh:{
    vta:{name:'腹侧被盖区',full:'ventral tegmental area',loc:'中脑腹侧',func:['多巴胺神经元编码奖赏预测误差','中脑皮层通路调节前额叶工作记忆（D1 受体）'],note:'下方工作记忆模型里的“多巴胺”滑块，模拟的就是这条中脑皮层通路对 dlPFC 的倒 U 形调节。'},
    sc:{name:'上丘',full:'superior colliculus',loc:'中脑背侧（顶盖）',func:['把注意和眼睛转向刺激','执行眼跳指令'],note:'FEF 直接投射到上丘，也经尾状核和黑质间接控制它。'},
    lc:{name:'蓝斑',full:'locus coeruleus',loc:'脑桥背侧，第四脑室底',func:['全脑去甲肾上腺素的主要来源','调节警觉和觉醒水平'],note:'Arnsten 指出：适量去甲肾上腺素经 α2A 受体加强 dlPFC 网络；强烈应激时大量释放，经 α1 受体反而削弱前额叶，控制权转给杏仁核等更原始的回路。'},
+   gpe:{name:'外侧苍白球',full:'globus pallidus externus (GPe)',loc:'苍白球外层，壳核内侧',func:['间接通路的中继：被 D2 神经元抑制，又抑制 STN 和 GPi','持续放电，为输出核团提供缓冲'],note:'GPe 与 STN 互相连接，构成起搏回路。帕金森病中这一回路出现异常的 β 频段（约 13–30 Hz）同步振荡。'},
+   gpi:{name:'内侧苍白球',full:'globus pallidus internus (GPi)',loc:'苍白球内层，紧邻内囊',func:['基底节的主要输出核团之一，持续抑制丘脑','直接通路使它放电减少，丘脑解除抑制，动作得以放行'],note:'GPi 是治疗帕金森病和肌张力障碍的脑深部电刺激靶点之一。'},
+   snr:{name:'黑质网状部',full:'substantia nigra pars reticulata (SNr)',loc:'中脑，大脑脚背侧',func:['与 GPi 并列的输出核团，抑制丘脑和上丘','控制眼跳：尾状核 → SNr → 上丘'],note:'尾状核经直接通路抑制 SNr，解除它对上丘的抑制，眼跳才发得出去，这是眼动环路的核心。'},
+   snc:{name:'黑质致密部',full:'substantia nigra pars compacta (SNc)',loc:'中脑，位于 SNr 背侧',func:['向背侧纹状体（尾状核、壳核）释放多巴胺','经 D1 增强直接通路，经 D2 抑制间接通路，两者都倾向促进动作'],note:'SNc 多巴胺神经元进行性死亡是帕金森病的核心病理。下方基底节模型里的多巴胺滑块模拟的就是这条通路。'},
    cereb:{name:'小脑',full:'cerebellum',loc:'枕叶下方，脑干背侧',func:['运动协调与动作时机','也参与认知：经丘脑和前额叶相连'],note:'病毒跨突触示踪显示，小脑齿状核经丘脑投射到猴子的 46 区（Middleton & Strick 2001）。'}
   },
   regions:{
@@ -277,7 +352,19 @@ zh:{
 en:{
   brand:'Prefrontal cortex model',eyebrow:'Anatomy + computational model',h1:'The prefrontal cortex: areas, circuits and working memory',
   lede:'The prefrontal cortex (PFC) is the front of the frontal lobe. It keeps goals in mind and uses them to steer the rest of the brain. Above is a rotatable map of its subregions, with the hippocampus, amygdala, striatum, thalamus and other deep structures modelled alongside; below is a working-memory network you can tune yourself.',
-  anatH:'Subregions, deep structures and circuits',deepBtn:'Deep structures',grpPfc:'Prefrontal subregions',grpDeep:'Subcortical and other structures',loc:'Location',vnote:'Schematic model, approximate borders · drag to rotate, scroll to zoom',
+  anatH:'Subregions, deep structures and circuits',deepBtn:'Deep structures',bgBtn:'Basal ganglia',
+  bgEyebrow:'Computational model',bgH:'Basal ganglia: action selection and three pathways',
+  bgLede:'The basal ganglia do not issue movements themselves; they press or release a brake on the thalamus. The output nuclei GPi/SNr normally inhibit the thalamus all the time. The direct pathway (striatal D1 neurons) inhibits GPi, releasing the brake so an action can pass; the indirect pathway (D2 neurons, via GPe) and the hyperdirect pathway through the STN strengthen the brake. Below, two actions compete: change dopamine and STN drive and see which one is released.',
+  ca:'Cortical drive, action A',cb:'Cortical drive, action B',bda:'Dopamine (SNc)',bdas:'D1 neuron gain rises with dopamine and D2 neuron gain falls.',bst:'STN hyperdirect drive',bsts:'Like input from the right inferior frontal gyrus to the STN during a stop signal.',
+  tout:'Thalamic output',eDirect:'direct',eIndirect:'indirect',eHyper:'hyperdirect',
+  vA:'Action A is released',vB:'Action B is released',vBoth:'Both actions are released: selectivity is lost',vNone:'No action is released',
+  presets:{normal:'Normal',pd:'Parkinsonian (dopamine 0.1)',exc:'Dopamine excess (0.9)',stop:'Stop signal (STN 1.0)'},
+  bgHint:'Try this: drop dopamine to 0.1 and neither action gets out; raise it to 0.9 and both are released, so selectivity is lost; push STN drive to 1 and even the selected action is stopped, like the fast brake of a stop signal. This is a teaching simplification with coefficients chosen for the demo.',
+  loopH:'Five cortico-basal ganglia-thalamic loops',clinH:'Clinical correlates',
+  loopCols:['Loop','Cortex','Striatum','Pallidum / nigra','Thalamus'],
+  loops:{motor:{name:'Motor loop',str:'Putamen',gp:'GPi / SNr'},ocul:{name:'Oculomotor loop',str:'Caudate body',gp:'GPi / SNr'},dl:{name:'Dorsolateral prefrontal loop',str:'Caudate head (dorsolateral)',gp:'GPi / SNr'},ofc:{name:'Lateral orbitofrontal loop',str:'Caudate head (ventromedial)',gp:'GPi / SNr'},acc:{name:'Anterior cingulate (limbic) loop',str:'Ventral striatum (accumbens)',gp:'Ventral pallidum / GPi'}},
+  clin:['Parkinson\'s disease: loss of SNc dopamine neurons weakens the direct pathway and strengthens the indirect one, so GPi over-inhibits the thalamus and movements are hard to start (bradykinesia). Levodopa or STN deep brain stimulation helps.','Huntington\'s disease: striatal D2 neurons projecting to GPe are lost first, the indirect pathway weakens, and surplus movements escape as chorea.','Hemiballismus: damage to the contralateral STN removes excitation of GPi, the thalamus is over-released, and large involuntary flinging movements appear.','Obsessive-compulsive disorder and related conditions: studies suggest overactive loops linking OFC and ACC with the caudate and ventral striatum; deep brain stimulation of the ventral capsule / ventral striatum has been used in refractory cases.','Response inhibition: the right inferior frontal gyrus excites the STN directly through the hyperdirect pathway, strengthening thalamic inhibition within tens of milliseconds and stopping an action already under way.'],
+  grpPfc:'Prefrontal subregions',grpDeep:'Subcortical and other structures',loc:'Location',vnote:'Schematic model, approximate borders · drag to rotate, scroll to zoom',
   lat:'Lateral',med:'Medial',ven:'Ventral',front:'Front',circ:'Circuits',
   ba:'Brodmann areas',func:'Main functions',links:'Main connections',notpfc:'This area is not part of the prefrontal cortex. Click a coloured area to see a PFC subregion, or turn on Deep structures.',
   wmEyebrow:'Computational model',wmH:'Working memory: a ring attractor network',
@@ -304,6 +391,10 @@ en:{
    vta:{name:'Ventral tegmental area',full:'ventral tegmental area',loc:'Ventral midbrain',func:['Dopamine neurons signal reward prediction error','The mesocortical pathway tunes prefrontal working memory through D1 receptors'],note:'The dopamine slider in the working-memory model below stands for this mesocortical pathway and its inverted-U effect on dlPFC.'},
    sc:{name:'Superior colliculus',full:'superior colliculus',loc:'Dorsal midbrain (tectum)',func:['Orients attention and gaze toward stimuli','Executes saccade commands'],note:'The FEF projects to the colliculus directly, and also controls it indirectly through the caudate and substantia nigra.'},
    lc:{name:'Locus coeruleus',full:'locus coeruleus',loc:'Dorsal pons, floor of the fourth ventricle',func:['Main source of noradrenaline for the whole brain','Sets alertness and arousal'],note:'Arnsten showed that moderate noradrenaline strengthens dlPFC networks through α2A receptors, while the flood released under strong stress weakens PFC through α1 receptors and hands control to the amygdala and other older circuits.'},
+   gpe:{name:'Globus pallidus externus',full:'globus pallidus externus (GPe)',loc:'Outer pallidum, medial to the putamen',func:['Relay of the indirect pathway: inhibited by D2 neurons, it inhibits the STN and GPi','Fires tonically and buffers the output nuclei'],note:'GPe and the STN are reciprocally connected and form a pacemaker loop. In Parkinson\'s disease this loop shows abnormal beta-band (about 13–30 Hz) synchrony.'},
+   gpi:{name:'Globus pallidus internus',full:'globus pallidus internus (GPi)',loc:'Inner pallidum, next to the internal capsule',func:['One of the two main output nuclei, tonically inhibiting the thalamus','The direct pathway lowers its firing, disinhibiting the thalamus so an action can go'],note:'GPi is a deep brain stimulation target for Parkinson\'s disease and dystonia.'},
+   snr:{name:'Substantia nigra pars reticulata',full:'substantia nigra pars reticulata (SNr)',loc:'Midbrain, dorsal to the cerebral peduncle',func:['Output nucleus alongside GPi, inhibiting the thalamus and superior colliculus','Controls saccades: caudate → SNr → superior colliculus'],note:'The caudate inhibits the SNr through the direct pathway, lifting its inhibition of the colliculus so a saccade can be made; this is the core of the oculomotor loop.'},
+   snc:{name:'Substantia nigra pars compacta',full:'substantia nigra pars compacta (SNc)',loc:'Midbrain, dorsal to the SNr',func:['Releases dopamine into the dorsal striatum (caudate and putamen)','Strengthens the direct pathway via D1 and weakens the indirect pathway via D2, both favouring movement'],note:'Progressive death of SNc dopamine neurons is the core pathology of Parkinson\'s disease. The dopamine slider in the basal ganglia model below stands for this pathway.'},
    cereb:{name:'Cerebellum',full:'cerebellum',loc:'Below the occipital lobe, behind the brainstem',func:['Motor coordination and timing','Also takes part in cognition through links to prefrontal cortex via the thalamus'],note:'Transneuronal virus tracing showed that the dentate nucleus projects through the thalamus to area 46 in monkeys (Middleton & Strick 2001).'}
   },
   regions:{
@@ -437,11 +528,11 @@ const NCOL=Object.fromEntries(Object.entries(NEUTRAL).map(([k,v])=>[k,hex(v)]));
 const RCOL=Object.fromEntries(REGIONS.map(r=>[r.id,hex(r.color)]));
 const dimTo=hex('#d3cec7');
 const linksOf=id=>(RMAP[id]||DEEPMAP[id]||{links:[]}).links;
-const translucent=()=>circuits||deepOn;
+const translucent=()=>circuits||deepOn||bgOn;
 function paint(){
   const c=new THREE.Color(),tr=translucent();
   const focusR=new Set([selected]);for(const l of linksOf(selected))if(l.startsWith('R:'))focusR.add(l.slice(2));
-  const focusD=new Set([selected,...linksOf(selected)]);
+  const focusD=new Set([selected,...linksOf(selected)]);if(bgOn)for(const b of BG)focusD.add(b);
   for(const d of DEEP){const o=deepObjs[d.id],f=focusD.has(d.id);
     o.mat.opacity=!tr?1:(f?1:0.35);o.mat.depthWrite=!tr||f;
     o.mat.emissiveIntensity=d.id===selected?0.35:(d.id===hovered?0.22:0);
@@ -486,11 +577,12 @@ function buildCircuits(){
   updateLabelText();
 }
 function updateLabelText(){for(const it of labelItems){it.el.textContent=it.id.startsWith('R:')?RMAP[it.id.slice(2)].abbr:lname(it.id)}}
-let deepOn=false;
+let deepOn=false,bgOn=false;
 function applyVisual(){
   const on=translucent();
   document.getElementById('t-circ').setAttribute('aria-pressed',circuits);
   document.getElementById('t-deep').setAttribute('aria-pressed',deepOn);
+  document.getElementById('t-bg').setAttribute('aria-pressed',bgOn);
   mat.transparent=on;mat.opacity=on?0.2:1;mat.depthWrite=!on;mat.needsUpdate=true;
   grey.opacity=on?0.12:1;grey.depthWrite=!on;grey.needsUpdate=true;
   left.visible=on?false:leftWanted;
@@ -498,6 +590,7 @@ function applyVisual(){
 }
 function setCircuits(on){circuits=on;applyVisual()}
 function setDeep(on){deepOn=on;applyVisual()}
+function setBg(on){bgOn=on;applyVisual()}
 
 /* views */
 let leftWanted=true, tween=null;
@@ -574,6 +667,7 @@ function renderChips(){
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
 document.getElementById('t-circ').onclick=()=>setCircuits(!circuits);
 document.getElementById('t-deep').onclick=()=>setDeep(!deepOn);
+document.getElementById('t-bg').onclick=()=>setBg(!bgOn);
 
 function resize(){const w=viewer.clientWidth,h=viewer.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(viewer);
@@ -679,6 +773,74 @@ function syncOut(){document.getElementById('o-j1').textContent=(+document.getEle
   document.getElementById('o-da').textContent=(+document.getElementById('s-da').value).toFixed(2)}
 document.getElementById('b-run').onclick=runTrial;
 
+/* ---------- basal ganglia action-selection model ---------- */
+const LOOPS=[
+  {id:'motor',ctx:'M1 / SMA (BA 4, 6)',th:'VLo'},
+  {id:'ocul',ctx:'FEF (BA 8)',th:'VApc, MDpl'},
+  {id:'dl',ctx:'dlPFC (BA 9, 46)',th:'VAmc, MDpc'},
+  {id:'ofc',ctx:'lateral OFC (BA 47/12)',th:'VAmc, MDmc'},
+  {id:'acc',ctx:'ACC (BA 24, 32)',th:'MDmc'}
+];
+const BGP={ca:0.9,cb:0.5,da:0.5,h:0.5},bgN={},bgE=[],bgLab={};
+const SVGNS='http://www.w3.org/2000/svg';
+function mk(tag,at,parent){const e=document.createElementNS(SVGNS,tag);for(const k in at)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+function buildBG(){
+  const svg=document.getElementById('bgsvg');
+  svg.innerHTML='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--accent)"/></marker><marker id="bh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M7,0H10V10H7z" style="fill:var(--warn)"/></marker></defs>';
+  const edge=(d,inh,src,dash)=>{const e=mk('path',{d,fill:'none','stroke-width':1.7,'marker-end':inh?'url(#bh)':'url(#ah)'},svg);
+    e.style.stroke=inh?'var(--warn)':'var(--accent)';if(dash)e.setAttribute('stroke-dasharray','5 4');bgE.push({e,src})};
+  const node=(key,label,x,y,w)=>{const r=mk('rect',{x,y,width:w,height:34,rx:3},svg);r.style.fill='var(--surface)';r.style.stroke='var(--line)';
+    const t=mk('text',{x:x+w/2,y:y+15,'text-anchor':'middle'},svg);t.textContent=label;
+    const b=mk('rect',{x:x+4,y:y+25,width:0,height:4,rx:1},svg);b.style.fill='var(--accent)';bgN[key]={b,w:w-8}};
+  const rows=[22,170];
+  rows.forEach((y0,i)=>{
+    const tg=mk('text',{x:8,y:y0+14,class:'mut'},svg);tg.textContent=i?'B':'A';
+    node('c'+i,'Ctx',8,y0+46,66);node('d1'+i,'D1',130,y0+8,74);node('d2'+i,'D2',130,y0+84,74);
+    node('ge'+i,'GPe',252,y0+84,64);node('gi'+i,'GPi/SNr',452,y0+46,74);node('th'+i,'Thal',560,y0+46,72);
+    edge(`M74,${y0+63}L130,${y0+25}`,0,'c'+i);edge(`M74,${y0+63}L130,${y0+101}`,0,'c'+i);
+    edge(`M204,${y0+25}L452,${y0+58}`,1,'d1'+i);edge(`M204,${y0+101}L252,${y0+101}`,1,'d2'+i);
+    edge(`M316,${y0+101}L452,${y0+70}`,1,'ge'+i);edge(`M526,${y0+63}L560,${y0+63}`,1,'gi'+i);
+  });
+  node('stn','STN',350,137,64);
+  edge('M414,154L452,85',0,'stn');edge('M414,154L452,233',0,'stn');
+  edge('M41,68V16H382V137',0,'c0',1);edge('M41,250V296H382V171',0,'c1',1);
+  bgLab.dir=mk('text',{x:330,y:36,class:'mut'},svg);bgLab.ind=mk('text',{x:222,y:150,class:'mut'},svg);bgLab.hyp=mk('text',{x:180,y:11,class:'mut'},svg);
+}
+function bgCalc(){
+  const c=[BGP.ca,BGP.cb],g1=0.4+1.2*BGP.da,g2=1.6-1.2*BGP.da,s=BGP.h*(c[0]+c[1])/2;
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const ch=c.map(ci=>{const d1=Math.max(0,ci*g1-0.2),d2=Math.max(0,ci*g2-0.2);
+    const gpi=cl(0.95-1.4*d1+0.5*d2+0.6*s,0,1.2);
+    return{c:ci,d1:Math.min(1,d1),d2:Math.min(1,d2),ge:cl(1-0.8*d2,0,1),gi:Math.min(1,gpi),th:Math.min(1,Math.max(0,1-gpi))}});
+  return{ch,s};
+}
+function bgUpdate(){
+  const {ch,s}=bgCalc(),t=T();
+  ch.forEach((r,i)=>{for(const [k,v] of [['c',r.c],['d1',r.d1],['d2',r.d2],['ge',r.ge],['gi',r.gi],['th',r.th]]){const n=bgN[k+i];n.b.setAttribute('width',Math.max(0,n.w*v))}});
+  bgN.stn.b.setAttribute('width',bgN.stn.w*Math.min(1,s));
+  const val={stn:Math.min(1,s)};ch.forEach((r,i)=>{val['c'+i]=r.c;val['d1'+i]=r.d1;val['d2'+i]=r.d2;val['ge'+i]=r.ge;val['gi'+i]=r.gi});
+  for(const x of bgE)x.e.setAttribute('stroke-opacity',(0.25+0.75*Math.min(1,val[x.src]||0)).toFixed(2));
+  document.getElementById('m-a').style.width=(ch[0].th*100)+'%';document.getElementById('m-b').style.width=(ch[1].th*100)+'%';
+  document.getElementById('mv-a').textContent=ch[0].th.toFixed(2);document.getElementById('mv-b').textContent=ch[1].th.toFixed(2);
+  const a=ch[0].th>0.3,b=ch[1].th>0.3,v=document.getElementById('verdict');
+  v.textContent=a&&b?t.vBoth:a?t.vA:b?t.vB:t.vNone;v.className='verdict '+(a&&b?'bad':a||b?'ok':'');
+  for(const [id,k,d] of [['o-ca','ca',2],['o-cb','cb',2],['o-bda','da',2],['o-bst','h',2]])document.getElementById(id).textContent=BGP[k].toFixed(d);
+}
+for(const [id,k] of [['s-ca','ca'],['s-cb','cb'],['s-bda','da'],['s-bst','h']])document.getElementById(id).addEventListener('input',e=>{BGP[k]=+e.target.value;bgUpdate()});
+const BGPRE={normal:{ca:.9,cb:.5,da:.5,h:.5},pd:{ca:.9,cb:.5,da:.1,h:.5},exc:{ca:.9,cb:.5,da:.9,h:.5},stop:{ca:.9,cb:.5,da:.5,h:1}};
+function renderBG(){
+  const t=T();
+  bgLab.dir.textContent=t.eDirect;bgLab.ind.textContent=t.eIndirect;bgLab.hyp.textContent=t.eHyper;
+  const pr=document.getElementById('bg-presets');pr.innerHTML='';
+  for(const k of Object.keys(BGPRE)){const b=document.createElement('button');b.type='button';b.className='chip';b.id='bgp-'+k;b.textContent=t.presets[k];
+    b.onclick=()=>{Object.assign(BGP,BGPRE[k]);document.getElementById('s-ca').value=BGP.ca;document.getElementById('s-cb').value=BGP.cb;document.getElementById('s-bda').value=BGP.da;document.getElementById('s-bst').value=BGP.h;bgUpdate()};pr.appendChild(b)}
+  document.getElementById('loops').innerHTML='<thead><tr>'+t.loopCols.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr></thead><tbody>'+
+    LOOPS.map(l=>{const x=t.loops[l.id];return `<tr><td><b>${esc(x.name)}</b></td><td>${esc(l.ctx)}</td><td>${esc(x.str)}</td><td>${esc(x.gp)}</td><td>${esc(l.th)}</td></tr>`}).join('')+'</tbody>';
+  document.getElementById('clin').innerHTML=t.clin.map(c=>`<li>${esc(c)}</li>`).join('');
+  bgUpdate();
+}
+buildBG();
+
 /* ---------- i18n apply ---------- */
 function applyLang(){
   const t=T();document.documentElement.lang=lang==='zh'?'zh-CN':'en';
@@ -686,8 +848,9 @@ function applyLang(){
   for(const v of ['lat','med','ven','front'])document.getElementById('v-'+v).textContent=t[v];
   document.getElementById('t-circ').textContent=t.circ;
   document.getElementById('t-deep').textContent=t.deepBtn;
+  document.getElementById('t-bg').textContent=t.bgBtn;
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
-  renderCard();renderChips();updateLabelText();updateReadout();drawRing();
+  renderCard();renderChips();updateLabelText();updateReadout();drawRing();renderBG();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('pfc-lang',lang)}catch(e){};applyLang()});
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.31.4 (2026-12-14)
+- **Compact Module-Based Preferences UI (`index.html`, `styles.css`, `src/app.js`, `src/i18n.js`)**:
+  - Replaced the long all-at-once settings list with a compact tab strip for Appearance, Hints, Card, Images, Audio, Study, and Dictionaries.
+  - Only the selected module is mounted visibly, while all v0.31.3 controls retain their original IDs, state persistence, and behavior.
+  - Added bilingual tab labels, responsive horizontal tab scrolling, keyboard-visible states, and a smaller 760px desktop surface.
+
 ## v0.31.3 (2026-12-14)
 - **Configurable Illustration Timing (`Hint Layer` vs `Right Away / Front`) (`srs.js`, `app.js`, `i18n.js`, `index.html`)**:
   - Added `state.illusStage` (`'detail'` default Hint Layer vs `'recall'` Front right away) with a 2-pill selector (`#illus-stage-pills`) inside `⚙ 设置` synced with `#toggle-illustrations`.

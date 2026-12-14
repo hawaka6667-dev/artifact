@@ -510,8 +510,8 @@ html, body {
 
 .pop-menu {
   position: fixed;
-  width: min(920px, calc(100vw - 28px));
-  max-height: calc(100vh - 28px);
+  width: min(760px, calc(100vw - 28px));
+  max-height: min(720px, calc(100vh - 28px));
   overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--border-strong);
@@ -546,6 +546,43 @@ html, body {
 }
 .settings-head h2 { margin: 0; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em; }
 .settings-head p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+.settings-tabs {
+  position: sticky;
+  top: 75px;
+  z-index: 2;
+  display: flex;
+  gap: 5px;
+  padding: 9px 12px;
+  overflow-x: auto;
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.settings-tabs::-webkit-scrollbar { display: none; }
+.settings-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 5px 9px;
+  flex: 1 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: inherit;
+  font-size: 10.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.settings-tab:hover { color: var(--text); border-color: var(--border-strong); }
+.settings-tab.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
 .settings-close {
   display: grid;
   place-items: center;
@@ -562,8 +599,7 @@ html, body {
 }
 .settings-close:hover { color: var(--text-strong); border-color: var(--sky); }
 .settings-layout {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: block;
   gap: 10px;
   padding: 12px;
 }
@@ -574,7 +610,8 @@ html, body {
   border-radius: 11px;
   background: color-mix(in srgb, var(--surface-2) 44%, transparent);
 }
-.preference-group-wide { grid-column: 1 / -1; }
+.preference-group + .preference-group-secondary { margin-top: 10px; }
+[data-settings-panel][hidden] { display: none !important; }
 .preference-group-head {
   display: flex;
   align-items: center;
@@ -2529,8 +2566,9 @@ textarea, input[type="search"], select {
 @media (max-width: 720px) {
   .pop-menu { width: calc(100vw - 16px); max-height: calc(100vh - 16px); border-radius: 14px; }
   .settings-head { padding: 16px 15px 14px; }
-  .settings-layout { grid-template-columns: 1fr; padding: 9px; }
-  .preference-group-wide { grid-column: auto; }
+  .settings-tabs { top: 75px; padding: 8px 9px; }
+  .settings-tab { flex: 0 0 auto; }
+  .settings-layout { padding: 9px; }
   .theme-pills-grid, .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tuning-grid { grid-template-columns: 1fr; }
   .font-control { grid-template-columns: 36px minmax(60px, 1fr) 36px auto; }

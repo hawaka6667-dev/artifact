@@ -7,9 +7,9 @@ import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.31.3';
-import { I18N, tr } from './i18n.js?v=0.31.3';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.31.3';
+import { APP_VERSION } from './version.js?v=0.31.4';
+import { I18N, tr } from './i18n.js?v=0.31.4';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.31.4';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.31.3';
+} from './srs.js?v=0.31.4';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.31.3';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.31.3';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.31.3';
+} from './speech.js?v=0.31.4';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.31.4';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.31.4';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -136,6 +136,13 @@ const brokenIllusUrls = new Set();
 
 const SETTINGS_COPY = {
   zh: {
+    tabAppearance: '◫ 外观',
+    tabHints: '◐ 提示',
+    tabCard: '▣ 卡片',
+    tabMedia: '▧ 配图',
+    tabAudio: '♪ 音频',
+    tabStudy: '↻ 学习',
+    tabDicts: '↗ 词典',
     title: '学习偏好',
     subtitle: '调整提示强度、阅读信息、配图与发音，所有更改会立即生效。',
     interfaceTitle: '界面与阅读',
@@ -181,6 +188,13 @@ const SETTINGS_COPY = {
     dictSub: '用权威词典继续查证当前单词',
   },
   en: {
+    tabAppearance: '◫ Appearance',
+    tabHints: '◐ Hints',
+    tabCard: '▣ Card',
+    tabMedia: '▧ Images',
+    tabAudio: '♪ Audio',
+    tabStudy: '↻ Study',
+    tabDicts: '↗ Dictionaries',
     title: 'Study Preferences',
     subtitle: 'Tune recall support, card detail, images, and audio. Changes apply immediately.',
     interfaceTitle: 'Interface & Reading',
@@ -908,6 +922,7 @@ function applyUiLang(lang) {
   setText('#lbl-dim-slider', tr(norm, 'settingsDimLabel'));
   setText('#lbl-veil-slider', tr(norm, 'settingsVeilLabel'));
   setText('#lbl-settings-ruby-mode', tr(norm, 'settingsRubyLabel'));
+  setText('#lbl-settings-density', tr(norm, 'settingsDensityLabel'));
   setText('#lbl-zh-peek', tr(norm, 'settingsBlurPeek'));
   setText('#lbl-zh-hover-peek', tr(norm, 'settingsHoverPeek'));
   setText('#lbl-scaffold-cards', tr(norm, 'scaffoldCardsLbl'));
@@ -3712,7 +3727,7 @@ function positionSettingsPopover() {
   if (!pop?.open || !menu || !sum) return;
   const rect = sum.getBoundingClientRect();
   const margin = 8;
-  const maxW = Math.min(920, window.innerWidth - margin * 2);
+  const maxW = Math.min(760, window.innerWidth - margin * 2);
   const top = Math.min(window.innerHeight - 140, Math.round(rect.bottom + 7));
   const left = Math.max(margin, Math.min(window.innerWidth - maxW - margin, Math.round(rect.right - maxW)));
   menu.style.width = `${maxW}px`;
@@ -3722,6 +3737,21 @@ function positionSettingsPopover() {
 }
 
 function bindEvents() {
+  $$('.settings-tab').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.settingsTab;
+      $$('.settings-tab').forEach((tab) => {
+        const selected = tab === btn;
+        tab.classList.toggle('active', selected);
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+      });
+      $$('[data-settings-panel]').forEach((panel) => {
+        panel.hidden = panel.dataset.settingsPanel !== next;
+      });
+      $('.pop-settings-menu')?.scrollTo({ top: 0, behavior: 'smooth' });
+    })
+  );
+
   $$('.nav-btn[data-view]').forEach((btn) =>
     btn.addEventListener('click', () => switchView(btn.dataset.view))
   );

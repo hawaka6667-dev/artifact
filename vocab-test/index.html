@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest v0.31.3 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.31.3" />
+  <title>VocabTest v0.31.4 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.31.4" />
 </head>
 <body>
   <div class="app-shell">
@@ -14,7 +14,7 @@
         <div class="canvas-top-left">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
-          <span id="app-version-badge" class="proto-tag">v0.31.3</span>
+          <span id="app-version-badge" class="proto-tag">v0.31.4</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -63,8 +63,18 @@
                 <button class="settings-close" id="btn-close-settings" type="button" aria-label="关闭设置">×</button>
               </header>
 
+              <nav class="settings-tabs" aria-label="设置模块" role="tablist">
+                <button type="button" class="settings-tab active" role="tab" aria-selected="true" aria-controls="settings-panel-appearance" data-settings-tab="appearance" data-settings-copy="tabAppearance">◫ 外观</button>
+                <button type="button" class="settings-tab" role="tab" aria-selected="false" aria-controls="settings-panel-hints" data-settings-tab="hints" data-settings-copy="tabHints">◐ 提示</button>
+                <button type="button" class="settings-tab" role="tab" aria-selected="false" aria-controls="settings-panel-card" data-settings-tab="card" data-settings-copy="tabCard">▣ 卡片</button>
+                <button type="button" class="settings-tab" role="tab" aria-selected="false" aria-controls="settings-panel-media" data-settings-tab="media" data-settings-copy="tabMedia">▧ 配图</button>
+                <button type="button" class="settings-tab" role="tab" aria-selected="false" aria-controls="settings-panel-audio" data-settings-tab="audio" data-settings-copy="tabAudio">♪ 音频</button>
+                <button type="button" class="settings-tab" role="tab" aria-selected="false" aria-controls="settings-panel-study" data-settings-tab="study" data-settings-copy="tabStudy">↻ 学习</button>
+                <button type="button" class="settings-tab" role="tab" aria-selected="false" aria-controls="settings-panel-dicts" data-settings-tab="dicts" data-settings-copy="tabDicts">↗ 词典</button>
+              </nav>
+
               <div class="settings-layout">
-                <section class="preference-group preference-group-wide">
+                <section class="preference-group" id="settings-panel-appearance" data-settings-panel="appearance" role="tabpanel">
                   <header class="preference-group-head">
                     <span class="preference-icon" aria-hidden="true">◫</span>
                     <div><h3 data-settings-copy="interfaceTitle">界面与阅读</h3><p data-settings-copy="interfaceSub">语言、皮肤和文字大小</p></div>
@@ -100,7 +110,7 @@
                   </div>
                 </section>
 
-                <section class="preference-group preference-group-wide">
+                <section class="preference-group" id="settings-panel-hints" data-settings-panel="hints" role="tabpanel" hidden>
                   <header class="preference-group-head">
                     <span class="preference-icon preference-icon-amber" aria-hidden="true">◐</span>
                     <div><h3 id="lbl-settings-trans">中文提示强度</h3><p data-settings-copy="translationSub">先用英文回忆，需要时再揭晓中文</p></div>
@@ -124,7 +134,7 @@
                   </div>
                 </section>
 
-                <section class="preference-group">
+                <section class="preference-group preference-group-secondary" data-settings-panel="hints" role="tabpanel" hidden>
                   <header class="preference-group-head"><span class="preference-icon preference-icon-violet" aria-hidden="true">ᵃᵇ</span><div><h3 id="lbl-settings-ruby-mode">行内微注</h3><p data-settings-copy="glossSub">在例句难词上方补充短提示</p></div></header>
                   <div class="preference-list">
                     <div class="preference-item preference-item-stack"><div class="preference-copy"><strong data-settings-copy="glossType">提示内容</strong><span data-settings-copy="glossTypeSub">选择英文释义、中文微注或关闭</span></div><div class="pill-group-3 control-segment" id="ruby-mode-pills"><button type="button" class="zh-lvl-btn" data-ruby="off">关闭</button><button type="button" class="zh-lvl-btn active" data-ruby="en">EN→EN</button><button type="button" class="zh-lvl-btn" data-ruby="zh">中文</button></div></div>
@@ -134,7 +144,7 @@
                   </div>
                 </section>
 
-                <section class="preference-group">
+                <section class="preference-group" id="settings-panel-card" data-settings-panel="card" role="tabpanel" hidden>
                   <header class="preference-group-head"><span class="preference-icon preference-icon-sky" aria-hidden="true">▣</span><div><h3 id="lbl-settings-display">卡片信息</h3><p data-settings-copy="cardSub">控制正面与详情页的内容密度</p></div></header>
                   <div class="preference-list">
                     <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-ipa-front">显示音标</strong><span data-settings-copy="ipaSub">在答题前显示 IPA</span></span><input type="checkbox" id="toggle-ipa-front" checked /><span class="switch" aria-hidden="true"></span></label>
@@ -148,7 +158,7 @@
                   </div>
                 </section>
 
-                <section class="preference-group">
+                <section class="preference-group" id="settings-panel-media" data-settings-panel="media" role="tabpanel" hidden>
                   <header class="preference-group-head"><span class="preference-icon" aria-hidden="true">▧</span><div><h3 data-settings-copy="mediaTitle">配图</h3><p data-settings-copy="mediaSub">控制自动联网图片的显示时机</p></div></header>
                   <div class="preference-list">
                     <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-illustrations">自动加载网络配图</strong><span data-settings-copy="illustrationSub">为合适的词条补充视觉线索</span></span><input type="checkbox" id="toggle-illustrations" checked /><span class="switch" aria-hidden="true"></span></label>
@@ -156,7 +166,7 @@
                   </div>
                 </section>
 
-                <section class="preference-group">
+                <section class="preference-group" id="settings-panel-audio" data-settings-panel="audio" role="tabpanel" hidden>
                   <header class="preference-group-head"><span class="preference-icon preference-icon-rose" aria-hidden="true">♪</span><div><h3 data-settings-copy="audioTitle">发音与音频</h3><p data-settings-copy="audioSub">自动播放、音效与声音来源</p></div></header>
                   <div class="preference-list">
                     <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-autoplay">切词自动读单词</strong><span data-settings-copy="autoplaySub">进入下一张卡片时播放</span></span><input type="checkbox" id="toggle-autoplay" checked /><span class="switch" aria-hidden="true"></span></label>
@@ -166,7 +176,7 @@
                   </div>
                 </section>
 
-                <section class="preference-group">
+                <section class="preference-group" id="settings-panel-study" data-settings-panel="study" role="tabpanel" hidden>
                   <header class="preference-group-head"><span class="preference-icon" aria-hidden="true">↻</span><div><h3 data-settings-copy="studyTitle">学习流程</h3><p data-settings-copy="studySub">调整队列穿插和记忆信息</p></div></header>
                   <div class="preference-list">
                     <div class="preference-item preference-item-stack"><div class="preference-copy"><strong id="lbl-study-order">出词与复习穿插策略</strong><span data-settings-copy="orderSub">控制新词、复习和随机顺序</span></div><div class="pill-group-3 control-segment" id="study-order-pills"><button type="button" class="zh-lvl-btn active" data-order="balanced">交叉均衡</button><button type="button" class="zh-lvl-btn" data-order="review-first">先复习</button><button type="button" class="zh-lvl-btn" data-order="shuffle">随机</button></div></div>
@@ -175,7 +185,7 @@
                   </div>
                 </section>
 
-                <section class="preference-group">
+                <section class="preference-group" id="settings-panel-dicts" data-settings-panel="dicts" role="tabpanel" hidden>
                   <header class="preference-group-head"><span class="preference-icon" aria-hidden="true">↗</span><div><h3 id="lbl-ext-dicts">外部词典</h3><p data-settings-copy="dictSub">用权威词典继续查证当前单词</p></div></header>
                   <div class="dict-grid" id="dict-pop-grid"></div>
                 </section>
@@ -475,6 +485,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.31.3"></script>
+  <script type="module" src="./src/app.js?v=0.31.4"></script>
 </body>
 </html>

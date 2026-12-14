@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.26.0",
-  "note": "Added LaTeX Mathematical & Scientific Symbols deck (110 cards: Greek & Constants, Operators/Logic/Sets, ML Notation & Formatting; 614 total cards) with bidirectional recall toggle (∇ ↔ \\nabla), Stage 1 spoiler cloaking, domain-relative cue budgets, Math SE/OpenAlex corpora, and Edge Neural audio."
+  "version": "0.31.4",
+  "note": "Redesigned the settings surface as compact module tabs: appearance, hints, card details, illustrations, audio, study flow, and dictionaries. Preserved all v0.31.3 controls and added responsive, bilingual preference panels."
 }

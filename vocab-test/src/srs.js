@@ -59,6 +59,7 @@ export function createDefaultState() {
     sentenceStructure: true,
     showMetaPanel: true,
     showIllustrations: true,
+    illusStage: 'detail', // 'detail' (Hint layer) | 'recall' (Front right away)
     readingScaffoldInCards: true,
     rubyMode: 'en',
     readingDensity: 'normal',
@@ -164,6 +165,7 @@ export function loadState(now = Date.now()) {
       interpLang: ['zh', 'en', 'zh_en'].includes(parsed?.interpLang) ? parsed.interpLang : 'zh_en',
       readingScaffoldInCards: parsed?.readingScaffoldInCards !== undefined ? Boolean(parsed.readingScaffoldInCards) : true,
       showIllustrations: parsed?.showIllustrations !== undefined ? Boolean(parsed.showIllustrations) : true,
+      illusStage: parsed?.illusStage === 'recall' ? 'recall' : 'detail',
       highlightTargetInExamples: Boolean(parsed?.highlightTargetInExamples),
       sentenceStructure: parsed?.sentenceStructure !== undefined ? Boolean(parsed.sentenceStructure) : true,
       rubyMode: migratedRuby,

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.31.3 (2026-12-14)
+- **Configurable Illustration Timing (`Hint Layer` vs `Right Away / Front`) (`srs.js`, `app.js`, `i18n.js`, `index.html`)**:
+  - Added `state.illusStage` (`'detail'` default Hint Layer vs `'recall'` Front right away) with a 2-pill selector (`#illus-stage-pills`) inside `⚙ 设置` synced with `#toggle-illustrations`.
+  - Generalized `renderCardIllustration()` across `#stage1-illus-wrap` (visible immediately in Stage 1 when `illusStage === 'recall'`) and `#stage2-illus-wrap` (Stage 2), so background-prefetched images also render live on Stage 1 when Front mode is chosen.
+
 ## v0.31.2 (2026-12-14)
 - **Larger Illustration Showcase + Mini-Gallery Strip & Stage 1 Background Prefetch (`styles.css`, `src/app.js`)**:
   - **Enlarged Featured Card & Mini-Gallery (`styles.css`, `src/app.js`)**: Scaled `.illus-thumb-btn` from `176×98px` up to `clamp(280px, 34%, 440px) × clamp(168px, 18vw, 240px)` and added `.illus-mini-strip` (up to `5` clickable candidate thumbnails directly in `.illus-body`) so illustrations look crisp and fill the Stage 2 row cleanly.

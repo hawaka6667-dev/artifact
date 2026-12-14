@@ -607,6 +607,13 @@ html, body {
   justify-content: space-between;
   gap: 8px;
 }
+.pop-inline-pair.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.illus-stage-row .lang-switch-row {
+  flex: 1;
+}
 .pill-group-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

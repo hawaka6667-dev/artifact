@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest v0.31.2 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.31.2" />
+  <title>VocabTest v0.31.3 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.31.3" />
 </head>
 <body>
   <div class="app-shell">
@@ -14,7 +14,7 @@
         <div class="canvas-top-left">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
-          <span id="app-version-badge" class="proto-tag">v0.31.2</span>
+          <span id="app-version-badge" class="proto-tag">v0.31.3</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -149,7 +149,14 @@
               <label class="pop-row"><input type="checkbox" id="toggle-highlight-target" /> <span id="lbl-highlight-target">例句高亮目标词</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-sentence-structure" checked /> <span id="lbl-sentence-structure">句子结构视觉增强 (上色/粗斜体/波浪线)</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-stage2-meta" checked /> <span id="lbl-stage2-meta">显示词源与词形搭配</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-illustrations" checked /> <span id="lbl-illustrations">Stage 2 自动加载网络配图</span></label>
+              <label class="pop-row"><input type="checkbox" id="toggle-illustrations" checked /> <span id="lbl-illustrations">自动加载网络配图</span></label>
+              <div class="pop-inline-pair illus-stage-row" id="illus-stage-row">
+                <span class="pop-sub-label" id="lbl-illus-stage">配图时机</span>
+                <div class="lang-switch-row" id="illus-stage-pills">
+                  <button type="button" class="zh-lvl-btn active" data-illus-stage="detail">提示层 Hint</button>
+                  <button type="button" class="zh-lvl-btn" data-illus-stage="recall">一开始 Front</button>
+                </div>
+              </div>
               <label class="pop-row"><input type="checkbox" id="toggle-card-tags" /> <span id="lbl-card-tags">显示顶栏词类/考纲标签</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-autoplay" checked /> <span id="lbl-autoplay">切词自动读单词</span></label>
               <label class="pop-row"><input type="checkbox" id="toggle-autoplay-example" checked /> <span id="lbl-autoplay-example">下一层自动读例句</span></label>
@@ -232,8 +239,9 @@
             <!-- Random LaTeX Formula Preview Module (Visible immediately on LaTeX cards) -->
             <div id="card-formula-wrap" class="card-formula-wrap hidden"></div>
 
-            <!-- Stage 1: Untranslated English Context -->
+            <!-- Stage 1: Untranslated English Context (+ optional Front Illustration) -->
             <div id="stage1-example-box" class="stage1-example hidden"></div>
+            <div id="stage1-illus-wrap" class="illus-wrap hidden"></div>
 
             <!-- Stage 2: Full-Width Core Meaning + Bilingual Examples + Horizontal Illustration Strip + Inline Meta -->
             <div id="card-detail" class="word-detail hidden">
@@ -480,6 +488,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.31.2"></script>
+  <script type="module" src="./src/app.js?v=0.31.3"></script>
 </body>
 </html>

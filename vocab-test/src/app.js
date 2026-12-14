@@ -7,9 +7,9 @@ import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.31.2';
-import { I18N, tr } from './i18n.js?v=0.31.2';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.31.2';
+import { APP_VERSION } from './version.js?v=0.31.3';
+import { I18N, tr } from './i18n.js?v=0.31.3';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.31.3';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.31.2';
+} from './srs.js?v=0.31.3';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.31.2';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.31.2';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.31.2';
+} from './speech.js?v=0.31.3';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.31.3';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.31.3';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -822,6 +822,11 @@ function applyUiLang(lang) {
   setText('#lbl-sentence-structure', tr(norm, 'lblSentenceStructure'));
   setText('#lbl-stage2-meta', tr(norm, 'lblStage2Meta'));
   setText('#lbl-illustrations', tr(norm, 'lblIllustrations'));
+  setText('#lbl-illus-stage', tr(norm, 'lblIllusStage'));
+  const illusStageLabels = tr(norm, 'illusStageOpts');
+  $$('#illus-stage-pills .zh-lvl-btn').forEach((b, i) => {
+    if (illusStageLabels[i]) b.textContent = illusStageLabels[i];
+  });
   setText('#lbl-card-tags', tr(norm, 'lblCardTags'));
   setText('#lbl-autoplay', tr(norm, 'lblAutoplay'));
   setText('#lbl-autoplay-example', tr(norm, 'lblAutoplayEx'));
@@ -1295,8 +1300,8 @@ function prefetchCardIllustration(card, { forceRefresh = false, renderIfActive =
     const existing = illusInFlight.get(card.word);
     if (renderIfActive) {
       return existing.then(() => {
-        if (currentCard?.id === card.id && stage === 'detail') {
-          renderStage2Illustration(card, uiLang());
+        if (currentCard?.id === card.id) {
+          renderActiveIllustration(card, uiLang());
         }
       });
     }
@@ -1324,13 +1329,13 @@ function prefetchCardIllustration(card, { forceRefresh = false, renderIfActive =
       if (!state.customIllustrations[card.word].hidden) {
         items.slice(0, 2).forEach((it) => warmImageBitmap(it?.thumb || it?.url));
       }
-      if (renderIfActive && currentCard?.id === card.id && stage === 'detail') {
-        renderStage2Illustration(card, uiLang());
+      if (renderIfActive && currentCard?.id === card.id) {
+        renderActiveIllustration(card, uiLang());
       }
     })
     .catch(() => {
-      if (renderIfActive && currentCard?.id === card.id && stage === 'detail') {
-        renderStage2Illustration(card, uiLang());
+      if (renderIfActive && currentCard?.id === card.id) {
+        renderActiveIllustration(card, uiLang());
       }
     })
     .finally(() => {
@@ -1372,13 +1377,55 @@ async function triggerCardIllustrationFetch(card, forceRefresh = false) {
   if (!card) return;
   const seq = ++illusFetchSeq;
   await prefetchCardIllustration(card, { forceRefresh, renderIfActive: false });
-  if (seq === illusFetchSeq && currentCard?.id === card.id && stage === 'detail') {
-    renderStage2Illustration(card, uiLang());
+  if (seq === illusFetchSeq && currentCard?.id === card.id) {
+    renderActiveIllustration(card, uiLang());
   }
 }
 
-function renderStage2Illustration(card, lang) {
-  const wrap = $('#stage2-illus-wrap');
+function syncIllusSettingsUi() {
+  const enabled = state.showIllustrations !== false;
+  const stageMode = state.illusStage === 'recall' ? 'recall' : 'detail';
+  if ($('#toggle-illustrations')) $('#toggle-illustrations').checked = enabled;
+  $('#illus-stage-row')?.classList.toggle('is-disabled', !enabled);
+  $$('#illus-stage-pills .zh-lvl-btn').forEach((btn) =>
+    btn.classList.toggle('active', btn.dataset.illusStage === stageMode)
+  );
+}
+
+function renderActiveIllustration(card = currentCard, lang = uiLang()) {
+  const s1Wrap = $('#stage1-illus-wrap');
+  const s2Wrap = $('#stage2-illus-wrap');
+  if (!card || state.showIllustrations === false) {
+    if (s1Wrap) {
+      s1Wrap.classList.add('hidden');
+      s1Wrap.innerHTML = '';
+    }
+    if (s2Wrap) {
+      s2Wrap.classList.add('hidden');
+      s2Wrap.innerHTML = '';
+    }
+    return;
+  }
+  if (stage === 'detail') {
+    if (s1Wrap) {
+      s1Wrap.classList.add('hidden');
+      s1Wrap.innerHTML = '';
+    }
+    renderStage2Illustration(card, lang, s2Wrap);
+  } else if (state.illusStage === 'recall') {
+    if (s2Wrap) {
+      s2Wrap.classList.add('hidden');
+      s2Wrap.innerHTML = '';
+    }
+    renderStage2Illustration(card, lang, s1Wrap);
+  } else if (s1Wrap) {
+    s1Wrap.classList.add('hidden');
+    s1Wrap.innerHTML = '';
+  }
+}
+
+function renderStage2Illustration(card, lang, wrapEl = null) {
+  const wrap = wrapEl || $('#stage2-illus-wrap');
   if (!wrap) return;
   if (!card || state.showIllustrations === false) {
     wrap.classList.add('hidden');
@@ -1407,7 +1454,7 @@ function renderStage2Illustration(card, lang) {
     wrap.querySelector('[data-unhide-illus]')?.addEventListener('click', () => {
       state.customIllustrations[card.word].hidden = false;
       saveState(state);
-      renderStage2Illustration(card, lang);
+      renderStage2Illustration(card, lang, wrap);
     });
     return;
   }
@@ -1449,12 +1496,12 @@ function renderStage2Illustration(card, lang) {
       });
       delete state.customIllustrations[card.word];
       saveState(state);
-      renderStage2Illustration(card, lang);
+      renderStage2Illustration(card, lang, wrap);
     });
     wrap.querySelector('[data-hide-illus]')?.addEventListener('click', () => {
       state.customIllustrations[card.word] = { ...(cached || {}), items, hidden: true };
       saveState(state);
-      renderStage2Illustration(card, lang);
+      renderStage2Illustration(card, lang, wrap);
     });
     return;
   }
@@ -1510,8 +1557,8 @@ function renderStage2Illustration(card, lang) {
   const imgEl = wrap.querySelector('.illus-thumb-btn img');
   imgEl?.addEventListener('error', () => {
     brokenIllusUrls.add(imgUrl);
-    if (currentCard?.id === card.id && stage === 'detail') {
-      renderStage2Illustration(card, lang);
+    if (currentCard?.id === card.id) {
+      renderStage2Illustration(card, lang, wrap);
     }
   });
   wrap.querySelector('.illus-thumb-btn')?.addEventListener('click', () => openIllusLightbox(activeItem, card.word));
@@ -1521,7 +1568,7 @@ function renderStage2Illustration(card, lang) {
       if (Number.isNaN(pickedIdx)) return;
       state.customIllustrations[card.word].idx = pickedIdx;
       saveState(state);
-      renderStage2Illustration(card, lang);
+      renderStage2Illustration(card, lang, wrap);
     })
   );
   wrap.querySelector('[data-cycle-illus]')?.addEventListener('click', () => {
@@ -1529,7 +1576,7 @@ function renderStage2Illustration(card, lang) {
     const nextIdx = validIndices[(curPos + 1) % validIndices.length];
     state.customIllustrations[card.word].idx = nextIdx;
     saveState(state);
-    renderStage2Illustration(card, lang);
+    renderStage2Illustration(card, lang, wrap);
   });
   wrap.querySelector('[data-refetch-illus]')?.addEventListener('click', () => {
     items.forEach((it) => {
@@ -1538,12 +1585,12 @@ function renderStage2Illustration(card, lang) {
     });
     delete state.customIllustrations[card.word];
     saveState(state);
-    renderStage2Illustration(card, lang);
+    renderStage2Illustration(card, lang, wrap);
   });
   wrap.querySelector('[data-hide-illus]')?.addEventListener('click', () => {
     state.customIllustrations[card.word].hidden = true;
     saveState(state);
-    renderStage2Illustration(card, lang);
+    renderStage2Illustration(card, lang, wrap);
   });
 }
 
@@ -1671,7 +1718,7 @@ function renderStage2Full(card) {
       ? `${card.bayerShort} (${card.bayerFull}) · ${card.constellation} · mag ${card.mag}`
       : card.kind === 'latex'
       ? `${card.latexCmd || ''} · ${card.word || ''} · ${card.catalogType || ''}`.replace(/^ · | · $/g, '')
-      : card.kind === 'object' || card.kind === 'region' || card.kind === 'neuro' || String(card.kind || '').startsWith('lunar')
+      : card.kind === 'object' || card.kind === 'region' || card.kind === 'neuro' || card.kind === 'meteo' || String(card.kind || '').startsWith('lunar')
       ? `${card.catalogType || ''} · ${card.host || ''}`.replace(/^ · | · $/g, '')
       : '';
   const rows = buildUnifiedMeaningRows(card, lex);
@@ -1731,8 +1778,6 @@ function renderStage2Full(card) {
   if (interpEditorOpen) {
     renderInterpEditor(card, lex, coreEl, lang);
   }
-
-  renderStage2Illustration(card, lang);
 
   // 2. Frequency-Budgeted High-Signal Cues + Dynamic Domain Fetch + Collapsible Overflow
   const { freq, all: curatedAll, primary: primaryExs, overflow: overflowExs } = getCuratedExamples(card);
@@ -2195,6 +2240,7 @@ function renderCurrentCard() {
   if (stage === 'detail') {
     renderStage2Full(card);
   }
+  renderActiveIllustration(card, lang);
 
   const hints = previewButtonHints(prog, intradayEntry, lang, {
     allowFuzzyGraduate: state.allowFuzzyGraduate !== false,
@@ -3749,9 +3795,18 @@ function bindEvents() {
   });
   $('#toggle-illustrations')?.addEventListener('change', (e) => {
     state.showIllustrations = e.target.checked;
+    syncIllusSettingsUi();
     saveState(state);
     renderCurrentCard();
   });
+  $$('#illus-stage-pills .zh-lvl-btn').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.illusStage = btn.dataset.illusStage === 'recall' ? 'recall' : 'detail';
+      syncIllusSettingsUi();
+      saveState(state);
+      renderCurrentCard();
+    })
+  );
   $('#illus-lightbox-close')?.addEventListener('click', closeIllusLightbox);
   $('#illus-lightbox')?.addEventListener('click', (e) => {
     if (e.target === $('#illus-lightbox')) closeIllusLightbox();
@@ -4204,7 +4259,7 @@ function init() {
   if ($('#toggle-highlight-target')) $('#toggle-highlight-target').checked = Boolean(state.highlightTargetInExamples);
   if ($('#toggle-sentence-structure')) $('#toggle-sentence-structure').checked = state.sentenceStructure !== false;
   $('#toggle-stage2-meta').checked = state.showMetaPanel !== false;
-  if ($('#toggle-illustrations')) $('#toggle-illustrations').checked = state.showIllustrations !== false;
+  syncIllusSettingsUi();
   $('#toggle-card-tags').checked = Boolean(state.showCardTags);
   $('#toggle-autoplay').checked = Boolean(state.autoPlayAudio);
   $('#toggle-autoplay-example').checked = Boolean(state.autoPlayExample);

@@ -110,3 +110,9 @@ Extract only after patterns stabilize across multiple artifacts (preserving sing
 3. **`shared/store.js` (for `hide` & `favorites`):** Namespaced `localStorage` adapter with JSON export/import and optional version-fingerprint auto-restore (generalizing `solar-orbits`'s `fpOf` + `lagrange-points`'s `favorites` + `portal.js`'s `RatingStore`).
 4. **`shared/audit-panel.js`:** Common check-runner + feedback log + Markdown export pattern (unifying `vocab-test`, `molecule-library`, `solar-orbits`, `microbe-modeling-stack`).
 5. **`shared/canvas3d.js`:** Lightweight camera/quaternion/projection helpers for custom-canvas 3D artifacts (`platonic-solids`, `molecule-library`, `star-globe`, `solar-orbits`).
+
+---
+
+## Deferred (per artifact)
+
+- `star-globe` **sky cultures** `[deferred]`: alternative constellation line schemes and non-Western sky cultures (IAU / Sky & Telescope, H.A. Rey, Stellarium, Chinese, ...). Lines stay on the current d3-celestial set until this is picked up.

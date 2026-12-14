@@ -7,9 +7,9 @@ import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.31.1';
-import { I18N, tr } from './i18n.js?v=0.31.1';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.31.1';
+import { APP_VERSION } from './version.js?v=0.31.2';
+import { I18N, tr } from './i18n.js?v=0.31.2';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.31.2';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.31.1';
+} from './srs.js?v=0.31.2';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.31.1';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.31.1';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.31.1';
+} from './speech.js?v=0.31.2';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.31.2';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.31.2';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -129,6 +129,9 @@ let consecutiveIntraday = 0;
 let cardZhPeek = false;
 let cardZhPeekCardId = null;
 let illusFetchSeq = 0;
+let illusPrefetchTimer = null;
+const illusInFlight = new Map();
+const warmedIllusUrls = new Set();
 const brokenIllusUrls = new Set();
 
 const $ = (sel) => document.querySelector(sel);
@@ -933,6 +936,7 @@ function refreshQueueAndCard(keepCurrent = false) {
   }
 
   renderCurrentCard();
+  scheduleQueueIllustrationPrefetch(currentCard, queueData);
 }
 
 function splitCollinsBilingual(tran) {
@@ -1265,34 +1269,111 @@ function closeIllusLightbox() {
   if (img) img.removeAttribute('src');
 }
 
+function warmImageBitmap(url) {
+  const clean = String(url || '').trim();
+  if (!clean || brokenIllusUrls.has(clean) || warmedIllusUrls.has(clean) || typeof Image === 'undefined') return;
+  warmedIllusUrls.add(clean);
+  const im = new Image();
+  im.referrerPolicy = 'no-referrer';
+  im.decoding = 'async';
+  im.onerror = () => {
+    brokenIllusUrls.add(clean);
+  };
+  im.src = clean;
+}
+
+function prefetchCardIllustration(card, { forceRefresh = false, renderIfActive = false } = {}) {
+  if (!card || state.showIllustrations === false || card.kind === 'latex') return Promise.resolve();
+  const cached = state.customIllustrations?.[card.word];
+  if (cached && !forceRefresh) {
+    if (!cached.hidden && Array.isArray(cached.items)) {
+      cached.items.slice(0, 2).forEach((it) => warmImageBitmap(it?.thumb || it?.url));
+    }
+    return Promise.resolve();
+  }
+  if (illusInFlight.has(card.word) && !forceRefresh) {
+    const existing = illusInFlight.get(card.word);
+    if (renderIfActive) {
+      return existing.then(() => {
+        if (currentCard?.id === card.id && stage === 'detail') {
+          renderStage2Illustration(card, uiLang());
+        }
+      });
+    }
+    return existing;
+  }
+
+  const domainProf = getCardDomainProfile(card);
+  const job = fetchWordIllustrations(card.word, {
+    domainId: domainProf.id,
+    domainHint: domainProf.hint,
+    card,
+  })
+    .then((items) => {
+      if (!state.customIllustrations || typeof state.customIllustrations !== 'object') {
+        state.customIllustrations = {};
+      }
+      const prev = state.customIllustrations[card.word] || {};
+      state.customIllustrations[card.word] = {
+        items,
+        idx: 0,
+        hidden: forceRefresh ? false : Boolean(prev.hidden),
+        fetchedAt: Date.now(),
+      };
+      saveState(state);
+      if (!state.customIllustrations[card.word].hidden) {
+        items.slice(0, 2).forEach((it) => warmImageBitmap(it?.thumb || it?.url));
+      }
+      if (renderIfActive && currentCard?.id === card.id && stage === 'detail') {
+        renderStage2Illustration(card, uiLang());
+      }
+    })
+    .catch(() => {
+      if (renderIfActive && currentCard?.id === card.id && stage === 'detail') {
+        renderStage2Illustration(card, uiLang());
+      }
+    })
+    .finally(() => {
+      illusInFlight.delete(card.word);
+    });
+
+  illusInFlight.set(card.word, job);
+  return job;
+}
+
+function scheduleQueueIllustrationPrefetch(curCard, queueData) {
+  if (illusPrefetchTimer) {
+    clearTimeout(illusPrefetchTimer);
+    illusPrefetchTimer = null;
+  }
+  if (!curCard || state.showIllustrations === false || activeView !== 'study') return;
+
+  // Priority 0: prefetch current card immediately during Stage 1 before user hits Space
+  const firstPromise = prefetchCardIllustration(curCard, { renderIfActive: true });
+
+  // Priority 1: gently pre-warm the next 2 upcoming cards in queue
+  const candidates = sessionOverrideQueue?.length
+    ? sessionOverrideQueue.slice(1, 3)
+    : (queueData?.queue || []).filter((c) => c && c.id !== curCard.id).slice(0, 2);
+
+  if (!candidates.length) return;
+  illusPrefetchTimer = setTimeout(() => {
+    illusPrefetchTimer = null;
+    firstPromise.finally(async () => {
+      for (const nextCard of candidates) {
+        if (state.showIllustrations === false) break;
+        await prefetchCardIllustration(nextCard, { renderIfActive: false });
+      }
+    });
+  }, 150);
+}
+
 async function triggerCardIllustrationFetch(card, forceRefresh = false) {
   if (!card) return;
   const seq = ++illusFetchSeq;
-  const domainProf = getCardDomainProfile(card);
-  try {
-    const items = await fetchWordIllustrations(card.word, {
-      domainId: domainProf.id,
-      domainHint: domainProf.hint,
-      card,
-    });
-    if (!state.customIllustrations || typeof state.customIllustrations !== 'object') {
-      state.customIllustrations = {};
-    }
-    const prev = state.customIllustrations[card.word] || {};
-    state.customIllustrations[card.word] = {
-      items,
-      idx: 0,
-      hidden: forceRefresh ? false : Boolean(prev.hidden),
-      fetchedAt: Date.now(),
-    };
-    saveState(state);
-    if (seq === illusFetchSeq && currentCard?.id === card.id && stage === 'detail') {
-      renderStage2Illustration(card, uiLang());
-    }
-  } catch {
-    if (seq === illusFetchSeq && currentCard?.id === card.id && stage === 'detail') {
-      renderStage2Illustration(card, uiLang());
-    }
+  await prefetchCardIllustration(card, { forceRefresh, renderIfActive: false });
+  if (seq === illusFetchSeq && currentCard?.id === card.id && stage === 'detail') {
+    renderStage2Illustration(card, uiLang());
   }
 }
 
@@ -1389,10 +1470,22 @@ function renderStage2Illustration(card, lang) {
   const posInValid = validIndices.indexOf(activeIdx) + 1;
   const countLabel = `${posInValid} / ${validIndices.length}`;
 
+  const miniGalleryHtml =
+    validIndices.length > 1
+      ? `<div class="illus-mini-strip">${validIndices
+          .slice(0, 5)
+          .map((idx) => {
+            const it = items[idx];
+            const u = it?.thumb || it?.url || '';
+            return `<button type="button" class="illus-mini-btn${idx === activeIdx ? ' active' : ''}" data-pick-illus="${idx}" title="${escapeHtml(it?.title || card.word)}"><img src="${escapeHtml(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" /></button>`;
+          })
+          .join('')}</div>`
+      : '';
+
   wrap.innerHTML = `
     <div class="illus-card">
       <button type="button" class="illus-thumb-btn" title="${escapeHtml(lang === 'en' ? 'Click to enlarge' : '点击查看大图')}">
-        <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(activeItem.title || card.word)}" loading="lazy" referrerpolicy="no-referrer" />
+        <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(activeItem.title || card.word)}" loading="eager" decoding="async" referrerpolicy="no-referrer" />
       </button>
       <div class="illus-body">
         <div class="illus-head">
@@ -1409,6 +1502,7 @@ function renderStage2Illustration(card, lang) {
           <button type="button" class="mini-tool-btn" data-hide-illus="1">${escapeHtml(lang === 'en' ? '✕ Hide' : '✕ 屏蔽')}</button>
           <a class="illus-raw-link" href="${escapeHtml(activeItem.pageUrl || activeItem.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lang === 'en' ? 'Source ↗' : '↗ 原图')}</a>
         </div>
+        ${miniGalleryHtml}
       </div>
     </div>
   `;
@@ -1421,6 +1515,15 @@ function renderStage2Illustration(card, lang) {
     }
   });
   wrap.querySelector('.illus-thumb-btn')?.addEventListener('click', () => openIllusLightbox(activeItem, card.word));
+  wrap.querySelectorAll('[data-pick-illus]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const pickedIdx = Number(btn.dataset.pickIllus);
+      if (Number.isNaN(pickedIdx)) return;
+      state.customIllustrations[card.word].idx = pickedIdx;
+      saveState(state);
+      renderStage2Illustration(card, lang);
+    })
+  );
   wrap.querySelector('[data-cycle-illus]')?.addEventListener('click', () => {
     const curPos = validIndices.indexOf(activeIdx);
     const nextIdx = validIndices[(curPos + 1) % validIndices.length];
@@ -2331,6 +2434,7 @@ function toggleInCardScaffold() {
   if (toggleEl) toggleEl.checked = Boolean(state.readingScaffoldInCards);
   saveState(state);
   renderCurrentCard();
+  scheduleQueueIllustrationPrefetch(currentCard, queueData);
 }
 
 async function fetchDynamicDomainCues(btnEl) {

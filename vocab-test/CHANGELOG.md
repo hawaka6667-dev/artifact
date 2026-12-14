@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.31.2 (2026-12-14)
+- **Larger Illustration Showcase + Mini-Gallery Strip & Stage 1 Background Prefetch (`styles.css`, `src/app.js`)**:
+  - **Enlarged Featured Card & Mini-Gallery (`styles.css`, `src/app.js`)**: Scaled `.illus-thumb-btn` from `176×98px` up to `clamp(280px, 34%, 440px) × clamp(168px, 18vw, 240px)` and added `.illus-mini-strip` (up to `5` clickable candidate thumbnails directly in `.illus-body`) so illustrations look crisp and fill the Stage 2 row cleanly.
+  - **Zero-Wait Background Prefetch & Bitmap Warming (`src/app.js`)**: Added deduplicated `prefetchCardIllustration()` and `scheduleQueueIllustrationPrefetch()`, automatically fetching & warming the current card's images right when Stage 1 loads plus looking ahead `2` upcoming queue cards so pressing `Space` displays the photo instantaneously without a loading spinner.
+
 ## v0.31.1 (2026-12-14)
 - **Horizontal Illustration Strip Below Examples (`index.html`, `styles.css`)**:
   - Removed `.stage2-top-grid` split column layout and moved `#stage2-illus-wrap` directly below `#stage2-examples-wrap` as a compact horizontal card (`176x98px` thumbnail on the left + caption/actions beside it on desktop, stacking cleanly below `720px`), eliminating the vertical blank void underneath short `#core-meaning` definitions.

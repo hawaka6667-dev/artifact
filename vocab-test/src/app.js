@@ -7,9 +7,9 @@ import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.32.1';
-import { I18N, tr } from './i18n.js?v=0.32.1';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.32.1';
+import { APP_VERSION } from './version.js?v=0.32.2';
+import { I18N, tr } from './i18n.js?v=0.32.2';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.32.2';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.32.1';
+} from './srs.js?v=0.32.2';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.32.1';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.32.1';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.32.1';
+} from './speech.js?v=0.32.2';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.32.2';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.32.2';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -131,7 +131,9 @@ let cardZhPeekCardId = null;
 let illusFetchSeq = 0;
 let illusPrefetchTimer = null;
 const ILLUSTRATION_CACHE_VERSION = 3;
+const SEMANTIC_STORY_CACHE_VERSION = 2;
 const illusInFlight = new Map();
+const semanticStoryInFlight = new Map();
 const warmedIllusUrls = new Set();
 const brokenIllusUrls = new Set();
 
@@ -2067,6 +2069,54 @@ function renderStage2Full(card) {
   }
 }
 
+function renderEnglishSemanticStory(wrap, stories, card) {
+  const icon = card.kind === 'latex' ? '🏛' : '🧬';
+  const rowsHtml = stories
+    .filter((story) => String(story?.text || '').trim())
+    .slice(0, 2)
+    .map((story, index) => {
+      const source = escapeHtml(story.source || 'English Semantic Story');
+      const sourceHtml = story.pageUrl
+        ? `<a href="${escapeHtml(story.pageUrl)}" target="_blank" rel="noopener">${index === 0 ? `${icon} ` : ''}${source} ↗</a>`
+        : `${index === 0 ? `${icon} ` : ''}${source}`;
+      return `<div class="etym-row"><span class="etym-src">${sourceHtml}</span><span class="etym-text">${escapeHtml(String(story.text).trim())}</span></div>`;
+    })
+    .join('');
+  if (!rowsHtml) {
+    wrap.classList.add('hidden');
+    wrap.innerHTML = '';
+    return;
+  }
+  wrap.innerHTML = `<div class="etym-list">${rowsHtml}</div>`;
+  wrap.querySelectorAll('.etym-text').forEach((el) => {
+    linkifyArtifactTerms(el, {
+      excludeWords: [card.word, ...String(card.word || '').split(/[\s-]+/)],
+    });
+  });
+}
+
+function fetchAndRenderEnglishSemanticStory(card, wrap) {
+  if (semanticStoryInFlight.has(card.id)) return;
+  const domainId = getCardDomainId(card);
+  const task = fetchEnglishSemanticStory(card.word, { domainId, card })
+    .then((story) => {
+      if (!story?.text) return null;
+      if (!state.customSemanticStories || typeof state.customSemanticStories !== 'object') {
+        state.customSemanticStories = {};
+      }
+      const cached = { ...story, schema: SEMANTIC_STORY_CACHE_VERSION };
+      state.customSemanticStories[card.id] = cached;
+      saveState(state);
+      if (currentCard?.id === card.id && !wrap.classList.contains('hidden')) {
+        renderEnglishSemanticStory(wrap, [cached], card);
+      }
+      return cached;
+    })
+    .catch(() => null)
+    .finally(() => semanticStoryInFlight.delete(card.id));
+  semanticStoryInFlight.set(card.id, task);
+}
+
 function renderCurrentCard() {
   const flashcard = $('#flashcard');
   const emptyEl = $('#empty-queue');
@@ -2308,32 +2358,35 @@ function renderCurrentCard() {
   const etymWrap = $('#card-etym-wrap');
   if (etymWrap) {
     const realEtyms = (lex.etym || []).filter((et) => et && et.source !== 'Geo Atlas' && String(et.text || '').trim());
-    const showEtymDirect =
+    const showStoryDirect =
       Boolean(realEtyms.length) &&
       state.showMetaPanel !== false &&
       !(hideSpoilerStage1 && stage === 'recall');
-    if (showEtymDirect) {
-      const etymIcon = card.kind === 'latex' ? '🏛' : '🧬';
-      const rowsHtml = realEtyms
-        .map((et, i) => {
-          const text = String(et.text || '').trim();
-          const hasZh = /[\u4e00-\u9fff]/.test(text);
-          const srcTag = escapeHtml(et.source || (card.kind === 'latex' ? 'etym' : 'etym'));
-          const prefix = i === 0 ? `${etymIcon} ` : '';
-          return `<div class="etym-row"><span class="etym-src">${prefix}${srcTag}</span><span class="etym-text${hasZh ? ' zh-maskable' : ''}">${escapeHtml(text)}</span></div>`;
-        })
-        .join('');
-      etymWrap.innerHTML = `<div class="etym-list">${rowsHtml}</div>`;
-      etymWrap.querySelectorAll('.etym-text:not(.zh-maskable)').forEach((el) => {
-        linkifyArtifactTerms(el, {
-          excludeWords: hideSpoilerStage1 ? [card.word, ...String(card.word || '').split(/[\s-]+/)] : [],
-        });
-      });
+    if (showStoryDirect) {
+      const englishEtyms = realEtyms.filter((et) => !/[\u4e00-\u9fff]/.test(String(et.text || '')));
+      const cachedStory = state.customSemanticStories?.[card.id];
+      if (englishEtyms.length) {
+        renderEnglishSemanticStory(etymWrap, englishEtyms.map((et) => ({
+          source: et.source || 'Etymology EN',
+          text: et.text,
+          pageUrl: et.url || '',
+        })), card);
+      } else if (cachedStory?.schema === SEMANTIC_STORY_CACHE_VERSION && cachedStory.text) {
+        renderEnglishSemanticStory(etymWrap, [cachedStory], card);
+      } else {
+        const fallbackText = String(card.en || lex.ee?.[0]?.tran || '').trim();
+        renderEnglishSemanticStory(etymWrap, [{
+          source: 'EN→EN Context',
+          text: fallbackText,
+        }], card);
+        fetchAndRenderEnglishSemanticStory(card, etymWrap);
+      }
       etymWrap.classList.remove('hidden');
     } else {
       etymWrap.classList.add('hidden');
       etymWrap.innerHTML = '';
     }
+
   }
 
   renderCardFormulaPreview(card, lang);

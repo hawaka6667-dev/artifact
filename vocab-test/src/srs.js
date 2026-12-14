@@ -90,6 +90,7 @@ export function createDefaultState() {
     customLexicon: {},
     customDefinitions: {},
     customIllustrations: {},
+    customSemanticStories: {},
     favoriteCardIds: [],
     dailyLogs: {},
   };
@@ -186,6 +187,7 @@ export function loadState(now = Date.now()) {
       customLexicon: parsed?.customLexicon && typeof parsed.customLexicon === 'object' ? parsed.customLexicon : {},
       customDefinitions: parsed?.customDefinitions && typeof parsed.customDefinitions === 'object' ? parsed.customDefinitions : {},
       customIllustrations: parsed?.customIllustrations && typeof parsed.customIllustrations === 'object' ? parsed.customIllustrations : {},
+      customSemanticStories: parsed?.customSemanticStories && typeof parsed.customSemanticStories === 'object' ? parsed.customSemanticStories : {},
       favoriteCardIds: Array.isArray(parsed?.favoriteCardIds)
         ? [...new Set(parsed.favoriteCardIds.filter((id) => typeof id === 'string'))]
         : [],

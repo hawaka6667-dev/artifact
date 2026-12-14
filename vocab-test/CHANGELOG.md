@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.32.2 (2026-12-14)
+- **English-First Semantic Story Source (`src/corpora.js`, `src/app.js`, `src/srs.js`)**:
+  - Replaced Chinese-only etymology stories in the primary card surface with English semantic stories from domain-matched Wikipedia pages.
+  - Rejects disambiguation/index pages, scores candidates by card kind and domain, and falls back to an EN→EN definition while the source is loading or unavailable.
+  - Stores validated English stories in local state and links the source for continued reading.
+
 ## v0.32.1 (2026-12-14)
 - **Generic Illustration Relevance Gate (`src/corpora.js`, `src/app.js`)**:
   - Added source-independent candidate scoring using the title, Wikipedia extract, Commons metadata, Openverse description/tags, the card definition, and domain anchors.

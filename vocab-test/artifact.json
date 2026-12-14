@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.32.1",
-  "note": "Fixed the illustration mismatch class generically by scoring every candidate against domain anchors and card semantics, rejecting people/entertainment false positives, and invalidating all legacy illustration caches."
+  "version": "0.32.2",
+  "note": "Added English-first semantic stories sourced from vetted English Wikipedia pages, replacing Chinese-only etymology stories in the primary learning surface while preserving fallback EN-to-EN context."
 }

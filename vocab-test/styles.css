@@ -1153,10 +1153,19 @@ html[data-card-zh-peek="1"] .zh-maskable * {
   background: var(--surface-2);
   color: var(--muted);
 }
+.etym-src a {
+  color: var(--sky);
+  text-decoration: none;
+}
+.etym-src a:hover { text-decoration: underline; }
 .etym-text {
   color: var(--text-sub);
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .etym-row { align-items: flex-start; flex-direction: column; gap: 4px; }
 }
 
 /* Random Formula Preview Module (LaTeX cards) */

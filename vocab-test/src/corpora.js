@@ -586,6 +586,84 @@ function buildIllusQuery(word, domainId, card = null) {
   return clean;
 }
 
+function cleanStoryText(text, maxLength = 520) {
+  const normalized = String(text || '')
+    .replace(/\[[^\]]+\]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const sentences = normalized.match(/[^.!?]+(?:[.!?](?=\s|$)|$)/g) || [normalized];
+  const complete = [];
+  let length = 0;
+  for (const sentence of sentences) {
+    const clean = sentence.trim();
+    if (!clean) continue;
+    if (complete.length && length + clean.length + 1 > maxLength) break;
+    complete.push(clean);
+    length += clean.length + 1;
+    if (complete.length >= 3) break;
+  }
+  return complete.join(' ').trim();
+}
+
+function buildEnglishStoryQuery(word, domainId, card = null) {
+  const clean = String(word || '').trim();
+  if (card?.kind === 'constellation') return `${clean} mythology`;
+  if (card?.kind === 'star') return `${clean} star astronomy`;
+  if (domainId === 'lunar') return `${clean} Moon crater lunar`;
+  if (domainId === 'meteo') return `${clean} meteorology atmosphere`;
+  if (domainId === 'neuro') return `${clean} neuroscience brain`;
+  if (domainId === 'regions') return `${clean} country history etymology`;
+  if (domainId === 'bio' || domainId === 'med') return `${clean} biology medical`;
+  if (domainId === 'chem') return `${clean} chemistry molecule`;
+  if (domainId === 'cs') return `${clean} computing software`;
+  if (card?.kind === 'latex') return `${clean} mathematics history`;
+  return `${clean} word etymology`;
+}
+
+export async function fetchEnglishSemanticStory(word, { domainId = 'general', card = null } = {}) {
+  const query = buildEnglishStoryQuery(word, domainId, card);
+  const raw = String(word || '').trim();
+  const data = await fetchJsonSafe(
+    `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=8&prop=extracts|info&inprop=url&exintro=1&explaintext=1&redirects=1&origin=*&format=json`,
+    7000
+  );
+  const pages = Object.values(data?.query?.pages || {}).sort((a, b) => (a.index || 99) - (b.index || 99));
+  const rawTokens = illusTokens(raw);
+  const anchors = ILLUS_DOMAIN_ANCHORS[domainId] || [];
+  const candidates = pages
+    .filter((page) =>
+      page?.extract &&
+      !/may (also )?refer to:|most commonly refers to|disambiguation|list of articles associated/i.test(page.extract)
+    )
+    .map((page) => {
+      const title = String(page.title || '');
+      const extract = cleanStoryText(page.extract);
+      const hay = ` ${`${title} ${extract}`.toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `;
+      const rawHits = rawTokens.filter((token) => hay.includes(` ${token} `)).length;
+      const anchorHits = anchors.filter((anchor) => hay.includes(` ${anchor} `)).length;
+      let score = rawHits * 16 + anchorHits * 7 - (page.index || 0);
+      if (card?.kind === 'constellation') {
+        if (/\bmythology|mythological\b/i.test(title)) score += 28;
+        else if (/\bmythology|mythological|constellation\b/i.test(`${title} ${extract}`)) score += 12;
+        if (title.toLowerCase() === raw.toLowerCase()) score -= 18;
+        if (/\bgalaxy\b/i.test(title) && !/\bmythology\b/i.test(title)) score -= 30;
+      }
+      if (domainId === 'meteo' && /\broom|building|interior|ceiling fan\b/i.test(extract) && !/\bweather|cloud|atmosphere|aviation\b/i.test(extract)) score -= 40;
+      if (domainId === 'regions' && /\bpeople|ethnic group|population|language\b/i.test(title)) score -= 40;
+      return {
+        source: 'Wikipedia EN',
+        title,
+        text: extract,
+        pageUrl: page.fullurl || `https://en.wikipedia.org/?curid=${page.pageid}`,
+        score,
+      };
+    })
+    .filter((item) => item.score >= 8 && item.text)
+    .sort((a, b) => b.score - a.score);
+
+  return candidates[0] || null;
+}
+
 async function queryNasaImages(query) {
   const data = await fetchJsonSafe(
     `https://images-api.nasa.gov/search?q=${encodeURIComponent(query)}&media_type=image&page_size=6`,

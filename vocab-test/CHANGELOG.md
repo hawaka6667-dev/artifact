@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.32.0 (2026-12-14)
+- **Cross-Book Favorites Collection (`src/srs.js`, `src/app.js`, `index.html`, `styles.css`, `src/i18n.js`)**:
+  - Added persistent one-tap favorite toggles on every study card and deck row without affecting SRS progress.
+  - Added a topbar Favorites entry with live count and a cross-book favorites filter, while category filtering is disabled in collection mode.
+  - Favorites can be reviewed as a focused session through the existing filtered-study flow and remain included in JSON backup/restore.
+
 ## v0.31.5 (2026-12-14)
 - **Domain-Matched Illustrations for Polysemous Terms (`src/corpora.js`, `src/app.js`)**:
   - Added meteorology-specific aliases for ambiguous cards such as `Ceiling`, `Ablation`, `Radiant`, `Transparency`, `Airmass`, and `Overcast`, so searches use the vocabulary definition rather than the common dictionary sense.

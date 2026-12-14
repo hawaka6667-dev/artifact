@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.31.5",
-  "note": "Improved illustration relevance for polysemous atmospheric and astronomy terms, with domain-specific meteorology queries, bitmap-only Commons results, and cache invalidation for previously mismatched images."
+  "version": "0.32.0",
+  "note": "Added a cross-book favorites collection with one-tap starring from cards and deck rows, a dedicated favorites view, filtered study sessions, persistent local backup state, and bilingual UI."
 }

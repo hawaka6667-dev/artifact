@@ -90,6 +90,7 @@ export function createDefaultState() {
     customLexicon: {},
     customDefinitions: {},
     customIllustrations: {},
+    favoriteCardIds: [],
     dailyLogs: {},
   };
 }
@@ -145,7 +146,7 @@ export function loadState(now = Date.now()) {
       deckFilters: {
         search: typeof parsed?.deckFilters?.search === 'string' ? parsed.deckFilters.search : '',
         run: ['all', '1', '2', '3'].includes(String(parsed?.deckFilters?.run)) ? String(parsed.deckFilters.run) : 'all',
-        status: ['all', 'new', 'learning', 'mastered', 'stubborn'].includes(parsed?.deckFilters?.status) ? parsed.deckFilters.status : 'all',
+        status: ['all', 'new', 'learning', 'mastered', 'stubborn', 'favorites'].includes(parsed?.deckFilters?.status) ? parsed.deckFilters.status : 'all',
         sort: ['order', 'hard', 'alpha', 'due'].includes(parsed?.deckFilters?.sort) ? parsed.deckFilters.sort : 'order',
       },
       fontSize: typeof parsed?.fontSize === 'number' && parsed.fontSize >= 12 && parsed.fontSize <= 19 ? parsed.fontSize : 14.5,
@@ -185,6 +186,9 @@ export function loadState(now = Date.now()) {
       customLexicon: parsed?.customLexicon && typeof parsed.customLexicon === 'object' ? parsed.customLexicon : {},
       customDefinitions: parsed?.customDefinitions && typeof parsed.customDefinitions === 'object' ? parsed.customDefinitions : {},
       customIllustrations: parsed?.customIllustrations && typeof parsed.customIllustrations === 'object' ? parsed.customIllustrations : {},
+      favoriteCardIds: Array.isArray(parsed?.favoriteCardIds)
+        ? [...new Set(parsed.favoriteCardIds.filter((id) => typeof id === 'string'))]
+        : [],
       dailyLogs: parsed?.dailyLogs && typeof parsed.dailyLogs === 'object' ? parsed.dailyLogs : {},
       appVersion: APP_VERSION,
     };

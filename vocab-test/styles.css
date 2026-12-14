@@ -955,6 +955,30 @@ html[data-card-zh-peek="1"] .zh-maskable * {
   gap: 6px 9px;
   min-width: 0;
 }
+.favorite-card-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 2px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.favorite-card-btn:hover {
+  color: var(--amber);
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+.favorite-card-btn.active {
+  color: var(--amber-fg);
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
 
 .card-word {
   margin: 0;
@@ -1977,6 +2001,16 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 5px; 
 .deck-row-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 12px; }
 .deck-row-sub { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
 .deck-row-actions { display: flex; align-items: center; gap: 5px; }
+.favorite-row-btn {
+  min-width: 30px;
+  padding-inline: 6px;
+  font-size: 15px;
+}
+.favorite-row-btn.active {
+  color: var(--amber-fg);
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
 .deck-load-more {
   margin-top: 4px;
   justify-self: center;

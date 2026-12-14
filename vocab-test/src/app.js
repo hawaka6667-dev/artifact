@@ -7,9 +7,9 @@ import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.31.5';
-import { I18N, tr } from './i18n.js?v=0.31.5';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.31.5';
+import { APP_VERSION } from './version.js?v=0.32.0';
+import { I18N, tr } from './i18n.js?v=0.32.0';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.32.0';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.31.5';
+} from './srs.js?v=0.32.0';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.31.5';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.31.5';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.31.5';
+} from './speech.js?v=0.32.0';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.32.0';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.32.0';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -257,6 +257,43 @@ function cardsForBook(bookId) {
 
 function activeBookCards() {
   return cardsForBook(activeBook);
+}
+
+function isCardFavorite(cardOrId) {
+  const id = typeof cardOrId === 'string' ? cardOrId : cardOrId?.id;
+  return Boolean(id && (state.favoriteCardIds || []).includes(id));
+}
+
+function favoriteCardsAllBooks() {
+  const ids = new Set(state.favoriteCardIds || []);
+  return allCardsAllBooks().filter((card) => ids.has(card.id));
+}
+
+function syncFavoriteUi() {
+  const count = favoriteCardsAllBooks().length;
+  const countEl = $('#favorites-count-badge');
+  if (countEl) countEl.textContent = String(count);
+  const button = $('#btn-toggle-favorite');
+  if (button && currentCard) {
+    const active = isCardFavorite(currentCard);
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    button.textContent = active ? '★' : '☆';
+    const label = tr(uiLang(), active ? 'favoriteRemove' : 'favoriteAdd');
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  }
+}
+
+function toggleCardFavorite(card = currentCard) {
+  if (!card?.id) return;
+  const favorites = new Set(state.favoriteCardIds || []);
+  if (favorites.has(card.id)) favorites.delete(card.id);
+  else favorites.add(card.id);
+  state.favoriteCardIds = [...favorites];
+  saveState(state);
+  syncFavoriteUi();
+  if (activeView === 'deck') renderDeckList();
 }
 
 function findCardById(id) {
@@ -764,7 +801,7 @@ function restorePersistedSession() {
   if ($('#deck-filter-run') && ['all', '1', '2', '3'].includes(String(df.run))) {
     $('#deck-filter-run').value = String(df.run);
   }
-  if ($('#deck-filter-status') && ['all', 'new', 'learning', 'mastered', 'stubborn'].includes(df.status)) {
+  if ($('#deck-filter-status') && ['all', 'new', 'learning', 'mastered', 'stubborn', 'favorites'].includes(df.status)) {
     $('#deck-filter-status').value = df.status;
   }
   if ($('#deck-sort') && ['order', 'hard', 'alpha', 'due'].includes(df.sort)) {
@@ -868,6 +905,7 @@ function updateRunPills() {
   }
 
   $('#total-count-badge').textContent = String(allCardsAllBooks().length);
+  syncFavoriteUi();
   $('#book-select').value = activeBook;
 
   const runOpts = $('#run-select').options;
@@ -898,6 +936,7 @@ function applyUiLang(lang) {
   };
   setText('#nav-study', tr(norm, 'navStudy'));
   setText('#nav-deck-label', tr(norm, 'navDeck'));
+  setText('#nav-favorites-label', tr(norm, 'navFavorites'));
   setText('#nav-stats', tr(norm, 'navStats'));
   setText('#nav-import', tr(norm, 'navImport'));
   setText('#nav-audit', tr(norm, 'navAudit'));
@@ -1002,6 +1041,7 @@ function applyUiLang(lang) {
     stOpts[2].textContent = tr(norm, 'deckLearning');
     stOpts[3].textContent = tr(norm, 'deckMastered');
     if (stOpts[4]) stOpts[4].textContent = tr(norm, 'deckStubborn');
+    if (stOpts[5]) stOpts[5].textContent = tr(norm, 'deckFavorites');
   }
   const sortOpts = $('#deck-sort')?.options;
   if (sortOpts && sortOpts.length >= 4) {
@@ -1020,6 +1060,7 @@ function applyUiLang(lang) {
 
   applyTransAndRubyState();
   syncVoiceLabel();
+  syncFavoriteUi();
   applyTheme(state.theme);
   syncDeckFilterLabels();
   syncPrevWordButton();
@@ -2059,6 +2100,7 @@ function renderCurrentCard() {
   emptyEl.classList.add('hidden');
 
   const card = currentCard;
+  syncFavoriteUi();
   if (cardZhPeekCardId !== card.id) {
     cardZhPeek = false;
     cardZhPeekCardId = card.id;
@@ -2847,12 +2889,19 @@ function renderDeckList() {
 
   const sortMode = $('#deck-sort')?.value || 'order';
   const lang = uiLang();
-  const bookAll = activeBookCards();
+  const favoriteView = statusF === 'favorites';
+  $('#nav-favorites')?.classList.toggle('active', favoriteView && activeView === 'deck');
+  $('#nav-deck')?.classList.toggle('active', !(favoriteView && activeView === 'deck'));
+  const bookAll = favoriteView ? allCardsAllBooks() : activeBookCards();
+  const runFilter = $('#deck-filter-run');
+  if (runFilter) runFilter.disabled = favoriteView;
 
   let list = bookAll.filter((c) => {
-    if (runF !== 'all' && c.run !== Number(runF)) return false;
+    if (!favoriteView && runF !== 'all' && c.run !== Number(runF)) return false;
     const prog = getCardProgress(state, c.id);
-    if (statusF === 'stubborn') {
+    if (favoriteView) {
+      if (!isCardFavorite(c)) return false;
+    } else if (statusF === 'stubborn') {
       if (!prog.stubborn) return false;
     } else if (statusF !== 'all' && prog.status !== statusF) {
       return false;
@@ -2920,10 +2969,11 @@ function renderDeckList() {
 
   const sumEl = $('#deck-mgmt-summary');
   if (sumEl) {
+    const scopeTotal = favoriteView ? allCardsAllBooks().length : bookAll.length;
     sumEl.textContent =
       lang === 'en'
-        ? `Matched ${list.length}/${bookAll.length} · New ${cntNew} · Learning ${cntLearn} · Mastered ${cntMast} · Stubborn ${cntStubborn}`
-        : `匹配 ${list.length}/${bookAll.length} 词 · 未学 ${cntNew} · 在学 ${cntLearn} · 牢记 ${cntMast} · 顽固 ${cntStubborn}`;
+        ? `${favoriteView ? 'Favorites' : 'Matched'} ${list.length}/${scopeTotal} · New ${cntNew} · Learning ${cntLearn} · Mastered ${cntMast} · Stubborn ${cntStubborn}`
+        : `${favoriteView ? '收藏' : '匹配'} ${list.length}/${scopeTotal} 词 · 未学 ${cntNew} · 在学 ${cntLearn} · 牢记 ${cntMast} · 顽固 ${cntStubborn}`;
   }
   const hasMatches = list.length > 0;
   if ($('#btn-deck-study-filtered')) $('#btn-deck-study-filtered').disabled = !hasMatches;
@@ -2988,12 +3038,14 @@ function renderDeckList() {
       </div>
       <div class="deck-row-actions">
         <button class="phone-btn" type="button" data-action="speak" title="${lang === 'en' ? 'Pronounce' : '朗读'}">🔊</button>
+        <button class="ghost-btn favorite-row-btn ${isCardFavorite(card) ? 'active' : ''}" type="button" data-action="favorite" aria-pressed="${isCardFavorite(card) ? 'true' : 'false'}" title="${escapeHtml(tr(lang, isCardFavorite(card) ? 'favoriteRemove' : 'favoriteAdd'))}">${isCardFavorite(card) ? '★' : '☆'}</button>
         <button class="ghost-btn" type="button" data-action="study">${escapeHtml(tr(lang, 'deckInspect'))}</button>
         ${canReset ? `<button class="ghost-btn" type="button" data-action="reset">${escapeHtml(tr(lang, 'deckResetCard'))}</button>` : ''}
         ${isCustom ? `<button class="ghost-btn danger-outline" type="button" data-action="delete">${escapeHtml(tr(lang, 'deckDeleteCard'))}</button>` : ''}
       </div>
     `;
     row.querySelector('[data-action="speak"]').addEventListener('click', () => playCardAudio(card, 'uk'));
+    row.querySelector('[data-action="favorite"]').addEventListener('click', () => toggleCardFavorite(card));
     row.querySelector('[data-action="study"]').addEventListener('click', () => inspectCardById(card.id));
     row.querySelector('[data-action="reset"]')?.addEventListener('click', () => {
       resetProgressScope(state, { scope: 'cards', cardIds: [card.id], keepStubborn: false });
@@ -3004,6 +3056,7 @@ function renderDeckList() {
     row.querySelector('[data-action="delete"]')?.addEventListener('click', () => {
       if (!window.confirm(lang === 'en' ? `Delete custom card "${card.word}"?` : `确认删除自定义词条「${card.word}」？`)) return;
       state.customCards = (state.customCards || []).filter((c) => c.id !== card.id);
+      state.favoriteCardIds = (state.favoriteCardIds || []).filter((id) => id !== card.id);
       if (state.customLexicon && state.customLexicon[card.word]) {
         delete state.customLexicon[card.word];
       }
@@ -3739,6 +3792,20 @@ function positionSettingsPopover() {
 }
 
 function bindEvents() {
+  $('#nav-favorites')?.addEventListener('click', () => {
+    const status = $('#deck-filter-status');
+    const run = $('#deck-filter-run');
+    if (status) status.value = 'favorites';
+    if (run) run.value = 'all';
+    state.deckFilters = {
+      ...(state.deckFilters || {}),
+      run: 'all',
+      status: 'favorites',
+    };
+    persistDeckFilters();
+    switchView('deck');
+    renderDeckList();
+  });
   $$('.settings-tab').forEach((btn) =>
     btn.addEventListener('click', () => {
       const next = btn.dataset.settingsTab;
@@ -4009,6 +4076,7 @@ function bindEvents() {
 
   $('#btn-speak-uk').addEventListener('click', () => playCardAudio(currentCard, 'uk'));
   $('#btn-speak-us').addEventListener('click', () => playCardAudio(currentCard, 'us'));
+  $('#btn-toggle-favorite')?.addEventListener('click', () => toggleCardFavorite());
 
   $('#btn-toggle-hint')?.addEventListener('click', (e) => {
     e.currentTarget.blur();

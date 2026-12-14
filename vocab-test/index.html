@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest v0.31.5 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.31.5" />
+  <title>VocabTest v0.32.0 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.32.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -14,7 +14,7 @@
         <div class="canvas-top-left">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
-          <span id="app-version-badge" class="proto-tag">v0.31.5</span>
+          <span id="app-version-badge" class="proto-tag">v0.32.0</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -41,6 +41,7 @@
           <nav class="nav-tabs" aria-label="Main Navigation">
             <button class="nav-btn active" data-view="study" id="nav-study">背词</button>
             <button class="nav-btn" data-view="deck" id="nav-deck"><span id="nav-deck-label">词库</span> (<span id="total-count-badge">659</span>)</button>
+            <button class="nav-btn" type="button" id="nav-favorites"><span id="nav-favorites-label">☆ 收藏夹</span> (<span id="favorites-count-badge">0</span>)</button>
             <button class="nav-btn" data-view="stats" id="nav-stats">统计</button>
             <button class="nav-btn" data-view="import" id="nav-import">导入</button>
             <button class="nav-btn" data-view="ref" id="nav-audit">软件审计</button>
@@ -219,6 +220,7 @@
                 <span id="card-mem-history" class="mem-history-pill hidden"></span>
                 <span id="card-consolidate-pill" class="consolidate-pill hidden"></span>
                 <span id="card-stubborn-pill" class="stubborn-pill hidden"></span>
+                <button id="btn-toggle-favorite" class="favorite-card-btn" type="button" aria-label="收藏当前词条" aria-pressed="false" title="收藏当前词条">☆</button>
               </div>
               <div id="phonetic-bar" class="phonetic-bar">
                 <button id="btn-speak-uk" class="phone-btn phone-btn-primary" type="button" title="英音朗读 (R)">
@@ -302,6 +304,7 @@
             <option value="learning">学习中</option>
             <option value="mastered">已掌握</option>
             <option value="stubborn">顽固词 (🧱)</option>
+            <option value="favorites">★ 收藏夹</option>
           </select>
           <select id="deck-sort" aria-label="Sort Deck">
             <option value="order">默认顺序</option>
@@ -485,6 +488,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.31.5"></script>
+  <script type="module" src="./src/app.js?v=0.32.0"></script>
 </body>
 </html>

@@ -621,7 +621,7 @@ async function queryWikiSummaryImage(query, allowSvg = false) {
   const q = String(query || '').trim();
   if (!q) return [];
   const data = await fetchJsonSafe(
-    `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=4&prop=pageimages|info&inprop=url&piprop=thumbnail|original&pithumbsize=480&origin=*&format=json`,
+    `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=6&prop=pageimages|info|extracts&inprop=url&exintro=1&explaintext=1&piprop=thumbnail|original&pithumbsize=480&origin=*&format=json`,
     6000
   );
   const pages = Object.values(data?.query?.pages || {}).sort((a, b) => (a.index || 99) - (b.index || 99));
@@ -634,6 +634,7 @@ async function queryWikiSummaryImage(query, allowSvg = false) {
       url: isUsableIllusUrl(orig, allowSvg) ? orig : thumb,
       thumb,
       title: String(pg.title || q).trim(),
+      description: String(pg.extract || '').trim().slice(0, 500),
       source: 'Wikipedia',
       pageUrl: pg.fullurl || `https://en.wikipedia.org/?curid=${pg.pageid}`,
     });
@@ -664,6 +665,13 @@ async function queryWikimediaCommonsImages(query, allowSvg = false) {
       url: full,
       thumb,
       title: cleanTitle || query,
+      description: stripMarkup(
+        String(
+          ii?.extmetadata?.ImageDescription?.value ||
+          ii?.extmetadata?.ObjectName?.value ||
+          ''
+        )
+      ).slice(0, 500),
       source: 'Commons',
       pageUrl: ii.descriptionurl || full,
     });
@@ -686,12 +694,89 @@ async function queryOpenverseImages(query) {
       url: full,
       thumb,
       title: String(r.title || query).trim().slice(0, 90),
+      description: String(r.description || '').trim().slice(0, 500),
+      tags: Array.isArray(r.tags) ? r.tags.map((tag) => tag?.name || '').filter(Boolean).join(' ') : '',
       source: 'Openverse',
       pageUrl: r?.foreign_landing_url || full,
     });
     if (out.length >= 4) break;
   }
   return out;
+}
+
+const ILLUS_DOMAIN_ANCHORS = {
+  astro: ['astronomy', 'astronomical', 'constellation', 'galaxy', 'nebula', 'planet', 'star', 'space', 'telescope', 'universe', 'celestial', 'lunar'],
+  lunar: ['moon', 'lunar', 'crater', 'mare', 'sinus', 'basin', 'selenography'],
+  meteo: ['atmosphere', 'atmospheric', 'aviation', 'cloud', 'clouds', 'meteor', 'meteorology', 'weather', 'sky', 'rain', 'satellite', 'airmass', 'observatory'],
+  regions: ['country', 'capital', 'region', 'city', 'province', 'geography', 'landscape', 'history'],
+  neuro: ['brain', 'cortex', 'neural', 'neuron', 'sleep', 'cognitive', 'neuroscience', 'neurotransmitter'],
+  bio: ['biology', 'cell', 'species', 'organism', 'anatomy', 'gene', 'protein'],
+  med: ['medicine', 'medical', 'anatomy', 'clinical', 'disease', 'health', 'brain', 'cell'],
+  chem: ['chemistry', 'chemical', 'molecule', 'atom', 'compound', 'reaction'],
+  cs: ['computer', 'software', 'code', 'programming', 'algorithm', 'computing', 'data', 'interface'],
+};
+
+const ILLUS_STOP_WORDS = new Set([
+  'a', 'an', 'and', 'or', 'the', 'of', 'for', 'in', 'on', 'at', 'to', 'from', 'with',
+  'image', 'photo', 'file', 'jpg', 'jpeg', 'png', 'webp', 'definition',
+]);
+
+function illusTokens(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .split(/\s+/)
+    .filter((token) => token.length > 2 && !ILLUS_STOP_WORDS.has(token));
+}
+
+function scoreIllustrationCandidate(item, { rawQuery, primaryQuery, domainId, card }) {
+  const title = String(item?.title || '');
+  const description = String(item?.description || '');
+  const tags = String(item?.tags || '');
+  const candidateText = `${title} ${description} ${tags}`;
+  const hay = ` ${candidateText.toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `;
+  const queryTokens = illusTokens(primaryQuery);
+  const rawTokens = illusTokens(rawQuery);
+  const anchors = ILLUS_DOMAIN_ANCHORS[domainId] || [];
+  const kind = String(card?.kind || '').toLowerCase();
+  const senseAnchors =
+    kind === 'constellation'
+      ? ['constellation', 'star chart', 'sky chart']
+      : kind === 'star'
+      ? ['star', 'stellar', 'sun', 'astronomical object']
+      : kind.includes('lunar') || domainId === 'lunar'
+      ? ['moon', 'lunar', 'crater', 'mare', 'basin', 'selenographic']
+      : [];
+  const semanticWords = [
+    ...illusTokens(card?.catalogType),
+    ...illusTokens(card?.host),
+    ...illusTokens(card?.en),
+  ].slice(0, 40);
+  const exactRawHits = rawTokens.filter((token) => hay.includes(` ${token} `)).length;
+  const queryHits = queryTokens.filter((token) => hay.includes(` ${token} `)).length;
+  const anchorHits = anchors.filter((anchor) => hay.includes(` ${anchor} `)).length;
+  const semanticHits = semanticWords.filter((token) => hay.includes(` ${token} `)).length;
+  const humanNoise = /\b(band|singer|musician|rock|concert|album|actor|actress|celebrity|model|portrait|wedding|football|soccer|ethnic|ethnicity|people|population|tribe|tribal|tamils|community)\b/i.test(candidateText);
+  const obviousMismatch =
+    humanNoise &&
+    !/\b(anatomy|brain|cortex|neural|medical|person|portrait)\b/i.test(`${card?.catalogType || ''} ${card?.host || ''} ${card?.en || ''}`);
+
+  let score = exactRawHits * 12 + queryHits * 4 + anchorHits * 6 + semanticHits * 2;
+  if (obviousMismatch) score -= 30;
+  if (title.length < 3) score -= 8;
+
+  const hasSpecificEvidence = exactRawHits > 0 || queryHits >= 2 || (queryHits >= 1 && anchorHits >= 1);
+  const hasDomainEvidence = anchorHits > 0 || semanticHits > 0 || !anchors.length;
+  const hasSenseEvidence = !senseAnchors.length || senseAnchors.some((anchor) => candidateText.toLowerCase().includes(anchor));
+  const kindMismatch =
+    kind === 'constellation' &&
+    /\b(galaxy|galaxies|nebula|star cluster|dwarf galaxy)\b/i.test(candidateText) &&
+    !/\bconstellation\b/i.test(title);
+  return {
+    ...item,
+    relevanceScore: score,
+    relevant: !obviousMismatch && !kindMismatch && hasSpecificEvidence && hasDomainEvidence && hasSenseEvidence && score >= 8,
+  };
 }
 
 /**
@@ -726,9 +811,14 @@ export async function fetchWordIllustrations(word, { domainId = 'general', domai
     ? [...openverse, ...wiki, ...commons]
     : [...wiki, ...commons, ...openverse];
 
+  const scored = ordered
+    .map((item) => scoreIllustrationCandidate(item, { rawQuery, primaryQuery, domainId, card }))
+    .filter((item) => item.relevant)
+    .sort((a, b) => b.relevanceScore - a.relevanceScore);
+
   const seen = new Set();
   const items = [];
-  for (const it of ordered) {
+  for (const it of scored) {
     const key = String(it.thumb || it.url).split('?')[0];
     if (!key || seen.has(key)) continue;
     seen.add(key);

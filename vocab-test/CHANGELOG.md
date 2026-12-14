@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.32.1 (2026-12-14)
+- **Generic Illustration Relevance Gate (`src/corpora.js`, `src/app.js`)**:
+  - Added source-independent candidate scoring using the title, Wikipedia extract, Commons metadata, Openverse description/tags, the card definition, and domain anchors.
+  - Rejects low-evidence and person/entertainment false positives instead of displaying a merely top-ranked search hit; unrelated or uncertain terms now produce no image rather than a wrong image.
+  - Bumped the illustration cache schema to `3`, automatically discarding legacy mismatched results across all domains.
+
 ## v0.32.0 (2026-12-14)
 - **Cross-Book Favorites Collection (`src/srs.js`, `src/app.js`, `index.html`, `styles.css`, `src/i18n.js`)**:
   - Added persistent one-tap favorite toggles on every study card and deck row without affecting SRS progress.

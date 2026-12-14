@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.32.0",
-  "note": "Added a cross-book favorites collection with one-tap starring from cards and deck rows, a dedicated favorites view, filtered study sessions, persistent local backup state, and bilingual UI."
+  "version": "0.32.1",
+  "note": "Fixed the illustration mismatch class generically by scoring every candidate against domain anchors and card semantics, rejecting people/entertainment false positives, and invalidating all legacy illustration caches."
 }

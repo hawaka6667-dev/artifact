@@ -1,207 +1,293 @@
 <title>可见球冠地球</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
+  /* Layout: survey-sheet instrument. Fixed top bar, full-bleed 3D stage, ruled side sheet. Flat, square, mono numerals. */
   :root {
-    --bg: #0b1220; --panel: rgba(16,24,40,.82); --line: rgba(255,255,255,.14);
-    --text: #e6edf7; --muted: #9fb0c7; --accent: #ffb454; --accent2: #5ec8ff; color-scheme: dark;
+    --bg: #e6eaed; --paper: #f5f7f8; --ink: #0f1e2a; --mute: #55646f; --rule: #b3bfc7;
+    --accent: #d1410c; --blue: #0a6a96; --stage: #d8e0e5; --chip-on: #0f1e2a; --chip-on-ink: #f5f7f8;
+    --f-head: "Archivo", "Arial Narrow", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --f-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   }
-  :root[data-theme="light"] {
-    --bg: #eef3fa; --panel: rgba(255,255,255,.88); --line: rgba(0,0,0,.14);
-    --text: #14202e; --muted: #536379; --accent: #c2570a; --accent2: #0a73b3; color-scheme: light;
-  }
-  :root[data-theme="dark"] { --bg: #0b1220; --panel: rgba(16,24,40,.82); --line: rgba(255,255,255,.14); --text: #e6edf7; --muted: #9fb0c7; --accent: #ffb454; --accent2: #5ec8ff; color-scheme: dark; }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #eef3fa; --panel: rgba(255,255,255,.88); --line: rgba(0,0,0,.14);
-      --text: #14202e; --muted: #536379; --accent: #c2570a; --accent2: #0a73b3; color-scheme: light;
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a1016; --paper: #0f171e; --ink: #d8e3eb; --mute: #8797a3; --rule: #27363f;
+      --accent: #ff8d52; --blue: #5cc3f0; --stage: #060a0e; --chip-on: #d8e3eb; --chip-on-ink: #0f171e; color-scheme: dark;
     }
   }
+  :root[data-theme="dark"] {
+    --bg: #0a1016; --paper: #0f171e; --ink: #d8e3eb; --mute: #8797a3; --rule: #27363f;
+    --accent: #ff8d52; --blue: #5cc3f0; --stage: #060a0e; --chip-on: #d8e3eb; --chip-on-ink: #0f171e; color-scheme: dark;
+  }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; overflow: hidden; }
-  #stage { position: fixed; inset: 0; }
-  canvas#gl { display: block; width: 100%; height: 100%; touch-action: none; }
-  /* language switch: always floating at top */
-  #lang { position: fixed; top: 10px; right: 10px; z-index: 20; display: flex; border: 1px solid var(--line);
-    border-radius: 999px; overflow: hidden; background: var(--panel); backdrop-filter: blur(6px); }
-  #lang button { border: 0; background: transparent; color: var(--muted); padding: 6px 14px; font-size: 13px; cursor: pointer; }
-  #lang button[aria-pressed="true"] { background: var(--accent2); color: #04121c; font-weight: 600; }
-  h1 { position: fixed; top: 10px; left: 16px; margin: 0; font-size: 17px; z-index: 10; max-width: calc(100% - 150px); }
-  h1 { text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg); }
-  h1 small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 2px; }
-  #panel { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 10; max-width: 560px; margin: 0 auto;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; backdrop-filter: blur(8px); }
-  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .big { font-size: 22px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .lbl { color: var(--muted); font-size: 12px; }
-  input[type=range] { width: 100%; margin: 8px 0 4px; accent-color: var(--accent); }
-  .custom { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-  .custom input, .custom select { background: rgba(127,127,127,.12); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font-size: 14px; }
-  .custom input { width: 9em; font-variant-numeric: tabular-nums; }
-  .custom button { border: 0; background: var(--accent2); color: #04121c; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .custom .err { color: var(--accent); }
-  #panel { max-height: 64vh; overflow-y: auto; }
-  .custom input[type=checkbox] { width: auto; padding: 0; }
-  #scaleOut { font-size: 11px; color: var(--accent2); margin-top: 6px; min-height: 1.3em; font-variant-numeric: tabular-nums; }
-  .cloudbox { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
-  .cloudbox .note { font-size: 11px; color: var(--muted); margin-top: 6px; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
-  .stats div { background: rgba(127,127,127,.12); border-radius: 8px; padding: 6px 8px; }
-  .stats b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .chips button { border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 999px;
-    padding: 4px 10px; font-size: 12px; cursor: pointer; }
-  .chips button:hover { border-color: var(--accent2); }
-  .chips button.on { background: var(--accent2); color: #04121c; border-color: var(--accent2); }
-  #curve { position: fixed; right: 12px; top: 56px; width: 200px; height: 130px; z-index: 5;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
-  .tog { display: flex; gap: 12px; margin-top: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
-  .tog label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
-  @media (max-width: 640px) { #curve { width: 150px; height: 100px; top: 52px; } h1 { font-size: 15px; } .big { font-size: 19px; } }
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; grid-template-rows: 48px minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) 360px;
+    background: var(--bg); color: var(--ink); font: 13px/1.45 var(--f-body); overflow: hidden; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+
+  header { grid-column: 1 / -1; display: flex; align-items: stretch; gap: 20px; padding: 0 0 0 16px;
+    background: var(--paper); border-bottom: 1px solid var(--rule); z-index: 30; min-width: 0; }
+  h1 { margin: 0; align-self: center; font: 700 15px/1.1 var(--f-head); letter-spacing: .01em; white-space: nowrap; }
+  h1 small { display: block; margin-top: 3px; font: 400 11px var(--f-body); color: var(--mute); letter-spacing: 0; }
+  nav { display: flex; overflow-x: auto; min-width: 0; }
+  nav button { border: 0; background: none; padding: 0 14px; border-bottom: 3px solid transparent; color: var(--mute); font: 500 13px var(--f-head); white-space: nowrap; }
+  nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  #lang { margin-left: auto; display: flex; align-self: center; margin-right: 12px; border: 1px solid var(--ink); }
+  #lang button { border: 0; background: none; padding: 4px 11px; font: 500 12px var(--f-mono); }
+  #lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+  #stage { position: relative; min-width: 0; min-height: 0; background: var(--stage); overflow: hidden; }
+  #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #hud { position: absolute; inset: 0; pointer-events: none; }
+  #ladder { position: absolute; left: 0; top: 0; bottom: 0; width: 190px; }
+  .rung { position: absolute; left: 0; top: 0; display: none; align-items: center; margin-top: -10px; font: 500 11px/18px var(--f-mono); }
+  .rung i { width: 16px; height: 2px; background: var(--accent); }
+  .rung span { background: var(--paper); border: 1px solid var(--ink); color: var(--ink); padding: 0 6px; white-space: nowrap; }
+  #stageInfo { position: absolute; left: 0; bottom: 0; right: 0; padding: 6px 12px; background: var(--paper);
+    border-top: 1px solid var(--rule); font: 400 11.5px var(--f-mono); color: var(--mute); }
+  #ladderKey { position: absolute; right: 12px; top: 10px; max-width: 46%; text-align: right; font: 400 11px var(--f-body); color: var(--ink);
+    background: var(--paper); border: 1px solid var(--rule); padding: 4px 8px; display: none; }
+
+  aside { border-left: 1px solid var(--rule); background: var(--paper); overflow-y: auto; min-height: 0; }
+  section { padding: 14px 16px 16px; border-bottom: 1px solid var(--rule); }
+  h2 { margin: 0 0 10px; font: 600 11px var(--f-head); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  .val { font: 500 30px/1 var(--f-mono); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .val.blue { color: var(--blue); }
+  input[type=range] { width: 100%; margin: 10px 0 6px; accent-color: var(--accent); }
+  #cSlider, #cov { accent-color: var(--blue); }
+  .field { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; color: var(--mute); font-size: 12px; }
+  .field input[type=number], .field select { background: transparent; border: 1px solid var(--rule); border-radius: 0; padding: 4px 6px; font: 400 13px var(--f-mono); color: var(--ink); width: 7.5em; }
+  .field select { width: auto; }
+  .field input[type=checkbox] { accent-color: var(--accent); }
+  .field .go { border: 1px solid var(--ink); background: var(--ink); color: var(--paper); padding: 4px 12px; font: 500 12px var(--f-head); }
+  .msg { color: var(--accent); font-size: 11.5px; min-height: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .chips button { border: 1px solid var(--rule); background: transparent; padding: 3px 8px; font-size: 12px; border-radius: 0; }
+  .chips button:hover { border-color: var(--ink); }
+  .chips button.on { background: var(--chip-on); color: var(--chip-on-ink); border-color: var(--chip-on); }
+  dl { margin: 0; }
+  dl > div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dotted var(--rule); padding: 4px 0; }
+  dt { color: var(--mute); }
+  dd { margin: 0; font: 500 12.5px var(--f-mono); font-variant-numeric: tabular-nums; text-align: right; }
+  dl .grp { display: block; border: 0; padding: 10px 0 2px; font: 600 11px var(--f-head); letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+  .note { margin-top: 8px; font-size: 11.5px; color: var(--mute); }
+  #curve { width: 100%; height: 92px; display: block; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  @media (max-width: 860px) {
+    body { grid-template-columns: minmax(0, 1fr); grid-template-rows: 48px minmax(0, 1fr) 46vh; }
+    aside { border-left: 0; border-top: 1px solid var(--rule); }
+    h1 small { display: none; }
+    #ladder { width: 150px; }
+    #ladderKey { display: none !important; }
+  }
 </style>
-<div id="stage"><canvas id="gl"></canvas></div>
 
-<div id="lang" role="group" aria-label="language">
-  <button data-l="zh" aria-pressed="true">中文</button>
-  <button data-l="en" aria-pressed="false">EN</button>
-</div>
+<header>
+  <h1><span data-i18n="title"></span><small data-i18n="subtitle"></small></h1>
+  <nav id="tabs" role="tablist"></nav>
+  <div id="lang" role="group" aria-label="language">
+    <button data-l="zh" aria-pressed="true">中文</button>
+    <button data-l="en" aria-pressed="false">EN</button>
+  </div>
+</header>
 
-<h1><span data-i18n="title"></span><small data-i18n="subtitle"></small></h1>
-<canvas id="curve" width="400" height="260"></canvas>
+<main id="stage">
+  <canvas id="gl"></canvas>
+  <div id="hud"><div id="ladder"></div><div id="ladderKey" data-i18n="ladderKey"></div></div>
+  <div id="stageInfo"></div>
+</main>
 
-<section id="panel">
-  <div class="row">
-    <div><span class="lbl" data-i18n="height"></span> <span class="big" id="hOut"></span></div>
-    <div><span class="lbl" data-i18n="frac"></span> <span class="big" id="fOut"></span></div>
-  </div>
-  <input id="hSlider" type="range" min="0" max="1000" value="400" aria-label="height">
-  <div class="custom">
-    <label for="hNum" data-i18n="custom"></label>
-    <input id="hNum" type="number" min="0" step="any" inputmode="decimal" placeholder="408">
-    <select id="hUnit" aria-label="unit"><option value="m">m</option><option value="km" selected>km</option></select>
-    <button id="hGo" type="button" data-i18n="go"></button>
-    <span id="hMsg" class="err"></span>
-  </div>
-  <div class="stats">
-    <div><span class="lbl" data-i18n="horizonDist"></span><b id="dOut"></b></div>
-    <div><span class="lbl" data-i18n="halfAngle"></span><b id="aOut"></b></div>
-    <div><span class="lbl" data-i18n="capArea"></span><b id="sOut"></b></div>
-  </div>
-  <div class="custom">
-    <span data-i18n="view"></span>
-    <span class="chips" id="mChips" style="margin:0"></span>
-    <label style="display:flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" id="tExag" checked><span data-i18n="exag"></span></label>
-  </div>
-  <div id="scaleOut"></div>
-  <div class="chips" id="chips"></div>
-  <div class="cloudbox">
-    <div class="lbl" data-i18n="cloudTitle"></div>
-    <div class="custom">
+<aside>
+  <section>
+    <h2 data-i18n="secObs"></h2>
+    <div class="val" id="hOut"></div>
+    <input id="hSlider" type="range" min="0" max="1000" value="0" aria-label="altitude">
+    <div class="field">
+      <label for="hNum" data-i18n="custom"></label>
+      <input id="hNum" type="number" min="0" step="any" inputmode="decimal" placeholder="1.7">
+      <select id="hUnit" aria-label="unit"><option value="m" selected>m</option><option value="km">km</option></select>
+      <button id="hGo" class="go" type="button" data-i18n="go"></button>
+    </div>
+    <div id="hMsg" class="msg"></div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="secCloud"></h2>
+    <div class="val blue" id="cOut"></div>
+    <input id="cSlider" type="range" min="0" max="1000" value="0" aria-label="cloud height">
+    <div class="field">
       <label for="cNum" data-i18n="cloudH"></label>
-      <input id="cNum" type="number" min="0.05" step="any" inputmode="decimal" value="2">
-      <span>km</span>
+      <input id="cNum" type="number" min="0.05" step="any" inputmode="decimal" value="2"><span>km</span>
     </div>
     <div class="chips" id="cChips"></div>
-    <div class="stats">
-      <div><span class="lbl" data-i18n="cloudR"></span><b id="cR"></b></div>
-      <div><span class="lbl" data-i18n="cloudF"></span><b id="cF"></b></div>
-      <div><span class="lbl" data-i18n="cloudA"></span><b id="cA"></b></div>
+    <div class="field">
+      <label for="cov" data-i18n="cover"></label>
+      <input id="cov" type="range" min="0" max="100" value="65" style="flex:1;min-width:90px;margin:0">
+      <span id="covOut" style="font-family:var(--f-mono);color:var(--ink)"></span>
     </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="secRead"></h2>
+    <dl>
+      <div class="grp" data-i18n="grpEarth"></div>
+      <div><dt data-i18n="frac"></dt><dd id="fOut"></dd></div>
+      <div><dt data-i18n="horizonDist"></dt><dd id="dOut"></dd></div>
+      <div><dt data-i18n="halfAngle"></dt><dd id="aOut"></dd></div>
+      <div><dt data-i18n="capArea"></dt><dd id="sOut"></dd></div>
+      <div class="grp" data-i18n="grpCloud"></div>
+      <div><dt data-i18n="cloudR"></dt><dd id="cR"></dd></div>
+      <div><dt data-i18n="cloudF"></dt><dd id="cF"></dd></div>
+      <div><dt data-i18n="cloudA"></dt><dd id="cA"></dd></div>
+      <div><dt data-i18n="below30"></dt><dd id="b30"></dd></div>
+      <div><dt data-i18n="below10"></dt><dd id="b10"></dd></div>
+      <div><dt data-i18n="below5"></dt><dd id="b5"></dd></div>
+    </dl>
     <div class="note" data-i18n="cloudNote"></div>
-  </div>
-  <div class="tog">
-    <label><input type="checkbox" id="tCone" checked><span data-i18n="cone"></span></label>
-    <label><input type="checkbox" id="tGrid" checked><span data-i18n="grid"></span></label>
-    <label><input type="checkbox" id="tSpin"><span data-i18n="spin"></span></label>
-  </div>
-</section>
+  </section>
+
+  <section>
+    <h2 data-i18n="secView"></h2>
+    <div class="field"><label for="fov" data-i18n="fov"></label><input id="fov" type="range" min="20" max="110" value="75" style="flex:1;min-width:90px;margin:0"><span id="fovOut" style="font-family:var(--f-mono);color:var(--ink)"></span></div>
+    <div class="field"><label><input type="checkbox" id="tHaze"> <span data-i18n="haze"></span></label><input id="vis" type="number" min="1" step="any" value="30" aria-label="visibility km"><span>km</span></div>
+    <div class="field"><label><input type="checkbox" id="tExag" checked> <span data-i18n="exag"></span></label></div>
+    <div class="field"><label><input type="checkbox" id="tCone" checked> <span data-i18n="cone"></span></label>
+      <label><input type="checkbox" id="tGrid" checked> <span data-i18n="grid"></span></label>
+      <label><input type="checkbox" id="tSpin"> <span data-i18n="spin"></span></label></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="secCurve"></h2>
+    <canvas id="curve"></canvas>
+  </section>
+</aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
-/* ---------- language-neutral data ---------- */
-const R = 6371;                               // Earth mean radius, km
-const H_MIN = 0.001, H_MAX = 400000;          // km (1 m … beyond the Moon)
+/* ================= language-neutral data ================= */
+const R = 6371;                                   // Earth mean radius, km
+const H_MIN = 0.001, H_MAX = 400000;              // observer altitude range, km
+const C_MIN = 0.1, C_MAX = 100;                   // cloud height range, km
 const PRESETS = [
-  { id: 'person',  h: 0.0017 },
-  { id: 'pyramid', h: 0.1385 },
-  { id: 'tower',   h: 0.828 },
-  { id: 'hotair',  h: 1.0 },
-  { id: 'plane',   h: 10.7 },
-  { id: 'balloon', h: 35 },
-  { id: 'iss',     h: 408 },
-  { id: 'geo',     h: 35786 },
-  { id: 'moon',    h: 384400 - R },
+  { id: 'person', h: 0.0017 }, { id: 'pyramid', h: 0.1385 }, { id: 'tower', h: 0.828 }, { id: 'hotair', h: 1.0 },
+  { id: 'plane', h: 10.7 }, { id: 'balloon', h: 35 }, { id: 'iss', h: 408 }, { id: 'geo', h: 35786 }, { id: 'moon', h: 384400 - R },
 ];
+const CLOUDS = [{ id: 'st', h: 0.5 }, { id: 'cu', h: 2 }, { id: 'as', h: 5 }, { id: 'ci', h: 10 }, { id: 'nlc', h: 82 }];
+const VIEWS = ['auto', 'globe', 'plan', 'eye'];
+const LADDER = [90, 60, 45, 30, 20, 10, 5, 2, 1];
 
-/* ---------- one dictionary per language ---------- */
+/* ================= one dictionary per language ================= */
 const I18N = {
   zh: {
-    title: '可见球冠地球', subtitle: '站得越高，看到的地球表面占比越大 · 拖动旋转，滚轮缩放',
-    height: '观察高度', custom: '自定义高度', go: '设定', range: '范围 1 m – 400,000 km', frac: '可见表面占比', horizonDist: '地平线距离', halfAngle: '球冠半角', capArea: '可见面积',
-    cone: '视线锥', grid: '经纬网', spin: '自转',
-    cloudTitle: '云层（天空盒）：从你的海拔能看到多少云', cloudH: '云层高度', cloudR: '可见云层半径', cloudF: '占整层云', cloudA: '可见云层面积',
-    cloudNote: '几何上限：只算地球曲率遮挡，不计雾霾、能见度和大气折射。球上白色罩面为示意，高度已放大。',
-    cu: '积云 2 km', as: '高层云 5 km', ci: '卷云 10 km', nlc: '夜光云 82 km',
-    view: '视角', mAuto: '自动', mGlobal: '全球', mLocal: '近景', exag: '垂直夸张（自动）',
-    scaleTpl: '近景 · 画面宽 ≈ {w} · 网格间距 {g} · 垂直夸张 ×{e} · 近景不画云层，数值仍有效',
-    globalTip: '全球视角。高度很小（人、金字塔）时选“近景”或“自动”才看得清。',
+    title: '可见球冠地球', subtitle: '观察高度、地平线与云层（天空盒）的几何',
+    auto: '自动', globe: '地球', plan: '鸟瞰', eye: '人眼',
+    secObs: '观察者', secCloud: '云层 · 天空盒', secRead: '读数', secView: '视图', secCurve: '可见占比曲线',
+    custom: '自定义高度', go: '设定', range: '范围 1 m – 400,000 km', cloudH: '云层高度', cover: '云量',
+    grpEarth: '地球表面', grpCloud: '云层',
+    frac: '可见表面占比', horizonDist: '地平线距离', halfAngle: '球冠半角', capArea: '可见面积',
+    cloudR: '最远可见的云', cloudF: '占整层云', cloudA: '可见云层面积',
+    below30: '仰角 30° 以下的云', below10: '仰角 10° 以下的云', below5: '仰角 5° 以下的云',
+    cloudNote: '以上是几何上限（只算地球曲率），不计雾霾、能见度、折射。后三行是“占可见云层面积的比例”：云在透视里被压向地平线。',
+    fov: '视场角', haze: '雾霾，能见度', exag: '鸟瞰：垂直夸张（自动）', cone: '视线锥', grid: '经纬网', spin: '自转',
     person: '人 1.7 m', pyramid: '吉萨金字塔', tower: '哈利法塔', hotair: '热气球 1 km', plane: '客机', balloon: '平流层气球', iss: '空间站', geo: '同步轨道', moon: '月球距离',
-    km: 'km', m: 'm',
+    st: '层云 0.5 km', cu: '积云 2 km', as: '高层云 5 km', ci: '卷云 10 km', nlc: '夜光云 82 km',
+    ladderKey: '左侧刻度：仰角 · 该方向的云到你的水平距离',
+    zenith: '正上方 · 云高差', horizon: '地平线 · 最远的云', km: 'km', m: 'm',
+    eyeInfo: '人眼 · 朝向 {az}° · 仰角 {el}° · 视场 {fov}° · 拖动环视，滚轮变焦',
+    planInfo: '鸟瞰 · 画面宽 ≈ {w} · 网格 {g} · 垂直夸张 ×{e} · 此视图不画云层',
+    globeInfo: '地球视角。高度很小时请用“鸟瞰”或“人眼”。',
   },
   en: {
-    title: 'Visible-Cap Globe', subtitle: 'The higher you go, the larger the share of Earth you can see · drag to rotate, scroll to zoom',
-    height: 'Altitude', custom: 'Custom altitude', go: 'Set', range: 'Range 1 m – 400,000 km', frac: 'Visible surface', horizonDist: 'Horizon distance', halfAngle: 'Cap half-angle', capArea: 'Visible area',
-    cone: 'Sight cone', grid: 'Graticule', spin: 'Auto-spin',
-    cloudTitle: 'Cloud layer (skybox): how much cloud can you see from here', cloudH: 'Cloud height', cloudR: 'Visible cloud radius', cloudF: 'Share of layer', cloudA: 'Visible cloud area',
-    cloudNote: 'Geometric upper bound: Earth\'s curvature only, ignoring haze, visibility and refraction. The white veil on the globe is schematic, with height exaggerated.',
-    cu: 'Cumulus 2 km', as: 'Altostratus 5 km', ci: 'Cirrus 10 km', nlc: 'Noctilucent 82 km',
-    view: 'View', mAuto: 'Auto', mGlobal: 'Global', mLocal: 'Close-up', exag: 'Vertical exaggeration (auto)',
-    scaleTpl: 'Close-up · view width ≈ {w} · grid spacing {g} · vertical exaggeration ×{e} · clouds not drawn here, numbers still valid',
-    globalTip: 'Global view. For tiny altitudes (a person, a pyramid) choose Close-up or Auto.',
+    title: 'Visible-Cap Globe', subtitle: 'Geometry of altitude, horizon and the cloud deck (skybox)',
+    auto: 'Auto', globe: 'Globe', plan: 'Plan', eye: 'Eye',
+    secObs: 'Observer', secCloud: 'Cloud deck · skybox', secRead: 'Readout', secView: 'View', secCurve: 'Visible share curve',
+    custom: 'Custom altitude', go: 'Set', range: 'Range 1 m – 400,000 km', cloudH: 'Cloud height', cover: 'Cover',
+    grpEarth: 'Earth surface', grpCloud: 'Cloud deck',
+    frac: 'Visible surface', horizonDist: 'Horizon distance', halfAngle: 'Cap half-angle', capArea: 'Visible area',
+    cloudR: 'Farthest visible cloud', cloudF: 'Share of the deck', cloudA: 'Visible cloud area',
+    below30: 'Cloud below 30° elevation', below10: 'Cloud below 10° elevation', below5: 'Cloud below 5° elevation',
+    cloudNote: 'Geometric upper bound (curvature only): no haze, visibility or refraction. The last three rows are shares of the visible cloud area: perspective squeezes the deck toward the horizon.',
+    fov: 'Field of view', haze: 'Haze, visibility', exag: 'Plan: vertical exaggeration (auto)', cone: 'Sight cone', grid: 'Graticule', spin: 'Auto-spin',
     person: 'Person 1.7 m', pyramid: 'Great Pyramid', tower: 'Burj Khalifa', hotair: 'Hot-air balloon', plane: 'Airliner', balloon: 'Stratospheric balloon', iss: 'ISS', geo: 'Geostationary', moon: 'Moon distance',
-    km: 'km', m: 'm',
+    st: 'Stratus 0.5 km', cu: 'Cumulus 2 km', as: 'Altostratus 5 km', ci: 'Cirrus 10 km', nlc: 'Noctilucent 82 km',
+    ladderKey: 'Left scale: elevation · ground distance from you to the cloud in that direction',
+    zenith: 'Straight up · height gap', horizon: 'Horizon · farthest cloud', km: 'km', m: 'm',
+    eyeInfo: 'Eye · heading {az}° · elevation {el}° · FOV {fov}° · drag to look, scroll to zoom',
+    planInfo: 'Plan · view width ≈ {w} · grid {g} · vertical exaggeration ×{e} · clouds not drawn in this view',
+    globeInfo: 'Globe view. For tiny altitudes use Plan or Eye.',
   },
 };
 let lang = 'zh';
 const t = k => I18N[lang][k];
+const $ = id => document.getElementById(id);
 
-/* ---------- geometry maths ---------- */
-// cosθ = R/(R+h); cap fraction = (1-cosθ)/2 = h / (2(R+h)); horizon distance = sqrt(h(2R+h))
+/* ================= maths ================= */
+// cosθ = R/(R+h); cap share = (1-cosθ)/2; horizon distance = sqrt(h(2R+h))
 function calc(h) {
   const cosT = R / (R + h);
   return { theta: Math.acos(cosT), frac: (1 - cosT) / 2, dist: Math.sqrt(h * (2 * R + h)), area: 4 * Math.PI * R * R * (1 - cosT) / 2 };
 }
+// two points at heights h and c see each other while the central angle <= acos(R/(R+h)) + acos(R/(R+c))
+function calcCloud(h, c) {
+  const phi = Math.acos(R / (R + h)) + Math.acos(R / (R + c)), frac = (1 - Math.cos(phi)) / 2;
+  return { phi, ground: R * phi, frac, area: 4 * Math.PI * (R + c) * (R + c) * frac };
+}
+// elevation (deg, in the observer's local horizontal frame) of the cloud-deck point at central angle a
+const elevAt = (h, c, a) => Math.atan2((R + c) * Math.cos(a) - R - h, (R + c) * Math.sin(a)) * 180 / Math.PI;
+function elevToAlpha(h, c, eps, aMax) {
+  const f0 = elevAt(h, c, 0), f1 = elevAt(h, c, aMax);
+  if (f0 === f1 || eps > Math.max(f0, f1) || eps < Math.min(f0, f1)) return null;
+  const dec = f0 > f1; let lo = 0, hi = aMax;
+  for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if ((elevAt(h, c, m) > eps) === dec) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+function shareBelow(h, c, eps) {              // share of the visible cloud AREA lying below elevation eps
+  if (c <= h) return null;
+  const cl = calcCloud(h, c), a = elevToAlpha(h, c, eps, cl.phi);
+  return a === null ? null : 1 - (1 - Math.cos(a)) / (1 - Math.cos(cl.phi));
+}
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const sliderToH = s => H_MIN * Math.pow(H_MAX / H_MIN, s / 1000);
 const hToSlider = h => 1000 * Math.log(h / H_MIN) / Math.log(H_MAX / H_MIN);
+const sliderToC = s => C_MIN * Math.pow(C_MAX / C_MIN, s / 1000);
+const cToSlider = c => 1000 * Math.log(c / C_MIN) / Math.log(C_MAX / C_MIN);
+const niceNum = x => { const p = Math.pow(10, Math.floor(Math.log10(x))), m = x / p; return p * (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10); };
 const fmt = (v, d = 3) => v >= 100 ? v.toLocaleString(lang === 'zh' ? 'zh-CN' : 'en-US', { maximumFractionDigits: 0 })
   : v.toPrecision(d).replace(/\.?0+$/, m => m.includes('e') ? m : '');
-function fmtLen(km) { return km < 1 ? fmt(km * 1000, 3) + ' ' + t('m') : fmt(km, 4) + ' ' + t('km'); }
-function fmtPct(f) { const p = f * 100; return (p < 0.01 ? p.toExponential(2) : p < 10 ? p.toFixed(3) : p.toFixed(2)) + ' %'; }
+const fmtLen = km => km < 1 ? fmt(km * 1000, 3) + ' ' + t('m') : fmt(km, 4) + ' ' + t('km');
+const fmtPct = f => { const p = f * 100; return (p < 0.01 ? p.toExponential(2) : p < 10 ? p.toFixed(3) : p.toFixed(2)) + ' %'; };
 
-/* ---------- three.js scene ---------- */
-const canvas = document.getElementById('gl');
+/* ================= state ================= */
+let curH = 0.0017, curC = 2, cover = 0.65, activeP = 'person', activeC = 'cu';
+let viewPref = 'eye', shownView = null, lastH, lastC;
+let yaw = 0.6, pitch = 0.32, fov = 75;
+
+/* ================= three.js: renderer, camera, controls ================= */
+const stage = $('stage'), canvas = $('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scene = new THREE.Scene();
-function syncBg() { renderer.setClearColor(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#0b1220'); }
-matchMedia('(prefers-color-scheme: light)').addEventListener('change', syncBg);
 const camera = new THREE.PerspectiveCamera(40, 1, 0.0005, 2000);
 camera.position.set(2.6, 1.6, 3.2);
 const controls = new THREE.OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.dampingFactor = 0.08;
-controls.minDistance = 1.0005; controls.maxDistance = 400;
-
 scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(5, 3, 4); scene.add(sun);
+const sunL = new THREE.DirectionalLight(0xffffff, 0.9); sunL.position.set(5, 3, 4); scene.add(sunL);
+function syncBg() { renderer.setClearColor(getComputedStyle(document.documentElement).getPropertyValue('--stage').trim() || '#d8e0e5'); }
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { syncBg(); drawCurve(); });
 
-// Earth: procedural land/ocean texture so the cap has something to sit on
+/* ---------- globe scene (units: Earth radii) ---------- */
 function earthTexture() {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d');
   const grad = g.createLinearGradient(0, 0, 0, 512); grad.addColorStop(0, '#1b4f86'); grad.addColorStop(.5, '#1f6aa8'); grad.addColorStop(1, '#1b4f86');
   g.fillStyle = grad; g.fillRect(0, 0, 1024, 512);
   let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   g.fillStyle = '#4f8b4a';
-  for (let i = 0; i < 70; i++) { // blobby continents
+  for (let i = 0; i < 70; i++) {
     const x = rnd() * 1024, y = 80 + rnd() * 350, n = 5 + (rnd() * 8 | 0);
     for (let k = 0; k < n; k++) { g.beginPath(); g.ellipse(x + (rnd() - .5) * 120, y + (rnd() - .5) * 60, 10 + rnd() * 45, 8 + rnd() * 28, rnd() * 3, 0, 7); g.fill(); }
   }
@@ -211,13 +297,11 @@ function earthTexture() {
 const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.MeshPhongMaterial({ map: earthTexture(), shininess: 12 }));
 const globe = new THREE.Group(); globe.rotation.x = 0.95; globe.rotation.z = -0.2; scene.add(globe);
 const spinG = new THREE.Group(); globe.add(spinG); spinG.add(earth);
-
-// graticule
 const grid = new THREE.Group();
 (function () {
   const mat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.18 });
   for (let lat = -60; lat <= 60; lat += 30) {
-    const pts = []; const r = Math.cos(lat * Math.PI / 180), y = Math.sin(lat * Math.PI / 180);
+    const pts = [], r = Math.cos(lat * Math.PI / 180), y = Math.sin(lat * Math.PI / 180);
     for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; pts.push(new THREE.Vector3(r * Math.cos(a) * 1.001, y * 1.001, r * Math.sin(a) * 1.001)); }
     grid.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
   }
@@ -227,22 +311,33 @@ const grid = new THREE.Group();
   }
 })();
 spinG.add(grid);
-
-// dynamic parts: cap, rim, cone, observer
 const dyn = new THREE.Group(); scene.add(dyn);
-const capMat = new THREE.MeshBasicMaterial({ color: 0xffb454, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+const capMat = new THREE.MeshBasicMaterial({ color: 0xffb454, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false });
 const rimMat = new THREE.LineBasicMaterial({ color: 0xffe08a });
 const coneMat = new THREE.LineBasicMaterial({ color: 0x5ec8ff, transparent: true, opacity: 0.55 });
+const gCloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false });
+const gCloudRimMat = new THREE.LineBasicMaterial({ color: 0xffffff });
 const obsGeo = new THREE.BufferGeometry(); obsGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 1, 0], 3));
 const obs = new THREE.Points(obsGeo, new THREE.PointsMaterial({ color: 0xff4d6d, size: 11, sizeAttenuation: false }));
 scene.add(obs);
-let capMesh, rim, cone, cloudMesh, cloudRim;
-let curC = 2;                                   // cloud layer height, km
-const CLOUDS = [{ id: 'cu', h: 2 }, { id: 'as', h: 5 }, { id: 'ci', h: 10 }, { id: 'nlc', h: 82 }];
-const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false });
-const cloudRimMat = new THREE.LineBasicMaterial({ color: 0xffffff });
-/* ---------- local observer scene (units: km, origin = ground point under the observer) ---------- */
-let modePref = 'auto', shownLocal = false, lastH;
+let capMesh, rim, cone, gCloud, gCloudRim;
+function rebuildGlobe(h) {
+  const th = Math.max(calc(h).theta, 1e-5), D = 1 + h / R;
+  [capMesh, rim, cone, gCloud, gCloudRim].forEach(o => { if (o) { dyn.remove(o); o.geometry.dispose(); } });
+  capMesh = new THREE.Mesh(new THREE.SphereGeometry(1.0015, 96, 8, 0, Math.PI * 2, 0, th), capMat); dyn.add(capMesh);
+  const rp = [], N = 128, sr = Math.sin(th) * 1.0015, cy = Math.cos(th) * 1.0015;
+  for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2; rp.push(new THREE.Vector3(sr * Math.cos(a), cy, sr * Math.sin(a))); }
+  rim = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rp), rimMat); dyn.add(rim);
+  const cp = []; for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; cp.push(new THREE.Vector3(0, D, 0), new THREE.Vector3(Math.sin(th) * Math.cos(a), Math.cos(th), Math.sin(th) * Math.sin(a))); }
+  cone = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(cp), coneMat); cone.visible = $('tCone').checked; dyn.add(cone);
+  obs.position.set(0, D, 0);
+  const cph = clamp(calcCloud(h, curC).phi, 1e-5, Math.PI), rc = 1 + Math.max(curC / R, 0.006);
+  gCloud = new THREE.Mesh(new THREE.SphereGeometry(rc, 96, 12, 0, Math.PI * 2, 0, cph), gCloudMat); dyn.add(gCloud);
+  const cp2 = []; for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; cp2.push(new THREE.Vector3(Math.sin(cph) * rc * Math.cos(a), Math.cos(cph) * rc, Math.sin(cph) * rc * Math.sin(a))); }
+  gCloudRim = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(cp2), gCloudRimMat); dyn.add(gCloudRim);
+}
+
+/* ---------- plan (bird's-eye) scene: units km, origin = ground point under the observer ---------- */
 const loc = new THREE.Group(); loc.visible = false; scene.add(loc);
 const groundMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
 const lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4 });
@@ -252,14 +347,12 @@ const locPoleMat = new THREE.LineBasicMaterial({ color: 0xff4d6d });
 const locObsGeo = new THREE.BufferGeometry(); locObsGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0], 3));
 const locObs = new THREE.Points(locObsGeo, new THREE.PointsMaterial({ color: 0xff4d6d, size: 12, sizeAttenuation: false }));
 loc.add(locObs);
-let locGround, locRings, locRim, locCone, locPole, locExag = 1, locSpacing = 0, locL = 1, lastScale = '';
-const gy = rho => -rho * rho / (R + Math.sqrt(R * R - rho * rho));   // ground drop below the tangent plane, km
-const niceNum = x => { const p = Math.pow(10, Math.floor(Math.log10(x))), m = x / p; return p * (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10); };
-const isLocal = () => modePref === 'local' || (modePref === 'auto' && calc(curH).theta < 0.12);
+let locGround, locRings, locRim, locCone, locPole, locExag = 1, locSpacing = 0, locL = 1;
+const gy = rho => -rho * rho / (R + Math.sqrt(R * R - rho * rho));          // ground drop below the tangent plane, km
 function dropLoc(o) { if (o) { loc.remove(o); o.geometry.dispose(); } }
-function buildLocal(h) {
+function buildPlan(h) {
   const L = R * Math.sin(calc(h).theta); locL = L;
-  locExag = document.getElementById('tExag').checked ? Math.min(1e6, Math.max(1, 0.08 * L / h)) : 1;
+  locExag = $('tExag').checked ? Math.min(1e6, Math.max(1, 0.08 * L / h)) : 1;
   loc.scale.set(1, locExag, 1);
   [locGround, locCone, locPole].forEach(dropLoc);
   const rmax = 2.4 * L, NR = 110, NA = 144, radii = [];
@@ -282,11 +375,10 @@ function buildLocal(h) {
   const cp = [], yr = gy(L);
   for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; cp.push(new THREE.Vector3(0, h, 0), new THREE.Vector3(L * Math.cos(a), yr, L * Math.sin(a))); }
   locCone = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(cp), locConeMat);
-  locCone.visible = document.getElementById('tCone').checked; loc.add(locCone);
-  locSpacing = 0;                              // force the metric grid to rebuild
+  locCone.visible = $('tCone').checked; loc.add(locCone);
+  locSpacing = 0;
 }
-// metric grid: ring spacing follows the camera distance (1-2-5 steps), so a ring is always readable
-function buildLines(dist) {
+function buildPlanLines(dist) {                // metric grid whose spacing follows the camera distance (1-2-5 steps)
   const sp = niceNum(dist / 4); locSpacing = sp;
   dropLoc(locRings); dropLoc(locRim);
   const lift = 0.004 * dist / locExag, rmax = 2.4 * locL, N = 144, pts = [];
@@ -299,169 +391,291 @@ function buildLines(dist) {
   for (let j = 0; j <= N; j++) { const a = j / N * Math.PI * 2; rp.push(new THREE.Vector3(locL * Math.cos(a), yr, locL * Math.sin(a))); }
   locRim = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rp), locRimMat); loc.add(locRim);
 }
-function localTick(dist) {
-  if (niceNum(dist / 4) !== locSpacing) buildLines(dist);
-  const w = 2 * dist * Math.tan(camera.fov * Math.PI / 360) * camera.aspect;
-  const s = t('scaleTpl').replace('{w}', fmtLen(w)).replace('{g}', fmtLen(locSpacing)).replace('{e}', locExag > 1 ? fmt(locExag, 3) : '1');
-  if (s !== lastScale) { lastScale = s; document.getElementById('scaleOut').textContent = s; }
-}
-function frameLocal() {
-  const dir = new THREE.Vector3(0, 0.45, 0.9).normalize();
-  camera.position.copy(dir.multiplyScalar(2.7 * locL)); controls.target.set(0, 0, 0);
-  controls.minDistance = 2e-4; controls.maxDistance = 40 * locL; controls.update();
-}
 
-// two points at heights h and c see each other when central angle <= acos(R/(R+h)) + acos(R/(R+c))
-function calcCloud(h, c) {
-  const phi = Math.acos(R / (R + h)) + Math.acos(R / (R + c)), frac = (1 - Math.cos(phi)) / 2;
-  return { phi, ground: R * phi, frac, area: 4 * Math.PI * (R + c) * (R + c) * frac };
-}
-
-function rebuild(h) {
-  const { theta } = calc(h);
-  const D = 1 + h / R;                       // observer distance from centre (Earth radius = 1)
-  if (capMesh) { dyn.remove(capMesh); capMesh.geometry.dispose(); }
-  if (rim) { dyn.remove(rim); rim.geometry.dispose(); }
-  if (cone) { dyn.remove(cone); cone.geometry.dispose(); }
-  if (cloudMesh) { dyn.remove(cloudMesh); cloudMesh.geometry.dispose(); }
-  if (cloudRim) { dyn.remove(cloudRim); cloudRim.geometry.dispose(); }
-  const th = Math.max(theta, 1e-5);
-  capMesh = new THREE.Mesh(new THREE.SphereGeometry(1.0015, 96, 8, 0, Math.PI * 2, 0, th), capMat);
-  dyn.add(capMesh);
-  const rp = [], N = 128, sr = Math.sin(th) * 1.0015, cy = Math.cos(th) * 1.0015;
-  for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2; rp.push(new THREE.Vector3(sr * Math.cos(a), cy, sr * Math.sin(a))); }
-  rim = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rp), rimMat); dyn.add(rim);
-  const cp = []; for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; cp.push(new THREE.Vector3(0, D, 0), new THREE.Vector3(Math.sin(th) * Math.cos(a), Math.cos(th), Math.sin(th) * Math.sin(a))); }
-  cone = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(cp), coneMat);
-  cone.visible = document.getElementById('tCone').checked; dyn.add(cone);
-  obs.position.set(0, D, 0);
-  const cph = Math.min(Math.max(calcCloud(h, curC).phi, 1e-5), Math.PI), rc = 1 + Math.max(curC / R, 0.006);
-  cloudMesh = new THREE.Mesh(new THREE.SphereGeometry(rc, 96, 12, 0, Math.PI * 2, 0, cph), cloudMat); dyn.add(cloudMesh);
-  const cp2 = []; for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; cp2.push(new THREE.Vector3(Math.sin(cph) * rc * Math.cos(a), Math.cos(cph) * rc, Math.sin(cph) * rc * Math.sin(a))); }
-  cloudRim = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(cp2), cloudRimMat); dyn.add(cloudRim);
-}
-
-/* ---------- UI ---------- */
-const $ = id => document.getElementById(id);
-let curH = 408, activePreset = 'iss';
-
-function update(h, fromSlider) {
-  curH = Math.min(H_MAX, Math.max(H_MIN, h));
-  const r = calc(curH);
-  rebuild(curH);
-  const nowL = isLocal();
-  if (nowL) buildLocal(curH);
-  if (nowL !== shownLocal || (nowL && curH !== lastH)) {
-    shownLocal = nowL; globe.visible = !nowL; dyn.visible = !nowL; obs.visible = !nowL; loc.visible = nowL; frame();
+/* ---------- eye scene: first person, units km, origin = ground point under the observer ---------- */
+const eye = new THREE.Group(); eye.visible = false; scene.add(eye);
+let eyeGround, eyeCloud;
+// tileable fBm noise for the cloud texture
+const NOISE_N = 256, noise = (function () {
+  const out = new Float32Array(NOISE_N * NOISE_N); let s = 12345; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  let amp = 1, tot = 0;
+  for (let o = 0; o < 6; o++) {
+    const g = 4 << o, lat = new Float32Array(g * g); for (let i = 0; i < lat.length; i++) lat[i] = rnd();
+    for (let y = 0; y < NOISE_N; y++) for (let x = 0; x < NOISE_N; x++) {
+      const fx = x / NOISE_N * g, fy = y / NOISE_N * g, x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0;
+      const sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty), x1 = (x0 + 1) % g, y1 = (y0 + 1) % g;
+      const a = lat[y0 * g + x0], b = lat[y0 * g + x1], c = lat[y1 * g + x0], d = lat[y1 * g + x1];
+      out[y * NOISE_N + x] += amp * (a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy);
+    }
+    tot += amp; amp *= 0.55;
   }
-  lastH = curH;
-  if (!nowL) { lastScale = ''; $('scaleOut').textContent = t('globalTip'); }
+  let mn = 1e9, mx = -1e9; for (let i = 0; i < out.length; i++) { out[i] /= tot; mn = Math.min(mn, out[i]); mx = Math.max(mx, out[i]); }
+  for (let i = 0; i < out.length; i++) out[i] = (out[i] - mn) / (mx - mn);
+  return out;
+})();
+const cloudCanvas = document.createElement('canvas'); cloudCanvas.width = cloudCanvas.height = NOISE_N;
+const cloudTex = new THREE.CanvasTexture(cloudCanvas); cloudTex.wrapS = cloudTex.wrapT = THREE.RepeatWrapping; cloudTex.anisotropy = 8;
+function paintCloudTex() {
+  const g = cloudCanvas.getContext('2d'), img = g.createImageData(NOISE_N, NOISE_N), t0 = 1.05 - 1.1 * cover;
+  for (let i = 0; i < noise.length; i++) {
+    const n = noise[i], u = clamp((n - t0) / 0.2, 0, 1), a = u * u * (3 - 2 * u), dens = clamp((n - t0) / 0.6, 0, 1), v = 255 * (0.97 - 0.3 * dens);
+    img.data[i * 4] = v * 0.97; img.data[i * 4 + 1] = v; img.data[i * 4 + 2] = Math.min(255, v * 1.03); img.data[i * 4 + 3] = 255 * a * 0.96;
+  }
+  g.putImageData(img, 0, 0); cloudTex.needsUpdate = true;
+}
+const groundTex = (function () {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  g.fillStyle = '#4a7c4e'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#5a8f5d'; g.fillRect(0, 0, 64, 64); g.fillRect(64, 64, 64, 64);
+  const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.anisotropy = 8; return tx;
+})();
+const eyeGroundMat = new THREE.MeshBasicMaterial({ map: groundTex, side: THREE.DoubleSide });
+const eyeCloudMat = new THREE.MeshBasicMaterial({ map: cloudTex, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+// sky dome + stars follow the camera and are drawn first, without depth
+const skyGeo = new THREE.SphereGeometry(1, 48, 24);
+skyGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(skyGeo.attributes.position.count * 3), 3));
+const eyeSky = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false }));
+eyeSky.renderOrder = -10; eye.add(eyeSky);
+const starPos = new Float32Array(2400 * 3);
+(function () { let s = 99; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 2400; i++) { const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u); starPos.set([r * Math.cos(a), u, r * Math.sin(a)], i * 3); } })();
+const starGeo = new THREE.BufferGeometry(); starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 1.7, sizeAttenuation: false, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false });
+const eyeStars = new THREE.Points(starGeo, starMat); eyeStars.renderOrder = -9; eye.add(eyeStars);
+let skyHorizon = new THREE.Color(0xb8d3ee);
+function paintSky(h) {
+  const sf = clamp(1 - h / 80, 0, 1), lerp = (a, b) => a.map((v, i) => v + (b[i] - v) * sf);
+  const zen = lerp([0.01, 0.015, 0.03], [0.17, 0.42, 0.78]), hor = lerp([0.05, 0.13, 0.28], [0.74, 0.85, 0.94]);
+  skyHorizon.setRGB(hor[0], hor[1], hor[2]);
+  const p = skyGeo.attributes.position, c = skyGeo.attributes.color;
+  for (let i = 0; i < p.count; i++) {
+    const y = clamp(p.getY(i), 0, 1), k = Math.pow(y, 0.55);
+    c.setXYZ(i, hor[0] + (zen[0] - hor[0]) * k, hor[1] + (zen[1] - hor[1]) * k, hor[2] + (zen[2] - hor[2]) * k);
+  }
+  c.needsUpdate = true;
+  starMat.opacity = clamp((h - 10) / 60, 0, 1);
+}
+function polarShell(rad, aMax, NR, NA, expo, tile) {
+  const pos = [], uv = [], idx = [];
+  for (let i = 0; i <= NR; i++) {
+    const a = aMax * Math.pow(i / NR, expo), rho = rad * Math.sin(a), y = rad * Math.cos(a) - R;
+    for (let j = 0; j < NA; j++) { const f = j / NA * Math.PI * 2, x = rho * Math.cos(f), z = rho * Math.sin(f); pos.push(x, y, z); uv.push(x / tile, z / tile); }
+  }
+  for (let i = 0; i < NR; i++) for (let j = 0; j < NA; j++) {
+    const a = i * NA + j, b = i * NA + (j + 1) % NA, c = (i + 1) * NA + j, d = (i + 1) * NA + (j + 1) % NA; idx.push(a, c, b, b, c, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+  return g;
+}
+function buildEye(h, c) {
+  [eyeGround, eyeCloud].forEach(o => { if (o) { eye.remove(o); o.geometry.dispose(); } });
+  const th = calc(h).theta, Lh = R * Math.sin(th), cell = niceNum(Math.max(h * 3, Lh / 150));
+  eyeGround = new THREE.Mesh(polarShell(R, Math.min(Math.PI, th * 1.12 + 1e-9), 150, 120, 2.2, cell * 2), eyeGroundMat); eye.add(eyeGround);
+  const cl = calcCloud(h, c), tile = clamp(c * 3, 0.3, 400);
+  eyeCloud = new THREE.Mesh(polarShell(R + c, Math.min(Math.PI, cl.phi + 1e-9), 200, 160, 2.4, tile), eyeCloudMat); eyeCloud.renderOrder = 2; eye.add(eyeCloud);
+  paintSky(h);
+  const far = Math.max(1e5, h * 4 + 1e4); eyeSky.scale.setScalar(far * 0.45); eyeStars.scale.setScalar(far * 0.4);
+  applyFog();
+  buildLadder();
+}
+function applyFog() {
+  const on = $('tHaze').checked && shownView === 'eye', V = Math.max(1, parseFloat($('vis').value) || 30);
+  const had = !!scene.fog;
+  scene.fog = on ? new THREE.Fog(skyHorizon, 0.05 * V, V) : null;
+  if (had !== on) { eyeGroundMat.needsUpdate = true; eyeCloudMat.needsUpdate = true; }
+}
+
+/* ---------- elevation ladder (HUD) ---------- */
+let ladder = [];
+function buildLadder() {
+  const box = $('ladder'); box.innerHTML = ''; ladder = [];
+  const cl = calcCloud(curH, curC), above = curC > curH, sg = above ? 1 : -1;
+  const add = (eps, txt) => { const d = document.createElement('div'); d.className = 'rung'; d.innerHTML = '<i></i><span></span>'; d.lastChild.textContent = txt; box.appendChild(d); ladder.push({ eps, el: d }); };
+  LADDER.forEach(e => {
+    if (e === 90) { add(90 * sg, '90° ' + t('zenith') + ' ' + fmtLen(Math.abs(curC - curH))); return; }
+    const a = elevToAlpha(curH, curC, e * sg, cl.phi);
+    if (a !== null) add(e * sg, e * sg + '° · ' + fmtLen(R * a));
+  });
+  add(0, '0° ' + t('horizon') + ' ' + fmtLen(cl.ground));
+}
+const _v = new THREE.Vector3();
+function ladderTick() {
+  const Hs = stage.clientHeight, pts = [];
+  ladder.forEach(r => {
+    const e = r.eps * Math.PI / 180;
+    _v.set(-Math.sin(yaw) * Math.cos(e), Math.sin(e), -Math.cos(yaw) * Math.cos(e)).multiplyScalar(10).add(camera.position).project(camera);
+    const y = (1 - _v.y) / 2 * Hs;
+    pts.push({ r, y, ok: _v.z < 1 && y > 12 && y < Hs - 34 });
+  });
+  // the horizon rung always wins; other rungs hide when they would overlap one already shown
+  const order = pts.filter(p => p.r.eps === 0).concat(pts.filter(p => p.r.eps !== 0)), kept = [];
+  order.forEach(p => {
+    const show = p.ok && kept.every(y => Math.abs(y - p.y) >= 20);
+    if (show) kept.push(p.y);
+    p.r.el.style.display = show ? 'flex' : 'none';
+    if (show) p.r.el.style.transform = 'translateY(' + p.y.toFixed(1) + 'px)';
+  });
+}
+
+/* ================= views ================= */
+function effView() { return viewPref !== 'auto' ? viewPref : (calc(curH).theta < 0.12 ? 'plan' : 'globe'); }
+function applyVis(v) {
+  shownView = v;
+  globe.visible = dyn.visible = obs.visible = v === 'globe';
+  loc.visible = v === 'plan'; eye.visible = v === 'eye';
+  controls.enabled = v !== 'eye';
+  $('ladder').style.display = v === 'eye' ? 'block' : 'none';
+  $('ladderKey').style.display = v === 'eye' ? 'block' : 'none';
+  if (v !== 'eye') { camera.fov = 40; camera.updateProjectionMatrix(); camera.up.set(0, 1, 0); }
+  applyFog();
+}
+function frame() {
+  const v = shownView;
+  if (v === 'eye') { camera.position.set(0, curH, 0); return; }
+  if (v === 'plan') {
+    camera.position.copy(new THREE.Vector3(0, 0.45, 0.9).normalize().multiplyScalar(2.7 * locL)); controls.target.set(0, 0, 0);
+    controls.minDistance = 2e-4; controls.maxDistance = 40 * locL; controls.update(); return;
+  }
+  const D = 1 + curH / R, dist = Math.max(4.6, D * 1.35 + 2.4);
+  controls.minDistance = 1.0005; controls.maxDistance = 400;
+  camera.position.copy(new THREE.Vector3(0.5, 0.78, 0.62).normalize().multiplyScalar(dist));
+  controls.target.set(0, Math.min(D * 0.35, 1.0) * 0.5, 0); controls.update();
+}
+
+/* eye controls: drag to look, wheel / slider to zoom */
+const drag = { on: false, x: 0, y: 0 };
+canvas.addEventListener('pointerdown', e => { if (shownView !== 'eye') return; drag.on = true; drag.x = e.clientX; drag.y = e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => {
+  if (!drag.on || shownView !== 'eye') return;
+  const k = fov * Math.PI / 180 / canvas.clientHeight;
+  yaw += (e.clientX - drag.x) * k; pitch = clamp(pitch + (e.clientY - drag.y) * k, -1.5, 1.5); drag.x = e.clientX; drag.y = e.clientY;
+});
+['pointerup', 'pointercancel'].forEach(n => canvas.addEventListener(n, () => { drag.on = false; }));
+canvas.addEventListener('wheel', e => { if (shownView !== 'eye') return; e.preventDefault(); fov = clamp(fov + e.deltaY * 0.04, 20, 110); $('fov').value = fov; }, { passive: false });
+
+/* ================= UI ================= */
+function update(fromSlider) {
+  curH = clamp(curH, H_MIN, H_MAX);
+  const r = calc(curH), cl = calcCloud(curH, curC), v = effView();
+  const hCh = curH !== lastH, cCh = curC !== lastC, flip = v !== shownView;
+  rebuildGlobe(curH);
+  if (v === 'plan') buildPlan(curH);
+  if (flip) applyVis(v);
+  if (v === 'eye' && (hCh || flip)) pitch = Math.max(-1.2, 0.32 - r.theta * 0.9);   // tilt down toward the horizon when high up
+  if (v === 'eye' && (hCh || cCh || flip)) buildEye(curH, curC);
+  if (flip || (v !== 'globe' && hCh)) frame();
+  lastH = curH; lastC = curC;
   if (!fromSlider) $('hSlider').value = hToSlider(curH);
   $('hOut').textContent = fmtLen(curH);
+  $('cOut').textContent = fmtLen(curC);
   $('fOut').textContent = fmtPct(r.frac);
   $('dOut').textContent = fmtLen(r.dist);
   $('aOut').textContent = (r.theta * 180 / Math.PI).toFixed(r.theta < 0.01 ? 4 : 2) + '°';
   $('sOut').textContent = fmt(r.area, 4) + ' ' + t('km') + '²';
-  const cl = calcCloud(curH, curC);
   $('cR').textContent = fmtLen(cl.ground);
   $('cF').textContent = fmtPct(cl.frac);
   $('cA').textContent = fmt(cl.area, 4) + ' ' + t('km') + '²';
-  document.querySelectorAll('#cChips button').forEach(b => b.classList.toggle('on', +b.dataset.h === curC));
-  document.querySelectorAll('#mChips button').forEach(b => b.classList.toggle('on', b.dataset.m === modePref));
-  document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('on', b.dataset.id === activePreset));
+  [[30, 'b30'], [10, 'b10'], [5, 'b5']].forEach(([e, id]) => { const s = shareBelow(curH, curC, e); $(id).textContent = s === null ? '—' : (s * 100).toFixed(s > 0.995 ? 2 : 1) + ' %'; });
+  $('covOut').textContent = Math.round(cover * 100) + ' %';
+  $('fovOut').textContent = Math.round(fov) + '°';
+  document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('on', b.dataset.id === activeP));
+  document.querySelectorAll('#cChips button').forEach(b => b.classList.toggle('on', b.dataset.id === activeC));
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === viewPref));
+  if (v === 'globe') $('stageInfo').textContent = t('globeInfo');
   drawCurve();
 }
+function buildTabs() {
+  $('tabs').innerHTML = '';
+  VIEWS.forEach(v => { const b = document.createElement('button'); b.dataset.v = v; b.setAttribute('role', 'tab'); b.textContent = t(v); b.onclick = () => { viewPref = v; update(true); }; $('tabs').appendChild(b); });
+}
 function buildChips() {
-  $('chips').innerHTML = '';
-  PRESETS.forEach(p => {
-    const b = document.createElement('button'); b.dataset.id = p.id; b.textContent = t(p.id);
-    b.onclick = () => { activePreset = p.id; update(p.h); frame(); };
-    $('chips').appendChild(b);
-  });
+  $('chips').innerHTML = ''; $('cChips').innerHTML = '';
+  PRESETS.forEach(p => { const b = document.createElement('button'); b.dataset.id = p.id; b.textContent = t(p.id); b.onclick = () => { activeP = p.id; curH = p.h; update(); }; $('chips').appendChild(b); });
+  CLOUDS.forEach(p => { const b = document.createElement('button'); b.dataset.id = p.id; b.textContent = t(p.id); b.onclick = () => { activeC = p.id; setCloud(p.h); }; $('cChips').appendChild(b); });
 }
-function buildModeChips() {
-  $('mChips').innerHTML = '';
-  [['auto', 'mAuto'], ['global', 'mGlobal'], ['local', 'mLocal']].forEach(([m, k]) => {
-    const b = document.createElement('button'); b.dataset.m = m; b.textContent = t(k);
-    b.onclick = () => { modePref = m; update(curH, true); };
-    $('mChips').appendChild(b);
-  });
-}
-function buildCloudChips() {
-  $('cChips').innerHTML = '';
-  CLOUDS.forEach(p => {
-    const b = document.createElement('button'); b.dataset.h = p.h; b.textContent = t(p.id);
-    b.onclick = () => { curC = p.h; $('cNum').value = p.h; update(curH, true); };
-    $('cChips').appendChild(b);
-  });
-}
-$('cNum').addEventListener('input', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 0.05) { curC = Math.min(v, 1000); update(curH, true); } });
+function setCloud(c) { curC = clamp(c, C_MIN, C_MAX); $('cNum').value = +curC.toPrecision(3); $('cSlider').value = cToSlider(curC); update(true); }
 function applyLang() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));
   document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
-  document.title = t('title'); buildChips(); buildCloudChips(); buildModeChips(); update(curH, true);
+  document.title = t('title'); buildTabs(); buildChips();
+  if (eye.visible) buildLadder();
+  update(true);
   try { localStorage.setItem('vcg-lang', lang); } catch (e) {}
 }
 document.querySelectorAll('#lang button').forEach(b => b.onclick = () => { lang = b.dataset.l; applyLang(); });
-$('hSlider').oninput = e => { activePreset = ''; update(sliderToH(+e.target.value), true); };
+$('hSlider').oninput = e => { activeP = ''; curH = sliderToH(+e.target.value); update(true); };
+$('cSlider').oninput = e => { activeC = ''; setCloud(sliderToC(+e.target.value)); };
+$('cNum').addEventListener('input', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= C_MIN) { activeC = ''; curC = Math.min(v, C_MAX); $('cSlider').value = cToSlider(curC); update(true); } });
+$('cov').oninput = e => { cover = +e.target.value / 100; paintCloudTex(); $('covOut').textContent = Math.round(cover * 100) + ' %'; };
+$('fov').oninput = e => { fov = +e.target.value; $('fovOut').textContent = Math.round(fov) + '°'; };
 function applyCustom() {
   const v = parseFloat($('hNum').value), km = $('hUnit').value === 'm' ? v / 1000 : v;
   if (!isFinite(v) || v < 0) { $('hMsg').textContent = t('range'); return; }
-  const c = Math.min(H_MAX, Math.max(H_MIN, km));
-  $('hMsg').textContent = c !== km ? t('range') : '';
-  activePreset = ''; update(c);
+  const c = clamp(km, H_MIN, H_MAX); $('hMsg').textContent = c !== km ? t('range') : '';
+  activeP = ''; curH = c; update();
 }
 $('hGo').onclick = applyCustom;
 $('hNum').addEventListener('keydown', e => { if (e.key === 'Enter') applyCustom(); });
 $('hUnit').onchange = () => { if ($('hNum').value !== '') applyCustom(); };
 $('tCone').onchange = e => { if (cone) cone.visible = e.target.checked; if (locCone) locCone.visible = e.target.checked; };
-$('tExag').onchange = () => { if (shownLocal) { buildLocal(curH); frame(); } };
 $('tGrid').onchange = e => { grid.visible = e.target.checked; };
+$('tExag').onchange = () => { if (shownView === 'plan') { buildPlan(curH); frame(); } };
+$('tHaze').onchange = applyFog; $('vis').addEventListener('input', applyFog);
 
-// move the camera so the observer and the cap are comfortably in view
-function frame() {
-  if (isLocal()) { frameLocal(); return; }
-  controls.minDistance = 1.0005; controls.maxDistance = 400;
-  const D = 1 + curH / R;
-  const dist = Math.max(4.6, D * 1.35 + 2.4);
-  const dir = new THREE.Vector3(0.5, 0.78, 0.62).normalize();   // look down toward the observer's cap
-  camera.position.copy(dir.multiplyScalar(dist));
-  controls.target.set(0, Math.min(D * 0.35, 1.2) - 0.45, 0); controls.update();
-}
-
-/* curve: fraction vs log-height, marker at current height */
+/* curve: visible share vs log altitude, marker at the current altitude */
 function drawCurve() {
-  const c = $('curve'), g = c.getContext('2d'), W = c.width, Hh = c.height;
-  const cs = getComputedStyle(document.documentElement);
-  g.clearRect(0, 0, W, Hh);
-  const pad = 26; g.strokeStyle = cs.getPropertyValue('--line'); g.lineWidth = 1; g.strokeRect(pad, 14, W - pad - 10, Hh - 14 - 22);
-  g.strokeStyle = cs.getPropertyValue('--accent2'); g.lineWidth = 2.5; g.beginPath();
-  for (let i = 0; i <= 200; i++) {
-    const s = i / 200 * 1000, f = calc(sliderToH(s)).frac, x = pad + (W - pad - 10) * i / 200, y = 14 + (Hh - 36) * (1 - f / 0.5);
-    i ? g.lineTo(x, y) : g.moveTo(x, y);
-  }
+  const c = $('curve'), dpr = Math.min(devicePixelRatio, 2), W = c.clientWidth, Hh = c.clientHeight;
+  if (!W) return;
+  c.width = W * dpr; c.height = Hh * dpr; const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cs = getComputedStyle(document.documentElement), ink = cs.getPropertyValue('--ink'), rule = cs.getPropertyValue('--rule'), mute = cs.getPropertyValue('--mute');
+  const L = 30, T = 6, B = 18, w = W - L - 6, hh = Hh - T - B;
+  g.strokeStyle = rule; g.lineWidth = 1; g.strokeRect(L + .5, T + .5, w, hh);
+  g.fillStyle = mute; g.font = '10px ' + 'IBM Plex Mono, monospace'; g.textBaseline = 'middle';
+  g.fillText('50%', 0, T + 4); g.fillText('0', 14, T + hh - 3);
+  [[0.001, '1 m'], [1, '1 km'], [1000, '1e3'], [400000, '4e5']].forEach(([h, s]) => { const x = L + w * hToSlider(h) / 1000; g.fillRect(x, T + hh, 1, 3); g.textAlign = x > W - 24 ? 'right' : 'center'; g.fillText(s, x, Hh - 6); });
+  g.textAlign = 'left'; g.strokeStyle = ink; g.lineWidth = 1.6; g.beginPath();
+  for (let i = 0; i <= 200; i++) { const f = calc(sliderToH(i / 200 * 1000)).frac, x = L + w * i / 200, y = T + hh * (1 - f / 0.5); i ? g.lineTo(x, y) : g.moveTo(x, y); }
   g.stroke();
-  const x = pad + (W - pad - 10) * hToSlider(curH) / 1000, y = 14 + (Hh - 36) * (1 - calc(curH).frac / 0.5);
-  g.fillStyle = '#ff4d6d'; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill();
-  g.fillStyle = cs.getPropertyValue('--muted'); g.font = '20px system-ui'; g.fillText('50%', 0, 24); g.fillText('0', 8, Hh - 26);
-  g.fillText('h (log) →', pad + 4, Hh - 4);
+  const x = L + w * hToSlider(curH) / 1000, y = T + hh * (1 - calc(curH).frac / 0.5);
+  g.fillStyle = cs.getPropertyValue('--accent'); g.fillRect(x - 3, y - 3, 6, 6);
 }
 
-/* ---------- render loop ---------- */
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.setViewOffset(w, h, 0, Math.round(h * 0.2), w, h); camera.updateProjectionMatrix(); }
-addEventListener('resize', resize); resize();
-const spin = $('tSpin');
+/* ================= render loop ================= */
+new ResizeObserver(() => {
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); drawCurve();
+}).observe(stage);
+const spin = $('tSpin'); let lastInfo = '';
 (function loop() {
   requestAnimationFrame(loop);
-  if (spin.checked) { spinG.rotation.y += 0.0015; }
-  // observer + cap are fixed to the world; keep clip planes sane when zoomed near the surface
-  if (shownLocal) { const dist = camera.position.distanceTo(controls.target); camera.near = Math.max(1e-7, dist * 0.002); camera.far = dist * 80; localTick(dist); }
-  else { camera.far = 2000; camera.near = Math.max(0.0002, (camera.position.length() - 1) * 0.1); }
-  camera.updateProjectionMatrix();
-  controls.update(); renderer.render(scene, camera);
+  if (spin.checked) spinG.rotation.y += 0.0015;
+  let info = null;
+  if (shownView === 'eye') {
+    camera.rotation.order = 'YXZ'; camera.rotation.set(pitch, yaw, 0);
+    camera.position.set(0, curH, 0); camera.fov = fov;
+    camera.near = Math.max(1e-6, Math.min(1e-3, curH * 0.3)); camera.far = Math.max(1e5, curH * 4 + 1e4);
+    camera.updateMatrixWorld(); camera.updateProjectionMatrix();
+    eyeSky.position.copy(camera.position); eyeStars.position.copy(camera.position);
+    ladderTick();
+    const az = ((-yaw * 180 / Math.PI) % 360 + 360) % 360;
+    info = t('eyeInfo').replace('{az}', Math.round(az)).replace('{el}', Math.round(pitch * 180 / Math.PI)).replace('{fov}', Math.round(fov));
+  } else if (shownView === 'plan') {
+    const dist = camera.position.distanceTo(controls.target);
+    camera.near = Math.max(1e-7, dist * 0.002); camera.far = dist * 80; camera.updateProjectionMatrix();
+    if (niceNum(dist / 4) !== locSpacing) buildPlanLines(dist);
+    const w = 2 * dist * Math.tan(camera.fov * Math.PI / 360) * camera.aspect;
+    info = t('planInfo').replace('{w}', fmtLen(w)).replace('{g}', fmtLen(locSpacing)).replace('{e}', locExag > 1 ? fmt(locExag, 3) : '1');
+    controls.update();
+  } else {
+    camera.far = 2000; camera.near = Math.max(0.0002, (camera.position.length() - 1) * 0.1); camera.updateProjectionMatrix(); controls.update();
+  }
+  if (info !== null && info !== lastInfo) { lastInfo = info; $('stageInfo').textContent = info; }
+  renderer.render(scene, camera);
 })();
 
 try { const l = localStorage.getItem('vcg-lang'); if (l === 'en' || l === 'zh') lang = l; } catch (e) {}
-syncBg(); applyLang(); frame();
+paintCloudTex(); syncBg();
+$('cSlider').value = cToSlider(curC); $('hSlider').value = hToSlider(curH);
+applyLang(); frame();
 </script>

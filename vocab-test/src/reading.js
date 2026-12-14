@@ -567,7 +567,7 @@ export function renderRubySentenceHtml(text, options = {}) {
     structureHighlight = true,
   } = options;
 
-  const decoded = decodeHtmlEntities(text);
+  const decoded = decodeHtmlEntities(text).replace(/(\d),\s+(?=\d{3}\b)/g, '$1,');
   if (!decoded) return '';
 
   const excluded = buildExcludedSet(excludeWords);
@@ -581,9 +581,12 @@ export function renderRubySentenceHtml(text, options = {}) {
   let rubyUsed = 0;
   const seenRubyWords = new Set();
 
-  const renderWordToken = (tok, insideSubSpan) => {
+  const renderWordToken = (tok, insideSubSpan, followingText = '') => {
     const lower = tok.toLowerCase();
     const safeTok = escapeHtmlSafe(tok);
+    const startsProperCompound =
+      /^[A-Z][\p{L}\p{M}]+$/u.test(tok) &&
+      /^\s+[A-Z][\p{L}\p{M}]+(?:\s|$|[,.])/u.test(followingText);
 
     if (cloakTarget && safeTargetRe && safeTargetRe.test(tok)) {
       return '<mark>______</mark>';
@@ -598,6 +601,7 @@ export function renderRubySentenceHtml(text, options = {}) {
     if (
       activeRubyMode !== 'off' &&
       !isTargetWord &&
+      !startsProperCompound &&
       !STOP_WORDS.has(lower) &&
       rubyUsed < maxRuby &&
       !seenRubyWords.has(lower)
@@ -629,7 +633,7 @@ export function renderRubySentenceHtml(text, options = {}) {
     let m;
     while ((m = tokenRe.exec(decoded)) !== null) {
       const tok = m[0];
-      out.push(/^\p{L}/u.test(tok) ? renderWordToken(tok, false) : escapeHtmlSafe(tok));
+      out.push(/^\p{L}/u.test(tok) ? renderWordToken(tok, false, decoded.slice(tokenRe.lastIndex)) : escapeHtmlSafe(tok));
     }
     return out.join('');
   }
@@ -660,7 +664,7 @@ export function renderRubySentenceHtml(text, options = {}) {
           out.push(escapeHtmlSafe(full));
         }
       } else if (wordTok) {
-        out.push(renderWordToken(full, insideSubSpan));
+        out.push(renderWordToken(full, insideSubSpan, segment.slice(inlineRe.lastIndex)));
       } else {
         out.push(escapeHtmlSafe(full));
       }

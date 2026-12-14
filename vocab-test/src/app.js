@@ -7,9 +7,9 @@ import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.32.2';
-import { I18N, tr } from './i18n.js?v=0.32.2';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.32.2';
+import { APP_VERSION } from './version.js?v=0.32.3';
+import { I18N, tr } from './i18n.js?v=0.32.3';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.32.3';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.32.2';
+} from './srs.js?v=0.32.3';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.32.2';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.32.2';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.32.2';
+} from './speech.js?v=0.32.3';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.32.3';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.32.3';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -131,7 +131,7 @@ let cardZhPeekCardId = null;
 let illusFetchSeq = 0;
 let illusPrefetchTimer = null;
 const ILLUSTRATION_CACHE_VERSION = 3;
-const SEMANTIC_STORY_CACHE_VERSION = 2;
+const SEMANTIC_STORY_CACHE_VERSION = 4;
 const illusInFlight = new Map();
 const semanticStoryInFlight = new Map();
 const warmedIllusUrls = new Set();
@@ -2117,6 +2117,55 @@ function fetchAndRenderEnglishSemanticStory(card, wrap) {
   semanticStoryInFlight.set(card.id, task);
 }
 
+function isStoredEnglishStoryRelevant(card, story) {
+  const text = String(story?.text || '').trim();
+  if (!text || /�|\bOld Tupi\b/i.test(text)) return false;
+  const source = String(story?.source || '').toLowerCase();
+  const lower = text.toLowerCase();
+  const kind = String(card?.kind || '').toLowerCase();
+  const domainId = getCardDomainId(card);
+
+  if (kind === 'constellation') {
+    const positive = /(constellation|astronom|celestial|myth|altar|latin|greek|star|sky|zodiac)/i.test(lower);
+    const wrongHomonym = /\b(bird|tupi|room|building|company|band|album)\b/i.test(lower);
+    if (!positive || wrongHomonym) return false;
+  } else if (kind === 'star') {
+    if (!/(star|stellar|constellation|arabic|persian|greek|latin|sky|astronom)/i.test(lower)) return false;
+  } else if (domainId === 'meteo') {
+    if (!/(cloud|weather|atmospher|meteor|aviation|sky|rain|climat|observ)/i.test(lower)) return false;
+    if (/\b(room ceiling|interior|building|fan)\b/i.test(lower)) return false;
+  } else if (domainId === 'regions') {
+    if (/\b(ethnic group|people|population|language|tribe)\b/i.test(lower) && !/(country|nation|region|island|geograph)/i.test(lower)) return false;
+  }
+
+  return text.length >= 24 || !/wiktionary/i.test(source);
+}
+
+function buildCardEnglishStoryFallback(card) {
+  if (card.kind === 'constellation') {
+    const depiction = String(card.meaning || '').trim();
+    const pieces = [
+      `${card.word} is one of the 88 official constellations.`,
+      depiction ? `Its traditional depiction is ${depiction.toLowerCase()}.` : '',
+      card.abbr ? `Its IAU abbreviation is ${card.abbr}.` : '',
+      card.genitive ? `Stars in this region use the Latin genitive ${card.genitive}.` : '',
+    ];
+    return pieces.filter(Boolean).join(' ');
+  }
+  if (card.kind === 'star') {
+    return [
+      `${card.word} is a named star in the constellation ${card.constellation}.`,
+      card.bayerFull ? `It is cataloged as ${card.bayerFull}.` : '',
+      card.mag ? `Its apparent magnitude is ${card.mag}.` : '',
+    ].filter(Boolean).join(' ');
+  }
+  const structured = String(card.en || '').trim();
+  if (structured) return structured;
+  if (card.catalogType) return `${card.word} is a ${card.catalogType.toLowerCase()} term in this learning deck.`;
+  if (card.host) return `${card.word} is studied in the ${card.host} topic.`;
+  return `English semantic context for ${card.word} is being prepared.`;
+}
+
 function renderCurrentCard() {
   const flashcard = $('#flashcard');
   const emptyEl = $('#empty-queue');
@@ -2359,11 +2408,12 @@ function renderCurrentCard() {
   if (etymWrap) {
     const realEtyms = (lex.etym || []).filter((et) => et && et.source !== 'Geo Atlas' && String(et.text || '').trim());
     const showStoryDirect =
-      Boolean(realEtyms.length) &&
       state.showMetaPanel !== false &&
       !(hideSpoilerStage1 && stage === 'recall');
     if (showStoryDirect) {
-      const englishEtyms = realEtyms.filter((et) => !/[\u4e00-\u9fff]/.test(String(et.text || '')));
+      const englishEtyms = realEtyms
+        .filter((et) => !/[\u4e00-\u9fff]/.test(String(et.text || '')))
+        .filter((et) => isStoredEnglishStoryRelevant(card, et));
       const cachedStory = state.customSemanticStories?.[card.id];
       if (englishEtyms.length) {
         renderEnglishSemanticStory(etymWrap, englishEtyms.map((et) => ({
@@ -2374,7 +2424,7 @@ function renderCurrentCard() {
       } else if (cachedStory?.schema === SEMANTIC_STORY_CACHE_VERSION && cachedStory.text) {
         renderEnglishSemanticStory(etymWrap, [cachedStory], card);
       } else {
-        const fallbackText = String(card.en || lex.ee?.[0]?.tran || '').trim();
+        const fallbackText = buildCardEnglishStoryFallback(card);
         renderEnglishSemanticStory(etymWrap, [{
           source: 'EN→EN Context',
           text: fallbackText,

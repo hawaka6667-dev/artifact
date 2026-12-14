@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.32.3 (2026-12-14)
+- **Stored Etymology & Story Data Quality Guard (`src/app.js`, `src/corpora.js`)**:
+  - Validates bundled English etymology against the card kind and domain before display; rejects homonyms such as Ara's Old Tupi “bird” entry and corrupted encoding.
+  - Falls back to the semantic English story pipeline for every card, including cards without bundled etymology, instead of leaving the old or wrong source path visible.
+  - Preserves decimal points in Wikipedia extracts so narrative sentences cannot be truncated into orphan fragments.
+
 ## v0.32.2 (2026-12-14)
 - **English-First Semantic Story Source (`src/corpora.js`, `src/app.js`, `src/srs.js`)**:
   - Replaced Chinese-only etymology stories in the primary card surface with English semantic stories from domain-matched Wikipedia pages.

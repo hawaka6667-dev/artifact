@@ -589,13 +589,14 @@ function buildIllusQuery(word, domainId, card = null) {
 function cleanStoryText(text, maxLength = 520) {
   const normalized = String(text || '')
     .replace(/\[[^\]]+\]/g, '')
+    .replace(/(\d)\.(?=\d)/g, '$1<DECIMAL>')
     .replace(/\s+/g, ' ')
     .trim();
   const sentences = normalized.match(/[^.!?]+(?:[.!?](?=\s|$)|$)/g) || [normalized];
   const complete = [];
   let length = 0;
   for (const sentence of sentences) {
-    const clean = sentence.trim();
+    const clean = sentence.trim().replaceAll('<DECIMAL>', '.');
     if (!clean) continue;
     if (complete.length && length + clean.length + 1 > maxLength) break;
     complete.push(clean);
@@ -607,7 +608,7 @@ function cleanStoryText(text, maxLength = 520) {
 
 function buildEnglishStoryQuery(word, domainId, card = null) {
   const clean = String(word || '').trim();
-  if (card?.kind === 'constellation') return `${clean} mythology`;
+  if (card?.kind === 'constellation') return `${clean} constellation mythology`;
   if (card?.kind === 'star') return `${clean} star astronomy`;
   if (domainId === 'lunar') return `${clean} Moon crater lunar`;
   if (domainId === 'meteo') return `${clean} meteorology atmosphere`;
@@ -643,8 +644,9 @@ export async function fetchEnglishSemanticStory(word, { domainId = 'general', ca
       const anchorHits = anchors.filter((anchor) => hay.includes(` ${anchor} `)).length;
       let score = rawHits * 16 + anchorHits * 7 - (page.index || 0);
       if (card?.kind === 'constellation') {
-        if (/\bmythology|mythological\b/i.test(title)) score += 28;
-        else if (/\bmythology|mythological|constellation\b/i.test(`${title} ${extract}`)) score += 12;
+        if (/\bmythology|mythological\b/i.test(title)) score += 22;
+        if (/\bconstellation\b/i.test(title)) score += 22;
+        if (/\bmythology|mythological|constellation\b/i.test(`${title} ${extract}`)) score += 12;
         if (title.toLowerCase() === raw.toLowerCase()) score -= 18;
         if (/\bgalaxy\b/i.test(title) && !/\bmythology\b/i.test(title)) score -= 30;
       }
@@ -656,9 +658,10 @@ export async function fetchEnglishSemanticStory(word, { domainId = 'general', ca
         text: extract,
         pageUrl: page.fullurl || `https://en.wikipedia.org/?curid=${page.pageid}`,
         score,
+        rawHits,
       };
     })
-    .filter((item) => item.score >= 8 && item.text)
+    .filter((item) => item.rawHits >= Math.min(rawTokens.length || 1, 1) && item.score >= 8 && item.text)
     .sort((a, b) => b.score - a.score);
 
   return candidates[0] || null;

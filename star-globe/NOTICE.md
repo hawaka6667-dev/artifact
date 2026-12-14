@@ -9,3 +9,6 @@
 - Star positions, magnitudes, colours, IAU/Bayer/Flamsteed designations and proper names, and constellation lines: d3-celestial data derived from Hipparcos (https://github.com/ofrohn/d3-celestial), BSD-3-Clause.
 - Messier objects: OpenNGC (https://github.com/mattiaverga/OpenNGC), CC BY-SA 4.0.
 - The in-page data audit compares the page's hand-entered star data with the Hipparcos-derived table and tests the IAU boundaries (rebuilt along B1875 lines of constant RA and Dec).
+- Variable-star data: General Catalogue of Variable Stars 5.1 (Samus et al., Sternberg Astronomical Institute), from the `gcvs.cat` subset shipped with Stellarium (https://github.com/Stellarium/stellarium).
+- Double-star data: Washington Double Star Catalog (USNO), from the `wds_hip_part.dat` subset shipped with Stellarium.
+- Object-type symbols: drawn for this page, following common star-atlas conventions.

@@ -7,9 +7,9 @@ import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.31.4';
-import { I18N, tr } from './i18n.js?v=0.31.4';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.31.4';
+import { APP_VERSION } from './version.js?v=0.31.5';
+import { I18N, tr } from './i18n.js?v=0.31.5';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.31.5';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.31.4';
+} from './srs.js?v=0.31.5';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.31.4';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.31.4';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.31.4';
+} from './speech.js?v=0.31.5';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchWordIllustrations } from './corpora.js?v=0.31.5';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.31.5';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -130,6 +130,7 @@ let cardZhPeek = false;
 let cardZhPeekCardId = null;
 let illusFetchSeq = 0;
 let illusPrefetchTimer = null;
+const ILLUSTRATION_CACHE_VERSION = 2;
 const illusInFlight = new Map();
 const warmedIllusUrls = new Set();
 const brokenIllusUrls = new Set();
@@ -1412,7 +1413,7 @@ function warmImageBitmap(url) {
 function prefetchCardIllustration(card, { forceRefresh = false, renderIfActive = false } = {}) {
   if (!card || state.showIllustrations === false || card.kind === 'latex') return Promise.resolve();
   const cached = state.customIllustrations?.[card.word];
-  if (cached && !forceRefresh) {
+  if (cached?.schema === ILLUSTRATION_CACHE_VERSION && !forceRefresh) {
     if (!cached.hidden && Array.isArray(cached.items)) {
       cached.items.slice(0, 2).forEach((it) => warmImageBitmap(it?.thumb || it?.url));
     }
@@ -1444,6 +1445,7 @@ function prefetchCardIllustration(card, { forceRefresh = false, renderIfActive =
       state.customIllustrations[card.word] = {
         items,
         idx: 0,
+        schema: ILLUSTRATION_CACHE_VERSION,
         hidden: forceRefresh ? false : Boolean(prev.hidden),
         fetchedAt: Date.now(),
       };

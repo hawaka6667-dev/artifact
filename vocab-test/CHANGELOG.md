@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.31.5 (2026-12-14)
+- **Domain-Matched Illustrations for Polysemous Terms (`src/corpora.js`, `src/app.js`)**:
+  - Added meteorology-specific aliases for ambiguous cards such as `Ceiling`, `Ablation`, `Radiant`, `Transparency`, `Airmass`, and `Overcast`, so searches use the vocabulary definition rather than the common dictionary sense.
+  - Meteorology searches now prioritize Wikimedia Commons bitmap results and Openverse, avoid the raw ambiguous Wikipedia query, and require actual bitmap files from Commons.
+  - Bumped the illustration cache schema to `2`, automatically replacing previously cached mismatched images without requiring a manual refetch.
+
 ## v0.31.4 (2026-12-14)
 - **Compact Module-Based Preferences UI (`index.html`, `styles.css`, `src/app.js`, `src/i18n.js`)**:
   - Replaced the long all-at-once settings list with a compact tab strip for Appearance, Hints, Card, Images, Audio, Study, and Dictionaries.

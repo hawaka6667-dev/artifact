@@ -517,6 +517,8 @@ const ILLUS_QUERY_ALIASES = {
   vmpfc: 'Ventromedial prefrontal cortex',
   'pgo waves': 'Ponto-geniculo-occipital',
   'rem sleep': 'Rapid eye movement sleep',
+  ablation: 'Meteoroid ablation upper atmosphere meteor',
+  radiant: 'Meteor shower radiant night sky diagram',
   gabaergic: 'GABA',
   glutamatergic: 'Glutamate',
   dopaminergic: 'Dopamine',
@@ -533,6 +535,14 @@ const ILLUS_QUERY_ALIASES = {
   cirrocumulus: 'Cirrocumulus cloud',
   cumulus: 'Cumulus cloud',
   virga: 'Virga cloud rain',
+  'cloud base': 'Cloud base altitude aviation meteorology',
+  ceiling: 'Ceilometer airport',
+  overcast: 'Overcast cloud deck meteorology sky',
+  'cloud-free corridor': 'Cloud break corridor sky meteorology clear gap',
+  'low clouds': 'Low clouds stratus meteorology sky',
+  'lapse rate': 'Atmospheric lapse rate temperature altitude diagram',
+  zhr: 'Meteor shower zenithal hourly rate radiant',
+  'limiting magnitude': 'Limiting magnitude naked eye stars night sky',
   skyglow: 'Light pollution skyglow Milky Way',
   'bortle scale': 'Bortle scale night sky Milky Way',
   'meteor train': 'Persistent meteor train Perseids',
@@ -544,6 +554,13 @@ const ILLUS_QUERY_ALIASES = {
   'astronomical seeing': 'Astronomical observatory telescope night sky',
   'temperature inversion': 'Temperature inversion valley fog clouds',
   'dew point': 'Dew drops morning condensation',
+  'precipitable water': 'Atmospheric precipitable water meteorology satellite',
+  oktas: 'Cloud cover oktas meteorology sky',
+  metar: 'METAR aviation weather station clouds',
+  airmass: 'Atmospheric airmass astronomy telescope',
+  'optical thickness': 'Atmospheric optical thickness clouds aerosol',
+  scintillation: 'Atmospheric scintillation twinkling stars',
+  transparency: 'Atmospheric transparency astronomy sky',
 };
 
 const BAD_ILLUS_URL_RE = /\.(ogv|webm|mp3|ogg|pdf|tif|tiff)(\?|$)|commons-logo|wikipedia-logo|ambox|padlock|edit-clear|question_book|symbol_book|nuvola_apps|crystal_clear/i;
@@ -562,6 +579,7 @@ function buildIllusQuery(word, domainId, card = null) {
   if (alias) return alias;
   if (card?.kind === 'constellation') return `${clean} constellation`;
   if (card?.kind === 'star') return `${clean} star`;
+  if (card?.kind === 'meteo' || domainId === 'meteo') return `${clean} meteorology atmosphere weather`;
   if (domainId === 'lunar' && !/mare|oceanus|montes|vallis|sinus|rupes|rima|basin|crater/i.test(clean)) {
     return `${clean} moon crater`;
   }
@@ -626,7 +644,7 @@ async function queryWikiSummaryImage(query, allowSvg = false) {
 
 async function queryWikimediaCommonsImages(query, allowSvg = false) {
   const data = await fetchJsonSafe(
-    `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=6&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=480&origin=*&format=json`,
+    `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(`${query} filetype:bitmap`)}&gsrlimit=10&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=480&origin=*&format=json`,
     6500
   );
   const pages = Object.values(data?.query?.pages || {});
@@ -685,10 +703,11 @@ export async function fetchWordIllustrations(word, { domainId = 'general', domai
   const isSpace = domainId === 'astro' || domainId === 'lunar' || /moon|lunar|astro|star|nebula|space/i.test(domainHint);
   const allowSvg = domainId === 'regions' || domainId === 'neuro' || domainId === 'bio' || domainId === 'med';
 
+  const summaryQuery = domainId === 'meteo' ? primaryQuery : rawQuery;
   const settled = await Promise.allSettled([
     isSpace ? queryNasaImages(primaryQuery) : Promise.resolve([]),
-    queryWikiSummaryImage(rawQuery, allowSvg),
-    primaryQuery !== rawQuery ? queryWikiSummaryImage(primaryQuery, allowSvg) : Promise.resolve([]),
+    queryWikiSummaryImage(summaryQuery, allowSvg),
+    primaryQuery !== summaryQuery ? queryWikiSummaryImage(primaryQuery, allowSvg) : Promise.resolve([]),
     queryWikimediaCommonsImages(primaryQuery, allowSvg),
     queryOpenverseImages(primaryQuery),
   ]);
@@ -701,6 +720,8 @@ export async function fetchWordIllustrations(word, { domainId = 'general', domai
 
   const ordered = isSpace
     ? [...nasa, ...wiki, ...commons, ...openverse]
+    : domainId === 'meteo'
+    ? [...commons, ...openverse, ...wiki]
     : domainId === 'cs' || domainId === 'general'
     ? [...openverse, ...wiki, ...commons]
     : [...wiki, ...commons, ...openverse];

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.31.1 (2026-12-14)
+- **Horizontal Illustration Strip Below Examples (`index.html`, `styles.css`)**:
+  - Removed `.stage2-top-grid` split column layout and moved `#stage2-illus-wrap` directly below `#stage2-examples-wrap` as a compact horizontal card (`176x98px` thumbnail on the left + caption/actions beside it on desktop, stacking cleanly below `720px`), eliminating the vertical blank void underneath short `#core-meaning` definitions.
+
 ## v0.31.0 (2026-12-13)
 - **New Book · Atmospheric Layers, WMO Clouds & Observing Meteorology (`meteo`, 52 terms)**:
   - **Structured 3-Category Curriculum (`data/meteo_deck.js`, `data/lexicon_enriched.js`)**:

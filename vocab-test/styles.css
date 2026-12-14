@@ -1245,28 +1245,12 @@ math.vt-math .vt-math-dot {
   font-style: italic;
 }
 
-/* Stage 2: Split Meaning + Illustration Top Grid + Full-Width Examples + Compact Inline Meta */
+/* Stage 2: Full-Width Meaning + Bilingual Examples + Horizontal Illustration Strip + Inline Meta */
 .word-detail {
   display: flex;
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-}
-
-.stage2-top-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(250px, 0.9fr);
-  gap: 10px;
-  align-items: stretch;
-  min-width: 0;
-}
-.stage2-top-grid:has(> #stage2-illus-wrap.hidden) {
-  grid-template-columns: 1fr;
-}
-@media (max-width: 860px) {
-  .stage2-top-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .stage2-meta-grid {
@@ -2282,22 +2266,23 @@ textarea, input[type="search"], select {
 .ref-kv-grid span { color: var(--muted); }
 .ref-ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; font-size: 11.5px; line-height: 1.5; }
 
-/* Stage 2 Web Illustration Side-Card & Lightbox (v0.30.0 Claude Split Hero) */
-.illus-wrap { margin-top: 0; min-width: 0; display: flex; }
+/* Stage 2 Web Illustration Strip (Below Examples) & Lightbox */
+.illus-wrap { margin-top: 0; min-width: 0; display: block; width: 100%; }
 .illus-card {
   width: 100%;
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
-  padding: 10px 12px;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
   border-radius: 10px;
   background: var(--surface-2);
   border: 1px solid transparent;
 }
 .illus-thumb-btn {
-  width: 100%;
-  height: 112px;
+  flex: 0 0 176px;
+  width: 176px;
+  height: 98px;
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 7px;

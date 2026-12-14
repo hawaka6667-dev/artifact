@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest v0.31.0 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.31.0" />
+  <title>VocabTest v0.31.1 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.31.1" />
 </head>
 <body>
   <div class="app-shell">
@@ -14,7 +14,7 @@
         <div class="canvas-top-left">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
-          <span id="app-version-badge" class="proto-tag">v0.31.0</span>
+          <span id="app-version-badge" class="proto-tag">v0.31.1</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -235,13 +235,11 @@
             <!-- Stage 1: Untranslated English Context -->
             <div id="stage1-example-box" class="stage1-example hidden"></div>
 
-            <!-- Stage 2: Split Core Meaning + Web Illustration + Full-Width Examples + Compact Inline Meta -->
+            <!-- Stage 2: Full-Width Core Meaning + Bilingual Examples + Horizontal Illustration Strip + Inline Meta -->
             <div id="card-detail" class="word-detail hidden">
-              <div class="stage2-top-grid">
-                <div class="core-meaning" id="core-meaning"></div>
-                <div id="stage2-illus-wrap" class="illus-wrap hidden"></div>
-              </div>
+              <div class="core-meaning" id="core-meaning"></div>
               <div id="stage2-examples-wrap" class="detail-section"></div>
+              <div id="stage2-illus-wrap" class="illus-wrap hidden"></div>
               <div id="stage2-meta-wrap" class="stage2-meta-grid hidden"></div>
             </div>
           </article>
@@ -482,6 +480,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.31.0"></script>
+  <script type="module" src="./src/app.js?v=0.31.1"></script>
 </body>
 </html>

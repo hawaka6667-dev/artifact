@@ -134,6 +134,99 @@ const illusInFlight = new Map();
 const warmedIllusUrls = new Set();
 const brokenIllusUrls = new Set();
 
+const SETTINGS_COPY = {
+  zh: {
+    title: '学习偏好',
+    subtitle: '调整提示强度、阅读信息、配图与发音，所有更改会立即生效。',
+    interfaceTitle: '界面与阅读',
+    interfaceSub: '语言、皮肤和文字大小',
+    languageSub: '切换界面文案',
+    themeSub: '选择更适合当前环境的阅读主题',
+    fontSub: '只调整释义和例句，不影响页面布局',
+    translationSub: '先用英文回忆，需要时再揭晓中文',
+    translationModeSub: '从纯英文到完整双语，选择更接近当前水平的模式',
+    tapPeekSub: '只显示当前点击的译文，其他内容保持遮蔽',
+    hoverPeekSub: '仅桌面端；鼠标离开后重新遮蔽',
+    glossSub: '在例句难词上方补充短提示',
+    glossType: '提示内容',
+    glossTypeSub: '选择英文释义、中文微注或关闭',
+    densitySub: '每句出现多少条辅助提示',
+    color: '提示颜色',
+    colorSub: '提高辨识度',
+    shortcutG: '快捷键 G',
+    cardSub: '控制正面与详情页的内容密度',
+    ipaSub: '在答题前显示 IPA',
+    respellSub: '用近似拼写辅助发音',
+    sourceSub: '保留语料来源标签',
+    highlightSub: '在上下文中标出当前单词',
+    structureSub: '用颜色、粗斜体和波浪线标记结构',
+    metaSub: '展开提示后的底部补充信息',
+    tagsSub: '在顶部显示更多标签',
+    posSub: '选择英文缩写或中文标签',
+    mediaTitle: '配图',
+    mediaSub: '控制自动联网图片的显示时机',
+    illustrationSub: '为合适的词条补充视觉线索',
+    illustrationStageSub: '选择提示层显示或从卡片正面显示',
+    audioTitle: '发音与音频',
+    audioSub: '自动播放、音效与声音来源',
+    autoplaySub: '进入下一张卡片时播放',
+    autoplayExampleSub: '切词或展开提示后随机播放例句',
+    soundEffectsSub: '按 1、2、3 评分时给予简短反馈',
+    voiceSub: '选择主播模型、词典音源或浏览器语音',
+    studyTitle: '学习流程',
+    studySub: '调整队列穿插和记忆信息',
+    orderSub: '控制新词、复习和随机顺序',
+    fuzzySub: '多次模糊后结词，减少重复压力',
+    historySub: '在答案前显示复习次数与上次间隔',
+    dictSub: '用权威词典继续查证当前单词',
+  },
+  en: {
+    title: 'Study Preferences',
+    subtitle: 'Tune recall support, card detail, images, and audio. Changes apply immediately.',
+    interfaceTitle: 'Interface & Reading',
+    interfaceSub: 'Language, theme, and text size',
+    languageSub: 'Switch interface copy',
+    themeSub: 'Choose a theme for the current environment',
+    fontSub: 'Adjust definitions and examples without changing the page layout',
+    translationSub: 'Recall in English first, then reveal Chinese when needed',
+    translationModeSub: 'Choose the level of bilingual support for your current goal',
+    tapPeekSub: 'Reveal only the translation you tap; the rest stays concealed',
+    hoverPeekSub: 'Desktop only; conceal again when the pointer leaves',
+    glossSub: 'Add short hints above difficult words in examples',
+    glossType: 'Hint Content',
+    glossTypeSub: 'Choose English, Chinese, or no inline hints',
+    densitySub: 'How many hints appear in each sentence',
+    color: 'Hint Color',
+    colorSub: 'Choose a color that stands out clearly',
+    shortcutG: 'Keyboard shortcut G',
+    cardSub: 'Control the density of the card front and detail view',
+    ipaSub: 'Show IPA before answering',
+    respellSub: 'Use approximate spelling to support pronunciation',
+    sourceSub: 'Keep source labels on example sentences',
+    highlightSub: 'Mark the current word inside its context',
+    structureSub: 'Use color, emphasis, and underlines to mark sentence structure',
+    metaSub: 'Show supplemental information below expanded hints',
+    tagsSub: 'Add more labels to the top of the card',
+    posSub: 'Choose English abbreviations or Chinese labels',
+    mediaTitle: 'Illustrations',
+    mediaSub: 'Control when web images appear',
+    illustrationSub: 'Add visual cues to suitable entries',
+    illustrationStageSub: 'Show images in the hint layer or directly on the card front',
+    audioTitle: 'Pronunciation & Audio',
+    audioSub: 'Automatic playback, effects, and voice source',
+    autoplaySub: 'Play after moving to the next card',
+    autoplayExampleSub: 'Randomly play an example after switching or expanding hints',
+    soundEffectsSub: 'Play a short confirmation after grading with 1, 2, or 3',
+    voiceSub: 'Choose a host model, dictionary audio, or browser voice',
+    studyTitle: 'Study Flow',
+    studySub: 'Adjust queue interleaving and memory information',
+    orderSub: 'Control the mix of new words, reviews, and random order',
+    fuzzySub: 'Let repeated fuzzy reviews graduate to reduce repetition',
+    historySub: 'Show review count and previous interval before reveal',
+    dictSub: 'Continue checking the current word in a trusted dictionary',
+  },
+};
+
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
@@ -779,6 +872,10 @@ function applyUiLang(lang) {
   document.title = tr(norm, 'docTitle', { ver: APP_VERSION });
 
   $$('#ui-lang-switch [data-lang]').forEach((b) => b.classList.toggle('active', b.dataset.lang === norm));
+  $$('[data-settings-copy]').forEach((el) => {
+    const copy = SETTINGS_COPY[norm][el.dataset.settingsCopy];
+    if (copy) el.textContent = copy;
+  });
 
   const setText = (sel, val) => {
     const el = $(sel);
@@ -861,7 +958,16 @@ function applyUiLang(lang) {
 
   const transPills = tr(norm, 'zhTransPills');
   $$('#zh-trans-pills .zh-lvl-btn').forEach((b, i) => {
-    if (transPills[i]) b.textContent = transPills[i];
+    const title = b.querySelector('b');
+    const hint = b.querySelector('small');
+    const titleParts = norm === 'zh'
+      ? ['隐藏', '淡化', '遮罩', '显示']
+      : ['Hide', 'Dim', 'Veil', 'Show'];
+    const hintParts = norm === 'zh'
+      ? ['纯英回忆', '降低存在感', '点一下揭晓', '完整双语']
+      : ['Recall in English', 'Reduce emphasis', 'Reveal on tap', 'Full bilingual'];
+    if (title) title.textContent = titleParts[i] || transPills[i] || '';
+    if (hint) hint.textContent = hintParts[i] || '';
   });
   const rubyPills = tr(norm, 'rubyModePills');
   $$('#ruby-mode-pills .zh-lvl-btn').forEach((b, i) => {
@@ -897,6 +1003,7 @@ function applyUiLang(lang) {
   syncResetScopeLabels();
 
   applyTransAndRubyState();
+  syncVoiceLabel();
   applyTheme(state.theme);
   syncDeckFilterLabels();
   syncPrevWordButton();
@@ -3605,8 +3712,8 @@ function positionSettingsPopover() {
   if (!pop?.open || !menu || !sum) return;
   const rect = sum.getBoundingClientRect();
   const margin = 8;
-  const maxW = Math.min(322, window.innerWidth - margin * 2);
-  const top = Math.min(window.innerHeight - 140, Math.round(rect.bottom + 5));
+  const maxW = Math.min(920, window.innerWidth - margin * 2);
+  const top = Math.min(window.innerHeight - 140, Math.round(rect.bottom + 7));
   const left = Math.max(margin, Math.min(window.innerWidth - maxW - margin, Math.round(rect.right - maxW)));
   menu.style.width = `${maxW}px`;
   menu.style.top = `${Math.max(margin, top)}px`;
@@ -3660,6 +3767,11 @@ function bindEvents() {
   document.addEventListener('click', (e) => {
     const pop = $('#settings-pop');
     if (pop?.open && !pop.contains(e.target)) pop.open = false;
+  });
+  $('#btn-close-settings')?.addEventListener('click', () => {
+    const pop = $('#settings-pop');
+    if (pop) pop.open = false;
+    $('#nav-settings-summary')?.focus();
   });
 
   $$('#star-direction-wrap .seg-btn').forEach((btn) =>
@@ -4202,6 +4314,12 @@ function bindEvents() {
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('#illus-lightbox')?.classList.contains('hidden')) {
       closeIllusLightbox();
+      return;
+    }
+    const settingsPop = $('#settings-pop');
+    if (e.key === 'Escape' && settingsPop?.open) {
+      settingsPop.open = false;
+      $('#nav-settings-summary')?.focus();
       return;
     }
     if (activeView !== 'study') return;

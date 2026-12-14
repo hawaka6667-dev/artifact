@@ -53,147 +53,134 @@
 
           <details class="settings-pop" id="settings-pop">
             <summary class="nav-btn" id="nav-settings-summary" title="界面语言、字体与显示设置">⚙ 设置</summary>
-            <div class="pop-menu pop-settings-menu">
-              <div class="pop-section-title" id="lbl-settings-lang">界面语言 · UI Language</div>
-              <div class="lang-switch-row" id="ui-lang-switch">
-                <button type="button" class="zh-lvl-btn active" data-lang="zh">简体中文</button>
-                <button type="button" class="zh-lvl-btn" data-lang="en">English</button>
-              </div>
-
-              <div class="pop-divider"></div>
-              <div class="pop-section-title" id="lbl-settings-theme">界面皮肤 · Theme Skin</div>
-              <div class="theme-pills-grid" id="theme-pills">
-                <button type="button" class="theme-pill-btn active" data-theme="claude-dark">
-                  <span class="theme-swatch" style="--sw-bg:#141413; --sw-fg:#d97757;"></span>
-                  <span class="theme-pill-name">Claude 深</span>
-                </button>
-                <button type="button" class="theme-pill-btn" data-theme="claude-light">
-                  <span class="theme-swatch" style="--sw-bg:#faf9f5; --sw-fg:#c96442;"></span>
-                  <span class="theme-pill-name">Claude 浅</span>
-                </button>
-                <button type="button" class="theme-pill-btn" data-theme="paper-dict">
-                  <span class="theme-swatch" style="--sw-bg:#f6f2e9; --sw-fg:#1d4ed8;"></span>
-                  <span class="theme-pill-name">牛津纸感</span>
-                </button>
-                <button type="button" class="theme-pill-btn" data-theme="linear-dark">
-                  <span class="theme-swatch" style="--sw-bg:#0a0b10; --sw-fg:#6e8efb;"></span>
-                  <span class="theme-pill-name">Linear 极客</span>
-                </button>
-                <button type="button" class="theme-pill-btn" data-theme="everforest">
-                  <span class="theme-swatch" style="--sw-bg:#272e33; --sw-fg:#a7c080;"></span>
-                  <span class="theme-pill-name">森系护眼</span>
-                </button>
-              </div>
-
-              <div class="pop-divider"></div>
-              <div class="pop-section-title" id="lbl-settings-font">阅读字体调节</div>
-              <div class="pop-font-row">
-                <button type="button" id="btn-font-dec" class="ghost-btn" title="减小字号">A-</button>
-                <input type="range" id="font-size-range" min="12" max="19" step="0.5" value="14.5" aria-label="阅读字号" />
-                <button type="button" id="btn-font-inc" class="ghost-btn" title="增大字号">A+</button>
-                <span id="font-size-val" class="pop-font-val">14.5px</span>
-                <button type="button" id="btn-font-reset" class="ghost-btn" title="恢复默认字号">默认</button>
-              </div>
-
-              <div class="pop-divider"></div>
-              <div class="pop-section-title" id="lbl-settings-trans">译文与微上标 · Smart Dim &amp; Veil</div>
-              <div class="pop-sub-label" id="lbl-settings-zh-trans">中文译文策略 (预设 + 线性滑块)</div>
-              <div class="pill-group-4" id="zh-trans-pills">
-                <button type="button" class="zh-lvl-btn" data-trans="hide">纯英</button>
-                <button type="button" class="zh-lvl-btn" data-trans="dim">淡化 Dim</button>
-                <button type="button" class="zh-lvl-btn active" data-trans="veil">遮罩 Veil</button>
-                <button type="button" class="zh-lvl-btn" data-trans="show">清晰</button>
-              </div>
-              <div class="pop-linear-sliders" id="zh-linear-sliders">
-                <div class="pop-font-row">
-                  <span class="slider-lbl" id="lbl-dim-slider">Dim 淡化</span>
-                  <input type="range" id="zh-dim-range" min="0" max="100" step="2" value="70" aria-label="Dim 淡化强度" />
-                  <span id="zh-dim-val" class="pop-font-val">70%</span>
+            <section class="pop-menu pop-settings-menu" aria-label="偏好设置">
+              <header class="settings-head">
+                <div class="settings-head-copy">
+                  <span class="settings-eyebrow">PERSONALIZE</span>
+                  <h2 data-settings-copy="title">学习偏好</h2>
+                  <p data-settings-copy="subtitle">调整提示强度、阅读信息、配图与发音，所有更改会立即生效。</p>
                 </div>
-                <div class="pop-font-row">
-                  <span class="slider-lbl" id="lbl-veil-slider">Veil 遮罩</span>
-                  <input type="range" id="zh-veil-range" min="0" max="100" step="2" value="100" aria-label="Veil 遮罩强度" />
-                  <span id="zh-veil-val" class="pop-font-val">100%</span>
-                </div>
-              </div>
-              <label class="pop-row"><input type="checkbox" id="toggle-zh-peek" checked /> <span id="lbl-zh-peek">点击译文/遮罩单独揭晓</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-zh-hover" /> <span id="lbl-zh-hover-peek">悬停临时窥视 (桌面)</span></label>
+                <button class="settings-close" id="btn-close-settings" type="button" aria-label="关闭设置">×</button>
+              </header>
 
-              <div class="pop-sub-label" id="lbl-settings-ruby-mode" style="margin-top:4px">行内微上标 (&lt;ruby&gt;)</div>
-              <div class="pill-group-3" id="ruby-mode-pills">
-                <button type="button" class="zh-lvl-btn" data-ruby="off">关闭 Off</button>
-                <button type="button" class="zh-lvl-btn active" data-ruby="en">EN→EN</button>
-                <button type="button" class="zh-lvl-btn" data-ruby="zh">ZH 微注</button>
-              </div>
-              <div class="pop-inline-pair">
-                <div class="pill-group-3" id="ruby-density-pills" title="微注音密度">
-                  <button type="button" class="zh-lvl-btn" data-density="light">极简</button>
-                  <button type="button" class="zh-lvl-btn active" data-density="normal">适中</button>
-                  <button type="button" class="zh-lvl-btn" data-density="dense">密集</button>
-                </div>
-                <div class="color-swatch-row" id="ruby-color-swatches" title="微注音配色">
-                  <button type="button" class="swatch-btn active" data-color="#10b981" style="--sw:#10b981" aria-label="Emerald"></button>
-                  <button type="button" class="swatch-btn" data-color="#38bdf8" style="--sw:#38bdf8" aria-label="Sky"></button>
-                  <button type="button" class="swatch-btn" data-color="#f59e0b" style="--sw:#f59e0b" aria-label="Amber"></button>
-                  <button type="button" class="swatch-btn" data-color="#a78bfa" style="--sw:#a78bfa" aria-label="Violet"></button>
-                  <button type="button" class="swatch-btn" data-color="#94a3b8" style="--sw:#94a3b8" aria-label="Slate"></button>
-                </div>
-              </div>
-              <label class="pop-row"><input type="checkbox" id="toggle-scaffold-cards" checked /> <span id="lbl-scaffold-cards">例句显示微上标 (G)</span></label>
+              <div class="settings-layout">
+                <section class="preference-group preference-group-wide">
+                  <header class="preference-group-head">
+                    <span class="preference-icon" aria-hidden="true">◫</span>
+                    <div><h3 data-settings-copy="interfaceTitle">界面与阅读</h3><p data-settings-copy="interfaceSub">语言、皮肤和文字大小</p></div>
+                  </header>
+                  <div class="preference-list">
+                    <div class="preference-item preference-item-stack">
+                      <div class="preference-copy"><strong id="lbl-settings-lang">界面语言</strong><span data-settings-copy="languageSub">切换界面文案</span></div>
+                      <div class="lang-switch-row control-segment" id="ui-lang-switch" role="group" aria-label="界面语言">
+                        <button type="button" class="zh-lvl-btn active" data-lang="zh">简体中文</button>
+                        <button type="button" class="zh-lvl-btn" data-lang="en">English</button>
+                      </div>
+                    </div>
+                    <div class="preference-item preference-item-stack">
+                      <div class="preference-copy"><strong id="lbl-settings-theme">界面皮肤</strong><span data-settings-copy="themeSub">选择更适合当前环境的阅读主题</span></div>
+                      <div class="theme-pills-grid" id="theme-pills">
+                        <button type="button" class="theme-pill-btn active" data-theme="claude-dark"><span class="theme-swatch" style="--sw-bg:#141413; --sw-fg:#d97757;"></span><span class="theme-pill-name">Claude 深</span></button>
+                        <button type="button" class="theme-pill-btn" data-theme="claude-light"><span class="theme-swatch" style="--sw-bg:#faf9f5; --sw-fg:#c96442;"></span><span class="theme-pill-name">Claude 浅</span></button>
+                        <button type="button" class="theme-pill-btn" data-theme="paper-dict"><span class="theme-swatch" style="--sw-bg:#f6f2e9; --sw-fg:#1d4ed8;"></span><span class="theme-pill-name">牛津纸感</span></button>
+                        <button type="button" class="theme-pill-btn" data-theme="linear-dark"><span class="theme-swatch" style="--sw-bg:#0a0b10; --sw-fg:#6e8efb;"></span><span class="theme-pill-name">Linear 极客</span></button>
+                        <button type="button" class="theme-pill-btn" data-theme="everforest"><span class="theme-swatch" style="--sw-bg:#272e33; --sw-fg:#a7c080;"></span><span class="theme-pill-name">森系护眼</span></button>
+                      </div>
+                    </div>
+                    <div class="preference-item preference-item-stack">
+                      <div class="preference-copy"><strong id="lbl-settings-font">阅读字体</strong><span data-settings-copy="fontSub">只调整释义和例句，不影响页面布局</span></div>
+                      <div class="font-control">
+                        <button type="button" id="btn-font-dec" class="step-btn" title="减小字号" aria-label="减小字号">A−</button>
+                        <input type="range" id="font-size-range" min="12" max="19" step="0.5" value="14.5" aria-label="阅读字号" />
+                        <button type="button" id="btn-font-inc" class="step-btn" title="增大字号" aria-label="增大字号">A+</button>
+                        <output id="font-size-val" class="control-value">14.5px</output>
+                        <button type="button" id="btn-font-reset" class="text-btn">默认</button>
+                      </div>
+                    </div>
+                  </div>
+                </section>
 
-              <div class="pop-divider"></div>
-              <div class="pop-section-title" id="lbl-settings-display">显示与发音控制</div>
-              <label class="pop-row"><input type="checkbox" id="toggle-ipa-front" checked /> <span id="lbl-ipa-front">正面显示音标</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-respell" checked /> <span id="lbl-respell">显示音近拼读 (respell)</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-ex-source" checked /> <span id="lbl-ex-source">显示例句来源标签</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-highlight-target" /> <span id="lbl-highlight-target">例句高亮目标词</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-sentence-structure" checked /> <span id="lbl-sentence-structure">句子结构视觉增强 (上色/粗斜体/波浪线)</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-stage2-meta" checked /> <span id="lbl-stage2-meta">显示词源与词形搭配</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-illustrations" checked /> <span id="lbl-illustrations">自动加载网络配图</span></label>
-              <div class="pop-inline-pair illus-stage-row" id="illus-stage-row">
-                <span class="pop-sub-label" id="lbl-illus-stage">配图时机</span>
-                <div class="lang-switch-row" id="illus-stage-pills">
-                  <button type="button" class="zh-lvl-btn active" data-illus-stage="detail">提示层 Hint</button>
-                  <button type="button" class="zh-lvl-btn" data-illus-stage="recall">一开始 Front</button>
-                </div>
-              </div>
-              <label class="pop-row"><input type="checkbox" id="toggle-card-tags" /> <span id="lbl-card-tags">显示顶栏词类/考纲标签</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-autoplay" checked /> <span id="lbl-autoplay">切词自动读单词</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-autoplay-example" checked /> <span id="lbl-autoplay-example">下一层自动读例句</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-allow-fuzzy-graduate" checked /> <span id="lbl-allow-fuzzy-graduate">允许模糊完成复习 (多次模糊后结词)</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-memory-history" checked /> <span id="lbl-memory-history">显示答案前展示记忆历史</span></label>
-              <label class="pop-row"><input type="checkbox" id="toggle-sound-effects" checked /> <span id="lbl-sound-effects">1/2/3 轻触响应音效</span></label>
+                <section class="preference-group preference-group-wide">
+                  <header class="preference-group-head">
+                    <span class="preference-icon preference-icon-amber" aria-hidden="true">◐</span>
+                    <div><h3 id="lbl-settings-trans">中文提示强度</h3><p data-settings-copy="translationSub">先用英文回忆，需要时再揭晓中文</p></div>
+                  </header>
+                  <div class="preference-list">
+                    <div class="preference-item preference-item-stack">
+                      <div class="preference-copy"><strong id="lbl-settings-zh-trans">译文显示方式</strong><span data-settings-copy="translationModeSub">从纯英文到完整双语，选择更接近当前水平的模式</span></div>
+                      <div class="pill-group-4 choice-grid" id="zh-trans-pills">
+                        <button type="button" class="zh-lvl-btn" data-trans="hide"><b>隐藏</b><small>纯英回忆</small></button>
+                        <button type="button" class="zh-lvl-btn" data-trans="dim"><b>淡化</b><small>降低存在感</small></button>
+                        <button type="button" class="zh-lvl-btn active" data-trans="veil"><b>遮罩</b><small>点一下揭晓</small></button>
+                        <button type="button" class="zh-lvl-btn" data-trans="show"><b>显示</b><small>完整双语</small></button>
+                      </div>
+                    </div>
+                    <div class="tuning-grid pop-linear-sliders" id="zh-linear-sliders">
+                      <label class="slider-control"><span class="slider-control-head"><span id="lbl-dim-slider">淡化强度</span><output id="zh-dim-val">70%</output></span><input type="range" id="zh-dim-range" min="0" max="100" step="2" value="70" aria-label="淡化强度" /></label>
+                      <label class="slider-control"><span class="slider-control-head"><span id="lbl-veil-slider">遮罩浓度</span><output id="zh-veil-val">100%</output></span><input type="range" id="zh-veil-range" min="0" max="100" step="2" value="100" aria-label="遮罩浓度" /></label>
+                    </div>
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-zh-peek">点击单独揭晓中文</strong><span data-settings-copy="tapPeekSub">只显示当前点击的译文，其他内容保持遮蔽</span></span><input type="checkbox" id="toggle-zh-peek" checked /><span class="switch" aria-hidden="true"></span></label>
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-zh-hover-peek">悬停临时窥视</strong><span data-settings-copy="hoverPeekSub">仅桌面端；鼠标离开后重新遮蔽</span></span><input type="checkbox" id="toggle-zh-hover" /><span class="switch" aria-hidden="true"></span></label>
+                  </div>
+                </section>
 
-              <div class="pop-sub-label" id="lbl-study-order" style="margin-top:2px">出词与复习穿插策略</div>
-              <div class="pill-group-3" id="study-order-pills">
-                <button type="button" class="zh-lvl-btn active" data-order="balanced">交叉均衡</button>
-                <button type="button" class="zh-lvl-btn" data-order="review-first">先复习</button>
-                <button type="button" class="zh-lvl-btn" data-order="shuffle">随机</button>
-              </div>
+                <section class="preference-group">
+                  <header class="preference-group-head"><span class="preference-icon preference-icon-violet" aria-hidden="true">ᵃᵇ</span><div><h3 id="lbl-settings-ruby-mode">行内微注</h3><p data-settings-copy="glossSub">在例句难词上方补充短提示</p></div></header>
+                  <div class="preference-list">
+                    <div class="preference-item preference-item-stack"><div class="preference-copy"><strong data-settings-copy="glossType">提示内容</strong><span data-settings-copy="glossTypeSub">选择英文释义、中文微注或关闭</span></div><div class="pill-group-3 control-segment" id="ruby-mode-pills"><button type="button" class="zh-lvl-btn" data-ruby="off">关闭</button><button type="button" class="zh-lvl-btn active" data-ruby="en">EN→EN</button><button type="button" class="zh-lvl-btn" data-ruby="zh">中文</button></div></div>
+                    <div class="preference-item preference-item-stack"><div class="preference-copy"><strong id="lbl-settings-density">微注密度</strong><span data-settings-copy="densitySub">每句出现多少条辅助提示</span></div><div class="pill-group-3 control-segment" id="ruby-density-pills"><button type="button" class="zh-lvl-btn" data-density="light">极简</button><button type="button" class="zh-lvl-btn active" data-density="normal">适中</button><button type="button" class="zh-lvl-btn" data-density="dense">密集</button></div></div>
+                    <div class="preference-item preference-item-inline"><div class="preference-copy"><strong data-settings-copy="color">提示颜色</strong><span data-settings-copy="colorSub">提高辨识度</span></div><div class="color-swatch-row" id="ruby-color-swatches"><button type="button" class="swatch-btn active" data-color="#10b981" style="--sw:#10b981" aria-label="绿色"></button><button type="button" class="swatch-btn" data-color="#38bdf8" style="--sw:#38bdf8" aria-label="蓝色"></button><button type="button" class="swatch-btn" data-color="#f59e0b" style="--sw:#f59e0b" aria-label="琥珀色"></button><button type="button" class="swatch-btn" data-color="#a78bfa" style="--sw:#a78bfa" aria-label="紫色"></button><button type="button" class="swatch-btn" data-color="#94a3b8" style="--sw:#94a3b8" aria-label="灰色"></button></div></div>
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-scaffold-cards">在例句中显示微注</strong><span data-settings-copy="shortcutG">快捷键 G</span></span><input type="checkbox" id="toggle-scaffold-cards" checked /><span class="switch" aria-hidden="true"></span></label>
+                  </div>
+                </section>
 
-              <div class="pop-sub-label" id="lbl-pos-lang" style="margin-top:2px">词性显示格式</div>
-              <div class="lang-switch-row" id="pos-lang-pills">
-                <button type="button" class="zh-lvl-btn active" data-pos-lang="en">英文 (n./v.)</button>
-                <button type="button" class="zh-lvl-btn" data-pos-lang="zh">中文 (名/动)</button>
-              </div>
+                <section class="preference-group">
+                  <header class="preference-group-head"><span class="preference-icon preference-icon-sky" aria-hidden="true">▣</span><div><h3 id="lbl-settings-display">卡片信息</h3><p data-settings-copy="cardSub">控制正面与详情页的内容密度</p></div></header>
+                  <div class="preference-list">
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-ipa-front">显示音标</strong><span data-settings-copy="ipaSub">在答题前显示 IPA</span></span><input type="checkbox" id="toggle-ipa-front" checked /><span class="switch" aria-hidden="true"></span></label>
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-respell">显示音近拼读</strong><span data-settings-copy="respellSub">用近似拼写辅助发音</span></span><input type="checkbox" id="toggle-respell" checked /><span class="switch" aria-hidden="true"></span></label>
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-ex-source">显示例句来源</strong><span data-settings-copy="sourceSub">保留语料来源标签</span></span><input type="checkbox" id="toggle-ex-source" checked /><span class="switch" aria-hidden="true"></span></label>
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-highlight-target">高亮目标词</strong><span data-settings-copy="highlightSub">在上下文中标出当前单词</span></span><input type="checkbox" id="toggle-highlight-target" /><span class="switch" aria-hidden="true"></span></label>
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-sentence-structure">句子结构视觉增强</strong><span data-settings-copy="structureSub">用颜色、粗斜体和波浪线标记结构</span></span><input type="checkbox" id="toggle-sentence-structure" checked /><span class="switch" aria-hidden="true"></span></label>
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-stage2-meta">显示词源与词形</strong><span data-settings-copy="metaSub">展开提示后的底部补充信息</span></span><input type="checkbox" id="toggle-stage2-meta" checked /><span class="switch" aria-hidden="true"></span></label>
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-card-tags">显示词性与考纲</strong><span data-settings-copy="tagsSub">在顶部显示更多标签</span></span><input type="checkbox" id="toggle-card-tags" /><span class="switch" aria-hidden="true"></span></label>
+                    <div class="preference-item preference-item-stack"><div class="preference-copy"><strong id="lbl-pos-lang">词性显示格式</strong><span data-settings-copy="posSub">选择英文缩写或中文标签</span></div><div class="lang-switch-row control-segment" id="pos-lang-pills"><button type="button" class="zh-lvl-btn active" data-pos-lang="en">英文 (n./v.)</button><button type="button" class="zh-lvl-btn" data-pos-lang="zh">中文 (名/动)</button></div></div>
+                  </div>
+                </section>
 
-              <div class="pop-field">
-                <span id="lbl-voice-source">主播 / 合成声音源</span>
-                <select id="voice-mode-select">
-                  <option value="kokoro-warm">Kokoro · 温暖女主播 (Heart)</option>
-                  <option value="kokoro-uk">Kokoro · 英伦知性主播 (Emma)</option>
-                  <option value="kokoro-bright">Kokoro · 元气轻快女声 (Sky)</option>
-                  <option value="uk-neural">神经女声 + 词典英音</option>
-                  <option value="uk-dict">纯词典英音 (Youdao)</option>
-                  <option value="uk-google">Google UK 女声</option>
-                </select>
-                <small id="active-uk-voice-label" class="pop-hint">Kokoro 主播音库就绪</small>
-              </div>
+                <section class="preference-group">
+                  <header class="preference-group-head"><span class="preference-icon" aria-hidden="true">▧</span><div><h3 data-settings-copy="mediaTitle">配图</h3><p data-settings-copy="mediaSub">控制自动联网图片的显示时机</p></div></header>
+                  <div class="preference-list">
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-illustrations">自动加载网络配图</strong><span data-settings-copy="illustrationSub">为合适的词条补充视觉线索</span></span><input type="checkbox" id="toggle-illustrations" checked /><span class="switch" aria-hidden="true"></span></label>
+                    <div class="preference-item preference-item-stack illus-stage-row" id="illus-stage-row"><div class="preference-copy"><strong id="lbl-illus-stage">配图时机</strong><span data-settings-copy="illustrationStageSub">选择提示层显示或从卡片正面显示</span></div><div class="lang-switch-row control-segment" id="illus-stage-pills"><button type="button" class="zh-lvl-btn active" data-illus-stage="detail">提示层 Hint</button><button type="button" class="zh-lvl-btn" data-illus-stage="recall">一开始 Front</button></div></div>
+                  </div>
+                </section>
 
-              <div class="pop-divider"></div>
-              <div class="pop-section-title" id="lbl-ext-dicts">外部权威词典</div>
-              <div class="dict-grid" id="dict-pop-grid"></div>
-            </div>
+                <section class="preference-group">
+                  <header class="preference-group-head"><span class="preference-icon preference-icon-rose" aria-hidden="true">♪</span><div><h3 data-settings-copy="audioTitle">发音与音频</h3><p data-settings-copy="audioSub">自动播放、音效与声音来源</p></div></header>
+                  <div class="preference-list">
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-autoplay">切词自动读单词</strong><span data-settings-copy="autoplaySub">进入下一张卡片时播放</span></span><input type="checkbox" id="toggle-autoplay" checked /><span class="switch" aria-hidden="true"></span></label>
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-autoplay-example">自动读例句</strong><span data-settings-copy="autoplayExampleSub">切词或展开提示后随机播放例句</span></span><input type="checkbox" id="toggle-autoplay-example" checked /><span class="switch" aria-hidden="true"></span></label>
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-sound-effects">评分轻触音效</strong><span data-settings-copy="soundEffectsSub">按 1、2、3 评分时给予简短反馈</span></span><input type="checkbox" id="toggle-sound-effects" checked /><span class="switch" aria-hidden="true"></span></label>
+                    <div class="preference-item preference-item-stack"><label class="preference-copy" for="voice-mode-select"><strong id="lbl-voice-source">主播 / 合成声音源</strong><span data-settings-copy="voiceSub">选择主播模型、词典音源或浏览器语音</span></label><select id="voice-mode-select" class="settings-select"><option value="kokoro-warm">Kokoro · 温暖女主播 (Heart)</option><option value="kokoro-uk">Kokoro · 英伦知性主播 (Emma)</option><option value="kokoro-bright">Kokoro · 元气轻快女声 (Sky)</option><option value="uk-neural">神经女声 + 词典英音</option><option value="uk-dict">纯词典英音 (Youdao)</option><option value="uk-google">Google UK 女声</option></select><small id="active-uk-voice-label" class="pop-hint">Kokoro 主播音库就绪</small></div>
+                  </div>
+                </section>
+
+                <section class="preference-group">
+                  <header class="preference-group-head"><span class="preference-icon" aria-hidden="true">↻</span><div><h3 data-settings-copy="studyTitle">学习流程</h3><p data-settings-copy="studySub">调整队列穿插和记忆信息</p></div></header>
+                  <div class="preference-list">
+                    <div class="preference-item preference-item-stack"><div class="preference-copy"><strong id="lbl-study-order">出词与复习穿插策略</strong><span data-settings-copy="orderSub">控制新词、复习和随机顺序</span></div><div class="pill-group-3 control-segment" id="study-order-pills"><button type="button" class="zh-lvl-btn active" data-order="balanced">交叉均衡</button><button type="button" class="zh-lvl-btn" data-order="review-first">先复习</button><button type="button" class="zh-lvl-btn" data-order="shuffle">随机</button></div></div>
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-allow-fuzzy-graduate">允许模糊完成复习</strong><span data-settings-copy="fuzzySub">多次模糊后结词，减少重复压力</span></span><input type="checkbox" id="toggle-allow-fuzzy-graduate" checked /><span class="switch" aria-hidden="true"></span></label>
+                    <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-memory-history">显示记忆历史</strong><span data-settings-copy="historySub">在答案前显示复习次数与上次间隔</span></span><input type="checkbox" id="toggle-memory-history" checked /><span class="switch" aria-hidden="true"></span></label>
+                  </div>
+                </section>
+
+                <section class="preference-group">
+                  <header class="preference-group-head"><span class="preference-icon" aria-hidden="true">↗</span><div><h3 id="lbl-ext-dicts">外部词典</h3><p data-settings-copy="dictSub">用权威词典继续查证当前单词</p></div></header>
+                  <div class="dict-grid" id="dict-pop-grid"></div>
+                </section>
+              </div>
+            </section>
           </details>
         </div>
 

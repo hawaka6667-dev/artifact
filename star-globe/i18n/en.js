@@ -4,7 +4,8 @@
  "pickFirst":"Pick the first point (snaps to nearby stars)",
  "pickSecond":"Pick the second point",
  "clear":"Clear",
- "scaleNote":"Measured at the centre of the view",
+ "scaleNote":"Measured at the centre of the view; click to reset zoom",
+ "fov":"Field",
  moons:n=>"about "+n+" full-Moon widths",
  "fav":"Favorite",
  "favs":"Favorites",
@@ -406,6 +407,7 @@
   "Cir":["Latin, the compasses.","Created by Lacaille in the 1750s, after the compasses used in drawing and navigation. A small constellation next to Centaurus and Alpha Centauri, crossed by the Milky Way."]
  },
  changelog:{
+  "1.18.0":"Zoom up to 3000×, centred on the pointer; graticule down to arcseconds; Messier objects drawn at apparent size; named stars use Hipparcos positions",
   "1.17.0":"Angular scale bar (° ′ ″) and two-point measuring tool; interface and content text moved into one dictionary per language",
   "1.16.0":"Graticule subdivides with zoom; cards get favorites and object-type icons (incl. variable and double stars); Messier objects are clickable",
   "1.15.1":"Greek reference trimmed to number and lowercase letter",

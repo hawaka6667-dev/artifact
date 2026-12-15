@@ -25,7 +25,7 @@
  "dim":"Dim",
  "hide":"Hide",
  "info":"Notes",
- "limit":"Limiting mag",
+ "auditCopy":"Copy Markdown","auditCopied":"Copied","limit":"Limiting mag",
  "focusThis":"Focus on it",
  "prev":"Previous constellation",
  "next":"Next constellation",
@@ -407,6 +407,7 @@
   "Cir":["Latin, the compasses.","Created by Lacaille in the 1750s, after the compasses used in drawing and navigation. A small constellation next to Centaurus and Alpha Centauri, crossed by the Milky Way."]
  },
  changelog:{
+  "1.19.1":"The audit panel is now the shared module shared/audit-panel.js (runner + panel + Markdown export) and results can be copied as Markdown; the search box no longer collapses into a blank sliver on narrow screens.",
   "1.19.0":"Scale bar loses its frame so it no longer hides what you compare; Milky Way outline layer (on by default, toggle in ⚙); limiting magnitude now goes to 8 (≈41k stars, data/deep.js loads on demand) and deepens automatically as you zoom (⚙ “Deepen mag when zoomed”).",
   "1.18.0":"Zoom up to 3000×, centred on the pointer; graticule down to arcseconds; Messier objects drawn at apparent size; named stars use Hipparcos positions",
   "1.17.0":"Angular scale bar (° ′ ″) and two-point measuring tool; interface and content text moved into one dictionary per language",

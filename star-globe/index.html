@@ -8,10 +8,10 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:13px/1.
 #app{position:relative;height:100%}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 canvas.hov{cursor:pointer}canvas.drag{cursor:grabbing}canvas.pan{cursor:move}
-.bar{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:-1px;z-index:5}
+.bar{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;row-gap:6px;justify-content:flex-end;z-index:5}
 .bar button{margin-left:-1px}
 input{font:inherit;color:var(--fg)}
-#q{flex:1;min-width:0;max-width:340px;margin-right:auto;background:var(--pn);border:1px solid var(--ln);border-radius:2px;padding:7px 10px;font-size:14px}
+#q{flex:1;min-width:150px;max-width:340px;margin-right:auto;background:var(--pn);border:1px solid var(--ln);border-radius:2px;padding:7px 10px;font-size:14px}
 button{background:var(--pn);border:1px solid var(--ln);color:var(--fg);border-radius:2px;padding:7px 11px;cursor:pointer;font:inherit;font-size:12.5px;white-space:nowrap}
 button:hover{border-color:#6a6a72}button.on{border-color:var(--ac);color:var(--ac);position:relative}
 button:focus-visible,input:focus-visible{outline:1px solid var(--ac);outline-offset:1px}
@@ -62,6 +62,7 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--ac);outline-off
 </div>
 <script src="i18n/zh.js"></script>
 <script src="i18n/en.js"></script>
+<script src="../shared/audit-panel.js"></script>
 <script src="data/mw.js"></script>
 <script>
 const D=Math.PI/180,$=i=>document.getElementById(i);
@@ -391,7 +392,7 @@ const sp2=S.filter(s=>{const e=NH[s.n];return e&&HN[e[0]]&&HN[e[0]]!==s.n}).map(
 const shape=(o,p)=>Object.keys(o).flatMap(k=>/^(star|epithet)$/.test(k)?[p+k]:o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k])?shape(o[k],p+k+"."):[p+k]),kz=shape(I18N.zh,""),ke=shape(I18N.en,""),kd=kz.filter(k=>!ke.includes(k)).concat(ke.filter(k=>!kz.includes(k)));add(A.keys,kd.length?'bad':'ok',kd.slice(0,8).join(', ')||kz.length+'/'+ke.length);
 return R}
 function provenance(){const P=t().sources,rows=[['GCVS 5.1 / WDS','via Stellarium'],[P.mw,'d3-celestial (BSD-3)'],[P.hipparcos(BASE_N),'d3-celestial (BSD-3)'],[P.boundaries,'Delporte via d3-celestial'],[P.lines,'d3-celestial'],[P.messier(DS.length),'OpenNGC (CC BY-SA 4.0)'],[P.art,'Stellarium (Free Art License)'],[P.names,'d3-celestial name table']];return`<div style='margin-top:10px;border-top:1px solid var(--ln);padding-top:6px'><b>${t().provenance}</b>`+rows.map(r=>`<div class=mut style='font-size:11px'>${r[0]} \u2014 ${r[1]}</div>`).join('')+'</div>'}
-function showAudit(){const p=$('auditp');if(p.style.display==='block'){p.style.display='none';return}p.style.display='block';p.innerHTML='...';setTimeout(()=>{const R=runAudit(),ic={ok:'\u2713',warn:'\u26a0',bad:'\u2717'},cl={ok:'#a9a98c',warn:'#ffd36b',bad:'#ff8c8c'};p.innerHTML=`<b>${t().auditTitle}</b> <span class=mut>${R.filter(r=>r[1]==='ok').length}/${R.length} \u2713</span>`+R.map(r=>`<div style='margin:6px 0'><span style='color:${cl[r[1]]}'>${ic[r[1]]}</span> ${r[0]}<div class=mut style='font-size:11px;word-break:break-all'>${r[2]}</div></div>`).join('')+provenance()},30)}
+function showAudit(){const p=$('auditp');if(p.style.display==='block'){p.style.display='none';return}p.style.display='block';p.innerHTML='...';setTimeout(()=>{AuditPanel.render(p,{title:t().auditTitle,results:AuditPanel.fromTuples(runAudit()),footer:provenance(),labels:{copy:t().auditCopy,copied:t().auditCopied},md:{title:'Star Globe audit',version:VER,date:new Date().toISOString().slice(0,10)}})},30)}
 function horizonScene(){noRot=true;ctx.save();ctx.lineWidth=2;ctx.strokeStyle='rgba(150,150,120,.6)';path(rng(0,360,3).map(a=>[Math.cos(a*D),Math.sin(a*D),0]));ctx.restore();
 [[0,-1,0],[-1,0,0],[0,1,0],[1,0,0]].map((v,i)=>[...v,t().compass[i]]).forEach(([x,y,w,s])=>txt(s,[x,y,w],'bold 13px system-ui,sans-serif','#a9a98c',-6));
 txt(t().zenith,[0,0,1],'11px system-ui,sans-serif','#a9a98c',-6);noRot=false}
@@ -437,7 +438,7 @@ if(O.ecl){for(const[v,k]of EQX){const p=proj(v);if(!p)continue;ctx.strokeStyle="
 if(O.band)Z.forEach(z=>{const p=proj(ecl((z[2]+z[3])/2,-6));if(p)label(z[0]+"︎",p[0],p[1]+4,"12px system-ui,sans-serif","rgba(130,160,190,.75)","center")});
 if(O.grid)gridLabels();
 }
-const VER='1.19.0';
+const VER='1.19.1';
 function verBlock(){return `<details open style="margin-top:6px;border-top:1px solid var(--ln);padding-top:6px"><summary style="cursor:pointer">v${VER} · ${t().changelogTitle}</summary>${Object.entries(t().changelog).map(([v,x])=>`<div style="margin:4px 0;white-space:normal"><b>v${v}</b> ${x}</div>`).join("")}<div class=mut style="margin-top:6px;font-size:12px;white-space:normal">${t().versionRule}</div><div class=mut style="margin-top:6px;font-size:12px;white-space:normal">${t().credits}</div></details>`}
 let noRot=false,tool="view",rw=0,rt=0,marks=[],px=0,py=0,roam=false,nextRoam=0,lastAct=Date.now();let side=1;const O={tr:false,sn:true,cn:true,lines:true,grid:true,band:false,ecl:true,eq:true,moon:false,roam:false,mir:false,sc:true,south:false,hz:false,bay:false,bnd:true,art:false,dso:true,lg:true,mw:true,auto:true};
 const OG=[['view',['tr','mir','south','roam']],['labels',['sn','bay','cn']],['layers',['mw','grid','eq','ecl','band','hz','bnd','art','lines','dso','lg','auto','sc','moon']]];

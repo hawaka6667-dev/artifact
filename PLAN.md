@@ -26,7 +26,7 @@ In this static, multi-page repository, each `<slug>/` folder is an independent i
 | **`i18n` (Language & Semantics)** | Bilingual switching, `en-zh` mixed presentation, and semantic building | None (0) | **15 / 22** `en zh i18n` (`+ 7 / 22` mixed/monolingual) | **Sub-modes:**<br>1. **`en zh i18n` mode (`en zh i18n模式`):** Standard `zh` ↔ `en` toggle — `globe-painter`, `hill-sphere`, `mathlab` (`mathlab_locale`), `maze-lab`, `microbe-modeling-stack`, `molecule-library`, `periodic-table-evolution`, `pfc-model`, `platonic-solids`, `selenographic-globe`, `sky-clocks`, `solar-orbits` (UI only; prose zh-only), `star-globe`, `visible-cap-globe`, `vocab-test` (`src/i18n.js`).<br>2. **`en-zh mix` mode (`en-zh mix模式`):** Concurrent `en + zh` inline display (e.g., `vocab-test` `interpLang: 'zh_en'`, `mathlab` hover term glosses/density, portal `index.html` bilingual titles, and mixed-label sims such as `fixed-clock-sky`, `gravity-runtime`, `newton-cannon`, `retrograde-motion`).<br>3. **`en-en en-zh build` semantic mode (`en-en en-zh build语义模式`) `[deferred]`:** Layered semantic construction (`EN→EN` gloss/paraphrase + `EN→ZH` support; seeded in `vocab-test` via `EN→EN` Ruby + `Smart Dim & Veil`, deferred for global module extraction). |
 | **`3d`** | Interactive 3D rendering, camera controls, or 3D→2D projection | None (0) | **9 / 22** interactive 3D (`+ 1 / 22` 3D→2D math) | **Three.js `r128` (4):** `pfc-model`, `microbe-modeling-stack`, `selenographic-globe`, `visible-cap-globe`.<br>**D3 `geoOrthographic` (1):** `globe-painter`.<br>**Custom 3D→2D Canvas (4):** `molecule-library`, `platonic-solids`, `solar-orbits`, `star-globe`.<br>**3D math → 2D plot (1):** `retrograde-motion`. |
 | **`cross-artifact`** | Deep-linking & hover-preview cards across sibling artifacts | **Yes** (`shared/artifact-link.js`) | **2 / 22** (`1` consumer + `1` target) | **Consumer:** `vocab-test` (`initArtifactLinks`, `linkifyArtifactTerms`, `#card-artifact-link`).<br>**Target:** `molecule-library` (`?mol=&embed=1&theme=&lang=&from=`, `:root[data-embed="1"]`, placeholder fallback).<br>**Unconnected:** 20 / 22 artifacts. |
-| **`audit`** | In-app data validation, runtime/geometry health checks, licensing & dev feedback | None (0) | **7 / 22** | `molecule-library` (`#v-quality` + `mol-fb`), `microbe-modeling-stack` (`#review` + `#monitor` + `runCheck`), `solar-orbits` (`#ev` / `evData` + Kepler audit), `star-globe` (`#auditp` / `runAudit`), `selenographic-globe` (`#audModal`), `vocab-test` (`#view-ref` Dev Self-Audit), `mathlab` (`hud_logger.js` diagnostics console). |
+| **`audit`** | In-app data validation, runtime/geometry health checks, licensing & dev feedback | **Yes** (`shared/audit-panel.js` v0.1) | **7 / 22** | `molecule-library` (`#v-quality` + `mol-fb`), `microbe-modeling-stack` (`#review` + `#monitor` + `runCheck`), `solar-orbits` (`#ev` / `evData` + Kepler audit), `star-globe` (`#auditp` / `runAudit`), `selenographic-globe` (`#audModal`), `vocab-test` (`#view-ref` Dev Self-Audit), `mathlab` (`hud_logger.js` diagnostics console). |
 
 ---
 
@@ -53,7 +53,7 @@ In this static, multi-page repository, each `<slug>/` folder is an independent i
 | `sky-clocks` | — | — | local | — | — | — |
 | `solar-analemma` | — | — | — | — | — | — |
 | `solar-orbits` | local | planned | local (UI) | custom 3D | — | local |
-| `star-globe` | layer | — | local | custom 3D | — | local |
+| `star-globe` | layer | — | local | custom 3D | — | shared-consumer |
 | `visible-cap-globe` | — | — | local | Three.js | — | — |
 | `vocab-test` | local | — | local | — | shared-consumer | local |
 
@@ -108,8 +108,28 @@ Extract only after patterns stabilize across multiple artifacts (preserving sing
 1. **`shared/artifact-link.js` expansion:** Register more targets in `ARTIFACT_TARGETS` (`star-globe`, `selenographic-globe`, `solar-orbits`, `pfc-model`, `periodic-table-evolution`) and add `?embed=1` compact mode to those targets.
 2. **`shared/i18n.js`:** Tiny dictionary + `data-i18n` DOM binder + unified language persistence fallback, supporting `en zh i18n`, `en-zh mix`, and future `[deferred]` `en-en en-zh build` semantic modes.
 3. **`shared/store.js` (for `hide` & `favorites`):** Namespaced `localStorage` adapter with JSON export/import and optional version-fingerprint auto-restore (generalizing `solar-orbits`'s `fpOf` + `lagrange-points`'s `favorites` + `portal.js`'s `RatingStore`).
-4. **`shared/audit-panel.js`:** Common check-runner + feedback log + Markdown export pattern (unifying `vocab-test`, `molecule-library`, `solar-orbits`, `microbe-modeling-stack`).
+4. **`shared/audit-panel.js`** `[v0.1 done]`: Common check-runner + panel + Markdown export (first consumer `star-globe` v1.19.1); feedback log and the other consumers follow in §5.
 5. **`shared/canvas3d.js`:** Lightweight camera/quaternion/projection helpers for custom-canvas 3D artifacts (`platonic-solids`, `molecule-library`, `star-globe`, `solar-orbits`).
+
+---
+
+## 5. Audit module plan (`shared/audit-panel.js`)
+
+**Purpose:** one small module that serves three needs — *evaluate* (run named checks → ok/warn/bad), *reference* (in-app panel + Markdown export to paste into issues/PRs/this plan), *engineering* (same checks runnable headless so a script can fail on `bad`).
+
+**Boundary:** checks stay inside each artifact (they are domain data: star positions, Kepler orbits, molecule geometry). Only the runner, panel UI and export are shared. Plain script, no dependencies, no build step; loaded as `../shared/audit-panel.js` (works from `file://` and GitHub Pages).
+
+**API (v0.1):** `AuditPanel.run(checks)` · `summary(results)` · `render(host, {title, results, footer, labels, md})` · `toMarkdown(results, meta)` · `fromTuples(rows)`. A check is `{id?, name, fn}` where `fn()` returns `{st:'ok'|'warn'|'bad', detail}`; exceptions become `bad`.
+
+| Step | Scope | State |
+| :-- | :-- | :-: |
+| v0.1 | Runner + panel + Markdown copy; `star-globe` uses it (its `runAudit()` tuples via `fromTuples`) | done |
+| v0.2 | Feedback log (namespaced `localStorage`, reuse `shared/store.js` when it exists); "download `.md`" button | next |
+| v0.3 | Migrate consumers one by one: `vocab-test` (Dev Self-Audit), `molecule-library` (`#v-quality` + `mol-fb`), `solar-orbits` (Kepler audit), `microbe-modeling-stack` (`runCheck`), `selenographic-globe` (`#audModal`) | planned |
+| v0.4 | Expose `window.__audit()` in each consumer; `scripts/audit.mjs` (Playwright) loads every `<slug>/`, collects results into one Markdown report, exits non-zero on any `bad` | planned |
+| v0.5 | `artifact.json` gets `"audit": {"state":"shared","checks":N}`; portal can show a ✓/⚠/✗ badge | planned |
+
+**Star-globe checks to add next:** Milky Way raster loaded and aligned (galactic centre near RA 266°, Dec −29°); `data/deep.js` count (32,537 faint stars, no duplicate HIP vs the ≤6.5 set); effective-magnitude limit stays ≤ 8; zh/en key parity (already present).
 
 ---
 

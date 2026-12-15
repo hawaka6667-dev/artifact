@@ -80,7 +80,7 @@
  "naked":"Naked-eye stars (≤6.5)",
  "brightest":"Brightest star",
  "originHistory":"Origin and history",
- "opt":{"sc":"Angle scale","tr":"Transparent globe","mir":"Mirror","south":"Southern view","roam":"Auto roam","sn":"Star names","bay":"Bayer names","cn":"Constellation names","grid":"Grid","eq":"Equator","ecl":"Ecliptic","band":"Zodiac band","hz":"Horizon","bnd":"Boundaries","art":"Art","lines":"Lines","moon":"Lunar orbit ☊ ☋","dso":"Messier objects","lg":"Magnitude scale"},
+ "opt":{"mw":"Milky Way","auto":"Deepen mag when zoomed","sc":"Angle scale","tr":"Transparent globe","mir":"Mirror","south":"Southern view","roam":"Auto roam","sn":"Star names","bay":"Bayer names","cn":"Constellation names","grid":"Grid","eq":"Equator","ecl":"Ecliptic","band":"Zodiac band","hz":"Horizon","bnd":"Boundaries","art":"Art","lines":"Lines","moon":"Lunar orbit ☊ ☋","dso":"Messier objects","lg":"Magnitude scale"},
  "optGroups":{"view":"View","labels":"Labels","layers":"Layers"},
  conCase:n=>n.toUpperCase(),
  starCount:n=>n+" stars",
@@ -103,7 +103,7 @@
   spelling:"Proper-name spelling vs name table",
   boundaryDetail:(p,n,h,e)=>p+"% match of "+n+"; "+h+" stars designated in a neighbouring constellation (historical); "+e+" within 0.1° of a boundary",
   keys:"zh and en dictionaries have the same keys"},
- sources:{hipparcos:n=>"Hipparcos "+n+" stars (≤6.5)",boundaries:"IAU constellation boundaries (88)",lines:"Constellation lines (88)",messier:n=>"Messier objects ("+n+")",art:"Constellation art (85)",names:"Star names and designations"},
+ sources:{mw:"Milky Way outline (d3-celestial)",hipparcos:n=>"Hipparcos "+n+" stars (≤6.5)",boundaries:"IAU constellation boundaries (88)",lines:"Constellation lines (88)",messier:n=>"Messier objects ("+n+")",art:"Constellation art (85)",names:"Star names and designations"},
  conName:{
   "And":"Andromeda",
   "Aqr":"Aquarius",
@@ -407,6 +407,7 @@
   "Cir":["Latin, the compasses.","Created by Lacaille in the 1750s, after the compasses used in drawing and navigation. A small constellation next to Centaurus and Alpha Centauri, crossed by the Milky Way."]
  },
  changelog:{
+  "1.19.0":"Scale bar loses its frame so it no longer hides what you compare; Milky Way outline layer (on by default, toggle in ⚙); limiting magnitude now goes to 8 (≈41k stars, data/deep.js loads on demand) and deepens automatically as you zoom (⚙ “Deepen mag when zoomed”).",
   "1.18.0":"Zoom up to 3000×, centred on the pointer; graticule down to arcseconds; Messier objects drawn at apparent size; named stars use Hipparcos positions",
   "1.17.0":"Angular scale bar (° ′ ″) and two-point measuring tool; interface and content text moved into one dictionary per language",
   "1.16.0":"Graticule subdivides with zoom; cards get favorites and object-type icons (incl. variable and double stars); Messier objects are clickable",

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.33.1 (2026-12-16)
+- **Deck Grid Tightening & Strict Language Separation (`styles.css`, `src/app.js`)**:
+  - Removed `.deck-tile-foot` (`Learning` / `Next 3d`) and forced `min-height: 2.88em` / `space-between` gaps on `.deck-tile`, aligning `.deck-cat-rows.is-grid` to `start` so short-text tiles never show blank trailing rows.
+  - Added `getDeckCardMeaning` and `getDeckCardHost` so Deck tiles, List rows, and TSV exports render pure English definitions/hosts in `en` mode and Chinese in `zh` mode with zero Chinese–English mixing.
+
 ## v0.33.0 (2026-12-16)
 - **Shareable Sub-Page URL Routing (`index.html`, `styles.css`, `src/app.js`, `src/i18n.js`)**:
   - Added GitHub Pages-safe hash routing (`#/<book>/<cat>/deck`, `#/<book>/<cat>/study/<word>`, `#/favorites`, `#/<book>/stats`, `#/<book>/import`, `#/<book>/audit`) with query state (`?layout=grid&status=...&sort=...&q=...`) and browser Back/Forward (`hashchange` / `popstate`) support.

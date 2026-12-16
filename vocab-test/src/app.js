@@ -7,9 +7,9 @@ import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.33.0';
-import { I18N, tr } from './i18n.js?v=0.33.0';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.33.0';
+import { APP_VERSION } from './version.js?v=0.33.1';
+import { I18N, tr } from './i18n.js?v=0.33.1';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.33.1';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.33.0';
+} from './srs.js?v=0.33.1';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.33.0';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.33.0';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.33.0';
+} from './speech.js?v=0.33.1';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.33.1';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.33.1';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -3283,14 +3283,61 @@ function undoLastGrade() {
   playStudyAudioSequence(currentCard, { withExample: true });
 }
 
+function hasCjkText(str) {
+  return /[\u4e00-\u9fff]/.test(String(str || ''));
+}
+
+function getDeckCardMeaning(card, lex, lang) {
+  const customRows = getCardDefOverride(card.word) ? buildUnifiedMeaningRows(card, lex) : null;
+  if (lang === 'en') {
+    if (customRows?.length) {
+      const enCustom = customRows.map((r) => r.en).filter(Boolean).slice(0, 2).join('; ');
+      if (enCustom) return enCustom;
+    }
+    if (card.en) return card.en;
+    if (card.meaning) {
+      return card.kind === 'constellation' && card.genitive
+        ? `${card.meaning} · gen. ${card.genitive}`
+        : card.meaning;
+    }
+    if (card.kind === 'star') {
+      return `${card.bayerFull || card.bayerShort || card.word}${card.constellation ? ` in ${card.constellation}` : ''}`;
+    }
+    const baseEn = getBaseMeaningRows(card, lex)
+      .map((r) => r.en)
+      .find((txt) => txt && !hasCjkText(txt));
+    if (baseEn) return baseEn;
+    if (card.kind === 'object') {
+      return `${card.catalogType || 'Deep-Sky Object'}${card.host && !hasCjkText(card.host) ? ` in ${card.host}` : ''}`;
+    }
+    if (card.kind === 'claude-verb') {
+      return `${card.category || 'Verb'} (${card.spinnerForm || card.word})`;
+    }
+    return card.catalogType || card.group || '';
+  }
+
+  if (customRows?.length) {
+    return customRows.map((r) => r.zh || r.en).filter(Boolean).slice(0, 2).join('；');
+  }
+  return card.zh || card.en || '';
+}
+
+function getDeckCardHost(card, lang) {
+  const candidates = [card.host, card.group, card.catalogType];
+  for (const val of candidates) {
+    if (!val) continue;
+    if (lang === 'en' && hasCjkText(val)) continue;
+    return val;
+  }
+  return '';
+}
+
 function getDeckCardMeta(card, lang) {
   const lex = getLex(card);
   const prog = getCardProgress(state, card.id);
   const ipaStr = lex.ukphone ? `/${lex.ukphone}/` : card.ipa || '';
-  const customRows = getCardDefOverride(card.word) ? buildUnifiedMeaningRows(card, lex) : null;
-  const displayZh = customRows?.length
-    ? customRows.map((r) => r.zh || r.en).filter(Boolean).slice(0, 2).join('；')
-    : card.zh;
+  const displayMeaning = getDeckCardMeaning(card, lex, lang);
+  const hostLabel = getDeckCardHost(card, lang);
   const catNames = tr(lang, 'catShort');
   const runBadge = card.run === 1 ? catNames[0] : card.run === 2 ? catNames[1] : catNames[2];
   const freq = getWordFrequencyProfile(card, lex);
@@ -3304,7 +3351,7 @@ function getDeckCardMeta(card, lang) {
   const canReset = prog.status !== 'new' || prog.stubborn || (prog.forgotCount || 0) > 0 || (prog.fuzzyCount || 0) > 0;
   const stubbornLabel = formatStubbornCounts(Math.max(prog.forgotCount || 0, prog.lapses || 0), prog.fuzzyCount || 0, lang);
   const fav = isCardFavorite(card);
-  return { lex, prog, ipaStr, displayZh, runBadge, freq, stLabel, isCustom, canReset, stubbornLabel, fav };
+  return { lex, prog, ipaStr, displayMeaning, hostLabel, runBadge, freq, stLabel, isCustom, canReset, stubbornLabel, fav };
 }
 
 function wireDeckItemActions(el, card, lang) {
@@ -3375,12 +3422,12 @@ function createDeckRowElement(card, lang) {
       : '';
   const subText =
     (card.kind === 'constellation'
-      ? `${m.displayZh} · gen. ${card.genitive} (${card.abbr})`
+      ? `${m.displayMeaning} · gen. ${card.genitive} (${card.abbr})`
       : card.kind === 'star'
-      ? `${m.displayZh} · ${card.bayerShort} · mag ${card.mag}`
+      ? `${m.displayMeaning} · ${card.bayerShort} · mag ${card.mag}`
       : card.kind === 'region' || String(card.kind || '').startsWith('lunar')
-      ? `${m.displayZh} · ${card.host || card.group} · ${exText}`
-      : `${m.displayZh} · ${exText}`) + srsNote;
+      ? `${m.displayMeaning}${m.hostLabel ? ` · ${m.hostLabel}` : ''} · ${exText}`
+      : `${m.displayMeaning} · ${exText}`) + srsNote;
 
   const copyTarget = card.latexCmd || card.word || '';
   const titleHead =
@@ -3426,7 +3473,7 @@ function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
       : card.kind === 'star'
       ? `${card.bayerShort || ''} · mag ${card.mag}`
       : card.kind === 'region' || String(card.kind || '').startsWith('lunar')
-      ? card.host || card.group || m.ipaStr
+      ? m.hostLabel || m.ipaStr
       : m.ipaStr;
   const topLeftHtml =
     card.kind === 'latex'
@@ -3437,9 +3484,12 @@ function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
       ? `<strong class="deck-tile-word">${escapeHtml(card.word)}</strong>
          <code class="deck-latex-cmd deck-tile-cmd">${escapeHtml(card.latexCmd || '')}</code>`
       : `<strong class="deck-tile-word">${escapeHtml(card.word)}</strong>`;
-  const nextLabel =
-    m.prog.status !== 'new'
-      ? `${lang === 'en' ? 'Next' : '下次'} ${formatIntervalLabel(m.prog.intervalDays || 1, lang)}`
+  const pillsHtml =
+    showCatBadge || m.prog.stubborn
+      ? `<div class="deck-tile-pills">
+           ${showCatBadge ? `<span class="badge">${escapeHtml(m.runBadge)}</span>` : ''}
+           ${m.prog.stubborn ? `<span class="badge badge-rose" title="${escapeHtml(m.stubbornLabel)}">🧱</span>` : ''}
+         </div>`
       : '';
 
   tile.innerHTML = `
@@ -3452,15 +3502,8 @@ function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
         </div>
       </div>
       <div class="deck-tile-title-block">${titleBlockHtml}</div>
-      <div class="deck-tile-meaning" title="${escapeHtml(m.displayZh || '')}">${escapeHtml(m.displayZh || '')}</div>
-      <div class="deck-tile-foot">
-        <div class="deck-tile-badges">
-          ${showCatBadge ? `<span class="badge">${escapeHtml(m.runBadge)}</span>` : ''}
-          <span class="badge badge-muted">${escapeHtml(m.stLabel)}</span>
-          ${m.prog.stubborn ? `<span class="badge badge-rose" title="${escapeHtml(m.stubbornLabel)}">🧱</span>` : ''}
-        </div>
-        ${nextLabel ? `<span class="deck-tile-next">${escapeHtml(nextLabel)}</span>` : ''}
-      </div>
+      <div class="deck-tile-meaning" title="${escapeHtml(m.displayMeaning || '')}">${escapeHtml(m.displayMeaning || '')}</div>
+      ${pillsHtml}
     `;
   wireDeckItemActions(tile, card, lang);
   tile.addEventListener('click', (e) => {
@@ -5069,7 +5112,8 @@ function bindEvents() {
       '# word\tipa\tmeaning\tstatus',
       ...lastFilteredDeckCards.map((c) => {
         const p = getCardProgress(state, c.id);
-        return `${c.word}\t${c.ipa || ''}\t${c.zh || ''}\t${p.stubborn ? `stubborn(${p.forgotCount})` : p.status}`;
+        const meaning = getDeckCardMeaning(c, getLex(c), lang);
+        return `${c.word}\t${c.ipa || ''}\t${meaning}\t${p.stubborn ? `stubborn(${p.forgotCount})` : p.status}`;
       }),
     ].join('\n');
     try {

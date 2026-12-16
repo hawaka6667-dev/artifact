@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.33.0",
-  "note": "Added GitHub Pages-compatible hash and query deep-link routing (#/<book>/<cat>/<view>, #/favorites, #/<book>/<cat>/study/<word>, ?layout=grid) plus a topbar Share Link button for one-click sub-page sharing."
+  "version": "0.33.1",
+  "note": "Removed Learning/Next status footers and forced min-height blank lines from Deck Grid tiles, and made Deck meanings and metadata strictly respect the active UI language (pure EN in EN mode, ZH in ZH mode)."
 }

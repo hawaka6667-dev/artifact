@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.34.0 (2026-12-16)
+- **Deck Grid Density Zoom Slider (`index.html`, `styles.css`, `src/app.js`, `src/srs.js`, `src/i18n.js`)**:
+  - Added a `#deck-grid-zoom` range slider (`190px`–`360px`, default `250px`, double-click to reset) visible in Grid mode inside `#deck-mgmt-bar`.
+  - Updates `--deck-tile-min` on `#deck-list` in real time to scale card width and column density smoothly without DOM rebuilds, persisted via `state.deckFilters.gridSize`.
+
 ## v0.33.2 (2026-12-16)
 - **Uniform Equal-Height Grid Tiles & Compact Action Rail (`styles.css`, `src/app.js`)**:
   - Restored `align-items: stretch` and `height: 100%` so all cards in each grid row share an identical uniform height.

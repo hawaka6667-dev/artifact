@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.33.2",
-  "note": "Restored uniform equal-height grid cards with a compact 2-column layout placing symbol + word/command side-by-side, a vertical right-side quick-action rail (copy/speak/favorite), and a clean 2-line clamped meaning."
+  "version": "0.34.0",
+  "note": "Added a live Grid Density zoom slider (190px-360px) in the Deck toolbar to dynamically control card size and column density without re-rendering."
 }

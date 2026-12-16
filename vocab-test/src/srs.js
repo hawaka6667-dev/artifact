@@ -49,7 +49,7 @@ export function createDefaultState() {
     activeStage: 'recall',
     starDirection: 'star-to-bayer',
     sessionOverrideIds: [],
-    deckFilters: { search: '', run: '1', status: 'all', sort: 'order', layout: 'list' },
+    deckFilters: { search: '', run: '1', status: 'all', sort: 'order', layout: 'list', gridSize: 250 },
     dailyGoal: 30,
     showIpaFront: true,
     showRespell: true,
@@ -154,6 +154,10 @@ export function loadState(now = Date.now()) {
         status: ['all', 'new', 'learning', 'mastered', 'stubborn', 'favorites'].includes(parsed?.deckFilters?.status) ? parsed.deckFilters.status : 'all',
         sort: ['order', 'hard', 'alpha', 'due'].includes(parsed?.deckFilters?.sort) ? parsed.deckFilters.sort : 'order',
         layout: parsed?.deckFilters?.layout === 'grid' ? 'grid' : 'list',
+        gridSize:
+          typeof parsed?.deckFilters?.gridSize === 'number' && !Number.isNaN(parsed.deckFilters.gridSize)
+            ? Math.min(360, Math.max(190, Math.round(parsed.deckFilters.gridSize)))
+            : 250,
       },
       fontSize: typeof parsed?.fontSize === 'number' && parsed.fontSize >= 12 && parsed.fontSize <= 19 ? parsed.fontSize : 14.5,
       zhTransMode: ['hide', 'dim', 'veil', 'show'].includes(parsed?.zhTransMode) ? parsed.zhTransMode : migratedTrans,

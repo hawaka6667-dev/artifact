@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest v0.33.2 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.33.2" />
+  <title>VocabTest v0.34.0 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.34.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -14,7 +14,7 @@
         <div class="canvas-top-left">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
-          <span id="app-version-badge" class="proto-tag">v0.33.2</span>
+          <span id="app-version-badge" class="proto-tag">v0.34.0</span>
 
           <select id="book-select" class="top-select" aria-label="Select Book">
             <option value="astro">Astronomy &amp; Stars (257)</option>
@@ -322,6 +322,11 @@
               <button type="button" class="seg-btn active" data-layout="list" id="btn-deck-layout-list" aria-pressed="true">☰ List</button>
               <button type="button" class="seg-btn" data-layout="grid" id="btn-deck-layout-grid" aria-pressed="false">⊞ Grid</button>
             </div>
+            <label id="deck-density-wrap" class="deck-density-wrap hidden" title="Drag to resize grid cards and control column density (double-click to reset)">
+              <span id="lbl-deck-zoom" class="deck-density-lbl">Density</span>
+              <input id="deck-grid-zoom" type="range" min="190" max="360" step="10" value="250" aria-label="Grid card size" />
+              <output id="deck-grid-zoom-val" class="deck-density-val">250px</output>
+            </label>
           </div>
           <div class="deck-mgmt-actions">
             <button id="btn-deck-study-filtered" type="button" class="mini-tool-btn">▶ Study Filtered</button>
@@ -496,6 +501,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.33.2"></script>
+  <script type="module" src="./src/app.js?v=0.34.0"></script>
 </body>
 </html>

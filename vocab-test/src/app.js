@@ -7,9 +7,9 @@ import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.33.2';
-import { I18N, tr } from './i18n.js?v=0.33.2';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.33.2';
+import { APP_VERSION } from './version.js?v=0.34.0';
+import { I18N, tr } from './i18n.js?v=0.34.0';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.34.0';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.33.2';
+} from './srs.js?v=0.34.0';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.33.2';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.33.2';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.33.2';
+} from './speech.js?v=0.34.0';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.34.0';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.34.0';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -123,6 +123,9 @@ let formulaPreviewIdx = 0;
 let deckVisibleLimit = 300;
 let lastFilteredDeckCards = [];
 let deckLayout = state.deckFilters?.layout === 'grid' ? 'grid' : 'list';
+const clampDeckGridSize = (v) =>
+  typeof v === 'number' && !Number.isNaN(v) ? Math.min(360, Math.max(190, Math.round(v))) : 250;
+let deckGridSize = clampDeckGridSize(state.deckFilters?.gridSize);
 const collapsedDeckGroups = new Set();
 let isApplyingRoute = false;
 let sessionOverrideQueue = null;
@@ -779,12 +782,24 @@ function persistSessionPosition() {
   saveState(state);
 }
 
+function syncDeckGridZoomUi() {
+  const wrap = $('#deck-density-wrap');
+  const slider = $('#deck-grid-zoom');
+  const valEl = $('#deck-grid-zoom-val');
+  const listEl = $('#deck-list');
+  if (wrap) wrap.classList.toggle('hidden', deckLayout !== 'grid');
+  if (slider) slider.value = String(deckGridSize);
+  if (valEl) valEl.textContent = `${deckGridSize}px`;
+  if (listEl) listEl.style.setProperty('--deck-tile-min', `${deckGridSize}px`);
+}
+
 function syncDeckLayoutButtons() {
   $$('#deck-layout-switch [data-layout]').forEach((btn) => {
     const active = btn.dataset.layout === deckLayout;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
+  syncDeckGridZoomUi();
 }
 
 function persistDeckFilters() {
@@ -794,6 +809,7 @@ function persistDeckFilters() {
     status: $('#deck-filter-status')?.value || 'all',
     sort: $('#deck-sort')?.value || 'order',
     layout: deckLayout,
+    gridSize: deckGridSize,
   };
   saveState(state);
 }
@@ -824,6 +840,7 @@ function restorePersistedSession() {
     $('#deck-sort').value = df.sort;
   }
   deckLayout = df.layout === 'grid' ? 'grid' : 'list';
+  deckGridSize = clampDeckGridSize(df.gridSize);
   syncDeckLayoutButtons();
 
   const savedOverrideIds = Array.isArray(state.sessionOverrideIds) ? state.sessionOverrideIds : [];
@@ -1319,6 +1336,8 @@ function applyUiLang(lang) {
   setText('#btn-deck-reset-scope', tr(norm, 'deckResetScope'));
   setText('#btn-deck-layout-list', tr(norm, 'deckLayoutList'));
   setText('#btn-deck-layout-grid', tr(norm, 'deckLayoutGrid'));
+  setText('#lbl-deck-zoom', tr(norm, 'deckZoomLabel'));
+  $('#deck-density-wrap')?.setAttribute('title', tr(norm, 'deckZoomTitle'));
   setText('#btn-share-url', tr(norm, 'shareUrlBtn'));
   $('#btn-share-url')?.setAttribute('title', tr(norm, 'shareUrlTitle'));
   setText('#btn-mem-copy', norm === 'en' ? 'Copy Report' : '复制报告');
@@ -5077,6 +5096,20 @@ function bindEvents() {
       syncUrlFromState({ replace: false });
     })
   );
+  $('#deck-grid-zoom')?.addEventListener('input', (e) => {
+    deckGridSize = clampDeckGridSize(Number(e.target.value));
+    syncDeckGridZoomUi();
+  });
+  $('#deck-grid-zoom')?.addEventListener('change', () => {
+    persistDeckFilters();
+  });
+  const resetDeckZoom = () => {
+    deckGridSize = 250;
+    syncDeckGridZoomUi();
+    persistDeckFilters();
+  };
+  $('#deck-grid-zoom')?.addEventListener('dblclick', resetDeckZoom);
+  $('#deck-grid-zoom-val')?.addEventListener('dblclick', resetDeckZoom);
 
   const onRouteNav = () => {
     if (isApplyingRoute) return;

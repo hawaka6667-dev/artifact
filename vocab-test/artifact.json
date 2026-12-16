@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.32.4",
-  "note": "Restored themed scrollbars and gave the Deck view a dedicated scrollable list container, synced top-bar category selection with Deck filtering, and grouped Deck entries into collapsible category sections."
+  "version": "0.32.5",
+  "note": "Added a persisted List / Grid layout switcher to the Deck browser with compact multi-column card tiles for faster visual scanning across symbols and vocabulary."
 }

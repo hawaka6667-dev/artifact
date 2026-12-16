@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.32.5 (2026-12-16)
+- **Deck Grid / Tile View (`index.html`, `styles.css`, `src/app.js`, `src/srs.js`, `src/i18n.js`)**:
+  - Added a `☰ List / ⊞ Grid` switcher in the Deck management bar (persisted in `state.deckFilters.layout`).
+  - Added responsive multi-column `.deck-tile` cards showing large LaTeX math symbols / headwords, quick `🔊` / `★` actions, clamped bilingual meaning, status/category badges, and one-click tile inspection while keeping category grouping intact.
+
 ## v0.32.4 (2026-12-16)
 - **Deck Scrollbar, Category Sync & Category Grouping (`styles.css`, `src/app.js`, `src/srs.js`)**:
   - Removed the global wildcard rule hiding scrollbars and restored subtle, theme-matched thin scrollbars across the app.

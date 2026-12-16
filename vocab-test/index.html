@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest v0.32.4 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.32.4" />
+  <title>VocabTest v0.32.5 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.32.5" />
 </head>
 <body>
   <div class="app-shell">
@@ -14,7 +14,7 @@
         <div class="canvas-top-left">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
-          <span id="app-version-badge" class="proto-tag">v0.32.4</span>
+          <span id="app-version-badge" class="proto-tag">v0.32.5</span>
 
           <select id="book-select" class="top-select" aria-label="选择词书">
             <option value="astro">天文星辰 (257)</option>
@@ -314,7 +314,13 @@
           </select>
         </section>
         <section id="deck-mgmt-bar" class="deck-mgmt-bar">
-          <span id="deck-mgmt-summary" class="deck-mgmt-summary"></span>
+          <div class="deck-mgmt-left">
+            <span id="deck-mgmt-summary" class="deck-mgmt-summary"></span>
+            <div id="deck-layout-switch" class="seg-switch deck-layout-switch" role="group" aria-label="Deck layout">
+              <button type="button" class="seg-btn active" data-layout="list" id="btn-deck-layout-list" aria-pressed="true">☰ 列表</button>
+              <button type="button" class="seg-btn" data-layout="grid" id="btn-deck-layout-grid" aria-pressed="false">⊞ 格子</button>
+            </div>
+          </div>
           <div class="deck-mgmt-actions">
             <button id="btn-deck-study-filtered" type="button" class="mini-tool-btn">▶ 专项背诵</button>
             <button id="btn-deck-copy-tsv" type="button" class="mini-tool-btn">📋 导出筛选词表</button>
@@ -488,6 +494,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.32.4"></script>
+  <script type="module" src="./src/app.js?v=0.32.5"></script>
 </body>
 </html>

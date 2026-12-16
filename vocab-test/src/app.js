@@ -7,9 +7,9 @@ import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.33.1';
-import { I18N, tr } from './i18n.js?v=0.33.1';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.33.1';
+import { APP_VERSION } from './version.js?v=0.33.2';
+import { I18N, tr } from './i18n.js?v=0.33.2';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.33.2';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.33.1';
+} from './srs.js?v=0.33.2';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.33.1';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.33.1';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.33.1';
+} from './speech.js?v=0.33.2';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.33.2';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.33.2';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -3475,15 +3475,17 @@ function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
       : card.kind === 'region' || String(card.kind || '').startsWith('lunar')
       ? m.hostLabel || m.ipaStr
       : m.ipaStr;
-  const topLeftHtml =
+  const headHtml =
     card.kind === 'latex'
-      ? `<span class="deck-tile-sym">${renderLatexSymbolHtml(card)}</span>`
-      : `<span class="deck-tile-submeta">${escapeHtml(subMeta || tr(lang, m.freq.i18nKey))}</span>`;
-  const titleBlockHtml =
-    card.kind === 'latex'
-      ? `<strong class="deck-tile-word">${escapeHtml(card.word)}</strong>
-         <code class="deck-latex-cmd deck-tile-cmd">${escapeHtml(card.latexCmd || '')}</code>`
-      : `<strong class="deck-tile-word">${escapeHtml(card.word)}</strong>`;
+      ? `<span class="deck-tile-sym">${renderLatexSymbolHtml(card)}</span>
+         <div class="deck-tile-title-block">
+           <strong class="deck-tile-word">${escapeHtml(card.word)}</strong>
+           <code class="deck-latex-cmd deck-tile-cmd">${escapeHtml(card.latexCmd || '')}</code>
+         </div>`
+      : `<div class="deck-tile-title-block">
+           <strong class="deck-tile-word">${escapeHtml(card.word)}</strong>
+           ${subMeta ? `<span class="deck-tile-submeta">${escapeHtml(subMeta)}</span>` : ''}
+         </div>`;
   const pillsHtml =
     showCatBadge || m.prog.stubborn
       ? `<div class="deck-tile-pills">
@@ -3493,17 +3495,16 @@ function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
       : '';
 
   tile.innerHTML = `
-      <div class="deck-tile-top">
-        ${topLeftHtml}
-        <div class="deck-tile-quick">
-          <button class="ghost-btn deck-copy-btn" type="button" data-action="copy" title="${escapeHtml(lang === 'en' ? `Copy ${copyTarget}` : `复制 ${copyTarget}`)}">⧉</button>
-          <button class="phone-btn" type="button" data-action="speak" title="${lang === 'en' ? 'Pronounce' : '朗读'}">🔊</button>
-          <button class="ghost-btn favorite-row-btn ${m.fav ? 'active' : ''}" type="button" data-action="favorite" aria-pressed="${m.fav ? 'true' : 'false'}" title="${escapeHtml(tr(lang, m.fav ? 'favoriteRemove' : 'favoriteAdd'))}">${m.fav ? '★' : '☆'}</button>
-        </div>
+      <div class="deck-tile-body">
+        <div class="deck-tile-head">${headHtml}</div>
+        <div class="deck-tile-meaning" title="${escapeHtml(m.displayMeaning || '')}">${escapeHtml(m.displayMeaning || '')}</div>
+        ${pillsHtml}
       </div>
-      <div class="deck-tile-title-block">${titleBlockHtml}</div>
-      <div class="deck-tile-meaning" title="${escapeHtml(m.displayMeaning || '')}">${escapeHtml(m.displayMeaning || '')}</div>
-      ${pillsHtml}
+      <div class="deck-tile-quick">
+        <button class="ghost-btn deck-copy-btn" type="button" data-action="copy" title="${escapeHtml(lang === 'en' ? `Copy ${copyTarget}` : `复制 ${copyTarget}`)}">⧉</button>
+        <button class="phone-btn" type="button" data-action="speak" title="${lang === 'en' ? 'Pronounce' : '朗读'}">🔊</button>
+        <button class="ghost-btn favorite-row-btn ${m.fav ? 'active' : ''}" type="button" data-action="favorite" aria-pressed="${m.fav ? 'true' : 'false'}" title="${escapeHtml(tr(lang, m.fav ? 'favoriteRemove' : 'favoriteAdd'))}">${m.fav ? '★' : '☆'}</button>
+      </div>
     `;
   wireDeckItemActions(tile, card, lang);
   tile.addEventListener('click', (e) => {

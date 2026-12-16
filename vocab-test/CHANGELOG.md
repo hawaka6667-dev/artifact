@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.33.2 (2026-12-16)
+- **Uniform Equal-Height Grid Tiles & Compact Action Rail (`styles.css`, `src/app.js`)**:
+  - Restored `align-items: stretch` and `height: 100%` so all cards in each grid row share an identical uniform height.
+  - Moved `word` and `\command` (or submeta) up beside the symbol badge inside `.deck-tile-head`, moved `[⧉][🔊][★]` into a vertical `24px` right-hand rail (`.deck-tile-quick`), and clamped `.deck-tile-meaning` cleanly to 2 lines (`-webkit-line-clamp: 2`).
+
 ## v0.33.1 (2026-12-16)
 - **Deck Grid Tightening & Strict Language Separation (`styles.css`, `src/app.js`)**:
   - Removed `.deck-tile-foot` (`Learning` / `Next 3d`) and forced `min-height: 2.88em` / `space-between` gaps on `.deck-tile`, aligning `.deck-cat-rows.is-grid` to `start` so short-text tiles never show blank trailing rows.

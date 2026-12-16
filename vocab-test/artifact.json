@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.33.1",
-  "note": "Removed Learning/Next status footers and forced min-height blank lines from Deck Grid tiles, and made Deck meanings and metadata strictly respect the active UI language (pure EN in EN mode, ZH in ZH mode)."
+  "version": "0.33.2",
+  "note": "Restored uniform equal-height grid cards with a compact 2-column layout placing symbol + word/command side-by-side, a vertical right-side quick-action rail (copy/speak/favorite), and a clean 2-line clamped meaning."
 }

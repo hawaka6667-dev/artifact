@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.33.0 (2026-12-16)
+- **Shareable Sub-Page URL Routing (`index.html`, `styles.css`, `src/app.js`, `src/i18n.js`)**:
+  - Added GitHub Pages-safe hash routing (`#/<book>/<cat>/deck`, `#/<book>/<cat>/study/<word>`, `#/favorites`, `#/<book>/stats`, `#/<book>/import`, `#/<book>/audit`) with query state (`?layout=grid&status=...&sort=...&q=...`) and browser Back/Forward (`hashchange` / `popstate`) support.
+  - Added fallback query-parameter parsing (`?book=...&cat=...&view=...&layout=...&word=...&lang=...`) so shared links open directly to the intended book, category, layout, or card even with empty `localStorage`.
+  - Added a topbar `🔗 Share` button (`#btn-share-url`) that copies the current deep-link URL with one click.
+
 ## v0.32.6 (2026-12-16)
 - **Deck Grid Tile Polish & EN-Base i18n Cleanup (`index.html`, `styles.css`, `src/app.js`, `src/srs.js`)**:
   - Added a one-click `⧉` Copy button (`card.latexCmd || card.word`) on both Grid tiles and List rows with visual `✓` confirmation.

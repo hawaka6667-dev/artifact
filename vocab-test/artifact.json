@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.32.6",
-  "note": "Refined Deck Grid tiles (added copy command/word button, unwrapped full titles and LaTeX commands, removed redundant Cat/Study and per-tile reset buttons) and cleaned up EN-base i18n defaults across views."
+  "version": "0.33.0",
+  "note": "Added GitHub Pages-compatible hash and query deep-link routing (#/<book>/<cat>/<view>, #/favorites, #/<book>/<cat>/study/<word>, ?layout=grid) plus a topbar Share Link button for one-click sub-page sharing."
 }

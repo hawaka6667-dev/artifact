@@ -7,9 +7,9 @@ import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.32.6';
-import { I18N, tr } from './i18n.js?v=0.32.6';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.32.6';
+import { APP_VERSION } from './version.js?v=0.33.0';
+import { I18N, tr } from './i18n.js?v=0.33.0';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.33.0';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.32.6';
+} from './srs.js?v=0.33.0';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.32.6';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.32.6';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.32.6';
+} from './speech.js?v=0.33.0';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.33.0';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.33.0';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -124,6 +124,7 @@ let deckVisibleLimit = 300;
 let lastFilteredDeckCards = [];
 let deckLayout = state.deckFilters?.layout === 'grid' ? 'grid' : 'list';
 const collapsedDeckGroups = new Set();
+let isApplyingRoute = false;
 let sessionOverrideQueue = null;
 let lastGradedId = null;
 let recentCardIds = [];
@@ -851,7 +852,248 @@ function restorePersistedSession() {
   }
 }
 
-function switchView(viewName) {
+function normalizeRouteRun(raw) {
+  if (!raw) return null;
+  const s = String(raw).trim().toLowerCase();
+  if (s === 'all') return 'all';
+  const m = s.match(/^(?:cat-)?([123])$/);
+  return m ? m[1] : null;
+}
+
+function normalizeRouteView(raw) {
+  if (!raw) return null;
+  const s = String(raw).trim().toLowerCase();
+  if (s === 'audit' || s === 'ref') return 'ref';
+  if (s === 'favorites' || s === 'fav') return 'favorites';
+  return ['study', 'deck', 'stats', 'import'].includes(s) ? s : null;
+}
+
+function findCardByRouteToken(token, preferredBook = activeBook) {
+  if (!token) return null;
+  const raw = String(token).trim();
+  const norm = raw.toLowerCase();
+  const pools = [cardsForBook(preferredBook), allCardsAllBooks()];
+  for (const pool of pools) {
+    const hit = pool.find(
+      (c) =>
+        c.id === raw ||
+        String(c.word || '').toLowerCase() === norm ||
+        (c.latexCmd && String(c.latexCmd).toLowerCase() === norm)
+    );
+    if (hit) return hit;
+  }
+  return null;
+}
+
+function parseRouteFromLocation() {
+  const hashRaw = String(window.location.hash || '');
+  const searchParams = new URLSearchParams(window.location.search || '');
+  const hasHashRoute = hashRaw.startsWith('#/');
+
+  let pathPart = '';
+  let routeParams = new URLSearchParams();
+  if (hasHashRoute) {
+    const withoutPrefix = hashRaw.slice(2);
+    const qIdx = withoutPrefix.indexOf('?');
+    pathPart = qIdx >= 0 ? withoutPrefix.slice(0, qIdx) : withoutPrefix;
+    if (qIdx >= 0) routeParams = new URLSearchParams(withoutPrefix.slice(qIdx + 1));
+  }
+
+  const getParam = (key) => routeParams.get(key) ?? searchParams.get(key);
+  const segs = pathPart
+    .split('/')
+    .map((s) => {
+      try {
+        return decodeURIComponent(s).trim();
+      } catch {
+        return s.trim();
+      }
+    })
+    .filter(Boolean);
+
+  let book = null;
+  let run = null;
+  let view = null;
+  let word = null;
+
+  for (let i = 0; i < segs.length; i++) {
+    const seg = segs[i];
+    if (!book && BOOK_CARD_MAP[seg]) {
+      book = seg;
+      continue;
+    }
+    const maybeRun = normalizeRouteRun(seg);
+    if (!run && maybeRun) {
+      run = maybeRun;
+      continue;
+    }
+    const maybeView = normalizeRouteView(seg);
+    if (!view && maybeView) {
+      view = maybeView;
+      if (view === 'study' && i + 1 < segs.length) {
+        word = segs.slice(i + 1).join('/');
+      }
+      break;
+    }
+    if (!word && i === segs.length - 1) {
+      word = seg;
+    }
+  }
+
+  const qBook = getParam('book');
+  if (qBook && BOOK_CARD_MAP[qBook]) book = qBook;
+  const qRun = normalizeRouteRun(getParam('cat') ?? getParam('run'));
+  if (qRun) run = qRun;
+  const qView = normalizeRouteView(getParam('view'));
+  if (qView) view = qView;
+  const qWord = getParam('word') ?? getParam('card');
+  if (qWord) word = qWord;
+
+  const layoutParam = getParam('layout');
+  const layout = layoutParam === 'grid' || layoutParam === 'list' ? layoutParam : null;
+  const statusParam = getParam('status');
+  const status = ['all', 'new', 'learning', 'mastered', 'stubborn', 'favorites'].includes(statusParam)
+    ? statusParam
+    : null;
+  const sortParam = getParam('sort');
+  const sort = ['order', 'hard', 'alpha', 'due'].includes(sortParam) ? sortParam : null;
+  const q = getParam('q');
+  const stageParam = getParam('stage');
+  const routeStage = stageParam === 'detail' || stageParam === 'recall' ? stageParam : null;
+  const langParam = getParam('lang');
+  const lang = langParam === 'en' || langParam === 'zh' ? langParam : null;
+
+  const hasRoute = Boolean(
+    hasHashRoute || book || run || view || word || layout || status || sort || q !== null || routeStage || lang
+  );
+  return { hasRoute, book, run, view, word, layout, status, sort, q, stage: routeStage, lang };
+}
+
+function buildRouteHash() {
+  const statusVal = $('#deck-filter-status')?.value || state.deckFilters?.status || 'all';
+  const sortVal = $('#deck-sort')?.value || state.deckFilters?.sort || 'order';
+  const searchVal = $('#deck-search')?.value || '';
+  const isFav = activeView === 'deck' && statusVal === 'favorites';
+
+  const params = new URLSearchParams();
+  if (activeView === 'deck') {
+    if (deckLayout === 'grid') params.set('layout', 'grid');
+    if (!isFav && statusVal && statusVal !== 'all') params.set('status', statusVal);
+    if (sortVal && sortVal !== 'order') params.set('sort', sortVal);
+    if (searchVal) params.set('q', searchVal);
+  }
+
+  let path = '';
+  if (isFav) {
+    path = '#/favorites';
+  } else if (activeView === 'deck') {
+    const deckRunVal = $('#deck-filter-run')?.value || activeRun || '1';
+    const runSlug = deckRunVal === 'all' ? 'all' : `cat-${deckRunVal}`;
+    path = `#/${activeBook}/${runSlug}/deck`;
+  } else if (activeView === 'study') {
+    const runSlug = activeRun === 'all' ? 'all' : `cat-${activeRun}`;
+    path = `#/${activeBook}/${runSlug}/study`;
+    if (currentCard?.word) {
+      path += `/${encodeURIComponent(currentCard.word)}`;
+    }
+  } else {
+    const viewSlug = activeView === 'ref' ? 'audit' : activeView;
+    path = `#/${activeBook}/${viewSlug}`;
+  }
+
+  const qs = params.toString();
+  return qs ? `${path}?${qs}` : path;
+}
+
+function syncUrlFromState({ replace = false } = {}) {
+  if (isApplyingRoute) return;
+  const nextHash = buildRouteHash();
+  if (window.location.hash === nextHash) return;
+  try {
+    if (replace) {
+      history.replaceState(null, '', nextHash);
+    } else {
+      history.pushState(null, '', nextHash);
+    }
+  } catch {
+    if (!replace) window.location.hash = nextHash;
+  }
+}
+
+function applyRouteFromLocation() {
+  const route = parseRouteFromLocation();
+  if (!route.hasRoute) return false;
+
+  isApplyingRoute = true;
+  try {
+    if (route.lang) {
+      state.uiLang = route.lang;
+    }
+    if (route.book && BOOK_CARD_MAP[route.book]) {
+      activeBook = route.book;
+      state.activeBook = activeBook;
+      syncImportPreset(activeBook);
+    }
+    if (route.run) {
+      activeRun = route.run;
+      if ($('#deck-filter-run')) $('#deck-filter-run').value = activeRun;
+    } else if (route.book) {
+      activeRun = '1';
+      if ($('#deck-filter-run')) $('#deck-filter-run').value = '1';
+    }
+
+    if (route.view === 'favorites') {
+      activeView = 'deck';
+      if ($('#deck-filter-status')) $('#deck-filter-status').value = 'favorites';
+      if ($('#deck-filter-run')) $('#deck-filter-run').value = 'all';
+    } else if (route.view) {
+      activeView = route.view;
+      if (route.view === 'deck' && !route.status && $('#deck-filter-status')?.value === 'favorites') {
+        $('#deck-filter-status').value = 'all';
+      }
+    }
+
+    if (route.status && $('#deck-filter-status')) {
+      $('#deck-filter-status').value = route.status;
+    }
+    if (route.sort && $('#deck-sort')) {
+      $('#deck-sort').value = route.sort;
+    }
+    if (route.q !== null && $('#deck-search')) {
+      $('#deck-search').value = route.q;
+    }
+    if (route.layout) {
+      deckLayout = route.layout;
+      syncDeckLayoutButtons();
+    }
+
+    if (route.word) {
+      const target = findCardByRouteToken(route.word, activeBook);
+      if (target) {
+        if (target.book && target.book !== activeBook) {
+          activeBook = target.book;
+          state.activeBook = activeBook;
+        }
+        if (!route.run && target.run) {
+          activeRun = String(target.run);
+        }
+        currentCard = target;
+        stage = route.stage || 'detail';
+        if (!route.view) activeView = 'study';
+      }
+    } else if (route.stage) {
+      stage = route.stage;
+    }
+
+    persistDeckFilters();
+    persistSessionPosition();
+    return true;
+  } finally {
+    isApplyingRoute = false;
+  }
+}
+
+function switchView(viewName, { syncUrl = true } = {}) {
   activeView = viewName;
   $('.main-canvas')?.classList.toggle('is-deck-view', viewName === 'deck');
   $$('.nav-btn[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === viewName));
@@ -868,6 +1110,7 @@ function switchView(viewName) {
   if (viewName === 'stats') renderStats();
   if (viewName === 'ref') renderRefView();
   persistSessionPosition();
+  if (syncUrl) syncUrlFromState({ replace: false });
 }
 
 function syncResetScopeLabels() {
@@ -1076,6 +1319,8 @@ function applyUiLang(lang) {
   setText('#btn-deck-reset-scope', tr(norm, 'deckResetScope'));
   setText('#btn-deck-layout-list', tr(norm, 'deckLayoutList'));
   setText('#btn-deck-layout-grid', tr(norm, 'deckLayoutGrid'));
+  setText('#btn-share-url', tr(norm, 'shareUrlBtn'));
+  $('#btn-share-url')?.setAttribute('title', tr(norm, 'shareUrlTitle'));
   setText('#btn-mem-copy', norm === 'en' ? 'Copy Report' : '复制报告');
   const goalOpts = $('#daily-goal-select')?.options;
   if (goalOpts) {
@@ -1153,6 +1398,9 @@ function refreshQueueAndCard(keepCurrent = false) {
 
   renderCurrentCard();
   scheduleQueueIllustrationPrefetch(currentCard, queueData);
+  if (activeView === 'study') {
+    syncUrlFromState({ replace: true });
+  }
 }
 
 function splitCollinsBilingual(tran) {
@@ -2795,6 +3043,9 @@ function toggleInCardScaffold() {
   saveState(state);
   renderCurrentCard();
   scheduleQueueIllustrationPrefetch(currentCard, queueData);
+  if (activeView === 'study') {
+    syncUrlFromState({ replace: true });
+  }
 }
 
 async function fetchDynamicDomainCues(btnEl) {
@@ -2900,7 +3151,7 @@ function inspectCardById(cardId) {
     saveState(state);
     updateRunPills();
   }
-  switchView('study');
+  switchView('study', { syncUrl: false });
   currentCard = target;
   stage = 'detail';
   lastSpokenExampleCardId = null;
@@ -2908,6 +3159,8 @@ function inspectCardById(cardId) {
   interpEditorOpen = false;
   expandedOverflowCardId = null;
   renderCurrentCard();
+  persistSessionPosition();
+  syncUrlFromState({ replace: false });
   playStudyAudioSequence(target, { withExample: true });
 }
 
@@ -3428,6 +3681,7 @@ function renderDeckList() {
             persistDeckFilters();
             renderDeckList();
             container.scrollTop = 0;
+            syncUrlFromState({ replace: false });
           });
         } else {
           scopeBtn.textContent = lang === 'en' ? 'All categories' : '全部分类';
@@ -3437,6 +3691,7 @@ function renderDeckList() {
             persistDeckFilters();
             renderDeckList();
             container.scrollTop = 0;
+            syncUrlFromState({ replace: false });
           });
         }
         actions.appendChild(scopeBtn);
@@ -4274,8 +4529,29 @@ function bindEvents() {
       status: 'favorites',
     };
     persistDeckFilters();
-    switchView('deck');
+    switchView('deck', { syncUrl: false });
     renderDeckList();
+    syncUrlFromState({ replace: false });
+  });
+  $('#btn-share-url')?.addEventListener('click', async () => {
+    const btn = $('#btn-share-url');
+    const lang = uiLang();
+    syncUrlFromState({ replace: true });
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      if (btn) {
+        btn.textContent = tr(lang, 'shareUrlCopied');
+        btn.classList.add('copied');
+        setTimeout(() => {
+          if (btn.isConnected) {
+            btn.textContent = tr(uiLang(), 'shareUrlBtn');
+            btn.classList.remove('copied');
+          }
+        }, 1400);
+      }
+    } catch {
+      window.prompt(lang === 'en' ? 'Copy share link:' : '复制分享链接：', window.location.href);
+    }
   });
   $$('.settings-tab').forEach((btn) =>
     btn.addEventListener('click', () => {
@@ -4332,6 +4608,7 @@ function bindEvents() {
       if ($('#deck-list')) $('#deck-list').scrollTop = 0;
     }
     if (activeView === 'stats') renderStats();
+    syncUrlFromState({ replace: false });
   });
 
   $('#run-select').addEventListener('change', (e) => {
@@ -4353,6 +4630,7 @@ function bindEvents() {
       renderDeckList();
       if ($('#deck-list')) $('#deck-list').scrollTop = 0;
     }
+    syncUrlFromState({ replace: false });
   });
 
   $('#settings-pop')?.addEventListener('toggle', () => {
@@ -4723,22 +5001,26 @@ function bindEvents() {
     deckVisibleLimit = 300;
     persistDeckFilters();
     renderDeckList();
+    syncUrlFromState({ replace: true });
   });
   $('#deck-filter-run').addEventListener('change', () => {
     deckVisibleLimit = 300;
     persistDeckFilters();
     renderDeckList();
     if ($('#deck-list')) $('#deck-list').scrollTop = 0;
+    syncUrlFromState({ replace: false });
   });
   $('#deck-filter-status').addEventListener('change', () => {
     deckVisibleLimit = 300;
     persistDeckFilters();
     renderDeckList();
     if ($('#deck-list')) $('#deck-list').scrollTop = 0;
+    syncUrlFromState({ replace: false });
   });
   $('#deck-sort')?.addEventListener('change', () => {
     persistDeckFilters();
     renderDeckList();
+    syncUrlFromState({ replace: false });
   });
   $$('#deck-layout-switch [data-layout]').forEach((btn) =>
     btn.addEventListener('click', () => {
@@ -4748,8 +5030,25 @@ function bindEvents() {
       syncDeckLayoutButtons();
       persistDeckFilters();
       renderDeckList();
+      syncUrlFromState({ replace: false });
     })
   );
+
+  const onRouteNav = () => {
+    if (isApplyingRoute) return;
+    const prevLang = uiLang();
+    if (!applyRouteFromLocation()) return;
+    if (uiLang() !== prevLang) {
+      applyUiLang(state.uiLang || 'en');
+    } else {
+      updateRunPills();
+      syncDeckFilterLabels();
+    }
+    switchView(activeView, { syncUrl: false });
+    if (activeView === 'study') refreshQueueAndCard(true);
+  };
+  window.addEventListener('hashchange', onRouteNav);
+  window.addEventListener('popstate', onRouteNav);
 
   $('#btn-deck-study-filtered')?.addEventListener('click', () => {
     if (!lastFilteredDeckCards.length) return;
@@ -5012,13 +5311,17 @@ function init() {
     lang: state.uiLang || 'en',
   });
   restorePersistedSession();
+  const hasInitialRoute = applyRouteFromLocation();
   bindEvents();
   applyUiLang(state.uiLang || 'en');
   if (activeView !== 'study') {
-    switchView(activeView);
+    switchView(activeView, { syncUrl: false });
   }
   syncPrevWordButton();
   refreshQueueAndCard(true);
+  if (!hasInitialRoute || !window.location.hash.startsWith('#/')) {
+    syncUrlFromState({ replace: true });
+  }
   if (activeView === 'study' && currentCard) {
     playStudyAudioSequence(currentCard, { withExample: true });
   }

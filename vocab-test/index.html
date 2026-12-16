@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest v0.32.5 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.32.5" />
+  <title>VocabTest v0.32.6 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.32.6" />
 </head>
 <body>
   <div class="app-shell">
@@ -14,37 +14,37 @@
         <div class="canvas-top-left">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
-          <span id="app-version-badge" class="proto-tag">v0.32.5</span>
+          <span id="app-version-badge" class="proto-tag">v0.32.6</span>
 
-          <select id="book-select" class="top-select" aria-label="选择词书">
-            <option value="astro">天文星辰 (257)</option>
-            <option value="lunar">月球地形 (80)</option>
-            <option value="regions">国家与地区 (62)</option>
-            <option value="neuro">梦境与神经 (70)</option>
-            <option value="latex">LaTeX 符号 (103)</option>
-            <option value="claude">Claude 补充词 (35)</option>
-            <option value="meteo">大气与观星气象 (52)</option>
+          <select id="book-select" class="top-select" aria-label="Select Book">
+            <option value="astro">Astronomy &amp; Stars (257)</option>
+            <option value="lunar">Lunar Topography (80)</option>
+            <option value="regions">Countries &amp; Regions (62)</option>
+            <option value="neuro">Dreams &amp; Neuro (70)</option>
+            <option value="latex">LaTeX Symbols (103)</option>
+            <option value="claude">Claude CS Verbs (35)</option>
+            <option value="meteo">Atmosphere &amp; Meteo (52)</option>
           </select>
 
-          <select id="run-select" class="top-select" aria-label="选择分类">
-            <option value="1">分类 1 · 88星座 (0/88)</option>
-            <option value="2">分类 2 · 恒星拜耳 (0/90)</option>
-            <option value="3">分类 3 · 其他天体 (0/79)</option>
-            <option value="all">全部分类 (0/257)</option>
+          <select id="run-select" class="top-select" aria-label="Select Category">
+            <option value="1">Cat 1 · 88 Constellations (0/88)</option>
+            <option value="2">Cat 2 · Bayer Stars (0/90)</option>
+            <option value="3">Cat 3 · Deep Sky (0/79)</option>
+            <option value="all">All Categories (0/257)</option>
           </select>
 
           <div id="star-direction-wrap" class="seg-switch hidden" aria-label="Star Drill Direction">
-            <button class="seg-btn active" id="btn-dir-s2b" data-dir="star-to-bayer">星名→拜耳</button>
-            <button class="seg-btn" id="btn-dir-b2s" data-dir="bayer-to-star">拜耳→星名</button>
+            <button class="seg-btn active" id="btn-dir-s2b" data-dir="star-to-bayer">Star→Bayer</button>
+            <button class="seg-btn" id="btn-dir-b2s" data-dir="bayer-to-star">Bayer→Star</button>
           </div>
 
           <nav class="nav-tabs" aria-label="Main Navigation">
-            <button class="nav-btn active" data-view="study" id="nav-study">背词</button>
-            <button class="nav-btn" data-view="deck" id="nav-deck"><span id="nav-deck-label">词库</span> (<span id="total-count-badge">659</span>)</button>
-            <button class="nav-btn" type="button" id="nav-favorites"><span id="nav-favorites-label">☆ 收藏夹</span> (<span id="favorites-count-badge">0</span>)</button>
-            <button class="nav-btn" data-view="stats" id="nav-stats">统计</button>
-            <button class="nav-btn" data-view="import" id="nav-import">导入</button>
-            <button class="nav-btn" data-view="ref" id="nav-audit">软件审计</button>
+            <button class="nav-btn active" data-view="study" id="nav-study">Study</button>
+            <button class="nav-btn" data-view="deck" id="nav-deck"><span id="nav-deck-label">Deck</span> (<span id="total-count-badge">659</span>)</button>
+            <button class="nav-btn" type="button" id="nav-favorites"><span id="nav-favorites-label">☆ Favorites</span> (<span id="favorites-count-badge">0</span>)</button>
+            <button class="nav-btn" data-view="stats" id="nav-stats">Stats</button>
+            <button class="nav-btn" data-view="import" id="nav-import">Import</button>
+            <button class="nav-btn" data-view="ref" id="nav-audit">Dev Audit</button>
           </nav>
 
           <button type="button" class="nav-btn theme-cycle-btn" id="btn-cycle-theme" title="切换皮肤 · Switch Theme">
@@ -83,9 +83,9 @@
                   <div class="preference-list">
                     <div class="preference-item preference-item-stack">
                       <div class="preference-copy"><strong id="lbl-settings-lang">界面语言</strong><span data-settings-copy="languageSub">切换界面文案</span></div>
-                      <div class="lang-switch-row control-segment" id="ui-lang-switch" role="group" aria-label="界面语言">
-                        <button type="button" class="zh-lvl-btn active" data-lang="zh">简体中文</button>
-                        <button type="button" class="zh-lvl-btn" data-lang="en">English</button>
+                      <div class="lang-switch-row control-segment" id="ui-lang-switch" role="group" aria-label="Interface Language">
+                        <button type="button" class="zh-lvl-btn active" data-lang="en">English</button>
+                        <button type="button" class="zh-lvl-btn" data-lang="zh">简体中文</button>
                       </div>
                     </div>
                     <div class="preference-item preference-item-stack">
@@ -317,14 +317,14 @@
           <div class="deck-mgmt-left">
             <span id="deck-mgmt-summary" class="deck-mgmt-summary"></span>
             <div id="deck-layout-switch" class="seg-switch deck-layout-switch" role="group" aria-label="Deck layout">
-              <button type="button" class="seg-btn active" data-layout="list" id="btn-deck-layout-list" aria-pressed="true">☰ 列表</button>
-              <button type="button" class="seg-btn" data-layout="grid" id="btn-deck-layout-grid" aria-pressed="false">⊞ 格子</button>
+              <button type="button" class="seg-btn active" data-layout="list" id="btn-deck-layout-list" aria-pressed="true">☰ List</button>
+              <button type="button" class="seg-btn" data-layout="grid" id="btn-deck-layout-grid" aria-pressed="false">⊞ Grid</button>
             </div>
           </div>
           <div class="deck-mgmt-actions">
-            <button id="btn-deck-study-filtered" type="button" class="mini-tool-btn">▶ 专项背诵</button>
-            <button id="btn-deck-copy-tsv" type="button" class="mini-tool-btn">📋 导出筛选词表</button>
-            <button id="btn-deck-reset-scope" type="button" class="mini-tool-btn danger-outline">↺ 重置筛选范围</button>
+            <button id="btn-deck-study-filtered" type="button" class="mini-tool-btn">▶ Study Filtered</button>
+            <button id="btn-deck-copy-tsv" type="button" class="mini-tool-btn">📋 Export Filtered TSV</button>
+            <button id="btn-deck-reset-scope" type="button" class="mini-tool-btn danger-outline">↺ Reset Filtered Scope</button>
           </div>
         </section>
         <div id="deck-list" class="deck-list"></div>
@@ -336,14 +336,14 @@
         <section class="stats-split-grid">
           <section class="curve-panel">
             <div class="panel-head">
-              <h3 id="stats-curve-title">记忆留存与分类进度</h3>
+              <h3 id="stats-curve-title">Memory Retention &amp; Category Progress</h3>
               <div class="goal-picker">
-                <label for="daily-goal-select" id="lbl-daily-goal">每日目标：</label>
+                <label for="daily-goal-select" id="lbl-daily-goal">Daily Goal:</label>
                 <select id="daily-goal-select">
-                  <option value="20">20 词/天</option>
-                  <option value="30" selected>30 词/天</option>
-                  <option value="50">50 词/天</option>
-                  <option value="88">88 词/天</option>
+                  <option value="20">20 / day</option>
+                  <option value="30" selected>30 / day</option>
+                  <option value="50">50 / day</option>
+                  <option value="88">88 / day</option>
                 </select>
               </div>
             </div>
@@ -356,12 +356,12 @@
           <section class="panel-card ref-memory-col">
             <div class="panel-head">
               <div class="title-with-tag">
-                <h3 id="lbl-memory-analytics-title">单词记忆分析与学习建议</h3>
+                <h3 id="lbl-memory-analytics-title">Word Memory Analytics &amp; Advisory</h3>
                 <span class="hack-tag">HACK</span>
               </div>
               <div class="btn-row" style="margin-top:0">
-                <button id="btn-practice-weak" type="button" class="secondary-btn">抽背易错词</button>
-                <button id="btn-mem-copy" type="button" class="ghost-btn" title="复制词条记忆分析报告">复制报告</button>
+                <button id="btn-practice-weak" type="button" class="secondary-btn">Drill Hard Words</button>
+                <button id="btn-mem-copy" type="button" class="ghost-btn" title="Copy word memory report">Copy Report</button>
               </div>
             </div>
             <div id="ref-diag-cards" class="stats-cards ref-diag-cards"></div>
@@ -376,61 +376,61 @@
       <main id="view-import" class="view" hidden>
         <section class="import-grid">
           <div class="panel-card">
-            <h3>快速范畴词表导入 &amp; 多源自动补全</h3>
-            <p class="muted">按当前词书或自选学科<strong>动态匹配</strong>开放权威语料源：天文地质 (<code>NASA · Astro SE</code>)、地理政区 (<code>Wiki 词源/地缘 · Wikivoyage · History SE</code>)、数理生化医 (<code>PubMed · PubChem · Math/Bio/Chem SE</code>) 与计算机 (<code>SO · CS SE</code>)。</p>
+            <h3 id="lbl-import-title">Domain Category Importer &amp; Multi-Corpus Fetch</h3>
+            <p class="muted" id="lbl-import-sub">Auto-matches open domain corpora for each book or custom discipline: Astro/Lunar (<code>NASA · Astro SE</code>), Geo/Regions (<code>Wiki · Wikivoyage · History SE</code>), STEM/Med (<code>PubMed · PubChem · Math/Bio/Chem SE</code>), and CS (<code>SO · CS SE</code>).</p>
             <div class="import-domain-row">
-              <select id="import-domain-preset" aria-label="学科领域预设">
-                <option value="neuro">梦境、神经与认知 (PubMed · Neuro/Psych SE)</option>
-                <option value="regions">地理与政区 (Wiki Geo/Etym · Wikivoyage)</option>
-                <option value="lunar">月球与行星地质 (NASA · Astro SE)</option>
-                <option value="astro">天体物理与深空 (NASA · Space SE)</option>
-                <option value="meteo">大气分层、WMO云属与观星气象 (WMO · NASA · Earth SE)</option>
-                <option value="math">数学 (Math SE · OpenAlex)</option>
-                <option value="bio">生物学 (Bio SE · PubMed)</option>
-                <option value="med">医学 (Med SE · PubMed · PubChem)</option>
-                <option value="chem">化学 (PubChem · Chem SE)</option>
-                <option value="cs">计算机与表达 (SO · CS SE · FreeDict)</option>
-                <option value="history">历史与人文 (History SE · Wiki)</option>
-                <option value="econ">经济与金融 (Economics SE · OpenAlex)</option>
-                <option value="general">通用学术 / 无限定</option>
+              <select id="import-domain-preset" aria-label="Domain Preset">
+                <option value="neuro">Dreams, Neuro &amp; Cognition (PubMed · Neuro/Psych SE)</option>
+                <option value="regions">Geography &amp; Polities (Wiki Geo/Etym · Wikivoyage)</option>
+                <option value="lunar">Lunar &amp; Planetary Geology (NASA · Astro SE)</option>
+                <option value="astro">Astrophysics &amp; Deep Sky (NASA · Space SE)</option>
+                <option value="meteo">Atmosphere, WMO Clouds &amp; Observing (WMO · NASA · Earth SE)</option>
+                <option value="math">Mathematics (Math SE · OpenAlex)</option>
+                <option value="bio">Biology (Bio SE · PubMed)</option>
+                <option value="med">Medicine (Med SE · PubMed · PubChem)</option>
+                <option value="chem">Chemistry (PubChem · Chem SE)</option>
+                <option value="cs">Computer Science &amp; Usage (SO · CS SE · FreeDict)</option>
+                <option value="history">History &amp; Humanities (History SE · Wiki)</option>
+                <option value="econ">Economics &amp; Finance (Economics SE · OpenAlex)</option>
+                <option value="general">General Academic</option>
               </select>
-              <input id="import-domain-hint" type="search" value="moon lunar geology crater mare" placeholder="领域关键词 (提升语料检索精准度)" />
+              <input id="import-domain-hint" type="search" value="moon lunar geology crater mare" placeholder="Domain keywords (improves corpus match)" />
             </div>
-            <label class="pop-row" style="margin:6px 0"><input type="checkbox" id="toggle-import-auto-enrich" checked /> 导入后自动联网补全音标、释义与多源科学例句</label>
-            <textarea id="import-textarea" rows="6" placeholder="示例（每行一词，或 单词\t释义）：&#10;pyroclastic&#10;olivine	[矿] 橄榄石&#10;rille"></textarea>
+            <label class="pop-row" style="margin:6px 0"><input type="checkbox" id="toggle-import-auto-enrich" checked /> <span id="lbl-import-auto-enrich">Auto-fetch IPA, definitions &amp; scientific examples after import</span></label>
+            <textarea id="import-textarea" rows="6" placeholder="One entry per line, or word&#9;meaning:&#10;pyroclastic&#10;olivine&#9;[mineral] olivine&#10;rille"></textarea>
             <div class="btn-row">
-              <button id="btn-import-paste" class="primary-btn" type="button">解析导入并补全</button>
-              <button id="btn-study-imported" class="secondary-btn hidden" type="button">立刻背诵本批新词</button>
+              <button id="btn-import-paste" class="primary-btn" type="button">Import &amp; Enrich</button>
+              <button id="btn-study-imported" class="secondary-btn hidden" type="button">Study Imported Batch</button>
               <span id="import-feedback" class="feedback-msg"></span>
             </div>
             <div id="import-enrich-log" class="import-log hidden"></div>
           </div>
 
           <div class="panel-card">
-            <h3 id="lbl-backup-title">本地进度备份与重置选项</h3>
-            <p class="muted">学习进度与自建词条保存在浏览器 <code>localStorage</code>，可导出 JSON 备份或按范围精细重置。</p>
+            <h3 id="lbl-backup-title">Local Backup &amp; Reset Options</h3>
+            <p class="muted" id="lbl-backup-sub">Progress and custom cards are stored in browser <code>localStorage</code>. Export JSON backups or reset scoped progress.</p>
             <div class="btn-row">
-              <button id="btn-export-json" class="secondary-btn">导出进度 (.json)</button>
+              <button id="btn-export-json" class="secondary-btn">Export (.json)</button>
               <label class="secondary-btn file-label">
-                导入 JSON
+                <span id="lbl-import-json-btn">Import JSON</span>
                 <input id="input-import-json" type="file" accept="application/json" hidden />
               </label>
             </div>
             <div class="pop-divider" style="margin:10px 0"></div>
             <div class="reset-options-box">
-              <div class="detail-label" id="lbl-reset-scope">重置进度范围选项</div>
+              <div class="detail-label" id="lbl-reset-scope">Reset Scope</div>
               <div class="reset-scope-row">
                 <select id="reset-scope-select" aria-label="Reset Scope">
-                  <option value="intraday">仅清空今日巩固队列（保留长期记忆）</option>
-                  <option value="run">仅重置当前分类进度</option>
-                  <option value="book">仅重置当前词书进度</option>
-                  <option value="custom">仅清空自定义导入词条</option>
-                  <option value="all">清空全部背词记录（保留自建词与设置）</option>
-                  <option value="factory">完全恢复出厂设置（含设置与自定义释义）</option>
+                  <option value="intraday">Clear Today's Holds Only</option>
+                  <option value="run">Reset Active Category</option>
+                  <option value="book">Reset Active Book</option>
+                  <option value="custom">Delete Custom Imported Cards</option>
+                  <option value="all">Reset All Progress (keep custom words &amp; settings)</option>
+                  <option value="factory">Full Factory Reset (clear everything)</option>
                 </select>
-                <button id="btn-reset-progress" type="button" class="danger-btn">执行选中重置</button>
+                <button id="btn-reset-progress" type="button" class="danger-btn">Run Selected Reset</button>
               </div>
-              <label class="pop-row" style="margin-top:6px"><input type="checkbox" id="toggle-reset-keep-stubborn" checked /> <span id="lbl-reset-keep-stubborn">重置时保留「顽固词 / 遗忘次数」记录（供下版建典）</span></label>
+              <label class="pop-row" style="margin-top:6px"><input type="checkbox" id="toggle-reset-keep-stubborn" checked /> <span id="lbl-reset-keep-stubborn">Keep Stubborn / lapse telemetry on reset (for next dictionary)</span></label>
             </div>
             <p id="backup-feedback" class="feedback-msg" style="margin-top:8px"></p>
           </div>
@@ -442,30 +442,30 @@
         <section class="ref-grid">
           <div class="panel-card ref-audit-col">
             <div class="panel-head">
-              <h3 id="lbl-app-audit-title">软件自审计与工程迭代反馈</h3>
+              <h3 id="lbl-app-audit-title">App Self-Audit &amp; Engineering Log</h3>
               <span class="badge badge-sky">Dev Self-Audit</span>
             </div>
             <div id="app-audit-checks" class="audit-checks-grid"></div>
             <div class="pop-divider" style="margin:8px 0"></div>
             <div class="ref-form-row ref-audit-form-row">
-              <select id="fb-category" aria-label="审计模块分类">
-                <option value="SRS 算法 / 巩固手感">SRS 算法 / 巩固手感</option>
-                <option value="多源语料 / 导入引擎">多源语料 / 导入引擎</option>
-                <option value="TTS 语音与音频缓存">TTS 语音与音频缓存</option>
-                <option value="UI 交互 / 多语言">UI 交互 / 多语言</option>
-                <option value="缺陷审计 / 新功能规划">缺陷审计 / 新功能规划</option>
+              <select id="fb-category" aria-label="Audit Module">
+                <option value="SRS / Consolidation">SRS / Consolidation</option>
+                <option value="Multi-Corpus / Import">Multi-Corpus / Import</option>
+                <option value="TTS &amp; Audio Cache">TTS &amp; Audio Cache</option>
+                <option value="UI &amp; i18n">UI &amp; i18n</option>
+                <option value="Bug Audit / Roadmap">Bug Audit / Roadmap</option>
               </select>
-              <select id="fb-severity" aria-label="审计结论">
-                <option value="待改进">待改进</option>
-                <option value="审计通过">审计通过</option>
-                <option value="Bug / 阻塞">Bug / 阻塞</option>
+              <select id="fb-severity" aria-label="Audit Status">
+                <option value="Needs Improvement">Needs Improvement</option>
+                <option value="Verified Pass">Verified Pass</option>
+                <option value="Bug / Blocker">Bug / Blocker</option>
               </select>
             </div>
-            <textarea id="fb-note" rows="3" placeholder="记录软件自身缺陷审计、算法或语料问题、版本开发规划与改进建议（个人单词掌握统计已迁移至「统计」页）..."></textarea>
+            <textarea id="fb-note" rows="3" placeholder="Record app defect audits, SRS/corpus notes, roadmap ideas, or UX feedback..."></textarea>
             <div class="btn-row">
-              <button id="btn-fb-save" type="button" class="primary-btn">记录审计项</button>
-              <button id="btn-fb-copy" type="button" class="secondary-btn">复制审计 Markdown</button>
-              <button id="btn-fb-export" type="button" class="secondary-btn">导出审计 .md</button>
+              <button id="btn-fb-save" type="button" class="primary-btn">Save Audit Note</button>
+              <button id="btn-fb-copy" type="button" class="secondary-btn">Copy Audit Markdown</button>
+              <button id="btn-fb-export" type="button" class="secondary-btn">Export Audit .md</button>
               <span id="fb-status-msg" class="feedback-msg"></span>
             </div>
             <div id="fb-list" class="fb-list"></div>
@@ -473,7 +473,7 @@
 
           <div class="panel-card ref-spec-col">
             <div class="panel-head">
-              <h3 id="lbl-ref-spec-title">Ref · 核心算法、快捷键与多源语料参考</h3>
+              <h3 id="lbl-ref-spec-title">Ref · SRS Schedule, Hotkeys &amp; Scientific Corpora</h3>
               <span class="badge badge-amber">MaiMemo-Aligned · Multi-Corpus</span>
             </div>
             <div id="ref-spec-content" class="ref-spec-content"></div>
@@ -494,6 +494,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.32.5"></script>
+  <script type="module" src="./src/app.js?v=0.32.6"></script>
 </body>
 </html>

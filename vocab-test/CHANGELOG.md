@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.32.6 (2026-12-16)
+- **Deck Grid Tile Polish & EN-Base i18n Cleanup (`index.html`, `styles.css`, `src/app.js`, `src/srs.js`)**:
+  - Added a one-click `⧉` Copy button (`card.latexCmd || card.word`) on both Grid tiles and List rows with visual `✓` confirmation.
+  - Redesigned `.deck-tile` into a clean two-band header + full-width title block (`minmax(min(100%, 236px), 1fr)`) with wrapped names and LaTeX commands so long entries like `bidirectional arrow` and `\langle x, y \rangle` are never truncated.
+  - Removed the per-tile `↺` reset button, redundant `Study` button (tiles open Study on click/Enter), and duplicate `Cat X` badge inside category-grouped views.
+  - Switched the default `uiLang` base to `'en'` across `srs.js`, `index.html`, and `app.js`, and localized remaining hardcoded Chinese strings in card tags, genitives, retention SVG, import feedback, backup/reset messages, and Dev Audit reference spec.
+
 ## v0.32.5 (2026-12-16)
 - **Deck Grid / Tile View (`index.html`, `styles.css`, `src/app.js`, `src/srs.js`, `src/i18n.js`)**:
   - Added a `☰ List / ⊞ Grid` switcher in the Deck management bar (persisted in `state.deckFilters.layout`).

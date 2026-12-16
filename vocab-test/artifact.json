@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.32.5",
-  "note": "Added a persisted List / Grid layout switcher to the Deck browser with compact multi-column card tiles for faster visual scanning across symbols and vocabulary."
+  "version": "0.32.6",
+  "note": "Refined Deck Grid tiles (added copy command/word button, unwrapped full titles and LaTeX commands, removed redundant Cat/Study and per-tile reset buttons) and cleaned up EN-base i18n defaults across views."
 }

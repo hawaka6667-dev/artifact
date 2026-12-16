@@ -7,9 +7,9 @@ import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.32.5';
-import { I18N, tr } from './i18n.js?v=0.32.5';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.32.5';
+import { APP_VERSION } from './version.js?v=0.32.6';
+import { I18N, tr } from './i18n.js?v=0.32.6';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.32.6';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.32.5';
+} from './srs.js?v=0.32.6';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.32.5';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.32.5';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.32.5';
+} from './speech.js?v=0.32.6';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.32.6';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.32.6';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -48,7 +48,7 @@ import {
 } from '../../shared/artifact-link.js';
 
 function uiLang() {
-  return state.uiLang === 'en' ? 'en' : 'zh';
+  return state.uiLang === 'zh' ? 'zh' : 'en';
 }
 
 function getBookCfg(bookId) {
@@ -938,7 +938,7 @@ function updateRunPills() {
 }
 
 function applyUiLang(lang) {
-  const norm = lang === 'en' ? 'en' : 'zh';
+  const norm = lang === 'zh' ? 'zh' : 'en';
   state.uiLang = norm;
   document.documentElement.lang = norm === 'en' ? 'en' : 'zh-CN';
   document.title = tr(norm, 'docTitle', { ver: APP_VERSION });
@@ -966,6 +966,8 @@ function applyUiLang(lang) {
   setText('#empty-queue-title', tr(norm, 'emptyTitle'));
   setText('#empty-queue-sub', tr(norm, 'emptySub'));
   setText('#btn-study-again', tr(norm, 'emptyBtn'));
+  $('#book-select')?.setAttribute('aria-label', norm === 'en' ? 'Select Book' : '选择词书');
+  $('#run-select')?.setAttribute('aria-label', norm === 'en' ? 'Select Category' : '选择分类');
 
   setText('#lbl-settings-lang', tr(norm, 'settingsLangTitle'));
   setText('#lbl-settings-theme', tr(norm, 'settingsThemeTitle'));
@@ -1074,9 +1076,33 @@ function applyUiLang(lang) {
   setText('#btn-deck-reset-scope', tr(norm, 'deckResetScope'));
   setText('#btn-deck-layout-list', tr(norm, 'deckLayoutList'));
   setText('#btn-deck-layout-grid', tr(norm, 'deckLayoutGrid'));
+  setText('#btn-mem-copy', norm === 'en' ? 'Copy Report' : '复制报告');
+  const goalOpts = $('#daily-goal-select')?.options;
+  if (goalOpts) {
+    for (const opt of goalOpts) {
+      opt.textContent = norm === 'en' ? `${opt.value} / day` : `${opt.value} 词/天`;
+    }
+  }
+  setText('#lbl-import-title', tr(norm, 'importTitle'));
+  setText('#lbl-import-auto-enrich', norm === 'en' ? 'Auto-fetch IPA, definitions & scientific examples after import' : '导入后自动联网补全音标、释义与多源科学例句');
+  setText('#btn-import-paste', tr(norm, 'importBtn'));
+  setText('#btn-study-imported', tr(norm, 'studyImportedBtn'));
   setText('#lbl-backup-title', tr(norm, 'resetSectionTitle'));
+  setText('#btn-export-json', tr(norm, 'exportJsonBtn'));
+  setText('#lbl-import-json-btn', tr(norm, 'importJsonBtn'));
+  setText('#lbl-reset-scope', norm === 'en' ? 'Reset Scope' : '重置进度范围选项');
   setText('#btn-reset-progress', tr(norm, 'resetExecBtn'));
   setText('#lbl-reset-keep-stubborn', tr(norm, 'resetKeepStubbornLbl'));
+  setText('#btn-fb-save', norm === 'en' ? 'Save Audit Note' : '记录审计项');
+  setText('#btn-fb-copy', norm === 'en' ? 'Copy Audit Markdown' : '复制审计 Markdown');
+  setText('#btn-fb-export', norm === 'en' ? 'Export Audit .md' : '导出审计 .md');
+  const fbNote = $('#fb-note');
+  if (fbNote) {
+    fbNote.placeholder =
+      norm === 'en'
+        ? 'Record app defect audits, SRS/corpus notes, roadmap ideas, or UX feedback...'
+        : '记录软件自身缺陷审计、算法或语料问题、版本开发规划与改进建议（个人单词掌握统计已迁移至「统计」页）...';
+  }
   syncResetScopeLabels();
 
   applyTransAndRubyState();
@@ -2028,7 +2054,7 @@ function renderStage2Full(card) {
   const metaCards = [];
   const wfsItems = [...(lex.wfs || [])];
   if (card.kind === 'constellation') {
-    wfsItems.unshift({ name: '属格', value: `${card.genitive} ${card.genitiveIpa || ''}`.trim() });
+    wfsItems.unshift({ name: lang === 'en' ? 'Genitive' : '属格', value: `${card.genitive} ${card.genitiveIpa || ''}`.trim() });
   }
   if (wfsItems.length) {
     metaCards.push(`
@@ -2230,20 +2256,21 @@ function renderCurrentCard() {
   const reverseStarMode = card.kind === 'star' && activeBook === 'astro' && activeRun === '2' && starDirection === 'bayer-to-star';
   const isLatexCard = card.kind === 'latex';
 
+  const lang = uiLang();
   const tags = [];
-  if (card.kind === 'constellation') tags.push(`<span class="badge">星座</span>`);
-  else if (card.kind === 'star') tags.push(`<span class="badge">恒星</span>`);
-  else if (card.kind === 'lunar-term') tags.push(`<span class="badge">月面通名/地质</span>`);
-  else if (card.kind === 'lunar-feature') tags.push(`<span class="badge">月海/盆地/山脉</span>`);
-  else if (card.kind === 'lunar-crater') tags.push(`<span class="badge">月球环形山</span>`);
-  else if (card.kind === 'claude-verb') tags.push(`<span class="badge">Claude 词汇</span>`);
-  else if (card.kind === 'region') tags.push(`<span class="badge">国家/地区</span>`);
-  else if (card.kind === 'neuro') tags.push(`<span class="badge">神经/认知/梦境</span>`);
-  else if (card.kind === 'latex') tags.push(`<span class="badge">LaTeX 符号</span>`);
-  else tags.push(`<span class="badge">${escapeHtml(card.group || '天体')}</span>`);
+  if (card.kind === 'constellation') tags.push(`<span class="badge">${lang === 'en' ? 'Constellation' : '星座'}</span>`);
+  else if (card.kind === 'star') tags.push(`<span class="badge">${lang === 'en' ? 'Star' : '恒星'}</span>`);
+  else if (card.kind === 'lunar-term') tags.push(`<span class="badge">${lang === 'en' ? 'Lunar Term' : '月面通名/地质'}</span>`);
+  else if (card.kind === 'lunar-feature') tags.push(`<span class="badge">${lang === 'en' ? 'Mare / Basin / Range' : '月海/盆地/山脉'}</span>`);
+  else if (card.kind === 'lunar-crater') tags.push(`<span class="badge">${lang === 'en' ? 'Lunar Crater' : '月球环形山'}</span>`);
+  else if (card.kind === 'claude-verb') tags.push(`<span class="badge">${lang === 'en' ? 'Claude Verb' : 'Claude 词汇'}</span>`);
+  else if (card.kind === 'region') tags.push(`<span class="badge">${lang === 'en' ? 'Country / Region' : '国家/地区'}</span>`);
+  else if (card.kind === 'neuro') tags.push(`<span class="badge">${lang === 'en' ? 'Neuro / Dream' : '神经/认知/梦境'}</span>`);
+  else if (card.kind === 'latex') tags.push(`<span class="badge">${lang === 'en' ? 'LaTeX Symbol' : 'LaTeX 符号'}</span>`);
+  else tags.push(`<span class="badge">${escapeHtml(card.group || (lang === 'en' ? 'Celestial' : '天体'))}</span>`);
 
   if (stage === 'detail') {
-    if (lex.star) tags.push(`<span class="badge badge-amber">柯林斯 ★×${escapeHtml(lex.star)}</span>`);
+    if (lex.star) tags.push(`<span class="badge badge-amber">${lang === 'en' ? 'Collins' : '柯林斯'} ★×${escapeHtml(lex.star)}</span>`);
     for (const exTag of (lex.exams || []).slice(0, 4)) {
       tags.push(`<span class="badge badge-sky">${escapeHtml(exTag)}</span>`);
     }
@@ -2251,7 +2278,6 @@ function renderCurrentCard() {
   $('#card-tags').innerHTML = state.showCardTags ? tags.join('') : '';
   $('#card-tags').classList.toggle('hidden', !state.showCardTags);
 
-  const lang = uiLang();
   const intradayEntry = getIntradayEntry(state, card.id);
   const memPct = prog.status === 'mastered' ? 100 : prog.status === 'new' ? 0 : Math.min(95, Math.round(prog.reps * 22 + 15));
   $('#card-status-text').textContent = intradayEntry
@@ -3029,6 +3055,25 @@ function getDeckCardMeta(card, lang) {
 }
 
 function wireDeckItemActions(el, card, lang) {
+  el.querySelector('[data-action="copy"]')?.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    const btn = e.currentTarget;
+    const text = card.latexCmd || card.word || '';
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = '✓';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        if (btn.isConnected) {
+          btn.textContent = '⧉';
+          btn.classList.remove('copied');
+        }
+      }, 1100);
+    } catch {
+      /* ignore clipboard denial */
+    }
+  });
   el.querySelector('[data-action="speak"]')?.addEventListener('click', (e) => {
     e.stopPropagation();
     playCardAudio(card, 'uk');
@@ -3069,6 +3114,8 @@ function createDeckRowElement(card, lang) {
   const m = getDeckCardMeta(card, lang);
   const row = document.createElement('div');
   row.className = 'deck-row';
+  const exCount = getAllExamples(card).length;
+  const exText = lang === 'en' ? `${exCount} ex` : `例句 ${exCount} 条`;
   const srsNote =
     m.prog.status !== 'new'
       ? ` · ${lang === 'en' ? 'Next' : '下次'} ${formatIntervalLabel(m.prog.intervalDays || 1, lang)} · ease ${(m.prog.ease || 2.5).toFixed(2)}`
@@ -3079,9 +3126,10 @@ function createDeckRowElement(card, lang) {
       : card.kind === 'star'
       ? `${m.displayZh} · ${card.bayerShort} · mag ${card.mag}`
       : card.kind === 'region' || String(card.kind || '').startsWith('lunar')
-      ? `${m.displayZh} · ${card.host || card.group} · 例句 ${getAllExamples(card).length} 条`
-      : `${m.displayZh} · 例句 ${getAllExamples(card).length} 条`) + srsNote;
+      ? `${m.displayZh} · ${card.host || card.group} · ${exText}`
+      : `${m.displayZh} · ${exText}`) + srsNote;
 
+  const copyTarget = card.latexCmd || card.word || '';
   const titleHead =
     card.kind === 'latex'
       ? `<span class="deck-latex-badge">${renderLatexSymbolHtml(card)}</span> <code class="deck-latex-cmd">${escapeHtml(card.latexCmd || '')}</code> <strong>${escapeHtml(card.word)}</strong>`
@@ -3099,6 +3147,7 @@ function createDeckRowElement(card, lang) {
         <div class="deck-row-sub">${escapeHtml(subText)}</div>
       </div>
       <div class="deck-row-actions">
+        <button class="ghost-btn deck-copy-btn" type="button" data-action="copy" title="${escapeHtml(lang === 'en' ? `Copy ${copyTarget}` : `复制 ${copyTarget}`)}">⧉</button>
         <button class="phone-btn" type="button" data-action="speak" title="${lang === 'en' ? 'Pronounce' : '朗读'}">🔊</button>
         <button class="ghost-btn favorite-row-btn ${m.fav ? 'active' : ''}" type="button" data-action="favorite" aria-pressed="${m.fav ? 'true' : 'false'}" title="${escapeHtml(tr(lang, m.fav ? 'favoriteRemove' : 'favoriteAdd'))}">${m.fav ? '★' : '☆'}</button>
         <button class="ghost-btn" type="button" data-action="study">${escapeHtml(tr(lang, 'deckInspect'))}</button>
@@ -3110,10 +3159,14 @@ function createDeckRowElement(card, lang) {
   return row;
 }
 
-function createDeckTileElement(card, lang) {
+function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
   const m = getDeckCardMeta(card, lang);
   const tile = document.createElement('div');
   tile.className = 'deck-tile';
+  tile.setAttribute('role', 'button');
+  tile.setAttribute('tabindex', '0');
+  tile.title = lang === 'en' ? `Open "${card.word}" in Study` : `点击进入「${card.word}」精学`;
+  const copyTarget = card.latexCmd || card.word || '';
   const subMeta =
     card.kind === 'constellation'
       ? `${card.abbr || ''} · ${card.genitive || ''}`.replace(/^\s*·\s*|\s*·\s*$/g, '')
@@ -3122,37 +3175,38 @@ function createDeckTileElement(card, lang) {
       : card.kind === 'region' || String(card.kind || '').startsWith('lunar')
       ? card.host || card.group || m.ipaStr
       : m.ipaStr;
-  const headHtml =
+  const topLeftHtml =
     card.kind === 'latex'
-      ? `<span class="deck-tile-sym">${renderLatexSymbolHtml(card)}</span>
-         <div class="deck-tile-id">
-           <strong class="deck-tile-word" title="${escapeHtml(card.word)}">${escapeHtml(card.word)}</strong>
-           <code class="deck-latex-cmd deck-tile-cmd" title="${escapeHtml(card.latexCmd || '')}">${escapeHtml(card.latexCmd || '')}</code>
-         </div>`
-      : `<div class="deck-tile-id">
-           <strong class="deck-tile-word" title="${escapeHtml(card.word)}">${escapeHtml(card.word)}</strong>
-           ${subMeta ? `<span class="deck-tile-submeta" title="${escapeHtml(subMeta)}">${escapeHtml(subMeta)}</span>` : ''}
-         </div>`;
+      ? `<span class="deck-tile-sym">${renderLatexSymbolHtml(card)}</span>`
+      : `<span class="deck-tile-submeta">${escapeHtml(subMeta || tr(lang, m.freq.i18nKey))}</span>`;
+  const titleBlockHtml =
+    card.kind === 'latex'
+      ? `<strong class="deck-tile-word">${escapeHtml(card.word)}</strong>
+         <code class="deck-latex-cmd deck-tile-cmd">${escapeHtml(card.latexCmd || '')}</code>`
+      : `<strong class="deck-tile-word">${escapeHtml(card.word)}</strong>`;
+  const nextLabel =
+    m.prog.status !== 'new'
+      ? `${lang === 'en' ? 'Next' : '下次'} ${formatIntervalLabel(m.prog.intervalDays || 1, lang)}`
+      : '';
+
   tile.innerHTML = `
       <div class="deck-tile-top">
-        <div class="deck-tile-head">${headHtml}</div>
+        ${topLeftHtml}
         <div class="deck-tile-quick">
+          <button class="ghost-btn deck-copy-btn" type="button" data-action="copy" title="${escapeHtml(lang === 'en' ? `Copy ${copyTarget}` : `复制 ${copyTarget}`)}">⧉</button>
           <button class="phone-btn" type="button" data-action="speak" title="${lang === 'en' ? 'Pronounce' : '朗读'}">🔊</button>
           <button class="ghost-btn favorite-row-btn ${m.fav ? 'active' : ''}" type="button" data-action="favorite" aria-pressed="${m.fav ? 'true' : 'false'}" title="${escapeHtml(tr(lang, m.fav ? 'favoriteRemove' : 'favoriteAdd'))}">${m.fav ? '★' : '☆'}</button>
         </div>
       </div>
+      <div class="deck-tile-title-block">${titleBlockHtml}</div>
       <div class="deck-tile-meaning" title="${escapeHtml(m.displayZh || '')}">${escapeHtml(m.displayZh || '')}</div>
       <div class="deck-tile-foot">
         <div class="deck-tile-badges">
-          <span class="badge">${escapeHtml(m.runBadge)}</span>
+          ${showCatBadge ? `<span class="badge">${escapeHtml(m.runBadge)}</span>` : ''}
           <span class="badge badge-muted">${escapeHtml(m.stLabel)}</span>
           ${m.prog.stubborn ? `<span class="badge badge-rose" title="${escapeHtml(m.stubbornLabel)}">🧱</span>` : ''}
         </div>
-        <div class="deck-tile-actions">
-          ${m.canReset ? `<button class="ghost-btn deck-tile-mini" type="button" data-action="reset" title="${escapeHtml(tr(lang, 'deckResetCard'))}">↺</button>` : ''}
-          ${m.isCustom ? `<button class="ghost-btn danger-outline deck-tile-mini" type="button" data-action="delete" title="${escapeHtml(tr(lang, 'deckDeleteCard'))}">🗑</button>` : ''}
-          <button class="ghost-btn deck-tile-mini" type="button" data-action="study">${escapeHtml(tr(lang, 'deckInspect'))}</button>
-        </div>
+        ${nextLabel ? `<span class="deck-tile-next">${escapeHtml(nextLabel)}</span>` : ''}
       </div>
     `;
   wireDeckItemActions(tile, card, lang);
@@ -3160,11 +3214,17 @@ function createDeckTileElement(card, lang) {
     if (e.target.closest('button')) return;
     inspectCardById(card.id);
   });
+  tile.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      inspectCardById(card.id);
+    }
+  });
   return tile;
 }
 
-function createDeckItemElement(card, lang) {
-  return deckLayout === 'grid' ? createDeckTileElement(card, lang) : createDeckRowElement(card, lang);
+function createDeckItemElement(card, lang, opts = {}) {
+  return deckLayout === 'grid' ? createDeckTileElement(card, lang, opts) : createDeckRowElement(card, lang);
 }
 
 function buildDeckGroups(list, { favoriteView, sortMode, lang }) {
@@ -3408,7 +3468,7 @@ function renderDeckList() {
           const rowsWrap = document.createElement('div');
           rowsWrap.className = `deck-cat-rows ${deckLayout === 'grid' ? 'is-grid' : ''}`.trim();
           for (const card of slice) {
-            rowsWrap.appendChild(createDeckItemElement(card, lang));
+            rowsWrap.appendChild(createDeckItemElement(card, lang, { showCatBadge: favoriteView }));
             renderedRows += 1;
           }
           section.appendChild(rowsWrap);
@@ -3422,7 +3482,7 @@ function renderDeckList() {
     const flatWrap = document.createElement('div');
     flatWrap.className = `deck-cat-rows ${deckLayout === 'grid' ? 'is-grid' : ''}`.trim();
     for (const card of list.slice(0, deckVisibleLimit)) {
-      flatWrap.appendChild(createDeckItemElement(card, lang));
+      flatWrap.appendChild(createDeckItemElement(card, lang, { showCatBadge: true }));
       renderedRows += 1;
     }
     frag.appendChild(flatWrap);
@@ -3746,6 +3806,7 @@ function renderStubbornGapPanel(diag, allCards, lang) {
 }
 
 function renderRetentionSvg() {
+  const lang = uiLang();
   $('#retention-svg').innerHTML = `
     <line x1="45" y1="20" x2="45" y2="160" stroke="#334155" stroke-width="1.5" />
     <line x1="45" y1="160" x2="615" y2="160" stroke="#334155" stroke-width="1.5" />
@@ -3759,25 +3820,27 @@ function renderRetentionSvg() {
     <text x="560" y="178" fill="#93a4bd" font-size="11">D14+</text>
     <path d="M45,24 Q120,122 260,144 T605,156" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5 5" />
     <path d="M45,24 Q95,66 155,78 L155,27 Q215,55 285,64 L285,25 Q350,43 425,49 L425,23 Q515,34 605,36" fill="none" stroke="#10b981" stroke-width="3" />
-    <text x="430" y="142" fill="#fda4af" font-size="11">无复习遗忘曲线</text>
-    <text x="415" y="18" fill="#10b981" font-size="11">间隔重复巩固曲线</text>
+    <text x="430" y="142" fill="#fda4af" font-size="11">${lang === 'en' ? 'Forgetting curve (no review)' : '无复习遗忘曲线'}</text>
+    <text x="415" y="18" fill="#10b981" font-size="11">${lang === 'en' ? 'SRS retention curve' : '间隔重复巩固曲线'}</text>
   `;
 }
 
 let lastImportedBatch = [];
 
 async function handleImportText() {
+  const lang = uiLang();
+  const cfg = getBookCfg(activeBook);
   const raw = $('#import-textarea').value.trim();
   const feedback = $('#import-feedback');
   const logEl = $('#import-enrich-log');
   const studyBtn = $('#btn-study-imported');
   const importBtn = $('#btn-import-paste');
   if (!raw) {
-    feedback.textContent = '请先粘贴词表内容。';
+    feedback.textContent = lang === 'en' ? 'Paste vocabulary lines first.' : '请先粘贴词表内容。';
     return;
   }
 
-    const existingWords = new Set(activeBookCards().map((c) => c.word.toLowerCase()));
+  const existingWords = new Set(activeBookCards().map((c) => c.word.toLowerCase()));
   const domainId = $('#import-domain-preset')?.value || BOOK_TO_DOMAIN[activeBook] || 'general';
   const added = [];
   for (const line of raw.split(/\r?\n/)) {
@@ -3797,16 +3860,16 @@ async function handleImportText() {
       ipa: '—',
       respell: '',
       catalogType: 'Domain Import',
-      host: $('#import-domain-hint')?.value.trim() || BOOKS[activeBook].name,
+      host: $('#import-domain-hint')?.value.trim() || cfg.name,
       mag: '—',
-      zh: parts[1]?.trim() || '自定义词条',
+      zh: parts[1]?.trim() || (lang === 'en' ? 'Custom Entry' : '自定义词条'),
       group: 'Custom',
       order: allCardsAllBooks().length + added.length + 1,
     });
   }
 
   if (!added.length) {
-    feedback.textContent = '没有检测到新的不重复词条。';
+    feedback.textContent = lang === 'en' ? 'No new non-duplicate entries found.' : '没有检测到新的不重复词条。';
     return;
   }
 
@@ -3820,7 +3883,10 @@ async function handleImportText() {
 
   const autoEnrich = $('#toggle-import-auto-enrich')?.checked;
   if (!autoEnrich) {
-    feedback.textContent = `已导入 ${added.length} 条新词条到「${BOOKS[activeBook].name}」（未开启联网补全）。`;
+    feedback.textContent =
+      lang === 'en'
+        ? `Imported ${added.length} cards into "${cfg.name}" (auto-enrich off).`
+        : `已导入 ${added.length} 条新词条到「${cfg.name}」（未开启联网补全）。`;
     return;
   }
 
@@ -3828,7 +3894,10 @@ async function handleImportText() {
   importBtn.disabled = true;
   logEl.classList.remove('hidden');
   logEl.innerHTML = '';
-  feedback.textContent = `已入库 ${added.length} 词，正在并发拉取多源科学语料...`;
+  feedback.textContent =
+    lang === 'en'
+      ? `Added ${added.length} cards; fetching domain corpora...`
+      : `已入库 ${added.length} 词，正在并发拉取多源科学语料...`;
 
   let done = 0;
   for (let i = 0; i < added.length; i += 3) {
@@ -3838,16 +3907,16 @@ async function handleImportText() {
         const res = await enrichDomainWord(card.word, {
           domainId,
           domainHint,
-          zhHint: card.zh === '自定义词条' ? '' : card.zh,
+          zhHint: card.zh === '自定义词条' || card.zh === 'Custom Entry' ? '' : card.zh,
         });
         if (res.ipa && res.ipa !== '—') card.ipa = res.ipa;
         if (res.zh && res.zh !== '领域自建词条') card.zh = res.zh;
         if (res.catalogType) card.catalogType = res.catalogType;
         state.customLexicon[card.word] = res.lex;
         done += 1;
-        const srcTxt = res.sourcesHit.length ? res.sourcesHit.join(' · ') : '暂无匹配例句';
+        const srcTxt = res.sourcesHit.length ? res.sourcesHit.join(' · ') : (lang === 'en' ? 'No matching cues yet' : '暂无匹配例句');
         const row = document.createElement('div');
-        row.innerHTML = `<strong>${escapeHtml(card.word)}</strong> ${escapeHtml(card.ipa)} (${done}/${added.length}) — ${escapeHtml(srcTxt)} (+${res.lex.examples.length}句)`;
+        row.innerHTML = `<strong>${escapeHtml(card.word)}</strong> ${escapeHtml(card.ipa)} (${done}/${added.length}) — ${escapeHtml(srcTxt)} (+${res.lex.examples.length} ${lang === 'en' ? 'ex' : '句'})`;
         logEl.appendChild(row);
       })
     );
@@ -3855,7 +3924,10 @@ async function handleImportText() {
   }
 
   importBtn.disabled = false;
-  feedback.textContent = `完成！已导入并补全 ${added.length} 条多源例句词条。`;
+  feedback.textContent =
+    lang === 'en'
+      ? `Done! Imported and enriched ${added.length} multi-corpus cards.`
+      : `完成！已导入并补全 ${added.length} 条多源例句词条。`;
   renderDeckList();
 }
 
@@ -4086,7 +4158,51 @@ function renderRefView() {
   }
 
   // MODULE 3: Bottom Reference Spec
-  $('#ref-spec-content').innerHTML = `
+  $('#ref-spec-content').innerHTML =
+    lang === 'en'
+      ? `
+    <div class="ref-card">
+      <h4>1. MaiMemo-Style Intraday Consolidation vs. Long-Term SRS</h4>
+      <table class="ref-table">
+        <thead><tr><th>Stage</th><th>Know (1)</th><th>Unsure / Fuzzy (2)</th><th>Unknown / Forgot (3)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Initial Daily Review</strong><br/><span class="muted">(Updates long-term interval)</span></td>
+            <td>Done today;<br/>Interval <code>1d → 3d → I×E</code> (<code>≥14d</code> Mastered)</td>
+            <td>Short review (<code>1d</code> or <code>×0.65</code>); enters Hold queue after <strong>5–8 cards</strong> (1 pass)</td>
+            <td>Resets to <code>1d</code> + <code>lapses+1</code>; enters Hold queue after <strong>3–5 cards</strong> (2 passes)</td>
+          </tr>
+          <tr>
+            <td><strong>Intraday Hold Queue</strong><br/><span class="muted">(Adaptive spacing + cooldown)</span></td>
+            <td>Forgot 1st pass → recheck after <strong>7–10 cards</strong>;<br/>Target met → <strong>Done today</strong></td>
+            <td>Reappears after <strong>6–9 cards</strong>; when Fuzzy Graduation is enabled, <strong>3×</strong> fuzzy graduates safely</td>
+            <td>Resets hold progress, reappears after <strong>3–5 cards</strong> (<strong>6–9</strong> after 3×), guarded by 3-card cooldown</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:6px">Hold queue and interleaving are persisted and capped at 2 consecutive holds before mixing in due/new cards.</p>
+    </div>
+
+    <div class="ref-card">
+      <h4>2. Keyboard Shortcuts &amp; Audio Flow</h4>
+      <div class="ref-kv-grid">
+        <div><kbd>Space</kbd><span>Toggle Hint / Meaning detail (does not grade)</span></div>
+        <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>Grade Know / Unsure / Unknown and advance</span></div>
+        <div><kbd>W</kbd> / <kbd>4</kbd><span>✓ Familiar (mark Mastered immediately; undo with ←)</span></div>
+        <div><kbd>R</kbd> / <kbd>E</kbd><span>Play UK / US word pronunciation</span></div>
+        <div><kbd>S</kbd> / <kbd>G</kbd> / <kbd>T</kbd> / <kbd>Z</kbd><span>Play example / Ruby gloss / Reveal ZH / Previous card</span></div>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <h4>3. Multi-Corpus &amp; Bilingual Architecture (v${escapeHtml(APP_VERSION)})</h4>
+      <ul class="ref-ul">
+        <li><strong>Dynamic Domain Corpora (v${escapeHtml(APP_VERSION)})</strong>: Routes each book and custom import to matching open sources — Astro/Lunar (<code>NASA · Astro SE · Selenography</code>), Geo/Regions (<code>Wiki · Wikivoyage · History SE</code>), STEM/Med (<code>PubMed · PubChem · Math/Bio/Chem SE</code>), and CS (<code>SO · CS SE</code>) with live <code>⚡ Fetch</code>.</li>
+        <li><strong>Translation &amp; Custom Meanings</strong>: Supports <code>Hide / Dim / Veil / Show</code>, inline <code>EN→EN / ZH</code> micro-glosses, and Stage 2 <code>✎ Adjust Defs</code> for custom senses and POS formats.</li>
+      </ul>
+    </div>
+  `
+      : `
     <div class="ref-card">
       <h4>1. 墨墨风格 · 防机械循环当日巩固与长期调度分离规则</h4>
       <table class="ref-table">
@@ -4554,7 +4670,7 @@ function bindEvents() {
     const md = buildWordMemoryMarkdown();
     try {
       await navigator.clipboard.writeText(md);
-      $('#word-advisory-box')?.setAttribute('title', '已复制报告');
+      $('#word-advisory-box')?.setAttribute('title', uiLang() === 'en' ? 'Copied report' : '已复制报告');
     } catch {
       /* ignore */
     }
@@ -4720,7 +4836,7 @@ function bindEvents() {
     a.href = URL.createObjectURL(blob);
     a.download = `vocab-test-backup-${todayKey()}.json`;
     a.click();
-    $('#backup-feedback').textContent = '已导出进度 JSON 文件。';
+    $('#backup-feedback').textContent = uiLang() === 'en' ? 'Exported progress JSON.' : '已导出进度 JSON 文件。';
   });
   $('#input-import-json').addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
@@ -4732,7 +4848,7 @@ function bindEvents() {
       saveState(state);
       applyFontSize(state.fontSize || 14.5);
       applyTransAndRubyState();
-      state.uiLang = applyUiLang(state.uiLang || 'zh');
+      state.uiLang = applyUiLang(state.uiLang || 'en');
       sessionOverrideQueue = null;
       actionHistory = [];
       lastGradedId = null;
@@ -4740,9 +4856,9 @@ function bindEvents() {
       syncPrevWordButton();
       refreshQueueAndCard(false);
       renderStats();
-      fb.textContent = '已恢复本地备份进度。';
+      fb.textContent = uiLang() === 'en' ? 'Restored local JSON backup.' : '已恢复本地备份进度。';
     } catch {
-      fb.textContent = '导入失败：请确认文件是有效的 JSON 备份。';
+      fb.textContent = uiLang() === 'en' ? 'Import failed: please select a valid JSON backup.' : '导入失败：请确认文件是有效的 JSON 备份。';
     } finally {
       e.target.value = '';
     }
@@ -4777,7 +4893,7 @@ function bindEvents() {
     if (scope === 'factory') {
       applyFontSize(state.fontSize || 14.5);
       applyTransAndRubyState();
-      state.uiLang = applyUiLang(state.uiLang || 'zh');
+      state.uiLang = applyUiLang(state.uiLang || 'en');
       activeBook = state.activeBook || 'astro';
       activeRun = '1';
       activeView = 'study';
@@ -4893,11 +5009,11 @@ function init() {
     baseRoot: '../',
     fromArtifact: 'vocab-test',
     theme: isLightTheme(state.theme) ? 'light' : 'dark',
-    lang: state.uiLang || 'zh',
+    lang: state.uiLang || 'en',
   });
   restorePersistedSession();
   bindEvents();
-  applyUiLang(state.uiLang || 'zh');
+  applyUiLang(state.uiLang || 'en');
   if (activeView !== 'study') {
     switchView(activeView);
   }

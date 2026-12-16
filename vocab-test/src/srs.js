@@ -40,7 +40,7 @@ export function createDefaultState() {
   return {
     version: 5,
     appVersion: APP_VERSION,
-    uiLang: 'zh',
+    uiLang: 'en',
     theme: 'claude-dark',
     activeBook: 'astro',
     activeRun: '1',
@@ -133,7 +133,7 @@ export function loadState(now = Date.now()) {
     return {
       ...createDefaultState(),
       ...parsed,
-      uiLang: parsed?.uiLang === 'en' ? 'en' : 'zh',
+      uiLang: parsed?.uiLang === 'zh' ? 'zh' : 'en',
       theme: ['claude-dark', 'claude-light', 'paper-dict', 'linear-dark', 'everforest'].includes(parsed?.theme)
         ? parsed.theme
         : 'claude-dark',

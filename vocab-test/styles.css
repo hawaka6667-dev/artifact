@@ -2125,8 +2125,8 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 5px; 
   gap: 5px;
 }
 .deck-cat-rows.is-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 202px), 1fr));
-  gap: 7px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 236px), 1fr));
+  gap: 8px;
 }
 .deck-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface); border: 1px solid transparent; border-radius: 9px; padding: 7px 11px; box-shadow: var(--shadow-card); }
 .deck-row:hover { border-color: var(--border); background: var(--surface-hover); }
@@ -2140,7 +2140,7 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 5px; 
   justify-content: space-between;
   gap: 7px;
   min-width: 0;
-  padding: 9px 10px;
+  padding: 10px 11px;
   border-radius: 10px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -2148,35 +2148,30 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 5px; 
   cursor: pointer;
   transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.12s ease;
 }
-.deck-tile:hover {
-  border-color: var(--border-strong);
+.deck-tile:hover,
+.deck-tile:focus-visible {
+  border-color: var(--accent);
   background: var(--surface-hover);
   transform: translateY(-1px);
+  outline: none;
 }
 .deck-tile-top {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 6px;
-}
-.deck-tile-head {
-  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  min-width: 0;
-  flex: 1;
 }
 .deck-tile-sym {
   display: inline-grid;
   place-items: center;
-  min-width: 34px;
-  height: 34px;
-  padding: 0 6px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 7px;
   border-radius: 8px;
   background: var(--sky-soft);
   color: var(--text-strong);
   font-family: "Cambria Math", "STIX Two Math", "Segoe UI Symbol", serif;
-  font-size: 19px;
+  font-size: 20px;
   flex: 0 0 auto;
 }
 .deck-tile-sym math.vt-hero-math {
@@ -2184,34 +2179,33 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 5px; 
   color: inherit;
   line-height: 1;
 }
-.deck-tile-id {
+.deck-tile-title-block {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 .deck-tile-word {
   font-size: 12.5px;
-  line-height: 1.25;
+  line-height: 1.32;
   color: var(--text-strong);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .deck-tile-cmd {
   align-self: flex-start;
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   font-size: 11px;
+  line-height: 1.35;
 }
 .deck-tile-submeta {
   font-size: 10.5px;
+  line-height: 1.35;
   color: var(--muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .deck-tile-quick {
   display: inline-flex;
@@ -2220,21 +2214,27 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 5px; 
   flex: 0 0 auto;
 }
 .deck-tile-quick .phone-btn,
-.deck-tile-quick .favorite-row-btn {
+.deck-tile-quick .favorite-row-btn,
+.deck-tile-quick .deck-copy-btn {
   min-width: 24px;
   height: 24px;
   padding: 0 5px;
   font-size: 12px;
 }
+.deck-copy-btn.copied {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
 .deck-tile-meaning {
   font-size: 11px;
-  line-height: 1.42;
+  line-height: 1.44;
   color: var(--text-sub);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 2.84em;
+  min-height: 2.88em;
 }
 .deck-tile-foot {
   display: flex;
@@ -2251,15 +2251,10 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 5px; 
   gap: 4px;
   min-width: 0;
 }
-.deck-tile-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex: 0 0 auto;
-}
-.deck-tile-mini {
-  padding: 1px 6px;
+.deck-tile-next {
   font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
 }
 .favorite-row-btn {
   min-width: 30px;

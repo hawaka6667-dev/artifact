@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest v0.34.0 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.34.0" />
+  <title>VocabTest v0.34.1 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.34.1" />
 </head>
 <body>
   <div class="app-shell">
@@ -14,7 +14,7 @@
         <div class="canvas-top-left">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
-          <span id="app-version-badge" class="proto-tag">v0.34.0</span>
+          <span id="app-version-badge" class="proto-tag">v0.34.1</span>
 
           <select id="book-select" class="top-select" aria-label="Select Book">
             <option value="astro">Astronomy &amp; Stars (257)</option>
@@ -292,47 +292,49 @@
 
       <!-- VIEW 2: DECK BROWSER -->
       <main id="view-deck" class="view" hidden>
-        <section class="deck-toolbar">
-          <input id="deck-search" type="search" placeholder="搜索单词、音标、释义或例句..." />
-          <select id="deck-filter-run" aria-label="Filter by Category">
-            <option value="all">全部分类</option>
-            <option value="1">分类 1</option>
-            <option value="2">分类 2</option>
-            <option value="3">分类 3</option>
-          </select>
-          <select id="deck-filter-status" aria-label="Filter by Mastery">
-            <option value="all">全部状态</option>
-            <option value="new">未学</option>
-            <option value="learning">学习中</option>
-            <option value="mastered">已掌握</option>
-            <option value="stubborn">顽固词 (🧱)</option>
-            <option value="favorites">★ 收藏夹</option>
-          </select>
-          <select id="deck-sort" aria-label="Sort Deck">
-            <option value="order">默认顺序</option>
-            <option value="hard">顽固/难度优先</option>
-            <option value="alpha">字母 A → Z</option>
-            <option value="due">到期时间优先</option>
-          </select>
-        </section>
-        <section id="deck-mgmt-bar" class="deck-mgmt-bar">
-          <div class="deck-mgmt-left">
-            <span id="deck-mgmt-summary" class="deck-mgmt-summary"></span>
-            <div id="deck-layout-switch" class="seg-switch deck-layout-switch" role="group" aria-label="Deck layout">
-              <button type="button" class="seg-btn active" data-layout="list" id="btn-deck-layout-list" aria-pressed="true">☰ List</button>
-              <button type="button" class="seg-btn" data-layout="grid" id="btn-deck-layout-grid" aria-pressed="false">⊞ Grid</button>
+        <section id="deck-controls-bar" class="deck-controls-bar">
+          <section class="deck-toolbar">
+            <input id="deck-search" type="search" placeholder="Search word, IPA, definition, or examples..." />
+            <select id="deck-filter-run" aria-label="Filter by Category">
+              <option value="all">All Categories</option>
+              <option value="1">Cat 1</option>
+              <option value="2">Cat 2</option>
+              <option value="3">Cat 3</option>
+            </select>
+            <select id="deck-filter-status" aria-label="Filter by Mastery">
+              <option value="all">All Status</option>
+              <option value="new">New</option>
+              <option value="learning">Learning</option>
+              <option value="mastered">Mastered</option>
+              <option value="stubborn">Stubborn (🧱)</option>
+              <option value="favorites">★ Favorites</option>
+            </select>
+            <select id="deck-sort" aria-label="Sort Deck">
+              <option value="order">Deck Order</option>
+              <option value="hard">Hardest</option>
+              <option value="alpha">A → Z</option>
+              <option value="due">Due Soonest</option>
+            </select>
+          </section>
+          <section id="deck-mgmt-bar" class="deck-mgmt-bar">
+            <div class="deck-mgmt-left">
+              <span id="deck-mgmt-summary" class="deck-mgmt-summary"></span>
+              <div id="deck-layout-switch" class="seg-switch deck-layout-switch" role="group" aria-label="Deck layout">
+                <button type="button" class="seg-btn active" data-layout="list" id="btn-deck-layout-list" aria-pressed="true">☰ List</button>
+                <button type="button" class="seg-btn" data-layout="grid" id="btn-deck-layout-grid" aria-pressed="false">⊞ Grid</button>
+              </div>
+              <label id="deck-density-wrap" class="deck-density-wrap hidden" title="Drag to resize grid cards and control column density (double-click to reset)">
+                <span id="lbl-deck-zoom" class="deck-density-lbl">Density</span>
+                <input id="deck-grid-zoom" type="range" min="190" max="360" step="10" value="250" aria-label="Grid card size" />
+                <output id="deck-grid-zoom-val" class="deck-density-val">250px</output>
+              </label>
             </div>
-            <label id="deck-density-wrap" class="deck-density-wrap hidden" title="Drag to resize grid cards and control column density (double-click to reset)">
-              <span id="lbl-deck-zoom" class="deck-density-lbl">Density</span>
-              <input id="deck-grid-zoom" type="range" min="190" max="360" step="10" value="250" aria-label="Grid card size" />
-              <output id="deck-grid-zoom-val" class="deck-density-val">250px</output>
-            </label>
-          </div>
-          <div class="deck-mgmt-actions">
-            <button id="btn-deck-study-filtered" type="button" class="mini-tool-btn">▶ Study Filtered</button>
-            <button id="btn-deck-copy-tsv" type="button" class="mini-tool-btn">📋 Export Filtered TSV</button>
-            <button id="btn-deck-reset-scope" type="button" class="mini-tool-btn danger-outline">↺ Reset Filtered Scope</button>
-          </div>
+            <div class="deck-mgmt-actions">
+              <button id="btn-deck-study-filtered" type="button" class="mini-tool-btn" title="Study filtered cards">▶ Study</button>
+              <button id="btn-deck-copy-tsv" type="button" class="mini-tool-btn" title="Export filtered cards as TSV">📋 TSV</button>
+              <button id="btn-deck-reset-scope" type="button" class="mini-tool-btn danger-outline" title="Reset progress for filtered scope">↺ Reset</button>
+            </div>
+          </section>
         </section>
         <div id="deck-list" class="deck-list"></div>
       </main>
@@ -501,6 +503,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.34.0"></script>
+  <script type="module" src="./src/app.js?v=0.34.1"></script>
 </body>
 </html>

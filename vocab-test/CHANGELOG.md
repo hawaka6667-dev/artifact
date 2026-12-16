@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.34.1 (2026-12-16)
+- **Compact Header & Unified Deck Control Strip (`index.html`, `styles.css`, `src/app.js`, `src/i18n.js`)**:
+  - Hidden the Study-only HUD (`.canvas-top-right`) when viewing Deck, Stats, Import, or Dev Audit, keeping `.canvas-topbar` on a single slim line.
+  - Unified `.deck-toolbar` and `#deck-mgmt-bar` inside `.deck-controls-bar` with concise button labels, compact matched pill (`Matched N/Total` with full breakdown tooltip), and tighter spacing to reclaim ~90px of vertical height for cards.
+
 ## v0.34.0 (2026-12-16)
 - **Deck Grid Density Zoom Slider (`index.html`, `styles.css`, `src/app.js`, `src/srs.js`, `src/i18n.js`)**:
   - Added a `#deck-grid-zoom` range slider (`190px`–`360px`, default `250px`, double-click to reset) visible in Grid mode inside `#deck-mgmt-bar`.

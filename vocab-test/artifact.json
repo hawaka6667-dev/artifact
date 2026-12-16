@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.34.0",
-  "note": "Added a live Grid Density zoom slider (190px-360px) in the Deck toolbar to dynamically control card size and column density without re-rendering."
+  "version": "0.34.1",
+  "note": "Compacted the top workspace bar and unified the Deck toolbar + management controls into a slim bar, hiding the Study HUD outside Study view to maximize Deck card list area."
 }

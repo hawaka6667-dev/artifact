@@ -7,9 +7,9 @@ import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.34.0';
-import { I18N, tr } from './i18n.js?v=0.34.0';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.34.0';
+import { APP_VERSION } from './version.js?v=0.34.1';
+import { I18N, tr } from './i18n.js?v=0.34.1';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.34.1';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.34.0';
+} from './srs.js?v=0.34.1';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.34.0';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.34.0';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.34.0';
+} from './speech.js?v=0.34.1';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.34.1';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.34.1';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -1113,6 +1113,7 @@ function applyRouteFromLocation() {
 function switchView(viewName, { syncUrl = true } = {}) {
   activeView = viewName;
   $('.main-canvas')?.classList.toggle('is-deck-view', viewName === 'deck');
+  $('.canvas-top-right')?.classList.toggle('hidden', viewName !== 'study');
   $$('.nav-btn[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === viewName));
   $$('.view').forEach((v) => {
     const isTarget = v.id === `view-${viewName}`;
@@ -1334,6 +1335,9 @@ function applyUiLang(lang) {
   setText('#btn-deck-study-filtered', tr(norm, 'deckStudyFiltered'));
   setText('#btn-deck-copy-tsv', tr(norm, 'deckCopyTsv'));
   setText('#btn-deck-reset-scope', tr(norm, 'deckResetScope'));
+  $('#btn-deck-study-filtered')?.setAttribute('title', tr(norm, 'deckStudyFilteredTitle'));
+  $('#btn-deck-copy-tsv')?.setAttribute('title', tr(norm, 'deckCopyTsvTitle'));
+  $('#btn-deck-reset-scope')?.setAttribute('title', tr(norm, 'deckResetScopeTitle'));
   setText('#btn-deck-layout-list', tr(norm, 'deckLayoutList'));
   setText('#btn-deck-layout-grid', tr(norm, 'deckLayoutGrid'));
   setText('#lbl-deck-zoom', tr(norm, 'deckZoomLabel'));
@@ -3670,8 +3674,12 @@ function renderDeckList() {
     const scopeTotal = favoriteView ? allCardsAllBooks().length : bookAll.length;
     sumEl.textContent =
       lang === 'en'
-        ? `${favoriteView ? 'Favorites' : 'Matched'} ${list.length}/${scopeTotal} · New ${cntNew} · Learning ${cntLearn} · Mastered ${cntMast} · Stubborn ${cntStubborn}`
-        : `${favoriteView ? '收藏' : '匹配'} ${list.length}/${scopeTotal} 词 · 未学 ${cntNew} · 在学 ${cntLearn} · 牢记 ${cntMast} · 顽固 ${cntStubborn}`;
+        ? `${favoriteView ? 'Fav' : 'Matched'} ${list.length}/${scopeTotal}${cntStubborn ? ` · 🧱${cntStubborn}` : ''}`
+        : `${favoriteView ? '收藏' : '匹配'} ${list.length}/${scopeTotal}${cntStubborn ? ` · 🧱${cntStubborn}` : ''}`;
+    sumEl.title =
+      lang === 'en'
+        ? `New ${cntNew} · Learning ${cntLearn} · Mastered ${cntMast} · Stubborn ${cntStubborn}`
+        : `未学 ${cntNew} · 在学 ${cntLearn} · 牢记 ${cntMast} · 顽固 ${cntStubborn}`;
   }
   const hasMatches = list.length > 0;
   if ($('#btn-deck-study-filtered')) $('#btn-deck-study-filtered').disabled = !hasMatches;

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.32.4 (2026-12-16)
+- **Deck Scrollbar, Category Sync & Category Grouping (`styles.css`, `src/app.js`, `src/srs.js`)**:
+  - Removed the global wildcard rule hiding scrollbars and restored subtle, theme-matched thin scrollbars across the app.
+  - Constrained the Deck view to the viewport on desktop so the search/filter toolbar and summary bar stay fixed while `#deck-list` scrolls smoothly with a visible scrollbar.
+  - Synced top-bar Book/Category (`#run-select`) selection with Deck filtering (`#deck-filter-run`), added category counts to filter options, and grouped Deck rows under sticky collapsible category (and cross-book Favorites) headers with quick `Only this` / `Study` actions.
+
 ## v0.32.3 (2026-12-14)
 - **Stored Etymology & Story Data Quality Guard (`src/app.js`, `src/corpora.js`)**:
   - Validates bundled English etymology against the card kind and domain before display; rejects homonyms such as Ara's Old Tupi “bird” entry and corrupted encoding.

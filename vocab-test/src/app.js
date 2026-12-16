@@ -120,8 +120,9 @@ let lastSpokenExampleCardId = null;
 let lastSpokenExampleIdx = -1;
 let formulaPreviewCardId = null;
 let formulaPreviewIdx = 0;
-let deckVisibleLimit = 200;
+let deckVisibleLimit = 300;
 let lastFilteredDeckCards = [];
+const collapsedDeckGroups = new Set();
 let sessionOverrideQueue = null;
 let lastGradedId = null;
 let recentCardIds = [];
@@ -802,6 +803,8 @@ function restorePersistedSession() {
   if ($('#deck-search')) $('#deck-search').value = typeof df.search === 'string' ? df.search : '';
   if ($('#deck-filter-run') && ['all', '1', '2', '3'].includes(String(df.run))) {
     $('#deck-filter-run').value = String(df.run);
+  } else if ($('#deck-filter-run')) {
+    $('#deck-filter-run').value = activeRun;
   }
   if ($('#deck-filter-status') && ['all', 'new', 'learning', 'mastered', 'stubborn', 'favorites'].includes(df.status)) {
     $('#deck-filter-status').value = df.status;
@@ -838,6 +841,7 @@ function restorePersistedSession() {
 
 function switchView(viewName) {
   activeView = viewName;
+  $('.main-canvas')?.classList.toggle('is-deck-view', viewName === 'deck');
   $$('.nav-btn[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === viewName));
   $$('.view').forEach((v) => {
     const isTarget = v.id === `view-${viewName}`;
@@ -885,12 +889,13 @@ function syncResetScopeLabels() {
 function syncDeckFilterLabels() {
   const lang = uiLang();
   const cfg = getBookCfg(activeBook);
+  const cards = activeBookCards();
   const opts = $('#deck-filter-run').options;
-  const total = activeBookCards().length;
-  opts[0].textContent = tr(lang, 'allCatsFilter', { book: cfg.name, total });
-  opts[1].textContent = cfg.runs[1];
-  opts[2].textContent = cfg.runs[2];
-  opts[3].textContent = cfg.runs[3];
+  opts[0].textContent = tr(lang, 'allCatsFilter', { book: cfg.name, total: cards.length });
+  for (const r of [1, 2, 3]) {
+    const count = cards.filter((c) => Number(c.run) === r).length;
+    if (opts[r]) opts[r].textContent = `${cfg.runs[r]} (${count})`;
+  }
 }
 
 function updateRunPills() {
@@ -2985,6 +2990,129 @@ function undoLastGrade() {
   playStudyAudioSequence(currentCard, { withExample: true });
 }
 
+function createDeckRowElement(card, lang) {
+  const lex = getLex(card);
+  const prog = getCardProgress(state, card.id);
+  const row = document.createElement('div');
+  row.className = 'deck-row';
+
+  const ipaStr = lex.ukphone ? `/${lex.ukphone}/` : card.ipa || '';
+  const customRows = getCardDefOverride(card.word) ? buildUnifiedMeaningRows(card, lex) : null;
+  const displayZh = customRows?.length
+    ? customRows.map((r) => r.zh || r.en).filter(Boolean).slice(0, 2).join('；')
+    : card.zh;
+  const srsNote =
+    prog.status !== 'new'
+      ? ` · ${lang === 'en' ? 'Next' : '下次'} ${formatIntervalLabel(prog.intervalDays || 1, lang)} · ease ${(prog.ease || 2.5).toFixed(2)}`
+      : '';
+  const subText =
+    (card.kind === 'constellation'
+      ? `${displayZh} · gen. ${card.genitive} (${card.abbr})`
+      : card.kind === 'star'
+      ? `${displayZh} · ${card.bayerShort} · mag ${card.mag}`
+      : card.kind === 'region' || String(card.kind || '').startsWith('lunar')
+      ? `${displayZh} · ${card.host || card.group} · 例句 ${getAllExamples(card).length} 条`
+      : `${displayZh} · 例句 ${getAllExamples(card).length} 条`) + srsNote;
+
+  const catNames = tr(lang, 'catShort');
+  const runBadge = card.run === 1 ? catNames[0] : card.run === 2 ? catNames[1] : catNames[2];
+  const freq = getWordFrequencyProfile(card, lex);
+  const stLabel =
+    prog.status === 'new'
+      ? tr(lang, 'deckNew')
+      : prog.status === 'mastered'
+      ? tr(lang, 'deckMastered')
+      : tr(lang, 'deckLearning');
+  const titleHead =
+    card.kind === 'latex'
+      ? `<span class="deck-latex-badge">${renderLatexSymbolHtml(card)}</span> <code class="deck-latex-cmd">${escapeHtml(card.latexCmd || '')}</code> <strong>${escapeHtml(card.word)}</strong>`
+      : `<strong>${escapeHtml(card.word)}</strong>`;
+  const isCustom = String(card.id || '').startsWith('custom:');
+  const canReset = prog.status !== 'new' || prog.stubborn || (prog.forgotCount || 0) > 0 || (prog.fuzzyCount || 0) > 0;
+  const stubbornLabel = formatStubbornCounts(Math.max(prog.forgotCount || 0, prog.lapses || 0), prog.fuzzyCount || 0, lang);
+  row.innerHTML = `
+      <div class="deck-row-main">
+        <div class="deck-row-title">
+          ${titleHead}
+          <span class="ipa-text">${escapeHtml(ipaStr)}</span>
+          <span class="freq-pill ${freq.badgeClass}">${escapeHtml(tr(lang, freq.i18nKey))}</span>
+          <span class="badge">${escapeHtml(runBadge)}</span>
+          <span class="badge badge-muted">${escapeHtml(stLabel)}</span>
+          ${prog.stubborn ? `<span class="badge badge-rose">🧱 ${escapeHtml(stubbornLabel)}</span>` : ''}
+        </div>
+        <div class="deck-row-sub">${escapeHtml(subText)}</div>
+      </div>
+      <div class="deck-row-actions">
+        <button class="phone-btn" type="button" data-action="speak" title="${lang === 'en' ? 'Pronounce' : '朗读'}">🔊</button>
+        <button class="ghost-btn favorite-row-btn ${isCardFavorite(card) ? 'active' : ''}" type="button" data-action="favorite" aria-pressed="${isCardFavorite(card) ? 'true' : 'false'}" title="${escapeHtml(tr(lang, isCardFavorite(card) ? 'favoriteRemove' : 'favoriteAdd'))}">${isCardFavorite(card) ? '★' : '☆'}</button>
+        <button class="ghost-btn" type="button" data-action="study">${escapeHtml(tr(lang, 'deckInspect'))}</button>
+        ${canReset ? `<button class="ghost-btn" type="button" data-action="reset">${escapeHtml(tr(lang, 'deckResetCard'))}</button>` : ''}
+        ${isCustom ? `<button class="ghost-btn danger-outline" type="button" data-action="delete">${escapeHtml(tr(lang, 'deckDeleteCard'))}</button>` : ''}
+      </div>
+    `;
+  row.querySelector('[data-action="speak"]').addEventListener('click', () => playCardAudio(card, 'uk'));
+  row.querySelector('[data-action="favorite"]').addEventListener('click', () => toggleCardFavorite(card));
+  row.querySelector('[data-action="study"]').addEventListener('click', () => inspectCardById(card.id));
+  row.querySelector('[data-action="reset"]')?.addEventListener('click', () => {
+    resetProgressScope(state, { scope: 'cards', cardIds: [card.id], keepStubborn: false });
+    renderDeckList();
+    refreshQueueAndCard(true);
+    renderStats();
+  });
+  row.querySelector('[data-action="delete"]')?.addEventListener('click', () => {
+    if (!window.confirm(lang === 'en' ? `Delete custom card "${card.word}"?` : `确认删除自定义词条「${card.word}」？`)) return;
+    state.customCards = (state.customCards || []).filter((c) => c.id !== card.id);
+    state.favoriteCardIds = (state.favoriteCardIds || []).filter((id) => id !== card.id);
+    if (state.customLexicon && state.customLexicon[card.word]) {
+      delete state.customLexicon[card.word];
+    }
+    resetProgressScope(state, { scope: 'cards', cardIds: [card.id], keepStubborn: false });
+    if (currentCard?.id === card.id) currentCard = null;
+    syncDeckFilterLabels();
+    renderDeckList();
+    refreshQueueAndCard(false);
+    renderStats();
+  });
+  return row;
+}
+
+function buildDeckGroups(list, { favoriteView, sortMode, lang }) {
+  if (sortMode !== 'order') return null;
+
+  if (favoriteView) {
+    const bookNames = tr(lang, 'bookNames') || {};
+    const byBook = new Map();
+    for (const card of list) {
+      const b = card.book || 'astro';
+      if (!byBook.has(b)) byBook.set(b, []);
+      byBook.get(b).push(card);
+    }
+    return Array.from(byBook.entries()).map(([bookId, cards]) => ({
+      key: `fav:${bookId}`,
+      title: bookNames[bookId] || bookId,
+      cards,
+      runKey: null,
+    }));
+  }
+
+  const cfg = getBookCfg(activeBook);
+  const catNames = tr(lang, 'catShort');
+  const byRun = new Map();
+  for (const card of list) {
+    const r = [1, 2, 3].includes(Number(card.run)) ? Number(card.run) : 1;
+    if (!byRun.has(r)) byRun.set(r, []);
+    byRun.get(r).push(card);
+  }
+  return [1, 2, 3]
+    .filter((r) => byRun.has(r))
+    .map((r) => ({
+      key: `${activeBook}:run:${r}`,
+      title: cfg.runs[r] || catNames[r - 1] || `Cat ${r}`,
+      cards: byRun.get(r),
+      runKey: r,
+    }));
+}
+
 function renderDeckList() {
   const q = $('#deck-search').value.trim().toLowerCase();
   const runF = $('#deck-filter-run').value;
@@ -3084,114 +3212,144 @@ function renderDeckList() {
   if ($('#btn-deck-reset-scope')) $('#btn-deck-reset-scope').disabled = !hasMatches;
 
   const container = $('#deck-list');
+  const prevScrollTop = container.scrollTop;
   container.innerHTML = '';
-  const frag = document.createDocumentFragment();
-
-  for (const card of list.slice(0, deckVisibleLimit)) {
-    const lex = getLex(card);
-    const prog = getCardProgress(state, card.id);
-    const row = document.createElement('div');
-    row.className = 'deck-row';
-
-    const ipaStr = lex.ukphone ? `/${lex.ukphone}/` : card.ipa || '';
-    const customRows = getCardDefOverride(card.word) ? buildUnifiedMeaningRows(card, lex) : null;
-    const displayZh = customRows?.length
-      ? customRows.map((r) => r.zh || r.en).filter(Boolean).slice(0, 2).join('；')
-      : card.zh;
-    const srsNote =
-      prog.status !== 'new'
-        ? ` · ${lang === 'en' ? 'Next' : '下次'} ${formatIntervalLabel(prog.intervalDays || 1, lang)} · ease ${(prog.ease || 2.5).toFixed(2)}`
-        : '';
-    const subText =
-      (card.kind === 'constellation'
-        ? `${displayZh} · gen. ${card.genitive} (${card.abbr})`
-        : card.kind === 'star'
-        ? `${displayZh} · ${card.bayerShort} · mag ${card.mag}`
-        : card.kind === 'region' || String(card.kind || '').startsWith('lunar')
-        ? `${displayZh} · ${card.host || card.group} · 例句 ${getAllExamples(card).length} 条`
-        : `${displayZh} · 例句 ${getAllExamples(card).length} 条`) + srsNote;
-
-    const catNames = tr(lang, 'catShort');
-    const runBadge = card.run === 1 ? catNames[0] : card.run === 2 ? catNames[1] : catNames[2];
-    const freq = getWordFrequencyProfile(card, lex);
-    const stLabel =
-      prog.status === 'new'
-        ? tr(lang, 'deckNew')
-        : prog.status === 'mastered'
-        ? tr(lang, 'deckMastered')
-        : tr(lang, 'deckLearning');
-    const titleHead =
-      card.kind === 'latex'
-        ? `<span class="deck-latex-badge">${renderLatexSymbolHtml(card)}</span> <code class="deck-latex-cmd">${escapeHtml(card.latexCmd || '')}</code> <strong>${escapeHtml(card.word)}</strong>`
-        : `<strong>${escapeHtml(card.word)}</strong>`;
-    const isCustom = String(card.id || '').startsWith('custom:');
-    const canReset = prog.status !== 'new' || prog.stubborn || (prog.forgotCount || 0) > 0 || (prog.fuzzyCount || 0) > 0;
-    const stubbornLabel = formatStubbornCounts(Math.max(prog.forgotCount || 0, prog.lapses || 0), prog.fuzzyCount || 0, lang);
-    row.innerHTML = `
-      <div class="deck-row-main">
-        <div class="deck-row-title">
-          ${titleHead}
-          <span class="ipa-text">${escapeHtml(ipaStr)}</span>
-          <span class="freq-pill ${freq.badgeClass}">${escapeHtml(tr(lang, freq.i18nKey))}</span>
-          <span class="badge">${escapeHtml(runBadge)}</span>
-          <span class="badge badge-muted">${escapeHtml(stLabel)}</span>
-          ${prog.stubborn ? `<span class="badge badge-rose">🧱 ${escapeHtml(stubbornLabel)}</span>` : ''}
-        </div>
-        <div class="deck-row-sub">${escapeHtml(subText)}</div>
-      </div>
-      <div class="deck-row-actions">
-        <button class="phone-btn" type="button" data-action="speak" title="${lang === 'en' ? 'Pronounce' : '朗读'}">🔊</button>
-        <button class="ghost-btn favorite-row-btn ${isCardFavorite(card) ? 'active' : ''}" type="button" data-action="favorite" aria-pressed="${isCardFavorite(card) ? 'true' : 'false'}" title="${escapeHtml(tr(lang, isCardFavorite(card) ? 'favoriteRemove' : 'favoriteAdd'))}">${isCardFavorite(card) ? '★' : '☆'}</button>
-        <button class="ghost-btn" type="button" data-action="study">${escapeHtml(tr(lang, 'deckInspect'))}</button>
-        ${canReset ? `<button class="ghost-btn" type="button" data-action="reset">${escapeHtml(tr(lang, 'deckResetCard'))}</button>` : ''}
-        ${isCustom ? `<button class="ghost-btn danger-outline" type="button" data-action="delete">${escapeHtml(tr(lang, 'deckDeleteCard'))}</button>` : ''}
-      </div>
-    `;
-    row.querySelector('[data-action="speak"]').addEventListener('click', () => playCardAudio(card, 'uk'));
-    row.querySelector('[data-action="favorite"]').addEventListener('click', () => toggleCardFavorite(card));
-    row.querySelector('[data-action="study"]').addEventListener('click', () => inspectCardById(card.id));
-    row.querySelector('[data-action="reset"]')?.addEventListener('click', () => {
-      resetProgressScope(state, { scope: 'cards', cardIds: [card.id], keepStubborn: false });
-      renderDeckList();
-      refreshQueueAndCard(true);
-      renderStats();
-    });
-    row.querySelector('[data-action="delete"]')?.addEventListener('click', () => {
-      if (!window.confirm(lang === 'en' ? `Delete custom card "${card.word}"?` : `确认删除自定义词条「${card.word}」？`)) return;
-      state.customCards = (state.customCards || []).filter((c) => c.id !== card.id);
-      state.favoriteCardIds = (state.favoriteCardIds || []).filter((id) => id !== card.id);
-      if (state.customLexicon && state.customLexicon[card.word]) {
-        delete state.customLexicon[card.word];
-      }
-      resetProgressScope(state, { scope: 'cards', cardIds: [card.id], keepStubborn: false });
-      if (currentCard?.id === card.id) currentCard = null;
-      syncDeckFilterLabels();
-      renderDeckList();
-      refreshQueueAndCard(false);
-      renderStats();
-    });
-    frag.appendChild(row);
-  }
 
   if (!list.length) {
     container.innerHTML = `<div class="empty-queue"><p>${escapeHtml(tr(lang, 'deckEmpty'))}</p></div>`;
-  } else {
-    container.appendChild(frag);
-    if (list.length > deckVisibleLimit) {
-      const moreBtn = document.createElement('button');
-      moreBtn.type = 'button';
-      moreBtn.className = 'secondary-btn deck-load-more';
-      moreBtn.textContent =
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  const groups = buildDeckGroups(list, { favoriteView, runF, sortMode, lang });
+  let totalVisibleCapable = 0;
+  let renderedRows = 0;
+
+  if (groups) {
+    for (const grp of groups) {
+      const isCollapsed = collapsedDeckGroups.has(grp.key);
+      let gMast = 0;
+      let gLearn = 0;
+      for (const c of grp.cards) {
+        const p = getCardProgress(state, c.id);
+        if (p.status === 'mastered') gMast += 1;
+        else if (p.status !== 'new') gLearn += 1;
+      }
+
+      const section = document.createElement('section');
+      section.className = 'deck-cat-section';
+
+      const header = document.createElement('div');
+      header.className = 'deck-cat-header';
+
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'deck-cat-toggle';
+      toggleBtn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+      const countMeta =
         lang === 'en'
-          ? `Show more (${deckVisibleLimit}/${list.length})`
-          : `展开更多词条 (${deckVisibleLimit}/${list.length})`;
-      moreBtn.addEventListener('click', () => {
-        deckVisibleLimit += 200;
+          ? `${grp.cards.length} cards · ${gLearn + gMast} active · ${gMast} mastered`
+          : `${grp.cards.length} 词 · 已学 ${gLearn + gMast} · 牢记 ${gMast}`;
+      toggleBtn.innerHTML = `
+        <span class="deck-cat-chevron">${isCollapsed ? '▸' : '▾'}</span>
+        <span>${escapeHtml(grp.title)}</span>
+        <span class="deck-cat-meta">${escapeHtml(countMeta)}</span>
+      `;
+      toggleBtn.addEventListener('click', () => {
+        if (collapsedDeckGroups.has(grp.key)) collapsedDeckGroups.delete(grp.key);
+        else collapsedDeckGroups.add(grp.key);
         renderDeckList();
       });
-      container.appendChild(moreBtn);
+      header.appendChild(toggleBtn);
+
+      if (!favoriteView && grp.runKey) {
+        const actions = document.createElement('div');
+        actions.className = 'deck-cat-actions';
+
+        const scopeBtn = document.createElement('button');
+        scopeBtn.type = 'button';
+        scopeBtn.className = 'mini-tool-btn deck-cat-btn';
+        if (runF === 'all') {
+          scopeBtn.textContent = lang === 'en' ? 'Only this' : '仅看本类';
+          scopeBtn.addEventListener('click', () => {
+            if ($('#deck-filter-run')) $('#deck-filter-run').value = String(grp.runKey);
+            deckVisibleLimit = 300;
+            persistDeckFilters();
+            renderDeckList();
+            container.scrollTop = 0;
+          });
+        } else {
+          scopeBtn.textContent = lang === 'en' ? 'All categories' : '全部分类';
+          scopeBtn.addEventListener('click', () => {
+            if ($('#deck-filter-run')) $('#deck-filter-run').value = 'all';
+            deckVisibleLimit = 300;
+            persistDeckFilters();
+            renderDeckList();
+            container.scrollTop = 0;
+          });
+        }
+        actions.appendChild(scopeBtn);
+
+        const studyBtn = document.createElement('button');
+        studyBtn.type = 'button';
+        studyBtn.className = 'mini-tool-btn deck-cat-btn';
+        studyBtn.textContent = lang === 'en' ? '▶ Study' : '▶ 背本类';
+        studyBtn.addEventListener('click', () => {
+          sessionOverrideQueue = [...grp.cards];
+          lastGradedId = null;
+          switchView('study');
+          stage = 'recall';
+          currentCard = null;
+          refreshQueueAndCard(false);
+          playStudyAudioSequence(currentCard, { withExample: true });
+        });
+        actions.appendChild(studyBtn);
+        header.appendChild(actions);
+      }
+
+      section.appendChild(header);
+
+      if (!isCollapsed) {
+        totalVisibleCapable += grp.cards.length;
+        const remaining = Math.max(0, deckVisibleLimit - renderedRows);
+        const slice = grp.cards.slice(0, remaining);
+        if (slice.length) {
+          const rowsWrap = document.createElement('div');
+          rowsWrap.className = 'deck-cat-rows';
+          for (const card of slice) {
+            rowsWrap.appendChild(createDeckRowElement(card, lang));
+            renderedRows += 1;
+          }
+          section.appendChild(rowsWrap);
+        }
+      }
+
+      frag.appendChild(section);
+    }
+  } else {
+    totalVisibleCapable = list.length;
+    for (const card of list.slice(0, deckVisibleLimit)) {
+      frag.appendChild(createDeckRowElement(card, lang));
+      renderedRows += 1;
     }
   }
+
+  container.appendChild(frag);
+  if (totalVisibleCapable > renderedRows) {
+    const moreBtn = document.createElement('button');
+    moreBtn.type = 'button';
+    moreBtn.className = 'secondary-btn deck-load-more';
+    moreBtn.textContent =
+      lang === 'en'
+        ? `Show more (${renderedRows}/${totalVisibleCapable})`
+        : `展开更多词条 (${renderedRows}/${totalVisibleCapable})`;
+    moreBtn.addEventListener('click', () => {
+      deckVisibleLimit += 200;
+      renderDeckList();
+    });
+    container.appendChild(moreBtn);
+  }
+  container.scrollTop = Math.min(prevScrollTop, Math.max(0, container.scrollHeight - container.clientHeight));
 }
 
 function renderStats() {
@@ -3925,7 +4083,19 @@ function bindEvents() {
   );
 
   $$('.nav-btn[data-view]').forEach((btn) =>
-    btn.addEventListener('click', () => switchView(btn.dataset.view))
+    btn.addEventListener('click', () => {
+      if (btn.dataset.view === 'deck') {
+        if ($('#deck-filter-status')?.value === 'favorites') {
+          $('#deck-filter-status').value = 'all';
+        }
+        if ($('#deck-filter-run') && ['1', '2', '3', 'all'].includes(String(activeRun))) {
+          $('#deck-filter-run').value = String(activeRun);
+        }
+        deckVisibleLimit = 300;
+        persistDeckFilters();
+      }
+      switchView(btn.dataset.view);
+    })
   );
 
   $('#book-select').addEventListener('change', (e) => {
@@ -3934,6 +4104,11 @@ function bindEvents() {
     saveState(state);
     syncImportPreset(activeBook);
     activeRun = '1';
+    collapsedDeckGroups.clear();
+    if ($('#deck-filter-run')) $('#deck-filter-run').value = '1';
+    if ($('#deck-filter-status')?.value === 'favorites') $('#deck-filter-status').value = 'all';
+    deckVisibleLimit = 300;
+    persistDeckFilters();
     sessionOverrideQueue = null;
     stage = 'recall';
     interpEditorOpen = false;
@@ -3944,12 +4119,19 @@ function bindEvents() {
     if (activeView === 'deck') {
       syncDeckFilterLabels();
       renderDeckList();
+      if ($('#deck-list')) $('#deck-list').scrollTop = 0;
     }
     if (activeView === 'stats') renderStats();
   });
 
   $('#run-select').addEventListener('change', (e) => {
     activeRun = e.target.value;
+    if ($('#deck-filter-run') && ['1', '2', '3', 'all'].includes(String(activeRun))) {
+      $('#deck-filter-run').value = String(activeRun);
+    }
+    if ($('#deck-filter-status')?.value === 'favorites') $('#deck-filter-status').value = 'all';
+    deckVisibleLimit = 300;
+    persistDeckFilters();
     sessionOverrideQueue = null;
     stage = 'recall';
     interpEditorOpen = false;
@@ -3957,6 +4139,10 @@ function bindEvents() {
     currentCard = null;
     refreshQueueAndCard(false);
     playStudyAudioSequence(currentCard, { withExample: true });
+    if (activeView === 'deck') {
+      renderDeckList();
+      if ($('#deck-list')) $('#deck-list').scrollTop = 0;
+    }
   });
 
   $('#settings-pop')?.addEventListener('toggle', () => {
@@ -4324,19 +4510,21 @@ function bindEvents() {
   });
 
   $('#deck-search').addEventListener('input', () => {
-    deckVisibleLimit = 200;
+    deckVisibleLimit = 300;
     persistDeckFilters();
     renderDeckList();
   });
   $('#deck-filter-run').addEventListener('change', () => {
-    deckVisibleLimit = 200;
+    deckVisibleLimit = 300;
     persistDeckFilters();
     renderDeckList();
+    if ($('#deck-list')) $('#deck-list').scrollTop = 0;
   });
   $('#deck-filter-status').addEventListener('change', () => {
-    deckVisibleLimit = 200;
+    deckVisibleLimit = 300;
     persistDeckFilters();
     renderDeckList();
+    if ($('#deck-list')) $('#deck-list').scrollTop = 0;
   });
   $('#deck-sort')?.addEventListener('change', () => {
     persistDeckFilters();

@@ -49,7 +49,7 @@ export function createDefaultState() {
     activeStage: 'recall',
     starDirection: 'star-to-bayer',
     sessionOverrideIds: [],
-    deckFilters: { search: '', run: 'all', status: 'all', sort: 'order' },
+    deckFilters: { search: '', run: '1', status: 'all', sort: 'order' },
     dailyGoal: 30,
     showIpaFront: true,
     showRespell: true,
@@ -146,7 +146,11 @@ export function loadState(now = Date.now()) {
       sessionOverrideIds: Array.isArray(parsed?.sessionOverrideIds) ? parsed.sessionOverrideIds.filter((x) => typeof x === 'string') : [],
       deckFilters: {
         search: typeof parsed?.deckFilters?.search === 'string' ? parsed.deckFilters.search : '',
-        run: ['all', '1', '2', '3'].includes(String(parsed?.deckFilters?.run)) ? String(parsed.deckFilters.run) : 'all',
+        run: ['all', '1', '2', '3'].includes(String(parsed?.deckFilters?.run))
+          ? String(parsed.deckFilters.run)
+          : ['1', '2', '3', 'all'].includes(String(parsed?.activeRun))
+          ? String(parsed.activeRun)
+          : '1',
         status: ['all', 'new', 'learning', 'mastered', 'stubborn', 'favorites'].includes(parsed?.deckFilters?.status) ? parsed.deckFilters.status : 'all',
         sort: ['order', 'hard', 'alpha', 'due'].includes(parsed?.deckFilters?.sort) ? parsed.deckFilters.sort : 'order',
       },

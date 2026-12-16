@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.32.3",
-  "note": "Hardened English story rendering against homonym and corrupted etymology data, added semantic validation for stored dictionary entries, and fixed decimal splitting in fetched narrative text."
+  "version": "0.32.4",
+  "note": "Restored themed scrollbars and gave the Deck view a dedicated scrollable list container, synced top-bar category selection with Deck filtering, and grouped Deck entries into collapsible category sections."
 }

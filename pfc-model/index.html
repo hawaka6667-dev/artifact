@@ -1,5 +1,5 @@
 <title>前额叶皮层模型 PFC</title>
-<meta name="claude:search" content="An interactive model of the human prefrontal cortex. Rotate a 3D brain, click PFC subregions such as dlPFC, vlPFC, OFC, vmPFC, ACC and frontal pole, or modelled deep structures such as the hippocampus, amygdala, caudate, nucleus accumbens, thalamus and VTA, to see functions and the circuits linking them. A basal ganglia section models the direct, indirect and hyperdirect pathways with a dopamine slider. A further section runs a ring-attractor working-memory simulation of a delayed-response trial with sliders for recurrent excitation, noise and dopamine. Bilingual Chinese and English, like a neuroanatomy atlas plus a computational neuroscience demo.">
+<meta name="claude:search" content="An interactive model of the human prefrontal cortex. Rotate a 3D brain, click PFC subregions such as dlPFC, vlPFC, OFC, vmPFC, ACC and frontal pole, or modelled deep structures such as the hippocampus, amygdala, caudate, nucleus accumbens, thalamus and VTA, to see functions and the circuits linking them. An autonomic section shows how the PFC and amygdala drive the sympathetic and parasympathetic systems. A basal ganglia section models the direct, indirect and hyperdirect pathways with a dopamine slider. A further section runs a ring-attractor working-memory simulation of a delayed-response trial with sliders for recurrent excitation, noise and dopamine. Bilingual Chinese and English, like a neuroanatomy atlas plus a computational neuroscience demo.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
@@ -86,6 +86,10 @@ table.loops{border-collapse:collapse;width:100%;font-size:13.5px;min-width:600px
 .loops th{font:600 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .clin{display:flex;flex-direction:column;gap:6px;padding-left:18px;margin:0;max-width:80ch}
 
+/* autonomic */
+.nowcell{display:grid;grid-template-columns:minmax(60px,1fr) 5.5em;gap:8px;align-items:center;font:12.5px var(--f-mono);font-variant-numeric:tabular-nums}
+.nowcell span{text-align:right}
+
 /* working memory */
 .bench{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:860px){.bench{grid-template-columns:minmax(0,1fr)}}
@@ -140,6 +144,7 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
           <button type="button" id="v-front" data-view="front"></button>
           <button type="button" id="t-deep" aria-pressed="false"></button>
           <button type="button" id="t-bg" aria-pressed="false"></button>
+          <button type="button" id="t-ans" aria-pressed="false"></button>
           <button type="button" id="t-circ" aria-pressed="false"></button>
         </div>
         <div class="tip" id="tip" hidden></div>
@@ -182,6 +187,31 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
     <div class="tablewrap"><table class="loops" id="loops"></table></div>
     <h3 class="sub" data-i="clinH"></h3>
     <ul class="clin" id="clin"></ul>
+  </section>
+
+  <section id="ans">
+    <div class="eyebrow" data-i="aEyebrow"></div>
+    <h2 data-i="aH"></h2>
+    <p class="lede" data-i="aLede"></p>
+    <div class="bench">
+      <div class="ctrls">
+        <div class="ctrl"><label for="s-thr"><b data-i="aThr"></b><span id="o-thr"></span></label>
+          <input type="range" id="s-thr" min="0" max="1" step="0.05" value="0.3"></div>
+        <div class="ctrl"><label for="s-apfc"><b data-i="aPfc"></b><span id="o-apfc"></span></label>
+          <input type="range" id="s-apfc" min="0" max="1" step="0.05" value="0.6"><small data-i="aPfcs"></small></div>
+        <div class="chips" id="ans-presets"></div>
+        <div class="verdict" id="ans-eff"></div>
+      </div>
+      <div class="bgviz">
+        <svg id="anssvg" viewBox="0 0 640 250" role="img" aria-label="Autonomic circuit"></svg>
+      </div>
+    </div>
+    <div class="tablewrap"><table class="loops" id="ans-org"></table></div>
+    <p class="hint" data-i="aHint"></p>
+    <h3 class="sub" data-i="aNotesH"></h3>
+    <ul class="clin" id="ans-notes"></ul>
+    <h3 class="sub" data-i="aClinH"></h3>
+    <ul class="clin" id="ans-clin"></ul>
   </section>
 
   <section id="wm">
@@ -238,6 +268,11 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
       <li>Schultz W, Dayan P, Montague PR (1997). A neural substrate of prediction and reward. <i>Science</i> 275.</li>
       <li>Schmitt LI et al. (2017). Thalamic amplification of cortical connectivity sustains attentional control. <i>Nature</i> 545.</li>
       <li>Menon V, Uddin LQ (2010). Saliency, switching, attention and control: a network model of insula function. <i>Brain Struct Funct</i> 214.</li>
+      <li>Benarroch EE (1993). The central autonomic network: functional organization, dysfunction, and perspective. <i>Mayo Clin Proc</i> 68.</li>
+      <li>Thayer JF, Lane RD (2000). A model of neurovisceral integration in emotion regulation and dysregulation. <i>J Affect Disord</i> 61.</li>
+      <li>Critchley HD (2005). Neural mechanisms of autonomic, affective, and cognitive integration. <i>J Comp Neurol</i> 493.</li>
+      <li>Arnsten AFT (2009). Stress signalling pathways that impair prefrontal cortex structure and function. <i>Nat Rev Neurosci</i> 10.</li>
+      <li>Ulrich-Lai YM, Herman JP (2009). Neural regulation of endocrine and autonomic stress responses. <i>Nat Rev Neurosci</i> 10.</li>
       <li>Albin RL, Young AB, Penney JB (1989). The functional anatomy of basal ganglia disorders. <i>Trends Neurosci</i> 12.</li>
       <li>Nambu A, Tokuno H, Takada M (2002). Functional significance of the cortico-subthalamo-pallidal "hyperdirect" pathway. <i>Neurosci Res</i> 43.</li>
       <li>Frank MJ, Seeberger LC, O'Reilly RC (2004). By carrot or by stick: cognitive reinforcement learning in parkinsonism. <i>Science</i> 306.</li>
@@ -272,13 +307,16 @@ const DEEP=[
   {id:'putamen',abbr:'Put',color:'#7aa8c8',shape:['ell',[0.25,-0.03,0.08],[0.065,0.08,0.15]],links:['gpe','gpi','snc','thal']},
   {id:'nacc',abbr:'NAc',color:'#cc6f9c',shape:['ell',[0.12,-0.15,0.27],[0.045,0.04,0.05]],links:['R:ofc','R:vmpfc','R:sgacc','vta','amyg','hipp']},
   {id:'thal',abbr:'Thal',color:'#4f9f83',shape:['ell',[0.08,0,-0.09],[0.065,0.07,0.13]],links:['R:dlpfc','R:ofc','R:fp','R:dmpfc','caudate']},
-  {id:'hyp',abbr:'Hyp',color:'#d4a032',shape:['ell',[0.04,-0.26,0.1],[0.035,0.04,0.055]],links:['R:vmpfc','R:sgacc','R:ofc','amyg']},
+  {id:'hyp',abbr:'Hyp',color:'#d4a032',shape:['ell',[0.04,-0.26,0.1],[0.035,0.04,0.055]],links:['R:vmpfc','R:sgacc','R:ofc','amyg','pag','rvlm']},
   {id:'stn',abbr:'STN',color:'#8a74cc',shape:['ell',[0.12,-0.21,-0.03],[0.022,0.018,0.035]],links:['R:vlpfc','R:dmpfc','gpe','gpi']},
   {id:'gpe',abbr:'GPe',color:'#5a8fd0',shape:['ell',[0.19,-0.04,0.03],[0.026,0.055,0.085]],links:['putamen','stn','gpi']},
   {id:'gpi',abbr:'GPi',color:'#2f5fa8',shape:['ell',[0.145,-0.07,0.0],[0.02,0.04,0.05]],links:['caudate','putamen','stn','thal']},
   {id:'snr',abbr:'SNr',color:'#7b6aa8',shape:['ell',[0.1,-0.34,-0.1],[0.045,0.018,0.05]],links:['caudate','thal','sc']},
   {id:'snc',abbr:'SNc',color:'#d9822b',shape:['ell',[0.1,-0.385,-0.1],[0.045,0.015,0.05]],links:['caudate','putamen']},
-  {id:'ins',abbr:'Ins',color:'#3faaa2',shape:['ell',[0.38,-0.06,0.08],[0.025,0.1,0.16]],links:['R:acc','R:ofc','amyg']},
+  {id:'pag',abbr:'PAG',color:'#b85c7a',shape:['ell',[0.03,-0.27,-0.235],[0.02,0.028,0.03]],links:['R:vmpfc','R:acc','amyg','hyp','rvlm']},
+  {id:'rvlm',abbr:'RVLM',color:'#d65a3a',shape:['ell',[0.04,-0.84,-0.34],[0.025,0.03,0.03]],links:['hyp','pag','nts','lc']},
+  {id:'nts',abbr:'NTS',color:'#4aa3b5',shape:['ell',[0.02,-0.86,-0.4],[0.02,0.02,0.025]],links:['ins','amyg','hyp','rvlm']},
+  {id:'ins',abbr:'Ins',color:'#3faaa2',shape:['ell',[0.38,-0.06,0.08],[0.025,0.1,0.16]],links:['R:acc','R:ofc','amyg','nts']},
   {id:'vta',abbr:'VTA',color:'#e07a35',shape:['ell',[0.04,-0.4,-0.12],[0.03,0.025,0.035]],links:['R:dlpfc','R:vmpfc','R:acc','nacc']},
   {id:'sc',abbr:'SC',color:'#999650',shape:['ell',[0.05,-0.18,-0.31],[0.03,0.025,0.03]],links:['R:fef']},
   {id:'lc',abbr:'LC',color:'#3a69b5',shape:['ell',[0.05,-0.58,-0.36],[0.018,0.022,0.03]],links:['R:dlpfc','R:acc','amyg','hipp']},
@@ -286,13 +324,26 @@ const DEEP=[
 ];
 const DEEPMAP=Object.fromEntries(DEEP.map(d=>[d.id,d]));
 const BG=['caudate','putamen','nacc','gpe','gpi','stn','snr','snc'];
+const ANS=['hyp','amyg','lc','ins','pag','rvlm','nts'];
 
 /* ---------- one dictionary per language ---------- */
 const I18N={
 zh:{
   brand:'前额叶皮层模型',eyebrow:'解剖 + 计算模型',h1:'前额叶皮层：分区、通路与工作记忆',
   lede:'前额叶皮层（PFC）位于额叶最前端，负责把目标保持在心里，并用它来调度其他脑区。上方是可旋转的分区模型，海马、杏仁核、纹状体、丘脑等皮层下结构也一起建了模；下方是一个能亲手调参数的工作记忆网络。',
-  anatH:'分区、深部结构与通路',deepBtn:'深部结构',bgBtn:'基底节',
+  anatH:'分区、深部结构与通路',deepBtn:'深部结构',bgBtn:'基底节',ansBtn:'自主神经',
+  aEyebrow:'计算模型',aH:'交感神经：从前额叶到心跳',
+  aLede:'交感神经负责“战斗或逃跑”：加快心率、升高血压、散大瞳孔、出汗、抑制消化，并通过肾上腺髓质释放肾上腺素。它受脑内的中枢自主网络控制：内侧前额叶（vmPFC、sgACC、ACC）和岛叶自上而下调节杏仁核与下丘脑，下丘脑和脑干（PAG、蓝斑、延髓腹外侧 RVLM）再把指令送到脊髓。副交感（迷走神经）作用相反，负责“休息和消化”。下面调威胁强度和前额叶控制，看两套系统如何变化。',
+  aThr:'威胁强度（杏仁核）',aPfc:'前额叶自上而下控制',aPfcs:'vmPFC / ACC 对杏仁核和下丘脑的抑制。强应激时儿茶酚胺会削弱它（倒 U 形）。',
+  aPre:{rest:'休息',threat:'威胁',stress:'强应激',reapp:'重新评价'},
+  aEff:'前额叶有效控制',aLane1:'交感',aLane2:'副交感',aAff:'内脏传入',aNE:'NE ⊣ PFC',
+  aCols:['器官 / 指标','交感','副交感','当前值'],
+  aOrg:{hr:{name:'心率',sym:'加快，收缩力增强（β1）',par:'减慢（迷走，M2）'},bp:{name:'平均动脉压',sym:'小动脉收缩，心输出量增加',par:'影响较小'},pupil:{name:'瞳孔直径',sym:'散大（α1，瞳孔开大肌）',par:'缩小（M3，动眼神经）'},sweat:{name:'皮肤电导（出汗）',sym:'汗腺由交感胆碱能纤维支配，出汗增加',par:'无支配'},gut:{name:'胃肠蠕动',sym:'抑制',par:'促进（迷走）'},cort:{name:'皮质醇（HPA 轴）',sym:'与交感同时被激活：CRH → ACTH → 肾上腺皮质；比神经反应慢，要数分钟',par:'—'}},
+  aHint:'试试：威胁 0.7、控制 0.6 时交感只是中度升高；把威胁推到 1.0，儿茶酚胺升高反过来削弱前额叶，有效控制从 0.6 掉到 0.3 左右，交感继续上升，形成正反馈。把控制拉到 1.0（重新评价）则明显压低反应。模型是教学简化，系数为演示而取。',
+  aNotesH:'解剖要点',aClinH:'临床对照',
+  aNotes:['交感节前神经元位于胸腰段脊髓（T1–L2）的中间外侧柱，节前纤维短，释放乙酰胆碱（烟碱受体）；节后纤维长，大多释放去甲肾上腺素，汗腺等少数例外，释放乙酰胆碱。','肾上腺髓质相当于一个特化的交感神经节，由节前纤维直接支配，把肾上腺素（约 80%）和去甲肾上腺素放入血液。','副交感来自脑干颅神经核（III、VII、IX、X）和骶髓 S2–S4，节前纤维长、节后纤维短，两级都释放乙酰胆碱；迷走神经（X）支配心、肺和大部分消化道。','前额叶经 vmPFC / sgACC → 下丘脑、PAG 影响自主输出，岛叶与 NTS 相连；内脏信号经 NTS 上行回到岛叶和杏仁核（内感受）。'],
+  aClin:['霍纳综合征：颈部交感通路中断，同侧瞳孔缩小、上睑下垂、面部少汗。','自主神经反射异常：T6 以上脊髓损伤后，损伤平面以下的刺激（如膀胱充盈）引起交感暴发，血压骤升。','心率变异性（HRV）偏低反映迷走调节偏弱，常见于抑郁、PTSD 和焦虑；它也被用作前额叶–自主神经调节的间接指标（Thayer & Lane 2000）。','嗜铬细胞瘤：肾上腺髓质肿瘤过量分泌儿茶酚胺，出现阵发性高血压、心悸和出汗。','迷走神经刺激已获批用于难治性癫痫和难治性抑郁。'],
+  
   bgEyebrow:'计算模型',bgH:'基底节：动作选择与三条通路',
   bgLede:'基底节不直接发出动作，而是给丘脑踩刹车或松刹车。输出核团 GPi/SNr 平时持续抑制丘脑；纹状体的直接通路（D1 神经元）抑制 GPi，松开刹车，让动作通过；间接通路（D2 神经元，经 GPe）和 STN 的超直接通路则加强刹车。下面让两个动作互相竞争：调多巴胺和 STN 驱动，看哪个动作被放行。',
   ca:'动作 A 的皮层驱动',cb:'动作 B 的皮层驱动',bda:'多巴胺（SNc）',bdas:'D1 神经元增益随多巴胺升高，D2 神经元增益降低。',bst:'STN 超直接通路驱动',bsts:'类似 stop-signal 时右侧额下回对 STN 的输入。',
@@ -331,6 +382,9 @@ zh:{
    vta:{name:'腹侧被盖区',full:'ventral tegmental area',loc:'中脑腹侧',func:['多巴胺神经元编码奖赏预测误差','中脑皮层通路调节前额叶工作记忆（D1 受体）'],note:'下方工作记忆模型里的“多巴胺”滑块，模拟的就是这条中脑皮层通路对 dlPFC 的倒 U 形调节。'},
    sc:{name:'上丘',full:'superior colliculus',loc:'中脑背侧（顶盖）',func:['把注意和眼睛转向刺激','执行眼跳指令'],note:'FEF 直接投射到上丘，也经尾状核和黑质间接控制它。'},
    lc:{name:'蓝斑',full:'locus coeruleus',loc:'脑桥背侧，第四脑室底',func:['全脑去甲肾上腺素的主要来源','调节警觉和觉醒水平'],note:'Arnsten 指出：适量去甲肾上腺素经 α2A 受体加强 dlPFC 网络；强烈应激时大量释放，经 α1 受体反而削弱前额叶，控制权转给杏仁核等更原始的回路。'},
+   pag:{name:'导水管周围灰质',full:'periaqueductal gray (PAG)',loc:'中脑，围绕中脑导水管',func:['整合防御反应：战斗、逃跑或僵住','接收杏仁核和前额叶输入，下行调控疼痛和交感输出'],note:'vmPFC 和 ACC 投射到 PAG。背外侧柱与主动防御（逃跑、血压升高）有关，腹外侧柱与被动僵住（血压下降）有关。'},
+   rvlm:{name:'延髓腹外侧头端',full:'rostral ventrolateral medulla (RVLM)',loc:'延髓腹外侧',func:['交感神经的前运动核团，直接驱动脊髓中间外侧柱','维持血压的紧张性交感驱动，接收下丘脑和 NTS 输入'],note:'压力感受器反射经 NTS 和尾端腹外侧延髓（CVLM）抑制 RVLM，血压升高时交感驱动随之下降。'},
+   nts:{name:'孤束核',full:'nucleus of the solitary tract (NTS)',loc:'延髓背侧',func:['内脏感觉的第一站：压力感受器、化学感受器、肠道信号','把信息送往岛叶、杏仁核、下丘脑和 RVLM，同时启动迷走反射'],note:'迷走神经传入纤维大多终止于此。NTS 与岛叶、杏仁核和下丘脑有直接联系，内脏状态由此影响情绪和决策。'},
    gpe:{name:'外侧苍白球',full:'globus pallidus externus (GPe)',loc:'苍白球外层，壳核内侧',func:['间接通路的中继：被 D2 神经元抑制，又抑制 STN 和 GPi','持续放电，为输出核团提供缓冲'],note:'GPe 与 STN 互相连接，构成起搏回路。帕金森病中这一回路出现异常的 β 频段（约 13–30 Hz）同步振荡。'},
    gpi:{name:'内侧苍白球',full:'globus pallidus internus (GPi)',loc:'苍白球内层，紧邻内囊',func:['基底节的主要输出核团之一，持续抑制丘脑','直接通路使它放电减少，丘脑解除抑制，动作得以放行'],note:'GPi 是治疗帕金森病和肌张力障碍的脑深部电刺激靶点之一。'},
    snr:{name:'黑质网状部',full:'substantia nigra pars reticulata (SNr)',loc:'中脑，大脑脚背侧',func:['与 GPi 并列的输出核团，抑制丘脑和上丘','控制眼跳：尾状核 → SNr → 上丘'],note:'尾状核经直接通路抑制 SNr，解除它对上丘的抑制，眼跳才发得出去，这是眼动环路的核心。'},
@@ -352,7 +406,19 @@ zh:{
 en:{
   brand:'Prefrontal cortex model',eyebrow:'Anatomy + computational model',h1:'The prefrontal cortex: areas, circuits and working memory',
   lede:'The prefrontal cortex (PFC) is the front of the frontal lobe. It keeps goals in mind and uses them to steer the rest of the brain. Above is a rotatable map of its subregions, with the hippocampus, amygdala, striatum, thalamus and other deep structures modelled alongside; below is a working-memory network you can tune yourself.',
-  anatH:'Subregions, deep structures and circuits',deepBtn:'Deep structures',bgBtn:'Basal ganglia',
+  anatH:'Subregions, deep structures and circuits',deepBtn:'Deep structures',bgBtn:'Basal ganglia',ansBtn:'Autonomic',
+  aEyebrow:'Computational model',aH:'The sympathetic system: from prefrontal cortex to heartbeat',
+  aLede:'The sympathetic system runs fight or flight: faster heart rate, higher blood pressure, dilated pupils, sweating, suppressed digestion, and adrenaline released from the adrenal medulla. It is controlled by the central autonomic network: medial PFC (vmPFC, sgACC, ACC) and insula regulate the amygdala and hypothalamus from the top down, and the hypothalamus and brainstem (PAG, locus coeruleus, rostral ventrolateral medulla, RVLM) pass the command to the spinal cord. The parasympathetic system (vagus nerve) does the opposite, handling rest and digest. Below, change threat and prefrontal control and watch both systems respond.',
+  aThr:'Threat (amygdala)',aPfc:'Prefrontal top-down control',aPfcs:'Inhibition of the amygdala and hypothalamus by vmPFC / ACC. Under strong stress catecholamines weaken it (inverted U).',
+  aPre:{rest:'Rest',threat:'Threat',stress:'Intense stress',reapp:'Reappraisal'},
+  aEff:'Effective PFC control',aLane1:'Sympathetic',aLane2:'Parasympathetic',aAff:'visceral afferents',aNE:'NE ⊣ PFC',
+  aCols:['Organ / measure','Sympathetic','Parasympathetic','Now'],
+  aOrg:{hr:{name:'Heart rate',sym:'Faster, stronger contraction (β1)',par:'Slower (vagus, M2)'},bp:{name:'Mean arterial pressure',sym:'Arteriolar constriction, higher cardiac output',par:'Little effect'},pupil:{name:'Pupil diameter',sym:'Dilates (α1, dilator muscle)',par:'Constricts (M3, oculomotor nerve)'},sweat:{name:'Skin conductance (sweating)',sym:'Sweat glands get sympathetic cholinergic fibres: more sweat',par:'No supply'},gut:{name:'Gut motility',sym:'Inhibits',par:'Promotes (vagus)'},cort:{name:'Cortisol (HPA axis)',sym:'Activated alongside: CRH → ACTH → adrenal cortex; slower than the neural response, taking minutes',par:'—'}},
+  aHint:'Try this: at threat 0.7 and control 0.6 the sympathetic response is only moderate. Push threat to 1.0 and the rising catecholamines weaken the PFC in turn, so effective control falls from 0.6 to about 0.3 while sympathetic output keeps climbing, a positive feedback loop. Raise control to 1.0 (reappraisal) and the response is clearly damped. A teaching simplification with coefficients chosen for the demo.',
+  aNotesH:'Anatomy in brief',aClinH:'Clinical correlates',
+  aNotes:['Sympathetic preganglionic neurons sit in the intermediolateral column of the thoracolumbar cord (T1–L2). Preganglionic fibres are short and release acetylcholine (nicotinic receptors); postganglionic fibres are long and mostly release noradrenaline, with exceptions such as sweat glands, which get acetylcholine.','The adrenal medulla is in effect a specialised sympathetic ganglion, driven directly by preganglionic fibres, and releases adrenaline (about 80%) and noradrenaline into the blood.','The parasympathetic system arises from brainstem cranial nerve nuclei (III, VII, IX, X) and sacral cord S2–S4. Preganglionic fibres are long and postganglionic short, and both stages use acetylcholine. The vagus (X) supplies the heart, lungs and most of the gut.','The PFC shapes autonomic output through vmPFC / sgACC → hypothalamus and PAG, and the insula connects to the NTS. Visceral signals return through the NTS to the insula and amygdala (interoception).'],
+  aClin:['Horner syndrome: interruption of the cervical sympathetic pathway causes a small pupil, drooping eyelid and reduced sweating on the same side of the face.','Autonomic dysreflexia: after spinal cord injury above T6, stimuli below the lesion (such as a full bladder) trigger a sympathetic surge and a sudden rise in blood pressure.','Low heart rate variability (HRV) reflects weak vagal regulation and is common in depression, PTSD and anxiety; it is also used as an indirect index of prefrontal-autonomic regulation (Thayer & Lane 2000).','Pheochromocytoma: a tumour of the adrenal medulla that over-secretes catecholamines, causing episodic hypertension, palpitations and sweating.','Vagus nerve stimulation is approved for treatment-resistant epilepsy and treatment-resistant depression.'],
+  
   bgEyebrow:'Computational model',bgH:'Basal ganglia: action selection and three pathways',
   bgLede:'The basal ganglia do not issue movements themselves; they press or release a brake on the thalamus. The output nuclei GPi/SNr normally inhibit the thalamus all the time. The direct pathway (striatal D1 neurons) inhibits GPi, releasing the brake so an action can pass; the indirect pathway (D2 neurons, via GPe) and the hyperdirect pathway through the STN strengthen the brake. Below, two actions compete: change dopamine and STN drive and see which one is released.',
   ca:'Cortical drive, action A',cb:'Cortical drive, action B',bda:'Dopamine (SNc)',bdas:'D1 neuron gain rises with dopamine and D2 neuron gain falls.',bst:'STN hyperdirect drive',bsts:'Like input from the right inferior frontal gyrus to the STN during a stop signal.',
@@ -391,6 +457,9 @@ en:{
    vta:{name:'Ventral tegmental area',full:'ventral tegmental area',loc:'Ventral midbrain',func:['Dopamine neurons signal reward prediction error','The mesocortical pathway tunes prefrontal working memory through D1 receptors'],note:'The dopamine slider in the working-memory model below stands for this mesocortical pathway and its inverted-U effect on dlPFC.'},
    sc:{name:'Superior colliculus',full:'superior colliculus',loc:'Dorsal midbrain (tectum)',func:['Orients attention and gaze toward stimuli','Executes saccade commands'],note:'The FEF projects to the colliculus directly, and also controls it indirectly through the caudate and substantia nigra.'},
    lc:{name:'Locus coeruleus',full:'locus coeruleus',loc:'Dorsal pons, floor of the fourth ventricle',func:['Main source of noradrenaline for the whole brain','Sets alertness and arousal'],note:'Arnsten showed that moderate noradrenaline strengthens dlPFC networks through α2A receptors, while the flood released under strong stress weakens PFC through α1 receptors and hands control to the amygdala and other older circuits.'},
+   pag:{name:'Periaqueductal gray',full:'periaqueductal gray (PAG)',loc:'Midbrain, around the cerebral aqueduct',func:['Integrates defensive responses: fight, flight or freezing','Receives amygdala and prefrontal input and controls pain and sympathetic output downstream'],note:'vmPFC and ACC project to the PAG. The dorsolateral column is tied to active defence (flight, rising blood pressure) and the ventrolateral column to passive freezing (falling blood pressure).'},
+   rvlm:{name:'Rostral ventrolateral medulla',full:'rostral ventrolateral medulla (RVLM)',loc:'Ventrolateral medulla',func:['Sympathetic premotor nucleus that drives the intermediolateral column directly','Maintains tonic sympathetic drive to hold blood pressure; receives hypothalamic and NTS input'],note:'The baroreceptor reflex inhibits the RVLM through the NTS and the caudal ventrolateral medulla (CVLM), so sympathetic drive falls when blood pressure rises.'},
+   nts:{name:'Nucleus of the solitary tract',full:'nucleus of the solitary tract (NTS)',loc:'Dorsal medulla',func:['First relay for visceral sensation: baroreceptors, chemoreceptors, gut signals','Sends information to the insula, amygdala, hypothalamus and RVLM, and starts vagal reflexes'],note:'Most vagal afferents end here. The NTS connects directly with the insula, amygdala and hypothalamus, which is how bodily state shapes emotion and decisions.'},
    gpe:{name:'Globus pallidus externus',full:'globus pallidus externus (GPe)',loc:'Outer pallidum, medial to the putamen',func:['Relay of the indirect pathway: inhibited by D2 neurons, it inhibits the STN and GPi','Fires tonically and buffers the output nuclei'],note:'GPe and the STN are reciprocally connected and form a pacemaker loop. In Parkinson\'s disease this loop shows abnormal beta-band (about 13–30 Hz) synchrony.'},
    gpi:{name:'Globus pallidus internus',full:'globus pallidus internus (GPi)',loc:'Inner pallidum, next to the internal capsule',func:['One of the two main output nuclei, tonically inhibiting the thalamus','The direct pathway lowers its firing, disinhibiting the thalamus so an action can go'],note:'GPi is a deep brain stimulation target for Parkinson\'s disease and dystonia.'},
    snr:{name:'Substantia nigra pars reticulata',full:'substantia nigra pars reticulata (SNr)',loc:'Midbrain, dorsal to the cerebral peduncle',func:['Output nucleus alongside GPi, inhibiting the thalamus and superior colliculus','Controls saccades: caudate → SNr → superior colliculus'],note:'The caudate inhibits the SNr through the direct pathway, lifting its inhibition of the colliculus so a saccade can be made; this is the core of the oculomotor loop.'},
@@ -528,11 +597,11 @@ const NCOL=Object.fromEntries(Object.entries(NEUTRAL).map(([k,v])=>[k,hex(v)]));
 const RCOL=Object.fromEntries(REGIONS.map(r=>[r.id,hex(r.color)]));
 const dimTo=hex('#d3cec7');
 const linksOf=id=>(RMAP[id]||DEEPMAP[id]||{links:[]}).links;
-const translucent=()=>circuits||deepOn||bgOn;
+const translucent=()=>circuits||deepOn||bgOn||ansOn;
 function paint(){
   const c=new THREE.Color(),tr=translucent();
   const focusR=new Set([selected]);for(const l of linksOf(selected))if(l.startsWith('R:'))focusR.add(l.slice(2));
-  const focusD=new Set([selected,...linksOf(selected)]);if(bgOn)for(const b of BG)focusD.add(b);
+  const focusD=new Set([selected,...linksOf(selected)]);if(bgOn)for(const b of BG)focusD.add(b);if(ansOn){for(const b of ANS)focusD.add(b);for(const r of ['vmpfc','sgacc','acc','ofc'])focusR.add(r)}
   for(const d of DEEP){const o=deepObjs[d.id],f=focusD.has(d.id);
     o.mat.opacity=!tr?1:(f?1:0.35);o.mat.depthWrite=!tr||f;
     o.mat.emissiveIntensity=d.id===selected?0.35:(d.id===hovered?0.22:0);
@@ -577,12 +646,13 @@ function buildCircuits(){
   updateLabelText();
 }
 function updateLabelText(){for(const it of labelItems){it.el.textContent=it.id.startsWith('R:')?RMAP[it.id.slice(2)].abbr:lname(it.id)}}
-let deepOn=false,bgOn=false;
+let deepOn=false,bgOn=false,ansOn=false;
 function applyVisual(){
   const on=translucent();
   document.getElementById('t-circ').setAttribute('aria-pressed',circuits);
   document.getElementById('t-deep').setAttribute('aria-pressed',deepOn);
   document.getElementById('t-bg').setAttribute('aria-pressed',bgOn);
+  document.getElementById('t-ans').setAttribute('aria-pressed',ansOn);
   mat.transparent=on;mat.opacity=on?0.2:1;mat.depthWrite=!on;mat.needsUpdate=true;
   grey.opacity=on?0.12:1;grey.depthWrite=!on;grey.needsUpdate=true;
   left.visible=on?false:leftWanted;
@@ -591,6 +661,7 @@ function applyVisual(){
 function setCircuits(on){circuits=on;applyVisual()}
 function setDeep(on){deepOn=on;applyVisual()}
 function setBg(on){bgOn=on;applyVisual()}
+function setAns(on){ansOn=on;applyVisual()}
 
 /* views */
 let leftWanted=true, tween=null;
@@ -668,6 +739,7 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.data
 document.getElementById('t-circ').onclick=()=>setCircuits(!circuits);
 document.getElementById('t-deep').onclick=()=>setDeep(!deepOn);
 document.getElementById('t-bg').onclick=()=>setBg(!bgOn);
+document.getElementById('t-ans').onclick=()=>setAns(!ansOn);
 
 function resize(){const w=viewer.clientWidth,h=viewer.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(viewer);
@@ -841,6 +913,69 @@ function renderBG(){
 }
 buildBG();
 
+/* ---------- autonomic model ---------- */
+const ANSP={thr:0.3,pfc:0.6},ansN={},ansE=[],ansLab={};
+const ORG=[
+  {id:'hr',max:180,f:(S,P)=>60+110*S-12*P,u:'bpm',d:0},
+  {id:'bp',max:140,f:(S,P)=>85+45*S,u:'mmHg',d:0},
+  {id:'pupil',max:8,f:(S,P)=>2.5+4.5*S,u:'mm',d:1},
+  {id:'sweat',max:12,f:(S,P)=>2+10*S,u:'\u00b5S',d:1},
+  {id:'gut',max:100,f:(S,P)=>100*P*(1-0.7*S),u:'%',d:0},
+  {id:'cort',max:4,f:(S,P)=>1+3*S,u:'\u00d7',d:1}
+];
+function buildANS(){
+  const svg=document.getElementById('anssvg');
+  const edge=(d,inh,src,dash)=>{const e=mk('path',{d,fill:'none','stroke-width':1.7,'marker-end':inh?'url(#bh)':'url(#ah)'},svg);
+    e.style.stroke=inh?'var(--warn)':'var(--accent)';if(dash)e.setAttribute('stroke-dasharray','5 4');ansE.push({e,src})};
+  const node=(key,label,x,y,w)=>{const r=mk('rect',{x,y,width:w,height:34,rx:3},svg);r.style.fill='var(--surface)';r.style.stroke='var(--line)';
+    const t=mk('text',{x:x+w/2,y:y+15,'text-anchor':'middle'},svg);t.textContent=label;
+    const b=mk('rect',{x:x+4,y:y+25,width:0,height:4,rx:1},svg);b.style.fill='var(--accent)';ansN[key]={b,w:w-8}};
+  const lab=(x,y,txt,key)=>{const t=mk('text',{x,y,class:'mut'},svg);if(txt)t.textContent=txt;if(key)ansLab[key]=t;return t};
+  ansLab.l1=lab(8,11,'','l1');ansLab.l2=lab(8,166,'','l2');
+  node('pfc','PFC',8,52,60);node('amy','Amy',96,14,56);node('hyp','Hyp',96,90,56);node('stem','PAG\u00b7LC\u00b7RVLM',184,52,100);
+  node('sc','IML T1\u2013L2',316,52,84);node('gang','Ganglia',432,52,64);node('org','Organs',512,14,120);node('adr','Adrenal',512,90,120);
+  node('nts','NTS\u00b7NA\u00b7DMV',184,176,100);node('vag','Vagus X',316,176,84);node('orgp','Organs',512,176,120);
+  edge('M68,69L96,38',1,'pfc');edge('M68,75L96,104',1,'pfc');edge('M124,48V90',0,'amy');
+  edge('M152,31L184,60',0,'amy');edge('M152,107L184,75',0,'hyp');
+  edge('M284,69H316',0,'stem');edge('M400,69H432',0,'sc');edge('M496,69L512,40',0,'gang');edge('M358,86V107H512',0,'sc');
+  edge('M234,52V8H38V52',1,'stem',1);
+  edge('M284,193H316',0,'nts');edge('M400,193H512',0,'vag');edge('M572,210V236H234V210',0,'orgp',1);
+  lab(402,62,'ACh');lab(497,52,'NE');lab(440,103,'ACh');lab(444,187,'ACh');
+  ansLab.ne=lab(162,24,'');ansLab.aff=lab(340,232,'');
+}
+function ansCalc(){
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  let eff=ANSP.pfc,S=0;
+  for(let k=0;k<80;k++){const n=cl(ANSP.thr*(1-0.7*eff)+0.05,0,1);S=0.5*S+0.5*n;eff=ANSP.pfc*(1-0.75*cl((S-0.5)/0.5,0,1))}
+  const P=cl(1.1-1.1*S,0.05,1);
+  return{S,P,eff,amy:ANSP.thr,hyp:cl(ANSP.thr*(1-0.4*eff)+0.1*S,0,1)};
+}
+function ansUpdate(){
+  const r=ansCalc(),t=T();
+  const val={pfc:r.eff,amy:r.amy,hyp:r.hyp,stem:r.S,sc:r.S,gang:r.S,org:r.S,adr:r.S,nts:r.P,vag:r.P,orgp:r.P};
+  for(const k in val)ansN[k].b.setAttribute('width',Math.max(0,ansN[k].w*Math.min(1,val[k])));
+  for(const x of ansE)x.e.setAttribute('stroke-opacity',(0.25+0.75*Math.min(1,val[x.src]||0)).toFixed(2));
+  for(const o of ORG){const v=o.f(r.S,r.P),a=document.getElementById('oa-'+o.id),b=document.getElementById('ov-'+o.id);
+    if(a)a.style.width=Math.max(0,Math.min(100,v/o.max*100))+'%';if(b)b.textContent=v.toFixed(o.d)+' '+o.u}
+  const e=document.getElementById('ans-eff');e.textContent=`${t.aEff}: ${r.eff.toFixed(2)} / ${ANSP.pfc.toFixed(2)}`;e.className='verdict '+(r.eff<ANSP.pfc-0.1?'bad':'ok');
+  document.getElementById('o-thr').textContent=ANSP.thr.toFixed(2);document.getElementById('o-apfc').textContent=ANSP.pfc.toFixed(2);
+}
+for(const [id,k] of [['s-thr','thr'],['s-apfc','pfc']])document.getElementById(id).addEventListener('input',e=>{ANSP[k]=+e.target.value;ansUpdate()});
+const ANSPRE={rest:{thr:.1,pfc:.6},threat:{thr:.7,pfc:.6},stress:{thr:1,pfc:.6},reapp:{thr:.7,pfc:1}};
+function renderANS(){
+  const t=T();
+  ansLab.l1.textContent=t.aLane1;ansLab.l2.textContent=t.aLane2;ansLab.ne.textContent=t.aNE;ansLab.aff.textContent=t.aAff;
+  const pr=document.getElementById('ans-presets');pr.innerHTML='';
+  for(const k of Object.keys(ANSPRE)){const b=document.createElement('button');b.type='button';b.className='chip';b.id='ap-'+k;b.textContent=t.aPre[k];
+    b.onclick=()=>{Object.assign(ANSP,ANSPRE[k]);document.getElementById('s-thr').value=ANSP.thr;document.getElementById('s-apfc').value=ANSP.pfc;ansUpdate()};pr.appendChild(b)}
+  document.getElementById('ans-org').innerHTML='<thead><tr>'+t.aCols.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr></thead><tbody>'+
+    ORG.map(o=>{const x=t.aOrg[o.id];return `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.sym)}</td><td>${esc(x.par)}</td><td><div class="nowcell"><div class="track"><i id="oa-${o.id}"></i></div><span id="ov-${o.id}"></span></div></td></tr>`}).join('')+'</tbody>';
+  document.getElementById('ans-notes').innerHTML=t.aNotes.map(c=>`<li>${esc(c)}</li>`).join('');
+  document.getElementById('ans-clin').innerHTML=t.aClin.map(c=>`<li>${esc(c)}</li>`).join('');
+  ansUpdate();
+}
+buildANS();
+
 /* ---------- i18n apply ---------- */
 function applyLang(){
   const t=T();document.documentElement.lang=lang==='zh'?'zh-CN':'en';
@@ -849,8 +984,9 @@ function applyLang(){
   document.getElementById('t-circ').textContent=t.circ;
   document.getElementById('t-deep').textContent=t.deepBtn;
   document.getElementById('t-bg').textContent=t.bgBtn;
+  document.getElementById('t-ans').textContent=t.ansBtn;
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
-  renderCard();renderChips();updateLabelText();updateReadout();drawRing();renderBG();
+  renderCard();renderChips();updateLabelText();updateReadout();drawRing();renderBG();renderANS();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('pfc-lang',lang)}catch(e){};applyLang()});
 

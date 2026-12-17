@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest v0.34.1 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.34.1" />
+  <title>VocabTest v0.35.0 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.35.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -14,7 +14,7 @@
         <div class="canvas-top-left">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
-          <span id="app-version-badge" class="proto-tag">v0.34.1</span>
+          <span id="app-version-badge" class="proto-tag">v0.35.0</span>
 
           <select id="book-select" class="top-select" aria-label="Select Book">
             <option value="astro">Astronomy &amp; Stars (257)</option>
@@ -53,6 +53,7 @@
           </button>
 
           <button type="button" class="nav-btn share-url-btn" id="btn-share-url" title="Copy shareable link to current page or card">🔗 Share</button>
+          <button type="button" class="nav-btn issue-open-btn" id="btn-issue-open" title="Report a bug, content fix, or feature request">⚑ Issue</button>
 
           <details class="settings-pop" id="settings-pop">
             <summary class="nav-btn" id="nav-settings-summary" title="界面语言、字体与显示设置">⚙ 设置</summary>
@@ -452,7 +453,10 @@
           <div class="panel-card ref-audit-col">
             <div class="panel-head">
               <h3 id="lbl-app-audit-title">App Self-Audit &amp; Engineering Log</h3>
-              <span class="badge badge-sky">Dev Self-Audit</span>
+              <div class="btn-row" style="margin-top:0">
+                <button type="button" class="mini-tool-btn" id="btn-audit-report-issue">⚑ Issue</button>
+                <span class="badge badge-sky">Dev Self-Audit</span>
+              </div>
             </div>
             <div id="app-audit-checks" class="audit-checks-grid"></div>
             <div class="pop-divider" style="margin:8px 0"></div>
@@ -503,6 +507,57 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.34.1"></script>
+  <div id="issue-modal" class="issue-modal hidden" role="dialog" aria-modal="true" aria-labelledby="lbl-issue-modal-title">
+    <div class="issue-modal-card">
+      <header class="issue-modal-head">
+        <div class="issue-modal-head-copy">
+          <div class="issue-modal-title-row">
+            <h3 id="lbl-issue-modal-title">Submit an Issue</h3>
+            <a id="link-issue-browse" class="issue-browse-link" href="https://github.com/hawaka6667-dev/artifact/issues" target="_blank" rel="noopener noreferrer">View Issues ↗</a>
+          </div>
+          <p id="lbl-issue-modal-sub" class="muted">Auto-attaches app version and current page/card context to GitHub Issues or Markdown.</p>
+        </div>
+        <button type="button" id="btn-issue-close" class="settings-close" aria-label="Close">×</button>
+      </header>
+      <div class="issue-modal-body">
+        <div class="issue-row-top">
+          <label class="issue-field issue-field-type">
+            <span id="lbl-issue-type">Type</span>
+            <select id="issue-type">
+              <option value="bug">🐛 Bug / Defect</option>
+              <option value="content">📖 Vocab / Content Fix</option>
+              <option value="feature">✨ Feature Request</option>
+              <option value="ui">🎨 UI / Layout</option>
+            </select>
+          </label>
+          <label class="issue-field issue-field-title">
+            <span class="issue-title-head">
+              <span id="lbl-issue-title">Title</span>
+              <button type="button" id="btn-issue-use-card" class="mini-tool-btn issue-insert-card-btn hidden">Insert current card</button>
+            </span>
+            <input id="issue-title" type="text" maxlength="140" placeholder="Short summary, e.g. [LaTeX] \alpha grid display..." />
+          </label>
+        </div>
+        <label class="issue-field">
+          <span id="lbl-issue-body">Details</span>
+          <textarea id="issue-body" rows="5" placeholder="Describe steps to reproduce, expected behavior, or vocabulary correction..."></textarea>
+        </label>
+        <label class="pop-row issue-ctx-toggle">
+          <input type="checkbox" id="issue-include-context" checked />
+          <span id="lbl-issue-include-ctx">Include current page &amp; card context (version, route, book/card, theme)</span>
+        </label>
+        <pre id="issue-context-preview" class="issue-context-preview"></pre>
+      </div>
+      <footer class="issue-modal-foot">
+        <div class="issue-foot-actions">
+          <button type="button" id="btn-issue-github" class="primary-btn">↗ Submit on GitHub Issues</button>
+          <button type="button" id="btn-issue-copy" class="secondary-btn">📋 Copy Markdown</button>
+        </div>
+        <span id="issue-status-msg" class="feedback-msg"></span>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js?v=0.35.0"></script>
 </body>
 </html>

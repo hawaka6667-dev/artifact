@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.35.0 (2026-12-17)
+- **GitHub Issue Reporter Module (`index.html`, `styles.css`, `src/app.js`, `src/i18n.js`)**:
+  - Added a `⚑ Issue` trigger in the topbar (`#btn-issue-open`) and Dev Audit header (`#btn-audit-report-issue`), plus `?issue=1` / `#/issue` deep-link support.
+  - Added an interactive `#issue-modal` with Issue Type (`Bug`, `Vocab/Content Fix`, `Feature Request`, `UI/Layout`), quick card-tag insertion, auto-captured environment/route/card context preview, `↗ Submit on GitHub Issues` (pre-filled `/issues/new` URL dynamically resolved for GitHub Pages repos), `📋 Copy Markdown`, and `View Issues ↗`.
+
 ## v0.34.1 (2026-12-16)
 - **Compact Header & Unified Deck Control Strip (`index.html`, `styles.css`, `src/app.js`, `src/i18n.js`)**:
   - Hidden the Study-only HUD (`.canvas-top-right`) when viewing Deck, Stats, Import, or Dev Audit, keeping `.canvas-topbar` on a single slim line.

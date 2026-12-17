@@ -7,9 +7,9 @@ import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.34.1';
-import { I18N, tr } from './i18n.js?v=0.34.1';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.34.1';
+import { APP_VERSION } from './version.js?v=0.35.0';
+import { I18N, tr } from './i18n.js?v=0.35.0';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.35.0';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.34.1';
+} from './srs.js?v=0.35.0';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.34.1';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.34.1';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.34.1';
+} from './speech.js?v=0.35.0';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.35.0';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.35.0';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -983,7 +983,8 @@ function parseRouteFromLocation() {
   const hasRoute = Boolean(
     hasHashRoute || book || run || view || word || layout || status || sort || q !== null || routeStage || lang
   );
-  return { hasRoute, book, run, view, word, layout, status, sort, q, stage: routeStage, lang };
+  const issue = getParam('issue') === '1' || segs.includes('issue');
+  return { hasRoute: hasRoute || issue, book, run, view, word, layout, status, sort, q, stage: routeStage, lang, issue };
 }
 
 function buildRouteHash() {
@@ -1344,6 +1345,10 @@ function applyUiLang(lang) {
   $('#deck-density-wrap')?.setAttribute('title', tr(norm, 'deckZoomTitle'));
   setText('#btn-share-url', tr(norm, 'shareUrlBtn'));
   $('#btn-share-url')?.setAttribute('title', tr(norm, 'shareUrlTitle'));
+  setText('#btn-issue-open', tr(norm, 'issueOpenBtn'));
+  $('#btn-issue-open')?.setAttribute('title', tr(norm, 'issueOpenTitle'));
+  setText('#btn-audit-report-issue', tr(norm, 'issueOpenBtn'));
+  syncIssueModalText();
   setText('#btn-mem-copy', norm === 'en' ? 'Copy Report' : '复制报告');
   const goalOpts = $('#daily-goal-select')?.options;
   if (goalOpts) {
@@ -4572,6 +4577,118 @@ function renderRefView() {
   `;
 }
 
+function resolveGithubRepoSlug() {
+  const host = String(window.location.hostname || '').toLowerCase();
+  const pathSegs = String(window.location.pathname || '').split('/').filter(Boolean);
+  if (host.endsWith('.github.io')) {
+    const owner = host.slice(0, -'.github.io'.length);
+    if (owner && pathSegs.length && pathSegs[0] !== 'vocab-test') {
+      return `${owner}/${pathSegs[0]}`;
+    }
+  }
+  return 'hawaka6667-dev/artifact';
+}
+
+function buildIssueContextLines() {
+  const cfg = getBookCfg(activeBook);
+  const runLabel = activeRun === 'all' ? cfg.runs.all : cfg.runs[activeRun] || activeRun;
+  const lines = [
+    `- App: VocabTest v${APP_VERSION}`,
+    `- View: ${activeView}${activeView === 'deck' ? ` (${deckLayout})` : ''}`,
+    `- Book / Cat: ${activeBook} (${cfg.name}) · ${runLabel}`,
+  ];
+  if (currentCard) {
+    lines.push(`- Card: ${currentCard.word}${currentCard.latexCmd ? ` (${currentCard.latexCmd})` : ''} [${currentCard.id}]`);
+  }
+  lines.push(`- UI / Theme: ${uiLang()} · ${state.theme || 'claude-dark'}`);
+  lines.push(`- Viewport: ${window.innerWidth}×${window.innerHeight}`);
+  lines.push(`- Route: ${window.location.href}`);
+  return lines;
+}
+
+function syncIssueContextPreview() {
+  const pre = $('#issue-context-preview');
+  const includeCtx = $('#issue-include-context')?.checked ?? true;
+  if (pre) {
+    pre.classList.toggle('hidden', !includeCtx);
+    if (includeCtx) pre.textContent = buildIssueContextLines().join('\n');
+  }
+  const useCardBtn = $('#btn-issue-use-card');
+  if (useCardBtn) {
+    useCardBtn.classList.toggle('hidden', !currentCard);
+  }
+}
+
+function syncIssueModalText() {
+  const lang = uiLang();
+  const repoSlug = resolveGithubRepoSlug();
+  const setText = (sel, val) => {
+    const el = $(sel);
+    if (el) el.textContent = val;
+  };
+  setText('#lbl-issue-modal-title', tr(lang, 'issueModalTitle'));
+  setText('#lbl-issue-modal-sub', tr(lang, 'issueModalSub'));
+  setText('#link-issue-browse', tr(lang, 'issueBrowseBtn'));
+  $('#link-issue-browse')?.setAttribute('href', `https://github.com/${repoSlug}/issues?q=is%3Aissue+vocab-test`);
+  setText('#lbl-issue-type', tr(lang, 'issueTypeLabel'));
+  const tMap = tr(lang, 'issueTypes') || {};
+  const tSel = $('#issue-type');
+  if (tSel?.options) {
+    for (const opt of tSel.options) {
+      if (tMap[opt.value]) opt.textContent = tMap[opt.value];
+    }
+  }
+  setText('#lbl-issue-title', tr(lang, 'issueTitleLabel'));
+  if ($('#issue-title')) $('#issue-title').placeholder = tr(lang, 'issueTitlePh');
+  setText('#lbl-issue-body', tr(lang, 'issueBodyLabel'));
+  if ($('#issue-body')) $('#issue-body').placeholder = tr(lang, 'issueBodyPh');
+  setText('#lbl-issue-include-ctx', tr(lang, 'issueIncludeCtx'));
+  setText('#btn-issue-use-card', tr(lang, 'issueUseCardBtn'));
+  setText('#btn-issue-github', tr(lang, 'issueSubmitGithub'));
+  setText('#btn-issue-copy', tr(lang, 'issueCopyMd'));
+  syncIssueContextPreview();
+}
+
+function openIssueModal() {
+  const modal = $('#issue-modal');
+  if (!modal) return;
+  syncIssueModalText();
+  if ($('#issue-status-msg')) $('#issue-status-msg').textContent = '';
+  modal.classList.remove('hidden');
+  $('#issue-title')?.focus();
+}
+
+function closeIssueModal() {
+  $('#issue-modal')?.classList.add('hidden');
+}
+
+function buildIssuePayload() {
+  const lang = uiLang();
+  const typeVal = $('#issue-type')?.value || 'bug';
+  const typeMap = tr(lang, 'issueTypes') || {};
+  const typeLabel = typeMap[typeVal] || typeVal;
+  const rawTitle = ($('#issue-title')?.value || '').trim();
+  const rawBody = ($('#issue-body')?.value || '').trim();
+  const includeCtx = $('#issue-include-context')?.checked ?? true;
+
+  const prefix = `[VocabTest v${APP_VERSION}]`;
+  const title = rawTitle
+    ? rawTitle.startsWith('[VocabTest')
+      ? rawTitle
+      : `${prefix} ${rawTitle}`
+    : `${prefix} ${typeLabel}`;
+
+  const sections = [`**Type:** ${typeLabel}`];
+  if (rawBody) sections.push(rawBody);
+  if (includeCtx) {
+    sections.push(`### Context\n${buildIssueContextLines().join('\n')}`);
+  }
+  const body = sections.join('\n\n');
+  const labelMap = { bug: 'bug', content: 'content', feature: 'enhancement', ui: 'ui' };
+  const labels = ['vocab-test', labelMap[typeVal]].filter(Boolean).join(',');
+  return { rawTitle, rawBody, title, body, labels };
+}
+
 function positionSettingsPopover() {
   const pop = $('#settings-pop');
   const menu = pop?.querySelector('.pop-menu');
@@ -4622,6 +4739,59 @@ function bindEvents() {
       }
     } catch {
       window.prompt(lang === 'en' ? 'Copy share link:' : '复制分享链接：', window.location.href);
+    }
+  });
+  $('#btn-issue-open')?.addEventListener('click', openIssueModal);
+  $('#btn-audit-report-issue')?.addEventListener('click', openIssueModal);
+  $('#btn-issue-close')?.addEventListener('click', closeIssueModal);
+  $('#issue-modal')?.addEventListener('click', (e) => {
+    if (e.target === $('#issue-modal')) closeIssueModal();
+  });
+  $('#issue-include-context')?.addEventListener('change', syncIssueContextPreview);
+  $('#btn-issue-use-card')?.addEventListener('click', () => {
+    if (!currentCard) return;
+    const titleEl = $('#issue-title');
+    if (!titleEl) return;
+    const cardTag = `[${activeBook}] ${currentCard.latexCmd || currentCard.word}: `;
+    if (!titleEl.value.includes(currentCard.word)) {
+      titleEl.value = `${cardTag}${titleEl.value}`.slice(0, 140);
+    }
+    titleEl.focus();
+  });
+  $('#btn-issue-github')?.addEventListener('click', () => {
+    const lang = uiLang();
+    const msgEl = $('#issue-status-msg');
+    const payload = buildIssuePayload();
+    if (!payload.rawTitle && !payload.rawBody) {
+      if (msgEl) msgEl.textContent = tr(lang, 'issueNeedInput');
+      $('#issue-title')?.focus();
+      return;
+    }
+    const repoSlug = resolveGithubRepoSlug();
+    const params = new URLSearchParams({
+      title: payload.title,
+      body: payload.body.slice(0, 5500),
+      labels: payload.labels,
+    });
+    const url = `https://github.com/${repoSlug}/issues/new?${params.toString()}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    if (msgEl) msgEl.textContent = tr(lang, 'issueOpenedMsg');
+  });
+  $('#btn-issue-copy')?.addEventListener('click', async () => {
+    const lang = uiLang();
+    const msgEl = $('#issue-status-msg');
+    const payload = buildIssuePayload();
+    if (!payload.rawTitle && !payload.rawBody) {
+      if (msgEl) msgEl.textContent = tr(lang, 'issueNeedInput');
+      $('#issue-title')?.focus();
+      return;
+    }
+    const md = `# ${payload.title}\n\n${payload.body}`;
+    try {
+      await navigator.clipboard.writeText(md);
+      if (msgEl) msgEl.textContent = tr(lang, 'issueCopiedMsg');
+    } catch {
+      window.prompt(lang === 'en' ? 'Copy Issue Markdown:' : '复制 Issue Markdown：', md);
     }
   });
   $$('.settings-tab').forEach((btn) =>
@@ -5308,6 +5478,10 @@ function bindEvents() {
   });
 
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !$('#issue-modal')?.classList.contains('hidden')) {
+      closeIssueModal();
+      return;
+    }
     if (e.key === 'Escape' && !$('#illus-lightbox')?.classList.contains('hidden')) {
       closeIllusLightbox();
       return;
@@ -5407,6 +5581,9 @@ function init() {
   refreshQueueAndCard(true);
   if (!hasInitialRoute || !window.location.hash.startsWith('#/')) {
     syncUrlFromState({ replace: true });
+  }
+  if (hasInitialRoute && parseRouteFromLocation().issue) {
+    openIssueModal();
   }
   if (activeView === 'study' && currentCard) {
     playStudyAudioSequence(currentCard, { withExample: true });

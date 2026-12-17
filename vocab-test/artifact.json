@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.34.1",
-  "note": "Compacted the top workspace bar and unified the Deck toolbar + management controls into a slim bar, hiding the Study HUD outside Study view to maximize Deck card list area."
+  "version": "0.35.0",
+  "note": "Added a GitHub Issue reporter modal (#btn-issue-open in topbar and Dev Audit) that auto-captures app version, route, book/category, active card, and theme to open pre-filled GitHub Issues or copy Markdown."
 }

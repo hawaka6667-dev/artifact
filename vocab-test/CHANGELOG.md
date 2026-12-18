@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.36.3 (2026-12-18)
+- **Complete LaTeX Etymology (`src/app.js`, `data/latex_deck.js`)**:
+  - Promoted `Math History` / notation-origin examples into the visible card etymology panel before falling back to live Wikipedia context.
+  - Added bundled origin notes for every LaTeX card that still lacked one, including the number systems and all Cat 4 operators/scripts, so all 141 symbols now explain their notation or name origin without requiring an external search.
+
 ## v0.36.2 (2026-12-18)
 - **MathML Core Fence & Typography Audit (`src/latex_formulas.js`, `data/latex_deck.js`)**:
   - Annotated opening/closing fences (`\lvert`/`\rvert`, `\lVert`/`\rVert`, `\langle`/`\rangle`, `\lfloor`/`\rfloor`, `\lceil`/`\rceil`, `\{`/`\}`, `(`/`)`, `[`/`]`, `\left`/`\right`, and paired bare `|` / `\|`) with explicit `form="prefix"`/`form="postfix"` and tight `lspace`/`rspace` attributes so expressions like `\lvert z \rvert` and `\frac{d}{dx}|x|` no longer render an infix whitespace gap (`|z |`).

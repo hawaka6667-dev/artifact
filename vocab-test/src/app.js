@@ -2,14 +2,14 @@ import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { REGIONS_DECK } from '../data/regions_deck.js';
 import { NEURO_DECK } from '../data/neuro_deck.js';
-import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.36.2';
+import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.36.3';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.36.2';
-import { I18N, tr } from './i18n.js?v=0.36.2';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.36.2';
+import { APP_VERSION } from './version.js?v=0.36.3';
+import { I18N, tr } from './i18n.js?v=0.36.3';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.36.3';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.36.2';
+} from './srs.js?v=0.36.3';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.36.2';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.36.2';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.36.2';
+} from './speech.js?v=0.36.3';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.36.3';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.36.3';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -2766,7 +2766,27 @@ function renderCurrentCard() {
 
   const etymWrap = $('#card-etym-wrap');
   if (etymWrap) {
-    const realEtyms = (lex.etym || []).filter((et) => et && et.source !== 'Geo Atlas' && String(et.text || '').trim());
+    const seenEtymTexts = new Set();
+    const storedEtyms = lex.etym || [];
+    const hasStoredEnglishEtym = storedEtyms.some((et) =>
+      String(et?.text || '').trim() && !/[\u4e00-\u9fff]/.test(String(et.text))
+    );
+    const realEtyms = [
+      ...storedEtyms,
+      ...(
+        card.kind === 'latex' && !hasStoredEnglishEtym
+          ? (lex.examples || [])
+              .filter((ex) => /math history|notation (?:history|origin)|etymology|symbol history/i.test(String(ex?.source || '')))
+              .map((ex) => ({ source: ex.source, text: ex.en, url: ex.url || '' }))
+          : []
+      ),
+    ].filter((et) => {
+      const text = String(et?.text || '').trim();
+      const key = text.toLocaleLowerCase();
+      if (!et || et.source === 'Geo Atlas' || !text || seenEtymTexts.has(key)) return false;
+      seenEtymTexts.add(key);
+      return true;
+    });
     const showStoryDirect =
       state.showMetaPanel !== false &&
       !(hideSpoilerStage1 && stage === 'recall');

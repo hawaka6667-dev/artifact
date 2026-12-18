@@ -2,14 +2,14 @@ import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { REGIONS_DECK } from '../data/regions_deck.js';
 import { NEURO_DECK } from '../data/neuro_deck.js';
-import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.36.7';
+import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.36.8';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.36.7';
-import { I18N, tr } from './i18n.js?v=0.36.7';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.36.7';
+import { APP_VERSION } from './version.js?v=0.36.8';
+import { I18N, tr } from './i18n.js?v=0.36.8';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.36.8';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.36.7';
+} from './srs.js?v=0.36.8';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,10 +37,10 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.36.7';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.36.7';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.36.7';
-import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.36.7';
+} from './speech.js?v=0.36.8';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.36.8';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.36.8';
+import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.36.8';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -152,8 +152,10 @@ let illusFetchSeq = 0;
 let illusPrefetchTimer = null;
 const ILLUSTRATION_CACHE_VERSION = 3;
 const SEMANTIC_STORY_CACHE_VERSION = 4;
+const DOMAIN_CUE_CACHE_VERSION = 1;
 const illusInFlight = new Map();
 const semanticStoryInFlight = new Map();
+const domainCuesInFlight = new Map();
 const warmedIllusUrls = new Set();
 const brokenIllusUrls = new Set();
 
@@ -539,13 +541,27 @@ function buildContextFallbackExamples(card) {
       },
     ];
   }
-  return [
-    {
-      source: '',
-      en: `${card.word} (${card.catalogType || 'celestial object'}) is cataloged in ${card.host || 'the sky'} at magnitude ${card.mag || '—'}.`,
-      zh: `${card.zh}（${card.catalogType || ''}）位于 ${card.host || ''}，视星等 ${card.mag || '—'}。`,
-    },
-  ];
+  const lex = getLex(card);
+  const englishDefinition = String(card.en || '').trim();
+  const semanticDefinition = (lex.ee || [])
+    .map((item) => String(item?.tran || '').trim())
+    .find((text) => text && /[A-Za-z]{3}/.test(text));
+  const normalizedSemanticDefinition = semanticDefinition
+    ?.replace(/^.*?\s+—\s*/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const out = [];
+  const add = (en, zh = '') => {
+    const clean = String(en || '').replace(/\s+/g, ' ').trim();
+    if (!clean || out.some((item) => item.en === clean)) return;
+    out.push({ source: 'EN→EN Definition', en: clean, zh });
+  };
+  if (englishDefinition) add(englishDefinition, card.zh || '');
+  if (normalizedSemanticDefinition) add(normalizedSemanticDefinition, card.zh || '');
+  if (!out.length && card.catalogType) {
+    add(`${card.word} is a ${card.catalogType} term used in ${card.host || 'this learning domain'}.`, card.zh || '');
+  }
+  return out.slice(0, 2);
 }
 
 function cleanDisplaySource(src) {
@@ -557,7 +573,7 @@ function cleanDisplaySource(src) {
 function classifyExampleSource(src) {
   const s = cleanDisplaySource(src);
   if (!s) return null;
-  if (/^(Math Usage|LaTeX Spec|LaTeX Guide|Stem Context|Domain Context|Symbolic Ref|Neuro Glossary|Systems Note)$/i.test(s)) {
+  if (/^(Math Usage|LaTeX Spec|LaTeX Guide|EN→EN Definition|Stem Context|Domain Context|Symbolic Ref|Neuro Glossary|Systems Note)$/i.test(s)) {
     return { kind: 'note', cls: 'src-note', icon: '📝', label: s };
   }
   if (/^(Youdao|Bing|iCIBA|Collins|Cambridge|Dict\.cn|FreeDict)$/i.test(s)) {
@@ -575,7 +591,7 @@ function classifyExampleSource(src) {
   return { kind: 'web', cls: 'src-web', icon: '🌐', label: s };
 }
 
-function renderExampleSourceBadge(src, lang = uiLang()) {
+function renderExampleSourceBadge(src, lang = uiLang(), pageUrl = '') {
   if (!state.showExSource) return '';
   const info = classifyExampleSource(src);
   if (!info) return '';
@@ -588,7 +604,10 @@ function renderExampleSourceBadge(src, lang = uiLang()) {
     curated: lang === 'en' ? 'Curated cultural / historical memory cue' : '精选文化 / 史实记忆线索',
     web: lang === 'en' ? 'External encyclopedia / Q&A website' : '外部百科 / 问答网站',
   };
-  return ` <span class="ex-src-pill ${info.cls}" title="${escapeHtml(titleMap[info.kind])}">${info.icon} ${escapeHtml(prefix + info.label)}</span>`;
+  const content = `${info.icon} ${escapeHtml(prefix + info.label)}`;
+  return pageUrl
+    ? ` <a class="ex-src-pill ${info.cls}" href="${escapeHtml(pageUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${titleMap[info.kind]} · Open source`)}">${content} ↗</a>`
+    : ` <span class="ex-src-pill ${info.cls}" title="${escapeHtml(titleMap[info.kind])}">${content}</span>`;
 }
 
 const CORE_HIGH_FREQ_ASTRO = new Set([
@@ -692,7 +711,8 @@ function scoreExampleCue(ex, card) {
     }
   } else if (domainId === 'math' || domainId === 'bio' || domainId === 'med' || domainId === 'chem' || domainId === 'cs') {
     if (/PubMed|PubChem|Math SE|Wiki · Math|Biology SE|Chemistry SE|Medical SE|StackOverflow|CS SE|Oxford|Collins/i.test(src)) score += 40;
-    else if (/Wikipedia|OpenAlex|LaTeX Spec|Math Usage/i.test(src)) score += 22;
+    else if (/Lean 4 Docs|arXiv|Wikipedia/i.test(src)) score += 34;
+    else if (/OpenAlex|LaTeX Spec|Math Usage|EN→EN Definition/i.test(src)) score += 22;
     if (/theorem|proof|operator|gradient|integral|summation|notation|equation|matrix|molecule|synthesis|clinical|protein|cell|algorithm|complexity|reaction|pathway/i.test(en)) score += 22;
   } else {
     if (/Selenography|IAU|Etymology|Apollo|NASA \/ LRO/i.test(src)) score += 45;
@@ -730,7 +750,6 @@ function scoreExampleCue(ex, card) {
 function getAllExamples(card) {
   const lex = getLex(card);
   const realExamples = Array.isArray(lex.examples) ? lex.examples : [];
-  if (card.kind === 'latex') return realExamples;
   if (realExamples.length >= 2) return realExamples;
   return [...realExamples, ...buildContextFallbackExamples(card)];
 }
@@ -2338,7 +2357,7 @@ function renderStage2Full(card) {
     const item = document.createElement('div');
     item.className = 'example-card';
     item.dataset.exIdx = String(idx);
-    const inlineSrc = renderExampleSourceBadge(ex.source, lang);
+    const inlineSrc = renderExampleSourceBadge(ex.source, lang, ex.pageUrl);
     const enHtml = renderRubySentenceHtml(ex.en || '', {
       rubyMode: rubyActive ? (state.rubyMode || 'en') : 'off',
       density: state.readingDensity || 'normal',
@@ -2813,6 +2832,7 @@ function renderCurrentCard() {
   }
 
   renderCardFormulaPreview(card, lang);
+  maybeAutoEnrichDomainCues(card);
 
   const exBox = $('#stage1-example-box');
   if (stage === 'recall') {
@@ -2850,7 +2870,7 @@ function renderCurrentCard() {
       });
       const speakable = hideSpoilerStage1 ? rawSentence.replace(wordRegex, 'blank') : rawSentence;
 
-      const inlineSrc = renderExampleSourceBadge(ex.source, lang);
+      const inlineSrc = renderExampleSourceBadge(ex.source, lang, ex.pageUrl);
       const row = document.createElement('div');
       row.className = 'stage1-ex-row';
       row.dataset.exIdx = String(idx);
@@ -3168,6 +3188,57 @@ async function fetchDynamicDomainCues(btnEl) {
         const nb = $('#stage2-examples-wrap [data-dyn-fetch]');
         if (nb) nb.textContent = tr(lang, 'dynAdded', { n: fresh.length });
         return;
+      }
+
+      async function maybeAutoEnrichDomainCues(card) {
+        if (!card || domainCuesInFlight.has(card.id)) return;
+        if (state.customCorpusEnriched?.[card.id] === DOMAIN_CUE_CACHE_VERSION) return;
+        const baseLex = getLex(card);
+        const examples = Array.isArray(baseLex.examples) ? baseLex.examples : [];
+        const hasExternalSource = examples.some((ex) =>
+          !/^(Math Usage|LaTeX Spec|LaTeX Guide|EN→EN Definition|Domain Context|Symbolic Ref)$/i.test(String(ex?.source || ''))
+        );
+        if (hasExternalSource) return;
+
+        const task = (async () => {
+          const options = {
+            domainId: getCardDomainId(card),
+            domainHint: `${getCardDomainProfile(card).hint} ${card.host || ''} ${card.catalogType || ''}`.trim(),
+            zhHint: card.zh || '',
+          };
+          for (let attempt = 0; attempt < 2; attempt += 1) {
+            const result = await enrichDomainWord(card.word, options);
+            if (result.lex?.examples?.length || attempt === 1) return result;
+            await new Promise((resolve) => setTimeout(resolve, 600));
+          }
+          return { lex: { examples: [] } };
+        })()
+          .then((res) => {
+            const fresh = (res.lex?.examples || []).filter((ex) => String(ex?.en || '').trim());
+            if (!fresh.length) return;
+            if (!state.customLexicon) state.customLexicon = {};
+            if (!state.customCorpusEnriched) state.customCorpusEnriched = {};
+            const seen = new Set(examples.map((ex) => String(ex?.en || '').toLowerCase().replace(/\W+/g, '').slice(0, 60)));
+            const unique = fresh.filter((ex) => {
+              const key = String(ex.en || '').toLowerCase().replace(/\W+/g, '').slice(0, 60);
+              if (!key || seen.has(key)) return false;
+              seen.add(key);
+              return true;
+            });
+            if (unique.length) {
+              state.customLexicon[card.word] = {
+                ...baseLex,
+                ee: baseLex.ee?.length ? baseLex.ee : res.lex?.ee || [],
+                examples: [...unique, ...examples].slice(0, 8),
+              };
+            }
+            state.customCorpusEnriched[card.id] = DOMAIN_CUE_CACHE_VERSION;
+            saveState(state);
+            if (currentCard?.id === card.id && activeView === 'study') renderCurrentCard();
+          })
+          .catch(() => {})
+          .finally(() => domainCuesInFlight.delete(card.id));
+        domainCuesInFlight.set(card.id, task);
       }
     }
     btnEl.textContent = tr(lang, 'dynNoNew');
@@ -4588,7 +4659,7 @@ function renderRefView() {
     <div class="ref-card">
       <h4>3. Multi-Corpus &amp; Bilingual Architecture (v${escapeHtml(APP_VERSION)})</h4>
       <ul class="ref-ul">
-        <li><strong>Dynamic Domain Corpora (v${escapeHtml(APP_VERSION)})</strong>: Routes each book and custom import to matching open sources — Astro/Lunar (<code>NASA · Astro SE · Selenography</code>), Geo/Regions (<code>Wiki · Wikivoyage · History SE</code>), STEM/Med (<code>PubMed · PubChem · Math/Bio/Chem SE · Lean 4 Docs</code>), and CS (<code>SO · CS SE · Lean 4 Docs</code>) with live <code>⚡ Fetch</code>.</li>
+        <li><strong>Dynamic Domain Corpora (v${escapeHtml(APP_VERSION)})</strong>: Routes each book and custom import to matching open sources — Astro/Lunar (<code>NASA · Astro SE · Selenography</code>), Geo/Regions (<code>Wiki · Wikivoyage · History SE</code>), STEM/Med (<code>PubMed · PubChem · Math/Bio/Chem SE · Lean 4 Docs · Wikipedia · arXiv/OpenAlex</code>), and CS (<code>SO · CS SE · Lean 4 Docs</code>) with background enrichment and live <code>⚡ Fetch</code>.</li>
         <li><strong>Translation &amp; Custom Meanings</strong>: Supports <code>Hide / Dim / Veil / Show</code>, inline <code>EN→EN / ZH</code> micro-glosses, and Stage 2 <code>✎ Adjust Defs</code> for custom senses and POS formats.</li>
       </ul>
     </div>
@@ -4630,7 +4701,7 @@ function renderRefView() {
     <div class="ref-card">
       <h4>3. 多学科语料与界面体系 (v${escapeHtml(APP_VERSION)})</h4>
       <ul class="ref-ul">
-        <li><strong>动态领域语料引擎 (v${escapeHtml(APP_VERSION)})</strong>：每个词库与自定义导入自动绑定对应权威领域源——天文地质 (<code>NASA · Astro SE · Selenography</code>)、国家政区 (<code>Wiki Etymology/Geography/History · Wikivoyage · History SE</code>)、数理生化医 (<code>PubMed · PubChem · Math/Bio/Chem SE · Lean 4 Docs</code>) 与计算机 (<code>SO · CS SE · Lean 4 Docs</code>)；卡片内支持 <code>⚡ 动态扩充</code> 实时拉取（9s 超时保护）。</li>
+        <li><strong>动态领域语料引擎 (v${escapeHtml(APP_VERSION)})</strong>：每个词库与自定义导入自动绑定对应权威领域源——天文地质 (<code>NASA · Astro SE · Selenography</code>)、国家政区 (<code>Wiki Etymology/Geography/History · Wikivoyage · History SE</code>)、数理生化医 (<code>PubMed · PubChem · Math/Bio/Chem SE · Lean 4 Docs · Wikipedia · arXiv/OpenAlex</code>) 与计算机 (<code>SO · CS SE · Lean 4 Docs</code>)；卡片支持后台补源与 <code>⚡ 动态扩充</code> 实时拉取（9s 超时保护）。</li>
         <li><strong>译文策略与自定义释义 (v${escapeHtml(APP_VERSION)})</strong>：支持 <code>纯英 Hide / 淡化 Dim / 遮罩 Veil / 清晰 Show</code> 四态 + 线性微调与 <code>EN→EN / ZH</code> 微上标；Stage 2 内置 <code>✎ 调整释义</code>，支持勾选采纳官方义项、增删自定义释义及切换中/英文词性标签。</li>
       </ul>
     </div>

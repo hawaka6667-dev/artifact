@@ -55,8 +55,8 @@ export const DOMAIN_PROFILES = {
   math: {
     id: 'math',
     shortLabel: 'Mathematics',
-    sourceTag: 'Math SE · Lean 4 Docs · OpenAlex',
-    label: '数学 (Math SE · Lean 4 Docs · OpenAlex)',
+    sourceTag: 'Math SE · Lean 4 Docs · Wikipedia · OpenAlex',
+    label: '数学 (Math SE · Lean 4 Docs · Wikipedia · OpenAlex)',
     hint: 'mathematics theorem proof topology',
     seSites: ['math'],
     useLeanDocs: true,
@@ -187,7 +187,7 @@ const SE_LABELS = {
   economics: 'Economics SE',
 };
 
-const BAD_SENTENCE_RE = /https?:\/\/|www\.|[{}$\\]|copyright|credit:|nasa\.gov|doi:|arxiv:|figure\s+\d|table\s+\d|section\s+\d|\[\d+\]|et al\.|we\s+(?:propose|present|investigate|examine)|in\s+this\s+(?:paper|study)|^what\s|^how\s|^why\s/i;
+const BAD_SENTENCE_RE = /https?:\/\/|www\.|[{}$\\]|copyright|credit:|nasa\.gov|doi:|arxiv:|figure\s+\d|table\s+\d|section\s+\d|\[\d+\]|et al\.|we\s+(?:propose|present|investigate|examine)|in\s+this\s+(?:paper|study)|^what\s|^how\s|^why\s|\ba\.?k\.?a\.?$/i;
 
 const LEAN_DOC_BASE = 'https://raw.githubusercontent.com/leanprover/reference-manual/main/';
 const LEAN_DOC_RULES = [
@@ -418,7 +418,7 @@ async function queryOpenAlex(word, oaField, domainHint) {
   const q = firstTag ? `${word} ${firstTag}` : word;
   const flt = oaField ? `&filter=primary_topic.field.id:${oaField}` : '';
   const data = await fetchJsonSafe(
-    `https://api.openalex.org/works?search=${encodeURIComponent(q)}${flt}&per-page=4&select=abstract_inverted_index,primary_location`
+    `https://api.openalex.org/works?search=${encodeURIComponent(q)}${flt}&per-page=6&select=id,abstract_inverted_index,primary_location`
   );
   const out = [];
   for (const work of data?.results || []) {
@@ -432,9 +432,19 @@ async function queryOpenAlex(word, oaField, domainHint) {
     }
     const abstract = slots.filter(Boolean).join(' ');
     const rawName = work?.primary_location?.source?.display_name || '';
-    const source = SHORT_JOURNAL[rawName] || (rawName && rawName.length <= 20 && !/zenodo|hal|ssrn/i.test(rawName) ? rawName : 'OpenAlex');
+    const landingUrl = String(work?.primary_location?.landing_page_url || '');
+    if (/zenodo|ssrn|hal\.science/i.test(`${rawName} ${landingUrl}`)) continue;
+    const isArxiv = /arxiv\.org|e-print/i.test(`${rawName} ${landingUrl}`);
+    const source = isArxiv
+      ? 'arXiv'
+      : SHORT_JOURNAL[rawName] || (rawName && rawName.length <= 20 && !/zenodo|hal|ssrn/i.test(rawName) ? rawName : 'OpenAlex');
     for (const s of pickCleanSentences(abstract, word, 1)) {
-      out.push({ source, en: s, zh: '' });
+      out.push({
+        source,
+        en: s,
+        zh: '',
+        pageUrl: landingUrl || (work?.id ? String(work.id) : ''),
+      });
       if (out.length >= 2) return out;
     }
   }
@@ -494,12 +504,44 @@ async function queryWikivoyage(word) {
 async function queryWiki(word) {
   const slug = encodeURIComponent(word.trim().replace(/\s+/g, '_'));
   const data = await fetchJsonSafe(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`);
-  if (!data?.extract || data.type === 'disambiguation') return { summary: '', examples: [] };
-  const sents = pickCleanSentences(data.extract, word, 2);
-  return {
-    summary: data.description || sents[0] || '',
-    examples: sents.map((s) => ({ source: 'Wikipedia', en: s, zh: '' })),
-  };
+  if (data?.extract && data.type !== 'disambiguation') {
+    const sents = pickCleanSentences(data.extract, word, 2);
+    if (sents.length) {
+      return {
+        summary: data.description || sents[0] || '',
+        examples: sents.map((s) => ({
+          source: 'Wikipedia',
+          en: s,
+          zh: '',
+          pageUrl: data.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${slug}`,
+        })),
+      };
+    }
+  }
+
+  const search = await fetchJsonSafe(
+    `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(word)}&gsrlimit=3&prop=extracts&exintro=1&explaintext=1&redirects=1&origin=*&format=json`,
+    7000
+  );
+  const terms = word.toLowerCase().split(/[\s-]+/).filter((term) => term.length >= 3);
+  const pages = Object.values(search?.query?.pages || {}).sort((a, b) => (a.index || 99) - (b.index || 99));
+  for (const page of pages) {
+    const title = String(page.title || '');
+    const extract = String(page.extract || '');
+    const relevantTerms = terms.filter((term) =>
+      `${title} ${extract}`.toLowerCase().includes(term)
+    );
+    if (!relevantTerms.length) continue;
+    const candidates = relevantTerms.flatMap((term) => pickCleanSentences(extract, term, 1));
+    const sentence = candidates.find(Boolean);
+    if (!sentence) continue;
+    const pageUrl = `https://en.wikipedia.org/?curid=${page.pageid}`;
+    return {
+      summary: sentence,
+      examples: [{ source: 'Wikipedia', en: sentence, zh: '', pageUrl }],
+    };
+  }
+  return { summary: '', examples: [] };
 }
 
 /**
@@ -544,14 +586,27 @@ export async function enrichDomainWord(word, { domainId = 'general', domainHint 
       ? [...wikiSec, ...wikivoyage, ...se, ...wiki.examples, ...oa]
       : [...leanDocs, ...nasa, ...pubchem, ...pubmed, ...se, ...wikiSec, ...oa, ...(profile.useFreeDict ? fd.examples : []), ...wiki.examples];
 
+  const bySource = new Map();
+  for (const ex of rawPool) {
+    const list = bySource.get(ex.source) || [];
+    list.push(ex);
+    bySource.set(ex.source, list);
+  }
   const seen = new Set();
   const examples = [];
-  for (const ex of rawPool) {
-    const key = ex.en.toLowerCase().replace(/\W+/g, '').slice(0, 60);
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    examples.push({ ...ex });
-    if (examples.length >= 6) break;
+  for (let depth = 0; depth < 6 && examples.length < 6; depth += 1) {
+    let added = 0;
+    for (const list of bySource.values()) {
+      const ex = list[depth];
+      if (!ex) continue;
+      const key = ex.en.toLowerCase().replace(/\W+/g, '').slice(0, 60);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      examples.push({ ...ex });
+      added += 1;
+      if (examples.length >= 6) break;
+    }
+    if (!added) break;
   }
 
   const ee = fd.ee.length ? fd.ee : wiki.summary ? [{ pos: '', tran: wiki.summary }] : [];

@@ -88,6 +88,7 @@ export function createDefaultState() {
     feedbackNotes: [],
     customCards: [],
     customLexicon: {},
+    customCorpusEnriched: {},
     customDefinitions: {},
     customIllustrations: {},
     customSemanticStories: {},
@@ -194,6 +195,10 @@ export function loadState(now = Date.now()) {
       feedbackNotes: rawAudit,
       customCards: Array.isArray(parsed?.customCards) ? parsed.customCards : [],
       customLexicon: parsed?.customLexicon && typeof parsed.customLexicon === 'object' ? parsed.customLexicon : {},
+      customCorpusEnriched:
+        parsed?.customCorpusEnriched && typeof parsed.customCorpusEnriched === 'object'
+          ? parsed.customCorpusEnriched
+          : {},
       customDefinitions: parsed?.customDefinitions && typeof parsed.customDefinitions === 'object' ? parsed.customDefinitions : {},
       customIllustrations: parsed?.customIllustrations && typeof parsed.customIllustrations === 'object' ? parsed.customIllustrations : {},
       customSemanticStories: parsed?.customSemanticStories && typeof parsed.customSemanticStories === 'object' ? parsed.customSemanticStories : {},
@@ -327,6 +332,7 @@ export function resetProgressScope(state, { scope = 'all', cardIds = [], keepStu
     }
     state.customCards = [];
     state.customLexicon = {};
+    state.customCorpusEnriched = {};
     affected = customList.length;
     saveState(state);
     return affected;

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.36.8 (2026-12-18)
+- **EN→EN Semantic Sources & Recovery (`src/app.js`, `src/corpora.js`)**:
+  - Restored semantic fallback for sparse cards using the card's structured English definition and English meaning, while keeping domain-specific astronomy templates isolated.
+  - Automatically enriches note-only cards in the background and persists diversified live cues from Wikipedia, Math SE, Lean 4 Docs, OpenAlex/arXiv, and other domain sources.
+  - Added Wikipedia term search fallback for alias pages such as “Laplacian operator → Laplace operator” and made source badges open their original pages.
+
 ## v0.36.7 (2026-12-18)
 - **No Cross-Domain Example Fallback (`src/app.js`)**:
   - Prevented the astronomy-style “cataloged at magnitude —” fallback from being injected into LaTeX cards with fewer than two real examples.

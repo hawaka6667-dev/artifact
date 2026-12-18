@@ -1421,6 +1421,13 @@ math.vt-math .vt-math-dot {
   border-color: rgba(148, 163, 184, 0.28);
   font-style: italic;
 }
+.ex-src-pill[href] {
+  text-decoration: none;
+  cursor: pointer;
+}
+.ex-src-pill[href]:hover {
+  filter: brightness(1.12);
+}
 
 /* Stage 2: Full-Width Meaning + Bilingual Examples + Horizontal Illustration Strip + Inline Meta */
 .word-detail {

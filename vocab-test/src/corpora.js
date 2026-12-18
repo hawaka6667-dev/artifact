@@ -3,7 +3,7 @@
  * Routes each vocabulary book and custom import to its discipline-matched open CORS corpora:
  *  - Geopolitics / Regions: Wikipedia Sections (Etymology/Geography/History) · Wikivoyage · History SE · OpenAlex (Social/Geo)
  *  - Lunar / Astronomy: NASA · Astronomy SE · Space SE · OpenAlex (Physics/Planetary) · Wikipedia
- *  - Math / Bio / Med / Chem / CS / History / Econ: StackExchange · PubMed · PubChem · OpenAlex · FreeDict · Wikipedia
+ *  - Math / Bio / Med / Chem / CS / History / Econ: StackExchange · Lean 4 Docs · PubMed · PubChem · OpenAlex · FreeDict · Wikipedia
  */
 
 import { decodeHtmlEntities } from './reading.js?v=0.29.2';
@@ -55,10 +55,11 @@ export const DOMAIN_PROFILES = {
   math: {
     id: 'math',
     shortLabel: 'Mathematics',
-    sourceTag: 'Math SE · OpenAlex · FreeDict',
-    label: '数学 (Math SE · OpenAlex · FreeDict)',
+    sourceTag: 'Math SE · Lean 4 Docs · OpenAlex',
+    label: '数学 (Math SE · Lean 4 Docs · OpenAlex)',
     hint: 'mathematics theorem proof topology',
     seSites: ['math'],
+    useLeanDocs: true,
     useWikiSections: ['Definition', 'Properties', 'History', 'Applications'],
     oaField: '26',
   },
@@ -110,10 +111,11 @@ export const DOMAIN_PROFILES = {
   cs: {
     id: 'cs',
     shortLabel: 'CS / Rhetoric',
-    sourceTag: 'StackOverflow · CS SE · FreeDict',
-    label: '计算机与表达 (StackOverflow · CS SE · FreeDict)',
+    sourceTag: 'StackOverflow · CS SE · Lean 4 Docs',
+    label: '计算机与表达 (StackOverflow · CS SE · Lean 4 Docs)',
     hint: 'algorithm software distributed computing',
     seSites: ['stackoverflow', 'cs', 'english'],
+    useLeanDocs: true,
     useFreeDict: true,
     oaField: '17',
   },
@@ -187,6 +189,23 @@ const SE_LABELS = {
 
 const BAD_SENTENCE_RE = /https?:\/\/|www\.|[{}$\\]|copyright|credit:|nasa\.gov|doi:|arxiv:|figure\s+\d|table\s+\d|section\s+\d|\[\d+\]|et al\.|we\s+(?:propose|present|investigate|examine)|in\s+this\s+(?:paper|study)|^what\s|^how\s|^why\s/i;
 
+const LEAN_DOC_BASE = 'https://raw.githubusercontent.com/leanprover/reference-manual/main/';
+const LEAN_DOC_RULES = [
+  { re: /\bnatural numbers?\b|\bnat\b/i, path: 'Manual/BasicTypes/Nat.lean', page: 'Basic-Types/Natural-Numbers/' },
+  { re: /\bintegers?\b|\bint\b/i, path: 'Manual/BasicTypes/Int.lean', page: 'Basic-Types/Integers/' },
+  { re: /\bpropositions?\b|\blogic(?:al)?\b|\bquantifiers?\b/i, path: 'Manual/BasicProps.lean', page: 'Basic-Propositions/' },
+  { re: /\bdefinitions?\b|\btheorems?\b|\baxioms?\b/i, path: 'Manual/Defs.lean', page: 'Definitions/' },
+  { re: /\bproofs?\b|\bproof term\b|\bprovability\b|\bentailment\b|\btactics?\b/i, path: 'Manual/Tactics.lean', page: 'Tactic-Proofs/' },
+  { re: /\btypes?\b|\bdependent\b|\binductive\b|\bsubtype\b|\bquotient\b/i, path: 'Manual/Types.lean', page: 'The-Type-System/' },
+  { re: /\bfunctors?\b|\bmonads?\b|\bapplicative\b|\bdo notation\b/i, path: 'Manual/Monads.lean', page: 'Functors___-Monads-and--do--Notation/' },
+  { re: /\bsyntax\b|\bnotations?\b|\bmacros?\b|\boperators?\b|\bprecedence\b/i, path: 'Manual/NotationsMacros.lean', page: 'Notations-and-Macros/' },
+  { re: /\bcoercions?\b/i, path: 'Manual/Coercions.lean', page: 'Coercions/' },
+  { re: /\bnamespaces?\b|\bsections?\b/i, path: 'Manual/Namespaces.lean', page: 'Namespaces-and-Sections/' },
+  { re: /\bterms?\b|\bexpressions?\b/i, path: 'Manual/Terms.lean', page: 'Terms/' },
+];
+
+const leanDocTextCache = new Map();
+
 function stripMarkup(raw) {
   const noTags = String(raw || '')
     .replace(/<[^>]+>/g, ' ')
@@ -201,13 +220,13 @@ function buildWordRegex(word) {
   return new RegExp(`(?<![A-Za-z])${norm}(?:s|es|ed|d|ing)?(?![A-Za-z])`, 'i');
 }
 
-function pickCleanSentences(blob, word, maxCount = 2) {
+function pickCleanSentences(blob, word, maxCount = 2, maxLength = 200) {
   const txt = stripMarkup(blob);
   const re = buildWordRegex(word);
   const out = [];
   for (const s of txt.split(/(?<=[.!?])\s+/)) {
     const t = s.trim();
-    if (t.length < 32 || t.length > 200) continue;
+    if (t.length < 32 || t.length > maxLength) continue;
     if (t.endsWith('?') || BAD_SENTENCE_RE.test(t)) continue;
     if (!/^[A-Z"'([]/.test(t) || !/[.!]$/.test(t)) continue;
     if (!re.test(t)) continue;
@@ -215,6 +234,21 @@ function pickCleanSentences(blob, word, maxCount = 2) {
     if (out.length >= maxCount) break;
   }
   return out;
+}
+
+function stripLeanMarkup(raw) {
+  return String(raw || '')
+    .replace(/\/-[\s\S]*?-\//g, ' ')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/:::.*$/gm, ' ')
+    .replace(/#.*$/gm, ' ')
+    .replace(/\{[A-Za-z][^}]*\}\s*(`[^`]*`|\[[^\]]*\])/g, '$1')
+    .replace(/\{[A-Za-z][^}]*\}/g, ' ')
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/\[\s*([^\]]+)\]/g, '$1')
+    .replace(/\*\*|__|\*|_/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 async function fetchJsonSafe(url, timeoutMs = 6500) {
@@ -346,6 +380,39 @@ async function queryStackExchange(word, sites) {
   return out;
 }
 
+export async function queryLeanDocs(word) {
+  const rule = LEAN_DOC_RULES.find((entry) => entry.re.test(word));
+  if (!rule) return [];
+  let textPromise = leanDocTextCache.get(rule.path);
+  if (!textPromise) {
+    textPromise = fetchTextSafe(`${LEAN_DOC_BASE}${rule.path}`, 15000).then((raw) => stripLeanMarkup(raw));
+    leanDocTextCache.set(rule.path, textPromise);
+  }
+  const prose = await textPromise;
+  if (!prose) return [];
+  const searchTerms = Array.from(new Set([
+    word,
+    ...word.toLowerCase().split(/\s+/).filter((term) => !/^(?:number|numbers|set|operator|function|of|the)$/.test(term)),
+  ]));
+  const seen = new Set();
+  const out = [];
+  for (const term of searchTerms) {
+    for (const sentence of pickCleanSentences(prose, term, 2, 320)) {
+      const key = sentence.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({
+        source: 'Lean 4 Docs',
+        en: sentence,
+        zh: '',
+        pageUrl: `https://lean-lang.org/doc/reference/latest/${rule.page}`,
+      });
+      if (out.length >= 2) return out;
+    }
+  }
+  return out;
+}
+
 async function queryOpenAlex(word, oaField, domainHint) {
   const firstTag = (domainHint || '').trim().split(/\s+/).slice(0, 2).join(' ');
   const q = firstTag ? `${word} ${firstTag}` : word;
@@ -450,6 +517,7 @@ export async function enrichDomainWord(word, { domainId = 'general', domainHint 
     profile.usePubChem ? queryPubChem(word) : Promise.resolve([]),
     profile.usePubMed ? queryPubMed(word) : Promise.resolve([]),
     profile.seSites?.length ? queryStackExchange(word, profile.seSites) : Promise.resolve([]),
+    profile.useLeanDocs ? queryLeanDocs(word) : Promise.resolve([]),
     queryOpenAlex(word, profile.oaField || '', effectiveHint),
     queryWiki(word),
     profile.useWikiSections?.length ? queryWikiSections(word, profile.useWikiSections) : Promise.resolve([]),
@@ -464,16 +532,17 @@ export async function enrichDomainWord(word, { domainId = 'general', domainHint 
   const pubchem = val(2, []);
   const pubmed = val(3, []);
   const se = val(4, []);
-  const oa = val(5, []);
-  const wiki = val(6, { summary: '', examples: [] });
-  const wikiSec = val(7, []);
-  const wikivoyage = val(8, []);
+  const leanDocs = val(5, []);
+  const oa = val(6, []);
+  const wiki = val(7, { summary: '', examples: [] });
+  const wikiSec = val(8, []);
+  const wikivoyage = val(9, []);
 
   // Order fetched sentences by domain fit (avoid generic FreeDict/dictionary filler for geopolitics/science terms)
   const rawPool =
     domainId === 'regions'
       ? [...wikiSec, ...wikivoyage, ...se, ...wiki.examples, ...oa]
-      : [...nasa, ...pubchem, ...pubmed, ...se, ...wikiSec, ...oa, ...(profile.useFreeDict ? fd.examples : []), ...wiki.examples];
+      : [...leanDocs, ...nasa, ...pubchem, ...pubmed, ...se, ...wikiSec, ...oa, ...(profile.useFreeDict ? fd.examples : []), ...wiki.examples];
 
   const seen = new Set();
   const examples = [];

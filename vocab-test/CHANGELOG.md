@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.36.4 (2026-12-18)
+- **Unified Origin & Lean 4 Corpus (`src/app.js`, `src/corpora.js`, `data/latex_deck.js`)**:
+  - Removed LaTeX-only example-to-etymology promotion and kept one shared `lex.etym` render path for astronomy, mathematics, and all other books.
+  - Kept `Math History` entries exclusively in etymology and ordinary usage text exclusively in examples, eliminating duplicated semantic content.
+  - Added the official Lean 4 reference manual as a first-class sentence source for Math/CS enrichment, sourced from the Lean FRO reference-manual repository.
+
 ## v0.36.3 (2026-12-18)
 - **Complete LaTeX Etymology (`src/app.js`, `data/latex_deck.js`)**:
   - Promoted `Math History` / notation-origin examples into the visible card etymology panel before falling back to live Wikipedia context.

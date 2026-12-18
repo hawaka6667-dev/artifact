@@ -1399,6 +1399,11 @@ math.vt-math .vt-math-dot {
   background: rgba(139, 92, 246, 0.12);
   border-color: rgba(167, 139, 250, 0.3);
 }
+.ex-src-pill.src-docs {
+  color: #bfdbfe;
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(96, 165, 250, 0.28);
+}
 .ex-src-pill.src-dict {
   color: #5eead4;
   background: rgba(20, 184, 166, 0.1);

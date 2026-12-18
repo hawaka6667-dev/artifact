@@ -2,14 +2,14 @@ import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { REGIONS_DECK } from '../data/regions_deck.js';
 import { NEURO_DECK } from '../data/neuro_deck.js';
-import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.36.3';
+import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.36.4';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.36.3';
-import { I18N, tr } from './i18n.js?v=0.36.3';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.36.3';
+import { APP_VERSION } from './version.js?v=0.36.4';
+import { I18N, tr } from './i18n.js?v=0.36.4';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.36.4';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.36.3';
+} from './srs.js?v=0.36.4';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.36.3';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.36.3';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.36.3';
+} from './speech.js?v=0.36.4';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.36.4';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.36.4';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -565,6 +565,9 @@ function classifyExampleSource(src) {
   if (/^(PubMed|PubChem|OpenAlex|arXiv|NASA|Apollo|IAU|Science$|Science\s|Nature|JGR|GRL|SLEEP|Bayer|Icarus|ApJ|MNRAS|A&A)/i.test(s)) {
     return { kind: 'paper', cls: 'src-paper', icon: /^(NASA|Apollo|IAU)/i.test(s) ? '🛰' : '📄', label: s };
   }
+  if (/^(Lean 4 Docs)$/i.test(s)) {
+    return { kind: 'docs', cls: 'src-docs', icon: '📚', label: s };
+  }
   if (/^(Culture|Games|Film|Sports|Science ·|Landmark|Tech ·|Math History|Selenography|Geo Atlas)/i.test(s)) {
     return { kind: 'curated', cls: 'src-curated', icon: '✦', label: s };
   }
@@ -580,6 +583,7 @@ function renderExampleSourceBadge(src, lang = uiLang()) {
     note: lang === 'en' ? 'Built-in usage note / template (not an external website)' : '内置用法说明 / 语境模板（非外部网站）',
     dict: lang === 'en' ? 'Authoritative dictionary corpus' : '权威词典例句来源',
     paper: lang === 'en' ? 'Academic paper / research / space agency database' : '学术期刊 / 科研机构数据库',
+    docs: lang === 'en' ? 'Official technical documentation' : '官方技术文档',
     curated: lang === 'en' ? 'Curated cultural / historical memory cue' : '精选文化 / 史实记忆线索',
     web: lang === 'en' ? 'External encyclopedia / Q&A website' : '外部百科 / 问答网站',
   };
@@ -2430,7 +2434,7 @@ function renderStage2Full(card) {
 }
 
 function renderEnglishSemanticStory(wrap, stories, card) {
-  const icon = card.kind === 'latex' ? '🏛' : '🧬';
+  const icon = '🧬';
   const rowsHtml = stories
     .filter((story) => String(story?.text || '').trim())
     .slice(0, 2)
@@ -2767,20 +2771,7 @@ function renderCurrentCard() {
   const etymWrap = $('#card-etym-wrap');
   if (etymWrap) {
     const seenEtymTexts = new Set();
-    const storedEtyms = lex.etym || [];
-    const hasStoredEnglishEtym = storedEtyms.some((et) =>
-      String(et?.text || '').trim() && !/[\u4e00-\u9fff]/.test(String(et.text))
-    );
-    const realEtyms = [
-      ...storedEtyms,
-      ...(
-        card.kind === 'latex' && !hasStoredEnglishEtym
-          ? (lex.examples || [])
-              .filter((ex) => /math history|notation (?:history|origin)|etymology|symbol history/i.test(String(ex?.source || '')))
-              .map((ex) => ({ source: ex.source, text: ex.en, url: ex.url || '' }))
-          : []
-      ),
-    ].filter((et) => {
+    const realEtyms = (lex.etym || []).filter((et) => {
       const text = String(et?.text || '').trim();
       const key = text.toLocaleLowerCase();
       if (!et || et.source === 'Geo Atlas' || !text || seenEtymTexts.has(key)) return false;
@@ -4589,7 +4580,7 @@ function renderRefView() {
     <div class="ref-card">
       <h4>3. Multi-Corpus &amp; Bilingual Architecture (v${escapeHtml(APP_VERSION)})</h4>
       <ul class="ref-ul">
-        <li><strong>Dynamic Domain Corpora (v${escapeHtml(APP_VERSION)})</strong>: Routes each book and custom import to matching open sources — Astro/Lunar (<code>NASA · Astro SE · Selenography</code>), Geo/Regions (<code>Wiki · Wikivoyage · History SE</code>), STEM/Med (<code>PubMed · PubChem · Math/Bio/Chem SE</code>), and CS (<code>SO · CS SE</code>) with live <code>⚡ Fetch</code>.</li>
+        <li><strong>Dynamic Domain Corpora (v${escapeHtml(APP_VERSION)})</strong>: Routes each book and custom import to matching open sources — Astro/Lunar (<code>NASA · Astro SE · Selenography</code>), Geo/Regions (<code>Wiki · Wikivoyage · History SE</code>), STEM/Med (<code>PubMed · PubChem · Math/Bio/Chem SE · Lean 4 Docs</code>), and CS (<code>SO · CS SE · Lean 4 Docs</code>) with live <code>⚡ Fetch</code>.</li>
         <li><strong>Translation &amp; Custom Meanings</strong>: Supports <code>Hide / Dim / Veil / Show</code>, inline <code>EN→EN / ZH</code> micro-glosses, and Stage 2 <code>✎ Adjust Defs</code> for custom senses and POS formats.</li>
       </ul>
     </div>
@@ -4631,7 +4622,7 @@ function renderRefView() {
     <div class="ref-card">
       <h4>3. 多学科语料与界面体系 (v${escapeHtml(APP_VERSION)})</h4>
       <ul class="ref-ul">
-        <li><strong>动态领域语料引擎 (v${escapeHtml(APP_VERSION)})</strong>：每个词库与自定义导入自动绑定对应权威领域源——天文地质 (<code>NASA · Astro SE · Selenography</code>)、国家政区 (<code>Wiki Etymology/Geography/History · Wikivoyage · History SE</code>)、数理生化医 (<code>PubMed · PubChem · Math/Bio/Chem SE</code>) 与计算机 (<code>SO · CS SE</code>)；卡片内支持 <code>⚡ 动态扩充</code> 实时拉取（9s 超时保护）。</li>
+        <li><strong>动态领域语料引擎 (v${escapeHtml(APP_VERSION)})</strong>：每个词库与自定义导入自动绑定对应权威领域源——天文地质 (<code>NASA · Astro SE · Selenography</code>)、国家政区 (<code>Wiki Etymology/Geography/History · Wikivoyage · History SE</code>)、数理生化医 (<code>PubMed · PubChem · Math/Bio/Chem SE · Lean 4 Docs</code>) 与计算机 (<code>SO · CS SE · Lean 4 Docs</code>)；卡片内支持 <code>⚡ 动态扩充</code> 实时拉取（9s 超时保护）。</li>
         <li><strong>译文策略与自定义释义 (v${escapeHtml(APP_VERSION)})</strong>：支持 <code>纯英 Hide / 淡化 Dim / 遮罩 Veil / 清晰 Show</code> 四态 + 线性微调与 <code>EN→EN / ZH</code> 微上标；Stage 2 内置 <code>✎ 调整释义</code>，支持勾选采纳官方义项、增删自定义释义及切换中/英文词性标签。</li>
       </ul>
     </div>

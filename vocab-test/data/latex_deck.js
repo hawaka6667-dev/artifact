@@ -2454,11 +2454,10 @@ export const LATEX_CAT4_LEXICON = {
     ec: [{ pos: 'sym.', tran: '整数集（ℤ，源自德语 Zahlen）' }],
     ee: [{ pos: 'sym.', tran: '\\mathbb{Z} — Commutative ring of whole numbers closed under addition and subtraction.' }],
     etym: [
-      { lang: 'en', source: 'Math History', text: 'Z comes from German Zahlen (“numbers”); the Bourbaki group helped standardize ℤ for the set of integers in 20th-century mathematics.' },
+      { lang: 'en', source: 'Math History', text: 'Bourbaki standardized the letter Z from German Zahlen ("numbers") in mid-20th-century algebra.' },
       { lang: 'zh', source: '数学史', text: 'Z 来自德语 Zahlen（“数”）；布尔巴基学派在 20 世纪推动用 ℤ 表示整数集。' },
     ],
     examples: [
-      { source: 'Math History', en: 'Bourbaki standardized the letter Z from German Zahlen ("numbers") in mid-20th-century algebra.', zh: '布尔巴基学派在 20 世纪中叶固定了用德语 Zahlen（数）的首字母 ℤ 表示整数集。' },
       { source: 'Math Usage', en: 'Discrete lattice coordinates take values strictly inside the integer set.', zh: '离散晶格节点的坐标严格取自整数集。' },
     ],
   },
@@ -2468,11 +2467,10 @@ export const LATEX_CAT4_LEXICON = {
     ec: [{ pos: 'sym.', tran: '有理数域（ℚ，整数商集）' }],
     ee: [{ pos: 'sym.', tran: '\\mathbb{Q} — Countably infinite dense ordered field of integer ratios.' }],
     etym: [
-      { lang: 'en', source: 'Math History', text: 'Q is associated with Italian quoziente, “quotient,” reflecting that rational numbers are ratios of integers.' },
+      { lang: 'en', source: 'Math History', text: 'Giuseppe Peano proposed Q from Italian quoziente ("quotient") in 1895.' },
       { lang: 'zh', source: '数学史', text: 'Q 对应意大利语 quoziente（“商”），体现有理数可写成两个整数之比。' },
     ],
     examples: [
-      { source: 'Math History', en: 'Giuseppe Peano proposed Q from Italian quoziente ("quotient") in 1895.', zh: '意大利数学家皮亚诺于 1895 年以 quoziente（商）首字母 Q 命名有理数集。' },
       { source: 'Math Usage', en: 'Although dense along the real line, the rational numbers remain countably infinite.', zh: '尽管有理数在实轴上处处稠密，它依然是可数无穷集。' },
     ],
   },
@@ -2736,8 +2734,11 @@ export const LATEX_CAT4_LEXICON = {
     usphone: 'ˈɑːlef nʌl',
     ec: [{ pos: 'sym.', tran: '阿列夫零（ℵ₀，可数无穷基数）' }],
     ee: [{ pos: 'sym.', tran: '\\aleph_0 — Cantor transfinite cardinal measuring countably infinite sets.' }],
+    etym: [
+      { lang: 'en', source: 'Math History', text: 'Georg Cantor chose Hebrew letter aleph (\\aleph_0) in 1893 to index infinite cardinalities.' },
+      { lang: 'zh', source: '数学史', text: '康托在 1893 年选用希伯来字母 ℵ 配合下标 0 来标记可数无穷集合的基数。' },
+    ],
     examples: [
-      { source: 'Math History', en: 'Georg Cantor chose Hebrew letter aleph (\\aleph_0) in 1893 to index infinite cardinalities.', zh: '康托在 1893 年选用希伯来字母 ℵ 配合下标 0 来标记可数无穷集合的基数。' },
       { source: 'Math Usage', en: 'Hilbert hotel illustrates how adding finite guests keeps cardinality fixed at aleph-null.', zh: '希尔伯特旅馆悖论直观展示了可数无穷基数 ℵ₀ 在加上有限元素后仍不变的性质。' },
     ],
   },

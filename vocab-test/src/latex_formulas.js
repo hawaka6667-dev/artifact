@@ -21,7 +21,7 @@ const SYMBOL_MAP = {
   in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆', subsetneq: '⊊', supset: '⊃', supseteq: '⊇',
   cup: '∪', cap: '∩', setminus: '∖', emptyset: '∅', varnothing: '∅',
   to: '→', rightarrow: '→', leftarrow: '←', gets: '←', Leftarrow: '⇐', Rightarrow: '⇒', mapsto: '↦', leftrightarrow: '↔', hookrightarrow: '↪', hookleftarrow: '↩',
-  triangle: '△', bmod: 'mod', top: '⊤', dagger: '†', odot: '⊙', aleph: 'ℵ', Re: 'Re', Im: 'Im',
+  triangle: '△', bmod: 'mod', ast: '∗', star: '⋆', top: '⊤', dagger: '†', odot: '⊙', aleph: 'ℵ', Re: 'Re', Im: 'Im',
   langle: '⟨', rangle: '⟩', lfloor: '⌊', rfloor: '⌋', lceil: '⌈', rceil: '⌉',
   lVert: '‖', rVert: '‖', Vert: '‖', lvert: '|', rvert: '|', '|': '‖', perp: '⊥', parallel: '∥',
   therefore: '∴', because: '∵', mid: '∣',
@@ -888,6 +888,30 @@ export const LATEX_FORMULAS = {
   'syntactic provability': [
     { tex: '\\Gamma \\vdash \\varphi,\\quad \\Gamma \\vdash x : \\tau', en: 'Single turnstile: formal derivation or type-system judgment', zh: '语法可证 / 类型推导判断（单竖拐角：从前提可形式推导出结论）' },
     { tex: '\\vdash \\varphi \\iff \\text{theorem from empty axioms}', en: 'Formal theorem derived purely from inference rules', zh: '无额外前提下的逻辑重言式与形式定理' },
+  ],
+  subscript: [
+    { tex: 'x_{i},\\quad A_{ij},\\quad \\sum_{k=1}^{n} x_{k}', en: 'Lower corner script indexing sequence entries or matrix elements', zh: '下角标（_）：用于标记数列元素下标、矩阵行列坐标与求和下限' },
+    { tex: 'x_{t+1} = x_{t} - \\eta g_{t}', en: 'Multi-character subscripts require braces _{t+1}', zh: '多字符下角标需加花括号 _{t+1}，否则 TeX 仅下沉首字符' },
+  ],
+  superscript: [
+    { tex: 'x^{n},\\quad (A + B)^{2},\\quad x^{(k)}', en: 'Upper corner script for powers, iterations, and inverse markers', zh: '上角标（^）：表示幂次、迭代步数或求逆等上标标注' },
+    { tex: 'A^{-1} A = I,\\quad e^{i\\pi} + 1 = 0', en: 'Group multi-token exponents inside braces ^{-1}', zh: '多字符上角标必须用花括号 ^{-1} 包裹' },
+  ],
+  'mixed tensor indices': [
+    { tex: 'T^{i}_{j},\\quad \\Gamma^{k}_{ij},\\quad \\int_{a}^{b} f(x)\\,dx', en: 'Simultaneous upper and lower corner scripts on a single symbol', zh: '上下混合角标：在同一符号右侧同时挂载上标与下标（如张量逆变/协变指标）' },
+    { tex: 'g_{\\mu\\nu} T^{\\mu\\nu}', en: 'Einstein summation pairing covariant and contravariant tensor slots', zh: '爱因斯坦求和约定中配对的上下角标' },
+  ],
+  'prescript index': [
+    { tex: '{}_{n}C_{k} = \\binom{n}{k},\\quad {}^{14}_{6}\\mathrm{C}', en: 'Left-side corner script for combinations and atomic isotopes', zh: '左角标 / 前置角标（{}_{n}）：用于左下标组合数或核素质量数与原子序数' },
+    { tex: '{}_{2}F_{1}(a, b; c; z)', en: 'Generalized hypergeometric function pre-indices', zh: '超几何函数经典前置上下角标写法' },
+  ],
+  'prime derivative': [
+    { tex: 'f^{\\prime}(x) = \\frac{df}{dx},\\quad f^{\\prime\\prime}(x)', en: 'Raised prime accent for derivatives and transformed coordinates', zh: '撇号上角标（\\prime）：表示导数或变换后的新坐标 x′' },
+    { tex: '(x^{\\prime}, y^{\\prime}) = R(\\theta)(x, y)', en: 'Primed reference frame coordinates after rotation', zh: '坐标系旋转变换后的撇号新坐标' },
+  ],
+  'degree symbol': [
+    { tex: '\\theta = 90^{\\circ},\\quad 360^{\\circ} = 2\\pi\\text{ rad}', en: 'Raised circle superscript denoting angular degrees', zh: '度符号上角标（^{\\circ}）：角度制与摄氏温标 °C 的标准 LaTeX 写法' },
+    { tex: 'T = 25^{\\circ}\\mathrm{C},\\quad \\sin(30^{\\circ}) = \\frac{1}{2}', en: 'Temperature and trigonometric degree notation', zh: '温度与三角函数角度上角标写法' },
   ],
 };
 

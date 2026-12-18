@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.36.0",
-  "note": "Added Cat 4 supplemental LaTeX math set (32 concepts led by signum/sgn, number fields N/Z/Q/C, linear algebra operators, probability, limits, and logic turnstiles) and refactored category navigation/stats to support 4+ categories dynamically."
+  "version": "0.36.1",
+  "note": "Added 6 corner-script (角标) cards to LaTeX Cat 4 (subscript, superscript, mixed tensor indices, prescript index, prime derivative, degree symbol) with live MathML badge rendering."
 }

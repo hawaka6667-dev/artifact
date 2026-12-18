@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.36.1 (2026-12-18)
+- **LaTeX Cat 4 Corner Scripts (`角标`) Supplement (`data/latex_deck.js`, `src/latex_formulas.js`, `src/app.js`)**:
+  - Added 6 missing subscript/superscript/corner-script cards (`order: 136–141`, expanding `LaTeX Symbols` to 141 cards): `subscript` (`x_{i}`), `superscript` (`x^{n}`), `mixed tensor indices` (`T^{i}_{j}`), `prescript index` (`{}_{n}C_{k}`), `prime derivative` (`f^{\prime}`), and `degree symbol` (`\theta^{\circ}`).
+  - Extended `renderLatexSymbolHtml` with `renderMathMl` support so corner-script cards render genuine MathML Core subscripts/superscripts inside Deck tiles, List badges, and Study hero cards.
+
 ## v0.36.0 (2026-12-18)
 - **LaTeX Cat 4 Mathematical Supplement (`data/latex_deck.js`, `src/latex_formulas.js`)**:
   - Added 32 missing mathematical operators, number systems, and formal notations (`order: 104–135`, expanding `LaTeX Symbols` to 135 cards) led by `signum function` (`sgn` / `\operatorname{sgn}`).

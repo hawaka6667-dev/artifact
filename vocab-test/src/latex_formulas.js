@@ -30,6 +30,8 @@ const SYMBOL_MAP = {
   bigcup: '⋃', bigcap: '⋂', prime: '′', '{': '{', '}': '}',
 };
 
+const OPEN_FENCE_CMDS = new Set(['lvert', 'lVert', 'langle', 'lfloor', 'lceil', '{']);
+const CLOSE_FENCE_CMDS = new Set(['rvert', 'rVert', 'rangle', 'rfloor', 'rceil', '}']);
 const FENCE_SYMS = new Set(['|', '‖', '(', ')', '[', ']', '{', '}', '⟨', '⟩', '⌊', '⌋', '⌈', '⌉']);
 const UNDEROVER_OPS = new Set(['sum', 'prod', 'lim', 'limsup', 'liminf', 'sup', 'inf', 'max', 'min', 'argmax', 'argmin', 'bigcup', 'bigcap']);
 const SUBSUP_OPS = new Set(['int', 'iint', 'oint']);
@@ -47,6 +49,14 @@ const CAL_MAP = {
   A: '𝒜', B: 'ℬ', C: '𝒞', D: '𝒟', E: 'ℰ', F: 'ℱ', G: '𝒢', H: 'ℋ', I: 'ℐ',
   J: '𝒥', K: '𝒦', L: 'ℒ', M: 'ℳ', N: '𝒩', O: '𝒪', P: '𝒫', Q: '𝒬', R: 'ℛ',
   S: '𝒮', T: '𝒯', U: '𝒰', V: '𝒱', W: '𝒲', X: '𝒳', Y: '𝒴', Z: '𝒵',
+};
+const FRAK_MAP = {
+  A: '𝔄', B: '𝔅', C: 'ℭ', D: '𝔇', E: '𝔈', F: '𝔉', G: '𝔊', H: 'ℌ', I: 'ℑ',
+  J: '𝔍', K: '𝔎', L: '𝔏', M: '𝔐', N: '𝔑', O: '𝔒', P: '𝔓', Q: '𝔔', R: 'ℜ',
+  S: '𝔖', T: '𝔗', U: '𝔘', V: '𝔙', W: '𝔚', X: '𝔛', Y: '𝔜', Z: 'ℨ',
+  a: '𝔞', b: '𝔟', c: '𝔠', d: '𝔡', e: '𝔢', f: '𝔣', g: '𝔤', h: '𝔥', i: '𝔦',
+  j: '𝔧', k: '𝔨', l: '𝔩', m: '𝔪', n: '𝔫', o: '𝔬', p: '𝔭', q: '𝔮', r: '𝔯',
+  s: '𝔰', t: '𝔱', u: '𝔲', v: '𝔳', w: '𝔴', x: '𝔵', y: '𝔶', z: '𝔷',
 };
 
 function escXml(s) {
@@ -91,11 +101,26 @@ function readBracketed(src, i) {
   return [src.slice(i + 1, end), end + 1];
 }
 
+function makeFenceMo(sym, role = null, stretchy = false) {
+  const s = stretchy ? 'true' : 'false';
+  const tightZero = sym === '(' || sym === ')' || sym === '[' || sym === ']' || sym === '{' || sym === '}';
+  const pad = tightZero ? '0em' : '0.04em';
+  if (role === 'prefix') {
+    return `<mo stretchy="${s}" form="prefix" lspace="0em" rspace="${pad}">${escXml(sym)}</mo>`;
+  }
+  if (role === 'postfix') {
+    return `<mo stretchy="${s}" form="postfix" lspace="${pad}" rspace="0em">${escXml(sym)}</mo>`;
+  }
+  return `<mo stretchy="${s}">${escXml(sym)}</mo>`;
+}
+
 function parseMathNodes(src, stopAtRight = false) {
   const nodes = [];
   let i = 0;
+  let barOpen = false;
+  let normOpen = false;
 
-  const parseDelimToken = (stretchy = true) => {
+  const parseDelimToken = (stretchy = true, role = null) => {
     while (i < src.length && /\s/.test(src[i])) i += 1;
     if (i >= src.length) return '';
     if (src[i] === '.') {
@@ -107,12 +132,12 @@ function parseMathNodes(src, stopAtRight = false) {
       if (m) {
         i += m[0].length;
         const sym = SYMBOL_MAP[m[1]] || m[1];
-        return `<mo stretchy="${stretchy ? 'true' : 'false'}">${escXml(sym)}</mo>`;
+        return makeFenceMo(sym, role, stretchy);
       }
     }
     const ch = src[i];
     i += 1;
-    return `<mo stretchy="${stretchy ? 'true' : 'false'}">${escXml(ch)}</mo>`;
+    return makeFenceMo(ch, role, stretchy);
   };
 
   const parseNextAtom = () => {
@@ -137,7 +162,13 @@ function parseMathNodes(src, stopAtRight = false) {
       return `<mn>${escXml(num)}</mn>`;
     }
     if (/[A-Za-z]/.test(ch)) return `<mi>${escXml(ch)}</mi>`;
-    if ('()[]|'.includes(ch)) return `<mo stretchy="false">${escXml(ch)}</mo>`;
+    if (ch === '(' || ch === '[') return makeFenceMo(ch, 'prefix', false);
+    if (ch === ')' || ch === ']') return makeFenceMo(ch, 'postfix', false);
+    if (ch === '|') {
+      const role = barOpen ? 'postfix' : 'prefix';
+      barOpen = !barOpen;
+      return makeFenceMo('|', role, false);
+    }
     return `<mo>${escXml(ch)}</mo>`;
   };
 
@@ -185,13 +216,13 @@ function parseMathNodes(src, stopAtRight = false) {
     if (cmd === 'quad') return '<mspace width="0.9em"/>';
     if (cmd === 'qquad') return '<mspace width="1.6em"/>';
     if (cmd === 'left') {
-      const openDelim = parseDelimToken(true);
+      const openDelim = parseDelimToken(true, 'prefix');
       const inner = parseMathNodes(src.slice(i), true);
       i += inner.consumed;
       return attachScripts(`<mrow>${openDelim}${inner.html}${inner.closeDelim}</mrow>`);
     }
     if (cmd === 'right') {
-      return parseDelimToken(true);
+      return parseDelimToken(true, 'postfix');
     }
     if (cmd === 'frac' || cmd === 'dfrac' || cmd === 'tfrac') {
       const [num, n1] = readBraced(src, i);
@@ -243,15 +274,30 @@ function parseMathNodes(src, stopAtRight = false) {
       const mapped = arg.trim().split('').map((ch) => CAL_MAP[ch] || ch).join('');
       return attachScripts(`<mi mathvariant="script">${escXml(mapped)}</mi>`);
     }
+    if (cmd === 'mathfrak') {
+      const [arg, n1] = readBraced(src, i);
+      i = n1;
+      const mapped = arg.trim().split('').map((ch) => FRAK_MAP[ch] || ch).join('');
+      return attachScripts(`<mi mathvariant="normal">${escXml(mapped)}</mi>`);
+    }
     if (cmd === 'mathbf') {
       const [arg, n1] = readBraced(src, i);
       i = n1;
       return attachScripts(`<mi mathvariant="bold">${escXml(arg)}</mi>`);
     }
-    if (cmd === 'mathrm' || cmd === 'text' || cmd === 'operatorname') {
+    if (cmd === 'operatorname') {
       const [arg, n1] = readBraced(src, i);
       i = n1;
-      return attachScripts(`<mtext>${escXml(arg)}</mtext>`);
+      return attachScripts(`<mo lspace="0" rspace="0.14em">${escXml(arg.trim())}</mo>`);
+    }
+    if (cmd === 'mathrm' || cmd === 'text') {
+      const [arg, n1] = readBraced(src, i);
+      i = n1;
+      const trimmed = arg.trim();
+      if (!trimmed) return arg.length ? '<mspace width="0.28em"/>' : '';
+      const lead = /^\s/.test(arg) ? '<mspace width="0.26em"/>' : '';
+      const trail = /\s$/.test(arg) ? '<mspace width="0.26em"/>' : '';
+      return attachScripts(`${lead}<mtext>${escXml(trimmed)}</mtext>${trail}`);
     }
     if (cmd === 'arg') {
       return attachScripts('<mo lspace="0" rspace="0.16em">arg</mo>', 'arg');
@@ -259,7 +305,7 @@ function parseMathNodes(src, stopAtRight = false) {
     if (cmd === 'pmod') {
       const [arg, n1] = readBraced(src, i);
       i = n1;
-      return `<mo stretchy="false">(</mo><mo lspace="0" rspace="0.2em">mod</mo><mrow>${parseMathNodes(arg)}</mrow><mo stretchy="false">)</mo>`;
+      return `<mspace width="0.5em"/><mo stretchy="false" form="prefix" lspace="0em" rspace="0em">(</mo><mo lspace="0em" rspace="0.28em">mod</mo><mrow>${parseMathNodes(arg)}</mrow><mo stretchy="false" form="postfix" lspace="0em" rspace="0em">)</mo>`;
     }
     if (['lim', 'limsup', 'liminf', 'sup', 'inf', 'max', 'min', 'sin', 'cos', 'exp', 'log', 'ln', 'det', 'ker', 'dim', 'rank', 'tr', 'sgn', 'Pr', 'Var', 'Cov', 'arg min', 'argmin', 'argmax'].includes(cmd)) {
       const isOp = UNDEROVER_OPS.has(cmd);
@@ -292,6 +338,19 @@ function parseMathNodes(src, stopAtRight = false) {
       let tag;
       if (/^[α-ωΑ-Ωℏℓ]$/.test(sym)) {
         tag = `<mi>${escXml(sym)}</mi>`;
+      } else if (cmd === '|') {
+        const role = normOpen ? 'postfix' : 'prefix';
+        normOpen = !normOpen;
+        tag = makeFenceMo('‖', role, false);
+      } else if (OPEN_FENCE_CMDS.has(cmd)) {
+        tag = makeFenceMo(sym, 'prefix', false);
+      } else if (CLOSE_FENCE_CMDS.has(cmd)) {
+        if (cmd === 'rangle') barOpen = false;
+        tag = makeFenceMo(sym, 'postfix', false);
+      } else if (cmd === 'mid') {
+        tag = `<mo lspace="0.24em" rspace="0.24em">${escXml(sym)}</mo>`;
+      } else if (cmd === 'bmod') {
+        tag = `<mo lspace="0.22em" rspace="0.22em">${escXml(sym)}</mo>`;
       } else if (FENCE_SYMS.has(sym)) {
         tag = `<mo stretchy="false">${escXml(sym)}</mo>`;
       } else {
@@ -311,7 +370,7 @@ function parseMathNodes(src, stopAtRight = false) {
     }
     if (stopAtRight && /^\\right(?![A-Za-z])/.test(src.slice(i))) {
       i += 6;
-      const closeDelim = parseDelimToken(true);
+      const closeDelim = parseDelimToken(true, 'postfix');
       return { html: nodes.join(''), consumed: i, closeDelim };
     }
     if (src[i] === '{') {

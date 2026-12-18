@@ -2430,7 +2430,7 @@ export const LATEX_CAT4_LEXICON = {
       { lang: 'zh', source: '符号考据', text: '双竖线绝对值记号 |x| 由德国数学家魏尔斯特拉斯于 1841 年首次引入。' },
     ],
     examples: [
-      { source: 'LaTeX Spec', en: 'Prefer \\lvert x \\rvert and \\rvert over bare | so TeX distinguishes opening and closing delimiters.', zh: '建议使用成对的 \\lvert 和 \\rvert 替代裸竖线，以便 TeX 区分左右定界符间距。' },
+      { source: 'LaTeX Spec', en: 'Prefer \\lvert and \\rvert over bare | so TeX distinguishes opening and closing delimiters.', zh: '建议使用成对的 \\lvert 和 \\rvert 替代裸竖线，以便 TeX 区分左右定界符间距。' },
       { source: 'Math Usage', en: 'L1 regression penalizes residuals by their absolute value rather than squared error.', zh: 'L1 回归对残差采用绝对值而非平方误差进行惩罚，从而增强对异常值的鲁棒性。' },
     ],
   },

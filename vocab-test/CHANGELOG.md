@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.36.2 (2026-12-18)
+- **MathML Core Fence & Typography Audit (`src/latex_formulas.js`, `data/latex_deck.js`)**:
+  - Annotated opening/closing fences (`\lvert`/`\rvert`, `\lVert`/`\rVert`, `\langle`/`\rangle`, `\lfloor`/`\rfloor`, `\lceil`/`\rceil`, `\{`/`\}`, `(`/`)`, `[`/`]`, `\left`/`\right`, and paired bare `|` / `\|`) with explicit `form="prefix"`/`form="postfix"` and tight `lspace`/`rspace` attributes so expressions like `\lvert z \rvert` and `\frac{d}{dx}|x|` no longer render an infix whitespace gap (`|z |`).
+  - Added `\mathfrak` glyph mapping (`FRAK_MAP`, fixing `\mathfrak{c}` in `aleph-null`), fixed leading/trailing space collapse inside `\text{...}` and `\pmod{...}`, and aligned `\operatorname{...}` with upright `<mo>` spacing.
+  - Fixed the `Prefer \lvert x \rvert and \rvert` typo on `absolute value` in `LATEX_CAT4_LEXICON`.
+
 ## v0.36.1 (2026-12-18)
 - **LaTeX Cat 4 Corner Scripts (`角标`) Supplement (`data/latex_deck.js`, `src/latex_formulas.js`, `src/app.js`)**:
   - Added 6 missing subscript/superscript/corner-script cards (`order: 136–141`, expanding `LaTeX Symbols` to 141 cards): `subscript` (`x_{i}`), `superscript` (`x^{n}`), `mixed tensor indices` (`T^{i}_{j}`), `prescript index` (`{}_{n}C_{k}`), `prime derivative` (`f^{\prime}`), and `degree symbol` (`\theta^{\circ}`).

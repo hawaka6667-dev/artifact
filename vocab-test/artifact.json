@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.36.1",
-  "note": "Added 6 corner-script (角标) cards to LaTeX Cat 4 (subscript, superscript, mixed tensor indices, prescript index, prime derivative, degree symbol) with live MathML badge rendering."
+  "version": "0.36.2",
+  "note": "Fixed MathML Core delimiter spacing (\\lvert/\\rvert/bare |/\\|), added \\mathfrak Fraktur glyph rendering, fixed \\pmod/\\text spacing & \\operatorname uniformity, and corrected the absolute value example typo."
 }

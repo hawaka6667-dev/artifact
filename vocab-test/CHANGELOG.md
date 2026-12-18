@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.36.5 (2026-12-18)
+- **Ranked Deck Search (`src/deck_search.js`, `src/app.js`, `styles.css`)**:
+  - Replaced broad substring matching with weighted relevance for exact symbols, LaTeX commands, headwords, localized meanings, metadata, and long-form examples/origins.
+  - Short queries now avoid noisy matches inside examples and descriptions; active searches show a flat relevance-sorted result set instead of being obscured by category grouping.
+  - Added matched-text highlighting plus `/` to focus search and `Escape` to clear it.
+
 ## v0.36.4 (2026-12-18)
 - **Unified Origin & Lean 4 Corpus (`src/app.js`, `src/corpora.js`, `data/latex_deck.js`)**:
   - Removed LaTeX-only example-to-etymology promotion and kept one shared `lex.etym` render path for astronomy, mathematics, and all other books.

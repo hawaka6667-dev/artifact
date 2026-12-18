@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest v0.36.4 · Word Recall</title>
-  <link rel="stylesheet" href="./styles.css?v=0.36.4" />
+  <title>VocabTest v0.36.5 · Word Recall</title>
+  <link rel="stylesheet" href="./styles.css?v=0.36.5" />
 </head>
 <body>
   <div class="app-shell">
@@ -14,7 +14,7 @@
         <div class="canvas-top-left">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
-          <span id="app-version-badge" class="proto-tag">v0.36.4</span>
+          <span id="app-version-badge" class="proto-tag">v0.36.5</span>
 
           <select id="book-select" class="top-select" aria-label="Select Book">
             <option value="astro">Astronomy &amp; Stars (257)</option>
@@ -295,7 +295,7 @@
       <main id="view-deck" class="view" hidden>
         <section id="deck-controls-bar" class="deck-controls-bar">
           <section class="deck-toolbar">
-            <input id="deck-search" type="search" placeholder="Search word, IPA, definition, or examples..." />
+            <input id="deck-search" type="search" placeholder="Search symbol, LaTeX, word, or meaning..." autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search deck" aria-keyshortcuts="/" />
             <select id="deck-filter-run" aria-label="Filter by Category">
               <option value="all">All Categories</option>
               <option value="1">Cat 1</option>
@@ -558,6 +558,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.36.4"></script>
+  <script type="module" src="./src/app.js?v=0.36.5"></script>
 </body>
 </html>

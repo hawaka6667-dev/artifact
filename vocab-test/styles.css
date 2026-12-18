@@ -2027,6 +2027,17 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 5px; 
   width: auto;
   padding: 4px 8px;
 }
+#deck-search:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.14);
+}
+.deck-row mark,
+.deck-tile mark {
+  color: inherit;
+  background: rgba(250, 204, 21, 0.2);
+  border-radius: 2px;
+  box-shadow: inset 0 -1px 0 rgba(250, 204, 21, 0.5);
+}
 #deck-filter-run {
   width: auto;
   max-width: 165px;

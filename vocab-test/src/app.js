@@ -2,14 +2,14 @@ import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { REGIONS_DECK } from '../data/regions_deck.js';
 import { NEURO_DECK } from '../data/neuro_deck.js';
-import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.36.4';
+import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.36.5';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.36.4';
-import { I18N, tr } from './i18n.js?v=0.36.4';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.36.4';
+import { APP_VERSION } from './version.js?v=0.36.5';
+import { I18N, tr } from './i18n.js?v=0.36.5';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.36.5';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.36.4';
+} from './srs.js?v=0.36.5';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,10 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.36.4';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.36.4';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.36.4';
+} from './speech.js?v=0.36.5';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.36.5';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.36.5';
+import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.36.5';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -3511,8 +3512,8 @@ function createDeckRowElement(card, lang) {
   const copyTarget = card.latexCmd || card.word || '';
   const titleHead =
     card.kind === 'latex'
-      ? `<span class="deck-latex-badge">${renderLatexSymbolHtml(card)}</span> <code class="deck-latex-cmd">${escapeHtml(card.latexCmd || '')}</code> <strong>${escapeHtml(card.word)}</strong>`
-      : `<strong>${escapeHtml(card.word)}</strong>`;
+      ? `<span class="deck-latex-badge">${renderLatexSymbolHtml(card)}</span> <code class="deck-latex-cmd">${highlightDeckSearch(card.latexCmd || '')}</code> <strong>${highlightDeckSearch(card.word)}</strong>`
+      : `<strong>${highlightDeckSearch(card.word)}</strong>`;
   row.innerHTML = `
       <div class="deck-row-main">
         <div class="deck-row-title">
@@ -3523,7 +3524,7 @@ function createDeckRowElement(card, lang) {
           <span class="badge badge-muted">${escapeHtml(m.stLabel)}</span>
           ${m.prog.stubborn ? `<span class="badge badge-rose">🧱 ${escapeHtml(m.stubbornLabel)}</span>` : ''}
         </div>
-        <div class="deck-row-sub">${escapeHtml(subText)}</div>
+        <div class="deck-row-sub">${highlightDeckSearch(subText)}</div>
       </div>
       <div class="deck-row-actions">
         <button class="ghost-btn deck-copy-btn" type="button" data-action="copy" title="${escapeHtml(lang === 'en' ? `Copy ${copyTarget}` : `复制 ${copyTarget}`)}">⧉</button>
@@ -3558,11 +3559,11 @@ function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
     card.kind === 'latex'
       ? `<span class="deck-tile-sym">${renderLatexSymbolHtml(card)}</span>
          <div class="deck-tile-title-block">
-           <strong class="deck-tile-word">${escapeHtml(card.word)}</strong>
-           <code class="deck-latex-cmd deck-tile-cmd">${escapeHtml(card.latexCmd || '')}</code>
+           <strong class="deck-tile-word">${highlightDeckSearch(card.word)}</strong>
+           <code class="deck-latex-cmd deck-tile-cmd">${highlightDeckSearch(card.latexCmd || '')}</code>
          </div>`
       : `<div class="deck-tile-title-block">
-           <strong class="deck-tile-word">${escapeHtml(card.word)}</strong>
+           <strong class="deck-tile-word">${highlightDeckSearch(card.word)}</strong>
            ${subMeta ? `<span class="deck-tile-submeta">${escapeHtml(subMeta)}</span>` : ''}
          </div>`;
   const pillsHtml =
@@ -3576,7 +3577,7 @@ function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
   tile.innerHTML = `
       <div class="deck-tile-body">
         <div class="deck-tile-head">${headHtml}</div>
-        <div class="deck-tile-meaning" title="${escapeHtml(m.displayMeaning || '')}">${escapeHtml(m.displayMeaning || '')}</div>
+        <div class="deck-tile-meaning" title="${escapeHtml(m.displayMeaning || '')}">${highlightDeckSearch(m.displayMeaning || '')}</div>
         ${pillsHtml}
       </div>
       <div class="deck-tile-quick">
@@ -3642,17 +3643,40 @@ function buildDeckGroups(list, { favoriteView, sortMode, lang }) {
     }));
 }
 
+function highlightDeckSearch(value, query = $('#deck-search')?.value || '') {
+  const text = String(value || '');
+  const terms = Array.from(new Set(deckSearchTokens(query)))
+    .filter((term) => term.length > 0)
+    .sort((a, b) => b.length - a.length);
+  const rawQuery = String(query || '').trim();
+  if (!terms.length && rawQuery && rawQuery.length <= 12) terms.push(rawQuery);
+  if (!terms.length) return escapeHtml(text);
+  const pattern = terms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const regex = new RegExp(pattern, 'giu');
+  let result = '';
+  let offset = 0;
+  for (const match of text.matchAll(regex)) {
+    const index = match.index || 0;
+    result += escapeHtml(text.slice(offset, index));
+    result += `<mark>${escapeHtml(match[0])}</mark>`;
+    offset = index + match[0].length;
+  }
+  return result + escapeHtml(text.slice(offset));
+}
+
 function renderDeckList() {
-  const q = $('#deck-search').value.trim().toLowerCase();
+  const q = $('#deck-search').value.trim();
   const runF = $('#deck-filter-run').value;
   const statusF = $('#deck-filter-status').value;
 
-  const sortMode = $('#deck-sort')?.value || 'order';
+  const requestedSortMode = $('#deck-sort')?.value || 'order';
+  const sortMode = q ? 'relevance' : requestedSortMode;
   const lang = uiLang();
   const favoriteView = statusF === 'favorites';
   $('#nav-favorites')?.classList.toggle('active', favoriteView && activeView === 'deck');
   $('#nav-deck')?.classList.toggle('active', !(favoriteView && activeView === 'deck'));
   const bookAll = favoriteView ? allCardsAllBooks() : activeBookCards();
+  const searchScores = new Map();
   const runFilter = $('#deck-filter-run');
   if (runFilter) runFilter.disabled = favoriteView;
 
@@ -3667,33 +3691,16 @@ function renderDeckList() {
       return false;
     }
     if (!q) return true;
-    const lex = getLex(c);
-    const hay = [
-      c.word,
-      c.symbol,
-      c.latexCmd,
-      c.ipa,
-      lex.usphone,
-      c.zh,
-      c.genitive,
-      c.abbr,
-      c.bayerShort,
-      c.bayerFull,
-      c.constellation,
-      c.catalogType,
-      c.host,
-      c.group,
-      c.spinnerForm,
-      c.category,
-      ...(lex.examples || []).map((e) => e.en),
-    ]
-      .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
-    return hay.includes(q);
+    const score = scoreDeckSearch(c, getLex(c), q);
+    searchScores.set(c.id, score);
+    return score > 0;
   });
 
-  if (sortMode === 'hard') {
+  if (sortMode === 'relevance') {
+    list = [...list].sort((a, b) =>
+      (searchScores.get(b.id) || 0) - (searchScores.get(a.id) || 0) || (a.order || 0) - (b.order || 0)
+    );
+  } else if (sortMode === 'hard') {
     list = [...list].sort((a, b) => {
       const pa = getCardProgress(state, a.id);
       const pb = getCardProgress(state, b.id);
@@ -3732,8 +3739,8 @@ function renderDeckList() {
     const scopeTotal = favoriteView ? allCardsAllBooks().length : bookAll.length;
     sumEl.textContent =
       lang === 'en'
-        ? `${favoriteView ? 'Fav' : 'Matched'} ${list.length}/${scopeTotal}${cntStubborn ? ` · 🧱${cntStubborn}` : ''}`
-        : `${favoriteView ? '收藏' : '匹配'} ${list.length}/${scopeTotal}${cntStubborn ? ` · 🧱${cntStubborn}` : ''}`;
+        ? `${favoriteView ? 'Fav' : 'Matched'} ${list.length}/${scopeTotal}${q ? ' · Relevance' : ''}${cntStubborn ? ` · 🧱${cntStubborn}` : ''}`
+        : `${favoriteView ? '收藏' : '匹配'} ${list.length}/${scopeTotal}${q ? ' · 相关度' : ''}${cntStubborn ? ` · 🧱${cntStubborn}` : ''}`;
     sumEl.title =
       lang === 'en'
         ? `New ${cntNew} · Learning ${cntLearn} · Mastered ${cntMast} · Stubborn ${cntStubborn}`
@@ -5544,6 +5551,23 @@ function bindEvents() {
       settingsPop.open = false;
       $('#nav-settings-summary')?.focus();
       return;
+    }
+    if (activeView === 'deck') {
+      const search = $('#deck-search');
+      const tag = document.activeElement?.tagName;
+      const isEditable = tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT' || document.activeElement?.isContentEditable;
+      if (e.key === '/' && !isEditable) {
+        e.preventDefault();
+        search?.focus();
+        search?.select();
+        return;
+      }
+      if (e.key === 'Escape' && search?.value) {
+        e.preventDefault();
+        search.value = '';
+        search.dispatchEvent(new Event('input', { bubbles: true }));
+        return;
+      }
     }
     if (activeView !== 'study') return;
     const tag = document.activeElement?.tagName;

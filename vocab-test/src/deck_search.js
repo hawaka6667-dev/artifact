@@ -11,10 +11,29 @@ export function deckSearchTokens(value) {
   return normalizeDeckSearch(value).match(/[\p{L}\p{N}]+|\\[a-z]+/gu) || [];
 }
 
+function parseDeckScopeQuery(value) {
+  const normalized = normalizeDeckSearch(value);
+  if (!normalized.startsWith('/')) return { scope: '', query: normalized };
+  const [scope = '', ...rest] = normalized.split(' ');
+  const command = scope.slice(1);
+  if (['latex', 'math', 'symbol', 'symbols'].includes(command)) {
+    return { scope: 'latex', query: rest.join(' ').trim() };
+  }
+  return { scope: command, query: rest.join(' ').trim() };
+}
+
 export function scoreDeckSearch(card, lex, query) {
-  const normalizedQuery = normalizeDeckSearch(query);
+  const parsed = parseDeckScopeQuery(query);
+  if (parsed.scope && parsed.scope !== 'latex') return 0;
+  if (parsed.scope === 'latex' && card.kind !== 'latex') return 0;
+  if (parsed.scope === 'latex' && !parsed.query) return 1200;
+
+  const normalizedQuery = parsed.query;
   const queryTokens = deckSearchTokens(normalizedQuery);
   if (!normalizedQuery) return 0;
+  if (['latex', 'math', 'symbol', 'symbols'].includes(normalizedQuery)) {
+    return card.kind === 'latex' ? 1200 : 0;
+  }
 
   const primary = [card.word, card.symbol, card.latexCmd, card.zh]
     .filter(Boolean)

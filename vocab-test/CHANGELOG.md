@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.36.6 (2026-12-18)
+- **LaTeX Scope Search (`src/deck_search.js`)**:
+  - Restored command-style queries: `/latex`, `/math`, `/symbol`, and their non-slash aliases now select the full LaTeX symbol scope.
+  - Scoped terms such as `/latex dim` combine scope selection with normal relevance-ranked search instead of returning an empty result.
+
 ## v0.36.5 (2026-12-18)
 - **Ranked Deck Search (`src/deck_search.js`, `src/app.js`, `styles.css`)**:
   - Replaced broad substring matching with weighted relevance for exact symbols, LaTeX commands, headwords, localized meanings, metadata, and long-form examples/origins.

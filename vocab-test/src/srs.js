@@ -138,7 +138,7 @@ export function loadState(now = Date.now()) {
         ? parsed.theme
         : 'claude-dark',
       activeBook: typeof parsed?.activeBook === 'string' && parsed.activeBook ? parsed.activeBook : 'astro',
-      activeRun: ['1', '2', '3', 'all'].includes(String(parsed?.activeRun)) ? String(parsed.activeRun) : '1',
+      activeRun: /^(?:all|[1-9])$/.test(String(parsed?.activeRun)) ? String(parsed.activeRun) : '1',
       activeView: ['study', 'deck', 'stats', 'import', 'ref'].includes(parsed?.activeView) ? parsed.activeView : 'study',
       activeCardId: typeof parsed?.activeCardId === 'string' && parsed.activeCardId ? parsed.activeCardId : null,
       activeStage: parsed?.activeStage === 'detail' ? 'detail' : 'recall',
@@ -146,9 +146,9 @@ export function loadState(now = Date.now()) {
       sessionOverrideIds: Array.isArray(parsed?.sessionOverrideIds) ? parsed.sessionOverrideIds.filter((x) => typeof x === 'string') : [],
       deckFilters: {
         search: typeof parsed?.deckFilters?.search === 'string' ? parsed.deckFilters.search : '',
-        run: ['all', '1', '2', '3'].includes(String(parsed?.deckFilters?.run))
+        run: /^(?:all|[1-9])$/.test(String(parsed?.deckFilters?.run))
           ? String(parsed.deckFilters.run)
-          : ['1', '2', '3', 'all'].includes(String(parsed?.activeRun))
+          : /^(?:all|[1-9])$/.test(String(parsed?.activeRun))
           ? String(parsed.activeRun)
           : '1',
         status: ['all', 'new', 'learning', 'mastered', 'stubborn', 'favorites'].includes(parsed?.deckFilters?.status) ? parsed.deckFilters.status : 'all',
@@ -810,9 +810,17 @@ export function pickNextStudyCard(cards, state, book, runFilter, lastGradedIdOrC
 
 export function computeRunStats(cards, state, now = Date.now()) {
   const groups = { 1: [], 2: [], 3: [], all: cards };
+  const dynamicKeys = [1, 2, 3];
   for (const c of cards) {
-    if (groups[c.run]) groups[c.run].push(c);
+    const r = Number(c.run);
+    if (!Number.isFinite(r) || r <= 0) continue;
+    if (!groups[r]) {
+      groups[r] = [];
+      dynamicKeys.push(r);
+    }
+    groups[r].push(c);
   }
+  dynamicKeys.sort((a, b) => a - b);
 
   const summarize = (list) => {
     let mastered = 0;
@@ -841,12 +849,11 @@ export function computeRunStats(cards, state, now = Date.now()) {
     };
   };
 
-  return {
-    1: summarize(groups[1]),
-    2: summarize(groups[2]),
-    3: summarize(groups[3]),
-    all: summarize(groups.all),
-  };
+  const out = { all: summarize(groups.all) };
+  for (const k of dynamicKeys) {
+    out[k] = summarize(groups[k]);
+  }
+  return out;
 }
 
 export function computeDiagnostics(allCards, state, now = Date.now()) {

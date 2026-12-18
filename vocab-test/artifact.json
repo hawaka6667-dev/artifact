@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.35.0",
-  "note": "Added a GitHub Issue reporter modal (#btn-issue-open in topbar and Dev Audit) that auto-captures app version, route, book/category, active card, and theme to open pre-filled GitHub Issues or copy Markdown."
+  "version": "0.36.0",
+  "note": "Added Cat 4 supplemental LaTeX math set (32 concepts led by signum/sgn, number fields N/Z/Q/C, linear algebra operators, probability, limits, and logic turnstiles) and refactored category navigation/stats to support 4+ categories dynamically."
 }

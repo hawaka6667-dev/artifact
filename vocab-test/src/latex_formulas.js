@@ -15,14 +15,15 @@ const SYMBOL_MAP = {
   infty: '∞', partial: '∂', nabla: '∇', hbar: 'ℏ', ell: 'ℓ',
   pm: '±', mp: '∓', times: '×', cdot: '·', circ: '∘', otimes: '⊗', oplus: '⊕',
   leq: '≤', le: '≤', geq: '≥', ge: '≥', neq: '≠', ne: '≠', approx: '≈',
-  equiv: '≡', cong: '≅', sim: '∼', propto: '∝', ll: '≪', gg: '≫',
+  equiv: '≡', cong: '≅', simeq: '≃', asymp: '≍', sim: '∼', propto: '∝', ll: '≪', gg: '≫',
   forall: '∀', exists: '∃', nexists: '∄', neg: '¬', land: '∧', lor: '∨',
-  implies: '⟹', iff: '⟺', in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆',
+  implies: '⟹', iff: '⟺', models: '⊨', vdash: '⊢', coloneqq: '≔',
+  in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆', subsetneq: '⊊', supset: '⊃', supseteq: '⊇',
   cup: '∪', cap: '∩', setminus: '∖', emptyset: '∅', varnothing: '∅',
   to: '→', rightarrow: '→', leftarrow: '←', gets: '←', Leftarrow: '⇐', Rightarrow: '⇒', mapsto: '↦', leftrightarrow: '↔', hookrightarrow: '↪', hookleftarrow: '↩',
-  triangle: '△', bmod: 'mod',
+  triangle: '△', bmod: 'mod', top: '⊤', dagger: '†', odot: '⊙', aleph: 'ℵ', Re: 'Re', Im: 'Im',
   langle: '⟨', rangle: '⟩', lfloor: '⌊', rfloor: '⌋', lceil: '⌈', rceil: '⌉',
-  lVert: '‖', rVert: '‖', Vert: '‖', '|': '‖', perp: '⊥', parallel: '∥',
+  lVert: '‖', rVert: '‖', Vert: '‖', lvert: '|', rvert: '|', '|': '‖', perp: '⊥', parallel: '∥',
   therefore: '∴', because: '∵', mid: '∣',
   cdots: '⋯', vdots: '⋮', ddots: '⋱', dots: '…', ldots: '…',
   sum: '∑', prod: '∏', int: '∫', iint: '∬', oint: '∮',
@@ -30,13 +31,14 @@ const SYMBOL_MAP = {
 };
 
 const FENCE_SYMS = new Set(['|', '‖', '(', ')', '[', ']', '{', '}', '⟨', '⟩', '⌊', '⌋', '⌈', '⌉']);
-const UNDEROVER_OPS = new Set(['sum', 'prod', 'lim', 'sup', 'inf', 'max', 'min', 'argmax', 'argmin', 'bigcup', 'bigcap']);
+const UNDEROVER_OPS = new Set(['sum', 'prod', 'lim', 'limsup', 'liminf', 'sup', 'inf', 'max', 'min', 'argmax', 'argmin', 'bigcup', 'bigcap']);
 const SUBSUP_OPS = new Set(['int', 'iint', 'oint']);
 const ACCENT_MAP = {
   hat: '^', widehat: '^', bar: '¯', tilde: '~',
   vec: '→', dot: '·', ddot: '··',
 };
 const BB_MAP = {
+  '0': '𝟘', '1': '𝟙',
   A: '𝔸', B: '𝔹', C: 'ℂ', D: '𝔻', E: '𝔼', F: '𝔽', G: '𝔾', H: 'ℍ', I: '𝕀',
   J: '𝕁', K: '𝕂', L: '𝕃', M: '𝕄', N: 'ℕ', O: '𝕆', P: 'ℙ', Q: 'ℚ', R: 'ℝ',
   S: '𝕊', T: '𝕋', U: '𝕌', V: '𝕍', W: '𝕎', X: '𝕏', Y: '𝕐', Z: 'ℤ',
@@ -259,9 +261,10 @@ function parseMathNodes(src, stopAtRight = false) {
       i = n1;
       return `<mo stretchy="false">(</mo><mo lspace="0" rspace="0.2em">mod</mo><mrow>${parseMathNodes(arg)}</mrow><mo stretchy="false">)</mo>`;
     }
-    if (['lim', 'sup', 'inf', 'max', 'min', 'sin', 'cos', 'exp', 'log', 'ln', 'det', 'ker', 'Pr', 'Var', 'Cov', 'arg min', 'argmin', 'argmax'].includes(cmd)) {
+    if (['lim', 'limsup', 'liminf', 'sup', 'inf', 'max', 'min', 'sin', 'cos', 'exp', 'log', 'ln', 'det', 'ker', 'dim', 'rank', 'tr', 'sgn', 'Pr', 'Var', 'Cov', 'arg min', 'argmin', 'argmax'].includes(cmd)) {
       const isOp = UNDEROVER_OPS.has(cmd);
-      return attachScripts(`<mo lspace="0" rspace="0.16em">${escXml(cmd)}</mo>`, isOp ? cmd : '');
+      const disp = cmd === 'limsup' ? 'lim sup' : cmd === 'liminf' ? 'lim inf' : cmd;
+      return attachScripts(`<mo lspace="0" rspace="0.16em">${escXml(disp)}</mo>`, isOp ? cmd : '');
     }
     if (cmd === 'begin') {
       const [env, n1] = readBraced(src, i);
@@ -757,6 +760,134 @@ export const LATEX_FORMULAS = {
   logarithm: [
     { tex: '\\log_b(x y) = \\log_b x + \\log_b y', en: 'Turning multiplication into addition (Napier 1614)', zh: '对数核心性质：乘积化为加法（纳皮尔 1614）' },
     { tex: '\\ln(e^x) = x,\\quad H(p, q) = -\\sum_i p_i \\log q_i', en: 'Natural log & cross-entropy ML loss', zh: '自然对数与交叉熵信息论损失' },
+  ],
+  'signum function': [
+    { tex: '\\operatorname{sgn}(x) = \\begin{cases} -1 & x < 0 \\\\ 0 & x = 0 \\\\ 1 & x > 0 \\end{cases}', en: 'Piecewise sign function returning -1, 0, or +1', zh: '分段定义的符号函数：按正负零返回 1、-1 或 0' },
+    { tex: '\\frac{d}{dx}|x| = \\operatorname{sgn}(x)\\quad (x \\neq 0),\\quad x = |x|\\operatorname{sgn}(x)', en: 'Derivative of absolute value & polar decomposition of reals', zh: '绝对值函数的导数（非零处）与实数极分解' },
+  ],
+  'absolute value': [
+    { tex: '\\lvert x \\rvert = \\sqrt{x^2},\\quad \\lvert x + y \\rvert \\le \\lvert x \\rvert + \\lvert y \\rvert', en: 'Non-negative magnitude and triangle inequality', zh: '非负绝对值大小与三角不等式' },
+    { tex: '\\lvert z \\rvert = \\sqrt{a^2 + b^2}\\quad (z = a + bi \\in \\mathbb{C})', en: 'Complex modulus measuring distance from origin', zh: '复数模长：复平面上到原点的欧氏距离' },
+  ],
+  'natural numbers': [
+    { tex: '\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}\\text{ or }\\{1, 2, 3, \\dots\\}', en: 'Countable discrete counting set N (specify zero convention)', zh: '自然数集 ℕ（注意不同教材对 0 是否计入的约定差异）' },
+    { tex: '\\forall n \\in \\mathbb{N},\\quad \\sum_{k=1}^n k = \\frac{n(n+1)}{2}', en: 'Induction domain over natural indices', zh: '数学归纳法与离散求和的下标整数域' },
+  ],
+  'integer set': [
+    { tex: '\\mathbb{Z} = \\{\\dots, -2, -1, 0, 1, 2, \\dots\\}', en: 'Ring of integers Z closed under subtraction (German Zahlen)', zh: '整数环 ℤ（源自德语 Zahlen“数”，对加减与乘法封闭）' },
+    { tex: 'a \\equiv b \\pmod{n} \\iff n \\mid (a - b),\\quad a, b \\in \\mathbb{Z}', en: 'Modular arithmetic congruence on the integers', zh: '整数集上的同余等价关系' },
+  ],
+  'rational numbers': [
+    { tex: '\\mathbb{Q} = \\left\\{\\frac{p}{q} \\mid p \\in \\mathbb{Z},\\, q \\in \\mathbb{Z} \\setminus \\{0\\}\\right\\}', en: 'Ordered field of fractions Q (from Italian quoziente)', zh: '有理数域 ℚ（源自意大利语 quoziente“商”，可表示为两整数之比）' },
+    { tex: '\\sqrt{2} \\notin \\mathbb{Q},\\quad \\overline{\\mathbb{Q}} = \\mathbb{R}', en: 'Irrational gap motivating Dedekind completion to R', zh: '无理数 √2 ∉ ℚ 揭示有理数的不完备性' },
+  ],
+  'complex numbers': [
+    { tex: '\\mathbb{C} = \\{a + bi \\mid a, b \\in \\mathbb{R},\\, i^2 = -1\\}', en: 'Algebraically closed field C extending reals', zh: '复数域 ℂ（代数封闭域，满足代数学基本定理）' },
+    { tex: 'e^{i\\theta} = \\cos\\theta + i\\sin\\theta,\\quad z \\in \\mathbb{C}', en: 'Euler polar identity on the complex plane', zh: '复平面上的欧拉极坐标恒等式' },
+  ],
+  'indicator function': [
+    { tex: '\\mathbb{1}_A(x) = \\begin{cases} 1 & x \\in A \\\\ 0 & x \\notin A \\end{cases}', en: 'Binary characteristic indicator turning membership into 0/1', zh: '示性函数（指示函数）：属于集合 A 取 1，否则取 0' },
+    { tex: '\\mathbb{E}[\\mathbb{1}_A(X)] = \\mathbb{P}(X \\in A)', en: 'Bridge relating expectation and event probability', zh: '连接数学期望与事件概率的核心恒等式' },
+  ],
+  'real part': [
+    { tex: '\\operatorname{Re}(a + bi) = a,\\quad \\operatorname{Re}(z) = \\frac{z + \\bar{z}}{2}', en: 'Horizontal real component extracted from a complex number', zh: '复数实部算子 Re(z) = (z + z̄) / 2' },
+    { tex: '\\operatorname{Re}(s) > 1 \\implies \\sum_{n=1}^{\\infty} \\frac{1}{n^s} < \\infty', en: 'Half-plane convergence condition for Riemann zeta', zh: '黎曼 Zeta 函数绝对收敛的半平面条件' },
+  ],
+  'imaginary part': [
+    { tex: '\\operatorname{Im}(a + bi) = b,\\quad \\operatorname{Im}(z) = \\frac{z - \\bar{z}}{2i}', en: 'Real-valued imaginary coordinate (note: Im(a+bi) = b, not bi)', zh: '复数虚部算子 Im(z)（返回实系数 b 而非 bi）' },
+    { tex: '\\operatorname{Im}(z) = 0 \\iff z \\in \\mathbb{R}', en: 'Zero imaginary part characterizes real numbers', zh: '虚部为零等价于复数退化为实数' },
+  ],
+  'exponential function': [
+    { tex: '\\exp(x) = e^x = \\sum_{n=0}^{\\infty} \\frac{x^n}{n!}', en: 'Upright exponential operator (preferred for long exponents)', zh: '正体指数函数算子（指数较长时比 e^{...} 更易排版）' },
+    { tex: '\\operatorname{softmax}(z)_i = \\frac{\\exp(z_i)}{\\sum_j \\exp(z_j)}', en: 'Boltzmann / softmax normalization in deep learning', zh: '深度学习 Softmax 概率归一化公式' },
+  ],
+  'modulo operator': [
+    { tex: '17 \\bmod 5 = 2,\\quad a \\equiv b \\pmod{m}', en: 'Binary remainder operator (mod) vs parenthesized congruence', zh: '取模余数算子：二元运算 \\bmod 与同余括号 \\pmod' },
+    { tex: 'h(k) = k \\bmod M', en: 'Modular hash table bucket indexing', zh: '哈希表分桶取模运算' },
+  ],
+  'argument of maximum': [
+    { tex: '\\hat{y} = \\arg\\max_{c \\in \\mathcal{C}} P(y = c \\mid x)', en: 'Input label c maximizing posterior probability', zh: '最大化目标函数或后验概率的自变量取值' },
+    { tex: 'x^* = \\arg\\max_{x \\in \\mathcal{X}} f(x)', en: 'Maximizing argument set or point (contrast with max)', zh: '返回取到最大值时的自变量位置而非最大函数值' },
+  ],
+  'limit superior': [
+    { tex: '\\limsup_{n \\to \\infty} x_n = \\lim_{n \\to \\infty} \\left(\\sup_{k \\ge n} x_k\\right)', en: 'Largest subsequential limit point as n grows arbitrarily large', zh: '上极限：序列尾端上确界的极限，总在扩展实轴上存在' },
+    { tex: '\\limsup_{n \\to \\infty} |a_n|^{1/n} = \\frac{1}{R}', en: 'Cauchy-Hadamard radius of convergence test', zh: '柯西-阿达马幂级数收敛半径判别公式' },
+  ],
+  'limit inferior': [
+    { tex: '\\liminf_{n \\to \\infty} x_n = \\lim_{n \\to \\infty} \\left(\\inf_{k \\ge n} x_k\\right)', en: 'Smallest subsequential limit point of a sequence', zh: '下极限：序列尾端下确界的极限（所有子列极限的下界）' },
+    { tex: '\\int \\liminf_{n \\to \\infty} f_n \\, d\\mu \\le \\liminf_{n \\to \\infty} \\int f_n \\, d\\mu', en: 'Fatou lemma in measure theory', zh: '测度论中著名的法图引理' },
+  ],
+  'variance operator': [
+    { tex: '\\operatorname{Var}(X) = \\mathbb{E}[(X - \\mathbb{E}[X])^2] = \\mathbb{E}[X^2] - (\\mathbb{E}[X])^2', en: 'Second central moment measuring squared spread', zh: '方差算子：随机变量偏离期望的平方平均分散程度' },
+    { tex: '\\operatorname{Var}(aX + b) = a^2 \\operatorname{Var}(X)', en: 'Quadratic scaling and shift invariance', zh: '方差的平方缩放与平移不变性' },
+  ],
+  'covariance operator': [
+    { tex: '\\operatorname{Cov}(X, Y) = \\mathbb{E}[(X - \\mu_X)(Y - \\mu_Y)]', en: 'Joint linear variability between two random variables', zh: '协方差算子：衡量两个随机变量协同变化的线性程度' },
+    { tex: '\\operatorname{Var}(X + Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y) + 2\\operatorname{Cov}(X, Y)', en: 'Sum variance decomposition with cross-covariance', zh: '随机变量和的方差分解公式' },
+  ],
+  determinant: [
+    { tex: '\\det(A) = \\prod_{i=1}^n \\lambda_i,\\quad \\det(AB) = \\det(A)\\det(B)', en: 'Oriented volume scaling factor and invertibility test', zh: '行列式：线性变换的有向体积缩放因子及可逆性判据' },
+    { tex: '\\det \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc', en: '2x2 matrix determinant formula', zh: '二阶方阵行列式计算公式' },
+  ],
+  'matrix trace': [
+    { tex: '\\operatorname{tr}(A) = \\sum_{i=1}^n A_{ii} = \\sum_{i=1}^n \\lambda_i', en: 'Sum of main diagonal entries (equals eigenvalue sum)', zh: '矩阵的迹：主对角线元素之和（亦等于全体特征值之和）' },
+    { tex: '\\operatorname{tr}(ABC) = \\operatorname{tr}(CAB)', en: 'Cyclic invariance used heavily in matrix calculus', zh: '矩阵迹的循环置换不变性' },
+  ],
+  'matrix rank': [
+    { tex: '\\operatorname{rank}(A) = \\dim(\\operatorname{Im}(A)),\\quad \\operatorname{rank}(A) + \\dim(\\ker A) = n', en: 'Number of linearly independent columns (Rank-Nullity theorem)', zh: '矩阵的秩：列空间维数（满足秩-零度定理）' },
+    { tex: '\\operatorname{rank}(AB) \\le \\min(\\operatorname{rank}(A), \\operatorname{rank}(B))', en: 'Submultiplicative rank bound for low-rank layers', zh: '矩阵乘积的秩不等式与低秩近似基础' },
+  ],
+  'kernel nullspace': [
+    { tex: '\\ker(T) = \\{v \\in V \\mid T(v) = 0\\}', en: 'Subspace of vectors mapped to zero (trivial iff injective)', zh: '核空间 / 零空间：被线性映射映为零向量的全部输入子空间' },
+    { tex: '\\ker(A) = \\{0\\} \\iff \\operatorname{rank}(A) = n', en: 'Injectivity criterion via trivial nullspace', zh: '核空间仅含零向量等价于映射单射（列满秩）' },
+  ],
+  'vector space dimension': [
+    { tex: '\\dim(U + V) = \\dim(U) + \\dim(V) - \\dim(U \\cap V)', en: 'Grassmann dimension identity for subspaces', zh: '向量空间维数的格拉斯曼公式' },
+    { tex: '\\dim(\\mathbb{R}^n) = n,\\quad \\dim(\\mathbb{C}^n) = 2n\\text{ over }\\mathbb{R}', en: 'Basis size dependence on underlying scalar field', zh: '基向量的个数依赖于标量域的选取' },
+  ],
+  'matrix transpose': [
+    { tex: '(A^{\\top})_{ij} = A_{ji},\\quad (AB)^{\\top} = B^{\\top} A^{\\top}', en: 'Swapping rows and columns via upright \\top superscript', zh: '矩阵转置上标（推荐用正体 \\top 而非字母 T）' },
+    { tex: 'x^{\\top} y = \\sum_{i=1}^n x_i y_i', en: 'Row-column inner product notation in optimization', zh: '凸优化与统计中最常用的内积转置写法' },
+  ],
+  'Hermitian conjugate': [
+    { tex: 'A^{\\dagger} = \\overline{A^{\\top}},\\quad U^{\\dagger} U = I', en: 'Conjugate transpose defining Hermitian & unitary operators', zh: '埃尔米特共轭转置（用于厄米算符与酉矩阵定义）' },
+    { tex: '\\langle u \\mid A v \\rangle = \\langle A^{\\dagger} u \\mid v \\rangle', en: 'Adjoint operator property in quantum Hilbert space', zh: '希尔伯特空间中伴随算子的对偶性质' },
+  ],
+  'Hadamard product': [
+    { tex: '(A \\odot B)_{ij} = A_{ij} B_{ij}', en: 'Elementwise Schur/Hadamard product of matching tensors', zh: '哈达玛积：同维矩阵或张量的逐元素相乘' },
+    { tex: 'c_t = f_t \\odot c_{t-1} + i_t \\odot \\tilde{c}_t', en: 'LSTM gating mechanism via elementwise masking', zh: 'LSTM 门控网络中的逐元素调制' },
+  ],
+  'indexed union': [
+    { tex: '\\bigcup_{i=1}^n A_i = \\{x \\mid \\exists i,\\, x \\in A_i\\}', en: 'Big union operator aggregating an indexed family of sets', zh: '大并集算子：对一族带下标的集合求总并集' },
+    { tex: 'P\\left(\\bigcup_{i=1}^{\\infty} E_i\\right) \\le \\sum_{i=1}^{\\infty} P(E_i)', en: 'Countable subadditivity (Boole union bound)', zh: '概率可数次可加性（布尔并界不等式）' },
+  ],
+  'indexed intersection': [
+    { tex: '\\bigcap_{i=1}^{\\infty} A_i = \\{x \\mid \\forall i,\\, x \\in A_i\\}', en: 'Big intersection capturing elements shared by every set', zh: '大交集算子：同时属于所有下标集合的公共元素' },
+    { tex: '\\overline{\\bigcup_i A_i} = \\bigcap_i \\overline{A_i}', en: 'Infinite De Morgan duality across indexed families', zh: '无穷集合族上的德摩根对偶律' },
+  ],
+  'superset or equal': [
+    { tex: 'A \\supseteq B \\iff \\forall x \\in B,\\, x \\in A', en: 'Set A contains all elements of B (superset relation)', zh: '超集关系：集合 A 包含集合 B 的所有元素' },
+    { tex: '\\mathbb{C} \\supseteq \\mathbb{R} \\supseteq \\mathbb{Q} \\supseteq \\mathbb{Z} \\supseteq \\mathbb{N}', en: 'Descending chain of standard number extensions', zh: '经典数系的包含降链' },
+  ],
+  'aleph-null': [
+    { tex: '|\\mathbb{N}| = |\\mathbb{Z}| = |\\mathbb{Q}| = \\aleph_0 < \\mathfrak{c} = |\\mathbb{R}|', en: 'Smallest transfinite cardinal marking countable infinity', zh: '阿列夫零：可数无穷集的基数（严格小于连续统基数）' },
+    { tex: '2^{\\aleph_0} = |\\mathbb{R}|', en: 'Cantor power-set cardinality jump to the continuum', zh: '康托定理给出的连续统基数跃迁' },
+  ],
+  'Laplacian operator': [
+    { tex: '\\Delta f = \\nabla^2 f = \\sum_{i=1}^n \\frac{\\partial^2 f}{\\partial x_i^2}', en: 'Divergence of the gradient measuring local curvature/diffusion', zh: '拉普拉斯算子（梯度的散度）：度量标量场的曲率与扩散通量' },
+    { tex: '\\frac{\\partial u}{\\partial t} = \\alpha \\nabla^2 u,\\quad \\Delta u = 0', en: 'Heat diffusion equation & harmonic functions', zh: '热传导扩散方程与调和函数方程' },
+  ],
+  'defined as': [
+    { tex: 'f(x) \\coloneqq x^2 + 1,\\quad \\mathcal{H} \\coloneqq \\mathrm{span}\\{e_i\\}', en: 'Asymmetric definition equality (colon on the defined side)', zh: '定义等于号（冒号朝向被定义的新符号，来自 mathtools 宏包）' },
+    { tex: '\\sigma^2 \\coloneqq \\operatorname{Var}(X)', en: 'Distinguishing notation introduction from algebraic assertion', zh: '用于区分“新记号定义”与“待证明的代数等式”' },
+  ],
+  'semantic entailment': [
+    { tex: '\\Gamma \\models \\varphi,\\quad \\mathcal{M} \\models \\psi', en: 'Double turnstile: structure M satisfies formula (semantic truth)', zh: '语义满足 / 语义蕴涵（双竖拐角：某模型使公式在语义上为真）' },
+    { tex: '\\Gamma \\vdash \\varphi \\implies \\Gamma \\models \\varphi', en: 'Soundness theorem connecting syntax and semantics', zh: '连接语法推演与语义真值的可靠性定理' },
+  ],
+  'syntactic provability': [
+    { tex: '\\Gamma \\vdash \\varphi,\\quad \\Gamma \\vdash x : \\tau', en: 'Single turnstile: formal derivation or type-system judgment', zh: '语法可证 / 类型推导判断（单竖拐角：从前提可形式推导出结论）' },
+    { tex: '\\vdash \\varphi \\iff \\text{theorem from empty axioms}', en: 'Formal theorem derived purely from inference rules', zh: '无额外前提下的逻辑重言式与形式定理' },
   ],
 };
 

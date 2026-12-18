@@ -2,14 +2,14 @@ import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { REGIONS_DECK } from '../data/regions_deck.js';
 import { NEURO_DECK } from '../data/neuro_deck.js';
-import { LATEX_DECK } from '../data/latex_deck.js';
+import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.36.0';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.35.0';
-import { I18N, tr } from './i18n.js?v=0.35.0';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.35.0';
+import { APP_VERSION } from './version.js?v=0.36.0';
+import { I18N, tr } from './i18n.js?v=0.36.0';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.36.0';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.35.0';
+} from './srs.js?v=0.36.0';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,9 +37,9 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.35.0';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.35.0';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.35.0';
+} from './speech.js?v=0.36.0';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.36.0';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.36.0';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -60,6 +60,19 @@ function getBookCfg(bookId) {
     name: names[bookId] || bookId,
     runs: cats[bookId] || cats.astro,
   };
+}
+
+function getBookRuns(bookId = activeBook) {
+  const runsCfg = getBookCfg(bookId).runs || {};
+  const keys = Object.keys(runsCfg)
+    .filter((k) => /^\d+$/.test(k))
+    .sort((a, b) => Number(a) - Number(b));
+  return keys.length ? keys : ['1', '2', '3'];
+}
+
+function isValidBookRun(runVal, bookId = activeBook) {
+  const s = String(runVal || '');
+  return s === 'all' || getBookRuns(bookId).includes(s);
 }
 
 const BOOKS = {
@@ -309,7 +322,7 @@ function findCardById(id) {
 }
 
 function getLex(card) {
-  return (state.customLexicon && state.customLexicon[card.word]) || LEXICON[card.word] || {};
+  return (state.customLexicon && state.customLexicon[card.word]) || LEXICON[card.word] || LATEX_CAT4_LEXICON[card.word] || {};
 }
 
 function escapeHtml(str) {
@@ -393,7 +406,7 @@ function getCardAbbrBadgeText(card, lang) {
 
 function getNextCategoryTarget() {
   const curIdx = BOOK_ORDER.indexOf(activeBook);
-  const runs = ['1', '2', '3'];
+  const runs = getBookRuns(activeBook);
   if (activeRun !== 'all') {
     const startIdx = Math.max(0, runs.indexOf(String(activeRun)));
     const curCards = activeBookCards();
@@ -413,7 +426,7 @@ function getNextCategoryTarget() {
     for (let offset = 1; offset < BOOK_ORDER.length; offset++) {
       const nextBook = BOOK_ORDER[(Math.max(0, curIdx) + offset) % BOOK_ORDER.length];
       const nextStats = computeRunStats(cardsForBook(nextBook), state);
-      for (const r of runs) {
+      for (const r of getBookRuns(nextBook)) {
         if ((nextStats[r]?.fresh || 0) + (nextStats[r]?.dueNow || 0) > 0) {
           return {
             book: nextBook,
@@ -827,8 +840,9 @@ function restorePersistedSession() {
   );
 
   const df = state.deckFilters || {};
+  syncDeckFilterLabels();
   if ($('#deck-search')) $('#deck-search').value = typeof df.search === 'string' ? df.search : '';
-  if ($('#deck-filter-run') && ['all', '1', '2', '3'].includes(String(df.run))) {
+  if ($('#deck-filter-run') && isValidBookRun(df.run, activeBook)) {
     $('#deck-filter-run').value = String(df.run);
   } else if ($('#deck-filter-run')) {
     $('#deck-filter-run').value = activeRun;
@@ -873,7 +887,7 @@ function normalizeRouteRun(raw) {
   if (!raw) return null;
   const s = String(raw).trim().toLowerCase();
   if (s === 'all') return 'all';
-  const m = s.match(/^(?:cat-)?([123])$/);
+  const m = s.match(/^(?:cat-)?([1-9])$/);
   return m ? m[1] : null;
 }
 
@@ -1052,7 +1066,8 @@ function applyRouteFromLocation() {
       state.activeBook = activeBook;
       syncImportPreset(activeBook);
     }
-    if (route.run) {
+    syncDeckFilterLabels();
+    if (route.run && isValidBookRun(route.run, activeBook)) {
       activeRun = route.run;
       if ($('#deck-filter-run')) $('#deck-filter-run').value = activeRun;
     } else if (route.book) {
@@ -1161,21 +1176,32 @@ function syncResetScopeLabels() {
 }
 
 function syncDeckFilterLabels() {
+  const sel = $('#deck-filter-run');
+  if (!sel) return;
   const lang = uiLang();
   const cfg = getBookCfg(activeBook);
   const cards = activeBookCards();
-  const opts = $('#deck-filter-run').options;
-  opts[0].textContent = tr(lang, 'allCatsFilter', { book: cfg.name, total: cards.length });
-  for (const r of [1, 2, 3]) {
-    const count = cards.filter((c) => Number(c.run) === r).length;
-    if (opts[r]) opts[r].textContent = `${cfg.runs[r]} (${count})`;
+  const runs = getBookRuns(activeBook);
+  const desiredValues = ['all', ...runs];
+  const prevVal = sel.value;
+  const currentValues = Array.from(sel.options).map((o) => o.value);
+  if (currentValues.length !== desiredValues.length || desiredValues.some((v, idx) => currentValues[idx] !== v)) {
+    sel.innerHTML = desiredValues.map((v) => `<option value="${escapeHtml(v)}"></option>`).join('');
   }
+  const opts = sel.options;
+  opts[0].textContent = tr(lang, 'allCatsFilter', { book: cfg.name, total: cards.length });
+  runs.forEach((r, idx) => {
+    const count = cards.filter((c) => Number(c.run) === Number(r)).length;
+    if (opts[idx + 1]) opts[idx + 1].textContent = `${cfg.runs[r] || `Cat ${r}`} (${count})`;
+  });
+  sel.value = desiredValues.includes(prevVal) ? prevVal : isValidBookRun(activeRun, activeBook) ? activeRun : '1';
 }
 
 function updateRunPills() {
   const cards = activeBookCards();
   const stats = computeRunStats(cards, state);
   const cfg = getBookCfg(activeBook);
+  const runs = getBookRuns(activeBook);
 
   const bookOpts = $('#book-select').options;
   for (const opt of bookOpts) {
@@ -1189,12 +1215,24 @@ function updateRunPills() {
   syncFavoriteUi();
   $('#book-select').value = activeBook;
 
-  const runOpts = $('#run-select').options;
-  runOpts[0].textContent = `${cfg.runs[1]} (${stats[1].mastered + stats[1].learning}/${stats[1].total})`;
-  runOpts[1].textContent = `${cfg.runs[2]} (${stats[2].mastered + stats[2].learning}/${stats[2].total})`;
-  runOpts[2].textContent = `${cfg.runs[3]} (${stats[3].mastered + stats[3].learning}/${stats[3].total})`;
-  runOpts[3].textContent = `${cfg.runs.all} (${stats.all.mastered + stats.all.learning}/${stats.all.total})`;
-  $('#run-select').value = activeRun;
+  const runSel = $('#run-select');
+  const desiredRunValues = [...runs, 'all'];
+  const existingRunValues = Array.from(runSel.options).map((o) => o.value);
+  if (existingRunValues.length !== desiredRunValues.length || desiredRunValues.some((v, idx) => existingRunValues[idx] !== v)) {
+    runSel.innerHTML = desiredRunValues.map((v) => `<option value="${escapeHtml(v)}"></option>`).join('');
+  }
+  const runOpts = runSel.options;
+  runs.forEach((r, idx) => {
+    const s = stats[Number(r)] || { mastered: 0, learning: 0, total: 0 };
+    if (runOpts[idx]) {
+      runOpts[idx].textContent = `${cfg.runs[r] || `Cat ${r}`} (${s.mastered + s.learning}/${s.total})`;
+    }
+  });
+  if (runOpts[runs.length]) {
+    runOpts[runs.length].textContent = `${cfg.runs.all} (${stats.all.mastered + stats.all.learning}/${stats.all.total})`;
+  }
+  if (!isValidBookRun(activeRun, activeBook)) activeRun = '1';
+  runSel.value = activeRun;
 
   $('#star-direction-wrap').classList.toggle('hidden', !(activeBook === 'astro' && activeRun === '2'));
 }
@@ -3367,7 +3405,8 @@ function getDeckCardMeta(card, lang) {
   const displayMeaning = getDeckCardMeaning(card, lex, lang);
   const hostLabel = getDeckCardHost(card, lang);
   const catNames = tr(lang, 'catShort');
-  const runBadge = card.run === 1 ? catNames[0] : card.run === 2 ? catNames[1] : catNames[2];
+  const rIdx = Math.max(0, (Number(card.run) || 1) - 1);
+  const runBadge = catNames[rIdx] || `Cat ${card.run || 1}`;
   const freq = getWordFrequencyProfile(card, lex);
   const stLabel =
     prog.status === 'new'
@@ -3573,13 +3612,15 @@ function buildDeckGroups(list, { favoriteView, sortMode, lang }) {
 
   const cfg = getBookCfg(activeBook);
   const catNames = tr(lang, 'catShort');
+  const bookRuns = getBookRuns(activeBook).map(Number);
   const byRun = new Map();
   for (const card of list) {
-    const r = [1, 2, 3].includes(Number(card.run)) ? Number(card.run) : 1;
+    const rawR = Number(card.run);
+    const r = bookRuns.includes(rawR) ? rawR : bookRuns[0] || 1;
     if (!byRun.has(r)) byRun.set(r, []);
     byRun.get(r).push(card);
   }
-  return [1, 2, 3]
+  return bookRuns
     .filter((r) => byRun.has(r))
     .map((r) => ({
       key: `${activeBook}:run:${r}`,
@@ -3860,11 +3901,10 @@ function renderStats() {
     <div class="stat-card"><div class="stat-num">${stats.all.dueNow}</div><div class="stat-lbl">当前词书到期</div></div>
   `;
 
-  const bars = [
-    { label: cfg.runs[1], s: stats[1] },
-    { label: cfg.runs[2], s: stats[2] },
-    { label: cfg.runs[3], s: stats[3] },
-  ];
+  const bars = getBookRuns(activeBook).map((r) => ({
+    label: cfg.runs[r] || `Cat ${r}`,
+    s: stats[Number(r)] || { mastered: 0, learning: 0, total: 0, pctDone: 0 },
+  }));
   $('#run-progress-bars').innerHTML = bars
     .map(
       ({ label, s }) => `
@@ -4815,7 +4855,7 @@ function bindEvents() {
         if ($('#deck-filter-status')?.value === 'favorites') {
           $('#deck-filter-status').value = 'all';
         }
-        if ($('#deck-filter-run') && ['1', '2', '3', 'all'].includes(String(activeRun))) {
+        if ($('#deck-filter-run') && isValidBookRun(activeRun, activeBook)) {
           $('#deck-filter-run').value = String(activeRun);
         }
         deckVisibleLimit = 300;
@@ -4832,6 +4872,7 @@ function bindEvents() {
     syncImportPreset(activeBook);
     activeRun = '1';
     collapsedDeckGroups.clear();
+    syncDeckFilterLabels();
     if ($('#deck-filter-run')) $('#deck-filter-run').value = '1';
     if ($('#deck-filter-status')?.value === 'favorites') $('#deck-filter-status').value = 'all';
     deckVisibleLimit = 300;
@@ -4854,7 +4895,7 @@ function bindEvents() {
 
   $('#run-select').addEventListener('change', (e) => {
     activeRun = e.target.value;
-    if ($('#deck-filter-run') && ['1', '2', '3', 'all'].includes(String(activeRun))) {
+    if ($('#deck-filter-run') && isValidBookRun(activeRun, activeBook)) {
       $('#deck-filter-run').value = String(activeRun);
     }
     if ($('#deck-filter-status')?.value === 'favorites') $('#deck-filter-status').value = 'all';

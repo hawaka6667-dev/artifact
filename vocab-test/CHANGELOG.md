@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.36.0 (2026-12-18)
+- **LaTeX Cat 4 Mathematical Supplement (`data/latex_deck.js`, `src/latex_formulas.js`)**:
+  - Added 32 missing mathematical operators, number systems, and formal notations (`order: 104–135`, expanding `LaTeX Symbols` to 135 cards) led by `signum function` (`sgn` / `\operatorname{sgn}`).
+  - Covered core scalar/complex operators (`\lvert x \rvert`, `\exp`, `\bmod`, `\arg\max`, `\operatorname{Re}`, `\operatorname{Im}`), blackboard bold sets (`\mathbb{N}`, `\mathbb{Z}`, `\mathbb{Q}`, `\mathbb{C}`, `\mathbb{1}_A`), calculus/probability (`\limsup`, `\liminf`, `\operatorname{Var}`, `\operatorname{Cov}`, `\Delta`), linear algebra (`\det`, `\operatorname{tr}`, `\operatorname{rank}`, `\ker`, `\dim`, `\top`, `\dagger`, `\odot`), and set/logic notation (`\bigcup`, `\bigcap`, `\supseteq`, `\aleph_0`, `\coloneqq`, `\models`, `\vdash`), each with live MathML Core formulas and bilingual examples.
+- **Dynamic 4-Category Architecture (`src/srs.js`, `src/i18n.js`, `src/app.js`)**:
+  - Replaced hardcoded `[1, 2, 3]` assumptions across `loadState`, `computeRunStats`, `normalizeRouteRun` (`#/latex/cat-4/deck`), `updateRunPills`, `syncDeckFilterLabels`, `buildDeckGroups`, `getNextCategoryTarget`, and `renderStats` bars so books dynamically support 3, 4, or more categories.
+
 ## v0.35.0 (2026-12-17)
 - **GitHub Issue Reporter Module (`index.html`, `styles.css`, `src/app.js`, `src/i18n.js`)**:
   - Added a `⚑ Issue` trigger in the topbar (`#btn-issue-open`) and Dev Audit header (`#btn-audit-report-issue`), plus `?issue=1` / `#/issue` deep-link support.

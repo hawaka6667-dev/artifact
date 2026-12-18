@@ -2,14 +2,14 @@ import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { REGIONS_DECK } from '../data/regions_deck.js';
 import { NEURO_DECK } from '../data/neuro_deck.js';
-import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.36.6';
+import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.36.7';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.36.6';
-import { I18N, tr } from './i18n.js?v=0.36.6';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.36.6';
+import { APP_VERSION } from './version.js?v=0.36.7';
+import { I18N, tr } from './i18n.js?v=0.36.7';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.36.7';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.36.6';
+} from './srs.js?v=0.36.7';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,10 +37,10 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.36.6';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.36.6';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.36.6';
-import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.36.6';
+} from './speech.js?v=0.36.7';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.36.7';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.36.7';
+import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.36.7';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -730,6 +730,7 @@ function scoreExampleCue(ex, card) {
 function getAllExamples(card) {
   const lex = getLex(card);
   const realExamples = Array.isArray(lex.examples) ? lex.examples : [];
+  if (card.kind === 'latex') return realExamples;
   if (realExamples.length >= 2) return realExamples;
   return [...realExamples, ...buildContextFallbackExamples(card)];
 }

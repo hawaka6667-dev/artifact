@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.36.7 (2026-12-18)
+- **No Cross-Domain Example Fallback (`src/app.js`)**:
+  - Prevented the astronomy-style “cataloged at magnitude —” fallback from being injected into LaTeX cards with fewer than two real examples.
+  - LaTeX cards now show only their curated `Math Usage` / `LaTeX Spec` examples; `Math History` remains exclusively in the origin panel.
+
 ## v0.36.6 (2026-12-18)
 - **LaTeX Scope Search (`src/deck_search.js`)**:
   - Restored command-style queries: `/latex`, `/math`, `/symbol`, and their non-slash aliases now select the full LaTeX symbol scope.

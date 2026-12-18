@@ -2,14 +2,14 @@ import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { REGIONS_DECK } from '../data/regions_deck.js';
 import { NEURO_DECK } from '../data/neuro_deck.js';
-import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.36.8';
+import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.36.9';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.36.8';
-import { I18N, tr } from './i18n.js?v=0.36.8';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.36.8';
+import { APP_VERSION } from './version.js?v=0.36.9';
+import { I18N, tr } from './i18n.js?v=0.36.9';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.36.9';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.36.8';
+} from './srs.js?v=0.36.9';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,10 +37,10 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.36.8';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.36.8';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.36.8';
-import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.36.8';
+} from './speech.js?v=0.36.9';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.36.9';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.36.9';
+import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.36.9';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -3189,57 +3189,6 @@ async function fetchDynamicDomainCues(btnEl) {
         if (nb) nb.textContent = tr(lang, 'dynAdded', { n: fresh.length });
         return;
       }
-
-      async function maybeAutoEnrichDomainCues(card) {
-        if (!card || domainCuesInFlight.has(card.id)) return;
-        if (state.customCorpusEnriched?.[card.id] === DOMAIN_CUE_CACHE_VERSION) return;
-        const baseLex = getLex(card);
-        const examples = Array.isArray(baseLex.examples) ? baseLex.examples : [];
-        const hasExternalSource = examples.some((ex) =>
-          !/^(Math Usage|LaTeX Spec|LaTeX Guide|EN→EN Definition|Domain Context|Symbolic Ref)$/i.test(String(ex?.source || ''))
-        );
-        if (hasExternalSource) return;
-
-        const task = (async () => {
-          const options = {
-            domainId: getCardDomainId(card),
-            domainHint: `${getCardDomainProfile(card).hint} ${card.host || ''} ${card.catalogType || ''}`.trim(),
-            zhHint: card.zh || '',
-          };
-          for (let attempt = 0; attempt < 2; attempt += 1) {
-            const result = await enrichDomainWord(card.word, options);
-            if (result.lex?.examples?.length || attempt === 1) return result;
-            await new Promise((resolve) => setTimeout(resolve, 600));
-          }
-          return { lex: { examples: [] } };
-        })()
-          .then((res) => {
-            const fresh = (res.lex?.examples || []).filter((ex) => String(ex?.en || '').trim());
-            if (!fresh.length) return;
-            if (!state.customLexicon) state.customLexicon = {};
-            if (!state.customCorpusEnriched) state.customCorpusEnriched = {};
-            const seen = new Set(examples.map((ex) => String(ex?.en || '').toLowerCase().replace(/\W+/g, '').slice(0, 60)));
-            const unique = fresh.filter((ex) => {
-              const key = String(ex.en || '').toLowerCase().replace(/\W+/g, '').slice(0, 60);
-              if (!key || seen.has(key)) return false;
-              seen.add(key);
-              return true;
-            });
-            if (unique.length) {
-              state.customLexicon[card.word] = {
-                ...baseLex,
-                ee: baseLex.ee?.length ? baseLex.ee : res.lex?.ee || [],
-                examples: [...unique, ...examples].slice(0, 8),
-              };
-            }
-            state.customCorpusEnriched[card.id] = DOMAIN_CUE_CACHE_VERSION;
-            saveState(state);
-            if (currentCard?.id === card.id && activeView === 'study') renderCurrentCard();
-          })
-          .catch(() => {})
-          .finally(() => domainCuesInFlight.delete(card.id));
-        domainCuesInFlight.set(card.id, task);
-      }
     }
     btnEl.textContent = tr(lang, 'dynNoNew');
   } catch {
@@ -3247,6 +3196,57 @@ async function fetchDynamicDomainCues(btnEl) {
   } finally {
     if (btnEl.isConnected) btnEl.disabled = false;
   }
+}
+
+async function maybeAutoEnrichDomainCues(card) {
+  if (!card || domainCuesInFlight.has(card.id)) return;
+  if (state.customCorpusEnriched?.[card.id] === DOMAIN_CUE_CACHE_VERSION) return;
+  const baseLex = getLex(card);
+  const examples = Array.isArray(baseLex.examples) ? baseLex.examples : [];
+  const hasExternalSource = examples.some((ex) =>
+    !/^(Math Usage|LaTeX Spec|LaTeX Guide|EN→EN Definition|Domain Context|Symbolic Ref)$/i.test(String(ex?.source || ''))
+  );
+  if (hasExternalSource) return;
+
+  const task = (async () => {
+    const options = {
+      domainId: getCardDomainId(card),
+      domainHint: `${getCardDomainProfile(card).hint} ${card.host || ''} ${card.catalogType || ''}`.trim(),
+      zhHint: card.zh || '',
+    };
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const result = await enrichDomainWord(card.word, options);
+      if (result.lex?.examples?.length || attempt === 1) return result;
+      await new Promise((resolve) => setTimeout(resolve, 600));
+    }
+    return { lex: { examples: [] } };
+  })()
+    .then((res) => {
+      const fresh = (res.lex?.examples || []).filter((ex) => String(ex?.en || '').trim());
+      if (!fresh.length) return;
+      if (!state.customLexicon) state.customLexicon = {};
+      if (!state.customCorpusEnriched) state.customCorpusEnriched = {};
+      const seen = new Set(examples.map((ex) => String(ex?.en || '').toLowerCase().replace(/\W+/g, '').slice(0, 60)));
+      const unique = fresh.filter((ex) => {
+        const key = String(ex.en || '').toLowerCase().replace(/\W+/g, '').slice(0, 60);
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+      if (unique.length) {
+        state.customLexicon[card.word] = {
+          ...baseLex,
+          ee: baseLex.ee?.length ? baseLex.ee : res.lex?.ee || [],
+          examples: [...unique, ...examples].slice(0, 8),
+        };
+      }
+      state.customCorpusEnriched[card.id] = DOMAIN_CUE_CACHE_VERSION;
+      saveState(state);
+      if (currentCard?.id === card.id && activeView === 'study') renderCurrentCard();
+    })
+    .catch(() => {})
+    .finally(() => domainCuesInFlight.delete(card.id));
+  domainCuesInFlight.set(card.id, task);
 }
 
 function playCardAudio(card, accent = 'uk', onDone = null, onBlocked = null) {

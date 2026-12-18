@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.36.9 (2026-12-18)
+- **Background Corpus Render Fence (`src/app.js`)**:
+  - Moved `maybeAutoEnrichDomainCues` back to module scope so automatic enrichment cannot interrupt card rendering after the origin panel.
+  - Preserves the full EN→EN example area while live Wikipedia/Math SE/Lean/OpenAlex enrichment remains asynchronous.
+
 ## v0.36.8 (2026-12-18)
 - **EN→EN Semantic Sources & Recovery (`src/app.js`, `src/corpora.js`)**:
   - Restored semantic fallback for sparse cards using the card's structured English definition and English meaning, while keeping domain-specific astronomy templates isolated.

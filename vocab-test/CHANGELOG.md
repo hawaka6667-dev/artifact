@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.37.1 (2026-12-19)
+- Fixed matrix grid overflow in dense layouts by constraining MathML preview width and clamping long `\begin{...}` command labels.
+- Prevented deck/category grid containers and tile content from expanding beyond the viewport.
+
 ## v0.37.0 (2026-12-19)
 - Added 8 LaTeX matrix-environment cards (`order: 142–149`) covering `matrix`, `pmatrix`, `bmatrix`, `Bmatrix`, `vmatrix`, `Vmatrix`, `smallmatrix`, and augmented `array`.
 - Extended native MathML rendering for all standard matrix fences and custom `array` column rules, borders, and horizontal lines.

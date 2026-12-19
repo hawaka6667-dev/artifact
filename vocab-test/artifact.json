@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.37.0",
-  "note": "Added 8 matrix environments (149 LaTeX cards total) and native MathML rendering for matrix fences, augmented arrays, borders, and horizontal/vertical rules."
+  "version": "0.37.1",
+  "note": "Fixed matrix-card overflow by compacting MathML previews, clamping long matrix commands, and constraining the grid to the viewport."
 }

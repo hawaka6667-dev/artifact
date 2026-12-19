@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.37.7 (2026-12-19)
+
+- Added explicit thin spacing to the second-time-derivative dynamics formula so adjacent symbols and equality signs remain readable.
+
 ## v0.37.6 (2026-12-19)
 
 - Applied the saved VocabTest theme before first paint to prevent skin flashing when entering the artifact.

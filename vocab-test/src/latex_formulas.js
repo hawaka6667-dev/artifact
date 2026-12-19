@@ -610,8 +610,8 @@ export const LATEX_FORMULAS = {
     { tex: '\\operatorname{curl}\\mathbf{F}', en: 'Alternative upright curl operator', zh: '正体 curl 旋度算子写法' },
   ],
   'second time derivative': [
-    { tex: '\\ddot{x}(t)=\\frac{d^2x}{dt^2}', en: 'Newton notation for acceleration', zh: '牛顿双点记号表示加速度' },
-    { tex: 'm\\ddot{x}=F(x,t)', en: 'Second time derivative in dynamics', zh: '动力学方程中的二阶时间导数' },
+    { tex: '\\ddot{x}(t)\\,=\\,\\frac{d^2x}{dt^2}', en: 'Newton notation for acceleration', zh: '牛顿双点记号表示加速度' },
+    { tex: 'm\\,\\ddot{x}\\,=\\,F(x,t)', en: 'Second time derivative in dynamics', zh: '动力学方程中的二阶时间导数' },
   ],
   'Jacobian determinant': [
     { tex: '\\frac{\\partial(x,y)}{\\partial(u,v)}=\\begin{vmatrix}x_u&x_v\\\\y_u&y_v\\end{vmatrix}', en: 'Two-variable Jacobian determinant', zh: '二维变量代换的雅可比行列式' },

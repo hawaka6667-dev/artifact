@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.37.6 (2026-12-19)
+
+- Applied the saved VocabTest theme before first paint to prevent skin flashing when entering the artifact.
+
 ## v0.37.5 (2026-12-19)
 
 - Corrected the calculus supplement to match the existing symbol-card format instead of adding theorem and equation concept cards.

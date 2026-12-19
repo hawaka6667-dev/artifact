@@ -4,16 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>分子知识库</title>
-<script>
-try {
-  const params = new URLSearchParams(location.search);
-  const requested = params.get('theme');
-  const saved = localStorage.getItem('mol-theme');
-  const theme = requested === 'dark' || requested === 'light' ? requested : saved;
-  if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
-  if (params.get('embed') === '1') document.documentElement.dataset.embed = '1';
-} catch {}
-</script>
 <style>
 :root{box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e7e4d9;--nav:#dedbd0;--card:#eeebe1;--cv:#ece9de;--tx:#34322b;--mu:#77746a;--ln:#d3cfc2;--ac:#4a473e;--acx:#eeebe1;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1c1a;--nav:#242422;--card:#272725;--cv:#222220;--tx:#e2e0d8;--mu:#9a978c;--ln:#3a3a36;--ac:#d8d5ca;--acx:#1c1c1a;color-scheme:dark}}

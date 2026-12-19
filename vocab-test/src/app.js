@@ -2,14 +2,14 @@ import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { REGIONS_DECK } from '../data/regions_deck.js';
 import { NEURO_DECK } from '../data/neuro_deck.js';
-import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.37.6';
+import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.37.5';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.37.6';
-import { I18N, tr } from './i18n.js?v=0.37.6';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.37.6';
+import { APP_VERSION } from './version.js?v=0.37.5';
+import { I18N, tr } from './i18n.js?v=0.37.5';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.37.5';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.37.6';
+} from './srs.js?v=0.37.5';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,16 +37,16 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.37.6';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.37.6';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.37.6';
-import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.37.6';
+} from './speech.js?v=0.37.5';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.37.5';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.37.5';
+import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.37.5';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
   linkifyArtifactTerms,
   resolveChemTerm,
-} from '../../shared/artifact-link.js?v=0.37.6';
+} from '../../shared/artifact-link.js';
 
 function uiLang() {
   return state.uiLang === 'zh' ? 'zh' : 'en';
@@ -2178,10 +2178,9 @@ function attachOverflowCues(container, overflowExs, baseCount, renderRowFn, lang
   }
 }
 
-function renderLatexSymbolHtml(card, { compact = false } = {}) {
+function renderLatexSymbolHtml(card) {
   const cmd = String(card?.latexCmd || '').trim();
   const sym = String(card?.symbol || '').trim();
-  if (compact && sym) return escapeHtml(sym);
   const needsMathMl =
     Boolean(card?.renderMathMl) ||
     /^\\(?:vec|hat|widehat|bar|overline|tilde|dot|ddot)\{/.test(cmd) ||
@@ -3116,12 +3115,6 @@ function applyTheme(themeId) {
   const norm = THEME_ORDER.includes(themeId) ? themeId : 'claude-dark';
   state.theme = norm;
   document.documentElement.dataset.theme = norm;
-  initArtifactLinks({
-    baseRoot: '../',
-    fromArtifact: 'vocab-test',
-    theme: isLightTheme(norm) ? 'light' : 'dark',
-    lang: state.uiLang || 'en',
-  });
   $$('#theme-pills .theme-pill-btn').forEach((btn) =>
     btn.classList.toggle('active', btn.dataset.theme === norm)
   );
@@ -3591,7 +3584,7 @@ function createDeckRowElement(card, lang) {
   const copyTarget = card.latexCmd || card.word || '';
   const titleHead =
     card.kind === 'latex'
-      ? `<span class="deck-latex-badge">${renderLatexSymbolHtml(card, { compact: true })}</span> <code class="deck-latex-cmd">${highlightDeckSearch(card.latexCmd || '')}</code> <strong>${highlightDeckSearch(card.word)}</strong>`
+      ? `<span class="deck-latex-badge">${renderLatexSymbolHtml(card)}</span> <code class="deck-latex-cmd">${highlightDeckSearch(card.latexCmd || '')}</code> <strong>${highlightDeckSearch(card.word)}</strong>`
       : `<strong>${highlightDeckSearch(card.word)}</strong>`;
   row.innerHTML = `
       <div class="deck-row-main">
@@ -3621,8 +3614,8 @@ function createDeckRowElement(card, lang) {
 function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
   const m = getDeckCardMeta(card, lang);
   const tile = document.createElement('div');
-  const hasStructuredSymbol = Boolean(card.renderMathMl);
-  tile.className = `deck-tile${hasStructuredSymbol ? ' deck-tile-structured' : ''}`;
+  const isMatrixCard = /\\begin\{(?:matrix|[pbBvV]matrix|smallmatrix|array)\}/.test(String(card.latexCmd || ''));
+  tile.className = `deck-tile${isMatrixCard ? ' deck-tile-matrix' : ''}`;
   tile.setAttribute('role', 'button');
   tile.setAttribute('tabindex', '0');
   tile.title = lang === 'en' ? `Open "${card.word}" in Study` : `点击进入「${card.word}」精学`;
@@ -3637,7 +3630,7 @@ function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
       : m.ipaStr;
   const headHtml =
     card.kind === 'latex'
-      ? `<span class="deck-tile-sym">${renderLatexSymbolHtml(card, { compact: true })}</span>
+      ? `<span class="deck-tile-sym">${renderLatexSymbolHtml(card)}</span>
          <div class="deck-tile-title-block">
            <strong class="deck-tile-word">${highlightDeckSearch(card.word)}</strong>
            <code class="deck-latex-cmd deck-tile-cmd">${highlightDeckSearch(card.latexCmd || '')}</code>

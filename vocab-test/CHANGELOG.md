@@ -1,10 +1,5 @@
 # Changelog
 
-## v0.37.6 (2026-12-19)
-
-- Rendered compact symbols in deck list/grid views so long MathML expressions no longer overlap titles or action rails.
-- Applied saved themes before first paint and refreshed cross-artifact link themes after in-app skin changes.
-
 ## v0.37.5 (2026-12-19)
 
 - Corrected the calculus supplement to match the existing symbol-card format instead of adding theorem and equation concept cards.

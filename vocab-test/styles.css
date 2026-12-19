@@ -1091,9 +1091,6 @@ html[data-card-zh-peek="1"] .zh-maskable * {
 .deck-latex-badge {
   display: inline-block;
   min-width: 1.8em;
-  max-width: min(38%, 10rem);
-  overflow: hidden;
-  text-overflow: ellipsis;
   text-align: center;
   font-family: "Cambria Math", "STIX Two Math", "Segoe UI Symbol", serif;
   font-size: 16px;
@@ -2274,7 +2271,6 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 5px; 
   display: inline-grid;
   place-items: center;
   min-width: 36px;
-  max-width: 42%;
   height: 36px;
   padding: 0 6px;
   border-radius: 8px;
@@ -2283,26 +2279,24 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 5px; 
   font-family: "Cambria Math", "STIX Two Math", "Segoe UI Symbol", serif;
   font-size: 20px;
   flex: 0 0 auto;
-  overflow: hidden;
-  white-space: nowrap;
 }
 .deck-tile-sym math.vt-hero-math {
   font-size: 1em;
   color: inherit;
   line-height: 1;
 }
-.deck-tile-structured .deck-tile-sym {
+.deck-tile-matrix .deck-tile-sym {
   width: max-content;
   height: auto;
   min-width: 0;
   min-height: 44px;
-  max-width: min(44%, 112px);
+  max-width: min(42%, 96px);
   overflow: hidden;
   flex: 0 1 auto;
   font-size: 14px;
   padding: 4px 6px;
 }
-.deck-tile-structured .deck-tile-sym math.vt-hero-math {
+.deck-tile-matrix .deck-tile-sym math.vt-hero-math {
   display: block;
   max-width: 100%;
   font-size: 0.9em;

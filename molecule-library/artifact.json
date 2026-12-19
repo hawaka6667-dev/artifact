@@ -1,7 +1,7 @@
 {
   "title": "分子知识库 Molecule Library",
   "slug": "molecule-library",
-  "version": 19,
-  "note": "Self-contained 3D molecule library: 182 entries (176 3D-modeled + 6 mixture/texture placeholders); in-Viewer chemical letter visibility controls (canvas Aa HUD button, Hide chemical letters checkbox under the stage, and clearer header pill state synced with library thumbnails); Composition stub tagged planned; formal charges and coordination bonds; 100% quality audit pass.",
+  "version": 20,
+  "note": "Self-contained 3D molecule library: 182 entries (176 3D-modeled + 6 mixture/texture placeholders); in-Viewer chemical letter visibility controls (canvas Aa HUD button, Hide chemical letters checkbox under the stage, and clearer header pill state synced with library thumbnails); Composition stub tagged planned; formal charges and coordination bonds; 100% quality audit pass; v20: Extensions are curated reference cards (Wikipedia, NASA, papers, quotes) shown as thumbnail tile + caption + source + excerpt instead of user uploads; added nicotine, limestone, morphine, lidocaine and a presolar SiC placeholder; glutamic acid also under transmitters.",
   "url": "https://claude.ai/artifact/C4sVgi61AypjiTTnAM8FA4"
 }

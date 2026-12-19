@@ -1,8 +1,0 @@
-{
-  "title": "可见球冠地球",
-  "slug": "visible-cap-globe",
-  "url": "https://claude.ai/artifact/PMHiKpfSzSAJ46HNejSqgf",
-  "version": 7,
-  "versionId": "1797214264-ca82",
-  "note": "Authoring source (no doctype skeleton). Draggable 3D Earth; altitude slider (log scale, 1 m to 400,000 km) shows the visible spherical cap, horizon distance and surface fraction h/(2(R+h)). zh/EN toggle floats at the top. three.js r128 and OrbitControls load from CDN. Features: presets (Great Pyramid, balloons, ISS, Moon), custom altitude in m or km, and a cloud-layer view (visible cloud radius and share via acos(R/(R+h))+acos(R/(R+c))). v6: close-up mode (auto below cap half-angle 0.12 rad): local km-unit scene with exact ground curvature, auto vertical exaggeration so people and pyramids are visible, adaptive 1-2-5 metric grid, logarithmic depth buffer. v7: UI redone (flat survey-sheet style, fixed top bar with zh/EN toggle, side sheet); views Globe / Plan / Eye; Eye is first person with curved ground, procedural cloud deck, sky/stars by altitude, elevation ladder (elevation to ground distance of the cloud), optional haze; cloud share below 30/10/5 degrees."
-}

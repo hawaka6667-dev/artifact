@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.37.8 (2026-12-19)
+
+- Added the `x \diamond y` generic binary-operation card, bringing the LaTeX deck to 161 symbols.
+- Audited all LaTeX cards and formula examples against the native MathML renderer; no other unsupported TeX commands were found.
+
 ## v0.37.7 (2026-12-19)
 
 - Added explicit thin spacing to the second-time-derivative dynamics formula so adjacent symbols and equality signs remain readable.

@@ -2744,10 +2744,37 @@ export const LATEX_DECK = [
     "host": "补充算子、微积分记号与矩阵",
     "freqTier": "domain",
     "order": 160
+  },
+  {
+    "id": "latex:diamond-operator",
+    "run": 4,
+    "kind": "latex",
+    "word": "diamond operator",
+    "symbol": "⋄",
+    "latexCmd": "\\diamond",
+    "cloakRegex": "\\b(?:diamond|diamond operator|binary operation)\\b",
+    "ipa": "/ˈdaɪəmənd ˈɒpəreɪtər/",
+    "respell": "",
+    "zh": "菱形二元运算符（抽象运算）",
+    "en": "Diamond-shaped binary operator used for a generic or context-defined operation between two operands.",
+    "catalogType": "Binary Operator · Abstract Algebra",
+    "host": "补充算子、微积分记号与矩阵",
+    "freqTier": "domain",
+    "order": 161
   }
 ];
 
 export const LATEX_CAT4_LEXICON = {
+  'diamond operator': {
+    ukphone: 'ˈdaɪəmənd ˈɒpəreɪtər',
+    usphone: 'ˈdaɪəmənd ˈɑːpəreɪtər',
+    ec: [{ pos: 'sym.', tran: '菱形二元运算符（⋄，抽象运算）' }],
+    ee: [{ pos: 'sym.', tran: 'x \\diamond y — A context-defined binary operation on operands x and y.' }],
+    etym: [{ lang: 'en', source: 'Notation Origin', text: 'The diamond is deliberately neutral notation for a binary operation whose exact definition is supplied by the surrounding algebraic structure.' }],
+    examples: [
+      { source: 'Math Usage', en: 'Write x \\diamond y when a theorem applies to an arbitrary binary operation rather than addition or multiplication alone.', zh: '当定理针对任意二元运算而非仅限加法或乘法时，可写作 x \\diamond y。' },
+    ],
+  },
   'derivative fraction': {
     ec: [{ pos: 'sym.', tran: '莱布尼茨导数分式（dy/dx）' }],
     ee: [{ pos: 'sym.', tran: '\\frac{dy}{dx} — Leibniz notation for the derivative of y with respect to x.' }],

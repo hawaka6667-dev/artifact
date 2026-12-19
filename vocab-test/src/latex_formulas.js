@@ -13,7 +13,7 @@ const SYMBOL_MAP = {
   Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ',
   Pi: 'Π', Sigma: 'Σ', Upsilon: 'Υ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
   infty: '∞', partial: '∂', nabla: '∇', hbar: 'ℏ', ell: 'ℓ',
-  pm: '±', mp: '∓', times: '×', cdot: '·', circ: '∘', otimes: '⊗', oplus: '⊕',
+  pm: '±', mp: '∓', times: '×', cdot: '·', circ: '∘', diamond: '⋄', otimes: '⊗', oplus: '⊕',
   leq: '≤', le: '≤', geq: '≥', ge: '≥', neq: '≠', ne: '≠', approx: '≈',
   equiv: '≡', cong: '≅', simeq: '≃', asymp: '≍', sim: '∼', propto: '∝', ll: '≪', gg: '≫',
   forall: '∀', exists: '∃', nexists: '∄', neg: '¬', land: '∧', lor: '∨',
@@ -644,6 +644,10 @@ export const LATEX_FORMULAS = {
   'Cartesian product': [
     { tex: 'A \\times B = \\{(a, b) \\mid a \\in A,\\ b \\in B\\}', en: 'Ordered pair set product (or cross product u × v)', zh: '集合笛卡尔积（有序对集合）或向量叉乘' },
     { tex: '\\mathbb{R}^2 = \\mathbb{R} \\times \\mathbb{R}', en: '2D Euclidean plane from real lines', zh: '实数轴直积构成二维实平面' },
+  ],
+  'diamond operator': [
+    { tex: 'x \\diamond y', en: 'A generic binary operation between x and y', zh: '表示 x 与 y 之间的抽象二元运算' },
+    { tex: 'A \\diamond B = B \\diamond A', en: 'Diamond notation for an abstract commutative operation', zh: '用菱形符号表示可交换的抽象运算' },
   ],
   'dot product': [
     { tex: 'u \\cdot v = \\sum_{i=1}^n u_i v_i = \\|u\\|\\,\\|v\\|\\cos\\theta', en: 'Inner dot product measuring vector alignment', zh: '向量点积（内积，度量方向相似度）' },

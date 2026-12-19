@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>柏拉图多面体</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* layout: a drafting plate. index of five on top, big stage beside a ruled spec column, then the proof grid and table */
+:root{
+  --bg:#e9eef0; --sheet:#f8fafa; --ink:#16262e; --mute:#566a73; --rule:#16262e; --faint:#c3d0d5;
+  --c-tetra:#e4573d; --c-cube:#7d9a3c; --c-octa:#e0a31f; --c-dodeca:#7a5cc4; --c-icosa:#1f86b5;
+  --accent:var(--c-tetra);
+  --display:"Bricolage Grotesque","Noto Sans SC",sans-serif;
+  --body:"Noto Sans SC",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a20; --sheet:#15232a; --ink:#e3ecee; --mute:#8fa5ae; --rule:#8fa5ae; --faint:#2b414b;
+  --c-tetra:#f07a63; --c-cube:#a3c262; --c-octa:#edbb4a; --c-dodeca:#a68be6; --c-icosa:#4fb0da; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a20; --sheet:#15232a; --ink:#e3ecee; --mute:#8fa5ae; --rule:#8fa5ae; --faint:#2b414b;
+  --c-tetra:#f07a63; --c-cube:#a3c262; --c-octa:#edbb4a; --c-dodeca:#a68be6; --c-icosa:#4fb0da; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 56px}
+main{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,56px);letter-spacing:-.02em}
+h2{font-size:24px;border-top:3px solid var(--rule);padding-top:12px;margin-bottom:8px}
+p{margin:0;max-width:65ch}
+.lede{color:var(--mute);margin-top:8px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lang{position:fixed;z-index:20;top:calc(10px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));
+  display:flex;background:var(--sheet);border:1.5px solid var(--rule)}
+.lang button{padding:3px 11px;font:500 13px var(--mono)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+header{padding-top:24px}
+.index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1.5px solid var(--rule);background:var(--sheet);margin-top:20px}
+.index button{display:flex;flex-direction:column;align-items:center;padding:8px 2px;border-left:1px solid var(--faint);border-bottom:6px solid transparent;min-width:0;text-align:center}
+.index button:first-child{border-left:0}
+.index button[aria-pressed="true"]{border-bottom-color:var(--c)}
+.index canvas{width:64px;height:64px;max-width:100%}
+.index span{font-weight:700;font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.index small{font:11px var(--mono);color:var(--mute)}
+.plate{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);border:1.5px solid var(--rule);border-top:0;background:var(--sheet)}
+.stage{min-width:0;display:flex;flex-direction:column;border-right:1.5px solid var(--rule)}
+#view{width:100%;height:460px;display:block;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+.controls{border-top:1px solid var(--faint);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tog{border:1.5px solid var(--faint);padding:2px 10px;font-size:13px}
+.tog[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--sheet)}
+.unfold{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.unfold label{font-weight:700}
+.unfold input{flex:1 1 160px;accent-color:var(--accent);min-width:0}
+.spec{padding:18px;min-width:0}
+.spec h2{border:0;padding:0;font-size:30px;margin:0}
+.spec .elem{display:inline-block;margin:8px 0 4px;border-bottom:5px solid var(--accent);font-weight:700}
+.spec .note{font-size:14px;color:var(--mute);margin-bottom:12px}
+.euler{font:500 20px var(--mono);border-block:1.5px solid var(--rule);padding:8px 0;margin-bottom:6px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;font-size:14px}
+dt,dd{margin:0;padding:4px 0;border-bottom:1px solid var(--faint)}
+dt{color:var(--mute);padding-right:12px}
+dd{font-family:var(--mono),var(--body);text-align:right;font-variant-numeric:tabular-nums}
+.grid-wrap{overflow-x:auto;margin-top:14px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:1px;background:var(--faint);border:1.5px solid var(--rule);min-width:540px}
+.cell{background:var(--sheet);padding:10px;text-align:center}
+.cell svg{width:100%;height:110px;display:block}
+.cell code{font:12px var(--mono);color:var(--mute);display:block}
+.cell b{display:block;font-size:13px}
+.cell.no{background:transparent;background-color:var(--bg);color:var(--mute)}
+.table{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;background:var(--sheet);min-width:620px}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--faint);font-family:var(--mono),var(--body);font-weight:400}
+th:first-child,td:first-child{text-align:left;font-family:var(--body)}
+thead th{border-bottom:1.5px solid var(--rule);color:var(--mute);font-family:var(--body);font-size:13px}
+td i{display:inline-block;width:10px;height:10px;margin-right:8px}
+@media (max-width:760px){
+  .plate{grid-template-columns:minmax(0,1fr)}
+  .stage{border-right:0;border-bottom:1.5px solid var(--rule)}
+  #view{height:340px}
+  .index canvas{width:44px;height:44px}
+  .index span{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div class="lang" role="group" aria-label="Language">
+  <button data-lang="zh">中</button><button data-lang="en">EN</button>
+</div>
+<main>
+  <section>
+    <header><h1 data-t="title"></h1><p class="lede" data-t="lede"></p></header>
+    <div class="index" id="index"></div>
+    <div class="plate">
+      <div class="stage">
+        <canvas id="view" tabindex="0"></canvas>
+        <div class="controls">
+          <div class="unfold">
+            <label for="net" data-t="unfold"></label>
+            <input id="net" type="range" min="0" max="1000" value="0">
+            <button class="tog" id="renet" data-t="renet"></button>
+          </div>
+          <div class="row" id="toggles"></div>
+        </div>
+      </div>
+      <aside class="spec" id="spec"></aside>
+    </div>
+  </section>
+  <section>
+    <h2 data-t="whyTitle"></h2>
+    <p data-t="whyText"></p>
+    <div class="grid-wrap"><div class="why" id="why"></div></div>
+  </section>
+  <section>
+    <h2 data-t="tableTitle"></h2>
+    <p data-t="tableText"></p>
+    <div class="table"><table id="table"></table></div>
+  </section>
+</main>
+
+<script>
+const PHI=(1+Math.sqrt(5))/2;
+const cyc=(a)=>[a,[a[2],a[0],a[1]],[a[1],a[2],a[0]]];
+const signs=(a)=>a.reduce((out,x)=>out.flatMap(p=>x===0?[[...p,0]]:[[...p,x],[...p,-x]]),[[]]);
+
+/* language-neutral data */
+const SOLIDS=[
+ {id:"tetra",p:3,q:3,dual:"tetra",group:"T_d · 24",nets:"2",dih:"70.53°",vol:.11785,area:1.73205,
+  v:[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]]},
+ {id:"cube",p:4,q:3,dual:"octa",group:"O_h · 48",nets:"11",dih:"90°",vol:1,area:6,v:signs([1,1,1])},
+ {id:"octa",p:3,q:4,dual:"cube",group:"O_h · 48",nets:"11",dih:"109.47°",vol:.47140,area:3.46410,
+  v:cyc([1,0,0]).flatMap(a=>[a,a.map(x=>-x||0)])},
+ {id:"dodeca",p:5,q:3,dual:"icosa",group:"I_h · 120",nets:"43380",dih:"116.57°",vol:7.66312,area:20.64573,
+  v:[...signs([1,1,1]),...cyc([0,1/PHI,PHI]).flatMap(signs)]},
+ {id:"icosa",p:3,q:5,dual:"dodeca",group:"I_h · 120",nets:"43380",dih:"138.19°",vol:2.18169,area:8.660254,
+  v:cyc([0,1,PHI]).flatMap(signs)}
+];
+
+/* one dictionary per language */
+const I18N={
+zh:{title:"柏拉图多面体",lede:"每个面是同一种正多边形，每个顶点的情形也完全相同。这样的凸多面体只有五个。拖动模型旋转，推动滑块把它摊平。",
+ unfold:"展开",renet:"换一种展开图",spin:"自转",dualT:"对偶体",spheres:"三个球",wire:"透视线框",
+ names:{tetra:"正四面体",cube:"正方体",octa:"正八面体",dodeca:"正十二面体",icosa:"正二十面体"},
+ elem:{tetra:"火",cube:"土",octa:"气",dodeca:"宇宙",icosa:"水"},
+ note:{tetra:"最尖锐的一个，所以柏拉图把它配给火。它的对偶是它自己。",cube:"能稳稳立住，也能单独铺满整个空间，对应土。",octa:"捏住两个相对顶点可以轻轻转动，对应气。",dodeca:"《蒂迈欧篇》说造物者用它来装点整个宇宙。后人称之为以太。",icosa:"面最多、最接近球，容易滚动，对应水。许多病毒的衣壳也是这种对称。"},
+ el:"元素",V:"顶点 V",E:"棱 E",F:"面 F",schl:"Schläfli 符号",dualK:"对偶",dih:"二面角",area:"表面积（棱长 1）",vol:"体积（棱长 1）",
+ R:"外接球半径",rm:"棱切球半径",ri:"内切球半径",group:"对称群 · 阶",nets:"不同展开图数",
+ whyTitle:"为什么只有五个",whyText:"一个顶点周围至少要有 3 个面，而且这些内角之和必须小于 360°，留出缺口才能折起来。下面行是正 p 边形，列是每个顶点放 q 个。彩色缺口的五格就是全部答案。",
+ flat:"正好铺平",over:"重叠了",gap:"缺口",
+ tableTitle:"并排对照",tableText:"对偶的两个体交换顶点数与面数，棱数不变。半径按棱长 1 计算。",solid:"多面体"},
+en:{title:"The Platonic Solids",lede:"Every face is the same regular polygon and every vertex looks alike. Only five convex solids manage this. Drag to rotate, and slide to flatten one out.",
+ unfold:"Unfold",renet:"Try another net",spin:"Spin",dualT:"Dual",spheres:"Three spheres",wire:"See-through",
+ names:{tetra:"Tetrahedron",cube:"Cube",octa:"Octahedron",dodeca:"Dodecahedron",icosa:"Icosahedron"},
+ elem:{tetra:"Fire",cube:"Earth",octa:"Air",dodeca:"Cosmos",icosa:"Water"},
+ note:{tetra:"The sharpest of the five, so Plato gave it to fire. It is its own dual.",cube:"It sits firmly and fills space on its own, which made it earth.",octa:"Held by two opposite corners it turns lightly, like air.",dodeca:"In the Timaeus the maker uses it to decorate the whole universe. Later writers called it aether.",icosa:"With the most faces it is closest to a ball and rolls easily, like water. Many virus shells share its symmetry."},
+ el:"Element",V:"Vertices V",E:"Edges E",F:"Faces F",schl:"Schläfli symbol",dualK:"Dual",dih:"Dihedral angle",area:"Surface area (edge 1)",vol:"Volume (edge 1)",
+ R:"Circumradius",rm:"Midradius",ri:"Inradius",group:"Symmetry group · order",nets:"Distinct nets",
+ whyTitle:"Why only five",whyText:"At least 3 faces must meet at a vertex, and their angles must add to less than 360°, leaving a gap so they can fold up. Rows are regular p-gons, columns put q of them at a vertex. The five cells with a coloured gap are the whole answer.",
+ flat:"lies flat",over:"overlaps",gap:"gap",
+ tableTitle:"Side by side",tableText:"Dual solids swap their vertex and face counts and keep the same number of edges. Radii are for edge length 1.",solid:"Solid"}
+};
+
+/* geometry */
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(...a), norm=a=>mul(a,1/len(a));
+const mean=ps=>mul(ps.reduce(add,[0,0,0]),1/ps.length);
+
+function build(s){
+  const R=len(s.v[0]); s.v=s.v.map(p=>mul(p,1/R));
+  const V=s.v, faces=[], seen=new Set();
+  for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++)for(let k=j+1;k<V.length;k++){
+    let n=norm(cross(sub(V[j],V[i]),sub(V[k],V[i]))); let d=dot(n,V[i]);
+    if(d<0){n=mul(n,-1);d=-d}
+    if(V.some(p=>dot(n,p)>d+1e-6))continue;
+    const ids=V.map((p,x)=>x).filter(x=>Math.abs(dot(n,V[x])-d)<1e-6), key=ids.join();
+    if(seen.has(key))continue; seen.add(key);
+    const c=mean(ids.map(x=>V[x])), u=norm(sub(V[ids[0]],c)), w=cross(n,u);
+    const ang=x=>Math.atan2(dot(sub(V[x],c),w),dot(sub(V[x],c),u));
+    ids.sort((a,b)=>ang(a)-ang(b));
+    faces.push({ids,n,c});
+  }
+  const edges=new Map();
+  faces.forEach((f,fi)=>f.ids.forEach((a,i)=>{
+    const b=f.ids[(i+1)%f.ids.length], key=a<b?a+"_"+b:b+"_"+a;
+    if(!edges.has(key))edges.set(key,{a,b,f:[]});
+    edges.get(key).f.push(fi);
+  }));
+  s.faces=faces; s.edges=[...edges.values()];
+  const e=s.edges[0], a=len(sub(V[e.a],V[e.b]));
+  s.ri=len(faces[0].c); s.rm=len(mean([V[e.a],V[e.b]]));
+  s.Rn=1/a; s.rmn=s.rm/a; s.rin=s.ri/a;
+  s.dualV=faces.map(f=>mul(f.n,s.rm*s.rm/s.ri));
+  s.dualE=s.edges.map(e=>e.f);
+  s.netSeed=0; s.tree=makeNet(s,0);
+}
+
+function rot(p,o,k,t){ /* rotate p about line (o, unit k) by t */
+  const v=sub(p,o), c=Math.cos(t), s=Math.sin(t);
+  return add(o,add(add(mul(v,c),mul(cross(k,v),s)),mul(k,dot(k,v)*(1-c))));
+}
+function unfolded(s,tree,t){
+  const hinges=[], out=[];
+  tree.forEach(node=>{
+    let chain=[];
+    if(node.parent!==null){
+      const P=s.faces[node.parent], C=s.faces[node.face], o=s.v[node.edge.a], k=norm(sub(s.v[node.edge.b],o));
+      const ang=Math.atan2(dot(cross(C.n,P.n),k),dot(C.n,P.n));
+      chain=[{o,k,ang},...hinges[node.parent]];
+    }
+    hinges[node.face]=chain;
+    out[node.face]=s.faces[node.face].ids.map(i=>chain.reduce((p,h)=>rot(p,h.o,h.k,h.ang*t),s.v[i]));
+  });
+  return out;
+}
+function overlaps(s,polys){
+  const n=s.faces[0].n, u=norm(sub(s.v[s.faces[0].ids[0]],s.faces[0].c)), w=cross(n,u);
+  const P=polys.map(f=>{const c=mean(f);return f.map(p=>{const q=add(c,mul(sub(p,c),.97));return [dot(q,u),dot(q,w)]})});
+  const separated=(A,B)=>A.some((a,i)=>{
+    const b=A[(i+1)%A.length], ax=[a[1]-b[1],b[0]-a[0]];
+    const pr=X=>X.map(p=>p[0]*ax[0]+p[1]*ax[1]), x=pr(A), y=pr(B);
+    return Math.max(...x)<Math.min(...y)||Math.max(...y)<Math.min(...x);
+  });
+  return P.some((A,i)=>P.some((B,j)=>j>i&&!separated(A,B)&&!separated(B,A)));
+}
+function makeNet(s,seed){
+  let x=seed*7919+13; const rnd=()=>(x=(x*48271)%2147483647)/2147483647;
+  for(let tries=0;tries<600;tries++){
+    const random=seed>0||tries>0, seen=new Set([0]), tree=[{face:0,parent:null}];
+    const frontier=[]; const push=f=>s.edges.forEach(e=>{if(e.f.includes(f))frontier.push({from:f,to:e.f[0]===f?e.f[1]:e.f[0],edge:e})});
+    push(0);
+    while(frontier.length){
+      const i=random?Math.floor(rnd()*frontier.length):0, h=frontier.splice(i,1)[0];
+      if(seen.has(h.to))continue;
+      seen.add(h.to); tree.push({face:h.to,parent:h.from,edge:h.edge}); push(h.to);
+    }
+    if(!overlaps(s,unfolded(s,tree,1)))return tree;
+  }
+  return s.tree;
+}
+SOLIDS.forEach(build);
+
+/* quaternions [w,x,y,z] */
+const qmul=(a,b)=>[a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],
+  a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]];
+const qaxis=(k,t)=>[Math.cos(t/2),...mul(k,Math.sin(t/2))];
+const qrot=(q,p)=>{const u=[q[1],q[2],q[3]], t=mul(cross(u,p),2);return add(p,add(mul(t,q[0]),cross(u,t)))};
+const qnorm=q=>{const l=Math.hypot(...q);return q.map(x=>x/l)};
+function slerp(a,b,t){
+  let d=a.reduce((s,x,i)=>s+x*b[i],0); if(d<0){b=b.map(x=>-x);d=-d}
+  if(d>.9995)return qnorm(a.map((x,i)=>x+(b[i]-x)*t));
+  const th=Math.acos(d), s=Math.sin(th);
+  return a.map((x,i)=>(x*Math.sin((1-t)*th)+b[i]*Math.sin(t*th))/s);
+}
+
+/* state */
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang="zh", cur=SOLIDS[3], t=0;
+let q=qnorm(qmul(qaxis([1,0,0],.38),qaxis([0,1,0],.5))), extra=[1,0,0,0];
+const opt={spin:!reduced,dualT:false,spheres:false,wire:false};
+try{const s=localStorage.getItem("platonic-lang");if(s==="en"||s==="zh")lang=s}catch(e){}
+
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,k)=>{const x=hex(a),y=hex(b);return `rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*k)).join()})`};
+function fit(cv){
+  const d=devicePixelRatio||1, w=cv.clientWidth, h=cv.clientHeight;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  const g=cv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h); return [g,w,h];
+}
+function path(g,pts){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()}
+
+function draw(){
+  const [g,w,h]=fit(document.getElementById("view")), s=cur;
+  const col=css("--c-"+s.id), ink=css("--ink"), sheet=css("--sheet"), faint=css("--faint"), mute=css("--mute");
+  const k=t*t*(3-2*t);
+  const flatQ=(()=>{const n=s.faces[0].n, ax=cross(n,[0,0,1]), l=len(ax);
+    return l<1e-6?(n[2]>0?[1,0,0,0]:[0,1,0,0]):qaxis(mul(ax,1/l),Math.acos(Math.max(-1,Math.min(1,n[2]))))})();
+  const Q=qmul(extra,slerp(q,flatQ,k));
+  const polys=unfolded(s,s.tree,t).map(f=>f.map(p=>qrot(Q,p)));
+  const all=polys.flat(), xs=all.map(p=>p[0]), ys=all.map(p=>p[1]);
+  const bx=(Math.max(...xs)+Math.min(...xs))/2, by=(Math.max(...ys)+Math.min(...ys))/2;
+  const solidScale=Math.min(w,h)/2/1.2;
+  const netScale=.46*Math.min(w/((Math.max(...xs)-Math.min(...xs))/.98||1),h/((Math.max(...ys)-Math.min(...ys))/.98||1))*2;
+  const sc=solidScale+(netScale-solidScale)*k;
+  const pr=p=>[w/2+(p[0]-bx*k)*sc,h/2-(p[1]-by*k)*sc];
+
+  /* drafting grid */
+  g.strokeStyle=faint;g.lineWidth=.5;g.beginPath();
+  for(let x=(w/2)%32;x<w;x+=32){g.moveTo(x,0);g.lineTo(x,h)}
+  for(let y=(h/2)%32;y<h;y+=32){g.moveTo(0,y);g.lineTo(w,y)}
+  g.stroke();
+
+  const closed=t===0;
+  const light=norm([-.4,.6,.7]);
+  const info=polys.map((f,i)=>{
+    let n=norm(cross(sub(f[1],f[0]),sub(f[2],f[0]))); const front=n[2]>0;
+    if(!front)n=mul(n,-1);
+    return {i,f,front,z:mean(f)[2],l:Math.max(0,dot(n,light))};
+  }).sort((a,b)=>a.z-b.z);
+
+  const dualOn=opt.dualT&&closed, see=opt.wire||dualOn||(opt.spheres&&closed);
+  info.forEach(F=>{
+    path(g,F.f.map(pr));
+    g.globalAlpha=see?(opt.wire?.1:.2):1;
+    g.fillStyle=mix(col,F.l>.55?"#ffffff":"#10202a",F.l>.55?(F.l-.55)*.8:(.55-F.l)*.85);
+    g.fill();g.globalAlpha=1;
+    if(!see){g.strokeStyle=ink;g.lineWidth=1.4;g.lineJoin="round";g.stroke()}
+  });
+
+  const edgeSet=(verts,edges,isBack,color,width)=>{
+    edges.forEach((e,i)=>{
+      const back=isBack(i), a=pr(verts[e[0]]), b=pr(verts[e[1]]);
+      g.setLineDash(back?[4,4]:[]);g.strokeStyle=color;g.lineWidth=back?1:width;
+      g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();
+    });g.setLineDash([]);
+  };
+  if(see&&closed){
+    const V=s.v.map(p=>qrot(Q,p)), N=s.faces.map(f=>qrot(Q,f.n));
+    edgeSet(V,s.edges.map(e=>[e.a,e.b]),i=>s.edges[i].f.every(f=>N[f][2]<=0),ink,2);
+    if(dualOn){
+      const D=s.dualV.map(p=>qrot(Q,p)), dc=css("--c-"+s.dual);
+      edgeSet(D,s.dualE,i=>{const f=s.dualE[i];return D[f[0]][2]+D[f[1]][2]<0},dc,2.6);
+      D.forEach(p=>{g.beginPath();g.arc(...pr(p),4,0,7);g.fillStyle=dc;g.fill()});
+    }
+  }else if(see){info.forEach(F=>{path(g,F.f.map(pr));g.strokeStyle=ink;g.lineWidth=1.2;g.stroke()})}
+
+  if(opt.spheres&&closed){
+    [[1,"R",[]],[s.rm,"rm",[7,4]],[s.ri,"ri",[2,3]]].forEach(([r,name,dash],i)=>{
+      g.setLineDash(dash);g.strokeStyle=[ink,col,mute][i];g.lineWidth=1.5;
+      g.beginPath();g.arc(w/2,h/2,r*sc,0,7);g.stroke();
+      g.setLineDash([]);g.fillStyle=ink;g.font="12px 'IBM Plex Mono',monospace";
+      const a=[-.7,-.1,.5][i];g.fillText(name,w/2+r*sc*Math.cos(a)+4,h/2+r*sc*Math.sin(a));
+    });
+  }
+}
+
+function drawIndex(){
+  const ink=css("--ink");
+  SOLIDS.forEach(s=>{
+    const [g,w,h]=fit(document.querySelector(`#index [data-id="${s.id}"] canvas`));
+    const Q=qmul(qaxis([1,0,0],.42),qaxis([0,1,0],.35)), col=css("--c-"+s.id);
+    s.faces.map(f=>({n:qrot(Q,f.n),p:f.ids.map(i=>qrot(Q,s.v[i]))})).filter(f=>f.n[2]>0).forEach(f=>{
+      path(g,f.p.map(p=>[w/2+p[0]*w*.46,h/2-p[1]*h*.46]));
+      g.fillStyle=mix(col,"#10202a",Math.max(0,.55-f.n[1]*.4-f.n[2]*.35));g.fill();
+      g.strokeStyle=ink;g.lineWidth=1;g.lineJoin="round";g.stroke();
+    });
+  });
+}
+
+function spec(){
+  const T=I18N[lang], s=cur;
+  const rows=[["schl",`{${s.p}, ${s.q}}`],["dualK",T.names[s.dual]],["dih",s.dih],["area",s.area.toFixed(4)],["vol",s.vol.toFixed(4)],
+    ["R",s.Rn.toFixed(4)],["rm",s.rmn.toFixed(4)],["ri",s.rin.toFixed(4)],["group",s.group],["nets",s.nets]];
+  document.getElementById("spec").innerHTML=
+    `<h2>${T.names[s.id]}</h2><div class="elem">${T.el}：${T.elem[s.id]}</div><p class="note">${T.note[s.id]}</p>
+    <div class="euler">V − E + F = ${s.v.length} − ${s.edges.length} + ${s.faces.length} = 2</div>
+    <dl>${rows.map(([k,v])=>`<dt>${T[k]}</dt><dd>${v}</dd>`).join("")}</dl>`;
+}
+
+function why(){
+  const T=I18N[lang]; let out="";
+  for(let p=3;p<=6;p++)for(let n=3;n<=6;n++){
+    const ang=180-360/p, sum=ang*n, s=SOLIDS.find(x=>x.p===p&&x.q===n);
+    const side=p<5?30:p===5?25:21; let shapes="";
+    for(let i=0;i<n;i++){
+      let x=0,y=0,dir=(-90+i*ang)*Math.PI/180; const pts=["0,0"];
+      for(let j=0;j<p-1;j++){x+=side*Math.cos(dir);y+=side*Math.sin(dir);pts.push(x.toFixed(2)+","+y.toFixed(2));dir+=2*Math.PI/p}
+      shapes+=`<polygon points="${pts.join(" ")}" fill="${s?`var(--c-${s.id})`:"var(--mute)"}" fill-opacity="${s?.65:.18}" stroke="var(--ink)" stroke-width="1"/>`;
+    }
+    const verdict=s?`${T.names[s.id]}`:sum===360?T.flat:T.over;
+    out+=`<div class="cell ${s?"":"no"}"><svg viewBox="-56 -56 112 112" aria-hidden="true">${shapes}</svg>
+      <code>{${p},${n}} · ${n}×${ang}° = ${sum}°</code><b>${verdict}${s?` · ${T.gap} ${360-sum}°`:""}</b></div>`;
+  }
+  document.getElementById("why").innerHTML=out;
+}
+
+function table(){
+  const T=I18N[lang];
+  const head=[T.solid,T.V,T.E,T.F,"{p, q}",T.dualK,T.R,T.ri,T.vol];
+  document.getElementById("table").innerHTML=`<thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${
+    SOLIDS.map(s=>`<tr><td><i style="background:var(--c-${s.id})"></i>${T.names[s.id]}</td>${
+      [s.v.length,s.edges.length,s.faces.length,`{${s.p}, ${s.q}}`,T.names[s.dual],s.Rn.toFixed(3),s.rin.toFixed(3),s.vol.toFixed(3)].map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody>`;
+}
+
+function render(){
+  const T=I18N[lang];
+  document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+  document.documentElement.style.setProperty("--accent",`var(--c-${cur.id})`);
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t]);
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  SOLIDS.forEach(s=>{
+    const b=document.querySelector(`#index [data-id="${s.id}"]`);
+    b.setAttribute("aria-pressed",s===cur);
+    b.querySelector("span").textContent=T.names[s.id];
+    b.querySelector("small").textContent=`{${s.p},${s.q}}`;
+  });
+  document.querySelectorAll("#toggles button").forEach(b=>{b.textContent=T[b.dataset.opt];b.setAttribute("aria-pressed",opt[b.dataset.opt])});
+  spec();why();table();drawIndex();draw();
+}
+
+SOLIDS.forEach(s=>{
+  const b=document.createElement("button");b.dataset.id=s.id;b.style.setProperty("--c",`var(--c-${s.id})`);
+  b.innerHTML="<canvas></canvas><span></span><small></small>";
+  b.onclick=()=>{cur=s;extra=[1,0,0,0];render()};
+  document.getElementById("index").append(b);
+});
+Object.keys(opt).forEach(k=>{
+  const b=document.createElement("button");b.className="tog";b.dataset.opt=k;
+  b.onclick=()=>{opt[k]=!opt[k];
+    if((k==="dualT"||k==="spheres")&&opt[k]){t=0;document.getElementById("net").value=0;extra=[1,0,0,0]}
+    b.setAttribute("aria-pressed",opt[k]);draw()};
+  document.getElementById("toggles").append(b);
+});
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{
+  lang=b.dataset.lang;try{localStorage.setItem("platonic-lang",lang)}catch(e){}render()});
+document.getElementById("net").oninput=e=>{t=e.target.value/1000;extra=[1,0,0,0];draw()};
+document.getElementById("renet").onclick=()=>{
+  cur.netSeed++;cur.tree=makeNet(cur,cur.netSeed);
+  if(t<.99){t=1;document.getElementById("net").value=1000}
+  extra=[1,0,0,0];draw();
+};
+
+const view=document.getElementById("view");
+let last=null;
+function turn(dx,dy){
+  const d=qmul(qaxis([1,0,0],dy),qaxis([0,1,0],dx));
+  if(t>0)extra=qnorm(qmul(d,extra));else q=qnorm(qmul(d,q));
+}
+view.onpointerdown=e=>{last=[e.clientX,e.clientY];view.setPointerCapture(e.pointerId)};
+view.onpointermove=e=>{if(!last)return;turn((e.clientX-last[0])*.01,(e.clientY-last[1])*.01);last=[e.clientX,e.clientY];draw()};
+view.onpointerup=view.onpointercancel=()=>last=null;
+view.onkeydown=e=>{
+  const m={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];
+  if(m){e.preventDefault();turn(...m);draw()}
+};
+let prev=0;
+function tick(now){
+  const dt=Math.min(50,now-prev);prev=now;
+  if(opt.spin&&!last&&t===0){q=qnorm(qmul(qaxis([0,1,0],dt*.00035),q));draw()}
+  requestAnimationFrame(tick);
+}
+addEventListener("resize",()=>{drawIndex();draw()});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{drawIndex();draw()});
+new MutationObserver(()=>{drawIndex();draw()}).observe(document.documentElement,{attributeFilter:["data-theme"]});
+render();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

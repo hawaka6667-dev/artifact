@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.37.4 (2026-12-19)
+
+- Added 11 calculus and differential-equation cards covering accumulation functions, the fundamental theorem of calculus, variable limits, ODEs, IVPs, BVPs, and PDEs.
+- Added worked formulas, bilingual lexicon entries, and corrected the initial deck counters for 160 LaTeX cards.
+
 ## v0.37.3 (2026-12-19)
 - Changed matrix symbol tiles from fixed 76–112px blocks to content-fit previews, preventing the blue background from crowding card titles.
 

@@ -573,6 +573,50 @@ export const LATEX_FORMULAS = {
     { tex: '\\int_a^b f(x)\\,dx = F(b) - F(a)', en: 'Definite integral & Fundamental Theorem of Calculus', zh: '定积分（微积分基本定理）' },
     { tex: '\\mathbb{E}[g(X)] = \\int_{-\\infty}^{\\infty} g(x)p(x)\\,dx', en: 'Continuous expectation over probability density', zh: '连续概率密度的期望积分' },
   ],
+  'accumulation function': [
+    { tex: 'F(x)=\\int_0^{2x}(3t^2+1)\\,dt=(2x)^3+2x', en: 'Accumulated area from a rate with variable upper limit', zh: '上限随 x 变化时的累计面积函数' },
+    { tex: 'F(2)=\\int_0^4(3t^2+1)\\,dt=4^3+4=68', en: 'Evaluating an accumulation function at x = 2', zh: '代入 x = 2，积累函数的值为 68' },
+  ],
+  'fundamental theorem of calculus': [
+    { tex: '\\frac{d}{dx}\\int_a^x f(t)\\,dt=f(x)', en: 'Differentiating the accumulated area recovers the integrand', zh: '对积累函数求导得到被积函数' },
+    { tex: '\\int_a^b F\\prime(x)\\,dx=F(b)-F(a)', en: 'Net change equals the integral of the derivative', zh: '函数净变化等于其导数在区间上的积分' },
+  ],
+  'Leibniz integral rule': [
+    { tex: '\\frac{d}{dx}\\int_a^{g(x)}f(t)\\,dt=f(g(x))g\\prime(x)', en: 'Chain rule for an integral with a variable upper limit', zh: '变上限积分求导：被积函数乘以上限导数' },
+    { tex: 'F(x)=\\int_0^{2x}(3t^2+1)\\,dt\\quad\\Rightarrow\\quad F\\prime(x)=2(3(2x)^2+1)', en: 'Worked example of differentiating a variable-bound integral', zh: '变上限积分求导的具体计算' },
+  ],
+  'ordinary differential equation': [
+    { tex: '\\frac{dy}{dx}=x+y', en: 'First-order ordinary differential equation', zh: '一阶常微分方程示例' },
+    { tex: 'y\\prime+2y=0\\quad\\Rightarrow\\quad y=Ce^{-2x}', en: 'First-order ODE with its exponential general solution', zh: '一阶线性常微分方程及通解' },
+  ],
+  'initial value problem': [
+    { tex: 'y\\prime+2y=0,\\quad y(0)=3\\quad\\Rightarrow\\quad y=3e^{-2x}', en: 'An IVP fixes the integration constant through an initial condition', zh: '初始条件确定积分常数，得到唯一解' },
+    { tex: 'y\\prime=F(x,y),\\quad y(x_0)=y_0', en: 'Canonical first-order initial value problem notation', zh: '一阶常微分方程初值问题的标准形式' },
+  ],
+  'separable differential equation': [
+    { tex: '\\frac{dy}{dx}=g(x)h(y)\\quad\\Rightarrow\\quad\\int\\frac{1}{h(y)}\\,dy=\\int g(x)\\,dx', en: 'Separate dependent and independent variables before integrating', zh: '将 x、y 分别移到等式两侧后积分' },
+    { tex: 'y\\prime=xy\\quad\\Rightarrow\\quad y=Ce^{x^2/2}', en: 'Solving a separable equation by direct integration', zh: '可分离变量方程 y′ = xy 的通解' },
+  ],
+  'first-order linear ODE': [
+    { tex: 'y\\prime+P(x)y=Q(x)', en: 'Standard form of a first-order linear ODE', zh: '一阶线性常微分方程的标准形式' },
+    { tex: 'y\\prime-y=x\\quad\\Rightarrow\\quad y=-x-1+Ce^x', en: 'A solved first-order linear equation', zh: '一阶线性方程的求解示例' },
+  ],
+  'integrating factor': [
+    { tex: '\\mu(x)=e^{\\int P(x)\\,dx}', en: 'Integrating factor for a first-order linear ODE', zh: '一阶线性常微分方程的积分因子' },
+    { tex: '\\mu y\\text{ after multiplication }\\Rightarrow\\quad(\\mu y)\\prime=\\mu Q(x)', en: 'The integrating factor converts the left side into a product derivative', zh: '乘积分因子后，左侧化为乘积导数' },
+  ],
+  'second-order linear ODE': [
+    { tex: 'ay^{\\prime\\prime}+by\\prime+cy=0\\quad\\Rightarrow\\quad ar^2+br+c=0', en: 'Characteristic equation for a constant-coefficient homogeneous ODE', zh: '常系数齐次二阶线性方程及其特征方程' },
+    { tex: 'y^{\\prime\\prime}+y=0\\quad\\Rightarrow\\quad y=C_1\\cos x+C_2\\sin x', en: 'Oscillatory solution of a second-order linear ODE', zh: '二阶谐振方程的通解' },
+  ],
+  'boundary value problem': [
+    { tex: 'y^{\\prime\\prime}+\\lambda y=0,\\quad y(0)=0,\\quad y(L)=0', en: 'Boundary conditions prescribed at both ends of an interval', zh: '在区间两端给定边界条件的微分方程' },
+    { tex: 'y^{\\prime\\prime}=0,\\quad y(0)=1,\\quad y(1)=3\\quad\\Rightarrow\\quad y=2x+1', en: 'A simple linear solution determined by boundary values', zh: '由两端边值唯一确定线性函数' },
+  ],
+  'partial differential equation': [
+    { tex: '\\frac{\\partial u}{\\partial t}=\\alpha\\frac{\\partial^2u}{\\partial x^2}', en: 'One-dimensional heat equation', zh: '一维热传导偏微分方程' },
+    { tex: '\\frac{\\partial^2u}{\\partial t^2}=c^2\\frac{\\partial^2u}{\\partial x^2}', en: 'One-dimensional wave equation', zh: '一维波动方程' },
+  ],
   'double integral': [
     { tex: '\\iint_D f(x, y)\\,dx\\,dy', en: 'Volume or area accumulation over 2D region D', zh: '二维平面区域 D 上的二重积分' },
     { tex: 'P((X,Y) \\in A) = \\iint_A p(x,y)\\,dx\\,dy', en: 'Joint probability over two continuous variables', zh: '联合连续分布的二维概率积分' },

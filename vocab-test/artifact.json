@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.37.8",
-  "note": "Added the diamond binary-operator card and verified all LaTeX deck commands have supported MathML rendering."
+  "version": "0.37.9",
+  "note": "Completed a proactive batch of common binary, lattice, relational, and asymptotic operators around diamond."
 }

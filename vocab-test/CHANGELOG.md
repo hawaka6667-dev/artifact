@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.37.9 (2026-12-19)
+
+- Added 11 commonly used operator and relation cards adjacent to the `diamond` gap: division, star, bullet, circled minus/slash, disjoint union, lattice join/meet, natural join, and asymptotic similarity/order.
+- Expanded native MathML symbol coverage and completed formulas plus bilingual lexicon notes for every new card, bringing the deck to 172 symbols.
+
 ## v0.37.8 (2026-12-19)
 
 - Added the `x \diamond y` generic binary-operation card, bringing the LaTeX deck to 161 symbols.

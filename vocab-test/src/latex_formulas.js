@@ -13,7 +13,8 @@ const SYMBOL_MAP = {
   Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ',
   Pi: 'Π', Sigma: 'Σ', Upsilon: 'Υ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
   infty: '∞', partial: '∂', nabla: '∇', hbar: 'ℏ', ell: 'ℓ',
-  pm: '±', mp: '∓', times: '×', cdot: '·', circ: '∘', diamond: '⋄', otimes: '⊗', oplus: '⊕',
+  pm: '±', mp: '∓', times: '×', div: '÷', cdot: '·', circ: '∘', diamond: '⋄', star: '⋆',
+  bullet: '•', otimes: '⊗', oplus: '⊕', ominus: '⊖', oslash: '⊘', uplus: '⊎', sqcup: '⊔', sqcap: '⊓', bowtie: '⋈',
   leq: '≤', le: '≤', geq: '≥', ge: '≥', neq: '≠', ne: '≠', approx: '≈',
   equiv: '≡', cong: '≅', simeq: '≃', asymp: '≍', sim: '∼', propto: '∝', ll: '≪', gg: '≫',
   forall: '∀', exists: '∃', nexists: '∄', neg: '¬', land: '∧', lor: '∨',
@@ -648,6 +649,50 @@ export const LATEX_FORMULAS = {
   'diamond operator': [
     { tex: 'x \\diamond y', en: 'A generic binary operation between x and y', zh: '表示 x 与 y 之间的抽象二元运算' },
     { tex: 'A \\diamond B = B \\diamond A', en: 'Diamond notation for an abstract commutative operation', zh: '用菱形符号表示可交换的抽象运算' },
+  ],
+  division: [
+    { tex: 'a \\div b = \\frac{a}{b}', en: 'Arithmetic division between scalar values', zh: '两个标量之间的除法运算' },
+    { tex: '\\frac{1}{n}\\sum_{i=1}^{n}x_i', en: 'Division used to compute an arithmetic mean', zh: '求和后除以样本数得到算术平均值' },
+  ],
+  'star operator': [
+    { tex: 'G = (V,E),\\quad v \\star w', en: 'Generic star operation between two objects', zh: '表示由上下文定义的星号二元运算' },
+    { tex: 'a \\star b = b \\star a', en: 'Abstract commutative star operation', zh: '抽象代数中的可交换星号运算' },
+  ],
+  'bullet operator': [
+    { tex: 'P = (p_1,\\ldots,p_n),\\quad p_i \\bullet p_j', en: 'Bullet notation for a context-defined product', zh: '实心圆点形式的抽象乘法或二元运算' },
+    { tex: 'A \\bullet B', en: 'A bullet product defined for compatible operands', zh: '适用于自定义对象的圆点积' },
+  ],
+  'circled minus': [
+    { tex: 'A \\ominus B', en: 'Symmetric difference, difference operator, or direct subtraction defined in context', zh: '按上下文表示对称差、环形减法或直减运算' },
+    { tex: 'x \\ominus y = x + (-y)', en: 'Circled subtraction as a structured binary operation', zh: '将减法编码为带结构语义的环形算子' },
+  ],
+  'circled slash': [
+    { tex: 'A \\oslash B', en: 'Context-defined circled division or quotient operation', zh: '上下文定义的环形除法或商运算' },
+    { tex: 'x \\oslash 0', en: 'Undefined quotient that requires an explicit domain guard', zh: '需要明确定义域限制的环形除法表达式' },
+  ],
+  'disjoint union': [
+    { tex: 'A \\uplus B', en: 'Tagged union keeping source-set provenance', zh: '保留来源标记的不相交并集' },
+    { tex: '|A \\uplus B| = |A| + |B|', en: 'Cardinality of a disjoint union', zh: '不相交并集的基数等于两集合基数之和' },
+  ],
+  'square union': [
+    { tex: 'U \\sqcup V', en: 'Abstract least-upper-bound or square-union operation', zh: '抽象格中的上确界或方框并运算' },
+    { tex: 'a \\sqcup b = b \\sqcup a', en: 'Commutative join operation in a lattice', zh: '格论中可交换的并（join）运算' },
+  ],
+  'square intersection': [
+    { tex: 'U \\sqcap V', en: 'Abstract greatest-lower-bound or square-intersection operation', zh: '抽象格中的下确界或方框交运算' },
+    { tex: 'a \\sqcap b \\sqcap c', en: 'Associative meet operation across three elements', zh: '三个元素的结合型交（meet）运算' },
+  ],
+  'natural join': [
+    { tex: 'R \\bowtie S', en: 'Natural relational join on shared attributes', zh: '关系数据库按共有属性连接的自然连接' },
+    { tex: 'Employees \\bowtie Departments', en: 'Combine rows whose matching keys agree', zh: '将连接键一致的员工表与部门表记录合并' },
+  ],
+  'asymptotically similar': [
+    { tex: 'f(n) \\simeq g(n)', en: 'Close or asymptotically matching quantities', zh: '两量近似相等或渐近相合' },
+    { tex: 'e^x \\simeq 1+x', en: 'First-order approximation of the exponential', zh: '指数函数的一阶近似' },
+  ],
+  'asymptotically proportional': [
+    { tex: 'f(x) \\asymp g(x)', en: 'Asymptotic equivalence up to bounded positive constants', zh: '两函数渐近等阶（仅差有界正常数倍）' },
+    { tex: 'x \\asymp 2x', en: 'Same order of magnitude under constant factors', zh: '忽略正常数倍后数量级相同' },
   ],
   'dot product': [
     { tex: 'u \\cdot v = \\sum_{i=1}^n u_i v_i = \\|u\\|\\,\\|v\\|\\cos\\theta', en: 'Inner dot product measuring vector alignment', zh: '向量点积（内积，度量方向相似度）' },

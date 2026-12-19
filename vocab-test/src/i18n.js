@@ -255,7 +255,7 @@ export const I18N = {
       claude: { 1: 'Cat 1 · Sci-Fi & Cooking', 2: 'Cat 2 · Code & Motion', 3: 'Cat 3 · Slang', all: 'All Categories' },
       regions: { 1: 'Cat 1 · Africa & MidEast', 2: 'Cat 2 · Eurasia & LatAm', 3: 'Cat 3 · Caribbean & Oceania', all: 'All Regions' },
       neuro: { 1: 'Cat 1 · Neurobiology & Anatomy', 2: 'Cat 2 · Cognition & Phenomenology', 3: 'Cat 3 · Systems & Comp. Neuro', all: 'All Neuro' },
-      latex: { 1: 'Cat 1 · Greek & Constants', 2: 'Cat 2 · Operators, Logic & Sets', 3: 'Cat 3 · ML Notation & Formatting', 4: 'Cat 4 · Supplement: Signum, Scripts & Algebra', all: 'All Symbols' },
+      latex: { 1: 'Cat 1 · Greek & Constants', 2: 'Cat 2 · Operators, Logic & Sets', 3: 'Cat 3 · ML Notation & Formatting', 4: 'Cat 4 · Supplement: Signum, Scripts & Matrices', all: 'All Symbols' },
       meteo: { 1: 'Cat 1 · Layers & Meteor Physics', 2: 'Cat 2 · WMO Clouds & Windows', 3: 'Cat 3 · Optics & Forecasting', all: 'All Meteo' },
     },
     catShort: ['Cat 1', 'Cat 2', 'Cat 3', 'Cat 4'],

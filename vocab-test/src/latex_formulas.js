@@ -1,5 +1,5 @@
 /**
- * Native MathML formula previewer & 102-symbol LaTeX usage bank.
+ * Native MathML formula previewer & LaTeX usage bank.
  * Renders real mathematical equations completely offline with MathML Core (<math>)
  * so every LaTeX card shows a live rendered formula, copyable TeX snippet, and concrete usage role.
  */
@@ -314,21 +314,66 @@ function parseMathNodes(src, stopAtRight = false) {
     }
     if (cmd === 'begin') {
       const [env, n1] = readBraced(src, i);
-      i = n1;
+      let columnSpec = null;
+      if (env === 'array') [columnSpec, i] = readBraced(src, n1);
+      else i = n1;
       const endTag = `\\end{${env}}`;
       const endIdx = src.indexOf(endTag, i);
       const body = endIdx >= 0 ? src.slice(i, endIdx) : src.slice(i);
       i = endIdx >= 0 ? endIdx + endTag.length : src.length;
-      const rows = body
-        .trim()
-        .split(/\\\\/)
-        .map((r) => r.trim())
-        .filter(Boolean)
+      const boundaryLines = new Set();
+      const rowCells = [];
+      for (let row of body.trim().split(/\\\\/)) {
+        const hasLineBefore = /^\s*\\hline/.test(row);
+        const hasLineAfter = /\\hline\s*$/.test(row);
+        row = row.replace(/\\hline/g, '').trim();
+        if (hasLineBefore) boundaryLines.add(rowCells.length);
+        if (!row) continue;
+        rowCells.push(row);
+        if (hasLineAfter) boundaryLines.add(rowCells.length);
+      }
+      const rows = rowCells
         .map((r) => `<mtr>${r.split('&').map((c) => `<mtd>${parseMathNodes(c.trim())}</mtd>`).join('')}</mtr>`)
         .join('');
-      const tbl = `<mtable>${rows}</mtable>`;
-      if (env === 'bmatrix') return `<mrow><mo stretchy="true">[</mo>${tbl}<mo stretchy="true">]</mo></mrow>`;
-      if (env === 'pmatrix') return `<mrow><mo stretchy="true">(</mo>${tbl}<mo stretchy="true">)</mo></mrow>`;
+      let tableAttrs = '';
+      const outerRules = [];
+      if (columnSpec) {
+        const alignMap = { l: 'left', c: 'center', r: 'right' };
+        const alignments = [...columnSpec.matchAll(/[clr]/g)].map((m) => alignMap[m[0]]);
+        const lines = Array(Math.max(0, alignments.length - 1)).fill('none');
+        let columns = 0;
+        if (/^\s*\|/.test(columnSpec)) outerRules.push('left');
+        if (/\|\s*$/.test(columnSpec)) outerRules.push('right');
+        for (const token of columnSpec) {
+          if (token === '|') {
+            const boundary = columns - 1;
+            if (boundary >= 0 && boundary < lines.length) lines[boundary] = 'solid';
+          } else if (/[clr]/.test(token)) {
+            columns += 1;
+          }
+        }
+        const rowLines = Array(Math.max(0, rowCells.length - 1)).fill('none');
+        for (let boundary = 1; boundary < rowCells.length; boundary += 1) {
+          if (boundaryLines.has(boundary)) rowLines[boundary - 1] = 'solid';
+        }
+        if (boundaryLines.has(0)) outerRules.push('top');
+        if (boundaryLines.has(rowCells.length)) outerRules.push('bottom');
+        tableAttrs = ` columnalign="${alignments.join(' ')}"${lines.length ? ` columnlines="${lines.join(' ')}"` : ''}${rowLines.length ? ` rowlines="${rowLines.join(' ')}"` : ''}`;
+      }
+      const mtable = `<mtable${tableAttrs}>${rows}</mtable>`;
+      const tbl = outerRules.length ? `<menclose notation="${outerRules.join(' ')}">${mtable}</menclose>` : mtable;
+      const fences = {
+        pmatrix: ['(', ')'],
+        bmatrix: ['[', ']'],
+        Bmatrix: ['{', '}'],
+        vmatrix: ['|', '|'],
+        Vmatrix: ['‖', '‖'],
+      };
+      if (fences[env]) {
+        const [left, right] = fences[env];
+        return `<mrow>${makeFenceMo(left, 'prefix', true)}${tbl}${makeFenceMo(right, 'postfix', true)}</mrow>`;
+      }
+      if (env === 'smallmatrix') return `<mstyle scriptlevel="1">${tbl.replace('<mtable', '<mtable rowspacing="0.12em" columnspacing="0.3em"')}</mstyle>`;
       if (env === 'cases') return `<mrow><mo stretchy="true">{</mo>${tbl}</mrow>`;
       return tbl;
     }
@@ -971,6 +1016,38 @@ export const LATEX_FORMULAS = {
   'degree symbol': [
     { tex: '\\theta = 90^{\\circ},\\quad 360^{\\circ} = 2\\pi\\text{ rad}', en: 'Raised circle superscript denoting angular degrees', zh: '度符号上角标（^{\\circ}）：角度制与摄氏温标 °C 的标准 LaTeX 写法' },
     { tex: 'T = 25^{\\circ}\\mathrm{C},\\quad \\sin(30^{\\circ}) = \\frac{1}{2}', en: 'Temperature and trigonometric degree notation', zh: '温度与三角函数角度上角标写法' },
+  ],
+  'plain matrix': [
+    { tex: 'A = \\begin{matrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{matrix}', en: 'Matrix body without enclosing delimiters', zh: '无括号矩阵环境：只排版矩阵元素，不自动添加定界符' },
+    { tex: '\\left(\\begin{matrix} 1 & 0 \\\\ 0 & 1 \\end{matrix}\\right)', en: 'Plain matrix nested inside custom delimiters', zh: '配合 \\left...\\right 为普通矩阵添加任意定界符' },
+  ],
+  'parenthesized matrix': [
+    { tex: 'A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}', en: 'Canonical parenthesized matrix environment', zh: '圆括号矩阵环境 pmatrix，常用于一般矩阵' },
+    { tex: 'P = \\begin{pmatrix} p_{11} & p_{12} \\\\ p_{21} & p_{22} \\end{pmatrix}', en: 'Matrix-valued probability or linear-map notation', zh: '用圆括号表示概率矩阵或线性变换矩阵' },
+  ],
+  'bracketed matrix': [
+    { tex: 'A = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}', en: 'Square-bracket matrix environment', zh: '方括号矩阵环境 bmatrix，最常见的矩阵括号写法' },
+    { tex: 'I_n = \\begin{bmatrix} 1 & \\cdots & 0 \\\\ \\vdots & \\ddots & \\vdots \\\\ 0 & \\cdots & 1 \\end{bmatrix}', en: 'Square-bracket identity matrix', zh: '用方括号表示带省略号的单位矩阵' },
+  ],
+  'brace matrix': [
+    { tex: 'A = \\begin{Bmatrix} a & b \\\\ c & d \\end{Bmatrix}', en: 'Automatic braces from the Bmatrix environment', zh: 'Bmatrix 环境自动添加花括号定界符' },
+    { tex: '\\left\\{\\begin{matrix} x_1 & x_2 \\\\ y_1 & y_2 \\end{matrix}\\right\\}', en: 'Brace-delimited matrix or indexed family', zh: '用 matrix 加 \\left\\{...\\right\\} 自定义花括号矩阵' },
+  ],
+  'determinant matrix': [
+    { tex: '\\det A = \\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad-bc', en: 'Single vertical bars for a determinant', zh: 'vmatrix 单竖线矩阵环境，用于书写行列式' },
+    { tex: '|A| = \\begin{vmatrix} \\lambda_1 & 0 \\\\ 0 & \\lambda_2 \\end{vmatrix}', en: 'Diagonal matrix determinant', zh: '对角矩阵的行列式写法' },
+  ],
+  'double-bar matrix': [
+    { tex: 'A = \\begin{Vmatrix} 1 & 0 \\\\ 0 & 1 \\end{Vmatrix}', en: 'Double-vertical-bar matrix environment', zh: 'Vmatrix 环境自动添加双竖线矩阵定界符' },
+    { tex: '\\lVert A \\rVert_F = \\sqrt{\\sum_{ij} |a_{ij}|^2}', en: 'Frobenius norm written explicitly rather than inferred from Vmatrix', zh: 'Frobenius 范数应显式写出 \\lVert A\\rVert_F，不能只靠 Vmatrix 表达语义' },
+  ],
+  'small matrix': [
+    { tex: '\\sigma = \\left(\\begin{smallmatrix}0&1\\\\1&0\\end{smallmatrix}\\right)', en: 'Compact matrix for inline formulas', zh: 'smallmatrix 小矩阵环境，适合放在行内公式中' },
+    { tex: 'M = \\begin{smallmatrix} a&b\\\\c&d \\end{smallmatrix}', en: 'Reduced-spacing matrix body without automatic fences', zh: '小间距矩阵元素，不自动添加括号' },
+  ],
+  'augmented matrix': [
+    { tex: '\\left[\\begin{array}{cc|c} 1&2&3 \\\\ 2&4&7 \\end{array}\\right]', en: 'Augmented coefficient matrix separated from constants', zh: '增广矩阵：array 的竖线将系数矩阵与常数列分隔' },
+    { tex: '\\left[\\begin{array}{rr|r} 2&1&5 \\\\ 1&-1&1 \\end{array}\\right] \\to \\left[\\begin{array}{rr|r} 1&0&2 \\\\ 0&1&1 \\end{array}\\right]', en: 'Gaussian elimination shown with aligned augmented matrices', zh: '用 array 排列高斯消元过程中的增广矩阵' },
   ],
 };
 

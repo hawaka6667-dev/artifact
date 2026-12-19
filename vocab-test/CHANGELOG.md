@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Added 8 LaTeX matrix-environment cards (`order: 142–149`) covering `matrix`, `pmatrix`, `bmatrix`, `Bmatrix`, `vmatrix`, `Vmatrix`, `smallmatrix`, and augmented `array`.
+- Extended native MathML rendering for all standard matrix fences and custom `array` column rules.
+
 ## v0.36.9 (2026-12-18)
 - **Background Corpus Render Fence (`src/app.js`)**:
   - Moved `maybeAutoEnrichDomainCues` back to module scope so automatic enrichment cannot interrupt card rendering after the origin panel.

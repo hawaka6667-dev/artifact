@@ -371,6 +371,12 @@ function hideCardNow() {
 export function initArtifactLinks({ baseRoot = '../', fromArtifact = 'vocab-test', theme = 'dark', lang = 'zh' } = {}) {
   runtimeOpts = { baseRoot, fromArtifact, theme, lang };
   ensureStylesheet();
+  document.querySelectorAll('[data-al-target]').forEach((linkEl) => {
+    const target = linkEl.dataset.alTarget;
+    const query = linkEl.dataset.alQuery || linkEl.textContent.trim();
+    const placeholder = linkEl.dataset.alPlaceholder === '1';
+    linkEl.href = buildTargetUrl(target, query, { embed: false, placeholder });
+  });
   if (initialized) return;
   initialized = true;
 

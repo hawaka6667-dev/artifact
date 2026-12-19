@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.37.1",
-  "note": "Fixed matrix-card overflow by compacting MathML previews, clamping long matrix commands, and constraining the grid to the viewport."
+  "version": "0.37.2",
+  "note": "Completed curated source coverage for every matrix card so definition fallbacks no longer appear in the sentence-source area."
 }

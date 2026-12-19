@@ -3002,7 +3002,10 @@ export const LATEX_CAT4_LEXICON = {
     ec: [{ pos: 'sym.', tran: '无定界符矩阵（matrix 环境）' }],
     ee: [{ pos: 'sym.', tran: '\\begin{matrix}...\\end{matrix} — Aligned matrix body with no automatic delimiters.' }],
     etym: [{ lang: 'en', source: 'Notation Origin', text: 'The matrix environment is the delimiter-free base supplied by amsmath; choose a delimiter variant when the brackets carry meaning.' }],
-    examples: [{ source: 'LaTeX Spec', en: 'Use \\begin{matrix} for the element grid, then wrap it with \\left and \\right when a custom fence is needed.', zh: 'matrix 只负责元素对齐；需要自定义括号时再用 \\left 和 \\right 包围。' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'Use \\begin{matrix} for the element grid, then wrap it with \\left and \\right when a custom fence is needed.', zh: 'matrix 只负责元素对齐；需要自定义括号时再用 \\left 和 \\right 包围。' },
+      { source: 'Math Usage', en: 'A plain matrix becomes a block-matrix entry when it is nested inside a larger array or determinant.', zh: '无定界符 matrix 可作为分块矩阵，嵌入更大的数组或行列式中。' },
+    ],
   },
   'parenthesized matrix': {
     ukphone: 'pəˈrenθəsaɪzd ˈmeɪtrɪks',
@@ -3010,7 +3013,10 @@ export const LATEX_CAT4_LEXICON = {
     ec: [{ pos: 'sym.', tran: '圆括号矩阵（pmatrix）' }],
     ee: [{ pos: 'sym.', tran: '\\begin{pmatrix}...\\end{pmatrix} — Matrix enclosed in automatically sized parentheses.' }],
     etym: [{ lang: 'en', source: 'Notation Origin', text: 'In pmatrix, the lowercase p names parentheses; amsmath adds paired fences around the aligned entry grid.' }],
-    examples: [{ source: 'LaTeX Spec', en: 'Use & to separate columns and \\\\ to separate rows inside pmatrix.', zh: '在 pmatrix 中用 & 分列，用 \\\\ 分行。' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'Use & to separate columns and \\\\ to separate rows inside pmatrix.', zh: '在 pmatrix 中用 & 分列，用 \\\\ 分行。' },
+      { source: 'Math Usage', en: 'A change-of-coordinate map is often displayed as a parenthesized matrix acting on a column vector.', zh: '坐标变换常用圆括号矩阵作用于列向量来表示。' },
+    ],
   },
   'bracketed matrix': {
     ukphone: 'ˈbrækɪtɪd ˈmeɪtrɪks',
@@ -3029,7 +3035,10 @@ export const LATEX_CAT4_LEXICON = {
     ec: [{ pos: 'sym.', tran: '花括号矩阵（Bmatrix）' }],
     ee: [{ pos: 'sym.', tran: '\\begin{Bmatrix}...\\end{Bmatrix} — Matrix enclosed in automatically sized braces.' }],
     etym: [{ lang: 'en', source: 'Notation Origin', text: 'The uppercase B distinguishes brace delimiters from the lowercase b used for square brackets.' }],
-    examples: [{ source: 'LaTeX Spec', en: 'Environment names are case-sensitive: Bmatrix adds braces, while bmatrix adds square brackets.', zh: '环境名区分大小写：Bmatrix 是花括号，bmatrix 是方括号。' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'Environment names are case-sensitive: Bmatrix adds braces, while bmatrix adds square brackets.', zh: '环境名区分大小写：Bmatrix 是花括号，bmatrix 是方括号。' },
+      { source: 'Math Usage', en: 'Brace-delimited arrays are useful when a matrix is grouped with a set-like collection, but the fence choice should be explained.', zh: '矩阵与集合类对象分组时可用花括号定界，但应明确说明该定界符的含义。' },
+    ],
   },
   'determinant matrix': {
     ukphone: 'dɪˈtɜːmɪnənt ˈmeɪtrɪks',
@@ -3037,7 +3046,10 @@ export const LATEX_CAT4_LEXICON = {
     ec: [{ pos: 'sym.', tran: '单竖线行列式矩阵（vmatrix）' }],
     ee: [{ pos: 'sym.', tran: '\\begin{vmatrix}...\\end{vmatrix} — Matrix delimited by single vertical bars for a determinant.' }],
     etym: [{ lang: 'en', source: 'Notation Origin', text: 'The v in vmatrix indicates vertical bars, historically used around a square array to denote its determinant.' }],
-    examples: [{ source: 'Math Usage', en: 'Do not confuse vmatrix determinant bars with bmatrix square brackets around the matrix itself.', zh: 'vmatrix 的竖线表示行列式，不能与包围矩阵本体的 bmatrix 方括号混淆。' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'The vmatrix environment requires a square matrix and places automatically sized determinant bars around its rows.', zh: 'vmatrix 用于方阵，并在矩阵各行外添加可自动伸缩的行列式竖线。' },
+      { source: 'Math Usage', en: 'Do not confuse vmatrix determinant bars with bmatrix square brackets around the matrix itself.', zh: 'vmatrix 的竖线表示行列式，不能与包围矩阵本体的 bmatrix 方括号混淆。' },
+    ],
   },
   'double-bar matrix': {
     ukphone: 'ˌdʌbəl bɑː ˈmeɪtrɪks',
@@ -3056,7 +3068,10 @@ export const LATEX_CAT4_LEXICON = {
     ec: [{ pos: 'sym.', tran: '行内小矩阵（smallmatrix）' }],
     ee: [{ pos: 'sym.', tran: '\\begin{smallmatrix}...\\end{smallmatrix} — Compact matrix body for inline mathematical text.' }],
     etym: [{ lang: 'en', source: 'Notation Origin', text: 'smallmatrix reduces matrix spacing and entry scale so a two-row array can fit inside a text line.' }],
-    examples: [{ source: 'LaTeX Spec', en: 'smallmatrix adds no fences; combine it with \\bigl( and \\bigr) for an inline parenthesized matrix.', zh: 'smallmatrix 不自动加括号，可与 \\bigl(、\\bigr) 组合成行内圆括号矩阵。' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'smallmatrix adds no fences; combine it with \\bigl( and \\bigr) for an inline parenthesized matrix.', zh: 'smallmatrix 不自动加括号，可与 \\bigl(、\\bigr) 组合成行内圆括号矩阵。' },
+      { source: 'Math Usage', en: 'Inline Pauli matrices and compact generator tables use smallmatrix to avoid disrupting paragraph line spacing.', zh: '行内泡利矩阵与紧凑生成元表常用 smallmatrix，以免破坏段落行距。' },
+    ],
   },
   'augmented matrix': {
     ukphone: 'ɔːɡˈmentɪd ˈmeɪtrɪks',

@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.37.2 (2026-12-19)
+- Completed two curated, labeled examples for every matrix environment card so example areas no longer fall back to bare `EN→EN Definition` notes.
+
 ## v0.37.1 (2026-12-19)
 - Fixed matrix grid overflow in dense layouts by constraining MathML preview width and clamping long `\begin{...}` command labels.
 - Prevented deck/category grid containers and tile content from expanding beyond the viewport.

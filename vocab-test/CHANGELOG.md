@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.37.3 (2026-12-19)
+- Changed matrix symbol tiles from fixed 76–112px blocks to content-fit previews, preventing the blue background from crowding card titles.
+
 ## v0.37.2 (2026-12-19)
 - Completed two curated, labeled examples for every matrix environment card so example areas no longer fall back to bare `EN→EN Definition` notes.
 

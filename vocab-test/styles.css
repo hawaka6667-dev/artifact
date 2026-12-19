@@ -2286,13 +2286,15 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 5px; 
   line-height: 1;
 }
 .deck-tile-matrix .deck-tile-sym {
-  width: clamp(76px, 26%, 112px);
-  height: 54px;
-  min-width: 76px;
-  max-width: 112px;
+  width: max-content;
+  height: auto;
+  min-width: 0;
+  min-height: 44px;
+  max-width: min(42%, 96px);
   overflow: hidden;
-  flex: 0 1 112px;
+  flex: 0 1 auto;
   font-size: 14px;
+  padding: 4px 6px;
 }
 .deck-tile-matrix .deck-tile-sym math.vt-hero-math {
   display: block;

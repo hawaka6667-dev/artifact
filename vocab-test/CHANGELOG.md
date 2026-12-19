@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.38.0 (2026-12-19)
+
+- Added Nord Deep, Solarized Light, and Rosé Pine theme skins with synchronized first-paint and theme-cycle support.
+- Refined the three recall grading buttons with stronger semantic color coding, theme-aware contrast, subtle gradients, and clearer hover/selection states.
+
 ## v0.37.9 (2026-12-19)
 
 - Added 11 commonly used operator and relation cards adjacent to the `diamond` gap: division, star, bullet, circled minus/slash, disjoint union, lattice join/meet, natural join, and asymptotic similarity/order.

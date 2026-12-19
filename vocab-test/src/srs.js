@@ -135,7 +135,7 @@ export function loadState(now = Date.now()) {
       ...createDefaultState(),
       ...parsed,
       uiLang: parsed?.uiLang === 'zh' ? 'zh' : 'en',
-      theme: ['claude-dark', 'claude-light', 'paper-dict', 'linear-dark', 'everforest'].includes(parsed?.theme)
+      theme: ['claude-dark', 'claude-light', 'paper-dict', 'linear-dark', 'everforest', 'nord-deep', 'solarized-light', 'rose-pine'].includes(parsed?.theme)
         ? parsed.theme
         : 'claude-dark',
       activeBook: typeof parsed?.activeBook === 'string' && parsed.activeBook ? parsed.activeBook : 'astro',

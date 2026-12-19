@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest v0.37.9 · Word Recall</title>
+  <title>VocabTest v0.38.0 · Word Recall</title>
   <script>
     try {
       const raw = localStorage.getItem('vocab_test_proto_v1') || localStorage.getItem('astro_memo_state_v1');
       const saved = raw ? JSON.parse(raw) : null;
-      const themes = ['claude-dark', 'claude-light', 'paper-dict', 'linear-dark', 'everforest'];
+      const themes = ['claude-dark', 'claude-light', 'paper-dict', 'linear-dark', 'everforest', 'nord-deep', 'solarized-light', 'rose-pine'];
       document.documentElement.dataset.theme = themes.includes(saved?.theme) ? saved.theme : 'claude-dark';
     } catch {
       document.documentElement.dataset.theme = 'claude-dark';
     }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=0.37.9" />
+  <link rel="stylesheet" href="./styles.css?v=0.38.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -24,7 +24,7 @@
         <div class="canvas-top-left">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
-          <span id="app-version-badge" class="proto-tag">v0.37.9</span>
+          <span id="app-version-badge" class="proto-tag">v0.38.0</span>
 
           <select id="book-select" class="top-select" aria-label="Select Book">
             <option value="astro">Astronomy &amp; Stars (257)</option>
@@ -109,6 +109,9 @@
                         <button type="button" class="theme-pill-btn" data-theme="paper-dict"><span class="theme-swatch" style="--sw-bg:#f6f2e9; --sw-fg:#1d4ed8;"></span><span class="theme-pill-name">牛津纸感</span></button>
                         <button type="button" class="theme-pill-btn" data-theme="linear-dark"><span class="theme-swatch" style="--sw-bg:#0a0b10; --sw-fg:#6e8efb;"></span><span class="theme-pill-name">Linear 极客</span></button>
                         <button type="button" class="theme-pill-btn" data-theme="everforest"><span class="theme-swatch" style="--sw-bg:#272e33; --sw-fg:#a7c080;"></span><span class="theme-pill-name">森系护眼</span></button>
+                        <button type="button" class="theme-pill-btn" data-theme="nord-deep"><span class="theme-swatch" style="--sw-bg:#20252f; --sw-fg:#88c0d0;"></span><span class="theme-pill-name">Nord 夜色</span></button>
+                        <button type="button" class="theme-pill-btn" data-theme="solarized-light"><span class="theme-swatch" style="--sw-bg:#fdf6e3; --sw-fg:#268bd2;"></span><span class="theme-pill-name">Solarized 浅</span></button>
+                        <button type="button" class="theme-pill-btn" data-theme="rose-pine"><span class="theme-swatch" style="--sw-bg:#191724; --sw-fg:#ebbcba;"></span><span class="theme-pill-name">Rosé Pine</span></button>
                       </div>
                     </div>
                     <div class="preference-item preference-item-stack">
@@ -568,6 +571,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.37.9"></script>
+  <script type="module" src="./src/app.js?v=0.38.0"></script>
 </body>
 </html>

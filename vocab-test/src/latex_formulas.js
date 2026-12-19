@@ -26,7 +26,7 @@ const SYMBOL_MAP = {
   lVert: '‖', rVert: '‖', Vert: '‖', lvert: '|', rvert: '|', '|': '‖', perp: '⊥', parallel: '∥',
   therefore: '∴', because: '∵', mid: '∣',
   cdots: '⋯', vdots: '⋮', ddots: '⋱', dots: '…', ldots: '…',
-  sum: '∑', prod: '∏', int: '∫', iint: '∬', oint: '∮',
+  sum: '∑', prod: '∏', int: '∫', iint: '∬', iiint: '∭', oint: '∮', oiint: '∯',
   bigcup: '⋃', bigcap: '⋂', prime: '′', '{': '{', '}': '}',
 };
 
@@ -34,7 +34,7 @@ const OPEN_FENCE_CMDS = new Set(['lvert', 'lVert', 'langle', 'lfloor', 'lceil', 
 const CLOSE_FENCE_CMDS = new Set(['rvert', 'rVert', 'rangle', 'rfloor', 'rceil', '}']);
 const FENCE_SYMS = new Set(['|', '‖', '(', ')', '[', ']', '{', '}', '⟨', '⟩', '⌊', '⌋', '⌈', '⌉']);
 const UNDEROVER_OPS = new Set(['sum', 'prod', 'lim', 'limsup', 'liminf', 'sup', 'inf', 'max', 'min', 'argmax', 'argmin', 'bigcup', 'bigcap']);
-const SUBSUP_OPS = new Set(['int', 'iint', 'oint']);
+const SUBSUP_OPS = new Set(['int', 'iint', 'iiint', 'oint', 'oiint']);
 const ACCENT_MAP = {
   hat: '^', widehat: '^', bar: '¯', tilde: '~',
   vec: '→', dot: '·', ddot: '··',
@@ -573,49 +573,49 @@ export const LATEX_FORMULAS = {
     { tex: '\\int_a^b f(x)\\,dx = F(b) - F(a)', en: 'Definite integral & Fundamental Theorem of Calculus', zh: '定积分（微积分基本定理）' },
     { tex: '\\mathbb{E}[g(X)] = \\int_{-\\infty}^{\\infty} g(x)p(x)\\,dx', en: 'Continuous expectation over probability density', zh: '连续概率密度的期望积分' },
   ],
-  'accumulation function': [
-    { tex: 'F(x)=\\int_0^{2x}(3t^2+1)\\,dt=(2x)^3+2x', en: 'Accumulated area from a rate with variable upper limit', zh: '上限随 x 变化时的累计面积函数' },
-    { tex: 'F(2)=\\int_0^4(3t^2+1)\\,dt=4^3+4=68', en: 'Evaluating an accumulation function at x = 2', zh: '代入 x = 2，积累函数的值为 68' },
+  'derivative fraction': [
+    { tex: '\\frac{dy}{dx}=y\\prime(x)', en: 'Leibniz derivative notation', zh: '莱布尼茨导数分式记号' },
+    { tex: '\\frac{df}{dx}', en: 'Derivative with respect to x', zh: '函数 f 对 x 的导数' },
   ],
-  'fundamental theorem of calculus': [
-    { tex: '\\frac{d}{dx}\\int_a^x f(t)\\,dt=f(x)', en: 'Differentiating the accumulated area recovers the integrand', zh: '对积累函数求导得到被积函数' },
-    { tex: '\\int_a^b F\\prime(x)\\,dx=F(b)-F(a)', en: 'Net change equals the integral of the derivative', zh: '函数净变化等于其导数在区间上的积分' },
+  'higher derivative': [
+    { tex: '\\frac{d^2y}{dx^2}=y^{\\prime\\prime}(x)', en: 'Second-derivative notation', zh: '二阶导数记号' },
+    { tex: '\\frac{d^n f}{dx^n}', en: 'Nth-derivative notation', zh: 'n 阶导数记号' },
   ],
-  'Leibniz integral rule': [
-    { tex: '\\frac{d}{dx}\\int_a^{g(x)}f(t)\\,dt=f(g(x))g\\prime(x)', en: 'Chain rule for an integral with a variable upper limit', zh: '变上限积分求导：被积函数乘以上限导数' },
-    { tex: 'F(x)=\\int_0^{2x}(3t^2+1)\\,dt\\quad\\Rightarrow\\quad F\\prime(x)=2(3(2x)^2+1)', en: 'Worked example of differentiating a variable-bound integral', zh: '变上限积分求导的具体计算' },
+  differential: [
+    { tex: 'dy=f\\prime(x)\\,dx', en: 'Differential of a function', zh: '函数的微分' },
+    { tex: '\\mathrm{d}x', en: 'Differential with upright d', zh: '使用正体 d 的微分记号' },
   ],
-  'ordinary differential equation': [
-    { tex: '\\frac{dy}{dx}=x+y', en: 'First-order ordinary differential equation', zh: '一阶常微分方程示例' },
-    { tex: 'y\\prime+2y=0\\quad\\Rightarrow\\quad y=Ce^{-2x}', en: 'First-order ODE with its exponential general solution', zh: '一阶线性常微分方程及通解' },
+  'evaluation bar': [
+    { tex: '\\left.F(x)\\right|_a^b=F(b)-F(a)', en: 'Evaluate and subtract the endpoint values', zh: '先代入上下端点再相减' },
+    { tex: '\\left.x^2\\right|_0^3=9', en: 'Simple endpoint evaluation', zh: '端点代入的简单示例' },
   ],
-  'initial value problem': [
-    { tex: 'y\\prime+2y=0,\\quad y(0)=3\\quad\\Rightarrow\\quad y=3e^{-2x}', en: 'An IVP fixes the integration constant through an initial condition', zh: '初始条件确定积分常数，得到唯一解' },
-    { tex: 'y\\prime=F(x,y),\\quad y(x_0)=y_0', en: 'Canonical first-order initial value problem notation', zh: '一阶常微分方程初值问题的标准形式' },
+  'differential operator D': [
+    { tex: 'D_x f=f\\prime', en: 'Differential operator acting on f', zh: '微分算子 D_x 作用于函数 f' },
+    { tex: '(D^2+2D+1)y=0', en: 'ODE written with a differential operator', zh: '用微分算子书写常微分方程' },
   ],
-  'separable differential equation': [
-    { tex: '\\frac{dy}{dx}=g(x)h(y)\\quad\\Rightarrow\\quad\\int\\frac{1}{h(y)}\\,dy=\\int g(x)\\,dx', en: 'Separate dependent and independent variables before integrating', zh: '将 x、y 分别移到等式两侧后积分' },
-    { tex: 'y\\prime=xy\\quad\\Rightarrow\\quad y=Ce^{x^2/2}', en: 'Solving a separable equation by direct integration', zh: '可分离变量方程 y′ = xy 的通解' },
+  'triple integral': [
+    { tex: '\\iiint_V f(x,y,z)\\,dV', en: 'Triple integral over a volume', zh: '空间区域 V 上的三重积分' },
+    { tex: '\\int_{a}^{b}\\int_{c}^{d}\\int_{p}^{q}f\\,dx\\,dy\\,dz', en: 'Iterated form of a triple integral', zh: '三重积分的迭代积分形式' },
   ],
-  'first-order linear ODE': [
-    { tex: 'y\\prime+P(x)y=Q(x)', en: 'Standard form of a first-order linear ODE', zh: '一阶线性常微分方程的标准形式' },
-    { tex: 'y\\prime-y=x\\quad\\Rightarrow\\quad y=-x-1+Ce^x', en: 'A solved first-order linear equation', zh: '一阶线性方程的求解示例' },
+  'closed surface integral': [
+    { tex: '\\oiint_S \\mathbf{F}\\cdot\\mathrm{d}\\mathbf{S}', en: 'Flux through a closed surface', zh: '闭曲面的通量积分' },
+    { tex: '\\oiint_S \\mathbf{E}\\cdot\\mathrm{d}\\mathbf{S}=\\frac{Q}{\\varepsilon_0}', en: 'Closed-surface flux in Gauss law', zh: '高斯定律的闭曲面积分' },
   ],
-  'integrating factor': [
-    { tex: '\\mu(x)=e^{\\int P(x)\\,dx}', en: 'Integrating factor for a first-order linear ODE', zh: '一阶线性常微分方程的积分因子' },
-    { tex: '\\mu y\\text{ after multiplication }\\Rightarrow\\quad(\\mu y)\\prime=\\mu Q(x)', en: 'The integrating factor converts the left side into a product derivative', zh: '乘积分因子后，左侧化为乘积导数' },
+  'divergence operator': [
+    { tex: '\\nabla\\cdot\\mathbf{F}=\\frac{\\partial F_x}{\\partial x}+\\frac{\\partial F_y}{\\partial y}+\\frac{\\partial F_z}{\\partial z}', en: 'Divergence in Cartesian coordinates', zh: '笛卡尔坐标系中的散度' },
+    { tex: '\\operatorname{div}\\mathbf{F}', en: 'Alternative upright divergence operator', zh: '正体 div 散度算子写法' },
   ],
-  'second-order linear ODE': [
-    { tex: 'ay^{\\prime\\prime}+by\\prime+cy=0\\quad\\Rightarrow\\quad ar^2+br+c=0', en: 'Characteristic equation for a constant-coefficient homogeneous ODE', zh: '常系数齐次二阶线性方程及其特征方程' },
-    { tex: 'y^{\\prime\\prime}+y=0\\quad\\Rightarrow\\quad y=C_1\\cos x+C_2\\sin x', en: 'Oscillatory solution of a second-order linear ODE', zh: '二阶谐振方程的通解' },
+  'curl operator': [
+    { tex: '\\nabla\\times\\mathbf{F}', en: 'Curl of a vector field', zh: '向量场的旋度' },
+    { tex: '\\operatorname{curl}\\mathbf{F}', en: 'Alternative upright curl operator', zh: '正体 curl 旋度算子写法' },
   ],
-  'boundary value problem': [
-    { tex: 'y^{\\prime\\prime}+\\lambda y=0,\\quad y(0)=0,\\quad y(L)=0', en: 'Boundary conditions prescribed at both ends of an interval', zh: '在区间两端给定边界条件的微分方程' },
-    { tex: 'y^{\\prime\\prime}=0,\\quad y(0)=1,\\quad y(1)=3\\quad\\Rightarrow\\quad y=2x+1', en: 'A simple linear solution determined by boundary values', zh: '由两端边值唯一确定线性函数' },
+  'second time derivative': [
+    { tex: '\\ddot{x}(t)=\\frac{d^2x}{dt^2}', en: 'Newton notation for acceleration', zh: '牛顿双点记号表示加速度' },
+    { tex: 'm\\ddot{x}=F(x,t)', en: 'Second time derivative in dynamics', zh: '动力学方程中的二阶时间导数' },
   ],
-  'partial differential equation': [
-    { tex: '\\frac{\\partial u}{\\partial t}=\\alpha\\frac{\\partial^2u}{\\partial x^2}', en: 'One-dimensional heat equation', zh: '一维热传导偏微分方程' },
-    { tex: '\\frac{\\partial^2u}{\\partial t^2}=c^2\\frac{\\partial^2u}{\\partial x^2}', en: 'One-dimensional wave equation', zh: '一维波动方程' },
+  'Jacobian determinant': [
+    { tex: '\\frac{\\partial(x,y)}{\\partial(u,v)}=\\begin{vmatrix}x_u&x_v\\\\y_u&y_v\\end{vmatrix}', en: 'Two-variable Jacobian determinant', zh: '二维变量代换的雅可比行列式' },
+    { tex: 'dx\\,dy=\\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right|du\\,dv', en: 'Jacobian in a change of variables', zh: '换元积分中的雅可比因子' },
   ],
   'double integral': [
     { tex: '\\iint_D f(x, y)\\,dx\\,dy', en: 'Volume or area accumulation over 2D region D', zh: '二维平面区域 D 上的二重积分' },

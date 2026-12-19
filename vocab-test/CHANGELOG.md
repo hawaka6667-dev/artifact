@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.37.5 (2026-12-19)
+
+- Corrected the calculus supplement to match the existing symbol-card format instead of adding theorem and equation concept cards.
+- Added 11 focused LaTeX notation cards for derivatives, differentials, endpoint evaluation, differential operators, multiple integrals, divergence, curl, and Jacobian notation.
+
 ## v0.37.4 (2026-12-19)
 
 - Added 11 calculus and differential-equation cards covering accumulation functions, the fundamental theorem of calculus, variable limits, ODEs, IVPs, BVPs, and PDEs.

@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.36.2",
-  "note": "Fixed MathML Core delimiter spacing (\\lvert/\\rvert/bare |/\\|), added \\mathfrak Fraktur glyph rendering, fixed \\pmod/\\text spacing & \\operatorname uniformity, and corrected the absolute value example typo."
+  "version": "0.37.0",
+  "note": "Added 8 matrix environments (149 LaTeX cards total) and native MathML rendering for matrix fences, augmented arrays, borders, and horizontal/vertical rules."
 }

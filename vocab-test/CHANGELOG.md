@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.38.2 (2026-12-20)
+
+- Reorganized the 180 LaTeX cards from four uneven categories into six semantic categories: letters/constants, arithmetic, relations/logic/sets, calculus/optimization, linear algebra/probability/ML, and typography/structure.
+- Migrated active intraday review entries to their new LaTeX category so existing consolidation queues remain intact.
+
 ## v0.38.1 (2026-12-20)
 
 - Added 8 typography cards covering `\,`, `\:`, `\;`, `\quad`, `\qquad`, `\!`, `\text{...}`, and `\textbf{...}`, bringing the LaTeX deck to 180 symbols.

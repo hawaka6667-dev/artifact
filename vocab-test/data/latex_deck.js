@@ -3095,6 +3095,114 @@ export const LATEX_DECK = [
   }
 ];
 
+export function getLatexCategory(card) {
+  const order = Number(card?.order);
+  const id = String(card?.id || '');
+
+  const lettersAndConstants = new Set([
+    'latex:reduced-planck-constant',
+    'latex:script-letter-ell',
+    'latex:natural-numbers',
+    'latex:integer-set',
+    'latex:rational-numbers',
+    'latex:complex-numbers',
+    'latex:aleph-null',
+  ]);
+  if (order <= 27 || lettersAndConstants.has(id)) return 1;
+
+  const arithmeticAndProducts = new Set([
+    'latex:tensor-product',
+    'latex:direct-sum',
+    'latex:modulo-operator',
+    'latex:hadamard-product',
+    'latex:diamond-operator',
+    'latex:division',
+    'latex:star-operator',
+    'latex:bullet-operator',
+    'latex:circled-minus',
+    'latex:circled-slash',
+    'latex:square-union',
+    'latex:square-intersection',
+  ]);
+  if (order >= 28 && order <= 34) return 4;
+  if ((order >= 35 && order <= 41) || arithmeticAndProducts.has(id)) return 2;
+
+  const relationsLogicAndSets = new Set([
+    'latex:orthogonal-perpendicular',
+    'latex:parallel-relation',
+    'latex:therefore-symbol',
+    'latex:because-symbol',
+    'latex:conditional-bar',
+    'latex:indexed-union',
+    'latex:indexed-intersection',
+    'latex:superset-or-equal',
+    'latex:defined-as',
+    'latex:semantic-entailment',
+    'latex:syntactic-provability',
+    'latex:disjoint-union',
+    'latex:natural-join',
+    'latex:asymptotically-similar',
+    'latex:asymptotically-proportional',
+  ]);
+  if ((order >= 42 && order <= 70) || relationsLogicAndSets.has(id)) return 3;
+
+  const functionsCalculusAndOptimization = new Set([
+    'latex:real-part',
+    'latex:imaginary-part',
+    'latex:exponential-function',
+    'latex:argument-of-maximum',
+    'latex:limit-superior',
+    'latex:limit-inferior',
+    'latex:laplacian-operator',
+    'latex:prime-derivative',
+  ]);
+  if (
+    (order >= 94 && order <= 97) ||
+    (order >= 103 && order <= 104) ||
+    (order >= 111 && order <= 117) ||
+    (order >= 132 && order <= 135) ||
+    (order >= 150 && order <= 160) ||
+    functionsCalculusAndOptimization.has(id)
+  ) return 4;
+
+  const linearAlgebraProbabilityAndMl = new Set([
+    'latex:real-number-set',
+    'latex:expected-value',
+    'latex:probability-measure',
+    'latex:big-o-notation',
+    'latex:loss-functional',
+    'latex:normal-distribution',
+    'latex:indicator-function',
+    'latex:variance-operator',
+    'latex:covariance-operator',
+    'latex:determinant',
+    'latex:matrix-trace',
+    'latex:matrix-rank',
+    'latex:kernel-nullspace',
+    'latex:vector-space-dimension',
+    'latex:matrix-transpose',
+    'latex:hermitian-conjugate',
+    'latex:mixed-tensor-indices',
+  ]);
+  if (linearAlgebraProbabilityAndMl.has(id) || (order >= 83 && order <= 88) || (order >= 118 && order <= 127)) return 5;
+
+  return 6;
+}
+
+export const LATEX_CATEGORY_HOSTS = {
+  1: '字母、常数与数域',
+  2: '算术与二元运算',
+  3: '关系、逻辑与集合',
+  4: '函数、微积分与优化',
+  5: '线性代数、概率与 ML',
+  6: '定界符、角标、矩阵与排版',
+};
+
+for (const card of LATEX_DECK) {
+  card.run = getLatexCategory(card);
+  card.host = LATEX_CATEGORY_HOSTS[card.run];
+}
+
 export const LATEX_CAT4_LEXICON = {
   'thin space': {
     ec: [{ pos: 'cmd.', tran: '细空格（\\,，约 1/6 em）' }],

@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.38.1",
-  "note": "Added TeX math-spacing and text-wrapper cards with accurate native MathML rendering."
+  "version": "0.38.2",
+  "note": "Reorganized the 180-card LaTeX deck into six semantic study categories with progress-safe migration."
 }

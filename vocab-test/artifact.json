@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.38.0",
-  "note": "Added three complete reading themes and refined theme-aware study grading colors."
+  "version": "0.38.1",
+  "note": "Added TeX math-spacing and text-wrapper cards with accurate native MathML rendering."
 }

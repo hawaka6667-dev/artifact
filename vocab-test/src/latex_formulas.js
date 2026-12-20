@@ -204,9 +204,10 @@ function parseMathNodes(src, stopAtRight = false) {
 
   const parseCommand = () => {
     const rest = src.slice(i);
-    if (rest.startsWith('\\,')) { i += 2; return '<mspace width="0.16em"/>'; }
-    if (rest.startsWith('\\;') || rest.startsWith('\\:')) { i += 2; return '<mspace width="0.24em"/>'; }
-    if (rest.startsWith('\\!')) { i += 2; return ''; }
+    if (rest.startsWith('\\,')) { i += 2; return '<mspace width="0.1667em"/>'; }
+    if (rest.startsWith('\\:')) { i += 2; return '<mspace width="0.2222em"/>'; }
+    if (rest.startsWith('\\;')) { i += 2; return '<mspace width="0.2778em"/>'; }
+    if (rest.startsWith('\\!')) { i += 2; return '<mspace width="-0.1667em"/>'; }
     if (rest.startsWith('\\\\')) { i += 2; return '<mspace width="0.3em"/>'; }
 
     const m = /^\\([A-Za-z]+|.)/.exec(rest);
@@ -214,8 +215,8 @@ function parseMathNodes(src, stopAtRight = false) {
     const cmd = m[1];
     i += m[0].length;
 
-    if (cmd === 'quad') return '<mspace width="0.9em"/>';
-    if (cmd === 'qquad') return '<mspace width="1.6em"/>';
+    if (cmd === 'quad') return '<mspace width="1em"/>';
+    if (cmd === 'qquad') return '<mspace width="2em"/>';
     if (cmd === 'left') {
       const openDelim = parseDelimToken(true, 'prefix');
       const inner = parseMathNodes(src.slice(i), true);
@@ -291,14 +292,15 @@ function parseMathNodes(src, stopAtRight = false) {
       i = n1;
       return attachScripts(`<mo lspace="0" rspace="0.14em">${escXml(arg.trim())}</mo>`);
     }
-    if (cmd === 'mathrm' || cmd === 'text') {
+    if (cmd === 'mathrm' || cmd === 'text' || cmd === 'textbf') {
       const [arg, n1] = readBraced(src, i);
       i = n1;
       const trimmed = arg.trim();
       if (!trimmed) return arg.length ? '<mspace width="0.28em"/>' : '';
       const lead = /^\s/.test(arg) ? '<mspace width="0.26em"/>' : '';
       const trail = /\s$/.test(arg) ? '<mspace width="0.26em"/>' : '';
-      return attachScripts(`${lead}<mtext>${escXml(trimmed)}</mtext>${trail}`);
+      const textAttrs = cmd === 'textbf' ? ' mathvariant="bold"' : '';
+      return attachScripts(`${lead}<mtext${textAttrs}>${escXml(trimmed)}</mtext>${trail}`);
     }
     if (cmd === 'arg') {
       return attachScripts('<mo lspace="0" rspace="0.16em">arg</mo>', 'arg');
@@ -693,6 +695,38 @@ export const LATEX_FORMULAS = {
   'asymptotically proportional': [
     { tex: 'f(x) \\asymp g(x)', en: 'Asymptotic equivalence up to bounded positive constants', zh: '两函数渐近等阶（仅差有界正常数倍）' },
     { tex: 'x \\asymp 2x', en: 'Same order of magnitude under constant factors', zh: '忽略正常数倍后数量级相同' },
+  ],
+  'thin space': [
+    { tex: 'x\\,dx', en: 'Thin punctuation-scale separation before a differential', zh: '在微分符号前加入细空格' },
+    { tex: '1\\,000\\,000', en: 'Thin visual grouping between long digits', zh: '长数字分组时使用细空格' },
+  ],
+  'medium space': [
+    { tex: 'A\\:B', en: 'Medium-width manual separator in a math expression', zh: '表达式之间的中等宽度空格' },
+    { tex: 'x\\: \\text{and}\\: y', en: 'Medium spacing around a short text connector', zh: '短文本连接词前后的中等间距' },
+  ],
+  'thick space': [
+    { tex: 'a\\;b', en: 'Thick manual spacing for visibly separated terms', zh: '项与项之间的较大手工间距' },
+    { tex: 'x \\text{and}\\; y', en: 'Clear separation before a following term', zh: '文本说明与后续变量之间的宽间距' },
+  ],
+  quad: [
+    { tex: 'x^2 \\quad y^2', en: 'A one-em quad separating parallel terms', zh: '用一个 em 宽度隔开两个并列项' },
+    { tex: 'A \\implies B \\quad (A \\in \\mathbb{R})', en: 'Quad spacing before a condition note', zh: '条件附注前使用一个 quad' },
+  ],
+  qquad: [
+    { tex: 'x^2 \\qquad y^2', en: 'A two-em double quad for strongly separated groups', zh: '用两个 em 宽度隔开公式组' },
+    { tex: 'f(0)=0 \\qquad f(1)=1', en: 'Double-quad alignment across independent constraints', zh: '两个约束条件之间使用双 quad' },
+  ],
+  'negative thin space': [
+    { tex: 'x\\!+y', en: 'Negative thin space to tighten an intentionally close pair', zh: '负细空格，用于人为收紧间距' },
+    { tex: '\\!\\!x', en: 'Repeated negative spacing for manual typographic correction', zh: '连续负细空格用于精细排版修正' },
+  ],
+  'math text': [
+    { tex: 'x=2\\text{ if }y=3', en: 'Normal words inside a mathematical expression', zh: '公式中插入保持普通文字排版的词句' },
+    { tex: '\\mathbf{v}\\text{ is a vector}', en: 'A mixed prose and symbol sentence in math mode', zh: '数学模式中混排说明文字与符号' },
+  ],
+  'bold math text': [
+    { tex: '\\textbf{Note:}\\quad x>0', en: 'Bold inline label inside a math expression', zh: '公式内使用加粗文字标签' },
+    { tex: '\\textbf{Goal } f(x)=0', en: 'Bold lead-in followed by a formula', zh: '加粗提示语后接数学表达式' },
   ],
   'dot product': [
     { tex: 'u \\cdot v = \\sum_{i=1}^n u_i v_i = \\|u\\|\\,\\|v\\|\\cos\\theta', en: 'Inner dot product measuring vector alignment', zh: '向量点积（内积，度量方向相似度）' },

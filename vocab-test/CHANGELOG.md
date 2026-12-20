@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.38.1 (2026-12-20)
+
+- Added 8 typography cards covering `\,`, `\:`, `\;`, `\quad`, `\qquad`, `\!`, `\text{...}`, and `\textbf{...}`, bringing the LaTeX deck to 180 symbols.
+- Corrected native MathML widths for explicit math spacing and added bold text wrapper rendering.
+
 ## v0.38.0 (2026-12-19)
 
 - Added Nord Deep, Solarized Light, and Rosé Pine theme skins with synchronized first-paint and theme-cycle support.

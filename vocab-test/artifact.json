@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.38.3",
-  "note": "Made deck searches span every category and expanded matching for raw mathematical symbols."
+  "version": "0.38.4",
+  "note": "Added the complete precedence-order relation family including the preceq symbol."
 }

@@ -16,6 +16,7 @@ const SYMBOL_MAP = {
   pm: '±', mp: '∓', times: '×', div: '÷', cdot: '·', circ: '∘', diamond: '⋄', star: '⋆',
   bullet: '•', otimes: '⊗', oplus: '⊕', ominus: '⊖', oslash: '⊘', uplus: '⊎', sqcup: '⊔', sqcap: '⊓', bowtie: '⋈',
   leq: '≤', le: '≤', geq: '≥', ge: '≥', neq: '≠', ne: '≠', approx: '≈',
+  prec: '≺', succ: '≻', preceq: '⪯', succeq: '⪰',
   equiv: '≡', cong: '≅', simeq: '≃', asymp: '≍', sim: '∼', propto: '∝', ll: '≪', gg: '≫',
   forall: '∀', exists: '∃', nexists: '∄', neg: '¬', land: '∧', lor: '∨',
   implies: '⟹', iff: '⟺', models: '⊨', vdash: '⊢', coloneqq: '≔',
@@ -695,6 +696,22 @@ export const LATEX_FORMULAS = {
   'asymptotically proportional': [
     { tex: 'f(x) \\asymp g(x)', en: 'Asymptotic equivalence up to bounded positive constants', zh: '两函数渐近等阶（仅差有界正常数倍）' },
     { tex: 'x \\asymp 2x', en: 'Same order of magnitude under constant factors', zh: '忽略正常数倍后数量级相同' },
+  ],
+  'precedes relation': [
+    { tex: 'a \\prec b', en: 'A strictly precedes B under a partial order', zh: '在偏序关系中 a 严格先于 b' },
+    { tex: 'x \\prec y \\implies x \\preceq y', en: 'Strict precedence implies non-strict precedence', zh: '严格先序关系蕴涵非严格先序关系' },
+  ],
+  'succeeds relation': [
+    { tex: 'b \\succ a', en: 'B strictly succeeds A under a partial order', zh: '在偏序关系中 b 严格后于 a' },
+    { tex: 'x \\succ y \\iff y \\prec x', en: 'Successor relation as the inverse of precedence', zh: '严格后继关系是严格先序关系的逆关系' },
+  ],
+  'precedes or equals': [
+    { tex: 'a \\preceq b', en: 'A precedes B or equals B under a partial order', zh: '偏序关系中 a 先于或等于 b' },
+    { tex: 'x \\preceq y \\land y \\preceq z \\implies x \\preceq z', en: 'Transitivity of a non-strict precedence relation', zh: '非严格先序关系具有传递性' },
+  ],
+  'succeeds or equals': [
+    { tex: 'b \\succeq a', en: 'B succeeds A or equals A under a partial order', zh: '偏序关系中 b 后于或等于 a' },
+    { tex: 'x \\succeq y \\iff y \\preceq x', en: 'Non-strict successor relation as reverse precedence', zh: '非严格后继关系是先序关系的逆向形式' },
   ],
   'thin space': [
     { tex: 'x\\,dx', en: 'Thin punctuation-scale separation before a differential', zh: '在微分符号前加入细空格' },

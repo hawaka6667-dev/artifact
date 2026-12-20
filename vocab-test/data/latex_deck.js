@@ -3092,6 +3092,74 @@ export const LATEX_DECK = [
     "host": "ML记号、定界符与排版",
     "freqTier": "domain",
     "order": 180
+  },
+  {
+    "id": "latex:precedes-relation",
+    "run": 3,
+    "kind": "latex",
+    "word": "precedes relation",
+    "symbol": "≺",
+    "latexCmd": "\\prec",
+    "cloakRegex": "\\b(?:precedes|precedence relation|strictly precedes)\\b",
+    "ipa": "/prɪˈsiːdz rɪˈleɪʃən/",
+    "respell": "",
+    "zh": "严格先序关系（先于）",
+    "en": "Strict precedence relation used in partial orders and abstract order systems.",
+    "catalogType": "Order Relation",
+    "host": "关系、逻辑与集合",
+    "freqTier": "domain",
+    "order": 181
+  },
+  {
+    "id": "latex:succeeds-relation",
+    "run": 3,
+    "kind": "latex",
+    "word": "succeeds relation",
+    "symbol": "≻",
+    "latexCmd": "\\succ",
+    "cloakRegex": "\\b(?:succeeds|successor relation|strictly succeeds)\\b",
+    "ipa": "/səkˈsiːdz rɪˈleɪʃən/",
+    "respell": "",
+    "zh": "严格后序关系（后于）",
+    "en": "Reverse strict precedence relation indicating that the left object succeeds the right.",
+    "catalogType": "Order Relation",
+    "host": "关系、逻辑与集合",
+    "freqTier": "domain",
+    "order": 182
+  },
+  {
+    "id": "latex:precedes-or-equals",
+    "run": 3,
+    "kind": "latex",
+    "word": "precedes or equals",
+    "symbol": "⪯",
+    "latexCmd": "\\preceq",
+    "cloakRegex": "\\b(?:precedes or equals|non-strict precedence|preceq)\\b",
+    "ipa": "/prɪˈsiːdz ɔːr ˈiːkwəlz/",
+    "respell": "",
+    "zh": "非严格先序关系（先于或等于）",
+    "en": "Reflexive precedence relation meaning that the left object comes before or equals the right.",
+    "catalogType": "Order Relation",
+    "host": "关系、逻辑与集合",
+    "freqTier": "domain",
+    "order": 183
+  },
+  {
+    "id": "latex:succeeds-or-equals",
+    "run": 3,
+    "kind": "latex",
+    "word": "succeeds or equals",
+    "symbol": "⪰",
+    "latexCmd": "\\succeq",
+    "cloakRegex": "\\b(?:succeeds or equals|non-strict succession|succeq)\\b",
+    "ipa": "/səkˈsiːdz ɔːr ˈiːkwəlz/",
+    "respell": "",
+    "zh": "非严格后序关系（后于或等于）",
+    "en": "Reflexive reverse-precedence relation meaning that the left object follows or equals the right.",
+    "catalogType": "Order Relation",
+    "host": "关系、逻辑与集合",
+    "freqTier": "domain",
+    "order": 184
   }
 ];
 
@@ -3143,6 +3211,10 @@ export function getLatexCategory(card) {
     'latex:natural-join',
     'latex:asymptotically-similar',
     'latex:asymptotically-proportional',
+    'latex:precedes-relation',
+    'latex:succeeds-relation',
+    'latex:precedes-or-equals',
+    'latex:succeeds-or-equals',
   ]);
   if ((order >= 42 && order <= 70) || relationsLogicAndSets.has(id)) return 3;
 
@@ -3204,6 +3276,26 @@ for (const card of LATEX_DECK) {
 }
 
 export const LATEX_CAT4_LEXICON = {
+  'precedes relation': {
+    ec: [{ pos: 'rel.', tran: '严格先序关系（≺）' }],
+    ee: [{ pos: 'rel.', tran: 'a \\prec b — A strictly precedes b under an abstract or partial order.' }],
+    examples: [{ source: 'Math Usage', en: 'Use \\prec for a custom strict order that should not be confused with ordinary numerical <.', zh: '抽象偏序中的严格先于关系可用 \\prec，以区别普通数值小于号。' }],
+  },
+  'succeeds relation': {
+    ec: [{ pos: 'rel.', tran: '严格后序关系（≻）' }],
+    ee: [{ pos: 'rel.', tran: 'b \\succ a — B strictly succeeds a, the reverse of \\prec.' }],
+    examples: [{ source: 'Math Usage', en: 'The strict relation \\succ is normally paired with \\prec as its inverse.', zh: '严格后序关系 \\succ 通常与先序关系 \\prec 互为逆关系。' }],
+  },
+  'precedes or equals': {
+    ec: [{ pos: 'rel.', tran: '先于或等于（⪯，\\preceq）' }],
+    ee: [{ pos: 'rel.', tran: 'a \\preceq b — A precedes b or is equal to b in a reflexive order.' }],
+    examples: [{ source: 'LaTeX Spec', en: 'Use \\preceq rather than manually combining \\prec and an equality underline.', zh: '非严格先序应直接使用 \\preceq，不要手工拼接先序符号与下划线。' }],
+  },
+  'succeeds or equals': {
+    ec: [{ pos: 'rel.', tran: '后于或等于（⪰，\\succeq）' }],
+    ee: [{ pos: 'rel.', tran: 'b \\succeq a — B succeeds a or is equal to a in a reflexive order.' }],
+    examples: [{ source: 'Math Usage', en: 'Reflexive reverse order often appears in lattice and information-order notation.', zh: '非严格后序关系常用于格论及信息序关系的记号。' }],
+  },
   'thin space': {
     ec: [{ pos: 'cmd.', tran: '细空格（\\,，约 1/6 em）' }],
     ee: [{ pos: 'cmd.', tran: '\\, — Small manual spacing before a differential, punctuation, or number unit.' }],

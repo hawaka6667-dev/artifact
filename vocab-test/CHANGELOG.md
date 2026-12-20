@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.38.4 (2026-12-20)
+
+- Added the complete precedence relation family: `\prec`, `\succ`, `\preceq`, and `\succeq` (`≺ ≻ ⪯ ⪰`), bringing the LaTeX deck to 184 symbols.
+
 ## v0.38.3 (2026-12-20)
 
 - Changed deck search to span every category in the active book, so exact symbols such as `Σ`, `σ`, `∑`, and `\diamond` are found even when another category is selected.

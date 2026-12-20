@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.38.4",
-  "note": "Added the complete precedence-order relation family including the preceq symbol."
+  "version": "0.38.5",
+  "note": "Added cases, aligned, and invisible-delimiter cards for brace-grouped equation systems."
 }

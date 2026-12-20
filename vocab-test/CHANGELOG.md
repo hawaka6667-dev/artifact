@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.38.5 (2026-12-20)
+
+- Added `cases`, `aligned`, and `\left\{...\right.` cards for piecewise functions, equation systems, and custom brace-grouped multiline formulas.
+- Improved MathML rendering for `cases` fences and `aligned` column spacing.
+
 ## v0.38.4 (2026-12-20)
 
 - Added the complete precedence relation family: `\prec`, `\succ`, `\preceq`, and `\succeq` (`≺ ≻ ⪯ ⪰`), bringing the LaTeX deck to 184 symbols.

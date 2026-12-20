@@ -3160,6 +3160,60 @@ export const LATEX_DECK = [
     "host": "关系、逻辑与集合",
     "freqTier": "domain",
     "order": 184
+  },
+  {
+    "id": "latex:cases-environment",
+    "run": 6,
+    "kind": "latex",
+    "word": "cases environment",
+    "symbol": "{ ⟶",
+    "renderMathMl": true,
+    "latexCmd": "\\begin{cases} x+y=5 \\\\ x-y=1 \\end{cases}",
+    "cloakRegex": "\\b(?:cases environment|piecewise function|equation system|simultaneous equations)\\b",
+    "ipa": "/ˈkeɪsɪz ɪnˈvaɪrənmənt/",
+    "respell": "",
+    "zh": "分段函数 / 联立方程大括号环境",
+    "en": "A two-column aligned block with a scalable left brace for piecewise definitions and equation systems.",
+    "catalogType": "Structured Block · Typography",
+    "host": "定界符、角标、矩阵与排版",
+    "freqTier": "high",
+    "order": 185
+  },
+  {
+    "id": "latex:aligned-environment",
+    "run": 6,
+    "kind": "latex",
+    "word": "aligned environment",
+    "symbol": "↔ =",
+    "renderMathMl": true,
+    "latexCmd": "\\begin{aligned} a+b&=c \\\\ 2a-b&=d \\end{aligned}",
+    "cloakRegex": "\\b(?:aligned environment|multiline equation|equation alignment)\\b",
+    "ipa": "/əˈlaɪnd ɪnˈvaɪrənmənt/",
+    "respell": "",
+    "zh": "多行公式对齐环境（按 & 对齐）",
+    "en": "An unbraced multiline math block whose columns align at ampersand markers.",
+    "catalogType": "Structured Block · Typography",
+    "host": "定界符、角标、矩阵与排版",
+    "freqTier": "high",
+    "order": 186
+  },
+  {
+    "id": "latex:invisible-right-delimiter",
+    "run": 6,
+    "kind": "latex",
+    "word": "invisible right delimiter",
+    "symbol": "{",
+    "renderMathMl": true,
+    "latexCmd": "\\left\\{\\begin{array}{rcl}x+y&=&5\\\\x-y&=&1\\end{array}\\right.",
+    "cloakRegex": "\\b(?:invisible right delimiter|right dot|left brace only|unmatched brace)\\b",
+    "ipa": "/ɪnˈvɪzəbəl raɪt dɪˈlɪmɪtər/",
+    "respell": "",
+    "zh": "仅显示左大括号的隐形右定界符",
+    "en": "The right-dot delimiter hides the closing fence while allowing a visible left delimiter to scale.",
+    "catalogType": "Delimiter · Typography",
+    "host": "定界符、角标、矩阵与排版",
+    "freqTier": "domain",
+    "order": 187
   }
 ];
 
@@ -3276,6 +3330,27 @@ for (const card of LATEX_DECK) {
 }
 
 export const LATEX_CAT4_LEXICON = {
+  'cases environment': {
+    ec: [{ pos: 'env.', tran: '分段函数 / 方程组大括号环境（cases）' }],
+    ee: [{ pos: 'env.', tran: '\\begin{cases} ... \\end{cases} — Aligned rows grouped by a scalable opening brace.' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'Use & to split each result from its condition, and use \\\\ to start the next row in cases.', zh: '在 cases 中用 & 分隔结果与条件，用 \\\\ 开始下一行。' },
+      { source: 'Math Usage', en: 'A cases block is suitable for piecewise functions and compact simultaneous equations.', zh: 'cases 既可排分段函数，也可用于紧凑的联立方程组。' },
+    ],
+  },
+  'aligned environment': {
+    ec: [{ pos: 'env.', tran: '多行公式对齐环境（aligned）' }],
+    ee: [{ pos: 'env.', tran: '\\begin{aligned} ... \\end{aligned} — A multiline math block aligned at & without automatic delimiters.' }],
+    examples: [{ source: 'LaTeX Spec', en: 'aligned is ideal for nesting a multi-line derivation inside another displayed equation.', zh: 'aligned 很适合嵌入更大的公式，组织多行推导并按等号对齐。' }],
+  },
+  'invisible right delimiter': {
+    ec: [{ pos: 'cmd.', tran: '隐形右定界符（\\right.）' }],
+    ee: [{ pos: 'cmd.', tran: '\\left\\{ ... \\right. — Scale the opening brace without rendering a closing fence.' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'Every \\left requires a matching \\right; use \\right. as the invisible placeholder.', zh: '每个 \\left 必须有对应的 \\right；不需要显示右括号时使用 \\right.。' },
+      { source: 'Math Usage', en: 'This form gives full control when wrapping a custom aligned equation array in a left brace.', zh: '要让大左括号包围自定义对齐数组时，使用这种形式最灵活。' },
+    ],
+  },
   'precedes relation': {
     ec: [{ pos: 'rel.', tran: '严格先序关系（≺）' }],
     ee: [{ pos: 'rel.', tran: 'a \\prec b — A strictly precedes b under an abstract or partial order.' }],

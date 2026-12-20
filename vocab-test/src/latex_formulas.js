@@ -378,7 +378,8 @@ function parseMathNodes(src, stopAtRight = false) {
         return `<mrow>${makeFenceMo(left, 'prefix', true)}${tbl}${makeFenceMo(right, 'postfix', true)}</mrow>`;
       }
       if (env === 'smallmatrix') return `<mstyle scriptlevel="1">${tbl.replace('<mtable', '<mtable rowspacing="0.12em" columnspacing="0.3em"')}</mstyle>`;
-      if (env === 'cases') return `<mrow><mo stretchy="true">{</mo>${tbl}</mrow>`;
+      if (env === 'cases') return `<mrow>${makeFenceMo('{', 'prefix', true)}${tbl}</mrow>`;
+      if (env === 'aligned') return tbl.replace('<mtable', '<mtable columnspacing="0.22em"');
       return tbl;
     }
 
@@ -712,6 +713,18 @@ export const LATEX_FORMULAS = {
   'succeeds or equals': [
     { tex: 'b \\succeq a', en: 'B succeeds A or equals A under a partial order', zh: '偏序关系中 b 后于或等于 a' },
     { tex: 'x \\succeq y \\iff y \\preceq x', en: 'Non-strict successor relation as reverse precedence', zh: '非严格后继关系是先序关系的逆向形式' },
+  ],
+  'cases environment': [
+    { tex: 'f(x)=\\begin{cases} x^2 & x\\geq 0 \\\\ -x & x<0 \\end{cases}', en: 'Piecewise function with conditions aligned to the right', zh: '带条件说明的分段函数，结果与条件分列对齐' },
+    { tex: '\\begin{cases} x+y=5 \\\\ x-y=1 \\end{cases}', en: 'Compact simultaneous equation system grouped by a left brace', zh: '用左侧大括号归组的联立方程组' },
+  ],
+  'aligned environment': [
+    { tex: '\\begin{aligned} f(x)&=x^2+2x \\\\ &= (x+1)^2-1 \\end{aligned}', en: 'Multi-line derivation aligned at chosen ampersands', zh: '按 & 指定位置对齐的多行推导' },
+    { tex: '\\begin{aligned} a+b&=c \\\\ 2a-b&=d \\end{aligned}', en: 'Aligned equations without an automatic brace', zh: '不自动加括号的多行方程对齐' },
+  ],
+  'invisible right delimiter': [
+    { tex: '\\left\\{\\begin{array}{rcl} x+y&=&5 \\\\ x-y&=&1 \\end{array}\\right.', en: 'Visible scalable left brace with an invisible closing delimiter', zh: '只保留左侧可伸缩大括号，右侧使用隐形定界符' },
+    { tex: 'S=\\left\\{\\begin{aligned} x&=1 \\\\ y&=2 \\end{aligned}\\right.', en: 'Custom equation block controlled by left and right delimiters', zh: '用 left/right 精确控制方程块的定界符' },
   ],
   'thin space': [
     { tex: 'x\\,dx', en: 'Thin punctuation-scale separation before a differential', zh: '在微分符号前加入细空格' },

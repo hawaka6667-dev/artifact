@@ -8,7 +8,7 @@ export function normalizeDeckSearch(value) {
 }
 
 export function deckSearchTokens(value) {
-  return normalizeDeckSearch(value).match(/[\p{L}\p{N}]+|\\[a-z]+/gu) || [];
+  return normalizeDeckSearch(value).match(/[\p{L}\p{N}]+|\\[a-z]+|[\p{Sm}\p{So}]+/gu) || [];
 }
 
 function parseDeckScopeQuery(value) {

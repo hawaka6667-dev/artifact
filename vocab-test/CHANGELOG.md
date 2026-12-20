@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.38.3 (2026-12-20)
+
+- Changed deck search to span every category in the active book, so exact symbols such as `Σ`, `σ`, `∑`, and `\diamond` are found even when another category is selected.
+- Added standalone Unicode math symbols to search tokenization and disabled the category filter during active searches to clarify the global scope.
+
 ## v0.38.2 (2026-12-20)
 
 - Reorganized the 180 LaTeX cards from four uneven categories into six semantic categories: letters/constants, arithmetic, relations/logic/sets, calculus/optimization, linear algebra/probability/ML, and typography/structure.

@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.38.2",
-  "note": "Reorganized the 180-card LaTeX deck into six semantic study categories with progress-safe migration."
+  "version": "0.38.3",
+  "note": "Made deck searches span every category and expanded matching for raw mathematical symbols."
 }

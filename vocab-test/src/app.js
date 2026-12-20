@@ -2,14 +2,14 @@ import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { REGIONS_DECK } from '../data/regions_deck.js';
 import { NEURO_DECK } from '../data/neuro_deck.js';
-import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.38.2';
+import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.38.3';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.38.2';
-import { I18N, tr } from './i18n.js?v=0.38.2';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.38.2';
+import { APP_VERSION } from './version.js?v=0.38.3';
+import { I18N, tr } from './i18n.js?v=0.38.3';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.38.3';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -29,7 +29,7 @@ import {
   restoreReviewSnapshot,
   saveState,
   todayKey,
-} from './srs.js?v=0.38.2';
+} from './srs.js?v=0.38.3';
 import {
   describeActiveUkVoice,
   getAudioSequence,
@@ -37,10 +37,10 @@ import {
   speakSentence,
   speakTerm,
   stopAllAudio,
-} from './speech.js?v=0.38.2';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.38.2';
-import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.38.2';
-import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.38.2';
+} from './speech.js?v=0.38.3';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.38.3';
+import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.38.3';
+import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.38.3';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -3756,10 +3756,15 @@ function renderDeckList() {
   const bookAll = favoriteView ? allCardsAllBooks() : activeBookCards();
   const searchScores = new Map();
   const runFilter = $('#deck-filter-run');
-  if (runFilter) runFilter.disabled = favoriteView;
+  if (runFilter) {
+    runFilter.disabled = favoriteView || Boolean(q);
+    runFilter.title = q
+      ? (lang === 'en' ? 'Search spans every category in this book' : '搜索时将跨当前词书的全部分类')
+      : '';
+  }
 
   let list = bookAll.filter((c) => {
-    if (!favoriteView && runF !== 'all' && c.run !== Number(runF)) return false;
+    if (!favoriteView && !q && runF !== 'all' && c.run !== Number(runF)) return false;
     const prog = getCardProgress(state, c.id);
     if (favoriteView) {
       if (!isCardFavorite(c)) return false;

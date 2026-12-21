@@ -3515,6 +3515,24 @@ export const LATEX_DECK = [
     "host": "线性代数、概率与 ML",
     "freqTier": "high",
     "order": 204
+  },
+  {
+    "id": "latex:matrix-permanent",
+    "run": 5,
+    "kind": "latex",
+    "word": "matrix permanent",
+    "symbol": "perm(A)",
+    "renderMathMl": true,
+    "latexCmd": "\\operatorname{perm}(A)",
+    "cloakRegex": "\\b(?:matrix permanent|permanent of a matrix|perm|permanent)\\b",
+    "ipa": "/ˈmeɪtrɪks ˈpɜːmənənt/",
+    "respell": "",
+    "zh": "矩阵永久式（排列乘积之和，不带符号）",
+    "en": "The signless analogue of the determinant, summing each permutation product over a square matrix.",
+    "catalogType": "Linear Algebra · Matrix Invariant",
+    "host": "线性代数、概率与 ML",
+    "freqTier": "high",
+    "order": 205
   }
 ];
 
@@ -3620,6 +3638,7 @@ export function getLatexCategory(card) {
     'latex:mixed-tensor-indices',
     'latex:integer-radical',
     'latex:adjugate-matrix',
+    'latex:matrix-permanent',
   ]);
   if (linearAlgebraProbabilityAndMl.has(id) || (order >= 83 && order <= 88) || (order >= 118 && order <= 127)) return 5;
 
@@ -3641,6 +3660,15 @@ for (const card of LATEX_DECK) {
 }
 
 export const LATEX_CAT4_LEXICON = {
+  'matrix permanent': {
+    ec: [{ pos: 'op.', tran: '矩阵永久式（perm(A)）' }],
+    ee: [{ pos: 'op.', tran: '\\operatorname{perm}(A) — Sum of all permutation products without the determinant sign factor.' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'Use \\operatorname{perm}(A) so perm is upright and is not read as four multiplied variables.', zh: '应写作 \\operatorname{perm}(A)，使 perm 保持正体，避免被读成变量连乘。' },
+      { source: 'Math Usage', en: 'For a nonnegative matrix, the permanent counts weighted perfect matchings in a weighted bipartite graph.', zh: '对于非负矩阵，永久式可计数带权二分图中的完美匹配权重。' },
+      { source: 'Math Usage', en: 'Permanent and determinant are two character choices; immanants generalize this permutation-sum idea to other symmetric-group characters.', zh: '永久式与行列式对应两种特征；immanant 把这种排列求和推广到对称群的其他特征。' },
+    ],
+  },
   'greatest common divisor': {
     ec: [{ pos: 'func.', tran: '最大公因数 / 最大公约数（gcd）' }],
     ee: [{ pos: 'func.', tran: '\\gcd(a,b) — Greatest positive integer dividing both a and b.' }],

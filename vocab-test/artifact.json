@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.39.0",
-  "note": "Added gcd, lcm, and adj as complete upright number-theory and matrix operators."
+  "version": "0.39.1",
+  "note": "Added the permanent operator with determinant and immanant comparisons."
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.39.1 (2026-12-21)
+
+- Added the matrix permanent operator `\operatorname{perm}(A)` with determinant comparison, combinatorial meaning, and a 2x2 formula.
+- The LaTeX deck now contains 205 symbols.
+
 ## v0.39.0 (2026-12-21)
 
 - Added upright `gcd`, `lcm`, and `adj` operator cards with identities, usage notes, and category-specific placement.

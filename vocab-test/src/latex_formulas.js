@@ -313,7 +313,7 @@ function parseMathNodes(src, stopAtRight = false) {
       i = n1;
       return `<mspace width="0.5em"/><mo stretchy="false" form="prefix" lspace="0em" rspace="0em">(</mo><mo lspace="0em" rspace="0.28em">mod</mo><mrow>${parseMathNodes(arg)}</mrow><mo stretchy="false" form="postfix" lspace="0em" rspace="0em">)</mo>`;
     }
-    if (['lim', 'limsup', 'liminf', 'sup', 'inf', 'max', 'min', 'sin', 'cos', 'exp', 'log', 'ln', 'det', 'ker', 'dim', 'rank', 'tr', 'sgn', 'Pr', 'Var', 'Cov', 'arg min', 'argmin', 'argmax'].includes(cmd)) {
+    if (['lim', 'limsup', 'liminf', 'sup', 'inf', 'max', 'min', 'sin', 'cos', 'exp', 'log', 'ln', 'det', 'gcd', 'ker', 'dim', 'rank', 'tr', 'sgn', 'Pr', 'Var', 'Cov', 'arg min', 'argmin', 'argmax'].includes(cmd)) {
       const isOp = UNDEROVER_OPS.has(cmd);
       const disp = cmd === 'limsup' ? 'lim sup' : cmd === 'liminf' ? 'lim inf' : cmd;
       return attachScripts(`<mo lspace="0" rspace="0.16em">${escXml(disp)}</mo>`, isOp ? cmd : '');
@@ -1232,6 +1232,19 @@ export const LATEX_FORMULAS = {
     { tex: '\\operatorname{rad}(n)=\\prod_{p\\mid n}p', en: 'The radical of n is the product of its distinct prime divisors', zh: 'n 的 radical 是其所有不同素因子的乘积' },
     { tex: 'n=2^3\\cdot3^2\\implies\\operatorname{rad}(n)=2\\cdot3=6', en: 'Radical removes repeated exponents from a prime factorization', zh: 'radical 去掉素因子分解中的重复幂次，只保留不同素因子各一次' },
     { tex: '\\operatorname{rad}(mn)=\\operatorname{rad}(m)\\operatorname{rad}(n)', en: 'Multiplicativity of the radical when m and n are coprime', zh: 'm 与 n 互素时 radical 具有乘法性' },
+  ],
+  'greatest common divisor': [
+    { tex: '\\gcd(a,b)', en: 'Greatest positive integer dividing both a and b', zh: '同时整除 a 与 b 的最大正整数' },
+    { tex: '\\gcd(a,b)\\lcm(a,b)=|ab|', en: 'Product identity for gcd and lcm of two integers', zh: '两个整数最大公因数与最小公倍数的乘积恒等式' },
+  ],
+  'least common multiple': [
+    { tex: '\\operatorname{lcm}(a,b)', en: 'Smallest positive integer divisible by both a and b', zh: '同时被 a 与 b 整除的最小正整数' },
+    { tex: '\\operatorname{lcm}(2^a3^b,2^c3^d)=2^{\\max(a,c)}3^{\\max(b,d)}', en: 'Least common multiple from prime-exponent maxima', zh: '最小公倍数取各素因子指数的较大值' },
+  ],
+  'adjugate matrix': [
+    { tex: '\\operatorname{adj}(A)', en: 'Adjugate matrix formed by transposing the cofactor matrix', zh: '余子式矩阵转置得到的伴随矩阵' },
+    { tex: 'A\\operatorname{adj}(A)=\\det(A)I', en: 'Adjugate identity for a square matrix', zh: '方阵与其伴随矩阵乘积等于行列式乘单位阵' },
+    { tex: 'A^{-1}=\\frac{1}{\\det(A)}\\operatorname{adj}(A)', en: 'Inverse matrix formula using the adjugate', zh: '利用伴随矩阵表示可逆矩阵的逆' },
   ],
   'plain matrix': [
     { tex: 'A = \\begin{matrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{matrix}', en: 'Matrix body without enclosing delimiters', zh: '无括号矩阵环境：只排版矩阵元素，不自动添加定界符' },

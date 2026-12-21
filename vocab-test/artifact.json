@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.38.9",
-  "note": "Added the integer radical rad(n) while disambiguating it from the radian unit."
+  "version": "0.39.0",
+  "note": "Added gcd, lcm, and adj as complete upright number-theory and matrix operators."
 }

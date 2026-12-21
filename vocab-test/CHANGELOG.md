@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.39.0 (2026-12-21)
+
+- Added upright `gcd`, `lcm`, and `adj` operator cards with identities, usage notes, and category-specific placement.
+- The LaTeX deck now contains 204 symbols.
+
 ## v0.38.9 (2026-12-21)
 
 - Added the number-theory function `\operatorname{rad}(n)` as the product of distinct prime factors, including the squarefree-kernel alias and abc-conjecture context.

@@ -3464,6 +3464,57 @@ export const LATEX_DECK = [
     "host": "线性代数、概率与 ML",
     "freqTier": "high",
     "order": 201
+  },
+  {
+    "id": "latex:greatest-common-divisor",
+    "run": 2,
+    "kind": "latex",
+    "word": "greatest common divisor",
+    "symbol": "gcd",
+    "latexCmd": "\\gcd(a,b)",
+    "cloakRegex": "\\b(?:greatest common divisor|greatest common factor|gcd|highest common factor)\\b",
+    "ipa": "/ˌɡreɪtɪst ˈkɒmən dɪˈvaɪzər/",
+    "respell": "",
+    "zh": "最大公因数 / 最大公约数",
+    "en": "The greatest positive integer dividing two or more given integers.",
+    "catalogType": "Number Theory · Arithmetic Function",
+    "host": "算术与二元运算",
+    "freqTier": "high",
+    "order": 202
+  },
+  {
+    "id": "latex:least-common-multiple",
+    "run": 2,
+    "kind": "latex",
+    "word": "least common multiple",
+    "symbol": "lcm",
+    "latexCmd": "\\operatorname{lcm}(a,b)",
+    "cloakRegex": "\\b(?:least common multiple|lowest common multiple|lcm)\\b",
+    "ipa": "/liːst ˈkɒmən ˈmʌltɪpəl/",
+    "respell": "",
+    "zh": "最小公倍数",
+    "en": "The smallest positive integer divisible by each of two or more given integers.",
+    "catalogType": "Number Theory · Arithmetic Function",
+    "host": "算术与二元运算",
+    "freqTier": "high",
+    "order": 203
+  },
+  {
+    "id": "latex:adjugate-matrix",
+    "run": 5,
+    "kind": "latex",
+    "word": "adjugate matrix",
+    "symbol": "adj(A)",
+    "latexCmd": "\\operatorname{adj}(A)",
+    "cloakRegex": "\\b(?:adjugate matrix|adjugate|adj|classical adjoint|cofactor transpose)\\b",
+    "ipa": "/ˈædʒʊɡeɪt ˈmeɪtrɪks/",
+    "respell": "",
+    "zh": "伴随矩阵 / 代数余子式矩阵的转置",
+    "en": "The transpose of a square matrix's cofactor matrix, used in determinant and inverse formulas.",
+    "catalogType": "Linear Algebra · Matrix Operator",
+    "host": "线性代数、概率与 ML",
+    "freqTier": "high",
+    "order": 204
   }
 ];
 
@@ -3495,6 +3546,8 @@ export function getLatexCategory(card) {
     'latex:circled-slash',
     'latex:square-union',
     'latex:square-intersection',
+    'latex:greatest-common-divisor',
+    'latex:least-common-multiple',
   ]);
   if (order >= 28 && order <= 34) return 4;
   if ((order >= 35 && order <= 41) || arithmeticAndProducts.has(id)) return 2;
@@ -3566,6 +3619,7 @@ export function getLatexCategory(card) {
     'latex:hermitian-conjugate',
     'latex:mixed-tensor-indices',
     'latex:integer-radical',
+    'latex:adjugate-matrix',
   ]);
   if (linearAlgebraProbabilityAndMl.has(id) || (order >= 83 && order <= 88) || (order >= 118 && order <= 127)) return 5;
 
@@ -3587,6 +3641,30 @@ for (const card of LATEX_DECK) {
 }
 
 export const LATEX_CAT4_LEXICON = {
+  'greatest common divisor': {
+    ec: [{ pos: 'func.', tran: '最大公因数 / 最大公约数（gcd）' }],
+    ee: [{ pos: 'func.', tran: '\\gcd(a,b) — Greatest positive integer dividing both a and b.' }],
+    examples: [
+      { source: 'Math Usage', en: "Euclid's algorithm reduces gcd(a,b) to smaller remainder pairs.", zh: '欧几里得算法通过不断取余缩小 gcd(a,b) 的参数。' },
+      { source: 'LaTeX Spec', en: 'Use the built-in upright \\gcd operator; do not type italic letters g-c-d as three variables.', zh: '使用 LaTeX 内置正体算子 \\gcd，不要将 g、c、d 排成三个斜体变量。' },
+    ],
+  },
+  'least common multiple': {
+    ec: [{ pos: 'func.', tran: '最小公倍数（lcm）' }],
+    ee: [{ pos: 'func.', tran: '\\operatorname{lcm}(a,b) — Least positive integer divisible by both a and b.' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'lcm is not a core TeX operator, so use amsmath \\operatorname{lcm}.', zh: 'lcm 不是核心 TeX 算子，建议使用 amsmath 的 \\operatorname{lcm}。' },
+      { source: 'Math Usage', en: 'For positive a and b, gcd(a,b) lcm(a,b)=ab.', zh: '对正整数 a、b，有 gcd(a,b)·lcm(a,b)=ab。' },
+    ],
+  },
+  'adjugate matrix': {
+    ec: [{ pos: 'op.', tran: '伴随矩阵（adj(A)）' }],
+    ee: [{ pos: 'op.', tran: '\\operatorname{adj}(A) — Cofactor matrix transposed, also called the classical adjoint.' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'Use \\operatorname{adj}(A) to keep adj upright and distinguish it from a variable product.', zh: '使用 \\operatorname{adj}(A) 保持 adj 正体，避免被读成三个变量相乘。' },
+      { source: 'Math Usage', en: 'The adjugate identity A adj(A)=det(A)I holds for every square matrix.', zh: '任意方阵都满足 A·adj(A)=det(A)I。' },
+    ],
+  },
   'integer radical': {
     ec: [{ pos: 'func.', tran: '整数 radical / 平方自由核：rad(n)' }],
     ee: [{ pos: 'func.', tran: '\\operatorname{rad}(n)=\\prod_{p\\mid n}p — Product of the distinct prime factors of n.' }],

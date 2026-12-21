@@ -3214,6 +3214,76 @@ export const LATEX_DECK = [
     "host": "定界符、角标、矩阵与排版",
     "freqTier": "domain",
     "order": 187
+  },
+  {
+    "id": "latex:radian",
+    "run": 6,
+    "kind": "latex",
+    "word": "radian",
+    "symbol": "rad",
+    "renderMathMl": true,
+    "latexCmd": "\\mathrm{rad}",
+    "cloakRegex": "\\b(?:radian|radians|rad)\\b",
+    "ipa": "/ˈreɪdiən/",
+    "respell": "",
+    "zh": "弧度单位（rad）",
+    "en": "The standard SI angular unit defined by arc length equal to the radius.",
+    "catalogType": "Angular Unit · Typography",
+    "host": "定界符、角标、矩阵与排版",
+    "freqTier": "high",
+    "order": 188
+  },
+  {
+    "id": "latex:angle-symbol",
+    "run": 3,
+    "kind": "latex",
+    "word": "angle symbol",
+    "symbol": "∠",
+    "latexCmd": "\\angle",
+    "cloakRegex": "\\b(?:angle symbol|geometric angle|angle ABC)\\b",
+    "ipa": "/ˈæŋɡəl ˈsɪmbəl/",
+    "respell": "",
+    "zh": "几何角符号（∠ABC）",
+    "en": "The angle symbol used before a vertex label or three-point angle name.",
+    "catalogType": "Geometry Relation · Angle",
+    "host": "关系、逻辑与集合",
+    "freqTier": "high",
+    "order": 189
+  },
+  {
+    "id": "latex:measured-angle",
+    "run": 3,
+    "kind": "latex",
+    "word": "measured angle",
+    "symbol": "∡",
+    "latexCmd": "\\measuredangle",
+    "cloakRegex": "\\b(?:measured angle|angle measure|measuredangle)\\b",
+    "ipa": "/ˈmeʒəd ˈæŋɡəl/",
+    "respell": "",
+    "zh": "角度量符号（带弧的测量角）",
+    "en": "The measured-angle glyph used when emphasizing a geometric angle's numerical measure.",
+    "catalogType": "Geometry Relation · Angle",
+    "host": "关系、逻辑与集合",
+    "freqTier": "domain",
+    "order": 190
+  },
+  {
+    "id": "latex:control-space",
+    "run": 6,
+    "kind": "latex",
+    "word": "control space",
+    "symbol": "a b",
+    "renderMathMl": true,
+    "latexCmd": "a\\ b",
+    "cloakRegex": "\\b(?:control space|backslash space|interword space)\\b",
+    "ipa": "/kənˈtrəʊl speɪs/",
+    "respell": "",
+    "zh": "控制空格（反斜杠加空格）",
+    "en": "An explicit interword-sized space produced by a backslash followed by a literal space.",
+    "catalogType": "Spacing · Typography",
+    "host": "定界符、角标、矩阵与排版",
+    "freqTier": "domain",
+    "order": 191
   }
 ];
 
@@ -3269,6 +3339,8 @@ export function getLatexCategory(card) {
     'latex:succeeds-relation',
     'latex:precedes-or-equals',
     'latex:succeeds-or-equals',
+    'latex:angle-symbol',
+    'latex:measured-angle',
   ]);
   if ((order >= 42 && order <= 70) || relationsLogicAndSets.has(id)) return 3;
 
@@ -3330,6 +3402,32 @@ for (const card of LATEX_DECK) {
 }
 
 export const LATEX_CAT4_LEXICON = {
+  'control space': {
+    ec: [{ pos: 'cmd.', tran: '控制空格（反斜杠 + 空格）' }],
+    ee: [{ pos: 'cmd.', tran: '\\  — An explicit interword-sized space in TeX math mode.' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'Use \\, for a thin math space around units and differentials; use the control space for a text-like word gap.', zh: '单位或微分间距优先用 \\,；需要接近单词间隔时再使用控制空格。' },
+      { source: 'Math Usage', en: 'A\\ B inserts a visible separator while ordinary source whitespace is normally ignored in math mode.', zh: '数学模式通常忽略源码空白，因此可用 A\\ B 明确插入可见间隔。' },
+    ],
+  },
+  radian: {
+    ec: [{ pos: 'unit.', tran: '弧度单位（rad）' }],
+    ee: [{ pos: 'unit.', tran: '\\mathrm{rad} — Upright SI unit for an angle whose subtended arc equals the radius.' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'Typeset the unit upright as \\mathrm{rad}, with a thin space after the number: \\pi\\,\\mathrm{rad}.', zh: '弧度单位应使用正体 \\mathrm{rad}，数值与单位之间加细空格，例如 \\pi\\,\\mathrm{rad}。' },
+      { source: 'Math Usage', en: 'A full revolution equals 2\\pi radians, while a straight angle equals \\pi radians.', zh: '一周角为 2π rad，平角为 π rad。' },
+    ],
+  },
+  'angle symbol': {
+    ec: [{ pos: 'sym.', tran: '几何角符号（∠）' }],
+    ee: [{ pos: 'sym.', tran: '\\angle ABC — The geometric angle determined by rays BA and BC.' }],
+    examples: [{ source: 'LaTeX Spec', en: 'Write \\angle ABC for an angle name and use m\\angle ABC only when a numerical measure is intended.', zh: '角名称写 \\angle ABC；强调角度数值时可写 m\\angle ABC。' }],
+  },
+  'measured angle': {
+    ec: [{ pos: 'sym.', tran: '测量角符号（∡）' }],
+    ee: [{ pos: 'sym.', tran: '\\measuredangle ABC — A geometric angle glyph emphasizing its measured value.' }],
+    examples: [{ source: 'Math Usage', en: 'The measured angle may be reported in degrees or radians depending on the geometry context.', zh: '测量角可按上下文用度或弧度表示。' }],
+  },
   'cases environment': {
     ec: [{ pos: 'env.', tran: '分段函数 / 方程组大括号环境（cases）' }],
     ee: [{ pos: 'env.', tran: '\\begin{cases} ... \\end{cases} — Aligned rows grouped by a scalable opening brace.' }],

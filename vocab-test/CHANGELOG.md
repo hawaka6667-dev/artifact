@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.38.6 (2026-12-21)
+
+- Added the missing angle family: `rad` (`\mathrm{rad}`), `∠` (`\angle`), and `∡` (`\measuredangle`), plus the related TeX control-space command, bringing the LaTeX deck to 191 symbols.
+- Added degree/radian conversion formulas and raw-symbol search coverage for the full family.
+- Fixed native rendering of `\ ` control spaces instead of emitting a stray italic space identifier.
+
 ## v0.38.5 (2026-12-20)
 
 - Added `cases`, `aligned`, and `\left\{...\right.` cards for piecewise functions, equation systems, and custom brace-grouped multiline formulas.

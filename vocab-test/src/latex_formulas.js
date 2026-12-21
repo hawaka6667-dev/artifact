@@ -23,7 +23,7 @@ const SYMBOL_MAP = {
   in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆', subsetneq: '⊊', supset: '⊃', supseteq: '⊇',
   cup: '∪', cap: '∩', setminus: '∖', emptyset: '∅', varnothing: '∅',
   to: '→', rightarrow: '→', leftarrow: '←', gets: '←', Leftarrow: '⇐', Rightarrow: '⇒', mapsto: '↦', leftrightarrow: '↔', hookrightarrow: '↪', hookleftarrow: '↩',
-  triangle: '△', bmod: 'mod', ast: '∗', star: '⋆', top: '⊤', dagger: '†', odot: '⊙', aleph: 'ℵ', Re: 'Re', Im: 'Im',
+  triangle: '△', angle: '∠', measuredangle: '∡', bmod: 'mod', ast: '∗', star: '⋆', top: '⊤', dagger: '†', odot: '⊙', aleph: 'ℵ', Re: 'Re', Im: 'Im',
   langle: '⟨', rangle: '⟩', lfloor: '⌊', rfloor: '⌋', lceil: '⌈', rceil: '⌉',
   lVert: '‖', rVert: '‖', Vert: '‖', lvert: '|', rvert: '|', '|': '‖', perp: '⊥', parallel: '∥',
   therefore: '∴', because: '∵', mid: '∣',
@@ -205,6 +205,7 @@ function parseMathNodes(src, stopAtRight = false) {
 
   const parseCommand = () => {
     const rest = src.slice(i);
+    if (rest.startsWith('\\ ')) { i += 2; return '<mspace width="0.3333em"/>'; }
     if (rest.startsWith('\\,')) { i += 2; return '<mspace width="0.1667em"/>'; }
     if (rest.startsWith('\\:')) { i += 2; return '<mspace width="0.2222em"/>'; }
     if (rest.startsWith('\\;')) { i += 2; return '<mspace width="0.2778em"/>'; }
@@ -1173,6 +1174,22 @@ export const LATEX_FORMULAS = {
   'degree symbol': [
     { tex: '\\theta = 90^{\\circ},\\quad 360^{\\circ} = 2\\pi\\text{ rad}', en: 'Raised circle superscript denoting angular degrees', zh: '度符号上角标（^{\\circ}）：角度制与摄氏温标 °C 的标准 LaTeX 写法' },
     { tex: 'T = 25^{\\circ}\\mathrm{C},\\quad \\sin(30^{\\circ}) = \\frac{1}{2}', en: 'Temperature and trigonometric degree notation', zh: '温度与三角函数角度上角标写法' },
+  ],
+  radian: [
+    { tex: '180^{\\circ}=\\pi\\,\\mathrm{rad}', en: 'Straight angle expressed in radians', zh: '平角的弧度表示：180° 等于 π rad' },
+    { tex: '1\\,\\mathrm{rad}=\\frac{180}{\\pi}^{\\circ}', en: 'Conversion from one radian to degrees', zh: '1 弧度约等于 57.2958 度' },
+  ],
+  'angle symbol': [
+    { tex: '\\angle ABC', en: 'Angle with vertex B and rays BA and BC', zh: '顶点为 B 的几何角 ABC' },
+    { tex: '\\angle A+\\angle B+\\angle C=180^{\\circ}', en: 'Interior-angle sum of a triangle', zh: '三角形三个内角之和为 180°' },
+  ],
+  'measured angle': [
+    { tex: '\\measuredangle ABC=60^{\\circ}', en: 'Measured geometric angle with a numeric value', zh: '角 ABC 的度量值为 60°' },
+    { tex: 'm\\measuredangle AOB=\\frac{\\pi}{3}\\ \\mathrm{rad}', en: 'Directed arc measure expressed in radians', zh: '圆心角 AOB 的弧度角度量' },
+  ],
+  'control space': [
+    { tex: 'x\\ y', en: 'Explicit interword space in TeX math mode', zh: 'TeX 数学模式中的显式单词间空格' },
+    { tex: 'A\\ B', en: 'Control-space separation between two named symbols', zh: '两个命名符号之间的控制空格分隔' },
   ],
   'plain matrix': [
     { tex: 'A = \\begin{matrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{matrix}', en: 'Matrix body without enclosing delimiters', zh: '无括号矩阵环境：只排版矩阵元素，不自动添加定界符' },

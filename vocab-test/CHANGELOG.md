@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.38.9 (2026-12-21)
+
+- Added the number-theory function `\operatorname{rad}(n)` as the product of distinct prime factors, including the squarefree-kernel alias and abc-conjecture context.
+- Disambiguated the `rad(n)` arithmetic function from the `rad` angular unit.
+
 ## v0.38.8 (2026-12-21)
 
 - Added `\mathring{A}` and the related `\acute`, `\grave`, `\breve`, and `\check` accent family, bringing the LaTeX deck to 200 symbols.

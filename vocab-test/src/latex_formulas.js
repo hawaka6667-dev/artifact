@@ -1228,6 +1228,11 @@ export const LATEX_FORMULAS = {
     { tex: '\\check{x}', en: 'A caron or check accent above x', zh: 'x 上方的倒折形重音符' },
     { tex: '\\check{f}', en: 'A checked transform or specially named variant', zh: '带倒折符的变换或特定变量形式' },
   ],
+  'integer radical': [
+    { tex: '\\operatorname{rad}(n)=\\prod_{p\\mid n}p', en: 'The radical of n is the product of its distinct prime divisors', zh: 'n 的 radical 是其所有不同素因子的乘积' },
+    { tex: 'n=2^3\\cdot3^2\\implies\\operatorname{rad}(n)=2\\cdot3=6', en: 'Radical removes repeated exponents from a prime factorization', zh: 'radical 去掉素因子分解中的重复幂次，只保留不同素因子各一次' },
+    { tex: '\\operatorname{rad}(mn)=\\operatorname{rad}(m)\\operatorname{rad}(n)', en: 'Multiplicativity of the radical when m and n are coprime', zh: 'm 与 n 互素时 radical 具有乘法性' },
+  ],
   'plain matrix': [
     { tex: 'A = \\begin{matrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{matrix}', en: 'Matrix body without enclosing delimiters', zh: '无括号矩阵环境：只排版矩阵元素，不自动添加定界符' },
     { tex: '\\left(\\begin{matrix} 1 & 0 \\\\ 0 & 1 \\end{matrix}\\right)', en: 'Plain matrix nested inside custom delimiters', zh: '配合 \\left...\\right 为普通矩阵添加任意定界符' },

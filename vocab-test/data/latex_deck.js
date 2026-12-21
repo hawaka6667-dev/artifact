@@ -3226,8 +3226,8 @@ export const LATEX_DECK = [
     "cloakRegex": "\\b(?:radian|radians|rad)\\b",
     "ipa": "/ˈreɪdiən/",
     "respell": "",
-    "zh": "弧度单位（rad）",
-    "en": "The standard SI angular unit defined by arc length equal to the radius.",
+    "zh": "弧度单位（rad，角度量；非数论函数 rad(n)）",
+    "en": "The standard SI angular unit defined by arc length equal to the radius; distinct from the number-theory function rad(n).",
     "catalogType": "Angular Unit · Typography",
     "host": "定界符、角标、矩阵与排版",
     "freqTier": "high",
@@ -3446,6 +3446,24 @@ export const LATEX_DECK = [
     "host": "定界符、角标、矩阵与排版",
     "freqTier": "domain",
     "order": 200
+  },
+  {
+    "id": "latex:integer-radical",
+    "run": 5,
+    "kind": "latex",
+    "word": "integer radical",
+    "symbol": "rad(n)",
+    "renderMathMl": true,
+    "latexCmd": "\\operatorname{rad}(n)",
+    "cloakRegex": "\\b(?:integer radical|radical of n|rad function|squarefree kernel)\\b",
+    "ipa": "/ˈɪntɪdʒər ˈrædɪkəl/",
+    "respell": "",
+    "zh": "整数的 radical（所有不同素因子的乘积）",
+    "en": "The product of the distinct prime divisors of a positive integer n; also called the squarefree kernel.",
+    "catalogType": "Number Theory · Arithmetic Function",
+    "host": "线性代数、概率与 ML",
+    "freqTier": "high",
+    "order": 201
   }
 ];
 
@@ -3547,6 +3565,7 @@ export function getLatexCategory(card) {
     'latex:matrix-transpose',
     'latex:hermitian-conjugate',
     'latex:mixed-tensor-indices',
+    'latex:integer-radical',
   ]);
   if (linearAlgebraProbabilityAndMl.has(id) || (order >= 83 && order <= 88) || (order >= 118 && order <= 127)) return 5;
 
@@ -3568,6 +3587,15 @@ for (const card of LATEX_DECK) {
 }
 
 export const LATEX_CAT4_LEXICON = {
+  'integer radical': {
+    ec: [{ pos: 'func.', tran: '整数 radical / 平方自由核：rad(n)' }],
+    ee: [{ pos: 'func.', tran: '\\operatorname{rad}(n)=\\prod_{p\\mid n}p — Product of the distinct prime factors of n.' }],
+    examples: [
+      { source: 'Math Usage', en: 'For n=72=2^3\\cdot3^2, rad(72)=2\\cdot3=6.', zh: '72=2³·3²，所以 rad(72)=2·3=6。' },
+      { source: 'LaTeX Spec', en: 'Write \\operatorname{rad}(n), not the unqualified italic word rad, so it is read as a number-theory function.', zh: '数论函数应写作 \\operatorname{rad}(n)，不要只写斜体 rad，避免与弧度单位混淆。' },
+      { source: 'Math Usage', en: 'The squarefree kernel appears in abc-conjecture statements as rad(abc).', zh: 'abc 猜想相关公式中常写作 rad(abc)。' },
+    ],
+  },
   'ring accent': {
     ec: [{ pos: 'accent', tran: '圆圈重音（\\mathring{A}）' }],
     ee: [{ pos: 'accent', tran: '\\mathring{A} — A small ring centered above A.' }],

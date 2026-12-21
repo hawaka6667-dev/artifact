@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.38.8",
-  "note": "Added ring and other common single-symbol accents to the LaTeX deck."
+  "version": "0.38.9",
+  "note": "Added the integer radical rad(n) while disambiguating it from the radian unit."
 }

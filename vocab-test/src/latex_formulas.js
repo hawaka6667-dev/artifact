@@ -19,7 +19,7 @@ const SYMBOL_MAP = {
   prec: '≺', succ: '≻', preceq: '⪯', succeq: '⪰',
   equiv: '≡', cong: '≅', simeq: '≃', asymp: '≍', sim: '∼', propto: '∝', ll: '≪', gg: '≫',
   forall: '∀', exists: '∃', nexists: '∄', neg: '¬', land: '∧', lor: '∨',
-  implies: '⟹', iff: '⟺', models: '⊨', vdash: '⊢', coloneqq: '≔',
+  implies: '⟹', iff: '⟺', nRightarrow: '⇏', models: '⊨', vdash: '⊢', coloneqq: '≔',
   in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆', subsetneq: '⊊', supset: '⊃', supseteq: '⊇',
   cup: '∪', cap: '∩', setminus: '∖', emptyset: '∅', varnothing: '∅',
   to: '→', rightarrow: '→', leftarrow: '←', gets: '←', Leftarrow: '⇐', Rightarrow: '⇒', mapsto: '↦', leftrightarrow: '↔', hookrightarrow: '↪', hookleftarrow: '↩',
@@ -1190,6 +1190,22 @@ export const LATEX_FORMULAS = {
   'control space': [
     { tex: 'x\\ y', en: 'Explicit interword space in TeX math mode', zh: 'TeX 数学模式中的显式单词间空格' },
     { tex: 'A\\ B', en: 'Control-space separation between two named symbols', zh: '两个命名符号之间的控制空格分隔' },
+  ],
+  'Legendre symbol': [
+    { tex: '\\left(\\frac{q}{p}\\right)', en: 'Quadratic-residue character of q modulo odd prime p', zh: 'q 模奇素数 p 的二次剩余特征' },
+    { tex: '\\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right)=(-1)^{\\frac{p-1}{2}\\frac{q-1}{2}}', en: 'Quadratic reciprocity for distinct odd primes', zh: '互异奇素数的二次互反律' },
+  ],
+  'Jacobi symbol': [
+    { tex: '\\left(\\frac{a}{n}\\right)=\\prod_i\\left(\\frac{a}{p_i}\\right)^{e_i}', en: 'Jacobi symbol factored over the prime decomposition of odd n', zh: '奇数 n 的 Jacobi 符号按素因子分解' },
+    { tex: '\\left(\\frac{a}{n}\\right)=1 \\nRightarrow a\\ \\text{is a quadratic residue modulo }n', en: 'A Jacobi value of one does not imply solvability modulo composite n', zh: '合数模下 Jacobi 符号为 1 未必代表二次同余可解' },
+  ],
+  'Kronecker symbol': [
+    { tex: '\\left(\\frac{a}{b}\\right)', en: 'Kronecker symbol extending quadratic characters to a general integer denominator', zh: '将二次特征推广到一般整数分母的 Kronecker 符号' },
+    { tex: '\\left(\\frac{D}{n}\\right)', en: 'Kronecker character associated with an integer discriminant D', zh: '整数判别式 D 对应的 Kronecker 字符' },
+  ],
+  'parenthesized modulo': [
+    { tex: 'a\\equiv b\\pmod{m}', en: 'Congruence with a parenthesized modulus annotation', zh: '带括号模数说明的同余式' },
+    { tex: 'x^p\\equiv x\\pmod p', en: 'Fermat congruence modulo a prime', zh: '费马小定理对应的素数模同余式' },
   ],
   'plain matrix': [
     { tex: 'A = \\begin{matrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{matrix}', en: 'Matrix body without enclosing delimiters', zh: '无括号矩阵环境：只排版矩阵元素，不自动添加定界符' },

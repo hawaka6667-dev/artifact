@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.38.6",
-  "note": "Completed the angle family with radian, angle, and measured-angle cards."
+  "version": "0.38.7",
+  "note": "Added Legendre, Jacobi, and Kronecker symbols plus the parenthesized modulo relation."
 }

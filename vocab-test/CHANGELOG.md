@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.38.7 (2026-12-21)
+
+- Added Legendre, Jacobi, and Kronecker symbols with scalable parenthesized fractions and number-theory usage notes.
+- Added a dedicated `\pmod{m}` congruence card, bringing the LaTeX deck to 195 symbols.
+
 ## v0.38.6 (2026-12-21)
 
 - Added the missing angle family: `rad` (`\mathrm{rad}`), `∠` (`\angle`), and `∡` (`\measuredangle`), plus the related TeX control-space command, bringing the LaTeX deck to 191 symbols.

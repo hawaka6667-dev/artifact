@@ -3284,6 +3284,78 @@ export const LATEX_DECK = [
     "host": "定界符、角标、矩阵与排版",
     "freqTier": "domain",
     "order": 191
+  },
+  {
+    "id": "latex:legendre-symbol",
+    "run": 3,
+    "kind": "latex",
+    "word": "Legendre symbol",
+    "symbol": "(q/p)",
+    "renderMathMl": true,
+    "latexCmd": "\\left(\\frac{q}{p}\\right)",
+    "cloakRegex": "\\b(?:Legendre symbol|quadratic residue|quadratic character)\\b",
+    "ipa": "/ləˈʒɑːndr ˈsɪmbəl/",
+    "respell": "",
+    "zh": "勒让德符号（二次剩余特征）",
+    "en": "The value 0, 1, or -1 according as q is divisible by, a quadratic residue, or a nonresidue modulo an odd prime p.",
+    "catalogType": "Number Theory · Quadratic Character",
+    "host": "关系、逻辑与集合",
+    "freqTier": "high",
+    "order": 192
+  },
+  {
+    "id": "latex:jacobi-symbol",
+    "run": 3,
+    "kind": "latex",
+    "word": "Jacobi symbol",
+    "symbol": "(a/n)",
+    "renderMathMl": true,
+    "latexCmd": "\\left(\\frac{a}{n}\\right)",
+    "cloakRegex": "\\b(?:Jacobi symbol|composite quadratic character)\\b",
+    "ipa": "/ˈdʒækəʊbi ˈsɪmbəl/",
+    "respell": "",
+    "zh": "雅可比符号（奇合数模二次特征）",
+    "en": "The product of Legendre symbols over the prime factors of an odd positive denominator.",
+    "catalogType": "Number Theory · Quadratic Character",
+    "host": "关系、逻辑与集合",
+    "freqTier": "domain",
+    "order": 193
+  },
+  {
+    "id": "latex:kronecker-symbol",
+    "run": 3,
+    "kind": "latex",
+    "word": "Kronecker symbol",
+    "symbol": "(a/b)",
+    "renderMathMl": true,
+    "latexCmd": "\\left(\\frac{a}{b}\\right)",
+    "cloakRegex": "\\b(?:Kronecker symbol|Kronecker character|general quadratic character)\\b",
+    "ipa": "/ˈkrɒnəkər ˈsɪmbəl/",
+    "respell": "",
+    "zh": "克罗内克符号（推广的二次特征）",
+    "en": "An extension of the Jacobi symbol to an arbitrary nonzero integer denominator.",
+    "catalogType": "Number Theory · Quadratic Character",
+    "host": "关系、逻辑与集合",
+    "freqTier": "domain",
+    "order": 194
+  },
+  {
+    "id": "latex:parenthesized-modulo",
+    "run": 3,
+    "kind": "latex",
+    "word": "parenthesized modulo",
+    "symbol": "(mod m)",
+    "renderMathMl": true,
+    "latexCmd": "a\\equiv b\\pmod{m}",
+    "cloakRegex": "\\b(?:parenthesized modulo|pmod|modulus annotation|congruence modulo)\\b",
+    "ipa": "/pəˈrenθəsaɪzd ˈmɒdjʊləʊ/",
+    "respell": "",
+    "zh": "括号模数说明（mod m）",
+    "en": "The parenthesized modulus attached to a congruence relation.",
+    "catalogType": "Number Theory · Congruence",
+    "host": "关系、逻辑与集合",
+    "freqTier": "high",
+    "order": 195
   }
 ];
 
@@ -3341,6 +3413,10 @@ export function getLatexCategory(card) {
     'latex:succeeds-or-equals',
     'latex:angle-symbol',
     'latex:measured-angle',
+    'latex:legendre-symbol',
+    'latex:jacobi-symbol',
+    'latex:kronecker-symbol',
+    'latex:parenthesized-modulo',
   ]);
   if ((order >= 42 && order <= 70) || relationsLogicAndSets.has(id)) return 3;
 
@@ -3402,6 +3478,38 @@ for (const card of LATEX_DECK) {
 }
 
 export const LATEX_CAT4_LEXICON = {
+  'Legendre symbol': {
+    ec: [{ pos: 'sym.', tran: '勒让德符号（q/p，模奇素数的二次剩余特征）' }],
+    ee: [{ pos: 'sym.', tran: '\\left(\\frac{q}{p}\\right) — 0 if p divides q, 1 if q is a quadratic residue mod p, otherwise -1.' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'Use scalable parentheses around \\frac{q}{p}; \\left(\\frac{q}{p}\\right) keeps the fraction centered.', zh: '使用 \\left(\\frac{q}{p}\\right)，可让分式两侧括号随高度自动伸缩。' },
+      { source: 'Math Usage', en: 'Legendre symbols are multiplicative in the numerator and satisfy quadratic reciprocity.', zh: '勒让德符号对分子具有乘法性，并满足二次互反律。' },
+    ],
+  },
+  'Jacobi symbol': {
+    ec: [{ pos: 'sym.', tran: '雅可比符号（a/n，奇正合数模）' }],
+    ee: [{ pos: 'sym.', tran: '\\left(\\frac{a}{n}\\right) — Product of Legendre symbols over the prime factorization of odd positive n.' }],
+    examples: [
+      { source: 'Math Usage', en: 'For composite n, a Jacobi symbol equal to 1 does not guarantee that a is a quadratic residue modulo n.', zh: '当 n 为合数时，雅可比符号等于 1 不能反推出 a 是模 n 的二次剩余。' },
+      { source: 'LaTeX Spec', en: 'Its visual form matches the Legendre symbol; the denominator condition determines the meaning.', zh: '雅可比符号与勒让德符号外观相同，语义主要由分母条件区分。' },
+    ],
+  },
+  'Kronecker symbol': {
+    ec: [{ pos: 'sym.', tran: '克罗内克符号（推广到任意整数分母）' }],
+    ee: [{ pos: 'sym.', tran: '\\left(\\frac{a}{b}\\right) — Extension of the Jacobi symbol to an arbitrary nonzero denominator b.' }],
+    examples: [
+      { source: 'Math Usage', en: 'Kronecker symbols encode real quadratic characters and appear naturally with discriminants.', zh: '克罗内克符号可编码实二次特征，并常随判别式一起出现。' },
+      { source: 'LaTeX Spec', en: 'Use the same scalable parenthesized fraction notation, then state explicitly that the symbol is Kronecker rather than Legendre or Jacobi.', zh: '排版仍使用可伸缩括号分式，但应明确文字说明此处是 Kronecker 而非 Legendre/Jacobi 符号。' },
+    ],
+  },
+  'parenthesized modulo': {
+    ec: [{ pos: 'rel.', tran: '括号模数说明（\\pmod{m}）' }],
+    ee: [{ pos: 'rel.', tran: '\\pmod{m} — Parenthesized modulus annotation attached to a congruence.' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'Use a \\equiv b \\pmod{m} for a relation; use a \\bmod m only as a binary remainder operation.', zh: '同余关系使用 a \\equiv b \\pmod{m}；二元取余运算才使用 a \\bmod m。' },
+      { source: 'Math Usage', en: 'The parenthesized modulus is read aloud as “modulo m” or simply “mod m”.', zh: '括号模数可读作“模 m”或“mod m”。' },
+    ],
+  },
   'control space': {
     ec: [{ pos: 'cmd.', tran: '控制空格（反斜杠 + 空格）' }],
     ee: [{ pos: 'cmd.', tran: '\\  — An explicit interword-sized space in TeX math mode.' }],

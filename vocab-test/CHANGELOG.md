@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.38.8 (2026-12-21)
+
+- Added `\mathring{A}` and the related `\acute`, `\grave`, `\breve`, and `\check` accent family, bringing the LaTeX deck to 200 symbols.
+
 ## v0.38.7 (2026-12-21)
 
 - Added Legendre, Jacobi, and Kronecker symbols with scalable parenthesized fractions and number-theory usage notes.

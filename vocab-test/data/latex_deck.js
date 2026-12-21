@@ -3356,6 +3356,96 @@ export const LATEX_DECK = [
     "host": "关系、逻辑与集合",
     "freqTier": "high",
     "order": 195
+  },
+  {
+    "id": "latex:ring-accent",
+    "run": 6,
+    "kind": "latex",
+    "word": "ring accent",
+    "symbol": "Å",
+    "renderMathMl": true,
+    "latexCmd": "\\mathring{A}",
+    "cloakRegex": "\\b(?:ring accent|mathring|A ring|angstrom|set interior)\\b",
+    "ipa": "/rɪŋ ˈæksənt/",
+    "respell": "",
+    "zh": "圆圈重音 / 上圆环",
+    "en": "A small ring accent placed above a symbol, also used for the topological interior.",
+    "catalogType": "Math Accent · Typography",
+    "host": "定界符、角标、矩阵与排版",
+    "freqTier": "high",
+    "order": 196
+  },
+  {
+    "id": "latex:acute-accent",
+    "run": 6,
+    "kind": "latex",
+    "word": "acute accent",
+    "symbol": "x́",
+    "renderMathMl": true,
+    "latexCmd": "\\acute{x}",
+    "cloakRegex": "\\b(?:acute accent|acute)\\b",
+    "ipa": "/əˈkjuːt ˈæksənt/",
+    "respell": "",
+    "zh": "尖音重音符",
+    "en": "A rising acute accent centered above a mathematical expression.",
+    "catalogType": "Math Accent · Typography",
+    "host": "定界符、角标、矩阵与排版",
+    "freqTier": "domain",
+    "order": 197
+  },
+  {
+    "id": "latex:grave-accent",
+    "run": 6,
+    "kind": "latex",
+    "word": "grave accent",
+    "symbol": "x̀",
+    "renderMathMl": true,
+    "latexCmd": "\\grave{x}",
+    "cloakRegex": "\\b(?:grave accent|grave)\\b",
+    "ipa": "/ɡreɪv ˈæksənt/",
+    "respell": "",
+    "zh": "抑音重音符",
+    "en": "A falling grave accent centered above a mathematical expression.",
+    "catalogType": "Math Accent · Typography",
+    "host": "定界符、角标、矩阵与排版",
+    "freqTier": "domain",
+    "order": 198
+  },
+  {
+    "id": "latex:breve-accent",
+    "run": 6,
+    "kind": "latex",
+    "word": "breve accent",
+    "symbol": "x̆",
+    "renderMathMl": true,
+    "latexCmd": "\\breve{x}",
+    "cloakRegex": "\\b(?:breve accent|breve)\\b",
+    "ipa": "/briːv ˈæksənt/",
+    "respell": "",
+    "zh": "短音符 / 圆弧重音",
+    "en": "A short rounded breve accent above a mathematical symbol.",
+    "catalogType": "Math Accent · Typography",
+    "host": "定界符、角标、矩阵与排版",
+    "freqTier": "domain",
+    "order": 199
+  },
+  {
+    "id": "latex:check-accent",
+    "run": 6,
+    "kind": "latex",
+    "word": "check accent",
+    "symbol": "x̌",
+    "renderMathMl": true,
+    "latexCmd": "\\check{x}",
+    "cloakRegex": "\\b(?:check accent|caron)\\b",
+    "ipa": "/tʃek ˈæksənt/",
+    "respell": "",
+    "zh": "倒折音符 / 抑扬符",
+    "en": "A check-shaped caron accent centered above a mathematical expression.",
+    "catalogType": "Math Accent · Typography",
+    "host": "定界符、角标、矩阵与排版",
+    "freqTier": "domain",
+    "order": 200
   }
 ];
 
@@ -3478,6 +3568,34 @@ for (const card of LATEX_DECK) {
 }
 
 export const LATEX_CAT4_LEXICON = {
+  'ring accent': {
+    ec: [{ pos: 'accent', tran: '圆圈重音（\\mathring{A}）' }],
+    ee: [{ pos: 'accent', tran: '\\mathring{A} — A small ring centered above A.' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'Use \\mathring{A} for a math accent; the standalone Scandinavian letter is \\AA.', zh: '数学重音使用 \\mathring{A}；独立拉丁字母 Å 可写成 \\AA。' },
+      { source: 'Math Usage', en: 'The ring often denotes the interior \\mathring{B} of a topological set.', zh: '拓扑中常用圆圈上标 \\mathring{B} 表示集合 B 的内部。' },
+    ],
+  },
+  'acute accent': {
+    ec: [{ pos: 'accent', tran: '尖音重音符（\\acute{x}）' }],
+    ee: [{ pos: 'accent', tran: '\\acute{x} — A rising accent centered over a mathematical symbol.' }],
+    examples: [{ source: 'LaTeX Spec', en: 'Use \\acute{x} rather than manually combining a variable with a Unicode accent when layout alignment matters.', zh: '需要稳定对齐时使用 \\acute{x}，不要手工拼接 Unicode 组合字符。' }],
+  },
+  'grave accent': {
+    ec: [{ pos: 'accent', tran: '抑音重音符（\\grave{x}）' }],
+    ee: [{ pos: 'accent', tran: '\\grave{x} — A falling accent centered over a mathematical symbol.' }],
+    examples: [{ source: 'Math Usage', en: 'A grave-accented form may distinguish a second transformed or annotated variable.', zh: '抑音符可用于区分第二套变换或加注后的变量。' }],
+  },
+  'breve accent': {
+    ec: [{ pos: 'accent', tran: '短音圆弧（\\breve{x}）' }],
+    ee: [{ pos: 'accent', tran: '\\breve{x} — A short curved accent above x.' }],
+    examples: [{ source: 'LaTeX Spec', en: 'Use \\breve{x} for a single mathematical accent; wide symbols may need a custom accent command.', zh: '单个符号使用 \\breve{x}；跨度很宽的表达式可能需要自定义宽重音。' }],
+  },
+  'check accent': {
+    ec: [{ pos: 'accent', tran: '倒折音符（\\check{x}）' }],
+    ee: [{ pos: 'accent', tran: '\\check{x} — A check-shaped caron accent above x.' }],
+    examples: [{ source: 'Math Usage', en: 'A check-marked symbol can denote a dual, modified, or checked transform.', zh: '倒折符可用于标记对偶、修订对象或特定变换。' }],
+  },
   'Legendre symbol': {
     ec: [{ pos: 'sym.', tran: '勒让德符号（q/p，模奇素数的二次剩余特征）' }],
     ee: [{ pos: 'sym.', tran: '\\left(\\frac{q}{p}\\right) — 0 if p divides q, 1 if q is a quadratic residue mod p, otherwise -1.' }],

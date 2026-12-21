@@ -39,7 +39,8 @@ const UNDEROVER_OPS = new Set(['sum', 'prod', 'lim', 'limsup', 'liminf', 'sup', 
 const SUBSUP_OPS = new Set(['int', 'iint', 'iiint', 'oint', 'oiint']);
 const ACCENT_MAP = {
   hat: '^', widehat: '^', bar: '¯', tilde: '~',
-  vec: '→', dot: '·', ddot: '··',
+  vec: '→', dot: '·', ddot: '··', mathring: '˚',
+  acute: '´', grave: '`', breve: '˘', check: 'ˇ',
 };
 const BB_MAP = {
   '0': '𝟘', '1': '𝟙',
@@ -1206,6 +1207,26 @@ export const LATEX_FORMULAS = {
   'parenthesized modulo': [
     { tex: 'a\\equiv b\\pmod{m}', en: 'Congruence with a parenthesized modulus annotation', zh: '带括号模数说明的同余式' },
     { tex: 'x^p\\equiv x\\pmod p', en: 'Fermat congruence modulo a prime', zh: '费马小定理对应的素数模同余式' },
+  ],
+  'ring accent': [
+    { tex: '\\mathring{A}', en: 'A ring accent placed above A, often denoting an interior or material parameter', zh: 'A 上方的圆圈重音，常表示集合内部或特定物理量' },
+    { tex: '\\mathring{B}', en: 'Interior of a set B in topology', zh: '拓扑中集合 B 的内部' },
+  ],
+  'acute accent': [
+    { tex: '\\acute{x}', en: 'A rising accent above a variable', zh: '变量上方的尖音符' },
+    { tex: '\\acute{e}', en: 'An accented symbol used in labels or transliteration', zh: '标签或转写中带尖音符的字符' },
+  ],
+  'grave accent': [
+    { tex: '\\grave{x}', en: 'A falling accent above a variable', zh: '变量上方的重音符' },
+    { tex: '\\grave{e}', en: 'An accented symbol distinguished from its acute form', zh: '与尖音符区分的重音字符' },
+  ],
+  'breve accent': [
+    { tex: '\\breve{x}', en: 'A short rounded accent above x', zh: 'x 上方的短促圆弧符' },
+    { tex: '\\breve{a}', en: 'A breve used for a marked phonetic or mathematical variable', zh: '用于语音或数学标记的短音符' },
+  ],
+  'check accent': [
+    { tex: '\\check{x}', en: 'A caron or check accent above x', zh: 'x 上方的倒折形重音符' },
+    { tex: '\\check{f}', en: 'A checked transform or specially named variant', zh: '带倒折符的变换或特定变量形式' },
   ],
   'plain matrix': [
     { tex: 'A = \\begin{matrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{matrix}', en: 'Matrix body without enclosing delimiters', zh: '无括号矩阵环境：只排版矩阵元素，不自动添加定界符' },

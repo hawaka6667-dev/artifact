@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.40.3",
-  "note": "Added a genuinely distinct offline Kokoro Bella voice pack and corrected the previous misleading anime-style claim."
+  "version": "0.40.4",
+  "note": "Prevented the top EN→EN Context strip from duplicating the card's own English definition (hides fallback until a distinct Wikipedia/etymology story loads)."
 }

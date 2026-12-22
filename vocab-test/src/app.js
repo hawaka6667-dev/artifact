@@ -8,8 +8,8 @@ import { METEO_DECK } from '../data/meteo_deck.js';
 import { ACADEMIC_DECK } from '../data/academic_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.40.3';
-import { I18N, tr } from './i18n.js?v=0.40.3';
+import { APP_VERSION } from './version.js?v=0.40.4';
+import { I18N, tr } from './i18n.js?v=0.40.4';
 import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.39.1';
 import {
   STUBBORN_FORGOT_THRESHOLD,
@@ -2490,10 +2490,23 @@ function renderStage2Full(card) {
   }
 }
 
+function normalizeDefKey(text) {
+  return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
 function renderEnglishSemanticStory(wrap, stories, card) {
   const icon = '🧬';
+  const defKey = normalizeDefKey(card?.en || '');
+  const lexDefKey = normalizeDefKey(getLex(card)?.ee?.[0]?.tran || '');
   const rowsHtml = stories
-    .filter((story) => String(story?.text || '').trim())
+    .filter((story) => {
+      const txt = String(story?.text || '').trim();
+      if (!txt) return false;
+      const key = normalizeDefKey(txt);
+      if (defKey && key === defKey) return false;
+      if (lexDefKey && key === lexDefKey) return false;
+      return true;
+    })
     .slice(0, 2)
     .map((story, index) => {
       const source = escapeHtml(story.source || 'English Semantic Story');
@@ -2508,6 +2521,7 @@ function renderEnglishSemanticStory(wrap, stories, card) {
     wrap.innerHTML = '';
     return;
   }
+  wrap.classList.remove('hidden');
   wrap.innerHTML = `<div class="etym-list">${rowsHtml}</div>`;
   wrap.querySelectorAll('.etym-text').forEach((el) => {
     linkifyArtifactTerms(el, {
@@ -2528,7 +2542,7 @@ function fetchAndRenderEnglishSemanticStory(card, wrap) {
       const cached = { ...story, schema: SEMANTIC_STORY_CACHE_VERSION };
       state.customSemanticStories[card.id] = cached;
       saveState(state);
-      if (currentCard?.id === card.id && !wrap.classList.contains('hidden')) {
+      if (currentCard?.id === card.id) {
         renderEnglishSemanticStory(wrap, [cached], card);
       }
       return cached;
@@ -2860,7 +2874,6 @@ function renderCurrentCard() {
         }], card);
         fetchAndRenderEnglishSemanticStory(card, etymWrap);
       }
-      etymWrap.classList.remove('hidden');
     } else {
       etymWrap.classList.add('hidden');
       etymWrap.innerHTML = '';

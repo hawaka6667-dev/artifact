@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.40.4 (2026-12-22)
+
+- Deduplicated the top `EN→EN Context` semantic-story strip in `renderEnglishSemanticStory()` against `card.en` / `lex.ee[0].tran`, keeping the strip hidden during async fetch until a distinct Wikipedia/etymology story loads (eliminates duplicate text above `English Definition · EN` and prevents Stage 1 definition spoilers).
+
 ## v0.40.3 (2026-12-22)
 
 - Corrected the misleading `v0.40.2` "anime heroine" claim: that release only changed playback rate/pitch and did not contain an anime voice asset.

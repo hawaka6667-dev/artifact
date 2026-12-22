@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.41.4",
-  "note": "Rendered full original-word expansion pills (e.g. 'e.g. = exempli gratia', 'cf. = confer') directly in Deck Grid tiles and List rows matching LaTeX command chip styling without an extra left symbol box."
+  "version": "0.41.5",
+  "note": "Promoted original Latin word as the Deck card title (e.g. 'exempli gratia') with the abbreviation inline on the right ('e.g.')—no extra line and no '=' sign."
 }

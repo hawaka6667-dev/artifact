@@ -2516,6 +2516,18 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 5px; 
   white-space: normal;
   overflow-wrap: anywhere;
 }
+.deck-tile-word-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
+}
+.deck-inline-abbr {
+  font-size: 11px;
+  padding: 0 5px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
 .deck-tile-cmd {
   align-self: flex-start;
   max-width: 100%;

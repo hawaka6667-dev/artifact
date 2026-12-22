@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.41.5 (2026-12-22)
+
+- Switched Academic Cat 4 Deck Grid & List headers to display the **original full word as the title** (`exempli gratia`, `id est`, `confer`, `versus`, `ibidem`, etc.) with the **abbreviation inline on the right** (`e.g.`, `i.e.`, `cf.`, `vs.`, `ibid.`)—no extra line and no `=` sign. Unabbreviated Latin phrases (`passim`, `ad hoc`, `a priori`, etc.) omit redundant pills.
+
 ## v0.41.4 (2026-12-22)
 
 - Added the original-word / expansion pill (`getCardAbbrBadgeText()`, styled with `.deck-latex-cmd` / `.deck-tile-cmd` and no left square icon box) directly inside Deck Grid tiles and Deck List rows for abbreviation cards (`e.g. = exempli gratia`, `i.e. = id est`, `cf. = confer`, `dlPFC`, etc.).

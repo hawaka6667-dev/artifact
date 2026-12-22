@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.41.6",
-  "note": "Swapped Study view header for abbreviation cards to display the full Latin word as the main title (e.g. 'exempli gratia') and the abbreviation as the inline pill ('e.g.'); example sentences untouched."
+  "version": "0.41.7",
+  "note": "Fixed word audio playback (playCardAudio) for abbreviation cards to pronounce the full original Latin term (e.g. 'exempli gratia', 'id est', 'confer', 'et alii') instead of spelling out 'e g'."
 }

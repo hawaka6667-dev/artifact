@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.41.7 (2026-12-22)
+
+- Fixed `playCardAudio()` via `getCardSpokenTerm(card)` so pronunciation for abbreviation cards with `abbrSource` (`abbr = full form`) reads the **full original Latin term** (e.g., `exempli gratia`, `id est`, `confer`, `et alii`, `folio`) instead of reading the abbreviation (`e g`). Example sentence audio remains unchanged.
+
 ## v0.41.6 (2026-12-22)
 
 - Swapped the Study view card header (`#card-prompt` / `#card-subprompt`) for abbreviation cards via `getDeckTitleAndAbbr()`: the **full original Latin word** is now the main title (`exempli gratia`, `id est`, `confer`, etc.) and the **abbreviation** sits in the inline `.abbr-chip` pill (`e.g.`, `i.e.`, `cf.`, etc.). Example sentences remain untouched.

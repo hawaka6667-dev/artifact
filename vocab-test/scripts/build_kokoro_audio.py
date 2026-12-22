@@ -45,6 +45,14 @@ PACK_SPECS = [
         "labelZh": "Kokoro · 元气轻快女声 (Sky)",
         "labelEn": "Kokoro · Bright Youth (Sky)",
     },
+    {
+        "id": "kokoro-bella",
+        "voice": "af_bella",
+        "lang": "en-us",
+        "speed": 0.98,
+        "labelZh": "Kokoro · 清亮女声 (Bella)",
+        "labelEn": "Kokoro · Clear Female (Bella)",
+    },
 ]
 
 TEST_SUBSET_WORDS = {

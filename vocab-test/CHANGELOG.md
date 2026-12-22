@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.40.3 (2026-12-22)
+
+- Corrected the misleading `v0.40.2` "anime heroine" claim: that release only changed playback rate/pitch and did not contain an anime voice asset.
+- Replaced it with a genuinely distinct offline Kokoro **Bella (`af_bella`)** pack, generated from the local Kokoro model. The UI now reports independent clip coverage and explicitly labels uncached fallback as original audio.
+
 ## v0.40.2 (2026-12-22)
 
 - Added a selectable **Kokoro anime heroine voice** using the existing offline Bright pack with a lightly raised playback pitch and a faster, more energetic speech profile.

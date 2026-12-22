@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest v0.40.2 · Word Recall</title>
+  <title>VocabTest v0.40.3 · Word Recall</title>
   <script>
     try {
       const raw = localStorage.getItem('vocab_test_proto_v1') || localStorage.getItem('astro_memo_state_v1');
@@ -24,7 +24,7 @@
         <div class="canvas-top-left">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
-          <span id="app-version-badge" class="proto-tag">v0.40.2</span>
+          <span id="app-version-badge" class="proto-tag">v0.40.3</span>
 
           <select id="book-select" class="top-select" aria-label="Select Book">
             <option value="astro">Astronomy &amp; Stars (257)</option>
@@ -190,7 +190,7 @@
                     <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-autoplay">切词自动读单词</strong><span data-settings-copy="autoplaySub">进入下一张卡片时播放</span></span><input type="checkbox" id="toggle-autoplay" checked /><span class="switch" aria-hidden="true"></span></label>
                     <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-autoplay-example">自动读例句</strong><span data-settings-copy="autoplayExampleSub">切词或展开提示后随机播放例句</span></span><input type="checkbox" id="toggle-autoplay-example" checked /><span class="switch" aria-hidden="true"></span></label>
                     <label class="preference-item preference-toggle"><span class="preference-copy"><strong id="lbl-sound-effects">评分轻触音效</strong><span data-settings-copy="soundEffectsSub">按 1、2、3 评分时给予简短反馈</span></span><input type="checkbox" id="toggle-sound-effects" checked /><span class="switch" aria-hidden="true"></span></label>
-                    <div class="preference-item preference-item-stack"><label class="preference-copy" for="voice-mode-select"><strong id="lbl-voice-source">主播 / 合成声音源</strong><span data-settings-copy="voiceSub">选择主播模型、词典音源或浏览器语音</span></label><select id="voice-mode-select" class="settings-select"><option value="kokoro-warm">Kokoro · 温暖女主播 (Heart)</option><option value="kokoro-uk">Kokoro · 英伦知性主播 (Emma)</option><option value="kokoro-bright">Kokoro · 元气轻快女声 (Sky)</option><option value="kokoro-anime">Kokoro · 动漫元气少女 (Anime)</option><option value="uk-neural">神经女声 + 词典英音</option><option value="uk-dict">纯词典英音 (Youdao)</option><option value="uk-google">Google UK 女声</option></select><small id="active-uk-voice-label" class="pop-hint">Kokoro 主播音库就绪</small></div>
+                    <div class="preference-item preference-item-stack"><label class="preference-copy" for="voice-mode-select"><strong id="lbl-voice-source">主播 / 合成声音源</strong><span data-settings-copy="voiceSub">选择主播模型、词典音源或浏览器语音</span></label><select id="voice-mode-select" class="settings-select"><option value="kokoro-warm">Kokoro · 温暖女主播 (Heart)</option><option value="kokoro-uk">Kokoro · 英伦知性主播 (Emma)</option><option value="kokoro-bright">Kokoro · 元气轻快女声 (Sky)</option><option value="kokoro-bella">Kokoro · 清亮女声 (Bella)</option><option value="uk-neural">神经女声 + 词典英音</option><option value="uk-dict">纯词典英音 (Youdao)</option><option value="uk-google">Google UK 女声</option></select><small id="active-uk-voice-label" class="pop-hint">Kokoro 主播音库就绪</small></div>
                   </div>
                 </section>
 
@@ -573,6 +573,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.40.2"></script>
+  <script type="module" src="./src/app.js?v=0.40.3"></script>
 </body>
 </html>

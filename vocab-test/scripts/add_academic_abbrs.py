@@ -23,6 +23,40 @@ SCRATCH_GLOSSARY = Path(
     r"C:\Users\PC\.gemini\antigravity\brain\b5aad13a-a340-45d8-8e6b-d9c08c146d1a\scratch\academic_research_glossary.md"
 )
 
+# Exact etymology & full expansion map for every Cat 4 abbreviation (Latin/English origin)
+ETYM_MAP = {
+    "e.g.": ("e.g. = exempli gratia", "From Latin exempli gratia ('for the sake of an example'), from exemplum ('pattern, example') + gratia ('favor, sake'). Introduced into English scholarly prose in the 17th century."),
+    "i.e.": ("i.e. = id est", "From Latin id est ('that is'), from id ('it, that') + est ('is'). Adopted in English academic writing since the late 16th century to restate a claim precisely."),
+    "cf.": ("cf. = confer", "From Latin confer ('compare'), imperative singular of conferre ('to bring together, compare'). Standard in scholarly footnotes since the 17th century."),
+    "et al.": ("et al. = et alii / aliae / alia", "From Latin et alii ('and others', masculine), et aliae (feminine), or et alia (neuter). Abbreviates multi-author citations; period follows al., never et."),
+    "etc.": ("etc. = et cetera", "From Latin et cetera ('and the rest'), neuter plural of ceterus ('the remaining'). Used in English prose since medieval Latin legal and scholarly manuscripts."),
+    "vs.": ("vs. = versus", "From Latin versus ('turned toward / against'), past participle of vertere ('to turn'). Reached modern English via legal case naming (e.g., plaintiff v. defendant)."),
+    "ibid.": ("ibid. = ibidem", "From Latin ibidem ('in the same place'), from ibi ('there') + emphatic suffix -dem. First common in 17th-century scholarly footnote apparatus."),
+    "op. cit.": ("op. cit. = opere citato", "From Latin opere citato ('in the work cited'), ablative of opus ('work') + citare ('to cite'). Points back to an earlier bibliographic entry."),
+    "loc. cit.": ("loc. cit. = loco citato", "From Latin loco citato ('in the place cited'), ablative of locus ('place') + citare ('to cite'). Refers to the identical page/passage previously cited."),
+    "viz.": ("viz. = videlicet", "From Latin videlicet ('namely, it is permitted to see'), contracted from videre ('to see') + licet ('it is allowed'). The letter z represents the medieval scribal abbreviation mark for -et."),
+    "N.B.": ("N.B. = nota bene", "From Latin nota bene ('note well'), imperative of notare ('to mark, observe') + adverb bene ('well'). Used since c. 1711 to flag crucial caveats."),
+    "Q.E.D.": ("Q.E.D. = quod erat demonstrandum", "From Latin quod erat demonstrandum ('which was to be demonstrated'), translating Euclid's Greek ὅπερ ἔδει δεῖξαι (hoper edei deixai)."),
+    "sic": ("sic = sic erat scriptum", "From Latin sic ('thus, so'), shortened from sic erat scriptum ('thus was it written'). Entered English textual scholarship around the mid-19th century."),
+    "ca.": ("ca. = circa", "From Latin circa ('around, about'), related to circum ('circle'). Standard prefix for approximate historical dates and chronological ranges."),
+    "p.": ("p. = pagina", "From Latin pagina ('page, leaf, column of writing'), linked to pangere ('to fasten, fix together'). Standard singular page locator."),
+    "pp.": ("pp. = paginae", "Plural doubling of Latin p. (pagina -> paginae, 'pages'), following traditional classical abbreviation convention (like ll. for lines or ff. for following)."),
+    "f.": ("f. = folio / following", "Short for 'following page' (historically linked to Latin folium, 'leaf of a book'). Appended directly to a numeral to include the next single page."),
+    "ff.": ("ff. = following pages", "Doubled abbreviation for 'and the following pages' (Latin folia), marking continuation across multiple subsequent pages."),
+    "q.v.": ("q.v. = quod vide", "From Latin quod vide ('which see'), from quod ('which') + imperative vide ('see'). Plural form qq.v. derives from quae vide."),
+    "s.v.": ("s.v. = sub verbo", "From Latin sub verbo or sub voce ('under the word / under the heading'). Standard locator for dictionaries and encyclopedias."),
+    "sc.": ("sc. = scilicet", "From Latin scilicet ('it is permitted to know / namely'), contracted from scire ('to know') + licet ('it is allowed')."),
+    "passim": ("passim (Latin adv.)", "From Latin passim ('scattered about, everywhere, throughout'), from pandere ('to spread out'). Unabbreviated Latin term common in bibliographies."),
+    "supra": ("supra (Latin adv.)", "From Latin supra ('above, previously'), related to super ('over'). Pairs symmetrically with infra ('below') in legal and scholarly notes."),
+    "infra": ("infra (Latin adv.)", "From Latin infra ('below, later'), comparative adverb of inferus ('lower'). Directs readers forward in a document or footnote chain."),
+    "ante": ("ante (Latin prep.)", "From Latin ante ('before, in front of'). Used in historical dating and cross-references as the counterpart to post."),
+    "post": ("post (Latin prep.)", "From Latin post ('after, behind'). Used in chronology and experimental design (e.g., pre- vs. post-intervention)."),
+    "ad hoc": ("ad hoc (Latin phrase)", "From Latin ad hoc ('to/for this'). Entered English in the 17th century for solutions tailored to a single specific case."),
+    "a priori": ("a priori (Latin phrase)", "From Latin a priori ('from what comes before'), coined in medieval scholastic logic to denote reasoning independent of experience."),
+    "a posteriori": ("a posteriori (Latin phrase)", "From Latin a posteriori ('from what comes after'), paired with a priori in scholastic and Kantian epistemology for empirical knowledge."),
+    "post hoc": ("post hoc (Latin phrase)", "From Latin post hoc ('after this'), shortened from the fallacy post hoc ergo propter hoc ('after this, therefore because of this')."),
+}
+
 CAT4_LABEL = "学术缩写与拉丁惯用语"
 
 # (word, zh, sub_tag, en_anchor, ipa_uk, ipa_us, freq_tier, examples_en)
@@ -412,11 +446,13 @@ def main() -> None:
 
     for word, zh, sub_tag, en_anchor, ipa_uk, ipa_us, freq_tier, ex_list in ABBRS:
         slug = re.sub(r"[^a-z0-9]+", "-", word.lower()).strip("-")
+        abbr_src, etym_text = ETYM_MAP[word]
         card = {
             "id": f"academic:abbr-{slug}",
             "run": 4,
             "kind": "academic",
             "word": word,
+            "abbrSource": abbr_src,
             "ipa": f"/{ipa_uk}/",
             "respell": "",
             "zh": zh,
@@ -440,6 +476,7 @@ def main() -> None:
             "usphone": ipa_us,
             "ec": [{"pos": "abbr.", "tran": zh}],
             "ee": [{"pos": "abbr.", "tran": en_anchor}],
+            "etym": [{"source": "Latin Etymology", "text": etym_text}],
             "wfs": [],
             "phrases": [],
             "rel": [],

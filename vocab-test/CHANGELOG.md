@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.41.1 (2026-12-22)
+
+- Added `abbrSource` full-form badges (`e.g. = exempli gratia`, `cf. = confer`, `i.e. = id est`, etc.) via `getCardAbbrBadgeText()` and structured `lex[word].etym` (`Latin Etymology`) entries for all `30` Academic Cat 4 abbreviations so both Stage 1 and Stage 2 clearly display origin and expansion per project convention.
+
 ## v0.41.0 (2026-12-22)
 
 - Added **Category 4 (`学术缩写与拉丁惯用语` / `Cat 4 · Abbreviations & Latin`, 30 cards)** to `academic_deck`:

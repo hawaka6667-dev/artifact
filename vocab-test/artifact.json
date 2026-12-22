@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.41.0",
-  "note": "Added Category 4 (30 Scholarly Abbreviations & Latin Phrases: e.g., i.e., cf., et al., ibid., op. cit., loc. cit., viz., N.B., Q.E.D., sic, ca., p./pp., f./ff., q.v., s.v., sc., passim, supra/infra, ante/post, ad hoc, a priori/a posteriori, post hoc) to Academic Research (135 cards; 896 total)."
+  "version": "0.41.1",
+  "note": "Added Latin etymology strips and full-form abbr-chip badges (e.g. 'e.g. = exempli gratia', 'cf. = confer') to all 30 Academic Cat 4 abbreviations in Stage 1 & Stage 2."
 }

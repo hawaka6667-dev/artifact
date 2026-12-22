@@ -8,8 +8,8 @@ import { METEO_DECK } from '../data/meteo_deck.js';
 import { ACADEMIC_DECK } from '../data/academic_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.41.0';
-import { I18N, tr } from './i18n.js?v=0.41.0';
+import { APP_VERSION } from './version.js?v=0.41.1';
+import { I18N, tr } from './i18n.js?v=0.41.1';
 import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.39.1';
 import {
   STUBBORN_FORGOT_THRESHOLD,
@@ -406,6 +406,9 @@ const WORD_ABBR_INFO = {
 
 function getCardAbbrBadgeText(card, lang) {
   if (!card) return '';
+  if (card.abbrSource) {
+    return card.abbrSource;
+  }
   if (card.abbr) {
     return `Abbr · ${card.abbr}`;
   }

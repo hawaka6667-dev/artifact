@@ -43981,6 +43981,12 @@
         "tran": "For example; introduces one or more non-exhaustive illustrative instances."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin exempli gratia ('for the sake of an example'), from exemplum ('pattern, example') + gratia ('favor, sake'). Introduced into English scholarly prose in the 17th century."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -44025,6 +44031,12 @@
       {
         "pos": "abbr.",
         "tran": "That is to say; restates or clarifies a preceding term precisely."
+      }
+    ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin id est ('that is'), from id ('it, that') + est ('is'). Adopted in English academic writing since the late 16th century to restate a claim precisely."
       }
     ],
     "wfs": [],
@@ -44073,6 +44085,12 @@
         "tran": "Compare with; directs the reader to contrast or consult a related work or passage."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin confer ('compare'), imperative singular of conferre ('to bring together, compare'). Standard in scholarly footnotes since the 17th century."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -44117,6 +44135,12 @@
       {
         "pos": "abbr.",
         "tran": "And others; abbreviates additional co-authors in citations with three or more writers."
+      }
+    ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin et alii ('and others', masculine), et aliae (feminine), or et alia (neuter). Abbreviates multi-author citations; period follows al., never et."
       }
     ],
     "wfs": [],
@@ -44165,6 +44189,12 @@
         "tran": "And the rest; indicates omitted similar items at the end of a list."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin et cetera ('and the rest'), neuter plural of ceterus ('the remaining'). Used in English prose since medieval Latin legal and scholarly manuscripts."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -44209,6 +44239,12 @@
       {
         "pos": "abbr.",
         "tran": "Against or as opposed to; contrasts competing hypotheses, models, or conditions."
+      }
+    ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin versus ('turned toward / against'), past participle of vertere ('to turn'). Reached modern English via legal case naming (e.g., plaintiff v. defendant)."
       }
     ],
     "wfs": [],
@@ -44257,6 +44293,12 @@
         "tran": "In the same place; refers to the exact source cited in the immediately preceding footnote."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin ibidem ('in the same place'), from ibi ('there') + emphatic suffix -dem. First common in 17th-century scholarly footnote apparatus."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -44303,6 +44345,12 @@
         "tran": "In the work cited; points back to a previously referenced work by the same author."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin opere citato ('in the work cited'), ablative of opus ('work') + citare ('to cite'). Points back to an earlier bibliographic entry."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -44337,6 +44385,12 @@
       {
         "pos": "abbr.",
         "tran": "In the place cited; cites the exact same page or passage already referenced earlier."
+      }
+    ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin loco citato ('in the place cited'), ablative of locus ('place') + citare ('to cite'). Refers to the identical page/passage previously cited."
       }
     ],
     "wfs": [],
@@ -44375,6 +44429,12 @@
         "tran": "Namely; introduces an exact, complete specification of what precedes it."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin videlicet ('namely, it is permitted to see'), contracted from videre ('to see') + licet ('it is allowed'). The letter z represents the medieval scribal abbreviation mark for -et."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -44409,6 +44469,12 @@
       {
         "pos": "abbr.",
         "tran": "Note well; flags a critical caveat, edge case, or exception for the reader."
+      }
+    ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin nota bene ('note well'), imperative of notare ('to mark, observe') + adverb bene ('well'). Used since c. 1711 to flag crucial caveats."
       }
     ],
     "wfs": [],
@@ -44457,6 +44523,12 @@
         "tran": "Which was to be demonstrated; closes a formal mathematical proof."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin quod erat demonstrandum ('which was to be demonstrated'), translating Euclid's Greek ὅπερ ἔδει δεῖξαι (hoper edei deixai)."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -44501,6 +44573,12 @@
       {
         "pos": "abbr.",
         "tran": "Thus / so written; signals a quoted error or unusual spelling belongs to the original source."
+      }
+    ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin sic ('thus, so'), shortened from sic erat scriptum ('thus was it written'). Entered English textual scholarship around the mid-19th century."
       }
     ],
     "wfs": [],
@@ -44549,6 +44627,12 @@
         "tran": "Around / approximately; prefixes uncertain historical dates or approximate quantities."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin circa ('around, about'), related to circum ('circle'). Standard prefix for approximate historical dates and chronological ranges."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -44593,6 +44677,12 @@
       {
         "pos": "abbr.",
         "tran": "Page (singular); precedes a single cited page number."
+      }
+    ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin pagina ('page, leaf, column of writing'), linked to pangere ('to fasten, fix together'). Standard singular page locator."
       }
     ],
     "wfs": [],
@@ -44641,6 +44731,12 @@
         "tran": "Pages (plural); precedes a continuous range or non-contiguous list of pages."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "Plural doubling of Latin p. (pagina -> paginae, 'pages'), following traditional classical abbreviation convention (like ll. for lines or ff. for following)."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -44687,6 +44783,12 @@
         "tran": "And the following page; extends a citation by exactly one subsequent page."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "Short for 'following page' (historically linked to Latin folium, 'leaf of a book'). Appended directly to a numeral to include the next single page."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -44721,6 +44823,12 @@
       {
         "pos": "abbr.",
         "tran": "And the following pages; indicates material continuing over multiple subsequent pages."
+      }
+    ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "Doubled abbreviation for 'and the following pages' (Latin folia), marking continuation across multiple subsequent pages."
       }
     ],
     "wfs": [],
@@ -44759,6 +44867,12 @@
         "tran": "Which see; cross-references another entry or topic elsewhere in the same work."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin quod vide ('which see'), from quod ('which') + imperative vide ('see'). Plural form qq.v. derives from quae vide."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -44793,6 +44907,12 @@
       {
         "pos": "abbr.",
         "tran": "Under the word; directs readers to a specific headword inside a dictionary or lexicon."
+      }
+    ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin sub verbo or sub voce ('under the word / under the heading'). Standard locator for dictionaries and encyclopedias."
       }
     ],
     "wfs": [],
@@ -44831,6 +44951,12 @@
         "tran": "Namely / supply; clarifies an implied or omitted word inside a terse passage or quote."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin scilicet ('it is permitted to know / namely'), contracted from scire ('to know') + licet ('it is allowed')."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -44865,6 +44991,12 @@
       {
         "pos": "abbr.",
         "tran": "Throughout / here and there; marks a motif recurring widely across a cited text."
+      }
+    ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin passim ('scattered about, everywhere, throughout'), from pandere ('to spread out'). Unabbreviated Latin term common in bibliographies."
       }
     ],
     "wfs": [],
@@ -44903,6 +45035,12 @@
         "tran": "Above; directs readers to an earlier section, note, or cited precedent in the document."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin supra ('above, previously'), related to super ('over'). Pairs symmetrically with infra ('below') in legal and scholarly notes."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -44937,6 +45075,12 @@
       {
         "pos": "abbr.",
         "tran": "Below; directs readers forward to a later section, theorem, or footnote."
+      }
+    ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin infra ('below, later'), comparative adverb of inferus ('lower'). Directs readers forward in a document or footnote chain."
       }
     ],
     "wfs": [],
@@ -44975,6 +45119,12 @@
         "tran": "Before; indicates a date, event, or textual location preceding a reference point."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin ante ('before, in front of'). Used in historical dating and cross-references as the counterpart to post."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -45009,6 +45159,12 @@
       {
         "pos": "abbr.",
         "tran": "After; marks a time point or analysis occurring subsequent to a reference event."
+      }
+    ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin post ('after, behind'). Used in chronology and experimental design (e.g., pre- vs. post-intervention)."
       }
     ],
     "wfs": [],
@@ -45057,6 +45213,12 @@
         "tran": "For this specific purpose; describes a bespoke fix or hypothesis not generalizable broadly."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin ad hoc ('to/for this'). Entered English in the 17th century for solutions tailored to a single specific case."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -45101,6 +45263,12 @@
       {
         "pos": "abbr.",
         "tran": "From the former; reasoned independently of or prior to empirical observation."
+      }
+    ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin a priori ('from what comes before'), coined in medieval scholastic logic to denote reasoning independent of experience."
       }
     ],
     "wfs": [],
@@ -45149,6 +45317,12 @@
         "tran": "From the latter; derived inductively from empirical evidence and observation."
       }
     ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin a posteriori ('from what comes after'), paired with a priori in scholastic and Kantian epistemology for empirical knowledge."
+      }
+    ],
     "wfs": [],
     "phrases": [],
     "rel": [],
@@ -45193,6 +45367,12 @@
       {
         "pos": "abbr.",
         "tran": "After this; describes analyses, explanations, or pairwise tests conducted after seeing results."
+      }
+    ],
+    "etym": [
+      {
+        "source": "Latin Etymology",
+        "text": "From Latin post hoc ('after this'), shortened from the fallacy post hoc ergo propter hoc ('after this, therefore because of this')."
       }
     ],
     "wfs": [],

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.41.8 (2026-12-22)
+
+- Expanded `.top-select` `max-width` from `175px` to `min(320px, 100%)` so `#book-select` (`Academic Research (110/135)`) and `#run-select` (`Cat 4 · Abbreviations & Latin`) display in full without ellipsis truncation.
+- Stretched `.canvas-top-left` to full bar width and right-aligned the utility cluster (`.theme-cycle-btn` → `Settings`) at `>= 1180px` to eliminate trailing dead space on wide monitors.
+
 ## v0.41.7 (2026-12-22)
 
 - Fixed `playCardAudio()` via `getCardSpokenTerm(card)` so pronunciation for abbreviation cards with `abbrSource` (`abbr = full form`) reads the **full original Latin term** (e.g., `exempli gratia`, `id est`, `confer`, `et alii`, `folio`) instead of reading the abbreviation (`e g`). Example sentence audio remains unchanged.

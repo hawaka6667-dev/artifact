@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.41.7",
-  "note": "Fixed word audio playback (playCardAudio) for abbreviation cards to pronounce the full original Latin term (e.g. 'exempli gratia', 'id est', 'confer', 'et alii') instead of spelling out 'e g'."
+  "version": "0.41.8",
+  "note": "Widened topbar book/category selects (max-width 175px -> min(320px, 100%)) to eliminate label truncation, and right-aligned utility controls (Theme/Share/Issue/Settings) on desktop (>=1180px) to use full bar width."
 }

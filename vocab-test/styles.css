@@ -565,6 +565,8 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   gap: 4px;
+  flex: 1 1 auto;
+  width: 100%;
   min-width: 0;
 }
 
@@ -603,7 +605,7 @@ html, body {
 
 .top-select {
   width: auto;
-  max-width: 175px;
+  max-width: min(320px, 100%);
   min-width: 0;
   padding: 3px 7px;
   font-size: 11px;
@@ -682,6 +684,11 @@ html, body {
 .theme-cycle-btn:hover {
   color: var(--text-strong);
   border-color: var(--border-strong);
+}
+@media (min-width: 1180px) {
+  .theme-cycle-btn {
+    margin-left: auto;
+  }
 }
 .share-url-btn,
 .issue-open-btn {

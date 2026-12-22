@@ -57,7 +57,7 @@ ETYM_MAP = {
     "post hoc": ("post hoc (Latin phrase)", "From Latin post hoc ('after this'), shortened from the fallacy post hoc ergo propter hoc ('after this, therefore because of this')."),
 }
 
-CAT4_LABEL = "学术缩写与拉丁惯用语"
+CAT4_LABEL = "Abbreviations & Latin"
 
 # (word, zh, sub_tag, en_anchor, ipa_uk, ipa_us, freq_tier, examples_en)
 ABBRS = [

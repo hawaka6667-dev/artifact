@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.41.2 (2026-12-22)
+
+- Removed hardcoded Chinese `card.host` strings from `academic_deck` (replaced with English category tags: `Epistemology & Methods`, `Stats & Empirical`, `Rhetoric & Peer Review`, `Abbreviations & Latin`).
+- Aligned `#card-subprompt` for `abbrSource` cards (`e.g.`, `i.e.`, `cf.`, etc.) strictly with the project's `WORD_ABBR_INFO` badge convention—displaying only the clean `.abbr-chip` pill without redundant `Latin: ...` or Chinese text, and suppressed Chinese `host` values when `UI Language` = `English`.
+- Added `'academic'` to `BOOK_ORDER` so category auto-advance reaches Academic Research.
+
 ## v0.41.1 (2026-12-22)
 
 - Added `abbrSource` full-form badges (`e.g. = exempli gratia`, `cf. = confer`, `i.e. = id est`, etc.) via `getCardAbbrBadgeText()` and structured `lex[word].etym` (`Latin Etymology`) entries for all `30` Academic Cat 4 abbreviations so both Stage 1 and Stage 2 clearly display origin and expansion per project convention.

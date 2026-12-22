@@ -10,7 +10,7 @@ export const ACADEMIC_DECK = [
     "zh": "认识论",
     "en": "Study of the nature, origin, and limits of valid knowledge.",
     "catalogType": "Philosophy of Science",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -23,7 +23,7 @@ export const ACADEMIC_DECK = [
     "zh": "本体论",
     "en": "Study of fundamental categories of being and the structure of reality.",
     "catalogType": "Philosophy of Science",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "domain"
   },
   {
@@ -36,7 +36,7 @@ export const ACADEMIC_DECK = [
     "zh": "范式",
     "en": "Shared conceptual framework, methods, and assumptions guiding a scientific field.",
     "catalogType": "Philosophy of Science",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -49,7 +49,7 @@ export const ACADEMIC_DECK = [
     "zh": "可证伪性",
     "en": "Criterion requiring a scientific claim to be testable and potentially refutable by evidence.",
     "catalogType": "Philosophy of Science",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -62,7 +62,7 @@ export const ACADEMIC_DECK = [
     "zh": "实证的 / 经验的",
     "en": "Grounded in systematic observation, measurement, or experiment rather than pure theory.",
     "catalogType": "Research Core",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -75,7 +75,7 @@ export const ACADEMIC_DECK = [
     "zh": "假说",
     "en": "Proposed, testable explanation formulated prior to gathering systematic evidence.",
     "catalogType": "Research Core",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -88,7 +88,7 @@ export const ACADEMIC_DECK = [
     "zh": "操作化定义",
     "en": "Translate an abstract construct into concrete, measurable variables or procedures.",
     "catalogType": "Study Design",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -101,7 +101,7 @@ export const ACADEMIC_DECK = [
     "zh": "构念",
     "en": "Abstract theoretical concept inferred from observable indicators in a study.",
     "catalogType": "Study Design",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -114,7 +114,7 @@ export const ACADEMIC_DECK = [
     "zh": "方法论",
     "en": "Systematic rationale and workflow governing how research is designed and executed.",
     "catalogType": "Study Design",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -127,7 +127,7 @@ export const ACADEMIC_DECK = [
     "zh": "启发式方法",
     "en": "Practical problem-solving shortcut that yields workable solutions without guaranteed optimality.",
     "catalogType": "Inference",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -140,7 +140,7 @@ export const ACADEMIC_DECK = [
     "zh": "公理化的",
     "en": "Derived from self-evident or assumed foundational postulates accepted without proof.",
     "catalogType": "Formal Reasoning",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "domain"
   },
   {
@@ -153,7 +153,7 @@ export const ACADEMIC_DECK = [
     "zh": "演绎的",
     "en": "Reasoning from general premises or laws toward logically necessary specific conclusions.",
     "catalogType": "Formal Reasoning",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -166,7 +166,7 @@ export const ACADEMIC_DECK = [
     "zh": "归纳的",
     "en": "Generalizing broader patterns or laws from accumulated specific observations.",
     "catalogType": "Formal Reasoning",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -179,7 +179,7 @@ export const ACADEMIC_DECK = [
     "zh": "溯因推理的",
     "en": "Inferring the most plausible explanatory hypothesis given incomplete observations.",
     "catalogType": "Formal Reasoning",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "domain"
   },
   {
@@ -192,7 +192,7 @@ export const ACADEMIC_DECK = [
     "zh": "简约原则 / 奥卡姆剃刀",
     "en": "Preference for the simplest explanation accounting for observations without extra assumptions.",
     "catalogType": "Theory Building",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -205,7 +205,7 @@ export const ACADEMIC_DECK = [
     "zh": "分类学 / 分类体系",
     "en": "Hierarchical scheme organizing entities, phenomena, or concepts by shared traits.",
     "catalogType": "Theory Building",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -218,7 +218,7 @@ export const ACADEMIC_DECK = [
     "zh": "类型学",
     "en": "Systematic classification based on conceptual or structural dimensions rather than lineage.",
     "catalogType": "Theory Building",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "domain"
   },
   {
@@ -231,7 +231,7 @@ export const ACADEMIC_DECK = [
     "zh": "定性的 / 质性的",
     "en": "Inquiry examining non-numerical meanings, narratives, context, and subjective processes.",
     "catalogType": "Research Design",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -244,7 +244,7 @@ export const ACADEMIC_DECK = [
     "zh": "定量的 / 量化的",
     "en": "Inquiry measuring numerical variables to test models, patterns, and hypotheses statistically.",
     "catalogType": "Research Design",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -257,7 +257,7 @@ export const ACADEMIC_DECK = [
     "zh": "纵向追踪的",
     "en": "Observing the same cohort or system repeatedly across an extended time span.",
     "catalogType": "Study Design",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -270,7 +270,7 @@ export const ACADEMIC_DECK = [
     "zh": "横断面的",
     "en": "Collecting snapshot measurements from a sample at a single point in time.",
     "catalogType": "Study Design",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -283,7 +283,7 @@ export const ACADEMIC_DECK = [
     "zh": "民族志",
     "en": "Immersive fieldwork describing cultural practices and lived contexts from within.",
     "catalogType": "Qualitative Method",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "domain"
   },
   {
@@ -296,7 +296,7 @@ export const ACADEMIC_DECK = [
     "zh": "现象学的",
     "en": "Investigating first-person subjective experience and how phenomena appear to consciousness.",
     "catalogType": "Qualitative Method",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "domain"
   },
   {
@@ -309,7 +309,7 @@ export const ACADEMIC_DECK = [
     "zh": "三角互证",
     "en": "Cross-checking findings using multiple data sources, methods, or investigators.",
     "catalogType": "Validation",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "domain"
   },
   {
@@ -322,7 +322,7 @@ export const ACADEMIC_DECK = [
     "zh": "实验方案 / 研究规程",
     "en": "Standardized step-by-step specification governing data collection and experimental execution.",
     "catalogType": "Study Design",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -335,7 +335,7 @@ export const ACADEMIC_DECK = [
     "zh": "基线 / 基准",
     "en": "Initial reference measurement or control state against which changes are evaluated.",
     "catalogType": "Study Design",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -348,7 +348,7 @@ export const ACADEMIC_DECK = [
     "zh": "队列 / 群组",
     "en": "Defined group sharing a characteristic or exposure followed over time in a study.",
     "catalogType": "Study Design",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -361,7 +361,7 @@ export const ACADEMIC_DECK = [
     "zh": "抽样",
     "en": "Selecting a representative subset of a population to support valid inference.",
     "catalogType": "Study Design",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -374,7 +374,7 @@ export const ACADEMIC_DECK = [
     "zh": "效度",
     "en": "Degree to which a study or instrument accurately measures what it claims to measure.",
     "catalogType": "Measurement",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -387,7 +387,7 @@ export const ACADEMIC_DECK = [
     "zh": "信度 / 可靠性",
     "en": "Consistency and stability of measurements across repeated trials or raters.",
     "catalogType": "Measurement",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -400,7 +400,7 @@ export const ACADEMIC_DECK = [
     "zh": "可复现性",
     "en": "Ability to obtain identical results using the same data, code, and analytical steps.",
     "catalogType": "Open Science",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -413,7 +413,7 @@ export const ACADEMIC_DECK = [
     "zh": "可重复性",
     "en": "Ability to confirm original findings using newly collected independent data.",
     "catalogType": "Open Science",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -426,7 +426,7 @@ export const ACADEMIC_DECK = [
     "zh": "可推广性 / 外推效度",
     "en": "Extent to which findings transfer reliably beyond the studied sample or setting.",
     "catalogType": "Validation",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -439,7 +439,7 @@ export const ACADEMIC_DECK = [
     "zh": "混杂变量",
     "en": "Extraneous variable linked to both exposure and outcome that distorts causal claims.",
     "catalogType": "Causal Design",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -452,7 +452,7 @@ export const ACADEMIC_DECK = [
     "zh": "伪影 / 人为误差",
     "en": "Spurious observation introduced by instruments, preprocessing, or procedure rather than nature.",
     "catalogType": "Measurement",
-    "host": "研究方法与认识论",
+    "host": "Epistemology & Methods",
     "freqTier": "high"
   },
   {
@@ -465,7 +465,7 @@ export const ACADEMIC_DECK = [
     "zh": "相关性",
     "en": "Statistical measure describing the strength and direction of association between variables.",
     "catalogType": "Statistical Core",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -478,7 +478,7 @@ export const ACADEMIC_DECK = [
     "zh": "因果关系",
     "en": "Relation where an intervention on one variable directly produces change in another.",
     "catalogType": "Causal Inference",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -491,7 +491,7 @@ export const ACADEMIC_DECK = [
     "zh": "方差",
     "en": "Average squared deviation of observations around the distribution mean.",
     "catalogType": "Descriptive Stats",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -504,7 +504,7 @@ export const ACADEMIC_DECK = [
     "zh": "协方差",
     "en": "Measure of how two random variables deviate jointly from their respective means.",
     "catalogType": "Descriptive Stats",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -517,7 +517,7 @@ export const ACADEMIC_DECK = [
     "zh": "回归分析",
     "en": "Statistical method modeling how a dependent outcome varies with predictor variables.",
     "catalogType": "Modeling",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -530,7 +530,7 @@ export const ACADEMIC_DECK = [
     "zh": "统计推断",
     "en": "Drawing probabilistic conclusions about a population from observed sample data.",
     "catalogType": "Statistical Core",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -543,7 +543,7 @@ export const ACADEMIC_DECK = [
     "zh": "统计显著性",
     "en": "Indicator that an observed effect is unlikely to arise purely by chance under the null.",
     "catalogType": "Hypothesis Testing",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -556,7 +556,7 @@ export const ACADEMIC_DECK = [
     "zh": "p值",
     "en": "Probability of observing data at least as extreme assuming the null hypothesis holds.",
     "catalogType": "Hypothesis Testing",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -569,7 +569,7 @@ export const ACADEMIC_DECK = [
     "zh": "置信区间",
     "en": "Interval estimator that covers the true population parameter at a specified long-run rate.",
     "catalogType": "Estimation",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -582,7 +582,7 @@ export const ACADEMIC_DECK = [
     "zh": "效应量",
     "en": "Quantitative magnitude of a phenomenon or difference independent of sample size.",
     "catalogType": "Estimation",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -595,7 +595,7 @@ export const ACADEMIC_DECK = [
     "zh": "统计检验力",
     "en": "Probability of correctly rejecting a false null hypothesis given an existing true effect.",
     "catalogType": "Study Design",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -608,7 +608,7 @@ export const ACADEMIC_DECK = [
     "zh": "零假设 / 原假设",
     "en": "Default baseline claim asserting no effect or difference exists until evidence refutes it.",
     "catalogType": "Hypothesis Testing",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -621,7 +621,7 @@ export const ACADEMIC_DECK = [
     "zh": "偏倚 / 偏差",
     "en": "Systematic error skewing estimates or conclusions consistently away from the truth.",
     "catalogType": "Error Analysis",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -634,7 +634,7 @@ export const ACADEMIC_DECK = [
     "zh": "伪相关的 / 虚假的",
     "en": "Apparent statistical relationship arising from chance or an unobserved confounder.",
     "catalogType": "Error Analysis",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -647,7 +647,7 @@ export const ACADEMIC_DECK = [
     "zh": "共线性",
     "en": "Near-linear dependence among predictor variables inflating coefficient variance.",
     "catalogType": "Modeling",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "domain"
   },
   {
@@ -660,7 +660,7 @@ export const ACADEMIC_DECK = [
     "zh": "异质性",
     "en": "Systematic variability in effects, populations, or features across studies or subgroups.",
     "catalogType": "Meta-Analysis",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -673,7 +673,7 @@ export const ACADEMIC_DECK = [
     "zh": "离群值 / 异常值",
     "en": "Observation lying markedly far from the main cluster of sampled measurements.",
     "catalogType": "Data Quality",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -686,7 +686,7 @@ export const ACADEMIC_DECK = [
     "zh": "稳健性 / 鲁棒性",
     "en": "Stability of results when assumptions, outliers, or model specifications vary slightly.",
     "catalogType": "Validation",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -699,7 +699,7 @@ export const ACADEMIC_DECK = [
     "zh": "敏感性分析",
     "en": "Testing how strongly conclusions shift under plausible changes to inputs or assumptions.",
     "catalogType": "Validation",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -712,7 +712,7 @@ export const ACADEMIC_DECK = [
     "zh": "校准",
     "en": "Aligning predicted probabilities or instrument outputs closely with empirical frequencies.",
     "catalogType": "Modeling",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -725,7 +725,7 @@ export const ACADEMIC_DECK = [
     "zh": "归一化 / 标准化",
     "en": "Rescaling variables to a common range or unit variance to support fair comparison.",
     "catalogType": "Data Prep",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -738,7 +738,7 @@ export const ACADEMIC_DECK = [
     "zh": "基准测试 / 标杆",
     "en": "Standardized dataset or task used to compare competing methods reproducibly.",
     "catalogType": "Evaluation",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -751,7 +751,7 @@ export const ACADEMIC_DECK = [
     "zh": "消融实验",
     "en": "Removing individual model components systematically to isolate their causal contribution.",
     "catalogType": "Evaluation",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -764,7 +764,7 @@ export const ACADEMIC_DECK = [
     "zh": "过拟合",
     "en": "Fitting noise in training data too closely, impairing generalization to unseen cases.",
     "catalogType": "Modeling",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -777,7 +777,7 @@ export const ACADEMIC_DECK = [
     "zh": "交叉验证",
     "en": "Partitioning data into repeated train/test folds to estimate out-of-sample performance.",
     "catalogType": "Evaluation",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -790,7 +790,7 @@ export const ACADEMIC_DECK = [
     "zh": "随机的",
     "en": "Involving inherent randomness governed by probability distributions rather than fixed paths.",
     "catalogType": "Probability",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -803,7 +803,7 @@ export const ACADEMIC_DECK = [
     "zh": "确定性的",
     "en": "Producing the exact same output repeatedly from identical initial conditions and inputs.",
     "catalogType": "Modeling",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -816,7 +816,7 @@ export const ACADEMIC_DECK = [
     "zh": "贝叶斯的",
     "en": "Probabilistic framework updating prior beliefs coherently with observed likelihoods.",
     "catalogType": "Probability",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -829,7 +829,7 @@ export const ACADEMIC_DECK = [
     "zh": "后验分布",
     "en": "Updated probability distribution over parameters after conditioning on observed data.",
     "catalogType": "Probability",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -842,7 +842,7 @@ export const ACADEMIC_DECK = [
     "zh": "似然 / 似然函数",
     "en": "Probability of observing the data viewed as a function of unknown model parameters.",
     "catalogType": "Probability",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -855,7 +855,7 @@ export const ACADEMIC_DECK = [
     "zh": "渐近的",
     "en": "Describing limiting behavior of an estimator or algorithm as sample size grows unbounded.",
     "catalogType": "Theory",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "domain"
   },
   {
@@ -868,7 +868,7 @@ export const ACADEMIC_DECK = [
     "zh": "非参数的",
     "en": "Statistical methods avoiding rigid assumptions about an underlying parametric distribution.",
     "catalogType": "Modeling",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "domain"
   },
   {
@@ -881,7 +881,7 @@ export const ACADEMIC_DECK = [
     "zh": "元分析 / 荟萃分析",
     "en": "Quantitative synthesis pooling effect estimates across multiple independent studies.",
     "catalogType": "Evidence Synthesis",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -894,7 +894,7 @@ export const ACADEMIC_DECK = [
     "zh": "分层抽样 / 分层控制",
     "en": "Partitioning a population into homogeneous subgroups before sampling or analysis.",
     "catalogType": "Study Design",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "domain"
   },
   {
@@ -907,7 +907,7 @@ export const ACADEMIC_DECK = [
     "zh": "代理变量 / 替代指标",
     "en": "Observable substitute used when a target construct cannot be measured directly.",
     "catalogType": "Measurement",
-    "host": "统计推断与实证分析",
+    "host": "Stats & Empirical",
     "freqTier": "high"
   },
   {
@@ -920,7 +920,7 @@ export const ACADEMIC_DECK = [
     "zh": "摘要",
     "en": "Concise self-contained summary of a paper's motivation, method, key results, and implications.",
     "catalogType": "Paper Structure",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -933,7 +933,7 @@ export const ACADEMIC_DECK = [
     "zh": "前提",
     "en": "Foundational statement assumed or established to support a logical argument.",
     "catalogType": "Argumentation",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -946,7 +946,7 @@ export const ACADEMIC_DECK = [
     "zh": "推论",
     "en": "Proposition following readily and directly from an already proven theorem or finding.",
     "catalogType": "Argumentation",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "domain"
   },
   {
@@ -959,7 +959,7 @@ export const ACADEMIC_DECK = [
     "zh": "假定 / 提出假设",
     "en": "Advance a foundational assumption or claim as the basis for reasoning or theory.",
     "catalogType": "Argumentation",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -972,7 +972,7 @@ export const ACADEMIC_DECK = [
     "zh": "证实 / 提供证据支持",
     "en": "Support a claim convincingly using concrete, verifiable evidence or analysis.",
     "catalogType": "Argumentation",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -985,7 +985,7 @@ export const ACADEMIC_DECK = [
     "zh": "确证 / 佐证",
     "en": "Confirm or strengthen an existing finding through independent converging evidence.",
     "catalogType": "Evidence",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -998,7 +998,7 @@ export const ACADEMIC_DECK = [
     "zh": "反驳 / 证伪",
     "en": "Demonstrate a claim or hypothesis to be false via counter-evidence or proof.",
     "catalogType": "Argumentation",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1011,7 +1011,7 @@ export const ACADEMIC_DECK = [
     "zh": "缓解 / 减轻",
     "en": "Reduce the severity, risk, or distortion of a limitation, bias, or error source.",
     "catalogType": "Scientific Prose",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1024,7 +1024,7 @@ export const ACADEMIC_DECK = [
     "zh": "加剧 / 恶化",
     "en": "Make an existing problem, variance, error, or limitation measurably worse.",
     "catalogType": "Scientific Prose",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1037,7 +1037,7 @@ export const ACADEMIC_DECK = [
     "zh": "阐明 / 揭示",
     "en": "Clarify complex mechanisms, relationships, or phenomena so they become transparent.",
     "catalogType": "Scientific Prose",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1050,7 +1050,7 @@ export const ACADEMIC_DECK = [
     "zh": "勾勒 / 界定",
     "en": "Describe boundaries, distinctions, or structure precisely and unambiguously.",
     "catalogType": "Scientific Prose",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "domain"
   },
   {
@@ -1063,7 +1063,7 @@ export const ACADEMIC_DECK = [
     "zh": "显著的 / 突出的",
     "en": "Most notable, relevant, or attention-commanding among competing features or findings.",
     "catalogType": "Scientific Prose",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1076,7 +1076,7 @@ export const ACADEMIC_DECK = [
     "zh": "细微差别",
     "en": "Subtle distinction in meaning, context, or interpretation preventing oversimplification.",
     "catalogType": "Scientific Prose",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1089,7 +1089,7 @@ export const ACADEMIC_DECK = [
     "zh": "限定条件 / 注意事项",
     "en": "Qualification or warning limiting how broadly a conclusion should be interpreted.",
     "catalogType": "Critical Appraisal",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1102,7 +1102,7 @@ export const ACADEMIC_DECK = [
     "zh": "歧义 / 模糊性",
     "en": "Presence of multiple competing interpretations impairing analytical clarity.",
     "catalogType": "Critical Appraisal",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1115,7 +1115,7 @@ export const ACADEMIC_DECK = [
     "zh": "反常现象 / 异常",
     "en": "Observation departing sharply from theoretical expectations or baseline trends.",
     "catalogType": "Discovery",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1128,7 +1128,7 @@ export const ACADEMIC_DECK = [
     "zh": "学术共识",
     "en": "Broad convergence of agreement among independent domain experts based on evidence.",
     "catalogType": "Academic Community",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1141,7 +1141,7 @@ export const ACADEMIC_DECK = [
     "zh": "预印本",
     "en": "Manuscript shared publicly before completing formal journal peer review.",
     "catalogType": "Publishing",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1154,7 +1154,7 @@ export const ACADEMIC_DECK = [
     "zh": "同行评审",
     "en": "Independent evaluation of submitted research rigor and novelty by domain peers.",
     "catalogType": "Publishing",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1167,7 +1167,7 @@ export const ACADEMIC_DECK = [
     "zh": "审稿回复 / 反驳说明",
     "en": "Structured author response addressing reviewer critiques and revision evidence.",
     "catalogType": "Publishing",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "domain"
   },
   {
@@ -1180,7 +1180,7 @@ export const ACADEMIC_DECK = [
     "zh": "撤稿",
     "en": "Formal withdrawal of a published paper due to critical error or misconduct.",
     "catalogType": "Research Integrity",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "domain"
   },
   {
@@ -1193,7 +1193,7 @@ export const ACADEMIC_DECK = [
     "zh": "勘误表",
     "en": "Published correction fixing a production or factual error in an existing article.",
     "catalogType": "Publishing",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "domain"
   },
   {
@@ -1206,7 +1206,7 @@ export const ACADEMIC_DECK = [
     "zh": "参考文献目录",
     "en": "Structured listing of cited scholarly books, papers, and archival sources.",
     "catalogType": "Publishing",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1219,7 +1219,7 @@ export const ACADEMIC_DECK = [
     "zh": "引用 / 引文",
     "en": "Explicit scholarly pointer crediting an earlier source for evidence, method, or idea.",
     "catalogType": "Publishing",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1232,7 +1232,7 @@ export const ACADEMIC_DECK = [
     "zh": "命名法 / 术语规范",
     "en": "Formal standardized system of names and notation adopted within a discipline.",
     "catalogType": "Paper Structure",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "domain"
   },
   {
@@ -1245,7 +1245,7 @@ export const ACADEMIC_DECK = [
     "zh": "综合 / 整合",
     "en": "Integrate diverse prior studies into a coherent higher-level analytical account.",
     "catalogType": "Literature Review",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1258,7 +1258,7 @@ export const ACADEMIC_DECK = [
     "zh": "二分法 / 二元对立",
     "en": "Sharp partition of a concept or domain into two mutually exclusive categories.",
     "catalogType": "Argumentation",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1271,7 +1271,7 @@ export const ACADEMIC_DECK = [
     "zh": "外推",
     "en": "Extend trends or conclusions cautiously beyond the observed range of data.",
     "catalogType": "Inference",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1284,7 +1284,7 @@ export const ACADEMIC_DECK = [
     "zh": "内插",
     "en": "Estimate unknown intermediate values bounded within observed data points.",
     "catalogType": "Inference",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1297,7 +1297,7 @@ export const ACADEMIC_DECK = [
     "zh": "普遍存在的",
     "en": "Present widely across systems, settings, or scales without narrow restriction.",
     "catalogType": "Scientific Prose",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1310,7 +1310,7 @@ export const ACADEMIC_DECK = [
     "zh": "渗透性的 / 遍布的",
     "en": "Spreading broadly through a system and influencing multiple interconnected components.",
     "catalogType": "Scientific Prose",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1323,7 +1323,7 @@ export const ACADEMIC_DECK = [
     "zh": "伴随的 / 并发的",
     "en": "Occurring naturally alongside another event or change without implying causation.",
     "catalogType": "Scientific Prose",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "domain"
   },
   {
@@ -1336,7 +1336,7 @@ export const ACADEMIC_DECK = [
     "zh": "严格审查",
     "en": "Close, skeptical, and systematic inspection of methods, code, or claims.",
     "catalogType": "Critical Appraisal",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1349,7 +1349,7 @@ export const ACADEMIC_DECK = [
     "zh": "看似合理的 / 可信的",
     "en": "Logically coherent and compatible with prior knowledge pending decisive proof.",
     "catalogType": "Argumentation",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "high"
   },
   {
@@ -1362,7 +1362,7 @@ export const ACADEMIC_DECK = [
     "zh": "明确无误的",
     "en": "Leaving no reasonable room for doubt or alternative competing interpretation.",
     "catalogType": "Argumentation",
-    "host": "学术写作、论证与同行评审",
+    "host": "Rhetoric & Peer Review",
     "freqTier": "domain"
   },
   {
@@ -1376,7 +1376,7 @@ export const ACADEMIC_DECK = [
     "zh": "例如",
     "en": "For example; introduces one or more non-exhaustive illustrative instances.",
     "catalogType": "Latin: exempli gratia",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1390,7 +1390,7 @@ export const ACADEMIC_DECK = [
     "zh": "即 / 换言之",
     "en": "That is to say; restates or clarifies a preceding term precisely.",
     "catalogType": "Latin: id est",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1404,7 +1404,7 @@ export const ACADEMIC_DECK = [
     "zh": "参见 / 对比",
     "en": "Compare with; directs the reader to contrast or consult a related work or passage.",
     "catalogType": "Latin: confer",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1418,7 +1418,7 @@ export const ACADEMIC_DECK = [
     "zh": "等人",
     "en": "And others; abbreviates additional co-authors in citations with three or more writers.",
     "catalogType": "Latin: et alii",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1432,7 +1432,7 @@ export const ACADEMIC_DECK = [
     "zh": "等等",
     "en": "And the rest; indicates omitted similar items at the end of a list.",
     "catalogType": "Latin: et cetera",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1446,7 +1446,7 @@ export const ACADEMIC_DECK = [
     "zh": "对比 / 与……相对",
     "en": "Against or as opposed to; contrasts competing hypotheses, models, or conditions.",
     "catalogType": "Latin: versus",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1460,7 +1460,7 @@ export const ACADEMIC_DECK = [
     "zh": "同上 / 同前引书",
     "en": "In the same place; refers to the exact source cited in the immediately preceding footnote.",
     "catalogType": "Latin: ibidem",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1474,7 +1474,7 @@ export const ACADEMIC_DECK = [
     "zh": "前引著作",
     "en": "In the work cited; points back to a previously referenced work by the same author.",
     "catalogType": "Latin: opere citato",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "domain"
   },
   {
@@ -1488,7 +1488,7 @@ export const ACADEMIC_DECK = [
     "zh": "同前引处",
     "en": "In the place cited; cites the exact same page or passage already referenced earlier.",
     "catalogType": "Latin: loco citato",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "domain"
   },
   {
@@ -1502,7 +1502,7 @@ export const ACADEMIC_DECK = [
     "zh": "即 / 具体而言",
     "en": "Namely; introduces an exact, complete specification of what precedes it.",
     "catalogType": "Latin: videlicet",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "domain"
   },
   {
@@ -1516,7 +1516,7 @@ export const ACADEMIC_DECK = [
     "zh": "注意 / 谨记",
     "en": "Note well; flags a critical caveat, edge case, or exception for the reader.",
     "catalogType": "Latin: nota bene",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1530,7 +1530,7 @@ export const ACADEMIC_DECK = [
     "zh": "证毕",
     "en": "Which was to be demonstrated; closes a formal mathematical proof.",
     "catalogType": "Latin: quod erat demonstrandum",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1544,7 +1544,7 @@ export const ACADEMIC_DECK = [
     "zh": "原文如此",
     "en": "Thus / so written; signals a quoted error or unusual spelling belongs to the original source.",
     "catalogType": "Latin: sic",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1558,7 +1558,7 @@ export const ACADEMIC_DECK = [
     "zh": "大约 / 约于",
     "en": "Around / approximately; prefixes uncertain historical dates or approximate quantities.",
     "catalogType": "Latin: circa",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1572,7 +1572,7 @@ export const ACADEMIC_DECK = [
     "zh": "第……页（单页）",
     "en": "Page (singular); precedes a single cited page number.",
     "catalogType": "English/Latin: pagina",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1586,7 +1586,7 @@ export const ACADEMIC_DECK = [
     "zh": "第……页（多页范围）",
     "en": "Pages (plural); precedes a continuous range or non-contiguous list of pages.",
     "catalogType": "English/Latin: paginae",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1600,7 +1600,7 @@ export const ACADEMIC_DECK = [
     "zh": "及下页（单页）",
     "en": "And the following page; extends a citation by exactly one subsequent page.",
     "catalogType": "Latin: folium / following",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "domain"
   },
   {
@@ -1614,7 +1614,7 @@ export const ACADEMIC_DECK = [
     "zh": "及以下数页",
     "en": "And the following pages; indicates material continuing over multiple subsequent pages.",
     "catalogType": "Latin: following pages",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "domain"
   },
   {
@@ -1628,7 +1628,7 @@ export const ACADEMIC_DECK = [
     "zh": "参见该条",
     "en": "Which see; cross-references another entry or topic elsewhere in the same work.",
     "catalogType": "Latin: quod vide",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "domain"
   },
   {
@@ -1642,7 +1642,7 @@ export const ACADEMIC_DECK = [
     "zh": "见……词条下",
     "en": "Under the word; directs readers to a specific headword inside a dictionary or lexicon.",
     "catalogType": "Latin: sub verbo",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "domain"
   },
   {
@@ -1656,7 +1656,7 @@ export const ACADEMIC_DECK = [
     "zh": "即 / 可理解为",
     "en": "Namely / supply; clarifies an implied or omitted word inside a terse passage or quote.",
     "catalogType": "Latin: scilicet",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "domain"
   },
   {
@@ -1670,7 +1670,7 @@ export const ACADEMIC_DECK = [
     "zh": "散见于全书各处",
     "en": "Throughout / here and there; marks a motif recurring widely across a cited text.",
     "catalogType": "Latin: passim",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "domain"
   },
   {
@@ -1684,7 +1684,7 @@ export const ACADEMIC_DECK = [
     "zh": "见上文",
     "en": "Above; directs readers to an earlier section, note, or cited precedent in the document.",
     "catalogType": "Latin: supra",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "domain"
   },
   {
@@ -1698,7 +1698,7 @@ export const ACADEMIC_DECK = [
     "zh": "见下文",
     "en": "Below; directs readers forward to a later section, theorem, or footnote.",
     "catalogType": "Latin: infra",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "domain"
   },
   {
@@ -1712,7 +1712,7 @@ export const ACADEMIC_DECK = [
     "zh": "在……之前 / 上文",
     "en": "Before; indicates a date, event, or textual location preceding a reference point.",
     "catalogType": "Latin: ante",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "domain"
   },
   {
@@ -1726,7 +1726,7 @@ export const ACADEMIC_DECK = [
     "zh": "在……之后 / 后文",
     "en": "After; marks a time point or analysis occurring subsequent to a reference event.",
     "catalogType": "Latin: post",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1740,7 +1740,7 @@ export const ACADEMIC_DECK = [
     "zh": "临时的 / 针对特定目的的",
     "en": "For this specific purpose; describes a bespoke fix or hypothesis not generalizable broadly.",
     "catalogType": "Latin: ad hoc",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1754,7 +1754,7 @@ export const ACADEMIC_DECK = [
     "zh": "先验的 / 理论推导先于经验的",
     "en": "From the former; reasoned independently of or prior to empirical observation.",
     "catalogType": "Latin: a priori",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1768,7 +1768,7 @@ export const ACADEMIC_DECK = [
     "zh": "后验的 / 基于经验观察的",
     "en": "From the latter; derived inductively from empirical evidence and observation.",
     "catalogType": "Latin: a posteriori",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   },
   {
@@ -1782,7 +1782,7 @@ export const ACADEMIC_DECK = [
     "zh": "事后的 / 检验后追加的",
     "en": "After this; describes analyses, explanations, or pairwise tests conducted after seeing results.",
     "catalogType": "Latin: post hoc",
-    "host": "学术缩写与拉丁惯用语",
+    "host": "Abbreviations & Latin",
     "freqTier": "high"
   }
 ];

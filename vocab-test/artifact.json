@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.41.1",
-  "note": "Added Latin etymology strips and full-form abbr-chip badges (e.g. 'e.g. = exempli gratia', 'cf. = confer') to all 30 Academic Cat 4 abbreviations in Stage 1 & Stage 2."
+  "version": "0.41.2",
+  "note": "Removed hardcoded Chinese host text and duplicate 'Latin: ...' tail next to abbr-chip badges in Academic cards; aligned English-only abbr pill formatting with project WORD_ABBR_INFO convention and added academic to BOOK_ORDER."
 }

@@ -8,8 +8,8 @@ import { METEO_DECK } from '../data/meteo_deck.js';
 import { ACADEMIC_DECK } from '../data/academic_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.41.1';
-import { I18N, tr } from './i18n.js?v=0.41.1';
+import { APP_VERSION } from './version.js?v=0.41.2';
+import { I18N, tr } from './i18n.js?v=0.41.2';
 import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.39.1';
 import {
   STUBBORN_FORGOT_THRESHOLD,
@@ -374,7 +374,7 @@ const GREEK_ALPHABET_INFO = {
   omega: { upper: 'Ω', lower: 'ω', upperCmd: '\\Omega', lowerCmd: '\\omega', en: 'O / ō (long o)' },
 };
 
-const BOOK_ORDER = ['astro', 'lunar', 'regions', 'neuro', 'latex', 'claude', 'meteo'];
+const BOOK_ORDER = ['astro', 'lunar', 'regions', 'neuro', 'latex', 'claude', 'meteo', 'academic'];
 
 const WORD_ABBR_INFO = {
   // Acronyms / abbreviations -> full expansion (so user immediately knows what it abbreviates)
@@ -2793,7 +2793,12 @@ function renderCurrentCard() {
     } else if (stage === 'detail' && card.kind === 'constellation') {
       tailText = `gen. ${card.genitive}`;
     } else if (stage === 'detail' && (card.kind === 'region' || card.kind === 'neuro' || card.kind === 'academic' || String(card.kind || '').startsWith('lunar'))) {
-      tailText = `${card.catalogType || ''} · ${card.host || ''}`.replace(/^ · | · $/g, '');
+      if (card.abbrSource) {
+        tailText = '';
+      } else {
+        const hostVal = lang === 'en' && /[\u4e00-\u9fff]/.test(String(card.host || '')) ? '' : (card.host || '');
+        tailText = [card.catalogType || '', hostVal].filter(Boolean).join(' · ');
+      }
     }
     if (abbrChip || tailText) {
       $('#card-subprompt').innerHTML = [abbrChip, tailText ? `<span>${escapeHtml(tailText)}</span>` : ''].filter(Boolean).join(' ');

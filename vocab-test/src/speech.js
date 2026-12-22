@@ -15,8 +15,23 @@ const KOKORO_PACK_SETS = new Map(
   Object.entries(KOKORO_MANIFEST?.hashes || {}).map(([id, list]) => [id, new Set(Array.isArray(list) ? list : [])])
 );
 
+const KOKORO_STYLE_MODES = {
+  'kokoro-anime': {
+    packId: 'kokoro-bright',
+    playbackRate: 1.08,
+    ttsRate: 1.02,
+    ttsPitch: 1.16,
+    labelZh: 'Kokoro · 动漫元气少女 (Anime)',
+    labelEn: 'Kokoro · Anime Heroine (Sky+)',
+  },
+};
+
 function isKokoroMode(voiceMode) {
-  return KOKORO_PACK_SETS.has(voiceMode);
+  return KOKORO_PACK_SETS.has(voiceMode) || Boolean(KOKORO_STYLE_MODES[voiceMode]);
+}
+
+function getKokoroPackId(voiceMode) {
+  return KOKORO_STYLE_MODES[voiceMode]?.packId || voiceMode;
 }
 
 function sha1Hex12(str) {
@@ -88,10 +103,11 @@ export function canonicalSpeechKey(raw) {
 }
 
 export function resolveKokoroAsset(voiceMode, rawText) {
-  const set = KOKORO_PACK_SETS.get(voiceMode);
+  const packId = getKokoroPackId(voiceMode);
+  const set = KOKORO_PACK_SETS.get(packId);
   if (!set || !rawText) return null;
   const h = sha1Hex12(canonicalSpeechKey(rawText));
-  return set.has(h) ? `./audio/packs/${voiceMode}/${h}.mp3` : null;
+  return set.has(h) ? `./audio/packs/${packId}/${h}.mp3` : null;
 }
 
 let activeAudio = null;
@@ -199,13 +215,17 @@ export function pickFemaleVoice(accent = 'uk', { strictNeural = false, excludeGo
 
 export function describeActiveUkVoice(voiceMode = 'kokoro-warm', activeWord = '', lang = 'zh') {
   if (isKokoroMode(voiceMode)) {
-    const packMeta = KOKORO_MANIFEST?.packs?.[voiceMode] || {};
-    const packName = lang === 'en' ? packMeta.labelEn || voiceMode : packMeta.labelZh || voiceMode;
+    const styleMeta = KOKORO_STYLE_MODES[voiceMode] || {};
+    const packMeta = KOKORO_MANIFEST?.packs?.[getKokoroPackId(voiceMode)] || {};
+    const packName = lang === 'en'
+      ? styleMeta.labelEn || packMeta.labelEn || voiceMode
+      : styleMeta.labelZh || packMeta.labelZh || voiceMode;
+    const clipCount = KOKORO_PACK_SETS.get(getKokoroPackId(voiceMode)).size;
     const hit = activeWord ? Boolean(resolveKokoroAsset(voiceMode, activeWord)) : false;
     if (lang === 'en') {
-      return hit ? `${packName} · Clip Ready` : `${packName} · Test Pack (${KOKORO_PACK_SETS.get(voiceMode).size} clips, fallback active)`;
+      return hit ? `${packName} · Clip Ready` : `${packName} · Test Pack (${clipCount} clips, styled fallback active)`;
     }
-    return hit ? `${packName} · 当前词已覆盖` : `${packName} · 测试集 (${KOKORO_PACK_SETS.get(voiceMode).size} 音频 · 其余回退原声)`;
+    return hit ? `${packName} · 当前词已覆盖` : `${packName} · 测试集 (${clipCount} 音频 · 其余风格化回退)`;
   }
   const neural = pickFemaleVoice('uk', { strictNeural: true, excludeGoogle: true });
   if (neural) return `${neural.name} + Studio MP3`;
@@ -262,7 +282,11 @@ function resolveSentenceTtsText(cleanSentence) {
     .trim();
 }
 
-export function speakViaTTS(text, accent = 'uk', { seq = playSeq, onDone = null, onBlocked = null, excludeGoogle = false } = {}) {
+export function speakViaTTS(
+  text,
+  accent = 'uk',
+  { seq = playSeq, onDone = null, onBlocked = null, excludeGoogle = false, voiceMode = '' } = {}
+) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     if (seq === playSeq && onDone) onDone();
     return false;
@@ -289,8 +313,9 @@ export function speakViaTTS(text, accent = 'uk', { seq = playSeq, onDone = null,
       } else {
         utter.lang = accent === 'us' ? 'en-US' : 'en-GB';
       }
-      utter.rate = clean.length > 35 ? 0.94 : 0.9;
-      utter.pitch = 1.02;
+      const style = KOKORO_STYLE_MODES[voiceMode];
+      utter.rate = style?.ttsRate ?? (clean.length > 35 ? 0.94 : 0.9);
+      utter.pitch = style?.ttsPitch ?? 1.02;
       activeUtter = utter;
 
       let finished = false;
@@ -313,7 +338,7 @@ export function speakViaTTS(text, accent = 'uk', { seq = playSeq, onDone = null,
           if (finished || seq !== playSeq) return;
           finished = true;
           activeUtter = null;
-          speakViaTTS(clean, accent, { seq, onDone, onBlocked, excludeGoogle: true });
+          speakViaTTS(clean, accent, { seq, onDone, onBlocked, excludeGoogle: true, voiceMode });
         }, 650);
         utter.addEventListener(
           'start',
@@ -341,13 +366,18 @@ export function speakViaTTS(text, accent = 'uk', { seq = playSeq, onDone = null,
   }
 }
 
-function playAudioUrl(url, seq, onDone, onFail, onBlocked = null) {
+function playAudioUrl(url, seq, onDone, onFail, onBlocked = null, { playbackRate = 1 } = {}) {
   if (failedAudioUrls.has(url)) {
     onFail();
     return;
   }
   try {
     const audio = new Audio(url);
+    audio.playbackRate = playbackRate;
+    audio.defaultPlaybackRate = playbackRate;
+    audio.preservesPitch = playbackRate === 1;
+    audio.webkitPreservesPitch = playbackRate === 1;
+    audio.mozPreservesPitch = playbackRate === 1;
     activeAudio = audio;
     let settled = false;
 
@@ -406,16 +436,30 @@ export function speakTerm(
 
   const seq = stopAllAudio();
   const audioWord = resolveTermAudioQuery(clean);
-  const ttsFallback = () => speakViaTTS(audioWord, accent, { seq, onDone, onBlocked });
+  const animeStyle = KOKORO_STYLE_MODES[voiceMode];
   const bucket = accent === 'us' ? AUDIO_MANIFEST?.us : AUDIO_MANIFEST?.uk;
   const localAsset = bucket?.[clean];
+  const ttsFallback = () => speakViaTTS(audioWord, accent, { seq, onDone, onBlocked, voiceMode });
+  const kokoroFallback = () =>
+    animeStyle
+      ? ttsFallback()
+      : localAsset
+      ? playAudioUrl(localAsset, seq, onDone, ttsFallback, onBlocked)
+      : ttsFallback();
   const kokoroAsset =
     isKokoroMode(voiceMode) && (accent === 'uk' || voiceMode !== 'kokoro-uk')
       ? resolveKokoroAsset(voiceMode, clean)
       : null;
 
   if (kokoroAsset) {
-    playAudioUrl(kokoroAsset, seq, onDone, localAsset ? () => playAudioUrl(localAsset, seq, onDone, ttsFallback, onBlocked) : ttsFallback, onBlocked);
+    playAudioUrl(
+      kokoroAsset,
+      seq,
+      onDone,
+      kokoroFallback,
+      onBlocked,
+      { playbackRate: animeStyle?.playbackRate || 1 }
+    );
     return;
   }
 
@@ -426,7 +470,7 @@ export function speakTerm(
   }
 
   // Always prefer bundled Sonia/Jenny Neural MP3s for words missing from Youdao dictionary audio
-  if (localAsset && voiceMode !== 'uk-google') {
+  if (localAsset && voiceMode !== 'uk-google' && !animeStyle) {
     playAudioUrl(localAsset, seq, onDone, ttsFallback, onBlocked);
     return;
   }
@@ -434,9 +478,14 @@ export function speakTerm(
   if (voiceMode === 'uk-neural' || isKokoroMode(voiceMode)) {
     const premiumNeural = pickFemaleVoice(accent, { strictNeural: true, excludeGoogle: true });
     if (premiumNeural) {
-      speakViaTTS(audioWord, accent, { seq, onDone, onBlocked, excludeGoogle: true });
+      speakViaTTS(audioWord, accent, { seq, onDone, onBlocked, excludeGoogle: true, voiceMode });
       return;
     }
+  }
+
+  if (animeStyle) {
+    ttsFallback();
+    return;
   }
 
   const type = accent === 'us' ? 2 : 1;
@@ -453,12 +502,26 @@ export function speakSentence(sentence, voiceMode = 'kokoro-warm', onDone = null
 
   const seq = stopAllAudio();
   const ttsClean = resolveSentenceTtsText(clean);
-  const ttsFallback = () => speakViaTTS(ttsClean, 'uk', { seq, onDone, onBlocked });
+  const animeStyle = KOKORO_STYLE_MODES[voiceMode];
   const localAsset = AUDIO_MANIFEST?.ex?.[clean];
+  const ttsFallback = () => speakViaTTS(ttsClean, 'uk', { seq, onDone, onBlocked, voiceMode });
+  const kokoroFallback = () =>
+    animeStyle
+      ? ttsFallback()
+      : localAsset
+      ? playAudioUrl(localAsset, seq, onDone, ttsFallback, onBlocked)
+      : ttsFallback();
   const kokoroAsset = isKokoroMode(voiceMode) ? resolveKokoroAsset(voiceMode, clean) : null;
 
   if (kokoroAsset) {
-    playAudioUrl(kokoroAsset, seq, onDone, localAsset ? () => playAudioUrl(localAsset, seq, onDone, ttsFallback, onBlocked) : ttsFallback, onBlocked);
+    playAudioUrl(
+      kokoroAsset,
+      seq,
+      onDone,
+      kokoroFallback,
+      onBlocked,
+      { playbackRate: animeStyle?.playbackRate || 1 }
+    );
     return;
   }
 
@@ -469,14 +532,19 @@ export function speakSentence(sentence, voiceMode = 'kokoro-warm', onDone = null
   }
 
   // Use bundled Microsoft Sonia Neural MP3 first for every Example #1 sentence
-  if (localAsset) {
+  if (localAsset && !animeStyle) {
     playAudioUrl(localAsset, seq, onDone, ttsFallback, onBlocked);
     return;
   }
 
   const premiumNeural = pickFemaleVoice('uk', { strictNeural: true, excludeGoogle: true });
   if (premiumNeural) {
-    speakViaTTS(ttsClean, 'uk', { seq, onDone, onBlocked, excludeGoogle: true });
+    speakViaTTS(ttsClean, 'uk', { seq, onDone, onBlocked, excludeGoogle: true, voiceMode });
+    return;
+  }
+
+  if (animeStyle) {
+    ttsFallback();
     return;
   }
 

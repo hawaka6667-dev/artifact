@@ -184,7 +184,7 @@ export function loadState(now = Date.now()) {
       readingDensity: ['light', 'normal', 'dense'].includes(parsed?.readingDensity) ? parsed.readingDensity : 'normal',
       readingRubyColor: typeof parsed?.readingRubyColor === 'string' && /^#[0-9a-fA-F]{6}$/.test(parsed.readingRubyColor) ? parsed.readingRubyColor : '#10b981',
       usePhoneticHintSpeech: false,
-      voiceMode: ['kokoro-warm', 'kokoro-uk', 'kokoro-bright', 'uk-neural', 'uk-dict', 'uk-google'].includes(parsed?.voiceMode)
+      voiceMode: ['kokoro-warm', 'kokoro-uk', 'kokoro-bright', 'kokoro-anime', 'uk-neural', 'uk-dict', 'uk-google'].includes(parsed?.voiceMode)
         ? (parsed.voiceMode === 'uk-neural' && (!parsed?.appVersion || String(parsed.appVersion).localeCompare('0.29.4', undefined, { numeric: true }) < 0)
           ? 'kokoro-warm'
           : parsed.voiceMode)

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.40.2 (2026-12-22)
+
+- Added a selectable **Kokoro anime heroine voice** using the existing offline Bright pack with a lightly raised playback pitch and a faster, more energetic speech profile.
+- Kept the anime treatment consistent when an offline clip is unavailable by applying the same pitch/rate profile to neural or system TTS instead of falling back to ordinary dictionary audio.
+
 ## v0.40.1 (2026-12-22)
 
 - Fixed duplicate English definition rows in `getBaseMeaningRows()` / `buildUnifiedMeaningRows()` where `cleanEe[0]` was reused across secondary `ec` senses, and added per-language-mode deduplication + empty-row filtering (e.g., `EN` mode no longer repeats `acad.` and `n.` with identical text).

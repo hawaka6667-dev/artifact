@@ -5,10 +5,11 @@ import { NEURO_DECK } from '../data/neuro_deck.js';
 import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.39.1';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
+import { ACADEMIC_DECK } from '../data/academic_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.39.1';
-import { I18N, tr } from './i18n.js?v=0.39.1';
+import { APP_VERSION } from './version.js?v=0.40.0';
+import { I18N, tr } from './i18n.js?v=0.40.0';
 import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.39.1';
 import {
   STUBBORN_FORGOT_THRESHOLD,
@@ -38,7 +39,7 @@ import {
   speakTerm,
   stopAllAudio,
 } from './speech.js?v=0.39.1';
-import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.39.1';
+import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.40.0';
 import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.39.1';
 import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.39.1';
 import {
@@ -84,6 +85,7 @@ const BOOKS = {
   latex: { id: 'latex', name: 'LaTeX 符号', runs: I18N.zh.bookCats.latex },
   claude: { id: 'claude', name: 'Claude 补充词', runs: I18N.zh.bookCats.claude },
   meteo: { id: 'meteo', name: '大气与观星气象', runs: I18N.zh.bookCats.meteo },
+  academic: { id: 'academic', name: '学术研究核心', runs: I18N.zh.bookCats.academic },
 };
 
 const EXTERNAL_DICTS = [
@@ -106,6 +108,7 @@ const NEURO_CARDS = NEURO_DECK.map((c) => ({ ...c, book: 'neuro' }));
 const LATEX_CARDS = LATEX_DECK.map((c) => ({ ...c, book: 'latex' }));
 const CLAUDE_CARDS = CLAUDE_DECK.map((c) => ({ ...c, book: 'claude' }));
 const METEO_CARDS = METEO_DECK.map((c) => ({ ...c, book: 'meteo' }));
+const ACADEMIC_CARDS = ACADEMIC_DECK.map((c) => ({ ...c, book: 'academic' }));
 
 const BOOK_CARD_MAP = {
   astro: ASTRO_CARDS,
@@ -115,6 +118,7 @@ const BOOK_CARD_MAP = {
   latex: LATEX_CARDS,
   claude: CLAUDE_CARDS,
   meteo: METEO_CARDS,
+  academic: ACADEMIC_CARDS,
 };
 
 const state = loadState();
@@ -275,7 +279,7 @@ const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
 function allCardsAllBooks() {
-  return [...ASTRO_CARDS, ...LUNAR_CARDS, ...REGIONS_CARDS, ...NEURO_CARDS, ...LATEX_CARDS, ...CLAUDE_CARDS, ...METEO_CARDS, ...(state.customCards || [])];
+  return [...ASTRO_CARDS, ...LUNAR_CARDS, ...REGIONS_CARDS, ...NEURO_CARDS, ...LATEX_CARDS, ...CLAUDE_CARDS, ...METEO_CARDS, ...ACADEMIC_CARDS, ...(state.customCards || [])];
 }
 
 function cardsForBook(bookId) {
@@ -702,6 +706,12 @@ function scoreExampleCue(ex, card) {
       score += 20;
     }
     if (/landmines|evergreen tree|television screens|Safou/i.test(en)) score -= 40;
+  } else if (domainId === 'academic') {
+    if (/Academia SE|CrossValidated|Philosophy SE|Wiki · (Method|Context)/i.test(src)) score += 44;
+    else if (/Wikipedia|OpenAlex/i.test(src)) score += 26;
+    if (/hypothesis|empirical|methodolog|validity|reliability|reproducib|inference|statistical|causal|regression|correlat|peer review|falsifiab|epistemolog|paradigm|bias|confound|effect size/i.test(en)) {
+      score += 24;
+    }
   } else if (domainId === 'neuro') {
     if (/PubMed|Biology SE|Medical SE|CogSci SE|Wiki · (Function|Anatomy)/i.test(src)) score += 44;
     else if (/Wikipedia|Nature|Frontiers|OpenAlex/i.test(src)) score += 26;
@@ -2275,7 +2285,7 @@ function renderStage2Full(card) {
       ? `${card.bayerShort} (${card.bayerFull}) · ${card.constellation} · mag ${card.mag}`
       : card.kind === 'latex'
       ? `${card.latexCmd || ''} · ${card.word || ''} · ${card.catalogType || ''}`.replace(/^ · | · $/g, '')
-      : card.kind === 'object' || card.kind === 'region' || card.kind === 'neuro' || card.kind === 'meteo' || String(card.kind || '').startsWith('lunar')
+      : card.kind === 'object' || card.kind === 'region' || card.kind === 'neuro' || card.kind === 'meteo' || card.kind === 'academic' || String(card.kind || '').startsWith('lunar')
       ? `${card.catalogType || ''} · ${card.host || ''}`.replace(/^ · | · $/g, '')
       : '';
   const rows = buildUnifiedMeaningRows(card, lex);
@@ -2611,6 +2621,7 @@ function renderCurrentCard() {
   else if (card.kind === 'claude-verb') tags.push(`<span class="badge">${lang === 'en' ? 'Claude Verb' : 'Claude 词汇'}</span>`);
   else if (card.kind === 'region') tags.push(`<span class="badge">${lang === 'en' ? 'Country / Region' : '国家/地区'}</span>`);
   else if (card.kind === 'neuro') tags.push(`<span class="badge">${lang === 'en' ? 'Neuro / Dream' : '神经/认知/梦境'}</span>`);
+  else if (card.kind === 'academic') tags.push(`<span class="badge">${lang === 'en' ? 'Academic' : '学术研究'}</span>`);
   else if (card.kind === 'latex') tags.push(`<span class="badge">${lang === 'en' ? 'LaTeX Symbol' : 'LaTeX 符号'}</span>`);
   else tags.push(`<span class="badge">${escapeHtml(card.group || (lang === 'en' ? 'Celestial' : '天体'))}</span>`);
 
@@ -2743,7 +2754,7 @@ function renderCurrentCard() {
       tailText = `${card.bayerShort} · mag ${card.mag}`;
     } else if (stage === 'detail' && card.kind === 'constellation') {
       tailText = `gen. ${card.genitive}`;
-    } else if (stage === 'detail' && (card.kind === 'region' || card.kind === 'neuro' || String(card.kind || '').startsWith('lunar'))) {
+    } else if (stage === 'detail' && (card.kind === 'region' || card.kind === 'neuro' || card.kind === 'academic' || String(card.kind || '').startsWith('lunar'))) {
       tailText = `${card.catalogType || ''} · ${card.host || ''}`.replace(/^ · | · $/g, '');
     }
     if (abbrChip || tailText) {

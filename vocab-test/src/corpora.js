@@ -16,6 +16,7 @@ export const BOOK_TO_DOMAIN = {
   latex: 'math',
   claude: 'cs',
   meteo: 'meteo',
+  academic: 'academic',
 };
 
 export const DOMAIN_PROFILES = {
@@ -160,6 +161,16 @@ export const DOMAIN_PROFILES = {
     useWikiSections: ['Formation', 'Appearance', 'Observation', 'Forecasting', 'Properties', 'Etymology'],
     oaField: '19',
   },
+  academic: {
+    id: 'academic',
+    shortLabel: 'Academic Research',
+    sourceTag: 'OpenAlex · Academia/Stats/Phil SE · Wiki',
+    label: '学术研究核心词汇 (OpenAlex · CrossValidated · Academia SE · Wiki)',
+    hint: 'research methodology statistical inference peer review',
+    seSites: ['academia', 'stats', 'philosophy'],
+    useWikiSections: ['Definition', 'Overview', 'Methodology', 'Properties', 'Theory', 'History', 'Criticism'],
+    oaField: '',
+  },
 };
 
 const SHORT_JOURNAL = {
@@ -185,6 +196,9 @@ const SE_LABELS = {
   politics: 'Politics SE',
   english: 'English SE',
   economics: 'Economics SE',
+  academia: 'Academia SE',
+  stats: 'CrossValidated',
+  philosophy: 'Philosophy SE',
 };
 
 const BAD_SENTENCE_RE = /https?:\/\/|www\.|[{}$\\]|copyright|credit:|nasa\.gov|doi:|arxiv:|figure\s+\d|table\s+\d|section\s+\d|\[\d+\]|et al\.|we\s+(?:propose|present|investigate|examine)|in\s+this\s+(?:paper|study)|^what\s|^how\s|^why\s|\ba\.?k\.?a\.?$/i;

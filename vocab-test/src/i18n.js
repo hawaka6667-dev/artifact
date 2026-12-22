@@ -29,6 +29,7 @@ export const I18N = {
       latex: 'LaTeX 符号',
       claude: 'Claude 补充词',
       meteo: '大气与观星气象',
+      academic: '学术研究核心',
     },
     bookCats: {
       astro: { 1: '分类 1 · 88星座', 2: '分类 2 · 恒星拜耳', 3: '分类 3 · 其他天体', all: '全部分类' },
@@ -38,6 +39,7 @@ export const I18N = {
       neuro: { 1: '分类 1 · 神经解剖与递质', 2: '分类 2 · 认知、心理与现象学', 3: '分类 3 · 系统工程与计算神经', all: '全部术语' },
       latex: { 1: '分类 1 · 字母与常数', 2: '分类 2 · 算术与二元运算', 3: '分类 3 · 关系、逻辑与集合', 4: '分类 4 · 函数、微积分与优化', 5: '分类 5 · 线性代数、概率与 ML', 6: '分类 6 · 定界符、角标、矩阵与排版', all: '全部符号' },
       meteo: { 1: '分类 1 · 大气分层与流星物理', 2: '分类 2 · WMO云属与观星窗口', 3: '分类 3 · 大气光学与气象判读', all: '全部术语' },
+      academic: { 1: '分类 1 · 研究方法与认识论', 2: '分类 2 · 统计推断与实证分析', 3: '分类 3 · 学术写作、论证与同行评审', all: '全部术语' },
     },
     catShort: ['分类 1', '分类 2', '分类 3', '分类 4', '分类 5', '分类 6'],
     allCatsFilter: '{book} · 全部 ({total})',
@@ -251,6 +253,7 @@ export const I18N = {
       latex: 'LaTeX Symbols',
       claude: 'Claude CS Verbs',
       meteo: 'Atmosphere & Meteo',
+      academic: 'Academic Research',
     },
     bookCats: {
       astro: { 1: 'Cat 1 · 88 Constellations', 2: 'Cat 2 · Bayer Stars', 3: 'Cat 3 · Deep Sky', all: 'All Categories' },
@@ -260,6 +263,7 @@ export const I18N = {
       neuro: { 1: 'Cat 1 · Neurobiology & Anatomy', 2: 'Cat 2 · Cognition & Phenomenology', 3: 'Cat 3 · Systems & Comp. Neuro', all: 'All Neuro' },
       latex: { 1: 'Cat 1 · Letters & Constants', 2: 'Cat 2 · Arithmetic & Binary Ops', 3: 'Cat 3 · Relations, Logic & Sets', 4: 'Cat 4 · Functions, Calculus & Optimization', 5: 'Cat 5 · Linear Algebra, Probability & ML', 6: 'Cat 6 · Delimiters, Scripts, Matrices & Typography', all: 'All Symbols' },
       meteo: { 1: 'Cat 1 · Layers & Meteor Physics', 2: 'Cat 2 · WMO Clouds & Windows', 3: 'Cat 3 · Optics & Forecasting', all: 'All Meteo' },
+      academic: { 1: 'Cat 1 · Epistemology & Methods', 2: 'Cat 2 · Stats & Empirical', 3: 'Cat 3 · Rhetoric & Peer Review', all: 'All Academic' },
     },
     catShort: ['Cat 1', 'Cat 2', 'Cat 3', 'Cat 4', 'Cat 5', 'Cat 6'],
     allCatsFilter: '{book} · All ({total})',

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.40.0 (2026-12-22)
+
+- Added the **Academic Research Core (`学术研究核心`, 105 cards)** vocabulary book across 3 balanced categories (`35` each):
+  1. **Epistemology & Methods (`研究方法与认识论`, 35)**: `epistemology`, `ontology`, `paradigm`, `falsifiability`, `empirical`, `hypothesis`, `operationalize`, `construct`, `methodology`, `heuristic`, `axiomatic`, `deductive`, `inductive`, `abductive`, `parsimony`, `taxonomy`, `typology`, `qualitative`, `quantitative`, `longitudinal`, `cross-sectional`, `ethnography`, `phenomenological`, `triangulation`, `protocol`, `baseline`, `cohort`, `sampling`, `validity`, `reliability`, `reproducibility`, `replicability`, `generalizability`, `confounder`, `artifact`.
+  2. **Stats & Empirical (`统计推断与实证分析`, 35)**: `correlation`, `causation`, `variance`, `covariance`, `regression`, `inference`, `significance`, `p-value`, `confidence interval`, `effect size`, `statistical power`, `null hypothesis`, `bias`, `spurious`, `collinearity`, `heterogeneity`, `outlier`, `robustness`, `sensitivity analysis`, `calibration`, `normalization`, `benchmark`, `ablation`, `overfitting`, `cross-validation`, `stochastic`, `deterministic`, `Bayesian`, `posterior`, `likelihood`, `asymptotic`, `nonparametric`, `meta-analysis`, `stratification`, `proxy`.
+  3. **Rhetoric & Peer Review (`学术写作、论证与同行评审`, 35)**: `abstract`, `premise`, `corollary`, `postulate`, `substantiate`, `corroborate`, `refute`, `mitigate`, `exacerbate`, `elucidate`, `delineate`, `salient`, `nuance`, `caveat`, `ambiguity`, `anomaly`, `consensus`, `preprint`, `peer review`, `rebuttal`, `retraction`, `erratum`, `bibliography`, `citation`, `nomenclature`, `synthesise`, `dichotomy`, `extrapolate`, `interpolate`, `ubiquitous`, `pervasive`, `concomitant`, `scrutiny`, `plausible`, `unequivocal`.
+- Wired dedicated `academic` corpus profile (`OpenAlex · CrossValidated · Academia SE · Philosophy SE · Wikipedia`) in `src/corpora.js`, domain-relative cue budgets (`high`: 5–6 cached / 4 primary > 3 sentences; `domain`: 3 cached / 3 primary), and bilingual labels (`866` total cards across `8` books).
+
 ## v0.39.1 (2026-12-21)
 
 - Added the matrix permanent operator `\operatorname{perm}(A)` with determinant comparison, combinatorial meaning, and a 2x2 formula.

@@ -8,8 +8,8 @@ import { METEO_DECK } from '../data/meteo_deck.js';
 import { ACADEMIC_DECK } from '../data/academic_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.41.3';
-import { I18N, tr } from './i18n.js?v=0.41.3';
+import { APP_VERSION } from './version.js?v=0.41.4';
+import { I18N, tr } from './i18n.js?v=0.41.4';
 import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.39.1';
 import {
   STUBBORN_FORGOT_THRESHOLD,
@@ -3640,10 +3640,12 @@ function createDeckRowElement(card, lang) {
       : `${m.displayMeaning} · ${exText}`) + srsNote;
 
   const copyTarget = card.latexCmd || card.word || '';
+  const abbrText = card.kind !== 'latex' ? getCardAbbrBadgeText(card, lang) : '';
+  const abbrPillHtml = abbrText ? ` <code class="deck-latex-cmd">${highlightDeckSearch(abbrText)}</code>` : '';
   const titleHead =
     card.kind === 'latex'
       ? `<span class="deck-latex-badge">${renderLatexSymbolHtml(card)}</span> <code class="deck-latex-cmd">${highlightDeckSearch(card.latexCmd || '')}</code> <strong>${highlightDeckSearch(card.word)}</strong>`
-      : `<strong>${highlightDeckSearch(card.word)}</strong>`;
+      : `<strong>${highlightDeckSearch(card.word)}</strong>${abbrPillHtml}`;
   row.innerHTML = `
       <div class="deck-row-main">
         <div class="deck-row-title">
@@ -3686,6 +3688,8 @@ function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
       : card.kind === 'region' || String(card.kind || '').startsWith('lunar')
       ? m.hostLabel || m.ipaStr
       : m.ipaStr;
+  const abbrText = card.kind !== 'latex' ? getCardAbbrBadgeText(card, lang) : '';
+  const abbrTileHtml = abbrText ? `<code class="deck-latex-cmd deck-tile-cmd">${highlightDeckSearch(abbrText)}</code>` : '';
   const headHtml =
     card.kind === 'latex'
       ? `<span class="deck-tile-sym">${renderLatexSymbolHtml(card)}</span>
@@ -3695,6 +3699,7 @@ function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
          </div>`
       : `<div class="deck-tile-title-block">
            <strong class="deck-tile-word">${highlightDeckSearch(card.word)}</strong>
+           ${abbrTileHtml}
            ${subMeta ? `<span class="deck-tile-submeta">${escapeHtml(subMeta)}</span>` : ''}
          </div>`;
   const pillsHtml =

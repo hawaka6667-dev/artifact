@@ -12,6 +12,15 @@ const DAY_MS = 86400_000;
 export const STUBBORN_FORGOT_THRESHOLD = 3;
 export const STUBBORN_FUZZY_THRESHOLD = 4;
 
+const DEV_AUDIT_ANIME_VOICE = {
+  id: 'audit:roadmap:anime-voice',
+  category: 'TTS & Audio Cache',
+  severity: 'Needs Improvement',
+  text: 'Roadmap: anime-style voice.',
+  dayKey: '2026-12-22',
+  done: false,
+};
+
 export const INTRADAY_CONFIG = {
   forgotPassesRequired: 2,
   fuzzyPassesRequired: 1,
@@ -84,7 +93,7 @@ export function createDefaultState() {
     voiceMode: 'kokoro-warm',
     progress: {},
     intraday: [],
-    appAuditNotes: [],
+    appAuditNotes: [DEV_AUDIT_ANIME_VOICE],
     feedbackNotes: [],
     customCards: [],
     customLexicon: {},
@@ -115,6 +124,9 @@ export function loadState(now = Date.now()) {
       : Array.isArray(parsed?.feedbackNotes)
       ? parsed.feedbackNotes
       : [];
+    const appAuditNotes = rawAudit.some((note) => note?.id === DEV_AUDIT_ANIME_VOICE.id)
+      ? rawAudit
+      : [DEV_AUDIT_ANIME_VOICE, ...rawAudit];
     const legacyBlur = typeof parsed?.zhBlurLevel === 'number' ? Math.round(parsed.zhBlurLevel) : 2;
     const migratedTrans = ['hide', 'veil', 'show'].includes(parsed?.zhTransMode)
       ? parsed.zhTransMode
@@ -193,8 +205,8 @@ export function loadState(now = Date.now()) {
         : 'kokoro-warm',
       progress: parsed?.progress && typeof parsed.progress === 'object' ? parsed.progress : {},
       intraday: rawIntraday.filter((item) => item && item.id && item.dayKey === today),
-      appAuditNotes: rawAudit,
-      feedbackNotes: rawAudit,
+      appAuditNotes,
+      feedbackNotes: appAuditNotes,
       customCards: Array.isArray(parsed?.customCards) ? parsed.customCards : [],
       customLexicon: parsed?.customLexicon && typeof parsed.customLexicon === 'object' ? parsed.customLexicon : {},
       customCorpusEnriched:

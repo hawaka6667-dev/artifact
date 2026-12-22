@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.41.0 (2026-12-22)
+
+- Added **Category 4 (`学术缩写与拉丁惯用语` / `Cat 4 · Abbreviations & Latin`, 30 cards)** to `academic_deck`:
+  `e.g.`, `i.e.`, `cf.`, `et al.`, `etc.`, `vs.`, `ibid.`, `op. cit.`, `loc. cit.`, `viz.`, `N.B.`, `Q.E.D.`, `sic`, `ca.`, `p.`, `pp.`, `f.`, `ff.`, `q.v.`, `s.v.`, `sc.`, `passim`, `supra`, `infra`, `ante`, `post`, `ad hoc`, `a priori`, `a posteriori`, `post hoc`.
+- Updated `Academic Research` to `135` cards across `4` categories (`896` total cards across `8` books). Each high-frequency abbreviation ships `5` curated scholarly style/usage examples (`4` primary > 3 sentences); specialist citation markers ship `3` cues.
+
 ## v0.40.4 (2026-12-22)
 
 - Deduplicated the top `EN→EN Context` semantic-story strip in `renderEnglishSemanticStory()` against `card.en` / `lex.ee[0].tran`, keeping the strip hidden during async fetch until a distinct Wikipedia/etymology story loads (eliminates duplicate text above `English Definition · EN` and prevents Stage 1 definition spoilers).

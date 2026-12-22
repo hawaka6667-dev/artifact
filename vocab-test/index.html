@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VocabTest v0.40.4 · Word Recall</title>
+  <title>VocabTest v0.41.0 · Word Recall</title>
   <script>
     try {
       const raw = localStorage.getItem('vocab_test_proto_v1') || localStorage.getItem('astro_memo_state_v1');
@@ -24,7 +24,7 @@
         <div class="canvas-top-left">
           <span class="brand-mark" aria-hidden="true">✦</span>
           <strong class="brand-name">VocabTest</strong>
-          <span id="app-version-badge" class="proto-tag">v0.40.4</span>
+          <span id="app-version-badge" class="proto-tag">v0.41.0</span>
 
           <select id="book-select" class="top-select" aria-label="Select Book">
             <option value="astro">Astronomy &amp; Stars (257)</option>
@@ -34,7 +34,7 @@
             <option value="latex">LaTeX Symbols (205)</option>
             <option value="claude">Claude CS Verbs (35)</option>
             <option value="meteo">Atmosphere &amp; Meteo (52)</option>
-            <option value="academic">Academic Research (105)</option>
+            <option value="academic">Academic Research (135)</option>
           </select>
 
           <select id="run-select" class="top-select" aria-label="Select Category">
@@ -51,7 +51,7 @@
 
           <nav class="nav-tabs" aria-label="Main Navigation">
             <button class="nav-btn active" data-view="study" id="nav-study">Study</button>
-            <button class="nav-btn" data-view="deck" id="nav-deck"><span id="nav-deck-label">Deck</span> (<span id="total-count-badge">866</span>)</button>
+            <button class="nav-btn" data-view="deck" id="nav-deck"><span id="nav-deck-label">Deck</span> (<span id="total-count-badge">896</span>)</button>
             <button class="nav-btn" type="button" id="nav-favorites"><span id="nav-favorites-label">☆ Favorites</span> (<span id="favorites-count-badge">0</span>)</button>
             <button class="nav-btn" data-view="stats" id="nav-stats">Stats</button>
             <button class="nav-btn" data-view="import" id="nav-import">Import</button>
@@ -573,6 +573,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=0.40.4"></script>
+  <script type="module" src="./src/app.js?v=0.41.0"></script>
 </body>
 </html>

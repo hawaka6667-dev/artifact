@@ -43965,5 +43965,1265 @@
         "zh": "在学术写作、论证和同行评审中，“明确”起着核心作用：不为怀疑或其他竞争性解释留下合理的空间。"
       }
     ]
+  },
+  "e.g.": {
+    "ukphone": "ˌiː ˈdʒiː",
+    "usphone": "ˌiː ˈdʒiː",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "例如"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "For example; introduces one or more non-exhaustive illustrative instances."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Many cognitive biases, e.g. confirmation bias and anchoring, systematically distort experimental interpretation.",
+        "zh": "许多认知偏差，例如确认偏差和锚定系统地扭曲了实验解释。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Parametric tests assume specific distributions, e.g., normality and homoscedasticity across groups.",
+        "zh": "参数检验假设特定分布，例如组间的正态性和同方差性。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Use e.g. when listing representative examples without claiming the list is complete.",
+        "zh": "使用例如列出代表性示例而不声称列表完整时。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "In formal citations, editors place a comma after e.g. in American style but often omit it in British style.",
+        "zh": "在正式引文中，编辑在 e.g. 后面放置一个逗号。在美式风格中，但在英式风格中经常省略它。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Hardware artifacts, e.g. sensor drift or quantization noise, should be logged during calibration.",
+        "zh": "硬件工件，例如校准期间应记录传感器漂移或量化噪声。"
+      }
+    ]
+  },
+  "i.e.": {
+    "ukphone": "ˌaɪ ˈiː",
+    "usphone": "ˌaɪ ˈiː",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "即 / 换言之"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "That is to say; restates or clarifies a preceding term precisely."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "We evaluated only primary endpoints, i.e., overall survival and progression-free survival.",
+        "zh": "我们仅评估主要终点，即总生存期和无进展生存期。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "The estimator is unbiased, i.e., its expected value equals the true population parameter.",
+        "zh": "估计量是无偏的，即其期望值等于真实总体参数。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Unlike e.g., i.e. introduces an exhaustive equivalence or exact clarification.",
+        "zh": "与 e.g. 不同，i.e. 引入了详尽的等价或精确的澄清。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Zero-shot models receive no task-specific training examples, i.e., no labeled demonstrations prior to testing.",
+        "zh": "零样本模型没有接收特定于任务的训练示例，即在测试之前没有标记的演示。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Significant results do not guarantee practical importance, i.e., a large effect size.",
+        "zh": "显着的结果并不能保证实际重要性，即大的效应量。"
+      }
+    ]
+  },
+  "cf.": {
+    "ukphone": "ˌsiː ˈef",
+    "usphone": "ˌsiː ˈef",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "参见 / 对比"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Compare with; directs the reader to contrast or consult a related work or passage."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "These results diverge from early single-site reports (cf. Smith 2018, pp. 44–49).",
+        "zh": "这些结果与早期的单中心报告不同（参见 Smith 2018，第 44-49 页）。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "The model reduces variance under small samples; cf. the bias-variance trade-off in Section 2.",
+        "zh": "模型减少小样本下的方差；参见第 2 节中的偏差-方差权衡。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Authors use cf. to signal comparison or contrast, whereas see indicates direct support.",
+        "zh": "作者使用 cf.表示比较或对比，而 see 表示直接支持。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Memory consolidation peaks during slow-wave sleep (cf. Diekelmann and Born 2010).",
+        "zh": "记忆巩固在慢波睡眠期间达到顶峰（参见 Diekelmann 和 Born 2010）。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "A sharp bifurcation emerges at the critical threshold (cf. Figure 4b for the phase portrait).",
+        "zh": "在临界阈值处出现尖锐的分岔（参见相图图 4b）。"
+      }
+    ]
+  },
+  "et al.": {
+    "ukphone": "ˌet ˈæl",
+    "usphone": "ˌet ˈæl",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "等人"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "And others; abbreviates additional co-authors in citations with three or more writers."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "As demonstrated by Vaswani et al. (2017), self-attention replaces recurrent sequence processing.",
+        "zh": "正如 Vaswani 等人所证明的那样。 (2017)，自注意力取代了循环序列处理。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Notice the period follows al. (short for alii) and never follows et.",
+        "zh": "请注意 al 后面的句点。 （alii 的缩写）并且从不跟随 et。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Recent meta-analyses (Chen et al., 2023) report moderate heterogeneity across clinical cohorts.",
+        "zh": "最近的荟萃分析（Chen 等人，2023）报告了临床队列之间的中等异质性。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "In APA 7th style, works with three or more authors use et al. from the very first citation.",
+        "zh": "在 APA 第七种风格中，与三位或更多作者合作的作品使用 et al.从第一次引用开始。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Replicated experiments by Kandel et al. confirmed synaptic plasticity mechanisms in Aplysia.",
+        "zh": "Kandel 等人的重复实验。证实了海兔的突触可塑性机制。"
+      }
+    ]
+  },
+  "etc.": {
+    "ukphone": "ɪtˈsetərə",
+    "usphone": "ɪtˈsetərə",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "等等"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "And the rest; indicates omitted similar items at the end of a list."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Standard preprocessing removes stop words, punctuation, HTML tags, etc. before tokenization.",
+        "zh": "标准预处理会在标记化之前删除停用词、标点符号、HTML 标签等。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Avoid pairing such as with etc. in formal prose because both signal non-exhaustiveness.",
+        "zh": "避免在正式散文中使用诸如 with 等配对，因为两者都表明不详尽。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Acoustic features include pitch, energy, spectral centroid, etc.",
+        "zh": "声学特征包括音高、能量、频谱质心等。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Style guides often discourage etc. in technical specifications where exact lists matter.",
+        "zh": "风格指南通常不鼓励在技术规范中使用精确列表等内容。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "When etc. ends a sentence, only one period is written.",
+        "zh": "当etc.结束一个句子时，只写一个句号。"
+      }
+    ]
+  },
+  "vs.": {
+    "ukphone": "ˈvɜːsəs",
+    "usphone": "ˈvɜːrsəs",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "对比 / 与……相对"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Against or as opposed to; contrasts competing hypotheses, models, or conditions."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "The ablation compares full attention vs. sparse local windows across long contexts.",
+        "zh": "消融比较了长上下文中的完整注意力与稀疏局部窗口。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Clinical trials frequently report relative risk reduction vs. absolute risk reduction.",
+        "zh": "临床试验经常报告相对风险降低与绝对风险降低。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "APA style uses vs. inside parentheses and spells out versus in running prose.",
+        "zh": "APA 风格在行文中使用括号内的 vs 并拼写出 vs。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "We analyze qualitative depth vs. quantitative breadth across mixed-methods studies.",
+        "zh": "我们分析了混合方法研究的定性深度与定量广度。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "The debate centers on top-down predictive priors vs. bottom-up sensory evidence.",
+        "zh": "争论的焦点是自上而下的预测先验与自下而上的感官证据。"
+      }
+    ]
+  },
+  "ibid.": {
+    "ukphone": "ˈɪbɪd",
+    "usphone": "ˈɪbɪd",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "同上 / 同前引书"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "In the same place; refers to the exact source cited in the immediately preceding footnote."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Footnote 12 cites Popper (1959), and Footnote 13 reads simply 'ibid., p. 41.'",
+        "zh": "脚注 12 引用 Popper (1959)，脚注 13 简单地写为“同上，第 14 页”。 41.'"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Only use ibid. when the immediately previous note cites a single unambiguous work.",
+        "zh": "仅使用同上。当前一个注释引用了一个明确的作品时。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Chicago 17th edition encourages shortened author-title citations over ibid. to aid digital navigation.",
+        "zh": "芝加哥第 17 版鼓励缩短作者标题引用，而不是同上。帮助数字导航。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Readers reading ibid. look directly upward one note to recover author, title, and year.",
+        "zh": "读者阅读同上。直接向上查看一条注释即可恢复作者、标题和年份。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Archival historians still encounter ibid. densely across nineteenth-century monographs.",
+        "zh": "档案历史学家仍然遇到同上的情况。密集地跨越十九世纪的专着。"
+      }
+    ]
+  },
+  "op. cit.": {
+    "ukphone": "ˌɒp ˈsɪt",
+    "usphone": "ˌɑːp ˈsɪt",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "前引著作"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "In the work cited; points back to a previously referenced work by the same author."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Kuhn, op. cit., p. 77, emphasizes how anomalies accumulate before a paradigm shift.",
+        "zh": "库恩，同前。引，第。 77，强调了范式转变之前异常是如何积累的。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Modern journals discourage op. cit. when an author has multiple works in the bibliography.",
+        "zh": "现代期刊不鼓励OP。引用。当作者在参考书目中有多部作品时。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Short-form title citations have largely replaced op. cit. for clearer cross-referencing.",
+        "zh": "简短的标题引文已在很大程度上取代了 op。引用。为了更清晰的交叉引用。"
+      }
+    ]
+  },
+  "loc. cit.": {
+    "ukphone": "ˌlɒk ˈsɪt",
+    "usphone": "ˌlɑːk ˈsɪt",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "同前引处"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "In the place cited; cites the exact same page or passage already referenced earlier."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Unlike op. cit., loc. cit. omits a page number because it points to the identical passage.",
+        "zh": "与操作不同。引用, loc.引用。省略页码，因为它指向相同的段落。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Scholarly editors increasingly prefer explicit author-page notes over loc. cit.",
+        "zh": "学术编辑越来越喜欢明确的作者页注释而不是本地注释。引用。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Classic philological commentaries frequently interleave ibid. and loc. cit.",
+        "zh": "经典语言学评论经常穿插同上。和地点。引用。"
+      }
+    ]
+  },
+  "viz.": {
+    "ukphone": "vɪz",
+    "usphone": "vɪz",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "即 / 具体而言"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Namely; introduces an exact, complete specification of what precedes it."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Three assumptions underpin the theorem, viz., linearity, independence, and finite variance.",
+        "zh": "该定理的基础是三个假设，即线性、独立性和有限方差。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "More formal and exhaustive than e.g., viz. enumerates the precise items intended.",
+        "zh": "比例如更正式和更详尽，即。枚举预期的精确项目。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Legal and philosophical treatises still retain viz. to prevent ambiguity.",
+        "zh": "法律和哲学论文仍然保留着。以防止歧义。"
+      }
+    ]
+  },
+  "N.B.": {
+    "ukphone": "ˌen ˈbiː",
+    "usphone": "ˌen ˈbiː",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "注意 / 谨记"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Note well; flags a critical caveat, edge case, or exception for the reader."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "N.B.: Logarithms in this derivation denote natural logarithms (base e), not base 10.",
+        "zh": "注意：此推导中的对数表示自然对数（以 e 为底），而不是以 10 为底。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Editors append N.B. before an important methodological warning in footnotes.",
+        "zh": "编辑附加注意事项在脚注中重要的方法论警告之前。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "N.B. All timestamps are normalized to UTC prior to cross-station alignment.",
+        "zh": "注意：在跨站对齐之前，所有时间戳均已标准化为 UTC。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Spoken aloud as 'en bee' or 'note well', N.B. draws immediate visual focus.",
+        "zh": "大声说出“en bee”或“note well”，N.B.立即吸引视觉焦点。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "N.B. Correlation coefficients remain sensitive to extreme outliers even when n is large.",
+        "zh": "注意：即使 n 很大，相关系数仍然对极端异常值敏感。"
+      }
+    ]
+  },
+  "Q.E.D.": {
+    "ukphone": "ˌkjuː iː ˈdiː",
+    "usphone": "ˌkjuː iː ˈdiː",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "证毕"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Which was to be demonstrated; closes a formal mathematical proof."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Since both inequalities hold simultaneously, equality follows; Q.E.D.",
+        "zh": "由于两个不等式同时成立，因此相等； Q.E.D."
+      },
+      {
+        "source": "Academic Style",
+        "en": "Many modern LaTeX journals replace Q.E.D. with the Halmos tombstone square.",
+        "zh": "许多现代 LaTeX 期刊取代了 Q.E.D。与哈尔莫斯墓碑广场。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Every step of the induction closes cleanly at the base and inductive case. Q.E.D.",
+        "zh": "Every step of the induction closes cleanly at the base and inductive case. Q.E.D."
+      },
+      {
+        "source": "Academic Style",
+        "en": "Euclid popularized the Greek precursor that Latin translators rendered as Q.E.D.",
+        "zh": "欧几里得普及了希腊语的先驱，拉丁语译者将其译为 Q.E.D。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Reviewers check whether the final line genuinely satisfies the theorem statement before Q.E.D.",
+        "zh": "审阅者在 Q.E.D 之前检查最后一行是否真正满足定理陈述。"
+      }
+    ]
+  },
+  "sic": {
+    "ukphone": "sɪk",
+    "usphone": "sɪk",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "原文如此"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Thus / so written; signals a quoted error or unusual spelling belongs to the original source."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "The 1923 report noted 'the phenomonon [sic] persisted across three winters.'",
+        "zh": "1923 年的报告指出“这种现象[原文如此]持续了三个冬天。”"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Writers place [sic] inside square brackets to avoid attributing source typos to themselves.",
+        "zh": "作者将 [原文如此] 放在方括号内，以避免将源拼写错误归咎于自己。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Use sic sparingly and only when preserving an exact historical or legal quotation.",
+        "zh": "仅在保留准确的历史或法律引文时才谨慎使用原文。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "In peer review quotes, [sic] clarifies verbatim fidelity to the submitted manuscript.",
+        "zh": "在同行评审引用中，[原文如此]澄清了对所提交手稿的逐字忠实度。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Properly italicized, [sic] prevents copyeditors from silently 'correcting' original wording.",
+        "zh": "适当的斜体，[原文如此]可以防止文案编辑默默地“纠正”原始措辞。"
+      }
+    ]
+  },
+  "ca.": {
+    "ukphone": "ˈsɜːkə",
+    "usphone": "ˈsɜːrkə",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "大约 / 约于"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Around / approximately; prefixes uncertain historical dates or approximate quantities."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Early Babylonian astronomical tablets date from ca. 1800 BCE.",
+        "zh": "早期巴比伦天文泥板的历史可追溯至大约公元 100 年。公元前 1800 年。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Use ca. or c. before approximate years when exact chronological bounds are unknown.",
+        "zh": "使用约。或c。在大约几年之前，确切的时间范围未知。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "The basin formed ca. 3.9 billion years ago during the Late Heavy Bombardment.",
+        "zh": "该盆地形成约。 39 亿年前的晚期猛烈轰炸期间。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Unlike approx., ca. is strongly standard in historiography and archaeology.",
+        "zh": "与约，约不同。在史学和考古学中具有很强的标准。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Archival records place the manuscript composition at ca. 1450–1465.",
+        "zh": "档案记录显示手稿的构成约为。 1450–1465。"
+      }
+    ]
+  },
+  "p.": {
+    "ukphone": "piː",
+    "usphone": "piː",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "第……页（单页）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Page (singular); precedes a single cited page number."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Popper states the demarcation criterion explicitly (1959, p. 40).",
+        "zh": "波普尔明确地阐述了划分标准（1959，第 40 页）。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Always use a single p. for one page and pp. for a multi-page span.",
+        "zh": "始终使用单个 p。对于一页，页数对于多页跨度。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Direct quotations in APA and MLA styles require exact p. locator numbers.",
+        "zh": "APA 和 MLA 风格的直接引用需要精确的 p。定位器号码。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "See the operational definition summarized in the appendix (p. 112).",
+        "zh": "请参阅附录（第 112 页）中总结的操作定义。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "In footnote formatting, p. precedes the numeral separated by a non-breaking space.",
+        "zh": "在脚注格式中，第 14 页。数字前面用不间断空格分隔。"
+      }
+    ]
+  },
+  "pp.": {
+    "ukphone": "ˌpiː ˈpiː",
+    "usphone": "ˌpiː ˈpiː",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "第……页（多页范围）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Pages (plural); precedes a continuous range or non-contiguous list of pages."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "The mathematical derivation occupies pp. 214–219 of the supplementary monograph.",
+        "zh": "数学推导占据了补充专着的第 214-219 页。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Journal bibliography entries specify article spans with en-dashes, e.g., pp. 12–28.",
+        "zh": "期刊参考书目条目用破折号指定文章跨度，例如第 12-28 页。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Readers confuse pp. with p. when citing a single page—reserve pp. strictly for two or more.",
+        "zh": "读者将 pp. 与 p. 混淆。当引用单页时——严格保留页数为两页或更多页。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Methods are detailed in Section 3 (pp. 5–9) alongside complete code listings.",
+        "zh": "第 3 节（第 5-9 页）详细介绍了方法以及完整的代码清单。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Use pp. cleanly with an en-dash rather than a hyphen for published page spans.",
+        "zh": "对于已发布的页面跨度，请干净地使用 pp. 和短破折号，而不是连字符。"
+      }
+    ]
+  },
+  "f.": {
+    "ukphone": "ef",
+    "usphone": "ef",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "及下页（单页）"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "And the following page; extends a citation by exactly one subsequent page."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "A reference to p. 88f. covers pages 88 and 89.",
+        "zh": "参考 p. 88f。涵盖第 88 和 89 页。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Modern style guides favor explicit spans (pp. 88–89) over f. for automated parsing.",
+        "zh": "现代风格指南偏爱显式跨度（第 88-89 页）而不是 f。用于自动解析。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "German and older English scholarship still uses f. extensively in footnotes.",
+        "zh": "德语和更古老的英语学术界仍然使用 f。广泛地在脚注中。"
+      }
+    ]
+  },
+  "ff.": {
+    "ukphone": "ˌef ˈef",
+    "usphone": "ˌef ˈef",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "及以下数页"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "And the following pages; indicates material continuing over multiple subsequent pages."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "See p. 120ff. for the full historical taxonomy of scientific revolutions.",
+        "zh": "参见第 17 页。 120 折。科学革命的完整历史分类。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Because ff. leaves the end page unspecified, Chicago recommends exact page ranges instead.",
+        "zh": "因为ff。如果未指定结束页面，芝加哥建议使用确切的页面范围。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Readers often encounter ff. in index entries of classic textbooks.",
+        "zh": "读者经常会遇到ff。经典教科书索引条目中。"
+      }
+    ]
+  },
+  "q.v.": {
+    "ukphone": "ˌkjuː ˈviː",
+    "usphone": "ˌkjuː ˈviː",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "参见该条"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Which see; cross-references another entry or topic elsewhere in the same work."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "The term closely relates to active inference (q.v.) in computational neuroscience.",
+        "zh": "该术语与计算神经科学中的主动推理（q.v.）密切相关。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Encyclopedias use q.v. for internal cross-links before hyperlinks existed.",
+        "zh": "百科全书使用 q.v.用于超链接存在之前的内部交叉链接。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "When referring to multiple entries, scholars write qq.v. (quae vide).",
+        "zh": "当提及多个条目时，学者们会写“qq.v”。 （quae vide）。"
+      }
+    ]
+  },
+  "s.v.": {
+    "ukphone": "ˌes ˈviː",
+    "usphone": "ˌes ˈviː",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "见……词条下"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Under the word; directs readers to a specific headword inside a dictionary or lexicon."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Consult the Oxford English Dictionary, s.v. 'paradigm', for seventeenth-century attestations.",
+        "zh": "查阅《牛津英语词典》，s.v. “范式”，用于十七世纪的证明。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Philologists cite unpaginated reference works precisely using s.v. plus the headword.",
+        "zh": "语言学家精确地使用 s.v. 引用未分页的参考书。加上词条。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Plural form s.vv. points to multiple dictionary entries simultaneously.",
+        "zh": "复数形式 s.vv.同时指向多个字典条目。"
+      }
+    ]
+  },
+  "sc.": {
+    "ukphone": "ˈsɪlɪset",
+    "usphone": "ˈsɪləset",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "即 / 可理解为"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Namely / supply; clarifies an implied or omitted word inside a terse passage or quote."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "The court ruled on the second [sc. amended] statute rather than the original draft.",
+        "zh": "法院对第二项作出裁决 [sc.修改]章程而不是原来的草案。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Textual critics use sc. to fill an implicit grammatical subject without altering the quote.",
+        "zh": "文本批评家使用 sc。在不改变引文的情况下填补隐含的语法主题。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Unlike viz., sc. often supplies a missing noun or verb understood from context.",
+        "zh": "不同于即，sc。通常会提供从上下文中理解的缺失的名词或动词。"
+      }
+    ]
+  },
+  "passim": {
+    "ukphone": "ˈpæsɪm",
+    "usphone": "ˈpæsəm",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "散见于全书各处"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Throughout / here and there; marks a motif recurring widely across a cited text."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "The author critiques naive falsificationism throughout the monograph (Kuhn 1962, passim).",
+        "zh": "作者在整本专着中批评了幼稚的证伪主义（Kuhn 1962，passim）。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Rather than listing thirty scattered page numbers, bibliographies summarize them as passim.",
+        "zh": "参考书目不是列出三十个分散的页码，而是将它们总结为 passim。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Literary and historical scholarship uses passim far more frequently than STEM journals.",
+        "zh": "文学和历史学术领域使用 passim 的频率远高于 STEM 期刊。"
+      }
+    ]
+  },
+  "supra": {
+    "ukphone": "ˈsuːprə",
+    "usphone": "ˈsuːprə",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "见上文"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Above; directs readers to an earlier section, note, or cited precedent in the document."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "As established in the baseline derivation supra, variance scales linearly with n.",
+        "zh": "正如在上面的基线推导中所建立的，方差与 n 成线性比例。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Legal review articles rely heavily on supra note citations to link back to prior footnotes.",
+        "zh": "法律评论文章严重依赖前注引用来链接回之前的脚注。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "In technical papers, explicit section numbers (see Section 2) are clearer than supra.",
+        "zh": "在技​​术论文中，明确的章节编号（参见第 2 节）比上文更清晰。"
+      }
+    ]
+  },
+  "infra": {
+    "ukphone": "ˈɪnfrə",
+    "usphone": "ˈɪnfrə",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "见下文"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Below; directs readers forward to a later section, theorem, or footnote."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Robustness checks against outliers are presented in the sensitivity tests infra.",
+        "zh": "针对异常值的稳健性检查在下面的敏感性测试中介绍。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Law reviews pair supra (earlier) symmetrically with infra (later).",
+        "zh": "法律评论将上文（较早）与下文（稍后）对称配对。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Online preprints benefit from clickable hyperlinks alongside traditional infra pointers.",
+        "zh": "在线预印本受益于可点击的超链接以及传统的基础设施指针。"
+      }
+    ]
+  },
+  "ante": {
+    "ukphone": "ˈænti",
+    "usphone": "ˈænti",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "在……之前 / 上文"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "Before; indicates a date, event, or textual location preceding a reference point."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "The archival treaty was drafted ante 1789, prior to the constitutional reforms.",
+        "zh": "该档案条约是在 1789 年宪法改革之前起草的。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Bibliographic notes sometimes write 'ante' to mark passages appearing earlier in a chapter.",
+        "zh": "书目注释有时会写“ante”来标记章节中较早出现的段落。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Compare ante (before) with post (after) across chronological annotations.",
+        "zh": "按时间顺序注释比较前（之前）和后（之后）。"
+      }
+    ]
+  },
+  "post": {
+    "ukphone": "pəʊst",
+    "usphone": "poʊst",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "在……之后 / 后文"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "After; marks a time point or analysis occurring subsequent to a reference event."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "EEG delta power increases markedly post sleep deprivation during recovery nights.",
+        "zh": "在恢复夜间睡眠不足后，脑电图增量功率显着增加。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Pre- vs. post-intervention comparisons remain standard in quasi-experimental designs.",
+        "zh": "干预前与干预后的比较在准实验设计中仍然是标准的。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Chronological tables mark events post 1950 to isolate modern instrumental records.",
+        "zh": "年表标记了 1950 年后的事件，以隔离现代乐器记录。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Authors inspect residual drift both before and post calibration.",
+        "zh": "作者在校准之前和之后检查残余漂移。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Follow-up surveys collected six months post discharge measure longitudinal retention.",
+        "zh": "出院后六个月收集的后续调查测量纵向保留。"
+      }
+    ]
+  },
+  "ad hoc": {
+    "ukphone": "ˌæd ˈhɒk",
+    "usphone": "ˌæd ˈhɑːk",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "临时的 / 针对特定目的的"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "For this specific purpose; describes a bespoke fix or hypothesis not generalizable broadly."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Reviewers criticized the ad hoc exclusion threshold as lacking theoretical justification.",
+        "zh": "评论家批评临时排除阈值缺乏理论依据。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Auxiliary ad hoc hypotheses weaken falsifiability when added only to save a theory.",
+        "zh": "当添加辅助临时假设只是为了保存理论时，会削弱可证伪性。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "The team convened an ad hoc committee to audit data integrity.",
+        "zh": "该团队召集了一个特设委员会来审核数据完整性。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Principled regularization replaces brittle ad hoc heuristics during model tuning.",
+        "zh": "有原则的正则化取代了模型调整过程中脆弱的临时启发式方法。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "In software and stats, ad hoc scripts solve immediate one-off diagnostic tasks.",
+        "zh": "在软件和统计中，临时脚本可以解决即时的一次性诊断任务。"
+      }
+    ]
+  },
+  "a priori": {
+    "ukphone": "ˌeɪ praɪˈɔːraɪ",
+    "usphone": "ˌɑː priˈɔːri",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "先验的 / 理论推导先于经验的"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "From the former; reasoned independently of or prior to empirical observation."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Sample size targets must be computed a priori during power analysis before collecting data.",
+        "zh": "在收集数据之前，必须在功效分析期间先验计算样本量目标。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "We specified primary and secondary endpoints a priori in the preregistration protocol.",
+        "zh": "我们在预注册协议中预先指定了主要和次要终点。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "In epistemology, mathematical truths are often treated as justified a priori.",
+        "zh": "在认识论中，数学真理通常被视为先验合理的。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Bayesian models encode domain assumptions explicitly through a priori distributions.",
+        "zh": "贝叶斯模型通过先验分布明确地编码域假设。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Contrast a priori hypotheses with post hoc exploratory discoveries.",
+        "zh": "将先验假设与事后探索性发现进行对比。"
+      }
+    ]
+  },
+  "a posteriori": {
+    "ukphone": "ˌeɪ pɒˌstɪəriˈɔːraɪ",
+    "usphone": "ˌɑː poʊˌstɪriˈɔːri",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "后验的 / 基于经验观察的"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "From the latter; derived inductively from empirical evidence and observation."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Scientific laws are validated a posteriori through repeated empirical testing.",
+        "zh": "科学定律是通过反复的经验测试来验证的。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Unlike a priori proofs, a posteriori knowledge depends on contingent sensory data.",
+        "zh": "与先验证明不同，后验知识依赖于偶然的感官数据。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Statistical parameter estimates updated from likelihoods represent a posteriori beliefs.",
+        "zh": "根据可能性更新的统计参数估计代表后验信念。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Field researchers refine causal taxonomies a posteriori after coding transcripts.",
+        "zh": "现场研究人员在编码转录本后事后完善因果分类法。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Bayesian updating bridges a priori expectations and a posteriori observations.",
+        "zh": "贝叶斯更新连接了先验期望和后验观察。"
+      }
+    ]
+  },
+  "post hoc": {
+    "ukphone": "ˌpəʊst ˈhɒk",
+    "usphone": "ˌpoʊst ˈhɑːk",
+    "ec": [
+      {
+        "pos": "abbr.",
+        "tran": "事后的 / 检验后追加的"
+      }
+    ],
+    "ee": [
+      {
+        "pos": "abbr.",
+        "tran": "After this; describes analyses, explanations, or pairwise tests conducted after seeing results."
+      }
+    ],
+    "wfs": [],
+    "phrases": [],
+    "rel": [],
+    "examples": [
+      {
+        "source": "Academic Style",
+        "en": "Tukey HSD serves as a standard post hoc test following a significant omnibus ANOVA.",
+        "zh": "Tukey HSD 作为重要综合方差分析后的标准事后测试。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Post hoc subgroup analyses must be labeled exploratory to prevent p-hacking.",
+        "zh": "事后亚组分析必须标记为探索性，以防止 p-hacking。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Do not present post hoc rationalizations as if they were a priori hypotheses.",
+        "zh": "不要将事后合理化视为先验假设。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "The post hoc fallacy assumes temporal sequence alone proves causation.",
+        "zh": "事后谬误假设时间序列本身就可以证明因果关系。"
+      },
+      {
+        "source": "Academic Style",
+        "en": "Peer reviewers scrutinize unadjusted post hoc comparisons for inflated Type I error.",
+        "zh": "同行评审员仔细审查未经调整的事后比较，以发现夸大的 I 类错误。"
+      }
+    ]
   }
 }

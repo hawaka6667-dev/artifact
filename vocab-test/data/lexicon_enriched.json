@@ -43967,8 +43967,8 @@
     ]
   },
   "e.g.": {
-    "ukphone": "ˌiː ˈdʒiː",
-    "usphone": "ˌiː ˈdʒiː",
+    "ukphone": "ɪɡˈzɛmpli ˈɡrɑːtiə",
+    "usphone": "ɪɡˈzɛmpli ˈɡrɑːʃə",
     "ec": [
       {
         "pos": "abbr.",
@@ -44019,8 +44019,8 @@
     ]
   },
   "i.e.": {
-    "ukphone": "ˌaɪ ˈiː",
-    "usphone": "ˌaɪ ˈiː",
+    "ukphone": "ɪd ˈɛst",
+    "usphone": "ɪd ˈɛst",
     "ec": [
       {
         "pos": "abbr.",
@@ -44071,8 +44071,8 @@
     ]
   },
   "cf.": {
-    "ukphone": "ˌsiː ˈef",
-    "usphone": "ˌsiː ˈef",
+    "ukphone": "kɒnˈfɜː",
+    "usphone": "kɑːnˈfɜːr",
     "ec": [
       {
         "pos": "abbr.",
@@ -44123,8 +44123,8 @@
     ]
   },
   "et al.": {
-    "ukphone": "ˌet ˈæl",
-    "usphone": "ˌet ˈæl",
+    "ukphone": "ɛt ˈæliaɪ",
+    "usphone": "ɛt ˈæliaɪ",
     "ec": [
       {
         "pos": "abbr.",
@@ -44175,8 +44175,8 @@
     ]
   },
   "etc.": {
-    "ukphone": "ɪtˈsetərə",
-    "usphone": "ɪtˈsetərə",
+    "ukphone": "ɛt ˈsɛtərə",
+    "usphone": "ɛt ˈsɛtərə",
     "ec": [
       {
         "pos": "abbr.",
@@ -44279,8 +44279,8 @@
     ]
   },
   "ibid.": {
-    "ukphone": "ˈɪbɪd",
-    "usphone": "ˈɪbɪd",
+    "ukphone": "ɪˈbiːdɛm",
+    "usphone": "ɪˈbaɪdəm",
     "ec": [
       {
         "pos": "abbr.",
@@ -44331,8 +44331,8 @@
     ]
   },
   "op. cit.": {
-    "ukphone": "ˌɒp ˈsɪt",
-    "usphone": "ˌɑːp ˈsɪt",
+    "ukphone": "ˈɒpərə sɪˈtɑːtəʊ",
+    "usphone": "ˈɑːpərə sɪˈtɑːtoʊ",
     "ec": [
       {
         "pos": "abbr.",
@@ -44373,8 +44373,8 @@
     ]
   },
   "loc. cit.": {
-    "ukphone": "ˌlɒk ˈsɪt",
-    "usphone": "ˌlɑːk ˈsɪt",
+    "ukphone": "ˈləʊkəʊ sɪˈtɑːtəʊ",
+    "usphone": "ˈloʊkoʊ sɪˈtɑːtoʊ",
     "ec": [
       {
         "pos": "abbr.",
@@ -44415,8 +44415,8 @@
     ]
   },
   "viz.": {
-    "ukphone": "vɪz",
-    "usphone": "vɪz",
+    "ukphone": "vɪˈdiːlɪsɛt",
+    "usphone": "vɪˈdɛləsɛt",
     "ec": [
       {
         "pos": "abbr.",
@@ -44457,8 +44457,8 @@
     ]
   },
   "N.B.": {
-    "ukphone": "ˌen ˈbiː",
-    "usphone": "ˌen ˈbiː",
+    "ukphone": "ˌnəʊtə ˈbɛneɪ",
+    "usphone": "ˌnoʊtə ˈbɛni",
     "ec": [
       {
         "pos": "abbr.",
@@ -44509,8 +44509,8 @@
     ]
   },
   "Q.E.D.": {
-    "ukphone": "ˌkjuː iː ˈdiː",
-    "usphone": "ˌkjuː iː ˈdiː",
+    "ukphone": "kwɒd ˌɛræt ˌdɛmɒnˈstrændəm",
+    "usphone": "kwɑːd ˌɛræt ˌdɛmənˈstrændəm",
     "ec": [
       {
         "pos": "abbr.",
@@ -44665,8 +44665,8 @@
     ]
   },
   "p.": {
-    "ukphone": "piː",
-    "usphone": "piː",
+    "ukphone": "ˈpædʒɪnə",
+    "usphone": "ˈpædʒɪnə",
     "ec": [
       {
         "pos": "abbr.",
@@ -44717,8 +44717,8 @@
     ]
   },
   "pp.": {
-    "ukphone": "ˌpiː ˈpiː",
-    "usphone": "ˌpiː ˈpiː",
+    "ukphone": "ˈpædʒɪniː",
+    "usphone": "ˈpædʒɪniː",
     "ec": [
       {
         "pos": "abbr.",
@@ -44769,8 +44769,8 @@
     ]
   },
   "f.": {
-    "ukphone": "ef",
-    "usphone": "ef",
+    "ukphone": "ˈfəʊliəm",
+    "usphone": "ˈfoʊliəm",
     "ec": [
       {
         "pos": "abbr.",
@@ -44811,8 +44811,8 @@
     ]
   },
   "ff.": {
-    "ukphone": "ˌef ˈef",
-    "usphone": "ˌef ˈef",
+    "ukphone": "ˈfəʊliə",
+    "usphone": "ˈfoʊliə",
     "ec": [
       {
         "pos": "abbr.",
@@ -44853,8 +44853,8 @@
     ]
   },
   "q.v.": {
-    "ukphone": "ˌkjuː ˈviː",
-    "usphone": "ˌkjuː ˈviː",
+    "ukphone": "kwɒd ˈviːdeɪ",
+    "usphone": "kwɑːd ˈviːdi",
     "ec": [
       {
         "pos": "abbr.",
@@ -44895,8 +44895,8 @@
     ]
   },
   "s.v.": {
-    "ukphone": "ˌes ˈviː",
-    "usphone": "ˌes ˈviː",
+    "ukphone": "sʌb ˈvɜːbəʊ",
+    "usphone": "sʌb ˈvɜːrboʊ",
     "ec": [
       {
         "pos": "abbr.",
@@ -44937,8 +44937,8 @@
     ]
   },
   "sc.": {
-    "ukphone": "ˈsɪlɪset",
-    "usphone": "ˈsɪləset",
+    "ukphone": "ˈsɪlɪsɛt",
+    "usphone": "ˈsɪləsɛt",
     "ec": [
       {
         "pos": "abbr.",

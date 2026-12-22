@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.41.2",
-  "note": "Removed hardcoded Chinese host text and duplicate 'Latin: ...' tail next to abbr-chip badges in Academic cards; aligned English-only abbr pill formatting with project WORD_ABBR_INFO convention and added academic to BOOK_ORDER."
+  "version": "0.41.3",
+  "note": "Updated all abbreviated Academic Cat 4 entries (e.g., i.e., cf., et al., etc., vs., ibid., op. cit., loc. cit., viz., N.B., Q.E.D., p./pp., f./ff., q.v., s.v., sc.) to display the full original Latin word IPA instead of letter-by-letter spelling."
 }

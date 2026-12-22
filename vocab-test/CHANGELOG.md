@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.41.3 (2026-12-22)
+
+- Updated IPA for `21` abbreviated Academic Cat 4 entries (`e.g.`, `i.e.`, `cf.`, `et al.`, `etc.`, `vs.`, `ibid.`, `op. cit.`, `loc. cit.`, `viz.`, `N.B.`, `Q.E.D.`, `sic`, `ca.`, `p.`, `pp.`, `f.`, `ff.`, `q.v.`, `s.v.`, `sc.`) to use the full original Latin word pronunciation (e.g. `e.g.` → `/ɪɡˈzɛmpli ˈɡrɑːtiə/`, `cf.` → `/kɒnˈfɜː/`, `i.e.` → `/ɪd ˈɛst/`) instead of letter-by-letter spelling.
+
 ## v0.41.2 (2026-12-22)
 
 - Removed hardcoded Chinese `card.host` strings from `academic_deck` (replaced with English category tags: `Epistemology & Methods`, `Stats & Empirical`, `Rhetoric & Peer Review`, `Abbreviations & Latin`).

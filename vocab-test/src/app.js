@@ -8,8 +8,8 @@ import { METEO_DECK } from '../data/meteo_deck.js';
 import { ACADEMIC_DECK } from '../data/academic_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.40.0';
-import { I18N, tr } from './i18n.js?v=0.40.0';
+import { APP_VERSION } from './version.js?v=0.40.1';
+import { I18N, tr } from './i18n.js?v=0.40.1';
 import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.39.1';
 import {
   STUBBORN_FORGOT_THRESHOLD,
@@ -1560,7 +1560,7 @@ function getBaseMeaningRows(card, lex) {
     const maxLen = Math.min(6, Math.max(ecList.length, Math.min(3, cleanEe.length)));
     for (let i = 0; i < maxLen; i++) {
       const ec = ecList[i];
-      const ee = cleanEe[i] || cleanEe[0] || null;
+      const ee = cleanEe[i] || (i === 0 ? cleanEe[0] : null);
       rows.push({
         pos: ec?.pos || ee?.pos || '',
         zh: ec?.tran || (i === 0 ? card.zh : ''),
@@ -1622,13 +1622,34 @@ function buildUnifiedMeaningRows(card, lex) {
   const contentScope = state.interpContentScope || 'middle';
   const interpLang = state.interpLang || 'zh_en';
 
-  return pool.slice(0, countLimit).map((r) => {
+  const seen = new Set();
+  const rendered = [];
+  for (const r of pool) {
     const zh = condenseSenseText(r.zh, contentScope, false);
     const en = condenseSenseText(r.en, contentScope, true);
-    if (interpLang === 'zh' && zh) return { ...r, zh, en: '' };
-    if (interpLang === 'en' && en) return { ...r, zh: '', en };
-    return { ...r, zh, en };
-  });
+    let out;
+    if (interpLang === 'zh') {
+      if (!zh) continue;
+      out = { ...r, zh, en: '' };
+    } else if (interpLang === 'en') {
+      if (!en) continue;
+      out = { ...r, zh: '', en };
+    } else {
+      if (!zh && !en) continue;
+      out = { ...r, zh, en };
+    }
+    const sig =
+      interpLang === 'en'
+        ? en.toLowerCase().replace(/\s+/g, ' ').trim()
+        : interpLang === 'zh'
+        ? zh.replace(/\s+/g, '').trim()
+        : `${zh.replace(/\s+/g, '').trim()}|${en.toLowerCase().replace(/\s+/g, ' ').trim()}`;
+    if (sig && seen.has(sig)) continue;
+    if (sig) seen.add(sig);
+    rendered.push(out);
+    if (rendered.length >= countLimit) break;
+  }
+  return rendered.length ? rendered : pool.slice(0, 1);
 }
 
 function renderInterpOptionsPanel(card, hostEl, lang) {

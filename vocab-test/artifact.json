@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.40.0",
-  "note": "Added the 105-card Academic Research Core deck (Epistemology & Methods, Stats & Empirical, Rhetoric & Peer Review; 866 total cards) with domain-relative cue budgets and OpenAlex/StackExchange/Wikipedia enrichment."
+  "version": "0.40.1",
+  "note": "Fixed duplicate English definition rows when ee has fewer senses than ec (e.g. EN-only mode on academic cards)."
 }

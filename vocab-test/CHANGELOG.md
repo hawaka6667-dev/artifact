@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.40.1 (2026-12-22)
+
+- Fixed duplicate English definition rows in `getBaseMeaningRows()` / `buildUnifiedMeaningRows()` where `cleanEe[0]` was reused across secondary `ec` senses, and added per-language-mode deduplication + empty-row filtering (e.g., `EN` mode no longer repeats `acad.` and `n.` with identical text).
+
 ## v0.40.0 (2026-12-22)
 
 - Added the **Academic Research Core (`学术研究核心`, 105 cards)** vocabulary book across 3 balanced categories (`35` each):

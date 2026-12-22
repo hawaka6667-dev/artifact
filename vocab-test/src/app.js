@@ -4655,11 +4655,6 @@ function renderRefView() {
       btn.addEventListener('click', () => {
         const id = btn.closest('.fb-item').dataset.fbId;
         state.appAuditNotes = (state.appAuditNotes || []).filter((n) => n.id !== id);
-        if (id === 'audit:roadmap:anime-voice') {
-          state.dismissedBuiltinAuditIds = [
-            ...new Set([...(state.dismissedBuiltinAuditIds || []), id]),
-          ];
-        }
         state.feedbackNotes = state.appAuditNotes;
         saveState(state);
         renderRefView();

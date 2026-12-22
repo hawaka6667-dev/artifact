@@ -12,32 +12,6 @@ const DAY_MS = 86400_000;
 export const STUBBORN_FORGOT_THRESHOLD = 3;
 export const STUBBORN_FUZZY_THRESHOLD = 4;
 
-const BUILTIN_AUDIT_NOTES = [
-  {
-    id: 'audit:roadmap:anime-voice',
-    category: 'TTS & Audio Cache',
-    severity: 'Needs Improvement',
-    text: 'Roadmap: add a verifiable original anime-style voice. Changing pitch/rate on Kokoro does not qualify. Require a legally authorized original voice sample, an actually distinct generated voice asset, coverage/fallback validation, and honest UI wording that does not imitate a real actor or character.',
-    dayKey: '2026-12-22',
-    done: false,
-    builtin: true,
-  },
-];
-
-function createBuiltinAuditNotes(dismissedIds = []) {
-  const dismissed = new Set(Array.isArray(dismissedIds) ? dismissedIds : []);
-  return BUILTIN_AUDIT_NOTES.filter((note) => !dismissed.has(note.id)).map((note) => ({ ...note }));
-}
-
-function mergeBuiltinAuditNotes(notes, dismissedIds = []) {
-  const userNotes = Array.isArray(notes) ? notes : [];
-  const existingIds = new Set(userNotes.map((note) => note?.id).filter(Boolean));
-  return [
-    ...userNotes,
-    ...createBuiltinAuditNotes(dismissedIds).filter((note) => !existingIds.has(note.id)),
-  ];
-}
-
 export const INTRADAY_CONFIG = {
   forgotPassesRequired: 2,
   fuzzyPassesRequired: 1,
@@ -110,9 +84,8 @@ export function createDefaultState() {
     voiceMode: 'kokoro-warm',
     progress: {},
     intraday: [],
-    appAuditNotes: createBuiltinAuditNotes(),
+    appAuditNotes: [],
     feedbackNotes: [],
-    dismissedBuiltinAuditIds: [],
     customCards: [],
     customLexicon: {},
     customCorpusEnriched: {},
@@ -142,10 +115,6 @@ export function loadState(now = Date.now()) {
       : Array.isArray(parsed?.feedbackNotes)
       ? parsed.feedbackNotes
       : [];
-    const dismissedBuiltinAuditIds = Array.isArray(parsed?.dismissedBuiltinAuditIds)
-      ? parsed.dismissedBuiltinAuditIds.filter((id) => typeof id === 'string')
-      : [];
-    const mergedAuditNotes = mergeBuiltinAuditNotes(rawAudit, dismissedBuiltinAuditIds);
     const legacyBlur = typeof parsed?.zhBlurLevel === 'number' ? Math.round(parsed.zhBlurLevel) : 2;
     const migratedTrans = ['hide', 'veil', 'show'].includes(parsed?.zhTransMode)
       ? parsed.zhTransMode
@@ -224,9 +193,8 @@ export function loadState(now = Date.now()) {
         : 'kokoro-warm',
       progress: parsed?.progress && typeof parsed.progress === 'object' ? parsed.progress : {},
       intraday: rawIntraday.filter((item) => item && item.id && item.dayKey === today),
-      appAuditNotes: mergedAuditNotes,
-      feedbackNotes: mergedAuditNotes,
-      dismissedBuiltinAuditIds,
+      appAuditNotes: rawAudit,
+      feedbackNotes: rawAudit,
       customCards: Array.isArray(parsed?.customCards) ? parsed.customCards : [],
       customLexicon: parsed?.customLexicon && typeof parsed.customLexicon === 'object' ? parsed.customLexicon : {},
       customCorpusEnriched:

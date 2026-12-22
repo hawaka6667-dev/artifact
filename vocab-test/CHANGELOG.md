@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added an in-app Dev Audit roadmap entry for a genuine anime-style voice, with explicit legal, asset-distinctness, fallback, and truthful-labeling acceptance criteria.
+
 ## v0.40.3 (2026-12-22)
 
 - Corrected the misleading `v0.40.2` "anime heroine" claim: that release only changed playback rate/pitch and did not contain an anime voice asset.

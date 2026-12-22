@@ -8,8 +8,8 @@ import { METEO_DECK } from '../data/meteo_deck.js';
 import { ACADEMIC_DECK } from '../data/academic_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.41.5';
-import { I18N, tr } from './i18n.js?v=0.41.5';
+import { APP_VERSION } from './version.js?v=0.41.6';
+import { I18N, tr } from './i18n.js?v=0.41.6';
 import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.39.1';
 import {
   STUBBORN_FORGOT_THRESHOLD,
@@ -424,7 +424,7 @@ function getCardAbbrBadgeText(card, lang) {
   if (!card) return '';
   if (card.abbrSource) {
     const eqIdx = card.abbrSource.indexOf(' = ');
-    if (eqIdx > 0) return card.abbrSource.slice(eqIdx + 3).trim();
+    if (eqIdx > 0) return card.abbrSource.slice(0, eqIdx).trim();
     return '';
   }
   if (card.abbr) {
@@ -2802,9 +2802,9 @@ function renderCurrentCard() {
     }
     $('#card-subprompt').classList.remove('hidden');
   } else {
-    promptEl.textContent = card.word;
-    const abbrText = getCardAbbrBadgeText(card, lang);
-    const abbrChip = abbrText ? `<span class="abbr-chip">${escapeHtml(abbrText)}</span>` : '';
+    const { title: promptTitle, abbrChip: promptAbbr } = getDeckTitleAndAbbr(card, lang);
+    promptEl.textContent = promptTitle;
+    const abbrChip = promptAbbr ? `<span class="abbr-chip">${escapeHtml(promptAbbr)}</span>` : '';
     let tailText = '';
     if (stage === 'detail' && card.kind === 'star') {
       tailText = `${card.bayerShort} · mag ${card.mag}`;

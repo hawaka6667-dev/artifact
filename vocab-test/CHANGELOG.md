@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.41.6 (2026-12-22)
+
+- Swapped the Study view card header (`#card-prompt` / `#card-subprompt`) for abbreviation cards via `getDeckTitleAndAbbr()`: the **full original Latin word** is now the main title (`exempli gratia`, `id est`, `confer`, etc.) and the **abbreviation** sits in the inline `.abbr-chip` pill (`e.g.`, `i.e.`, `cf.`, etc.). Example sentences remain untouched.
+
 ## v0.41.5 (2026-12-22)
 
 - Switched Academic Cat 4 Deck Grid & List headers to display the **original full word as the title** (`exempli gratia`, `id est`, `confer`, `versus`, `ibidem`, etc.) with the **abbreviation inline on the right** (`e.g.`, `i.e.`, `cf.`, `vs.`, `ibid.`)—no extra line and no `=` sign. Unabbreviated Latin phrases (`passim`, `ad hoc`, `a priori`, etc.) omit redundant pills.

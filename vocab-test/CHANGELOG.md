@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.41.15 (2026-12-23)
+
+- Corrected the `parenthesized modulo` card so its main rendered symbol is only `\pmod{m}`, not the full `a \equiv b \pmod{m}` example formula.
+
 ## v0.41.14 (2026-12-23)
 
 - Audited the missing trigonometric family exposed by `crd` and added 20 cards: the six circular functions, `arcsin/arccos/arctan`, `sinh/cosh/tanh`, plus versed, coversed, haversine, hacoversine, exsecant, excosecant, vercosine, and covercosine.

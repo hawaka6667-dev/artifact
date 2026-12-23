@@ -3460,7 +3460,7 @@ export const LATEX_DECK = [
     "word": "parenthesized modulo",
     "symbol": "(mod m)",
     "renderMathMl": true,
-    "latexCmd": "a\\equiv b\\pmod{m}",
+    "latexCmd": "\\pmod{m}",
     "cloakRegex": "\\b(?:parenthesized modulo|pmod|modulus annotation|congruence modulo)\\b",
     "ipa": "/pəˈrenθəsaɪzd ˈmɒdjʊləʊ/",
     "respell": "",

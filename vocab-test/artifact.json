@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.41.14",
-  "note": "Completed the trigonometric family around crd with circular, reciprocal, inverse, hyperbolic, and historical versed/exsecant functions plus bilingual formulas."
+  "version": "0.41.15",
+  "note": "Corrected the parenthesized modulo card to display only the pmod notation rather than a complete congruence formula."
 }

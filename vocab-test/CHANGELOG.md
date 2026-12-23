@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.41.12 (2026-12-23)
+
+- Moved Deck Grid/List negated notation out of the card title block into a dedicated line below the meaning, keeping the top line for the positive symbol, command, and name.
+- Reused the compact History-style treatment for the Deck negation line and added wrapping-safe sizing for narrow cards.
+
 ## v0.41.11 (2026-12-23)
 
 - Moved Study-view `neg` notation out of the crowded card header into a dedicated first row matching the History semantic-story presentation.

@@ -2,15 +2,15 @@ import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { REGIONS_DECK } from '../data/regions_deck.js';
 import { NEURO_DECK } from '../data/neuro_deck.js';
-import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.41.11';
+import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.41.12';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { ACADEMIC_DECK } from '../data/academic_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.41.11';
+import { APP_VERSION } from './version.js?v=0.41.12';
 import { I18N, tr } from './i18n.js?v=0.41.9';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.41.11';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.41.12';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -41,8 +41,8 @@ import {
 } from './speech.js?v=0.40.3';
 import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.40.0';
 import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.39.1';
-import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.41.11';
-import { normalizeCardNeg } from './card_forms.js?v=0.41.11';
+import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.41.12';
+import { normalizeCardNeg } from './card_forms.js?v=0.41.12';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -2291,6 +2291,13 @@ function renderLatexNegStoryRow(card, lang) {
   return `<div class="etym-row neg-form-row"><span class="etym-src neg-form-label">${escapeHtml(label)}</span><span class="etym-text neg-form-text">${values}</span></div>`;
 }
 
+function renderDeckNegLine(card, lang) {
+  const content = renderLatexNegChip(card, lang, { compact: true });
+  if (!content) return '';
+  const label = lang === 'en' ? 'Negated' : '否定形式';
+  return `<div class="deck-neg-line"><span class="deck-neg-label">${escapeHtml(label)}</span><span class="deck-neg-content">${content}</span></div>`;
+}
+
 function renderCardFormulaPreview(card, lang) {
   const wrap = $('#card-formula-wrap');
   if (!wrap) return;
@@ -3721,7 +3728,7 @@ function createDeckRowElement(card, lang) {
   const abbrPillHtml = rowAbbr ? ` <code class="deck-latex-cmd deck-inline-abbr">${highlightDeckSearch(rowAbbr)}</code>` : '';
   const titleHead =
     card.kind === 'latex'
-      ? `<span class="deck-latex-badge">${renderLatexSymbolHtml(card)}</span>${renderLatexNegChip(card, lang, { compact: true })} <code class="deck-latex-cmd">${highlightDeckSearch(card.latexCmd || '')}</code> <strong>${highlightDeckSearch(card.word)}</strong>`
+      ? `<span class="deck-latex-badge">${renderLatexSymbolHtml(card)}</span> <code class="deck-latex-cmd">${highlightDeckSearch(card.latexCmd || '')}</code> <strong>${highlightDeckSearch(card.word)}</strong>`
       : `<strong>${highlightDeckSearch(rowTitle)}</strong>${abbrPillHtml}`;
   row.innerHTML = `
       <div class="deck-row-main">
@@ -3734,6 +3741,7 @@ function createDeckRowElement(card, lang) {
           ${m.prog.stubborn ? `<span class="badge badge-rose">🧱 ${escapeHtml(m.stubbornLabel)}</span>` : ''}
         </div>
         <div class="deck-row-sub">${highlightDeckSearch(subText)}</div>
+        ${renderDeckNegLine(card, lang)}
       </div>
       <div class="deck-row-actions">
         <button class="ghost-btn deck-copy-btn" type="button" data-action="copy" title="${escapeHtml(lang === 'en' ? `Copy ${copyTarget}` : `复制 ${copyTarget}`)}">⧉</button>
@@ -3770,7 +3778,6 @@ function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
     card.kind === 'latex'
       ? `<span class="deck-tile-sym">${renderLatexSymbolHtml(card)}</span>
          <div class="deck-tile-title-block">
-           ${renderLatexNegChip(card, lang, { compact: true })}
            <code class="deck-latex-cmd deck-tile-cmd">${highlightDeckSearch(card.latexCmd || '')}</code>
            <strong class="deck-tile-word">${highlightDeckSearch(card.word)}</strong>
          </div>`
@@ -3793,6 +3800,7 @@ function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
       <div class="deck-tile-body">
         <div class="deck-tile-head">${headHtml}</div>
         <div class="deck-tile-meaning" title="${escapeHtml(m.displayMeaning || '')}">${highlightDeckSearch(m.displayMeaning || '')}</div>
+        ${renderDeckNegLine(card, lang)}
         ${pillsHtml}
       </div>
       <div class="deck-tile-quick">

@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.41.11",
-  "note": "Moved negated relation notation into its own History-style Study row and fixed composed \\\\not LaTeX rendering plus redundant negation glyphs."
+  "version": "0.41.12",
+  "note": "Moved negated notation out of Deck card title blocks into dedicated lines below the meaning so positive and negated commands no longer crowd the top."
 }

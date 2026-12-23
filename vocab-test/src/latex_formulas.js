@@ -1259,6 +1259,11 @@ export const LATEX_FORMULAS = {
     { tex: '\\det(A)=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\prod_{i=1}^{n}a_{i,\\sigma(i)}', en: 'Determinant contrast: each permutation term carries its sign', zh: '行列式对照：每个排列项额外乘上置换符号' },
     { tex: '\\operatorname{perm}\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad+bc', en: 'Permanent of a two-by-two matrix', zh: '二阶矩阵永久式计算公式' },
   ],
+  'chord function': [
+    { tex: '\\operatorname{crd}(\\alpha)=120\\sin(\\alpha/2)', en: 'Ptolemaic chord function for a circle normalized to radius 60', zh: '托勒密弦表：半径取 60 时 crd(α)=120 sin(α/2)' },
+    { tex: '\\operatorname{crd}(\\alpha)=2R\\sin(\\alpha/2)', en: 'General chord length from a radius R and central angle alpha', zh: '半径 R、圆心角 α 所对应的一般弦长公式' },
+    { tex: '\\operatorname{crd}(\\alpha)^2=2R^2(1-\\cos\\alpha)', en: 'Equivalent squared chord identity from the cosine rule', zh: '由余弦定理得到的弦长平方恒等式' },
+  ],
   'plain matrix': [
     { tex: 'A = \\begin{matrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{matrix}', en: 'Matrix body without enclosing delimiters', zh: '无括号矩阵环境：只排版矩阵元素，不自动添加定界符' },
     { tex: '\\left(\\begin{matrix} 1 & 0 \\\\ 0 & 1 \\end{matrix}\\right)', en: 'Plain matrix nested inside custom delimiters', zh: '配合 \\left...\\right 为普通矩阵添加任意定界符' },

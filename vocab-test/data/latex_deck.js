@@ -3647,6 +3647,24 @@ export const LATEX_DECK = [
     "host": "线性代数、概率与 ML",
     "freqTier": "high",
     "order": 205
+  },
+  {
+    "id": "latex:chord-function",
+    "run": 4,
+    "kind": "latex",
+    "word": "chord function",
+    "symbol": "crd(α)",
+    "renderMathMl": true,
+    "latexCmd": "\\operatorname{crd}(\\alpha)",
+    "cloakRegex": "\\b(?:crd|chord function|chord length)\\b",
+    "ipa": "/kɔːd ˈfʌŋkʃən/",
+    "respell": "",
+    "zh": "弦函数（圆心角所对的弦长）",
+    "en": "The chord-length function giving the chord subtended by a central angle; with radius 60, crd(alpha) = 120 sin(alpha/2).",
+    "catalogType": "Trigonometry · Circular Geometry",
+    "host": "函数、微积分与优化",
+    "freqTier": "domain",
+    "order": 206
   }
 ];
 
@@ -3722,6 +3740,7 @@ export function getLatexCategory(card) {
     'latex:limit-inferior',
     'latex:laplacian-operator',
     'latex:prime-derivative',
+    'latex:chord-function',
   ]);
   if (
     (order >= 94 && order <= 97) ||
@@ -3774,6 +3793,18 @@ for (const card of LATEX_DECK) {
 }
 
 export const LATEX_CAT4_LEXICON = {
+  'chord function': {
+    ec: [{ pos: 'func.', tran: '弦函数（圆心角对应弦长）' }],
+    ee: [{ pos: 'func.', tran: '\\operatorname{crd}(\\alpha) — Chord length subtended by a central angle \\alpha.' }],
+    examples: [
+      { source: 'LaTeX Spec', en: 'Use \\operatorname{crd}(\\alpha) to typeset crd as an upright historical operator.', zh: '使用 \\operatorname{crd}(\\alpha) 让历史弦函数名称 crd 保持正体。' },
+      { source: 'Math History', en: 'Ptolemy normalized a circle to radius 60, so a chord table gives \\operatorname{crd}(\\alpha)=120\\sin(\\alpha/2).', zh: '托勒密把圆半径规范为 60，因此弦表满足 crd(α)=120 sin(α/2)。' },
+      { source: 'Math Usage', en: 'For a circle of radius R, \\operatorname{crd}(\\alpha)=2R\\sin(\\alpha/2) relates the ancient chord function to modern sine.', zh: '半径为 R 的圆中，crd(α)=2R sin(α/2) 把古代弦函数与现代正弦联系起来。' },
+    ],
+    etym: [
+      { source: 'History', text: "Ancient Greek and Hellenistic astronomers tabulated chords before modern sine tables; Ptolemy's Almagest used a normalized radius of 60, making the standard factor 120." },
+    ],
+  },
   'matrix permanent': {
     ec: [{ pos: 'op.', tran: '矩阵永久式（perm(A)）' }],
     ee: [{ pos: 'op.', tran: '\\operatorname{perm}(A) — Sum of all permutation products without the determinant sign factor.' }],

@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.41.12",
-  "note": "Moved negated notation out of Deck card title blocks into dedicated lines below the meaning so positive and negated commands no longer crowd the top."
+  "version": "0.41.13",
+  "note": "Added the historical chord function crd(alpha) with the radius-60 formula, general-radius identity, bilingual examples, and live MathML previews."
 }

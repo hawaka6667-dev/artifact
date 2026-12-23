@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.41.13 (2026-12-23)
+
+- Added `chord function` (`\operatorname{crd}(\alpha)`) to LaTeX Category 4, including the historical identity `crd(alpha)=120 sin(alpha/2)`, the general-radius form, and a cosine-rule identity.
+- Added English/Chinese definitions, examples, history, operator-name cloaking, live formula previews, and updated deck totals to 206 LaTeX symbols / 897 cards overall.
+
 ## v0.41.12 (2026-12-23)
 
 - Moved Deck Grid/List negated notation out of the card title block into a dedicated line below the meaning, keeping the top line for the positive symbol, command, and name.

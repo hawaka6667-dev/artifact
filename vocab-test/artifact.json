@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.41.10",
-  "note": "Promoted negated relation forms beside the positive symbol and expanded coverage to comparisons, equivalence, existence, implication, arrows, parallelism, and divisibility."
+  "version": "0.41.11",
+  "note": "Moved negated relation notation into its own History-style Study row and fixed composed \\\\not LaTeX rendering plus redundant negation glyphs."
 }

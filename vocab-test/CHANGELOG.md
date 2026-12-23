@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.41.11 (2026-12-23)
+
+- Moved Study-view `neg` notation out of the crowded card header into a dedicated first row matching the History semantic-story presentation.
+- Removed the redundant CSS `¬` prefix from negation chips and made `\not\<relation>` use native slash-overlay MathML even when a neg form has no explicit `symbol`.
+
 ## v0.41.10 (2026-12-23)
 
 - Promoted each LaTeX `neg` form to the front of Study, Deck Grid/List, and the Word Forms row so the positive and negated symbols remain visually paired.

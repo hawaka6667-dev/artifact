@@ -2,15 +2,15 @@ import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { REGIONS_DECK } from '../data/regions_deck.js';
 import { NEURO_DECK } from '../data/neuro_deck.js';
-import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.41.10';
+import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.41.11';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { ACADEMIC_DECK } from '../data/academic_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.41.10';
+import { APP_VERSION } from './version.js?v=0.41.11';
 import { I18N, tr } from './i18n.js?v=0.41.9';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.41.10';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.41.11';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -41,8 +41,8 @@ import {
 } from './speech.js?v=0.40.3';
 import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.40.0';
 import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.39.1';
-import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.41.10';
-import { normalizeCardNeg } from './card_forms.js?v=0.41.10';
+import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.41.11';
+import { normalizeCardNeg } from './card_forms.js?v=0.41.11';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -2253,6 +2253,7 @@ function renderLatexSymbolHtml(card) {
   const sym = String(card?.symbol || '').trim();
   const needsMathMl =
     Boolean(card?.renderMathMl) ||
+    /\\not(?:\s|\\|\{)/.test(cmd) ||
     /^\\(?:vec|hat|widehat|bar|overline|tilde|dot|ddot)\{/.test(cmd) ||
     /[\u0300-\u036f\u20d0-\u20ff]/.test(sym);
   if (needsMathMl && cmd) {
@@ -2273,6 +2274,21 @@ function renderLatexNegChip(card, lang, { compact = false } = {}) {
       return `<span class="latex-neg-chip" title="${escapeHtml(label)}">${symbol}${cmd}${word}</span>`;
     })
     .join('');
+}
+
+function renderLatexNegStoryRow(card, lang) {
+  const forms = normalizeCardNeg(card);
+  if (!forms.length) return '';
+  const label = lang === 'en' ? 'Negated' : '否定形式';
+  const values = forms
+    .map((form) => {
+      const symbol = renderLatexSymbolHtml(form);
+      const cmd = form.latexCmd ? `<code class="deck-latex-cmd">${escapeHtml(form.latexCmd)}</code>` : '';
+      const word = form.word ? `<span class="latex-neg-word">${escapeHtml(form.word)}</span>` : '';
+      return `<span class="latex-neg-entry">${symbol}${cmd}${word}</span>`;
+    })
+    .join('');
+  return `<div class="etym-row neg-form-row"><span class="etym-src neg-form-label">${escapeHtml(label)}</span><span class="etym-text neg-form-text">${values}</span></div>`;
 }
 
 function renderCardFormulaPreview(card, lang) {
@@ -2570,13 +2586,14 @@ function renderEnglishSemanticStory(wrap, stories, card) {
       return `<div class="etym-row"><span class="etym-src">${sourceHtml}</span><span class="etym-text">${escapeHtml(String(story.text).trim())}</span></div>`;
     })
     .join('');
-  if (!rowsHtml) {
+  const negRowHtml = renderLatexNegStoryRow(card, uiLang());
+  if (!negRowHtml && !rowsHtml) {
     wrap.classList.add('hidden');
     wrap.innerHTML = '';
     return;
   }
   wrap.classList.remove('hidden');
-  wrap.innerHTML = `<div class="etym-list">${rowsHtml}</div>`;
+  wrap.innerHTML = `<div class="etym-list">${negRowHtml}${rowsHtml}</div>`;
   wrap.querySelectorAll('.etym-text').forEach((el) => {
     linkifyArtifactTerms(el, {
       excludeWords: [card.word, ...String(card.word || '').split(/[\s-]+/)],
@@ -2831,8 +2848,7 @@ function renderCurrentCard() {
       promptEl.classList.add('card-latex-sym');
       const cmdHtml = card.latexCmd ? `<code class="latex-cmd-chip" title="LaTeX command">${escapeHtml(card.latexCmd)}</code>` : '';
       const wordHtml = `<strong class="latex-en-word">${escapeHtml(card.word)}</strong>`;
-      const negHtml = renderLatexNegChip(card, lang);
-      $('#card-subprompt').innerHTML = [negHtml, cmdHtml, wordHtml].filter(Boolean).join(' ');
+      $('#card-subprompt').innerHTML = [cmdHtml, wordHtml].filter(Boolean).join(' ');
     }
     $('#card-subprompt').classList.remove('hidden');
   } else {
@@ -2935,8 +2951,7 @@ function renderCurrentCard() {
         fetchAndRenderEnglishSemanticStory(card, etymWrap);
       }
     } else {
-      etymWrap.classList.add('hidden');
-      etymWrap.innerHTML = '';
+      renderEnglishSemanticStory(etymWrap, [], card);
     }
 
   }

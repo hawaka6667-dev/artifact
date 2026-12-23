@@ -2,15 +2,15 @@ import { INITIAL_DECK } from '../data/astronomy_deck.js';
 import { LUNAR_DECK } from '../data/lunar_deck.js';
 import { REGIONS_DECK } from '../data/regions_deck.js';
 import { NEURO_DECK } from '../data/neuro_deck.js';
-import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.41.9';
+import { LATEX_DECK, LATEX_CAT4_LEXICON } from '../data/latex_deck.js?v=0.41.10';
 import { CLAUDE_DECK } from '../data/claude_deck.js';
 import { METEO_DECK } from '../data/meteo_deck.js';
 import { ACADEMIC_DECK } from '../data/academic_deck.js';
 import { LEXICON } from '../data/lexicon_enriched.js';
 import { AUDIO_MANIFEST } from '../data/audio_manifest.js';
-import { APP_VERSION } from './version.js?v=0.41.9';
+import { APP_VERSION } from './version.js?v=0.41.10';
 import { I18N, tr } from './i18n.js?v=0.41.9';
-import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.39.1';
+import { getFormulasForCard, texToMathML } from './latex_formulas.js?v=0.41.10';
 import {
   STUBBORN_FORGOT_THRESHOLD,
   STUBBORN_FUZZY_THRESHOLD,
@@ -41,8 +41,8 @@ import {
 } from './speech.js?v=0.40.3';
 import { BOOK_TO_DOMAIN, DOMAIN_PROFILES, enrichDomainWord, fetchEnglishSemanticStory, fetchWordIllustrations } from './corpora.js?v=0.40.0';
 import { decodeHtmlEntities, renderRubySentenceHtml } from './reading.js?v=0.39.1';
-import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.41.9';
-import { normalizeCardNeg } from './card_forms.js?v=0.41.9';
+import { deckSearchTokens, scoreDeckSearch } from './deck_search.js?v=0.41.10';
+import { normalizeCardNeg } from './card_forms.js?v=0.41.10';
 import {
   createArtifactLinkEl,
   initArtifactLinks,
@@ -487,6 +487,9 @@ function buildTargetRegex(word, card = null) {
         ...negForms.flatMap((form) => [
           form.cloakRegex,
           form.word ? form.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\ /g, '\\s+') : '',
+          ...form.aliases
+            .filter((alias) => !alias.startsWith('\\'))
+            .map((alias) => alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\ /g, '\\s+')),
         ]),
         `\\b${escWord}\\b`,
       ].filter(Boolean);
@@ -2473,13 +2476,15 @@ function renderStage2Full(card) {
   // 3. Compact Full-Width Bottom Meta (wfs, Etymology, Word Family, Phrases) — external dicts stay cleanly in topbar popover
   const metaWrap = $('#stage2-meta-wrap');
   const metaCards = [];
-  const wfsItems = [...(lex.wfs || [])];
+  const wfsItems = [
+    ...normalizeCardNeg(card).map((form) => ({
+      name: lang === 'en' ? 'Negated' : '否定形式',
+      value: [form.symbol, form.latexCmd, form.word].filter(Boolean).join(' · '),
+    })),
+    ...(lex.wfs || []),
+  ];
   if (card.kind === 'constellation') {
     wfsItems.unshift({ name: lang === 'en' ? 'Genitive' : '属格', value: `${card.genitive} ${card.genitiveIpa || ''}`.trim() });
-  }
-  for (const form of normalizeCardNeg(card)) {
-    const value = [form.symbol, form.latexCmd, form.word].filter(Boolean).join(' · ');
-    wfsItems.push({ name: lang === 'en' ? 'Negated' : '否定形式', value });
   }
   if (wfsItems.length) {
     metaCards.push(`
@@ -2827,7 +2832,7 @@ function renderCurrentCard() {
       const cmdHtml = card.latexCmd ? `<code class="latex-cmd-chip" title="LaTeX command">${escapeHtml(card.latexCmd)}</code>` : '';
       const wordHtml = `<strong class="latex-en-word">${escapeHtml(card.word)}</strong>`;
       const negHtml = renderLatexNegChip(card, lang);
-      $('#card-subprompt').innerHTML = [cmdHtml, wordHtml, negHtml].filter(Boolean).join(' ');
+      $('#card-subprompt').innerHTML = [negHtml, cmdHtml, wordHtml].filter(Boolean).join(' ');
     }
     $('#card-subprompt').classList.remove('hidden');
   } else {
@@ -3701,7 +3706,7 @@ function createDeckRowElement(card, lang) {
   const abbrPillHtml = rowAbbr ? ` <code class="deck-latex-cmd deck-inline-abbr">${highlightDeckSearch(rowAbbr)}</code>` : '';
   const titleHead =
     card.kind === 'latex'
-      ? `<span class="deck-latex-badge">${renderLatexSymbolHtml(card)}</span> <code class="deck-latex-cmd">${highlightDeckSearch(card.latexCmd || '')}</code> <strong>${highlightDeckSearch(card.word)}</strong>${renderLatexNegChip(card, lang, { compact: true })}`
+      ? `<span class="deck-latex-badge">${renderLatexSymbolHtml(card)}</span>${renderLatexNegChip(card, lang, { compact: true })} <code class="deck-latex-cmd">${highlightDeckSearch(card.latexCmd || '')}</code> <strong>${highlightDeckSearch(card.word)}</strong>`
       : `<strong>${highlightDeckSearch(rowTitle)}</strong>${abbrPillHtml}`;
   row.innerHTML = `
       <div class="deck-row-main">
@@ -3750,9 +3755,9 @@ function createDeckTileElement(card, lang, { showCatBadge = false } = {}) {
     card.kind === 'latex'
       ? `<span class="deck-tile-sym">${renderLatexSymbolHtml(card)}</span>
          <div class="deck-tile-title-block">
-           <strong class="deck-tile-word">${highlightDeckSearch(card.word)}</strong>
+           ${renderLatexNegChip(card, lang, { compact: true })}
            <code class="deck-latex-cmd deck-tile-cmd">${highlightDeckSearch(card.latexCmd || '')}</code>
-          ${renderLatexNegChip(card, lang, { compact: true })}
+           <strong class="deck-tile-word">${highlightDeckSearch(card.word)}</strong>
          </div>`
       : `<div class="deck-tile-title-block">
            <div class="deck-tile-word-row">

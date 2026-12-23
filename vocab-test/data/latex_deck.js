@@ -704,6 +704,13 @@ export const LATEX_DECK = [
     "word": "less than or equal",
     "symbol": "≤",
     "latexCmd": "\\leq",
+    "neg": {
+      "word": "not less than or equal",
+      "symbol": "≰",
+      "latexCmd": "\\nleq",
+      "aliases": ["\\not\\leq"],
+      "cloakRegex": "not less than or equal|neither less than nor equal"
+    },
     "cloakRegex": "less than or equal",
     "ipa": "/les ðæn ɔːr ˈiːkwəl/",
     "respell": "",
@@ -721,6 +728,13 @@ export const LATEX_DECK = [
     "word": "greater than or equal",
     "symbol": "≥",
     "latexCmd": "\\geq",
+    "neg": {
+      "word": "not greater than or equal",
+      "symbol": "≱",
+      "latexCmd": "\\ngeq",
+      "aliases": ["\\not\\geq"],
+      "cloakRegex": "not greater than or equal|neither greater than nor equal"
+    },
     "cloakRegex": "greater than or equal",
     "ipa": "/ˈɡreɪtər ðæn ɔːr ˈiːkwəl/",
     "respell": "",
@@ -758,7 +772,8 @@ export const LATEX_DECK = [
     "neg": {
       "word": "not approximately equal",
       "symbol": "≉",
-      "latexCmd": "\\not\\approx",
+      "latexCmd": "\\napprox",
+      "aliases": ["\\not\\approx"],
       "cloakRegex": "not approximately equal|not approximately equivalent"
     },
     "cloakRegex": "approximately equal|approximation",
@@ -782,6 +797,7 @@ export const LATEX_DECK = [
       "word": "not identically equivalent",
       "symbol": "≢",
       "latexCmd": "\\not\\equiv",
+      "aliases": ["\\nequiv"],
       "cloakRegex": "not identically equivalent|not equivalent|incongruent"
     },
     "cloakRegex": "\\bequivalent\\b|\\bcongruent\\b",
@@ -803,8 +819,9 @@ export const LATEX_DECK = [
     "latexCmd": "\\cong",
     "neg": {
       "word": "not congruent",
-      "symbol": "≆",
-      "latexCmd": "\\not\\cong",
+      "symbol": "≇",
+      "latexCmd": "\\ncong",
+      "aliases": ["\\not\\cong"],
       "cloakRegex": "not congruent|non[- ]congruent"
     },
     "cloakRegex": "\\bcongruen(?:t|ce)\\b|isomorphic",
@@ -824,6 +841,13 @@ export const LATEX_DECK = [
     "word": "distributed as",
     "symbol": "∼",
     "latexCmd": "\\sim",
+    "neg": {
+      "word": "not similar or equivalent",
+      "symbol": "≁",
+      "latexCmd": "\\nsim",
+      "aliases": ["\\not\\sim"],
+      "cloakRegex": "not similar|not equivalent|not asymptotically equivalent"
+    },
     "cloakRegex": "distributed as|equivalence relation",
     "ipa": "/dɪˈstrɪbjuːtɪd æz/",
     "respell": "",
@@ -909,6 +933,14 @@ export const LATEX_DECK = [
     "word": "existential quantifier",
     "symbol": "∃",
     "latexCmd": "\\exists",
+    "neg": {
+      "id": "latex:non-existence-quantifier",
+      "word": "non-existence quantifier",
+      "symbol": "∄",
+      "latexCmd": "\\nexists",
+      "aliases": ["\\not\\exists", "there does not exist", "does not exist"],
+      "cloakRegex": "does not exist|non[- ]?existence"
+    },
     "cloakRegex": "existential quantifi(?:er|cation)|there exists",
     "ipa": "/ˌeɡzɪˈstenʃəl ˈkwɒntɪfaɪər/",
     "respell": "",
@@ -994,6 +1026,13 @@ export const LATEX_DECK = [
     "word": "logical implication",
     "symbol": "⟹",
     "latexCmd": "\\implies",
+    "neg": {
+      "word": "does not imply",
+      "symbol": "⇏",
+      "latexCmd": "\\nRightarrow",
+      "aliases": ["\\not\\implies", "\\not\\Rightarrow"],
+      "cloakRegex": "does not imply|not necessarily imply"
+    },
     "cloakRegex": "implication|\\bimplies\\b",
     "ipa": "/ˈlɒdʒɪkəl ˌɪmplɪˈkeɪʃən/",
     "respell": "",
@@ -1011,6 +1050,13 @@ export const LATEX_DECK = [
     "word": "if and only if",
     "symbol": "⟺",
     "latexCmd": "\\iff",
+    "neg": {
+      "word": "not if and only if",
+      "symbol": "⇎",
+      "latexCmd": "\\nLeftrightarrow",
+      "aliases": ["\\not\\iff", "\\not\\Leftrightarrow"],
+      "cloakRegex": "not if and only if|not biconditional"
+    },
     "cloakRegex": "if and only if|biconditional",
     "ipa": "/ɪf ænd ˈəʊnli ɪf/",
     "respell": "",
@@ -1033,7 +1079,7 @@ export const LATEX_DECK = [
       "word": "non-membership",
       "symbol": "∉",
       "latexCmd": "\\notin",
-      "aliases": ["not an element", "not in"],
+      "aliases": ["\\not\\in", "not an element", "not in"],
       "cloakRegex": "non[- ]?membership|not an element"
     },
     "cloakRegex": "membership|\\belement of\\b",
@@ -1073,7 +1119,8 @@ export const LATEX_DECK = [
     "neg": {
       "word": "not a subset",
       "symbol": "⊄",
-      "latexCmd": "\\not\\subset",
+      "latexCmd": "\\nsubset",
+      "aliases": ["\\not\\subset"],
       "cloakRegex": "not a (?:proper )?subset|is not subset"
     },
     "cloakRegex": "proper subset|\\bsubset\\b",
@@ -1096,7 +1143,8 @@ export const LATEX_DECK = [
     "neg": {
       "word": "not a subset or equal",
       "symbol": "⊈",
-      "latexCmd": "\\not\\subseteq",
+      "latexCmd": "\\nsubseteq",
+      "aliases": ["\\not\\subseteq"],
       "cloakRegex": "not (?:a )?subset(?: or equal)?"
     },
     "cloakRegex": "\\bsubset\\b",
@@ -1184,6 +1232,13 @@ export const LATEX_DECK = [
     "word": "maps into",
     "symbol": "→",
     "latexCmd": "\\to",
+    "neg": {
+      "word": "does not map to",
+      "symbol": "↛",
+      "latexCmd": "\\nrightarrow",
+      "aliases": ["\\not\\to", "\\not\\rightarrow"],
+      "cloakRegex": "does not map to|does not converge to"
+    },
     "cloakRegex": "codomain|converges to|limit",
     "ipa": "/mæps ˈɪntuː/",
     "respell": "",
@@ -1218,6 +1273,13 @@ export const LATEX_DECK = [
     "word": "bidirectional arrow",
     "symbol": "↔",
     "latexCmd": "\\leftrightarrow",
+    "neg": {
+      "word": "not bidirectionally related",
+      "symbol": "↮",
+      "latexCmd": "\\nleftrightarrow",
+      "aliases": ["\\not\\leftrightarrow"],
+      "cloakRegex": "not bidirectional|not bijective"
+    },
     "cloakRegex": "bidirectional|bijection",
     "ipa": "/ˌbaɪdɪˈrekʃənəl ˈærəʊ/",
     "respell": "",
@@ -1320,6 +1382,13 @@ export const LATEX_DECK = [
     "word": "parallel relation",
     "symbol": "∥",
     "latexCmd": "\\parallel",
+    "neg": {
+      "word": "not parallel",
+      "symbol": "∦",
+      "latexCmd": "\\nparallel",
+      "aliases": ["\\not\\parallel"],
+      "cloakRegex": "not parallel|non[- ]parallel"
+    },
     "cloakRegex": "\\bparallel\\b",
     "ipa": "/ˈpærəlel rɪˈleɪʃən/",
     "respell": "",
@@ -1371,6 +1440,13 @@ export const LATEX_DECK = [
     "word": "conditional bar",
     "symbol": "∣",
     "latexCmd": "\\mid",
+    "neg": {
+      "word": "does not divide",
+      "symbol": "∤",
+      "latexCmd": "\\nmid",
+      "aliases": ["\\not\\mid"],
+      "cloakRegex": "does not divide|not divisible by"
+    },
     "cloakRegex": "conditional probability|divisibility",
     "ipa": "/kənˈdɪʃənəl bɑː/",
     "respell": "",

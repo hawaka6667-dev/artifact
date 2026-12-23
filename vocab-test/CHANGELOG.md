@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.41.10 (2026-12-23)
+
+- Promoted each LaTeX `neg` form to the front of Study, Deck Grid/List, and the Word Forms row so the positive and negated symbols remain visually paired.
+- Expanded audited negated forms from `6` to `16` cards, including `≤/≰`, `≥/≱`, `∼/≁`, `∃/∄`, `⟹/⇏`, `⟺/⇎`, `→/↛`, `↔/↮`, `∥/∦`, and `∣/∤`; existing standalone negation cards keep their original IDs.
+- Added canonical negated MathML command mappings and native `\not` overlay rendering for formula previews.
+
 ## v0.41.9 (2026-12-23)
 
 - Added a structured `neg` field for LaTeX relation cards and wired its word, symbol, command, and aliases into deck search, example cloaking, Study subprompts, Deck Grid/List, and the detail “Word Forms” panel.

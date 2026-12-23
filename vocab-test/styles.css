@@ -1264,6 +1264,11 @@ html[data-card-zh-peek="1"] .zh-maskable * {
   font-weight: 600;
   color: var(--text-sub);
 }
+.latex-neg-chip:first-child {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 0;
+}
 .latex-neg-chip::before {
   content: "¬";
   color: var(--rose-fg, var(--muted));

@@ -15,18 +15,20 @@ const SYMBOL_MAP = {
   infty: '∞', partial: '∂', nabla: '∇', hbar: 'ℏ', ell: 'ℓ',
   pm: '±', mp: '∓', times: '×', div: '÷', cdot: '·', circ: '∘', diamond: '⋄', star: '⋆',
   bullet: '•', otimes: '⊗', oplus: '⊕', ominus: '⊖', oslash: '⊘', uplus: '⊎', sqcup: '⊔', sqcap: '⊓', bowtie: '⋈',
-  leq: '≤', le: '≤', geq: '≥', ge: '≥', neq: '≠', ne: '≠', approx: '≈',
+  leq: '≤', le: '≤', geq: '≥', ge: '≥', neq: '≠', ne: '≠',
+  nleq: '≰', ngeq: '≱', approx: '≈', napprox: '≉',
   prec: '≺', succ: '≻', preceq: '⪯', succeq: '⪰',
-  equiv: '≡', cong: '≅', simeq: '≃', asymp: '≍', sim: '∼', propto: '∝', ll: '≪', gg: '≫',
+  equiv: '≡', nequiv: '≢', cong: '≅', ncong: '≇', simeq: '≃', asymp: '≍', sim: '∼', nsim: '≁', propto: '∝', ll: '≪', gg: '≫',
   forall: '∀', exists: '∃', nexists: '∄', neg: '¬', land: '∧', lor: '∨',
-  implies: '⟹', iff: '⟺', nRightarrow: '⇏', models: '⊨', vdash: '⊢', coloneqq: '≔',
-  in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆', subsetneq: '⊊', supset: '⊃', supseteq: '⊇',
+  implies: '⟹', iff: '⟺', nRightarrow: '⇏', nLeftrightarrow: '⇎', models: '⊨', vdash: '⊢', coloneqq: '≔',
+  in: '∈', notin: '∉', subset: '⊂', nsubset: '⊄', subseteq: '⊆', nsubseteq: '⊈', subsetneq: '⊊', supset: '⊃', supseteq: '⊇',
   cup: '∪', cap: '∩', setminus: '∖', emptyset: '∅', varnothing: '∅',
-  to: '→', rightarrow: '→', leftarrow: '←', gets: '←', Leftarrow: '⇐', Rightarrow: '⇒', mapsto: '↦', leftrightarrow: '↔', hookrightarrow: '↪', hookleftarrow: '↩',
+  to: '→', rightarrow: '→', nrightarrow: '↛', leftarrow: '←', gets: '←', Leftarrow: '⇐', Rightarrow: '⇒',
+  mapsto: '↦', leftrightarrow: '↔', nleftrightarrow: '↮', hookrightarrow: '↪', hookleftarrow: '↩',
   triangle: '△', angle: '∠', measuredangle: '∡', bmod: 'mod', ast: '∗', star: '⋆', top: '⊤', dagger: '†', odot: '⊙', aleph: 'ℵ', Re: 'Re', Im: 'Im',
   langle: '⟨', rangle: '⟩', lfloor: '⌊', rfloor: '⌋', lceil: '⌈', rceil: '⌉',
-  lVert: '‖', rVert: '‖', Vert: '‖', lvert: '|', rvert: '|', '|': '‖', perp: '⊥', parallel: '∥',
-  therefore: '∴', because: '∵', mid: '∣',
+  lVert: '‖', rVert: '‖', Vert: '‖', lvert: '|', rvert: '|', '|': '‖', perp: '⊥', parallel: '∥', nparallel: '∦',
+  therefore: '∴', because: '∵', mid: '∣', nmid: '∤',
   cdots: '⋯', vdots: '⋮', ddots: '⋱', dots: '…', ldots: '…',
   sum: '∑', prod: '∏', int: '∫', iint: '∬', iiint: '∭', oint: '∮', oiint: '∯',
   bigcup: '⋃', bigcap: '⋂', prime: '′', '{': '{', '}': '}',
@@ -218,6 +220,12 @@ function parseMathNodes(src, stopAtRight = false) {
     const cmd = m[1];
     i += m[0].length;
 
+    if (cmd === 'not') {
+      const nextAtom = parseNextAtom();
+      return nextAtom
+        ? `<menclose notation="updiagonalstrike">${nextAtom}</menclose>`
+        : '<mo>¬</mo>';
+    }
     if (cmd === 'quad') return '<mspace width="1em"/>';
     if (cmd === 'qquad') return '<mspace width="2em"/>';
     if (cmd === 'left') {

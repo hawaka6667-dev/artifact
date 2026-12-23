@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.41.13",
-  "note": "Added the historical chord function crd(alpha) with the radius-60 formula, general-radius identity, bilingual examples, and live MathML previews."
+  "version": "0.41.14",
+  "note": "Completed the trigonometric family around crd with circular, reciprocal, inverse, hyperbolic, and historical versed/exsecant functions plus bilingual formulas."
 }

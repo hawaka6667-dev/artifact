@@ -321,7 +321,7 @@ function parseMathNodes(src, stopAtRight = false) {
       i = n1;
       return `<mspace width="0.5em"/><mo stretchy="false" form="prefix" lspace="0em" rspace="0em">(</mo><mo lspace="0em" rspace="0.28em">mod</mo><mrow>${parseMathNodes(arg)}</mrow><mo stretchy="false" form="postfix" lspace="0em" rspace="0em">)</mo>`;
     }
-    if (['lim', 'limsup', 'liminf', 'sup', 'inf', 'max', 'min', 'sin', 'cos', 'exp', 'log', 'ln', 'det', 'gcd', 'ker', 'dim', 'rank', 'tr', 'sgn', 'Pr', 'Var', 'Cov', 'arg min', 'argmin', 'argmax'].includes(cmd)) {
+    if (['lim', 'limsup', 'liminf', 'sup', 'inf', 'max', 'min', 'sin', 'cos', 'tan', 'cot', 'sec', 'csc', 'arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'tanh', 'exp', 'log', 'ln', 'det', 'gcd', 'ker', 'dim', 'rank', 'tr', 'sgn', 'Pr', 'Var', 'Cov', 'arg min', 'argmin', 'argmax'].includes(cmd)) {
       const isOp = UNDEROVER_OPS.has(cmd);
       const disp = cmd === 'limsup' ? 'lim sup' : cmd === 'liminf' ? 'lim inf' : cmd;
       return attachScripts(`<mo lspace="0" rspace="0.16em">${escXml(disp)}</mo>`, isOp ? cmd : '');
@@ -1263,6 +1263,86 @@ export const LATEX_FORMULAS = {
     { tex: '\\operatorname{crd}(\\alpha)=120\\sin(\\alpha/2)', en: 'Ptolemaic chord function for a circle normalized to radius 60', zh: '托勒密弦表：半径取 60 时 crd(α)=120 sin(α/2)' },
     { tex: '\\operatorname{crd}(\\alpha)=2R\\sin(\\alpha/2)', en: 'General chord length from a radius R and central angle alpha', zh: '半径 R、圆心角 α 所对应的一般弦长公式' },
     { tex: '\\operatorname{crd}(\\alpha)^2=2R^2(1-\\cos\\alpha)', en: 'Equivalent squared chord identity from the cosine rule', zh: '由余弦定理得到的弦长平方恒等式' },
+  ],
+  'sine function': [
+    { tex: '\\sin^2 x+\\cos^2 x=1', en: 'Unit-circle Pythagorean identity', zh: '单位圆毕达哥拉斯恒等式' },
+    { tex: '\\sin(a+b)=\\sin a\\cos b+\\cos a\\sin b', en: 'Sine angle-addition formula', zh: '正弦和角公式' },
+  ],
+  'cosine function': [
+    { tex: '\\cos^2 x+\\sin^2 x=1', en: 'Unit-circle Pythagorean identity', zh: '单位圆毕达哥拉斯恒等式' },
+    { tex: '\\cos(a-b)=\\cos a\\cos b+\\sin a\\sin b', en: 'Cosine angle-difference formula', zh: '余弦差角公式' },
+  ],
+  'tangent function': [
+    { tex: '\\tan x=\\frac{\\sin x}{\\cos x}', en: 'Tangent as sine divided by cosine', zh: '正切等于正弦与余弦之比' },
+    { tex: '1+\\tan^2 x=\\sec^2 x', en: 'Tangent-secant Pythagorean identity', zh: '正切与正割的平方恒等式' },
+  ],
+  'cotangent function': [
+    { tex: '\\cot x=\\frac{\\cos x}{\\sin x}=\\frac{1}{\\tan x}', en: 'Cotangent reciprocal and ratio definitions', zh: '余切的倒数与比值定义' },
+    { tex: '1+\\cot^2 x=\\csc^2 x', en: 'Cotangent-cosecant Pythagorean identity', zh: '余切与余割的平方恒等式' },
+  ],
+  'secant function': [
+    { tex: '\\sec x=\\frac{1}{\\cos x}', en: 'Secant as reciprocal cosine', zh: '正割是余弦的倒数' },
+    { tex: '\\sec^2 x-\\tan^2 x=1', en: 'Secant-tangent Pythagorean identity', zh: '正割与正切的平方恒等式' },
+  ],
+  'cosecant function': [
+    { tex: '\\csc x=\\frac{1}{\\sin x}', en: 'Cosecant as reciprocal sine', zh: '余割是正弦的倒数' },
+    { tex: '\\csc^2 x-\\cot^2 x=1', en: 'Cosecant-cotangent Pythagorean identity', zh: '余割与余切的平方恒等式' },
+  ],
+  'inverse sine': [
+    { tex: '\\arcsin(\\sin x)=x\\quad (-\\pi/2\\le x\\le\\pi/2)', en: 'Principal inverse-sine branch', zh: '反正弦的主值区间恒等式' },
+    { tex: '\\frac{d}{dx}\\arcsin x=\\frac{1}{\\sqrt{1-x^2}}', en: 'Derivative of inverse sine', zh: '反正弦导数公式' },
+  ],
+  'inverse cosine': [
+    { tex: '\\arccos(\\cos x)=x\\quad (0\\le x\\le\\pi)', en: 'Principal inverse-cosine branch', zh: '反余弦的主值区间恒等式' },
+    { tex: '\\frac{d}{dx}\\arccos x=-\\frac{1}{\\sqrt{1-x^2}}', en: 'Derivative of inverse cosine', zh: '反余弦导数公式' },
+  ],
+  'inverse tangent': [
+    { tex: '\\arctan(\\tan x)=x\\quad (-\\pi/2<x<\\pi/2)', en: 'Principal inverse-tangent branch', zh: '反正切的主值区间恒等式' },
+    { tex: '\\frac{d}{dx}\\arctan x=\\frac{1}{1+x^2}', en: 'Derivative of inverse tangent', zh: '反正切导数公式' },
+  ],
+  'hyperbolic sine': [
+    { tex: '\\sinh x=\\frac{e^x-e^{-x}}{2}', en: 'Exponential definition of hyperbolic sine', zh: '双曲正弦的指数定义' },
+    { tex: '\\cosh^2 x-\\sinh^2 x=1', en: 'Hyperbolic Pythagorean identity', zh: '双曲平方恒等式' },
+  ],
+  'hyperbolic cosine': [
+    { tex: '\\cosh x=\\frac{e^x+e^{-x}}{2}', en: 'Exponential definition of hyperbolic cosine', zh: '双曲余弦的指数定义' },
+    { tex: '\\cosh 2x=\\cosh^2 x+\\sinh^2 x', en: 'Hyperbolic double-angle identity', zh: '双曲余弦倍角公式' },
+  ],
+  'hyperbolic tangent': [
+    { tex: '\\tanh x=\\frac{\\sinh x}{\\cosh x}', en: 'Hyperbolic tangent as a hyperbolic ratio', zh: '双曲正切是双曲正弦与双曲余弦之比' },
+    { tex: '\\tanh x=\\frac{e^{2x}-1}{e^{2x}+1}', en: 'Bounded exponential sigmoid form', zh: '双曲正切的有界指数形式' },
+  ],
+  'versed sine': [
+    { tex: '\\operatorname{versin}x=1-\\cos x', en: 'Versed-sine definition', zh: '正矢函数定义' },
+    { tex: '\\operatorname{versin}x=2\\sin^2(x/2)=2\\operatorname{hav}x', en: 'Versed sine in half-angle and haversine form', zh: '正矢与半角、半正矢的关系' },
+  ],
+  'coversed sine': [
+    { tex: '\\operatorname{coversin}x=1-\\sin x', en: 'Coversed-sine definition', zh: '余矢函数定义' },
+    { tex: '\\operatorname{coversin}x=\\operatorname{versin}(\\pi/2-x)', en: 'Coversed sine as shifted versed sine', zh: '余矢是正矢的余角变形' },
+  ],
+  'haversine function': [
+    { tex: '\\operatorname{hav}x=\\frac{1-\\cos x}{2}=\\sin^2(x/2)', en: 'Haversine half-versine definition', zh: '半正矢定义与半角形式' },
+    { tex: '\\operatorname{hav}d=\\operatorname{hav}(\\phi_2-\\phi_1)+\\cos\\phi_1\\cos\\phi_2\\operatorname{hav}(\\Delta\\lambda)', en: 'Haversine formula for spherical distance', zh: '球面距离的半正矢公式' },
+  ],
+  'hacoversine function': [
+    { tex: '\\operatorname{hacoversin}x=\\frac{1-\\sin x}{2}', en: 'Hacoversine half-coversed-sine definition', zh: '半余矢定义' },
+    { tex: '\\operatorname{hacoversin}x=\\operatorname{hav}(\\pi/2-x)', en: 'Hacoversine as complementary haversine', zh: '半余矢是半正矢的余角变形' },
+  ],
+  'exsecant function': [
+    { tex: '\\operatorname{exsec}x=\\sec x-1', en: 'External-secant definition', zh: '外正割定义' },
+    { tex: '\\operatorname{exsec}x=\\frac{\\operatorname{versin}x}{\\cos x}', en: 'Exsecant expressed through versed sine', zh: '外正割与正矢的关系' },
+  ],
+  'excosecant function': [
+    { tex: '\\operatorname{excsc}x=\\csc x-1', en: 'External-cosecant definition', zh: '外余割定义' },
+    { tex: '\\operatorname{excsc}x=\\frac{\\operatorname{coversin}x}{\\sin x}', en: 'Excosecant expressed through coversed sine', zh: '外余割与余矢的关系' },
+  ],
+  'vercosine function': [
+    { tex: '\\operatorname{vercos}x=1+\\cos x', en: 'Vercosine definition', zh: '正余矢定义' },
+    { tex: '\\operatorname{vercos}x=2\\cos^2(x/2)', en: 'Vercosine half-angle form', zh: '正余矢的半角形式' },
+  ],
+  'covercosine function': [
+    { tex: '\\operatorname{covercos}x=1+\\sin x', en: 'Covercosine definition', zh: '余正矢定义' },
+    { tex: '\\operatorname{covercos}x=2\\sin^2(\\pi/4+x/2)', en: 'Covercosine half-angle-shift form', zh: '余正矢的半角平移形式' },
   ],
   'plain matrix': [
     { tex: 'A = \\begin{matrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{matrix}', en: 'Matrix body without enclosing delimiters', zh: '无括号矩阵环境：只排版矩阵元素，不自动添加定界符' },

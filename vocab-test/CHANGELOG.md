@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.41.14 (2026-12-23)
+
+- Audited the missing trigonometric family exposed by `crd` and added 20 cards: the six circular functions, `arcsin/arccos/arctan`, `sinh/cosh/tanh`, plus versed, coversed, haversine, hacoversine, exsecant, excosecant, vercosine, and covercosine.
+- Added renderer support, category classification, bilingual definitions/cues, historical relations, and two live identities per new function; the LaTeX deck now has 226 symbols (Cat 4: 53) and the full deck has 917 cards.
+
 ## v0.41.13 (2026-12-23)
 
 - Added `chord function` (`\operatorname{crd}(\alpha)`) to LaTeX Category 4, including the historical identity `crd(alpha)=120 sin(alpha/2)`, the general-radius form, and a cosine-rule identity.

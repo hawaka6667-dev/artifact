@@ -1,7 +1,9 @@
+import { getCardFormValues } from './card_forms.js';
+
 export function normalizeDeckSearch(value) {
   return String(value || '')
     .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u0300-\u0337\u0339-\u036f]/g, '')
     .toLocaleLowerCase()
     .replace(/\s+/g, ' ')
     .trim();
@@ -41,6 +43,7 @@ export function scoreDeckSearch(card, lex, query) {
   const identity = [card.word, card.symbol, card.latexCmd, card.ipa, card.respell, card.abbr, card.bayerShort, card.bayerFull]
     .filter(Boolean)
     .map(normalizeDeckSearch);
+  const variants = getCardFormValues(card).map(normalizeDeckSearch);
   const metadata = [
     card.genitive,
     card.en,
@@ -68,12 +71,15 @@ export function scoreDeckSearch(card, lex, query) {
 
   if (primary.includes(normalizedQuery)) return 10000;
   if (identity.some((value) => value === normalizedQuery)) return 9000;
+  if (variants.some((value) => value === normalizedQuery)) return 8800;
   if (primary.some((value) => value.startsWith(normalizedQuery))) return 8000;
   if (identity.some((value) => value.startsWith(normalizedQuery))) return 7200;
+  if (variants.some((value) => value.startsWith(normalizedQuery))) return 7000;
   if (normalizedQuery.startsWith('\\')) return 0;
 
   const primaryTokens = primary.flatMap(deckSearchTokens);
   const identityTokens = identity.flatMap(deckSearchTokens);
+  const variantTokens = variants.flatMap(deckSearchTokens);
   const metadataTokens = metadata.flatMap(deckSearchTokens);
   let score = 0;
 
@@ -81,15 +87,18 @@ export function scoreDeckSearch(card, lex, query) {
     const primaryMatches = queryTokens.filter((token) => primaryTokens.some((value) => value === token));
     const prefixMatches = queryTokens.filter((token) => primaryTokens.some((value) => value.startsWith(token)));
     const identityMatches = queryTokens.filter((token) => identityTokens.some((value) => value.startsWith(token)));
+    const variantMatches = queryTokens.filter((token) => variantTokens.some((value) => value.startsWith(token)));
     if (primaryMatches.length === queryTokens.length) score = 6500;
     else if (prefixMatches.length === queryTokens.length) score = 5600;
     else if (identityMatches.length === queryTokens.length) score = 4800;
+    else if (variantMatches.length === queryTokens.length) score = 4600;
   }
 
   if (normalizedQuery.length <= 2) return score;
 
   if (!score && primary.some((value) => value.includes(normalizedQuery))) score = 4200;
   if (!score && identity.some((value) => value.includes(normalizedQuery))) score = 3600;
+  if (!score && variants.some((value) => value.includes(normalizedQuery))) score = 3300;
   if (!score && metadata.some((value) => value.includes(normalizedQuery))) score = 2400;
   if (!score && queryTokens.length && queryTokens.every((token) => metadataTokens.some((value) => value.includes(token)))) score = 1800;
 

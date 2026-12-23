@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.41.9 (2026-12-23)
+
+- Added a structured `neg` field for LaTeX relation cards and wired its word, symbol, command, and aliases into deck search, example cloaking, Study subprompts, Deck Grid/List, and the detail “Word Forms” panel.
+- Registered negated forms for approximation, identical equivalence, congruence, membership, proper subset, and subset-or-equal cards (for example `\not\equiv` / `≢` and `\notin` / `∉`).
+
 ## v0.41.8 (2026-12-22)
 
 - Expanded `.top-select` `max-width` from `175px` to `min(320px, 100%)` so `#book-select` (`Academic Research (110/135)`) and `#run-select` (`Cat 4 · Abbreviations & Latin`) display in full without ellipsis truncation.

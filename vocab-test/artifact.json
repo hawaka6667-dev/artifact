@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.41.8",
-  "note": "Widened topbar book/category selects (max-width 175px -> min(320px, 100%)) to eliminate label truncation, and right-aligned utility controls (Theme/Share/Issue/Settings) on desktop (>=1180px) to use full bar width."
+  "version": "0.41.9",
+  "note": "Added structured neg properties for LaTeX relation cards so negated notation and symbols are searchable, shown as card forms, and included in target cloaking."
 }

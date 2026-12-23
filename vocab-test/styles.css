@@ -1253,6 +1253,25 @@ html[data-card-zh-peek="1"] .zh-maskable * {
   font-weight: 600;
   color: var(--text-strong);
 }
+.latex-neg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+  padding-left: 7px;
+  border-left: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+.latex-neg-chip::before {
+  content: "¬";
+  color: var(--rose-fg, var(--muted));
+}
+.latex-neg-word {
+  color: var(--muted);
+  font-weight: 500;
+}
 .greek-en-map {
   font-size: 11px;
   font-weight: 600;

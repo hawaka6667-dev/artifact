@@ -755,6 +755,12 @@ export const LATEX_DECK = [
     "word": "approximately equal",
     "symbol": "≈",
     "latexCmd": "\\approx",
+    "neg": {
+      "word": "not approximately equal",
+      "symbol": "≉",
+      "latexCmd": "\\not\\approx",
+      "cloakRegex": "not approximately equal|not approximately equivalent"
+    },
     "cloakRegex": "approximately equal|approximation",
     "ipa": "/əˈprɒksɪmətli ˈiːkwəl/",
     "respell": "",
@@ -772,6 +778,12 @@ export const LATEX_DECK = [
     "word": "identical equivalence",
     "symbol": "≡",
     "latexCmd": "\\equiv",
+    "neg": {
+      "word": "not identically equivalent",
+      "symbol": "≢",
+      "latexCmd": "\\not\\equiv",
+      "cloakRegex": "not identically equivalent|not equivalent|incongruent"
+    },
     "cloakRegex": "\\bequivalent\\b|\\bcongruent\\b",
     "ipa": "/aɪˈdentɪkəl ɪˈkwɪvələns/",
     "respell": "",
@@ -789,6 +801,12 @@ export const LATEX_DECK = [
     "word": "congruent",
     "symbol": "≅",
     "latexCmd": "\\cong",
+    "neg": {
+      "word": "not congruent",
+      "symbol": "≆",
+      "latexCmd": "\\not\\cong",
+      "cloakRegex": "not congruent|non[- ]congruent"
+    },
     "cloakRegex": "\\bcongruen(?:t|ce)\\b|isomorphic",
     "ipa": "/ˈkɒŋɡruənt/",
     "respell": "",
@@ -1010,6 +1028,14 @@ export const LATEX_DECK = [
     "word": "element membership",
     "symbol": "∈",
     "latexCmd": "\\in",
+    "neg": {
+      "id": "latex:non-membership",
+      "word": "non-membership",
+      "symbol": "∉",
+      "latexCmd": "\\notin",
+      "aliases": ["not an element", "not in"],
+      "cloakRegex": "non[- ]?membership|not an element"
+    },
     "cloakRegex": "membership|\\belement of\\b",
     "ipa": "/ˈelɪmənt ˈmembəʃɪp/",
     "respell": "",
@@ -1044,6 +1070,12 @@ export const LATEX_DECK = [
     "word": "proper subset",
     "symbol": "⊂",
     "latexCmd": "\\subset",
+    "neg": {
+      "word": "not a subset",
+      "symbol": "⊄",
+      "latexCmd": "\\not\\subset",
+      "cloakRegex": "not a (?:proper )?subset|is not subset"
+    },
     "cloakRegex": "proper subset|\\bsubset\\b",
     "ipa": "/ˈprɒpər ˈsʌbset/",
     "respell": "",
@@ -1061,6 +1093,12 @@ export const LATEX_DECK = [
     "word": "subset or equal",
     "symbol": "⊆",
     "latexCmd": "\\subseteq",
+    "neg": {
+      "word": "not a subset or equal",
+      "symbol": "⊈",
+      "latexCmd": "\\not\\subseteq",
+      "cloakRegex": "not (?:a )?subset(?: or equal)?"
+    },
     "cloakRegex": "\\bsubset\\b",
     "ipa": "/ˈsʌbset ɔːr ˈiːkwəl/",
     "respell": "",

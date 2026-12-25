@@ -2254,6 +2254,7 @@ function renderLatexSymbolHtml(card) {
   const needsMathMl =
     Boolean(card?.renderMathMl) ||
     /\\not(?:\s|\\|\{)/.test(cmd) ||
+    /^\\n[a-zA-Z]+(?:\b|\{)/.test(cmd) ||
     /^\\(?:vec|hat|widehat|bar|overline|tilde|dot|ddot)\{/.test(cmd) ||
     /[\u0300-\u036f\u20d0-\u20ff]/.test(sym);
   if (needsMathMl && cmd) {

@@ -1,6 +1,6 @@
 {
   "title": "VocabTest [HACK] · 全学科领域背词引擎",
   "slug": "vocab-test",
-  "version": "0.41.16",
+  "version": "0.41.17",
   "note": "Corrected the parenthesized modulo card to display only the pmod notation rather than a complete congruence formula."
 }

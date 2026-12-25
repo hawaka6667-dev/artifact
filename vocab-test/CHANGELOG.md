@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.41.17 (2026-12-25)
+
+- Fixed negated LaTeX commands such as \nrightarrow to render through MathML instead of falling back to a visually ambiguous plain glyph.
 ## v0.41.16 (2026-12-25)
 
 - Fixed Deck Grid LaTeX command summaries so long cases / ligned snippets stay within a consistent two-line card layout.

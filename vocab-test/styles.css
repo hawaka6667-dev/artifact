@@ -2600,16 +2600,16 @@ kbd { font-family: ui-monospace, monospace; font-size: 9.5px; padding: 1px 5px; 
 .deck-tile-cmd {
   align-self: flex-start;
   max-width: 100%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   white-space: normal;
   overflow-wrap: anywhere;
   font-size: 11px;
   line-height: 1.3;
 }
 .deck-tile-matrix .deck-tile-cmd {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
   word-break: break-all;
 }
 .deck-tile-submeta {

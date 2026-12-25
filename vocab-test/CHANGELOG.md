@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.41.16 (2026-12-25)
+
+- Fixed Deck Grid LaTeX command summaries so long cases / ligned snippets stay within a consistent two-line card layout.
 ## v0.41.15 (2026-12-23)
 
 - Corrected the `parenthesized modulo` card so its main rendered symbol is only `\pmod{m}`, not the full `a \equiv b \pmod{m}` example formula.

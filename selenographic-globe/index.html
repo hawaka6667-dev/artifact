@@ -239,6 +239,14 @@ section{display:flex;flex-direction:column;gap:16px}
         </div>
         <label class="chk"><input type="checkbox" id="lFull"><span data-i18n="lFull">全亮（忽略月相）</span></label>
       </div>
+      <div class="grp body-only" id="illumGrp" hidden>
+        <h3 data-i18n="illumH">轴倾与日照</h3>
+        <label class="rl"><span data-i18n="illumLon">太阳经度</span><input type="range" id="solarLon" min="-180" max="180" step="1" value="0" data-i18n-aria="illumLon"></label>
+        <label class="rl"><span data-i18n="illumLat">太阳纬度</span><input type="range" id="solarLat" min="-90" max="90" step="1" value="0" data-i18n-aria="illumLat"></label>
+        <div class="rd" id="illumRd"></div>
+        <label class="chk"><input type="checkbox" id="lTerm" checked><span data-i18n="lTerm">昼夜终结线</span></label>
+        <div class="row"><button type="button" class="btn" id="solarPlay" aria-pressed="false" data-i18n="solarPlay">推进日照</button></div>
+      </div>
       <div class="grp mo">
         <h3 data-i18n="altH">观测者的大气</h3>
         <label class="rl"><span data-i18n="altL">月亮高度</span><input type="range" id="alt" min="1" max="90" step="0.5" value="55"></label>
@@ -273,6 +281,7 @@ section{display:flex;flex-direction:column;gap:16px}
       <div class="grp" id="orbGrp" hidden>
         <h3 data-i18n="orbH">轨道</h3>
         <label class="chk"><input type="checkbox" id="lOrb" checked><span data-i18n="lOrb">显示轨道</span></label>
+        <div class="row"><button type="button" class="btn" id="orbAll" data-i18n="orbAll">轨道全景</button></div>
         <div class="orbl" id="orbList"></div>
         <div class="orbi" id="orbInfo"></div>
       </div>
@@ -472,13 +481,13 @@ var MOON_FEATURES=FEATURES;
 /* ---------- body registry (framework): one record per body; features are seed lists, coordinates rounded, east-positive longitude ---------- */
 var BODY='moon',BODYFL=1;
 var BODIES={
- moon:{n:{zh:'月球',en:'Moon'},cp:'albedo',R:1737.4,Rp:1737.4,tag:'fixme',note:{zh:'月球表面贴图质量太低：moon_1024.jpg 只有 1024×512，赤道约 10 km 每像素，只有反照率。需要换更高分辨率的来源（例如 LROC WAC 或 LOLA 的更大版本）。',en:'The Moon surface texture is far too low in quality: moon_1024.jpg is only 1024×512, about 10 km per pixel at the equator, albedo only. It needs a higher-resolution source (for example LROC WAC or a larger LOLA product).'}},
+ moon:{n:{zh:'月球',en:'Moon'},cp:'albedo',R:1737.4,Rp:1737.4,rot:'27.32 d',tilt:'1.54°',tag:'fixme',note:{zh:'月球表面贴图质量太低：moon_1024.jpg 只有 1024×512，赤道约 10 km 每像素，只有反照率。需要换更高分辨率的来源（例如 LROC WAC 或 LOLA 的更大版本）。',en:'The Moon surface texture is far too low in quality: moon_1024.jpg is only 1024×512, about 10 km per pixel at the equator, albedo only. It needs a higher-resolution source (for example LROC WAC or a larger LOLA product).'}},
  earth:{n:{zh:'地球',en:'Earth'},cp:'coded',R:6378.137,Rp:6356.752,rot:'23.93 h',tilt:'23.44°',tex:'earth.jpg',col:0x2a5a8a,tag:'temp',note:{zh:'地球是临时的：现在只是一张带色标的地形水深图。以后要研究板块、洋流、海洋和大气，到时会整体重做，不在这张贴图上修补。',en:'Earth is temporary: for now it is only a colour-coded topography and bathymetry map. Plates, ocean currents, oceans and atmosphere are to be researched later and Earth will be rebuilt as a whole, not patched on this texture.'},
   src:{zh:'贴图：NASA-3D-Resources 的 “Earth (A)”，1440×720。它是带色标的地形与水深图，不是自然色照片。经度以 0° 为中心，东为正。',en:'Texture: “Earth (A)” from NASA-3D-Resources, 1440×720. It is a colour-coded topography and bathymetry map, not a natural-colour photograph. Longitude is centred on 0°, east positive.'}},
  mars:{n:{zh:'火星',en:'Mars'},cp:'unknown',cpn:{zh:'没有核实它是自然色拼图还是增强过的颜色。',en:'I have not checked whether it is a natural-colour mosaic or colour-enhanced.'},R:3396.2,Rp:3376.2,rot:'24.62 h',tilt:'25.19°',tex:'mars.jpg',col:0xb5683c,
   src:{zh:'贴图：NASA-3D-Resources 的 “Mars”，1440×720，经度以 0° 为中心，东为正（与页面坐标一致，已对照 Syrtis Major 的位置）。',en:'Texture: “Mars” from NASA-3D-Resources, 1440×720, centred on 0° longitude, east positive (checked against the position of Syrtis Major).'}},
- mercury:{n:{zh:'水星',en:'Mercury'},cp:'none',R:2439.4,Rp:2439.4,rot:'58.65 d',tilt:'0.03°',tex:null,col:0x6a6662,
-  src:{zh:'占位：NASA-3D-Resources 里没有水星贴图。MESSENGER 全球拼图在 USGS，我的 shell 连不上；你上传一张等距柱状图（jpg）即可替换。',en:'Placeholder: NASA-3D-Resources has no Mercury texture. The MESSENGER global mosaic is on USGS, which my shell cannot reach; upload an equirectangular jpg to replace this.'}},
+ mercury:{n:{zh:'水星',en:'Mercury'},cp:'enhanced',cpn:{zh:'Solar System Scope / INOVE 的 NASA 数据衍生贴图，明暗和颜色经过调整；不是未经处理的 MESSENGER 原始图。',en:'NASA-derived visualisation texture by Solar System Scope / INOVE, with adjusted colours and shading; not an unprocessed MESSENGER image.'},R:2439.4,Rp:2439.4,rot:'58.65 d',tilt:'0.03°',tex:'mercury.jpg',col:0x6a6662,credits:'scope',
+  src:{zh:'已接入 2048×1024 的水星陨石坑表面贴图（Solar System Scope / INOVE，CC BY 4.0）。作者说明整套贴图基于 NASA 数据、经过色调调整，未测绘区域可能补绘；因此只用于外观建模，不作为定量反照率或高程。该资源没有明确给出经度约定，卡洛里斯平原的旧标签已暂时撤下，待坐标校准后再恢复。',en:'A 2048×1024 cratered Mercury surface from Solar System Scope / INOVE (CC BY 4.0). The collection is NASA-derived and colour-adjusted, and its author warns that unmapped areas may be filled with fictional terrain. This is an appearance model, not quantitative albedo or elevation. The resource does not document longitude registration, so the old Caloris label is withheld until alignment is verified.'}},
  europa:{n:{zh:'欧罗巴',en:'Europa'},cp:'albedo',cpn:{zh:'灰度拼图，没有色彩信息。',en:'A greyscale mosaic with no colour information.'},R:1560.8,Rp:1560.8,rot:'3.55 d',tilt:'≈0°',tex:'europa.jpg',col:0xd8d2c4,
   src:{zh:'贴图：NASA-3D-Resources 的 “Jupiter - Europa”，1440×720，灰度拼图。投影中心和经度方向（行星图心，可能向西为正）我还没核实，所以暂时不放地名，避免放错位置。',en:'Texture: “Jupiter - Europa” from NASA-3D-Resources, 1440×720, a greyscale mosaic. I have not yet verified its central meridian or longitude direction (planetographic, possibly west positive), so no features are placed yet rather than placing them wrongly.'}},
  jupiter:{n:{zh:'木星',en:'Jupiter'},cp:'unknown',cpn:{zh:'存疑：就我所知，木星的自然色是奶油、褐、橙褐相间的云带。来源页只有标题 “Jupiter”，没有给出波段或合成方法，所以这张图的色调与饱和度是否忠实，我没法确认。',en:'Doubtful: as far as I know, Jupiter’s natural colours are cream, tan and orange-brown bands. The source page gives only the title “Jupiter”, with no bands or compositing method, so I cannot confirm that the hue and saturation here are faithful.'},R:71492,Rp:66854,rot:'9.93 h',tilt:'3.13°',tex:'jupiter.jpg',col:0xc9a47a,
@@ -495,8 +504,8 @@ var BODIES={
   src:{zh:'贴图：NASA-3D-Resources 的 “Saturn”，只有 720×360，云图。土星环和北极六边形是示意线条与贴片（见上方 WORKAROUND）。土星没有固体表面，经纬度只是贴图坐标。',en:'Texture: “Saturn” from NASA-3D-Resources, only 720×360, a cloud map. The rings and the north polar hexagon are schematic overlays (see WORKAROUND above). Saturn has no solid surface, so lat/lon are texture coordinates only.'}},
  titan:{n:{zh:'土卫六 Titan',en:'Titan'},cp:'unknown',cpn:{zh:'Titan 的表面被橙色雾霾遮住，红外波段才看得到地面；这张图的波段没核实。',en:'Titan’s surface is hidden under orange haze and shows only in infrared; the band of this map is unverified.'},R:2574.7,Rp:2574.7,rot:'15.95 d',tilt:'≈0°',tex:'titan.jpg',col:0xc88f3a,
   src:{zh:'NASA-3D-Resources 的 “Saturn - Titan”，720×360。经度与投影中心、方向我还没核实，所以暂时不放地名。',en:'“Saturn - Titan” from NASA-3D-Resources, 720×360. I have not verified its central meridian or longitude direction, so no features are placed yet.'}},
- uranus:{n:{zh:'天王星',en:'Uranus'},cp:'none',R:25559,Rp:24973,rot:'17.24 h（逆行）',tilt:'97.77°',tex:null,col:0x9fd8e0,
-  src:{zh:'占位：NASA-3D-Resources 里只有天王星的卫星，没有天王星本体的贴图。',en:'Placeholder: NASA-3D-Resources has textures for Uranus’s moons only, none for Uranus itself.'}},
+ uranus:{n:{zh:'天王星',en:'Uranus'},cp:'enhanced',cpn:{zh:'Solar System Scope / INOVE 的可视化云图，经过颜色调整，不是指定历元的观测云图。',en:'Colour-adjusted cloud visualisation by Solar System Scope / INOVE, not an observed cloud map at a stated epoch.'},R:25559,Rp:24973,rot:'17.24 h（逆行）',tilt:'97.77°',tex:'uranus.jpg',col:0x9fd8e0,credits:'scope',
+  src:{zh:'已接入 2048×1024 云图（Solar System Scope / INOVE，CC BY 4.0），保留实尺度椭球压扁和 97.77° 轴倾。甲烷吸收红光，造成蓝绿色外观（NASA）。十条窄环的平均半径来自 NASA/NSSDC 环表；为便于观看用细线显示，线宽和亮度是示意，未模拟环影、环的真实偏心率及尘埃环。没有固体表面，读出的经纬度仅是可视化贴图坐标。',en:'A 2048×1024 cloud visualisation (Solar System Scope / INOVE, CC BY 4.0), on an oblate ellipsoid with the registered 97.77° axial tilt. Methane absorbs red light, giving the blue-green appearance (NASA). Ten narrow rings use mean radii from NASA/NSSDC; their screen-space widths and brightness are illustrative. Ring shadows, real ring eccentricities and diffuse dust rings are not modelled. There is no solid surface; readout coordinates refer only to this visualisation map.'}},
  neptune:{n:{zh:'海王星',en:'Neptune'},cp:'unknown',R:24764,Rp:24341,rot:'16.11 h',tilt:'28.32°',tex:'neptune.jpg',col:0x3f6fd0,
   src:{zh:'贴图：NASA-3D-Resources 的 “Neptune”，720×360，云图。没有固体表面，经纬度只是贴图坐标。',en:'Texture: “Neptune” from NASA-3D-Resources, 720×360, a cloud map. No solid surface; lat/lon are texture coordinates.'}},
  triton:{n:{zh:'海卫一 Triton',en:'Triton'},cp:'unknown',R:1353.4,Rp:1353.4,rot:'5.88 d（逆行）',tilt:'≈0°',tex:'triton.jpg',col:0xcfc4b8,
@@ -513,10 +522,44 @@ var BODIES={
   src:{zh:'模型：Pillars_model.stl，Chandra 触觉（tactile）资源，下载地址 chandra.si.edu/tactile/images/Pillars_model.stl（你提供并上传），1150 个三角形，文件头 “Uranium STLWriter”。署名按来源页面推定为 NASA/CXC/SAO，文件本身不带署名，需要核对。它只是创生之柱这一小块，不是整个 M16。我合并了重复顶点（554 个），把 z 轴向上转成 y 轴向上，并在显示时去掉了底座（它是为 3D 打印加的）。着色是我加的：按高度从深棕、橙到浅黄，边缘带青色发光，不是观测颜色。',en:'Model: Pillars_model.stl, a Chandra tactile resource at chandra.si.edu/tactile/images/Pillars_model.stl (supplied and uploaded by you), 1,150 triangles, header “Uranium STLWriter”. The credit is presumed NASA/CXC/SAO from the source page; the file carries none, so please verify. It covers only the Pillars of Creation, a small part of M16. I merged duplicate vertices (554), turned z-up into y-up, and hide the base when drawing (it was added for 3D printing). The colouring is mine: a ramp by height from dark brown through orange to pale yellow, with a teal rim glow. It is not an observed colour.'}},
  m57:{n:{zh:'M57 环状星云（示意）',en:'M57 Ring Nebula (sketch)'},cp:'false',cpn:{zh:'视频用的是窄带假色（氮、氧、氦的发光分别着成红、绿、蓝等）。这里只是照抄那套配色，不是自然色。',en:'The video uses narrow-band false colour (nitrogen, oxygen and helium emission painted red, green, blue and so on). This sketch only copies that palette; it is not natural colour.'},obj:true,proc:true,mid:57,warn:'phbWork',R:1,Rp:1,rot:'—',tilt:'—',
   src:{zh:'示意模型（workaround）：NASA 没有提供 M57 的可下载三维模型，只有 Goddard 的动画视频（G. Bacon 与 F. Summers，STScI，用 Hubble 和 LBT 的窄带数据）。这里的形状和配色是我从你给的视频截图里估计的：中心蓝，环由黄绿过渡到橙红，两端蓝色的瓣沿轴线伸出，外面有暗红色晕，环外缘有向外的射线。配色取自第一帧沿半径的像素：中心约 (10, 97, 185)，往外依次是蓝、橄榄绿 (104, 104, 42)、橙 (167, 58, 35)、红 (132, 24, 27)。约 8.6 万个点由固定随机数生成，位置和数量都不是测量数据，只能当示意，不能当科学结果。拿到真实模型文件后会替换。',en:'Sketch model (workaround): NASA offers no downloadable 3D model of M57, only the Goddard animation (G. Bacon and F. Summers, STScI, using Hubble and LBT narrow-band data). The shape and colours here are my estimate from the video screenshots you gave: a blue centre, a ring grading from yellow-green to orange-red, blue lobes along the axis, a dark red halo, and rays pointing outward from the ring’s outer edge. The palette was sampled along a radius in the first frame: about (10, 97, 185) at the centre, then blue, olive green (104, 104, 42), orange (167, 58, 35) and red (132, 24, 27). About 86,000 points come from a fixed random seed; positions and counts are not measured, so treat it as a sketch and not as a scientific result. It will be replaced once a real model file is available.'}},
- sun:{n:{zh:'太阳',en:'Sun'},cp:'none',R:695700,Rp:695700,rot:'≈25 d',tilt:'7.25°',tex:null,col:0xffb04a,emis:true,
-  src:{zh:'占位：球体只用来占位。太阳是较差自转（赤道约 25 天，高纬更慢），以后做太阳黑子研究时才需要真数据；现在没有贴图。',en:'Placeholder sphere. The Sun rotates differentially (about 25 days at the equator, slower toward the poles); real data will be needed only if sunspot work is done. No texture yet.'}}
+ sun:{n:{zh:'太阳',en:'Sun'},cp:'enhanced',cpn:{zh:'黄色、橙色是贴图作者的可视化着色，不是肉眼自然色；不对应实时太阳活动。',en:'Yellow and orange are the texture author’s visualisation colours, not an eye-colour rendition or live solar activity.'},R:695700,Rp:695700,rot:'≈25 d（赤道）',tilt:'7.25°',tex:'sun.jpg',col:0xffb04a,emis:true,credits:'scope',
+  src:{zh:'已接入 2048×1024 光球外观贴图（Solar System Scope / INOVE，CC BY 4.0）。光球使用自发光贴图，不依赖外部照明；叠加线性临边昏暗 I(μ)/I(1)=1−0.6(1−μ)，系数仅供外观示意，不是特定波段的拟合。贴图不是带历元的全日面科学图；尚未接入 SDO/SOHO 实时数据、差动自转、日冕或磁场。',en:'A 2048×1024 photosphere appearance map (Solar System Scope / INOVE, CC BY 4.0), rendered with an emissive map independent of external lighting. Linear limb darkening uses I(μ)/I(1)=1−0.6(1−μ); the illustrative coefficient is not a fit to a measured bandpass. This is not a dated scientific solar map. SDO/SOHO live data, differential rotation, the corona and magnetic fields remain future work.'},
+  modelNote:{zh:'当前阶段：光球纹理、自发光和临边昏暗已接入；太阳没有由外部光源照出的昼夜终结线，因此这里隐藏日照控件。',en:'Current stage: textured, self-emitting photosphere with illustrative limb darkening. The Sun has no externally lit day/night terminator, so sunlight controls are hidden.'}}
 };
 var BODY_ORDER=['moon','earth','venus','mars','mercury','jupiter','io','europa','ganymede','callisto','saturn','titan','uranus','neptune','triton','pluto','charon','sun','m1','m16','m57','sky'];
+var SATELLITE_MODEL_SOURCES={
+ commit:'11ebb4ee043715aefbba6aeec8a61746fad67fa7',
+ saturnian:'https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html',
+ martian:'https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html',
+ uranian:'https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html'
+};
+var SATELLITE_MODELS=[
+ {id:'phobos',en:'Phobos',zh:'火卫一 Phobos',primary:'Mars',r:11.08,p:.31891,a:9378,e:.0151,i:1.08,c:0xb6a99b,axes:'13 / 11.4 / 9.1 km'},
+ {id:'deimos',en:'Deimos',zh:'火卫二 Deimos',primary:'Mars',r:6.2,p:1.26244,a:23459,e:.0005,i:1.79,c:0xaaa39b,axes:'7.8 / 6.0 / 5.1 km'},
+ {id:'mimas',en:'Mimas',zh:'土卫一 Mimas',primary:'Saturn',r:198.6667,p:.9424218,a:185520,e:.0202,i:1.53,c:0xc6bdb5,axes:'208 / 197 / 191 km'},
+ {id:'enceladus',en:'Enceladus',zh:'土卫二 Enceladus',primary:'Saturn',r:252,p:1.370218,a:238020,e:.0045,i:0,c:0xd9edf0,axes:'257 / 251 / 248 km'},
+ {id:'tethys',en:'Tethys',zh:'土卫三 Tethys',primary:'Saturn',r:530.6667,p:1.887802,a:294660,e:0,i:1.86,c:0xc9d2cf,axes:'538 / 528 / 526 km'},
+ {id:'dione',en:'Dione',zh:'土卫四 Dione',primary:'Saturn',r:561.3333,p:2.736915,a:377400,e:.0022,i:.02,c:0xb8b7b4,axes:'563 / 561 / 560 km'},
+ {id:'rhea',en:'Rhea',zh:'土卫五 Rhea',primary:'Saturn',r:763.3333,p:4.517500,a:527040,e:.001,i:.35,c:0xb7b3ad,axes:'765 / 763 / 762 km'},
+ {id:'iapetus',en:'Iapetus',zh:'土卫八 Iapetus',primary:'Saturn',r:734.6667,p:79.330183,a:3560850,e:.0283,i:14.72,c:0x92877b,axes:'746 / 746 / 712 km'},
+ {id:'miranda',en:'Miranda',zh:'天卫一 Miranda',primary:'Uranus',r:235.7,p:1.413479,a:129900,e:.0013,i:4.34,c:0xa6a19a,axes:'240 / 234.2 / 232.9 km'},
+ {id:'ariel',en:'Ariel',zh:'天卫二 Ariel',primary:'Uranus',r:578.9,p:2.520379,a:190900,e:.0012,i:.04,c:0xbab9b4,axes:'581.1 / 577.9 / 577.7 km'},
+ {id:'umbriel',en:'Umbriel',zh:'天卫三 Umbriel',primary:'Uranus',r:584.7,p:4.144176,a:266000,e:.0039,i:.13,c:0x777875,axes:null},
+ {id:'titania',en:'Titania',zh:'天卫四 Titania',primary:'Uranus',r:788.9,p:8.705867,a:436300,e:.0011,i:.08,c:0xaaa8a2,axes:null},
+ {id:'oberon',en:'Oberon',zh:'天卫五 Oberon',primary:'Uranus',r:761.4,p:13.463234,a:583500,e:.0014,i:.07,c:0x928a83,axes:null}
+];
+SATELLITE_MODELS.forEach(function(s){
+ var folder=encodeURIComponent(s.primary+' - '+s.en),path='Images%20and%20Textures/'+folder+'/'+folder+'.jpg';
+ var textureUrl='https://github.com/nasa/NASA-3D-Resources/blob/'+SATELLITE_MODEL_SOURCES.commit+'/'+path;
+ var mean=s.primary==='Mars'?'JPL mean radius '+s.r+' km; NASA/NSSDC listed principal radii ('+s.axes+')':s.axes?'mean of listed principal radii ('+s.axes+')':'NASA/NSSDC listed spherical radius '+s.r+' km';
+ var srcZh='1440×720 贴图来自 NASA-3D-Resources 的 “'+s.primary+' - '+s.en+'”。'+(s.primary==='Mars'?'NASA/NSSDC 火星卫星表：':'NASA/NSSDC 主卫星表：')+'半径 '+mean+'；轨道半长轴 '+s.a.toLocaleString('en-US')+' km，周期 '+s.p+' d，偏心率 '+s.e+'，倾角 '+s.i+'°。NASA 标为同步自转，模型用轨道周期近似自转周期；自转轴方向按轨道法线对齐作简化显示（0°*），不是已测量的极倾角；外观以平均半径球体近似，没有声明三轴形状。仓库没有记录贴图经度登记，暂不放表面地名；贴图不代表特定历元的原始观测产品。';
+ var dataTable=s.primary==='Mars'?'NASA/NSSDC Mars satellite table':'NASA/NSSDC major-satellite table';
+ var srcEn='1440×720 visual map from NASA-3D-Resources, “'+s.primary+' - '+s.en+'”. '+dataTable+': radius '+mean+'; orbital semi-major axis '+s.a.toLocaleString('en-US')+' km, period '+s.p+' d, eccentricity '+s.e+', inclination '+s.i+'°. NASA marks synchronous rotation; the model uses orbital period as the approximate rotation period. Spin-axis orientation is simplified as aligned to the orbital normal (0°*), not a measured obliquity. The appearance uses a mean-radius sphere, not a claimed triaxial shape. Longitude registration is undocumented, so no surface features are placed; this map is not presented as a dated raw observation product.';
+ BODIES[s.id]={n:{zh:s.zh,en:s.en},cp:'unknown',cpn:{zh:'NASA-3D-Resources 贴图颜色与观测波段/处理方法未在该条目中说明；此处仅作为外观贴图。',en:'The NASA-3D-Resources entry does not document observed band or processing; this is used only as an appearance map.'},R:s.r,Rp:s.r,rot:s.p+' d（同步近似）',tilt:'0°*',tex:s.id+'.jpg',col:s.c,credits:'nasa3d',textureUrl:textureUrl,primary:s.primary,sourceUrl:SATELLITE_MODEL_SOURCES[s.primary.toLowerCase()==='saturn'?'saturnian':s.primary.toLowerCase()==='uranus'?'uranian':'martian'],src:{zh:srcZh,en:srcEn}};
+ var insertAt=BODY_ORDER.indexOf(s.primary.toLowerCase())+1;
+ SATELLITE_MODELS.slice(0,SATELLITE_MODELS.indexOf(s)).forEach(function(prev){if(prev.primary===s.primary)insertAt++});
+ BODY_ORDER.splice(insertAt,0,s.id);
+});
 var BF={
  earth:[
   {id:'e_everest',t:'mountain',la:'Mount Everest',zh:'珠穆朗玛峰',lat:27.99,lon:86.93},
@@ -535,7 +578,7 @@ var BF={
   {id:'m_spirit',t:'mission',k:'lander',la:'Spirit',zh:'勇气号',lat:-14.57,lon:175.47},
   {id:'m_insight',t:'mission',k:'lander',la:'InSight',zh:'洞察号',lat:4.5,lon:135.62},
   {id:'m_zhurong',t:'mission',k:'lander',la:'Zhurong',zh:'祝融号',lat:25.07,lon:109.93}],
- mercury:[{id:'h_caloris',t:'basin',la:'Caloris Planitia',zh:'卡洛里斯平原',lat:30.5,lon:-170.3}],
+ mercury:[], // Restore named features only after this texture's longitude registration is verified.
 saturn:[{id:'s_hex',t:'region',la:'North polar hexagon',zh:'北极六边形',lat:78,lon:0}]
 };
 /* Messier catalogue (J2000): [M number, designation, OpenNGC type, constellation, RA deg, Dec deg, V (or B) mag, common name]. Source: OpenNGC, CC-BY-SA-4.0. M102 omitted (identity disputed). */
@@ -562,7 +605,7 @@ zh:{
  canvasLabel:'可旋转的月球三维模型',
  hint:'拖动旋转 · 滚轮缩放 · 方向键微调',
  viewH:'视角',vEarth:'地球视角',vNear:'正面',vFar:'背面',vN:'北极',vS:'南极',
- phaseH:'月相',ageLabel:'月龄',play:'播放',pause:'暂停',lFull:'全亮（忽略月相）',
+ phaseH:'月相',ageLabel:'月龄',play:'播放',pause:'暂停',lFull:'全亮（忽略月相）',illumH:'轴倾与日照',illumLon:'太阳经度',illumLat:'太阳纬度',lTerm:'昼夜终结线',solarPlay:'推进日照',
  layersH:'图层',lGrid:'经纬网（30°）',lOct:'Riccioli 八分区',lMare:'月海',lCrater:'环形山与盆地',lMtn:'山脉',lLand:'探测器着陆点',tabF:'地名',tabM:'探测器任务',gCrewed:'载人登月',gLander:'无人着陆器与月球车',gSample:'采样返回',gImpact:'撞击与坠毁',gOrbiter:'轨道器（无着陆点）',tCrewed:'载人登月',tLander:'无人着陆器',tSample:'采样返回',tImpact:'撞击与坠毁',tOrbiter:'轨道器',tPlanned:'计划中的任务',gPlanned:'计划中与推迟',stPlan:'计划中',stDelay:'已推迟',cStatus:'状态',cTarget:'目标时间',cChecked:'核对于',cSrc:'来源',srcLink:'打开来源',lRelief:'起伏明暗（由图像推算）',dataL:'数据图层',dNone:'无（只看贴图）',dTopo:'地形高程（LOLA）',dFree:'自由空间重力异常（GRAIL）',dBoug:'布格重力异常（GRAIL）',dCrust:'地壳厚度',dLo:{topo:'低',free:'负异常',bouguer:'低',crust:'薄'},dHi:{topo:'高',free:'正异常',bouguer:'高',crust:'厚'},dNote:{topo:'LOLA 激光测高的地形图，已带明暗：紫蓝为低、绿为中、红为高。最低处是背面的南极—艾特肯盆地，最高处在它的东北方。',free:'GRAIL 自由空间重力异常：红为正异常（该处的质量比预期多），蓝为负异常。近侧大型盆地中心出现红色“靶心”，那是质量瘤（mascon）；环形山和盆地外圈多为蓝色。',bouguer:'GRAIL 布格重力异常：扣除了地形本身的引力，剩下的是地下密度和地壳厚度的变化。盆地中心偏红到白（地壳薄、物质更密），背面高地偏蓝（地壳厚）。',crust:'地壳厚度：蓝为薄、绿到黄为中等、红到白为厚。近侧的大盆地（雨海、澄海、危海等）地壳最薄，背面高地最厚。'},dTier:{free:['负异常','接近 0','正异常'],topo:['偏低','中等','偏高'],bouguer:['偏低','中等','偏高'],crust:['偏薄','中等','偏厚']},dKind:{free:'重力',topo:'地形',bouguer:'布格重力',crust:'地壳'},dInfer:'据颜色推断',dHint:'把光标移到月面上，读数栏会按这一点的颜色给出正负或高低；这是从色带位置估计的，不是测量值。',dSrc:'数据图层的图像由用户提供，文件名对应 LOLA 的 LDEM_16 与 GRAIL 的 GRGM1200A 重力模型，色标没有标注数值，所以只表示相对高低。',altH:'观测者的大气',altL:'月亮高度',altSweep:'月亮升起（地平线 → 中天）',altFit:'匹配我的截图',altRd:'高度 {a}° · 大气质量 {b} · 相对中天，蓝光多损失 {c} 星等，整体变暗 {d} 星等（中天时视为白色）',
  eclA:'人眼适应暗处',dm:'平均比满月暗 {a} 星等',
  eclH:'月食',eclOn:'开启月食模拟',eclT:'进程（半影初亏 → 复圆）',eclB:'影轴偏移（月球半径）',eclL:'地球大气（Danjon L）',
@@ -617,7 +660,7 @@ zh:{
  srcColor:'满月的颜色：月面本身接近灰褐色（蓝光反射率约为红光的 80%），照片里的黄色主要来自月亮的高度。月亮越低，光穿过的大气越厚（大气质量 X），瑞利散射、臭氧和气溶胶按波长削弱光：透过率 = exp(−τ·X)。我用你的截图平均色拟合，得到约 8.9° 的高度，这只是估计，因为相机白平衡也会影响颜色。月食：地球本影与半影按几何计算（月球距离处本影半径约 2.65 个月球半径，半影约 4.71 个）。本影里的光是被地球大气折射的阳光，我沿着切线穿过大气的光线计算了瑞利散射、臭氧吸收（Chappuis 带）、气溶胶和云的透过率，并对太阳圆面积分。Danjon L 对应云量与平流层气溶胶。结果是全食时月面平均比满月暗约 11–15 星等，与观测的数量级一致，但没有计入大气散射的漫射光，细节不应当作测量值。',
  srcImg:'点击标签或列表里的名字，可飞到该处。',
  cPhoto:'历史照片',phLink:'Apollo Lunar Surface Journal 图像库',
- phbLoad:'正在载入三维模型…',orbH:'轨道',lOrb:'显示轨道',orbSt:{sk:'示意',ref:'参考值',pend:'待数据'},orbK:{a:'半长轴',e:'偏心率',i:'倾角',rp:'近点距心',ra:'远点距心',P:'周期'},cpL:'颜色性质',cp:{natural:'自然色',enhanced:'增强色',false:'假色（科学上色）',coded:'数据色标',albedo:'反照率（灰度）',mine:'我加的着色',unknown:'存疑，未核实'},phbPaint:'着色为估计，不是观测颜色',phbWork:'示意模型（workaround）：由视频截图估计，不是 NASA 数据',phbModel:'三维模型载入失败',biObj:'梅西耶编号',biType:'类型',biConst:'星座 · 视星等',
+ phbLoad:'正在载入三维模型…',orbH:'轨道',lOrb:'显示轨道',orbAll:'轨道全景',orbRef:'来源只提供轨道参数；Ω 和 ω 在此按 0° 作示意，轨道相位不是指定历元的实际位置。',orbNotes:'参数注释',orbRetro:'相对顺行方向逆行；显示赤道面倾角大于 90°。',orbBody:'模型',orbDots:'轨道角标：近点、远点。',orbSt:{sk:'示意',ref:'参考值',pend:'待数据'},orbK:{a:'半长轴',e:'偏心率',i:'倾角',rp:'近点距心',ra:'远点距心',P:'周期'},cpL:'颜色性质',cp:{natural:'自然色',enhanced:'增强色',false:'假色（科学上色）',coded:'数据色标',albedo:'反照率（灰度）',mine:'我加的着色',unknown:'存疑，未核实'},phbPaint:'着色为估计，不是观测颜色',phbWork:'示意模型（workaround）：由视频截图估计，不是 NASA 数据',phbModel:'三维模型载入失败',biObj:'梅西耶编号',biType:'类型',biConst:'星座 · 视星等',
  objFw:'操作：拖动旋转，滚轮缩放。模型是示意性的三维结构，没有物理比例尺，位置与大小不对应天空中的真实视角；光照是固定方向的简单明暗。',
  phbSky:'没有星图贴图：暗色天球占位',gGal:'星系',gClu:'星团',gNeb:'星云',gOth:'星群与双星',
  cConst:'星座（IAU 缩写）',cMag:'视星等',skyN:'梅西耶天体',
@@ -627,20 +670,21 @@ zh:{
  ab:'审计',phb:'占位表面：未载入真实贴图',lRegion:'平原与区域',gRegion:'平原与区域',tRegion:'平原或区域',
  biR:'赤道半径',biP:'极半径',biF:'扁率',biRot:'自转周期',biTilt:'自转轴倾角',
  biFeat:'地名：目前有 {a} 条初始条目，坐标取整，东经为正，尚未逐条对照 IAU 地名表。',biNone:'地名：暂无。',
- biFw:'框架阶段：光照只是固定方向的简单明暗，自转轴倾角与昼夜界线、大气和云都还没有做；半径、扁率、倾角已登记，以后需要时再接。',
+ biFw:'建模阶段：可按登记的轴倾调整球体坐标，也可调太阳方向并观察昼夜终结线；气态行星的云图目前是表面贴图，独立大气与云层仍待后续。',
  srcNasa:'贴图来源与许可：',
  aH:'审计：库与引擎',
- aLede:'这是球体图形研究的框架审计：用了哪些库，引擎哪些部分可共用，各天体的数据与缺口，以及进度。目前只搭框架，需要深入时（例如研究科里奥利力、太阳黑子）再做。',
+  aLede:'这是多天体球体建模审计：列出共用引擎、各天体已接入的外观与数据、明确缺口以及后续计划。月面研究功能仍是主体；其他天体已逐步加入贴图、轴倾、日照和行星环，科学校准按数据来源分别标记。',
  aTabs:['引擎','库','天体与数据','计划'],
  aSt:{in:'已接入',part:'部分',ph:'占位',later:'后续',done:'完成',pend:'待办'},
  aEng:[
   '<b>共用：</b>轨道相机与飞行动画、标签避让、等距柱状贴图与经纬度换算、地名模型与搜索、中英字典、标签页、图层开关、光标读数、任务页。',
   '<b>月球专用：</b>Lommel-Seeliger 光照与满月颜色、天平动、月食查表、Riccioli 八分区与洋/海/湾/湖/沼等级、月海轮廓、四个数据图层。切换到其他天体时这些控件会隐藏。',
   '<b>天体登记（已做）：</b>每个天体一条记录：半径、极半径（椭球压扁）、自转、倾角、贴图、占位颜色。木星按扁率压扁，地名标签与光标读数随之校正。',
-  '<b>还没做：</b>自转轴倾角与昼夜界线、大气与云、各天体的命名规则、经度约定（火星、水星的行星图心与行星地心纬度不同）。'
+  '<b>外观建模：</b>有贴图天体已接入轴倾、可调太阳方向与昼夜界线；天王星的十条窄环随赤道面倾斜，太阳使用自发光光球和示意临边昏暗。',
+  '<b>还没做：</b>独立大气与云层、各天体的命名规则、经度与纬度约定；水星经度待校准，太阳贴图没有科学历元。'
  ],
  aArchH:'架构',
- aArchP:'同一个页面，顶部是天体切换（地址里的 #mars 之类可直接打开）。引擎与月球共用一个场景：非月球天体用一个独立的椭球网格，月球网格与着色器不动。贴图按需加载，每张 0.2–1.4 MB。',
+ aArchP:'同一个页面，顶部是天体切换（地址里的 #mars 之类可直接打开）。引擎与月球共用一个场景：非月球天体用一个独立的椭球网格，月球网格与着色器不动。贴图按需加载，每张约 0.05–1.4 MB。',
  aArchR:'风险：月球部分的代码没有重构，只加了“当前天体”判断；每次改动都先备份，并用自动测试检查。',
  aPolH:'占位规则',
  aPol:['缺贴图时用纯色球体，并显示横幅“占位表面：未载入真实贴图”。','每个占位都在该天体的来源栏写明缺什么、可能从哪里来。','不编造坐标：核实不了的条目不收，不用“大概位置”。','占位球体用普通明暗，不代表真实光度。'],
@@ -650,7 +694,8 @@ zh:{
   ['IBM Plex Sans / Condensed / Mono','Google Fonts','界面字体，回退到系统字体','SIL OFL 1.1'],
   ['自写，无库','页面内','轨道相机、标签避让、搜索、中英字典、月食查表（离线光线追踪后嵌入 512×5 RGBA）、月海轮廓（离线从贴图描出）','本项目'],
   ['离线工具','Python：numpy、scipy、scikit-image、Pillow（不随页面）','生成月食查表和月海轮廓，缩放贴图','—'],
-  ['NASA-3D-Resources 贴图','github.com/nasa/NASA-3D-Resources','Earth (A)、Mars、Jupiter - Europa、Jupiter','仓库声明资源不受版权限制；保留署名'],
+   ['NASA-3D-Resources 贴图','固定到提交 11ebb4ee043715aefbba6aeec8a61746fad67fa7','地球、火星、火卫一/二、木星系统与四颗木卫；土星六颗、天王星五颗卫星各 1440×720 外观贴图','仓库说明资源不受版权限制；保留署名，不声称是原始仪器拼图'],
+  ['Solar System Scope / INOVE','<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">官方贴图与许可页</a>','水星陨石坑、天王星云图、太阳光球，各 2048×1024；用于外观，不是定量数据','<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>；保留署名与许可，显示为增强色并注明模型处理'],
   ['OpenNGC 目录','github.com/mattiaverga/OpenNGC，NGC.csv 与 addendum.csv','梅西耶天体的 J2000 坐标、类型、星座、星等','CC-BY-SA-4.0，需署名并同样方式共享'],
   ['月球贴图与数据图层','three.js 示例的 moon_1024.jpg；用户提供四张 LOLA / GRAIL 图','月球反照率、地形、重力、地壳厚度','用户提供的图许可未核实']
  ],
@@ -659,23 +704,26 @@ zh:{
   ['月球','平均半径 1737.4 km','27.32 d，潮汐锁定；1.54°','moon_1024.jpg 1024×512，只有反照率（FIXME：太低）；另有 LOLA / GRAIL 四张数据图','月球专用：陨石坑、月海、探测器任务'],
   ['地球','赤道 6378.137 km，极约 6356.75 km（扁率 1/298）','23.93 h；23.44°','Earth (A)，1440×720，地形与水深色标图（TEMP：以后整体重做）','3 条初始条目'],
   ['火星','赤道 3396.2 km，极 3376.2 km','24.62 h；25.19°','Mars，1440×720','12 条（地貌 5、着陆器与火星车 7）'],
-  ['水星','2439.4 km，近球形','58.65 d（与公转 3:2 共振）；0.03°','没有。MESSENGER 拼图在 USGS，shell 连不上','1 条（卡洛里斯平原）'],
+  ['水星','2439.4 km，近球形','58.65 d（与公转 3:2 共振）；0.03°','Solar System Scope / INOVE，2048×1024，CC BY 4.0，增强色外观图','经度待校准；暂不显示卡洛里斯平原标签'],
   ['欧罗巴','平均半径约 1560.8 km','3.55 d，潮汐锁定；≈0°','Jupiter - Europa，1440×720，灰度','暂无：经度约定待核实'],
-  ['木星','赤道 71,492 km，极 66,854 km（扁率 0.065）','9.93 h；3.13°','Jupiter，720×360，云图','暂无：无固体表面，需 System I/II/III 与带区'],
-  ['太阳','695,700 km','约 25 d（赤道），较差自转；7.25°','没有','暂无：太阳黑子研究需要时再做'],
+  ['木星','赤道 71,492 km，极 66,854 km（扁率 0.065）','9.93 h；3.13°','Jupiter，720×360，云图','无固体表面；已接入四颗伽利略卫星的参考轨道'],
+  ['太阳','695,700 km','约 25 d（赤道），较差自转；7.25°','Solar System Scope / INOVE，2048×1024，CC BY 4.0；自发光与示意临边昏暗','非指定历元；未接实时日面、差动自转或日冕'],
   ['天球','无半径（单位球）','—','没有星图，暗色占位','109 个梅西耶天体（OpenNGC，J2000），只当导航用，不再扩展（YAGNI）'],
   ['金星','6051.8 km','243.02 d（逆行）；2.64°','Venus，1440×720，数据来源未核实','暂无'],
-  ['木卫 Io、Ganymede、Callisto','1821.6、2634.1、2410.3 km','1.77、7.15、16.69 d，潮汐锁定','各 1440×720 拼图','暂无：经度约定待核实'],
-  ['土星、Titan、海王星、Triton','土星 60,268 / 54,364 km 等','10.66 h 等','土星、海王星、Titan 为 720×360；Triton 1440×720。土星环与六边形为示意','暂无'],
-  ['天王星','25,559 / 24,973 km','17.24 h（逆行）；97.77°','没有：NASA 仓库只有它的卫星','占位'],
-  ['冥王星、Charon','1188.3、606 km','6.39 d（互相潮汐锁定）','Pluto、Charon 各 720×360','暂无']
+  ['Io、Europa、Ganymede、Callisto','1,821.5、1,560.8、2,631.2、2,410.3 km','1.769–16.689 d，潮汐锁定','各 1440×720 拼图；Europa 灰度','四条木星参考轨道已接入；表面地名经度约定仍待核实'],
+  ['土星、Titan、海王星、Triton','土星 60,268 / 54,364 km 等','10.66 h 等','土星、海王星、Titan 为 720×360；Triton 1440×720。土星环与六边形为示意','五颗内侧土卫参考轨道及 Titan；海卫一逆行轨道'],
+  ['天王星','25,559 / 24,973 km','17.24 h（逆行）；97.77°','Solar System Scope / INOVE，2048×1024，CC BY 4.0，云图','十条窄环半径取自 NASA/NSSDC；环宽与亮度为示意，未做环影'],
+   ['冥王星、Charon','1188.3、606 km','6.39 d（互相潮汐锁定）','Pluto、Charon 各 720×360','暂无'],
+   ['土卫一至五、土卫八（Mimas 至 Iapetus）','平均半径约 199–763 km（主半径取均值）','0.942–79.330 d，NASA 标记同步自转','NASA-3D-Resources 各 1440×720','已连入土星参考轨道；贴图经度未配准'],
+   ['天卫一至五（Miranda 至 Oberon）','平均半径约 236–789 km','1.413–13.463 d，NASA 标记同步自转','NASA-3D-Resources 各 1440×720','已连入天王星参考轨道；贴图经度未配准'],
+   ['火卫一、火卫二（Phobos、Deimos）','JPL 平均半径 11.08 km、6.20 km；NASA/NSSDC 另列三轴','0.31891 d、1.26244 d；同步自转','NASA-3D-Resources 各 1440×720','火星参考轨道已接入；球形外观简化，贴图经度未配准']
  ],
  aDataH:'数据与许可',
  aDH:['项目','现状','风险'],
  aData:[
-  ['NASA-3D-Resources','仓库公开，首页声明资源不受版权限制。贴图用 raw 文件直接取得。已量：Earth (A)、Mars、Europa 为 1440×720，Jupiter 为 720×360。','低：保留署名'],
+   ['NASA-3D-Resources','固定到提交 11ebb4ee043715aefbba6aeec8a61746fad67fa7。新增 13 颗火星、土星和天王星卫星贴图，均 1440×720；URL、尺寸与 SHA-256 见 satellite-sources.json。','低：保留仓库署名；卫星贴图经度未说明'],
   ['贴图质量','Earth (A) 不是自然色；Europa 是灰度；Jupiter 只有 720×360。这些是仓库提供的上限，细看会糊。','中：需要更高分辨率时要另找来源'],
-  ['水星贴图','仓库没有。USGS 与 NASA 网站从我的 shell 访问不到，我不会绕过限制。','中：占位，或由你上传'],
+  ['水星、天王星、太阳贴图','已接入 Solar System Scope / INOVE 的 2K 贴图，CC BY 4.0；已在各天体来源栏署名并链接许可。作者说明颜色经调整、未测绘区域可能补绘。','中：只作外观；水星经度未校准，云图与日面没有科学历元'],
   ['高程、重力等数据图层','只有月球有。其他天体在 NASA 仓库没找到；MOLA、MLA 等是公开的，但在连不上的站点上。','中：默认只有颜色贴图'],
   ['梅西耶天体的三维模型','按“数据明确、确为三维、NASA 已建模”筛选：<b>M1 蟹状星云</b>（Chandra 的 X 射线三维模型，OBJ + MTL + FBX + STL）和 <b>M16 鹰状星云</b>（Chandra，STL）有模型文件；<b>M57 环状星云</b>只有 NASA Goddard 的动画视频（Hubble + LBT 窄带数据，G. Bacon 与 F. Summers，STScI），没有可下载的模型。文件在 chandra.harvard.edu，我的 shell 连不上，已由你上传 M1 的 OBJ + MTL 和一个 Pillars_model.stl（M16 的一部分，来源待确认）。','高：需要你上传文件；许可条款页面没写明，使用前要看 Chandra 的 Image Use Policy'],
   ['地名表','IAU 行星命名地名表是权威来源。WebFetch 能读单页，批量下载多半不通；每个天体手工整理，与月球相同。','中：每条要有来源和核实过的坐标']
@@ -686,9 +734,9 @@ zh:{
   ['1','量 NASA 贴图','Earth (A)、Mars、Europa 1440×720；Jupiter 720×360；投影中心 0°，东为正（地球、火星已对照）','done'],
   ['2','框架','天体切换、登记表、椭球压扁、占位横幅、简单光照、按天体隐藏月球专用控件、地址 #天体名','done'],
   ['3','火星与地球初始地名','火星 12 条、地球 3 条，标签与光标读数','done'],
-  ['4','水星真实贴图','等你上传；之前是占位','pend'],
+  ['4','水星外观贴图','2K 陨石坑贴图、轴倾与日照已接入；经度未校准，旧地名标签暂时撤下','part'],
   ['5','欧罗巴与木星的经度约定','核实后才放地名；木星需 System I/II/III 与带区','pend'],
-  ['6','自转轴倾角、昼夜界线、大气与云','框架已登记数据，尚未接入','pend'],
+  ['6','自转轴倾角、昼夜界线、大气与云','已为有贴图天体接入自转轴倾角、可调太阳方向与昼夜界线；大气和云仍待后续','part'],
   ['7','梅西耶天球','109 个梅西耶天体，赤经赤纬，分类图层与搜索','done'],
   ['8','梅西耶天体三维模型（优先）','M1 蟹状星云（OBJ 转二进制，4.2 MB）、M16 创生之柱（STL，20 KB）已接入天体切换','done'],
   ['8b','M16 署名核对','Pillars_model.stl 来自 Chandra tactile 页面，署名按来源推定为 NASA/CXC/SAO，待核对','pend'],
@@ -696,15 +744,21 @@ zh:{
   ['8d','给 M1、M16 着色','按半径/高度上色并加边缘发光；不是观测颜色','done'],
   ['8e','月球贴图 FIXME','moon_1024.jpg 太低；找更高分辨率的反照率来源','pend'],
   ['8f','地球 TEMP','只是临时的色标图；板块、洋流、海洋、大气研究时整体重做','pend'],
-  ['8g','更多天体','已加金星、木卫三颗、土星、Titan、海王星、Triton、冥王星、Charon，天王星为占位；经度约定都未核实','done'],
+   ['8g','更多天体','已加金星、火卫一/二、木星四颗伽利略卫星、土星与 Titan、海王星与 Triton、冥王星与 Charon；天王星云图/窄环和太阳光球已接入。仍有经度校准与科学历元缺口','part'],
   ['8h','颜色性质模块','每个天体登记“自然色 / 增强色 / 假色 / 数据色标 / 灰度 / 存疑”，显示在天体说明行；木星、土星等标存疑。研究化学元素的分布时再往深做','done'],
   ['8i','土星环与北极六边形（workaround）','环半径取自维基百科环表，明暗是估计；六边形按纬度约 78°、边长约 14,500 km 画线','done'],
-  ['8j','轨道框架 + 卡西尼轨道','ORBITS[天体] 登记开普勒根数（半长轴或周期、偏心率或近点、倾角、Ω、ω），按天体赤道系画椭圆和近远点；以后的月球卫星、地球卫星和其他卫星都登记在这里。已画卡西尼大结局轨道（示意）和 Titan 轨道（对照）','done'],
-  ['8k','真实轨迹（SPICE）','卡西尼入轨与 294 圈，以及以后的卫星，要 NAIF 的 .bsp 星历；需要文件来源','pend'],
-  ['9','深入研究（科里奥利力、太阳黑子等）','需要时再做；框架里已有自转、倾角字段，太阳为占位','pend']
+   ['8j','轨道框架 + 行星卫星参考轨道','ORBITS 按母天体赤道系绘制参考椭圆；卫星轨道可跳到对应表面模型。含两颗火卫、四颗伽利略卫星、六颗土卫、五颗天卫与逆行 Triton；Ω、ω 和相位是绘图约定，不是历元星历。','done'],
+  ['8k','真实轨迹（SPICE）','卡西尼入轨与 294 圈，以及以后的卫星，需要 NAIF .bsp 星历；需提供数据文件来源','pend'],
+  ['8l','轨道取景','点击轨道聚焦；“轨道全景”完整框入当前天体的全部轨道。','done'],
+  ['8m','天王星外观与窄环','2K 云图、实尺度椭球、97.77° 轴倾与十条 NASA/NSSDC 平均半径窄环；环宽和亮度示意，未模拟环影、偏心或尘埃环','part'],
+   ['8n','太阳光球','2K 自发光贴图与线性临边昏暗；无外部日照终结线。未接科学历元、实时活动、差动自转与日冕','part'],
+   ['8o','土星卫星表面模型','新增 Mimas、Enceladus、Tethys、Dione、Rhea、Iapetus 六颗 1440×720 贴图球体；连入现有参考轨道，表面坐标未配准','part'],
+   ['8p','天王星卫星表面与轨道','新增 Miranda、Ariel、Umbriel、Titania、Oberon 五颗 1440×720 贴图球体和 NASA/NSSDC 参考轨道；不宣称真实三轴形状或经度配准','part'],
+   ['8q','火卫一与火卫二表面和轨道','接入 1440×720 NASA 外观贴图、NASA/NSSDC 同步自转与参考轨道；采用平均半径球体近似，贴图经度未配准','part'],
+  ['9','深入研究（科里奥利力、太阳黑子等）','外观模型已可浏览；定量研究仍需坐标校准、带历元数据和相应物理模型','pend']
  ],
- aDecH:'需要你决定',
- aDec:['<b>水星：</b>你上传一张 MESSENGER 全球等距柱状图（jpg）吗？不上传就保持占位。','<b>下一步优先：</b>先做倾角与昼夜界线，还是先补火星/地球的地名？','<b>深入时：</b>科里奥利力、太阳黑子这类研究，需要时告诉我，再接入自转参考系与太阳数据。'],
+ aDecH:'后续推进',
+ aDec:['<b>火星卫星：</b>Phobos/Deimos 外观球和参考轨道已接入；后续需要不规则三维网格及经过校准的表面坐标。','<b>月球：</b>新核对的 NASA-3D-Resources Moon.jpg 是圆盘照片，不是可直接投球的全月等距贴图；继续寻找高分辨率全局经纬图。','<b>地球：</b>Earth (B) 是方形圆盘影像，也不适合作为经纬贴图；TEMP 色标图仍待整体重做。','<b>水星：</b>核实贴图投影与经度登记，再恢复经过校准的地名；不再等待上传才能推进外观。','<b>天王星：</b>已有云图、轴倾与十条窄环；后续细化环影、大气和可溯源云图。','<b>太阳：</b>已有自发光光球外观；科学日面研究需带历元、波段和坐标定义的数据。'],
  aGapH:'已知缺口',
  aGap:['火星、地球的初始地名坐标取整，没有逐条对照 IAU 或 USGS 地名表。','没有查 Mars 贴图是否为自然色拼图，只确认了经度中心。','行星图心与行星地心纬度的约定每个天体还没定。','Europa Clipper、JUICE、BepiColombo 的任务页还没做。']
 },
@@ -714,7 +768,7 @@ en:{
  canvasLabel:'Rotatable 3D model of the Moon',
  hint:'Drag to rotate · scroll to zoom · arrow keys nudge',
  viewH:'View',vEarth:'Earth view',vNear:'Near side',vFar:'Far side',vN:'North pole',vS:'South pole',
- phaseH:'Phase',ageLabel:'Lunar age',play:'Play',pause:'Pause',lFull:'Full illumination',
+ phaseH:'Phase',ageLabel:'Lunar age',play:'Play',pause:'Pause',lFull:'Full illumination',illumH:'Axial tilt & sunlight',illumLon:'Solar longitude',illumLat:'Solar latitude',lTerm:'Day/night terminator',solarPlay:'Advance sunlight',
  layersH:'Layers',lGrid:'Graticule (30°)',lOct:'Riccioli octants',lMare:'Maria',lCrater:'Craters & basins',lMtn:'Mountains',lLand:'Probe landing sites',tabF:'Features',tabM:'Probe missions',gCrewed:'Crewed landings',gLander:'Robotic landers and rovers',gSample:'Sample return',gImpact:'Impacts and crashes',gOrbiter:'Orbiters (no landing site)',tCrewed:'Crewed landing',tLander:'Robotic lander',tSample:'Sample return',tImpact:'Impact or crash',tOrbiter:'Orbiter',tPlanned:'Planned mission',gPlanned:'Planned and postponed',stPlan:'Planned',stDelay:'Postponed',cStatus:'Status',cTarget:'Target',cChecked:'Checked',cSrc:'Source',srcLink:'Open source',lRelief:'Relief shading (image-derived)',dataL:'Data layer',dNone:'None (texture only)',dTopo:'Topography (LOLA)',dFree:'Free-air gravity (GRAIL)',dBoug:'Bouguer gravity (GRAIL)',dCrust:'Crustal thickness',dLo:{topo:'low',free:'negative',bouguer:'low',crust:'thin'},dHi:{topo:'high',free:'positive',bouguer:'high',crust:'thick'},dNote:{topo:'LOLA laser-altimetry topography, hill-shaded: purple-blue is low, green middle, red high. The lowest ground is the far-side South Pole–Aitken basin and the highest lies north-east of it.',free:'GRAIL free-air gravity anomaly: red is positive (more mass than expected), blue negative. The big near-side basins show red bull’s-eyes, which are mascons; crater and basin rims are mostly blue.',bouguer:'GRAIL Bouguer anomaly: the pull of the terrain itself is removed, leaving changes in subsurface density and crustal thickness. Basin centres are red to white (thin, dense crust); far-side highlands are blue (thick crust).',crust:'Crustal thickness: blue is thin, green to yellow middling, red to white thick. The big near-side basins (Imbrium, Serenitatis, Crisium and others) have the thinnest crust, the far-side highlands the thickest.'},dTier:{free:['negative','near 0','positive'],topo:['low','middle','high'],bouguer:['low','middle','high'],crust:['thin','middling','thick']},dKind:{free:'gravity',topo:'terrain',bouguer:'Bouguer',crust:'crust'},dInfer:'inferred from colour',dHint:'Move the cursor over the disc and the readout gives the sign or level at that point; it is estimated from the colour-band position, not measured.',dSrc:'The data-layer images were supplied by the user; their filenames match LOLA’s LDEM_16 and the GRAIL GRGM1200A gravity model. The colour scales carry no numbers, so only relative values are shown.',altH:'Observer’s atmosphere',altL:'Moon altitude',altSweep:'Moon rises (horizon → zenith)',altFit:'Match my screenshot',altRd:'Altitude {a}° · airmass {b} · vs. zenith: blue loses {c} mag extra, overall {d} mag fainter (zenith Moon taken as white)',
  eclA:'Eye adaptation to the dark',dm:'Fainter than a normal full moon by {a} mag on average',
  eclH:'Lunar eclipse',eclOn:'Eclipse mode',eclT:'Progress (first to last penumbral contact)',eclB:'Shadow offset (Moon radii)',eclL:'Earth’s atmosphere (Danjon L)',
@@ -769,7 +823,7 @@ en:{
  srcColor:'Full-moon colour: the lunar surface itself is a grey-brown (it reflects blue about 80% as well as red), and the yellow in the photo comes mostly from the Moon’s altitude. The lower the Moon, the more air the light crosses (airmass X), and Rayleigh scattering, ozone and aerosol remove light by wavelength: transmittance = exp(−τ·X). Fitting the mean colour of your screenshot gives an altitude of about 8.9°. That is only an estimate, since the camera’s white balance also shifts colour. Eclipse: Earth’s umbra and penumbra are geometric (at the Moon’s distance the umbra radius is about 2.65 Moon radii and the penumbra about 4.71). The light inside the umbra is sunlight refracted by Earth’s atmosphere. I traced rays along tangent paths through the atmosphere, including Rayleigh scattering, ozone absorption (Chappuis band), aerosol and cloud, and integrated over the Sun’s disc. Danjon L stands for cloud cover and stratospheric aerosol. In totality the Moon comes out about 11–15 magnitudes fainter than a full moon on average, the right order of magnitude, but diffuse scattered light is not modelled, so treat details as illustration, not measurement.',
  srcImg:'Click a label or a list entry to fly to it.',
  cPhoto:'Historical photos',phLink:'Apollo Lunar Surface Journal image library',
- phbLoad:'Loading the 3D model…',orbH:'Orbits',lOrb:'Show orbits',orbSt:{sk:'sketch',ref:'reference',pend:'pending data'},orbK:{a:'semi-major axis',e:'eccentricity',i:'inclination',rp:'periapsis (from centre)',ra:'apoapsis (from centre)',P:'period'},cpL:'COLOUR',cp:{natural:'natural',enhanced:'enhanced',false:'false colour (scientific)',coded:'data colour scale',albedo:'albedo (grey)',mine:'my own colouring',unknown:'doubtful, unverified'},phbPaint:'Colouring is an estimate, not observed colour',phbWork:'Sketch model (workaround): estimated from video screenshots, not NASA data',phbModel:'The 3D model failed to load',biObj:'Messier number',biType:'Type',biConst:'Constellation · magnitude',
+ phbLoad:'Loading the 3D model…',orbH:'Orbits',lOrb:'Show orbits',orbAll:'Fit all orbits',orbRef:'Source values describe orbital elements only; Ω and ω are set to 0° as a sketch. Phases are not positions at a stated epoch.',orbNotes:'parameter notes',orbRetro:'Retrograde relative to the prograde direction; shown with inclination above 90°.',orbBody:'Body model',orbDots:'Markers: periapsis and apoapsis.',orbSt:{sk:'sketch',ref:'reference',pend:'pending data'},orbK:{a:'semi-major axis',e:'eccentricity',i:'inclination',rp:'periapsis (from centre)',ra:'apoapsis (from centre)',P:'period'},cpL:'COLOUR',cp:{natural:'natural',enhanced:'enhanced',false:'false colour (scientific)',coded:'data colour scale',albedo:'albedo (grey)',mine:'my own colouring',unknown:'doubtful, unverified'},phbPaint:'Colouring is an estimate, not observed colour',phbWork:'Sketch model (workaround): estimated from video screenshots, not NASA data',phbModel:'The 3D model failed to load',biObj:'Messier number',biType:'Type',biConst:'Constellation · magnitude',
  objFw:'Controls: drag to rotate, scroll to zoom. The model is an illustrative 3D structure with no physical scale; its orientation does not match the view from Earth, and lighting is plain fixed-direction shading.',
  phbSky:'No star-map texture: dark placeholder sphere',gGal:'Galaxies',gClu:'Clusters',gNeb:'Nebulae',gOth:'Asterisms and doubles',
  cConst:'Constellation (IAU abbreviation)',cMag:'Magnitude',skyN:'Messier objects',
@@ -779,20 +833,21 @@ en:{
  ab:'Audit',phb:'Placeholder surface: no real map loaded',lRegion:'Plains and regions',gRegion:'Plains and regions',tRegion:'Plain or region',
  biR:'Equatorial radius',biP:'Polar radius',biF:'flattening',biRot:'Rotation period',biTilt:'Axial tilt',
  biFeat:'Features: {a} seed entries so far, rounded coordinates, east-positive longitude, not yet checked one by one against the IAU gazetteer.',biNone:'Features: none yet.',
- biFw:'Framework stage: lighting is a plain fixed-direction shading; axial tilt with a day/night terminator, atmosphere and clouds are not built. Radius, flattening and tilt are recorded for later.',
+ biFw:'Appearance stage: registered tilt and adjustable sunlight are available, with a day/night terminator on textured bodies. Cloud maps on gas giants are still surface textures; separate atmospheric and cloud layers remain future work.',
  srcNasa:'Texture source and licence:',
  aH:'Audit: libraries and engine',
- aLede:'A framework audit for the globe-graphics work: which libraries are used, which parts of the engine are shared, each body’s data and gaps, and progress. Only the framework is built; depth (for example Coriolis-force or sunspot studies) comes when needed.',
+  aLede:'A multi-body globe-modelling audit: shared engine, appearance and data already wired for each body, known gaps and next steps. Lunar research remains the main feature set; other bodies are gaining textures, axial tilt, sunlight and rings, with scientific calibration tracked separately by source.',
  aTabs:['Engine','Libraries','Bodies and data','Plan'],
  aSt:{in:'wired in',part:'partial',ph:'placeholder',later:'later',done:'done',pend:'pending'},
  aEng:[
   '<b>Shared:</b> orbit camera and fly-to, label declutter, equirectangular mapping and lat/lon conversion, feature model and search, zh/EN dictionaries, tabs, layer toggles, cursor readout, missions tab.',
   '<b>Moon only:</b> Lommel-Seeliger lighting and full-moon colour, libration, the eclipse LUT, Riccioli octants and the Oceanus/Mare/Sinus/Lacus/Palus ranking, mare outlines, the four data layers. These controls are hidden when another body is selected.',
   '<b>Body registry (done):</b> one record per body: radius, polar radius (ellipsoid flattening), rotation, tilt, texture, placeholder colour. Jupiter is flattened by its oblateness, and label positions and the cursor readout are corrected for it.',
-  '<b>Not built:</b> axial tilt with a day/night terminator, atmosphere and clouds, per-body naming rules, longitude conventions (planetographic and planetocentric latitude differ on Mars and Mercury).'
+  '<b>Appearance models:</b> textured bodies have axial tilt, adjustable sunlight and a day/night terminator. Ten narrow Uranian rings follow the equatorial plane; the Sun uses a self-emitting photosphere and illustrative limb darkening.',
+  '<b>Still to build:</b> separate atmosphere and cloud layers, per-body naming rules and coordinate conventions. Mercury longitude is uncalibrated and the solar texture has no scientific epoch.'
  ],
  aArchH:'Architecture',
- aArchP:'One page, with a body switcher at the top (a #mars style address opens a body directly). The Moon and the other bodies share one scene: non-Moon bodies use a separate ellipsoid mesh, and the Moon mesh and its shaders are untouched. Textures load on demand, 0.2–1.4 MB each.',
+ aArchP:'One page, with a body switcher at the top (a #mars style address opens a body directly). The Moon and the other bodies share one scene: non-Moon bodies use a separate ellipsoid mesh, and the Moon mesh and its shaders are untouched. Textures load on demand, about 0.05–1.4 MB each.',
  aArchR:'Risk: the Moon code was not refactored, only given a “current body” check; every change is backed up first and checked with automated tests.',
  aPolH:'Placeholder policy',
  aPol:['A missing texture becomes a flat-colour sphere with a banner: “Placeholder surface: no real map loaded”.','Every placeholder is listed in that body’s source panel with what is missing and where it could come from.','Coordinates are never invented: an entry I cannot verify is left out, not placed approximately.','Placeholder spheres use plain shading, which is not real photometry.'],
@@ -802,7 +857,8 @@ en:{
   ['IBM Plex Sans / Condensed / Mono','Google Fonts','Interface type, with system fallbacks','SIL OFL 1.1'],
   ['Hand-written, no library','In the page','Orbit camera, label declutter, search, zh/EN dictionaries, eclipse LUT (ray-traced offline, embedded as 512×5 RGBA), mare outlines (traced offline from the texture)','This project'],
   ['Offline tools','Python: numpy, scipy, scikit-image, Pillow (not shipped)','Building the eclipse LUT and mare outlines, resizing textures','—'],
-  ['NASA-3D-Resources textures','github.com/nasa/NASA-3D-Resources','Earth (A), Mars, Jupiter - Europa, Jupiter','The repo states the resources are free of copyright; keep credits'],
+   ['NASA-3D-Resources textures','Pinned to commit 11ebb4ee043715aefbba6aeec8a61746fad67fa7','Earth, Mars, Phobos/Deimos, Jupiter system and four Galilean moons; six Saturnian and five Uranian moons, 1440×720 each','The repo says resources are free of copyright; retain attribution and do not call visual maps raw instrument mosaics'],
+  ['Solar System Scope / INOVE','<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Official textures and licence page</a>','Mercury craters, Uranus clouds and the solar photosphere, 2048×1024 each; appearance maps, not quantitative data','<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; credit and licence retained, enhanced colour and model processing disclosed'],
   ['OpenNGC catalogue','github.com/mattiaverga/OpenNGC, NGC.csv and addendum.csv','J2000 coordinates, type, constellation and magnitude of the Messier objects','CC-BY-SA-4.0: credit and share alike']
   ,['Moon texture and data layers','moon_1024.jpg from the three.js examples; four LOLA / GRAIL images supplied by the user','Lunar albedo, topography, gravity, crustal thickness','Licence of the user-supplied images not verified']
  ],
@@ -811,23 +867,26 @@ en:{
   ['Moon','Mean radius 1737.4 km','27.32 d, tidally locked; 1.54°','moon_1024.jpg 1024×512, albedo only (FIXME: far too low); plus four LOLA / GRAIL data maps','Moon only: craters, maria, probe missions'],
   ['Earth','Equatorial 6378.137 km, polar about 6356.75 km (flattening 1/298)','23.93 h; 23.44°','Earth (A), 1440×720, colour-coded topography and bathymetry','3 seed entries'],
   ['Mars','Equatorial 3396.2 km, polar 3376.2 km','24.62 h; 25.19°','Mars, 1440×720','12 (5 terrain, 7 landers and rovers)'],
-  ['Mercury','2439.4 km, nearly spherical','58.65 d (3:2 with its orbit); 0.03°','None. The MESSENGER mosaic is on USGS, unreachable from my shell','1 (Caloris Planitia)'],
+  ['Mercury','2439.4 km, nearly spherical','58.65 d (3:2 with its orbit); 0.03°','Solar System Scope / INOVE, 2048×1024, CC BY 4.0, enhanced appearance map','Longitude uncalibrated; Caloris Planitia label withheld'],
   ['Europa','Mean radius about 1560.8 km','3.55 d, tidally locked; ≈0°','Jupiter - Europa, 1440×720, greyscale','None yet: longitude convention to verify'],
-  ['Jupiter','Equatorial 71,492 km, polar 66,854 km (flattening 0.065)','9.93 h; 3.13°','Jupiter, 720×360, cloud map','None yet: no solid surface, needs System I/II/III and belts'],
-  ['Sun','695,700 km','about 25 d (equator), differential; 7.25°','None','None yet: only if sunspot work is done'],
+  ['Jupiter','Equatorial 71,492 km, polar 66,854 km (flattening 0.065)','9.93 h; 3.13°','Jupiter, 720×360, cloud map','No solid surface; four Galilean-moon reference orbits now drawn'],
+  ['Sun','695,700 km','about 25 d (equator), differential; 7.25°','Solar System Scope / INOVE, 2048×1024, CC BY 4.0; self-emission and illustrative limb darkening','No scientific epoch, live disk, differential rotation or corona'],
   ['Sky','No radius (unit sphere)','—','No star map, dark placeholder','109 Messier objects (OpenNGC, J2000), navigation only, not extended (YAGNI)'],
   ['Venus','6,051.8 km','243.02 d (retrograde); 2.64°','Venus, 1440×720, data source not verified','none yet'],
-  ['Io, Ganymede, Callisto','1,821.6, 2,634.1, 2,410.3 km','1.77, 7.15, 16.69 d, tidally locked','1440×720 mosaics each','none yet: longitude convention unverified'],
-  ['Saturn, Titan, Neptune, Triton','Saturn 60,268 / 54,364 km, etc.','10.66 h, etc.','Saturn, Neptune, Titan 720×360; Triton 1440×720. Saturn’s rings and hexagon are schematic','none yet'],
-  ['Uranus','25,559 / 24,973 km','17.24 h (retrograde); 97.77°','None: the NASA repo has only its moons','placeholder'],
-  ['Pluto, Charon','1,188.3, 606 km','6.39 d (mutually tidally locked)','Pluto, Charon 720×360 each','none yet']
+  ['Io, Europa, Ganymede, Callisto','1,821.5, 1,560.8, 2,631.2, 2,410.3 km','1.769–16.689 d; tidally locked','1440×720 mosaics each; Europa is greyscale','Four reference orbits around Jupiter; surface-feature longitude remains unverified'],
+  ['Saturn, Titan, Neptune, Triton','Saturn 60,268 / 54,364 km, etc.','10.66 h, etc.','Saturn, Neptune, Titan 720×360; Triton 1440×720. Saturn’s rings and hexagon are schematic','Five inner Saturn-moon reference orbits plus Titan; Triton retrograde orbit around Neptune'],
+  ['Uranus','25,559 / 24,973 km','17.24 h (retrograde); 97.77°','Solar System Scope / INOVE, 2048×1024, CC BY 4.0, cloud map','Ten NASA/NSSDC mean ring radii; illustrative widths and brightness, no ring shadows'],
+   ['Pluto, Charon','1,188.3, 606 km','6.39 d (mutually tidally locked)','Pluto, Charon 720×360 each','none yet'],
+   ['Saturnian moons I–V and VIII (Mimas through Iapetus)','Mean radii about 199–763 km (means of listed principal axes)','0.942–79.330 d; synchronous per NASA','NASA-3D-Resources appearance maps, 1440×720 each','Linked Saturn reference orbits; texture longitude unregistered'],
+   ['Uranian moons I–V (Miranda through Oberon)','Mean radii about 236–789 km','1.413–13.463 d; synchronous per NASA','NASA-3D-Resources appearance maps, 1440×720 each','Linked Uranus reference orbits; texture longitude unregistered'],
+   ['Martian moons Phobos and Deimos','JPL mean radii: 11.08 and 6.20 km; NASA/NSSDC separately lists principal axes','0.31891 d and 1.26244 d; synchronous','NASA-3D-Resources maps, 1440×720 each','Mars reference orbits added; spherical appearance is simplified, texture longitude unregistered']
  ],
  aDataH:'Data and licence',
  aDH:['Item','Finding','Risk'],
  aData:[
-  ['NASA-3D-Resources','The repo is public and its front page says the resources are free of copyright. Textures were fetched as raw files. Measured: Earth (A), Mars and Europa are 1440×720, Jupiter 720×360.','Low: keep credits'],
+   ['NASA-3D-Resources','Pinned to commit 11ebb4ee043715aefbba6aeec8a61746fad67fa7. Thirteen Saturnian, Uranian and Martian moon maps added at 1440×720; URLs, dimensions and SHA-256 hashes are in satellite-sources.json.','Low: retain repository credit; moon-map longitude registration is undocumented'],
   ['Texture quality','Earth (A) is not natural colour; Europa is greyscale; Jupiter is only 720×360. These are the repo’s limits and look soft up close.','Medium: a better source is needed for more detail'],
-  ['Mercury texture','Not in the repo. USGS and NASA web hosts are unreachable from my shell and I will not route around that.','Medium: placeholder, or you upload one'],
+  ['Mercury, Uranus and solar textures','Solar System Scope / INOVE 2K maps loaded under CC BY 4.0; credits and licence linked in each source panel. The author discloses colour adjustment and possible fictional fills in unmapped regions.','Medium: appearance only; Mercury longitude uncalibrated, cloud and solar maps have no scientific epoch'],
   ['Elevation, gravity and other data layers','Moon only. For other bodies none was found in the NASA repo; MOLA, MLA and others are public but on hosts I cannot reach.','Medium: colour texture only by default'],
   ['3D models of Messier objects','Filtered by “clear data, clearly three-dimensional, already modelled by NASA”: <b>M1 Crab Nebula</b> (Chandra X-ray 3D model; OBJ + MTL + FBX + STL) and <b>M16 Eagle Nebula</b> (Chandra; STL) have model files. <b>M57 Ring Nebula</b> has only an animation from NASA Goddard (Hubble and LBT narrow-band data; G. Bacon and F. Summers, STScI) and no downloadable model. The files are on chandra.harvard.edu, which my shell cannot reach; you uploaded the M1 OBJ + MTL and a Pillars_model.stl (part of M16, source to be confirmed).','High: you need to upload the files; the page states no licence, so check Chandra’s Image Use Policy before use'],
   ['Nomenclature','The IAU Gazetteer of Planetary Nomenclature is the authority. WebFetch reads single pages; bulk download probably fails. Entries are curated by hand per body, as for the Moon.','Medium: every entry needs a source and verified coordinates']
@@ -838,9 +897,9 @@ en:{
   ['1','Size the NASA textures','Earth (A), Mars, Europa 1440×720; Jupiter 720×360; centred on 0°, east positive (checked for Earth and Mars)','done'],
   ['2','Framework','Body switcher, registry, ellipsoid flattening, placeholder banner, simple lighting, Moon-only controls hidden per body, #body address','done'],
   ['3','Mars and Earth seed features','12 for Mars, 3 for Earth, labels and cursor readout','done'],
-  ['4','Real Mercury texture','Waiting for an upload; placeholder until then','pend'],
+  ['4','Mercury appearance map','2K crater map, axial tilt and sunlight loaded; longitude uncalibrated, old feature label withheld','part'],
   ['5','Europa and Jupiter longitude conventions','Features only after verification; Jupiter needs System I/II/III and belts','pend'],
-  ['6','Axial tilt, terminator, atmosphere and clouds','Data recorded in the registry, not yet wired','pend'],
+  ['6','Axial tilt, terminator, atmosphere and clouds','Axial tilt + adjustable solar direction + terminator wired for textured bodies; atmosphere and clouds remain','part'],
   ['7','Messier sky','109 Messier objects, RA/Dec, layers by class and search','done'],
   ['8','3D models of Messier objects (priority)','M1 Crab Nebula (OBJ converted to binary, 4.2 MB) and M16 Pillars (STL, 20 KB) are wired into the body switcher','done'],
   ['8b','Verify the M16 credit','Pillars_model.stl comes from Chandra’s tactile page; the credit is presumed NASA/CXC/SAO and still to be checked','pend'],
@@ -848,15 +907,21 @@ en:{
   ['8d','Colouring M1 and M16','A ramp by radius or height with a rim glow; not observed colour','done'],
   ['8e','Moon texture FIXME','moon_1024.jpg is too low; find a higher-resolution albedo source','pend'],
   ['8f','Earth TEMP','A stand-in colour map; Earth will be rebuilt as a whole when plates, currents, oceans and atmosphere are researched','pend'],
-  ['8g','More bodies','Added Venus, three Jovian moons, Saturn, Titan, Neptune, Triton, Pluto, Charon; Uranus is a placeholder; none has a verified longitude convention yet','done'],
+   ['8g','More bodies','Added Venus, Phobos and Deimos, the four Galileans, Saturn and Titan, Neptune and Triton, Pluto and Charon; Uranus clouds/rings and the solar photosphere are loaded. Longitude registration and scientific epochs remain incomplete','part'],
   ['8h','Colour-provenance module','Each body records natural, enhanced, false colour, data colour scale, albedo grey or doubtful, shown in the note line; Jupiter, Saturn and others are marked doubtful. Goes deeper when element distribution is studied','done'],
   ['8i','Saturn’s rings and north polar hexagon (workaround)','Ring radii from the Wikipedia ring table, brightness estimated; the hexagon is a line at about 78° latitude with sides of about 14,500 km','done'],
-  ['8j','Orbit framework + Cassini’s orbit','ORBITS[body] registers Kepler elements (semi-major axis or period, eccentricity or periapsis, inclination, Ω, ω) and draws the ellipse with its periapsis and apoapsis in the body’s equatorial frame; later lunar, Earth and other satellites register here. Drawn: Cassini’s Grand Finale orbit (sketch) and Titan’s orbit (reference)','done'],
+   ['8j','Orbit framework + planetary-moon references','ORBITS draws reference ellipses in each primary’s equatorial frame; satellite orbit → model links reach a surface model. Includes two Martian moons, four Galileans, six Saturnian moons, five Uranian moons and retrograde Triton. Ω, ω and phase are drawing conventions, not epoch ephemerides.','done'],
   ['8k','Real trajectories (SPICE)','Cassini’s insertion and 294 orbits, and later satellites, need NAIF .bsp ephemerides; a file source is needed','pend'],
-  ['9','Deeper research (Coriolis force, sunspots and so on)','When needed; the registry already holds rotation and tilt, and the Sun is a placeholder','pend']
+  ['8l','Orbital camera framing','Selecting any reference orbit focuses it; “fit all” frames all registered ellipses.','done'],
+  ['8m','Uranus appearance and narrow rings','2K cloud map, scaled oblateness, 97.77° tilt and ten NASA/NSSDC mean ring radii; illustrative widths and brightness, no ring shadows, eccentricity or diffuse dust rings','part'],
+   ['8n','Solar photosphere','2K self-emission map and linear limb darkening, no external sunlight terminator. Scientific epoch, live activity, differential rotation and corona remain unmodelled','part'],
+   ['8o','Saturnian moon surfaces','Added 1440×720 mapped spheres for Mimas, Enceladus, Tethys, Dione, Rhea and Iapetus; linked into existing reference orbits, coordinates unregistered','part'],
+   ['8p','Uranian moon surfaces and orbits','Added 1440×720 mapped spheres and NASA/NSSDC reference orbits for Miranda, Ariel, Umbriel, Titania and Oberon; no claim of solid shape or registered longitude','part'],
+   ['8q','Phobos and Deimos surfaces and orbits','Added 1440×720 NASA appearance maps, NASA/NSSDC synchronous-rotation values and reference orbits; mean-radius spheres are a shape approximation and map longitude is unregistered','part'],
+  ['9','Deeper research (Coriolis force, sunspots and so on)','Appearance models are browsable; quantitative research still needs coordinate calibration, epoch-specific data and the relevant physical models','pend']
  ],
- aDecH:'Decisions needed',
- aDec:['<b>Mercury:</b> will you upload an equirectangular MESSENGER global map (jpg)? Otherwise it stays a placeholder.','<b>Next priority:</b> tilt and terminator first, or more Mars and Earth features first?','<b>Going deeper:</b> for Coriolis force or sunspot studies, tell me when, and I will wire in rotating-frame and solar data.'],
+ aDecH:'Next development',
+ aDec:['<b>Mars moons:</b> Phobos/Deimos appearance spheres and reference orbits are in; accurate irregular meshes and registered surface coordinates remain future work.','<b>Moon:</b> The newly checked NASA-3D-Resources Moon.jpg is a disk photograph, not a global equirectangular map for the globe; find a higher-resolution whole-Moon map.','<b>Earth:</b> Earth (B) is also a square disk image and unsuitable as an equirectangular texture; the TEMP colour-scale map still needs a full rebuild.','<b>Mercury:</b> verify projection and longitude registration before restoring calibrated feature labels; appearance work no longer waits for an upload.','<b>Uranus:</b> clouds, axial tilt and ten narrow rings are in; refine ring shadows, atmosphere and traceable cloud observations next.','<b>Sun:</b> the self-emitting appearance model is in; scientific disk studies require epoch, wavelength and coordinate-defined data.'],
  aGapH:'Known gaps',
  aGap:['Mars and Earth seed coordinates are rounded and not checked one by one against the IAU or USGS gazetteer.','I only confirmed the Mars texture’s central longitude, not whether it is a natural-colour mosaic.','The planetographic vs planetocentric convention per body is not settled.','Mission pages for Europa Clipper, JUICE and BepiColombo are not built yet.']
 }};
@@ -1079,6 +1144,7 @@ var lang='zh';
 try{var sv=localStorage.getItem('selenoLang'); if(sv==='en'||sv==='zh')lang=sv; else if(!/^zh/i.test(navigator.language||'zh'))lang='en';}catch(e){}
 var view={lat:0,lon:0,dist:4.8};
 var age=11, playing=false, lock=true, anim=null, sel=null;
+var solarLon=0,solarLat=0,solarPlaying=false;
 var layers={},dataKey='none',dataLoad=null;
 var vel={lat:0,lon:0};
 var ecl={on:false,t:0.5,b:0.3,L:2,A:0.8,play:false};
@@ -1095,6 +1161,26 @@ function fmtLat(v){return Math.abs(v).toFixed(1)+'°'+(v>=0?'N':'S')}
 function fmtLon(v){v=wrap(v);return Math.abs(v).toFixed(1)+'°'+(v>=0?'E':'W')}
 function fmt(s,o){return s.replace(/\{(\w)\}/g,function(m,k){return o[k]})}
 function t(k){return UI[lang][k]}
+var AXIS_Z=new THREE.Vector3(0,0,1);
+function bodyTiltRad(id){
+  var s=String((BODIES[id]||{}).tilt||'0'),m=s.match(/[+-]?[0-9]+(?:\.[0-9]+)?/);
+  return m?Number(m[0])*D2R:0;
+}
+function applyBodyTilt(){
+  if(!glOK)return;
+  var a=bodyTiltRad(BODY);
+  moon.rotation.z=BODY==='moon'?a:0;
+  bodyMesh.rotation.z=BODY!=='moon'?a:0;
+  ['grid','oct','mare'].forEach(function(k){if(scene.userData[k])scene.userData[k].rotation.z=a});
+  Object.keys(orbObj||{}).forEach(function(k){if(orbObj[k])orbObj[k].rotation.z=a});
+  if(satFx)satFx.rotation.z=a;
+  if(uranusFx)uranusFx.rotation.z=a;
+}
+function localSurfaceNormal(world){
+  var p=world.clone().applyAxisAngle(AXIS_Z,-bodyTiltRad(BODY));
+  p.y/=BODYFL;
+  return p.normalize();
+}
 function kindOf(f){if(f.t==='mission')return f.k;return f.t!=='mare'?f.t:(f.k||(f.id==='procellarum'?'oceanus':'mare'))}
 function nameOf(f){if(f.body==='sky')return f.la+((lang==='zh'?f.zhn||f.cn:f.cn)?' '+(lang==='zh'?f.zhn||f.cn:f.cn):'');return lang==='zh'?((FT.zh[f.id]||{}).n||f.zh||f.la):f.la}
 function libLon(a){return 7.9*Math.sin(2*Math.PI*a/27.554)}
@@ -1103,7 +1189,7 @@ function textW(s){var w=0;for(var i=0;i<s.length;i++)w+=s.charCodeAt(i)>255?11.5
 
 /* ---------- three.js scene ---------- */
 var stage=$('stage'), canvas=$('gl'), labelsEl=$('labels');
-var renderer,scene,camera,moon,bodyMesh,bodyTex={},sun,amb,relief=0.012,glOK=true,W=1,H=1;
+var renderer,scene,camera,moon,bodyMesh,bodyTex={},sun,amb,relief=0.012,glOK=true,W=1,H=1,photoLimb={value:0};
 try{
   renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
   renderer.outputEncoding=THREE.sRGBEncoding;
@@ -1154,6 +1240,11 @@ try{
   moon=new THREE.Mesh(new THREE.SphereGeometry(1,160,80),mat);
   scene.add(moon);
   bodyMesh=new THREE.Mesh(new THREE.SphereGeometry(1,128,64),new THREE.MeshStandardMaterial({roughness:1,metalness:0,color:0x888888}));bodyMesh.visible=false;scene.add(bodyMesh);
+  bodyMesh.material.onBeforeCompile=function(shader){
+    shader.uniforms.uPhotoLimb=photoLimb;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform float uPhotoLimb;')
+      .replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );','if(uPhotoLimb>0.0){float mu=clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0);outgoingLight*=1.0-uPhotoLimb*(1.0-mu); }\n\tgl_FragColor = vec4( outgoingLight, diffuseColor.a );')
+  };
   sun=new THREE.DirectionalLight(0xffffff,2.0); scene.add(sun);
   amb=new THREE.AmbientLight(0x8fa0b8,0.05); scene.add(amb);
   // stars
@@ -1184,6 +1275,7 @@ try{
   glOK=false;
   var m=document.createElement('div');m.className='nogl';m.textContent='WebGL is not available in this browser.';stage.appendChild(m);
 }
+if(glOK)applyBodyTilt();
 
 /* ---------- labels ---------- */
 var labs=[];
@@ -1227,8 +1319,8 @@ function applyLang(){
   $('fq').placeholder=UI[lang].searchPh;
   document.querySelectorAll('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',UI[lang][el.getAttribute('data-i18n-aria')])});
   $('lz').setAttribute('aria-pressed',String(lang==='zh'));$('le').setAttribute('aria-pressed',String(lang==='en'));
-  $('play').textContent=playing?t('pause'):t('play');$('eplay').textContent=ecl.play?t('pause'):t('play');
-  refreshLabelText();buildList();buildFigs();dataBuild();buildOct();buildPlains();buildTimeline();buildSources();updateReadouts();dialUpdate();updateAlt();if(ecl.on)updateEcl();
+  $('play').textContent=playing?t('pause'):t('play');$('eplay').textContent=ecl.play?t('pause'):t('play');$('solarPlay').textContent=solarPlaying?t('pause'):t('solarPlay');
+  refreshLabelText();buildList();buildFigs();dataBuild();buildOct();buildPlains();buildTimeline();buildSources();updateReadouts();updateIllum();dialUpdate();updateAlt();if(ecl.on)updateEcl();
   if(sel)showCard(sel);
   bodyUI();if(!$('audModal').hidden)buildAudit();
 }
@@ -1278,7 +1370,11 @@ function buildTimeline(){
   $('tl').innerHTML=TIMES.map(function(r){return '<li><span class="y">'+r[0]+'</span><span class="d">'+TL[lang][r[1]]+'</span></li>'}).join('');
 }
 function buildSources(){
-  if(BODY!=='moon'){$('src').innerHTML='<p>'+BODIES[BODY].src[lang]+'</p><p>'+t('srcNasa')+' <a href="https://github.com/nasa/NASA-3D-Resources" target="_blank" rel="noopener">github.com/nasa/NASA-3D-Resources</a></p>';return}
+  if(BODY!=='moon'){var B=BODIES[BODY],links=B.credits==='scope'?'<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope / INOVE</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>':B.credits==='nasa3d'?'<a href="'+B.textureUrl+'" target="_blank" rel="noopener">NASA-3D-Resources · '+B.primary+' - '+B.n.en+'</a> · <a href="'+B.sourceUrl+'" target="_blank" rel="noopener">NASA/NSSDC · '+(B.primary==='Mars'?'Mars Fact Sheet (satellite data)':B.primary+' satellite fact sheet')+'</a>':'<a href="https://github.com/nasa/NASA-3D-Resources" target="_blank" rel="noopener">github.com/nasa/NASA-3D-Resources</a>';
+    if(B.primary==='Mars')links+=' · <a href="https://ssd.jpl.nasa.gov/sats/phys_par/" target="_blank" rel="noopener">JPL SSD · Satellite Physical Parameters</a>';
+    if(BODY==='uranus')links+=' · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranringfact.html" target="_blank" rel="noopener">NASA/NSSDC · Uranus Rings Fact Sheet</a> · <a href="https://science.nasa.gov/uranus/facts/" target="_blank" rel="noopener">NASA · Uranus</a>';
+    if(BODY==='sun')links+=' · <a href="https://science.nasa.gov/sun/facts/" target="_blank" rel="noopener">NASA · Sun</a>';
+    $('src').innerHTML='<p>'+B.src[lang]+'</p><p>'+t('srcNasa')+' '+links+'</p>';return}
   $('src').innerHTML=
    '<p>'+t('srcMain')+' <a href="https://en.wikipedia.org/wiki/Selenography" target="_blank" rel="noopener">en.wikipedia.org/wiki/Selenography</a></p>'+
    '<p>'+t('srcLola')+' <a href="https://astrogeology.usgs.gov/search/details/Moon/LRO/LOLA/Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014/cub" target="_blank" rel="noopener">astrogeology.usgs.gov</a></p>'+
@@ -1314,6 +1410,12 @@ function updateReadouts(){
   $('ageRd').innerHTML='<b>'+fmt(t('age'),{a:age.toFixed(1),b:phaseName(age)})+'</b>';
   $('libRd').textContent=lock?fmt(t('lib'),{a:(libLon(age)>=0?'+':'')+libLon(age).toFixed(1),b:(libLat(age)>=0?'+':'')+libLat(age).toFixed(1)}):t('libOff');
   $('vEarth').setAttribute('aria-pressed',String(lock));
+}
+function updateIllum(){
+  if(!$('illumRd'))return;
+  var B=BODIES[BODY],tilt=B?B.tilt:'—';
+  $('solarLon').value=Math.round(solarLon);$('solarLat').value=Math.round(solarLat);
+  $('illumRd').textContent=(lang==='zh'?'轴倾 '+tilt+' · 日下点 '+fmtLat(solarLat)+' '+fmtLon(solarLon):'Tilt '+tilt+' · subsolar point '+fmtLat(solarLat)+' '+fmtLon(solarLon));
 }
 var cursorTxt='';
 function eclCalc(){
@@ -1458,7 +1560,7 @@ function probe(cx,cy){
   if(!glOK)return;
   var r=canvas.getBoundingClientRect();ndc.set(((cx-r.left)/r.width)*2-1,-((cy-r.top)/r.height)*2+1);
   ray.setFromCamera(ndc,camera);var h=BODIES[BODY].obj?[]:ray.intersectObject(BODY==='moon'?moon:bodyMesh);
-  if(h.length){var p=h[0].point.clone();p.y/=BODYFL;p.normalize();cursorTxt=posTxt(Math.asin(p.y)/D2R,Math.atan2(-p.z,p.x)/D2R)+(BODY==='moon'?dataProbe(Math.asin(p.y)/D2R,Math.atan2(-p.z,p.x)/D2R):'')}else cursorTxt=t('off');
+  if(h.length){var p=localSurfaceNormal(h[0].point);cursorTxt=posTxt(Math.asin(p.y)/D2R,Math.atan2(-p.z,p.x)/D2R)+(BODY==='moon'?dataProbe(Math.asin(p.y)/D2R,Math.atan2(-p.z,p.x)/D2R):'')}else cursorTxt=t('off');
 }
 
 /* ---------- controls ---------- */
@@ -1479,6 +1581,9 @@ $('alt').addEventListener('input',function(){altSweep=false;$('altSweep').setAtt
 $('altFit').addEventListener('click',function(){altSweep=false;obsAlt=FIT_ALT;$('alt').value=FIT_ALT;$('altSweep').setAttribute('aria-pressed','false');updateAlt()});
 $('altSweep').addEventListener('click',function(){altSweep=!altSweep;this.setAttribute('aria-pressed',String(altSweep));if(altSweep&&obsAlt>40)obsAlt=1});
 $('eplay').addEventListener('click',function(){ecl.play=!ecl.play;this.setAttribute('aria-pressed',String(ecl.play));this.textContent=ecl.play?t('pause'):t('play')});
+$('solarLon').addEventListener('input',function(){solarLon=parseFloat(this.value)||0;updateIllum()});
+$('solarLat').addEventListener('input',function(){solarLat=parseFloat(this.value)||0;updateIllum()});
+$('solarPlay').addEventListener('click',function(){solarPlaying=!solarPlaying;this.setAttribute('aria-pressed',String(solarPlaying));this.textContent=solarPlaying?t('pause'):t('solarPlay')});
 ['lGrid','lOct','lMare','lCrater','lMtn','lLand','lFull','lRelief'].forEach(function(id){
   var c=$(id);layers[id]=c.checked;c.addEventListener('change',function(){layers[id]=c.checked})
 });
@@ -1536,6 +1641,7 @@ function frame(now){
   var dt=Math.min(.05,(now-last)/1000);last=now;
   if(ecl.on&&ecl.play){ecl.t=(ecl.t+dt/22)%1;$('eT').value=ecl.t.toFixed(3)}
   if(playing){age=(age+dt*1.5)%SYN;$('age').value=Math.min(29.5,age).toFixed(1);updateReadouts()}
+  if(solarPlaying&&BODY!=='moon'&&!BODIES[BODY].obj){solarLon=wrap(solarLon+dt*12);$('solarLon').value=Math.round(solarLon);updateIllum()}
   if(anim){
     var u=Math.min(1,(now-anim.t0)/anim.dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
     view.lat=anim.f.lat+(anim.to.lat-anim.f.lat)*e;view.lon=anim.f.lon+(anim.to.lon-anim.f.lon)*e;view.dist=anim.f.dist+(anim.to.dist-anim.f.dist)*e;
@@ -1544,17 +1650,21 @@ function frame(now){
   else if(Math.abs(vel.lon)+Math.abs(vel.lat)>1&&nptr===0){view.lon+=vel.lon*dt;view.lat+=vel.lat*dt;var dc=Math.exp(-3.2*dt);vel.lon*=dc;vel.lat*=dc}
   clampView();
   if(glOK){
-    camera.position.copy(ll(view.lat,view.lon,view.dist));camera.up.set(0,1,0);camera.lookAt(0,0,0);
+    camera.position.copy(ll(view.lat,view.lon,view.dist)).applyAxisAngle(AXIS_Z,bodyTiltRad(BODY));camera.up.set(0,1,0);camera.lookAt(0,0,0);
     camera.updateMatrixWorld();
     var full=layers.lFull&&!ecl.on, eg=eclCalc();
     if(altSweep){obsAlt+=dt*5;if(obsAlt>=65){obsAlt=65;altSweep=false;$('altSweep').setAttribute('aria-pressed','false')}$('alt').value=obsAlt.toFixed(1);updateAlt()}
     var of=obsFactor();if(dataKey!=='none')UN.uObs.value.set(1,1,1);else UN.uObs.value.set(of.v[0],of.v[1],of.v[2]);UN.uTopoMix.value=(dataKey!=='none'&&!ecl.on)?0.92:0;
     UN.uEcl.value=ecl.on?1:0;UN.uC.value.set(eg.x,eg.b);UN.uLvl.value=ecl.L;
-    if(ecl.on){var ev=ll(libLat(age),libLon(age),1);UN.uE.value.copy(ev);sun.position.copy(ev).multiplyScalar(10);UN.uAmb.value=0;UN.uSunI.value=1.5;
+    if(ecl.on){var ev=ll(libLat(age),libLon(age),1);UN.uE.value.copy(ev);sun.position.copy(ev).applyAxisAngle(AXIS_Z,bodyTiltRad('moon')).multiplyScalar(10);UN.uAmb.value=0;UN.uSunI.value=1.5;
       var es=updateEcl();UN.uGain.value=Math.pow(1/Math.max(es.max,1e-9),ecl.A)}
     else if(full){tmp.copy(camera.position).normalize();tmp.add(new THREE.Vector3(.35,.45,0)).normalize();sun.position.copy(tmp).multiplyScalar(10);UN.uAmb.value=0;UN.uSunI.value=1.5;UN.uGain.value=1}
-    else{var sl=180-(age/SYN)*360;sun.position.copy(ll(0,sl,10));UN.uAmb.value=.045;UN.uSunI.value=1.5;UN.uGain.value=1}
-    if(BODY!=='moon'){tmp.copy(camera.position).normalize();tmp.add(new THREE.Vector3(.35,.45,0)).normalize();sun.position.copy(tmp).multiplyScalar(10);sun.intensity=BODIES[BODY].emis?0:(BODIES[BODY].obj?1.5:1.7);amb.intensity=BODIES[BODY].obj?.4:.22}else{sun.intensity=2;amb.intensity=.05}
+    else{var sl=180-(age/SYN)*360;sun.position.copy(ll(0,sl,10)).applyAxisAngle(AXIS_Z,bodyTiltRad('moon'));UN.uAmb.value=.045;UN.uSunI.value=1.5;UN.uGain.value=1}
+    if(BODY!=='moon'){
+      var BB=BODIES[BODY],term=$('lTerm').checked;
+      if(term){sun.position.copy(ll(solarLat,solarLon,10)).applyAxisAngle(AXIS_Z,bodyTiltRad(BODY));sun.intensity=BB.emis?0:1.7;amb.intensity=BB.emis?.15:.045}
+      else{tmp.copy(camera.position).normalize();tmp.add(new THREE.Vector3(.35,.45,0)).normalize();sun.position.copy(tmp).multiplyScalar(10);sun.intensity=BB.emis?0:1.7;amb.intensity=BB.emis?.15:.22}
+    }else{sun.intensity=2;amb.intensity=.05}
     if(objMeshes.m57&&objMeshes.m57.visible)objMeshes.m57.material.uniforms.uH.value=renderer.domElement.height*.5;
     moon.material.bumpScale=layers.lRelief?relief:0;
     scene.userData.grid.visible=!!layers.lGrid&&!BODIES[BODY].obj;scene.userData.oct.visible=!!layers.lOct&&BODY==='moon';scene.userData.mare.visible=!!layers.lMare&&BODY==='moon';
@@ -1567,10 +1677,12 @@ function frame(now){
 function placeLabels(){
   camDir.copy(camera.position).normalize();
   var horizon=1/view.dist+0.035,placed=[];
+  var tilt=bodyTiltRad(BODY);
   for(var i=0;i<labs.length;i++){
-    var o=labs[i],dp=o.n.dot(camDir),on=!!layers[o.layer]&&(!o.body||o.body===BODY)&&o.not!==BODY&&!(o.kind==='grid'&&BODIES[BODY].obj);
+    var o=labs[i],on=!!layers[o.layer]&&(!o.body||o.body===BODY)&&o.not!==BODY&&!(o.kind==='grid'&&BODIES[BODY].obj);
+    var n=o.n.clone().applyAxisAngle(AXIS_Z,tilt),dp=n.dot(camDir);
     if(!on||dp<horizon){o.el.classList.add('off');continue}
-    tmp.copy(o.n).multiplyScalar(1.004);tmp.y*=BODYFL;tmp.project(camera);
+    tmp.copy(n).multiplyScalar(1.004);tmp.y*=BODYFL;tmp.project(camera);
     var x=(tmp.x*.5+.5)*W,y=(-tmp.y*.5+.5)*H+(o.dy||0);
     o.el.classList.remove('off');
     o.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
@@ -1650,11 +1762,17 @@ function loadModel(id){
 /* ---------- body switch ---------- */
 function bodyTexture(id){
   var B=BODIES[id],m=bodyMesh.material;
-  m.map=null;m.emissive.set(0x000000);m.color.set(B.col||0x888888).convertSRGBToLinear();
+  m.map=null;m.emissiveMap=null;photoLimb.value=id==='sun'?.6:0;
+  m.emissive.set(0x000000);m.color.set(B.col||0x888888).convertSRGBToLinear();
   if(B.emis){m.emissive.set(B.col).convertSRGBToLinear();m.color.set(0x000000)}
+  function useTexture(tx){
+    if(B.emis){m.map=null;m.emissiveMap=tx;m.emissive.set(0xffffff);m.color.set(0x000000)}
+    else{m.map=tx;m.emissiveMap=null;m.emissive.set(0x000000);m.color.set(0xffffff)}
+    m.needsUpdate=true;$('phb').hidden=true;
+  }
   if(B.tex){
-    if(bodyTex[id]){m.map=bodyTex[id];m.color.set(0xffffff);$('phb').hidden=true}
-    else new THREE.TextureLoader().load(B.tex,function(tx){tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;bodyTex[id]=tx;if(BODY===id){m.map=tx;m.color.set(0xffffff);m.needsUpdate=true;$('phb').hidden=true}},undefined,function(){if(BODY===id){$('phb').textContent=t('phb');$('phb').hidden=false}});
+    if(bodyTex[id])useTexture(bodyTex[id]);
+    else new THREE.TextureLoader().load(B.tex,function(tx){tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;bodyTex[id]=tx;if(BODY===id)useTexture(tx)},undefined,function(){if(BODY===id){$('phb').textContent=t('phb');$('phb').hidden=false}});
   }
   m.needsUpdate=true;
 }
@@ -1664,9 +1782,11 @@ function setBody(id,quiet){
   if(ecl.on){$('lEcl').checked=false;setEcl(false)}
   playing=false;$('play').setAttribute('aria-pressed','false');$('play').textContent=t('play');
   altSweep=false;
+  solarPlaying=false;$('solarPlay').setAttribute('aria-pressed','false');$('solarPlay').textContent=t('solarPlay');
   FEATURES=id==='moon'?MOON_FEATURES:(BF[id]||[]);
   $('cardx').click();
   document.querySelectorAll('.mo').forEach(function(e){e.hidden=id!=='moon'});
+  document.querySelectorAll('.body-only').forEach(function(e){e.hidden=id==='moon'||!!B.obj||!!B.emis});
   document.querySelectorAll('.no').forEach(function(e){e.hidden=!!B.obj});
   $('bodyInfo').hidden=id==='moon';
   if(id!=='moon'&&dataKey!=='none'){dataKey='none';dataBuild()}
@@ -1674,21 +1794,33 @@ function setBody(id,quiet){
   if(glOK){
     moon.visible=id==='moon';bodyMesh.visible=id!=='moon'&&!B.obj;Object.keys(objMeshes).forEach(function(k){objMeshes[k].visible=false});
     bodyMesh.scale.set(1,BODYFL,1);scene.userData.grid.scale.set(1,BODYFL,1);
+    applyBodyTilt();
     if(id==='saturn'&&!satFx){satFx=buildSat();scene.add(satFx)}
-    if(satFx)satFx.visible=id==='saturn';
+    if(satFx){satFx.visible=id==='saturn';satFx.rotation.z=bodyTiltRad(id)}
+    if(id==='uranus'&&!uranusFx){uranusFx=buildUranusRings();scene.add(uranusFx)}
+    if(uranusFx){uranusFx.visible=id==='uranus';uranusFx.rotation.z=bodyTiltRad(id)}
     if(B.obj)loadModel(id);else if(id!=='moon')bodyTexture(id);
   }
   if(!B.obj)$('phb').hidden=true;
   if(id!=='moon'&&!B.tex&&!B.obj){$('phb').textContent=t(B.sky?'phbSky':'phb');$('phb').hidden=false}
   listTab='feat';$('tabF').setAttribute('aria-selected','true');$('tabM').setAttribute('aria-selected','false');fquery='';$('fq').value='';
   if(id==='moon'){lock=false;flyTo(libLat(age),libLon(age),4.8,function(){lock=true})}
-  else{lock=false;flyTo(id==='saturn'?24:0,0,id==='jupiter'||id==='sun'?4.2:id==='saturn'?7:4.8)}
+  else{lock=false;flyTo(id==='saturn'?24:id==='uranus'?22:0,id==='uranus'?-65:0,id==='jupiter'||id==='sun'?4.2:id==='saturn'?7:id==='uranus'?9.2:4.8)}
   bodyUI();
   if(!quiet&&was!==id){try{history.replaceState(null,'',id==='moon'?location.pathname+location.search:'#'+id)}catch(e){}}
 }
 
 /* ---------- Saturn rings + north polar hexagon (schematic overlay; radii from the Wikipedia ring table) ---------- */
 var satFx=null;
+var uranusFx=null;
+// NASA/NSSDC mean ring radii (km). Lines retain radial scale, not physical width or photometry.
+var URANUS_RINGS=[['6',41837],['5',42234],['4',42571],['Alpha',44718],['Beta',45661],['Eta',47176],['Gamma',47627],['Delta',48300],['Lambda',50024],['Epsilon',51149]];
+function buildUranusRings(){var g=new THREE.Group();
+  URANUS_RINGS.forEach(function(r){var pts=[],radius=r[1]/BODIES.uranus.R;
+    for(var k=0;k<512;k++){var a=k/512*Math.PI*2;pts.push(new THREE.Vector3(radius*Math.cos(a),0,-radius*Math.sin(a)))}
+    var line=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x8c999d,transparent:true,opacity:r[0]==='Epsilon'?.85:.38}));line.name=r[0];g.add(line)
+  });return g
+}
 function ringPx(r){var a=0,c=[200,180,145],b=.9+.1*Math.sin(r/170)*Math.sin(r/613);
   if(r<74658){a=.05;c=[120,112,100]}
   else if(r<92000){a=.2+.06*Math.sin(r/400);c=[112,102,92]}
@@ -1716,17 +1848,44 @@ function buildSat(){
   return g}
 
 /* ---------- orbits registry: ORBITS[body] = [{a|P, e|rp, i, om, w}] (km, days, degrees; frame = body equator, x toward lon 0) ---------- */
-var ORBITS={saturn:[
+var ORBIT_SOURCES={
+ mars:{title:'NASA/NSSDC · Mars Fact Sheet (Satellites of Mars)',url:'https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html'},
+ jupiter:{title:'NASA/NSSDC · Jovian Satellite Fact Sheet',url:'https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html',note:{zh:'伽利略卫星的偏心率为受迫偏心率（见数据表注释）。',en:'The Galilean eccentricities are forced eccentricities (see the fact-sheet notes).'}},
+ saturn:{title:'NASA/NSSDC · Saturnian Satellite Fact Sheet',url:'https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html'},
+ uranus:{title:'NASA/NSSDC · Uranian Satellite Fact Sheet',url:'https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html'},
+ neptune:{title:'NASA/NSSDC · Neptunian Satellite Fact Sheet',url:'https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html'}
+};
+var ORBITS={mars:[
+ {id:'phobos',body:'phobos',col:0xe7a273,st:'ref',a:9378,e:.0151,P:.31891,i:1.08,om:0,w:0,ref:'mars',n:{zh:'火卫一 · Phobos',en:'Phobos'}},
+ {id:'deimos',body:'deimos',col:0xd2b5a1,st:'ref',a:23459,e:.0005,P:1.26244,i:1.79,om:0,w:0,ref:'mars',n:{zh:'火卫二 · Deimos',en:'Deimos'}}
+ ],jupiter:[
+ {id:'io',body:'io',col:0xffce60,st:'ref',a:421800,e:.004,P:1.769138,i:.04,om:0,w:0,ref:'jupiter',n:{zh:'木卫一 · Io',en:'Io'}},
+ {id:'europa',body:'europa',col:0x81dcff,st:'ref',a:671100,e:.009,P:3.551181,i:.47,om:0,w:0,ref:'jupiter',n:{zh:'木卫二 · Europa',en:'Europa'}},
+ {id:'ganymede',body:'ganymede',col:0xc5b0ff,st:'ref',a:1070400,e:.001,P:7.154553,i:.18,om:0,w:0,ref:'jupiter',n:{zh:'木卫三 · Ganymede',en:'Ganymede'}},
+ {id:'callisto',body:'callisto',col:0xf0a58c,st:'ref',a:1882700,e:.007,P:16.689017,i:.19,om:0,w:0,ref:'jupiter',n:{zh:'木卫四 · Callisto',en:'Callisto'}}
+ ],saturn:[
  {id:'cas_gf',craft:true,col:0xff8a4c,st:'sk',P:6.5,rp:1.063769*60268,i:62,om:0,w:0,
   n:{zh:'卡西尼 · 大结局轨道',en:'Cassini · Grand Finale orbit'},
   src:{zh:'大结局（Grand Finale）共 22 圈，Rev 271 的远点（2017-04-23）到 Rev 293 的近点（2017-09-15），周期约 6.5 天，倾角约 62°，近点距土星中心 1.064 到 1.021 个土星半径（1 R_S = 60,268 km；这里取 Rev 276 的 1.0638），远点在 Titan 轨道附近。来源：Cassini 大结局磁场论文 arXiv:1911.06952 第 2 节，以及 NASA 的大结局轨道指南。半长轴由周期和土星 GM 推算，GM 用的是标准值，没有在来源里核对。升交点经度 Ω 随意取 0；ω 取 0 是我从“在环与云顶之间穿过环面”推的，没有来源。卡西尼的轨道被一次次 Titan 飞掠改变，所以这只是一圈有代表性的开普勒椭圆，不是 SPICE 轨迹。',
       en:'The Grand Finale had 22 orbits, from the apoapsis of Rev 271 (2017-04-23) to the periapsis of Rev 293 (2017-09-15): a period of about 6.5 days, an inclination of about 62°, a periapsis of 1.064 to 1.021 Saturn radii from the centre (1 R_S = 60,268 km; Rev 276’s 1.0638 is used here), and an apoapsis near Titan’s orbit. Sources: the Cassini Grand Finale magnetic-field paper, arXiv:1911.06952 section 2, and NASA’s Grand Finale orbit guide. The semi-major axis is derived from the period and Saturn’s GM; the GM is a standard value that I did not check against the sources. The node longitude Ω is arbitrarily 0; ω = 0 is my inference from the crossing of the ring plane between the rings and the cloud tops, and has no source. Cassini’s orbit was changed again and again by Titan flybys, so this is one representative Kepler ellipse, not a SPICE trajectory.'}},
- {id:'ttn',col:0xe8c35e,st:'ref',a:1221870,e:.0288,i:.34854,om:0,w:0,
-  n:{zh:'Titan 的轨道（对照）',en:'Titan’s orbit (reference)'},
-  src:{zh:'Wikipedia（Titan）：半长轴 1,221,870 km，偏心率 0.0288，对土星赤道的倾角 0.34854°，周期 15.945 d。Ω、ω 随意。画在这里是为了对照：大结局轨道的远点在它附近。',en:'Wikipedia (Titan): semi-major axis 1,221,870 km, eccentricity 0.0288, inclination to Saturn’s equator 0.34854°, period 15.945 d. Ω and ω are arbitrary. It is drawn for comparison: the Grand Finale apoapsis lies near it.'}},
+  {id:'mimas',body:'mimas',col:0xb8cad6,st:'ref',a:185520,e:.0202,P:.9424218,i:1.53,om:0,w:0,ref:'saturn',n:{zh:'土卫一 · Mimas',en:'Mimas'}},
+  {id:'enceladus',body:'enceladus',col:0x81e9ed,st:'ref',a:238020,e:.0045,P:1.370218,i:0,om:0,w:0,ref:'saturn',n:{zh:'土卫二 · Enceladus',en:'Enceladus'}},
+  {id:'tethys',body:'tethys',col:0xaec48a,st:'ref',a:294660,e:0,P:1.887802,i:1.86,om:0,w:0,ref:'saturn',n:{zh:'土卫三 · Tethys',en:'Tethys'}},
+  {id:'dione',body:'dione',col:0xc5b0ff,st:'ref',a:377400,e:.0022,P:2.736915,i:.02,om:0,w:0,ref:'saturn',n:{zh:'土卫四 · Dione',en:'Dione'}},
+  {id:'rhea',body:'rhea',col:0xf0a58c,st:'ref',a:527040,e:.001,P:4.517500,i:.35,om:0,w:0,ref:'saturn',n:{zh:'土卫五 · Rhea',en:'Rhea'}},
+  {id:'ttn',body:'titan',col:0xe8c35e,st:'ref',a:1221870,e:.0292,P:15.945421,i:.33,om:0,w:0,ref:'saturn',n:{zh:'土卫六 · Titan（对照）',en:'Titan (reference)'}},
+  {id:'iapetus',body:'iapetus',col:0x96918a,st:'ref',a:3560850,e:.0283,P:79.330183,i:14.72,om:0,w:0,ref:'saturn',n:{zh:'土卫八 · Iapetus',en:'Iapetus'}},
  {id:'cas_soi',craft:true,st:'pend',
   n:{zh:'卡西尼 · 入轨（SOI）与 294 圈',en:'Cassini · SOI and all 294 orbits'},
   src:{zh:'2004-07-01 的入轨点火持续 96 分钟，近点高于云顶约 20,000 km（JPL），减速 622 m/s（Wikipedia）。第一圈的周期、远点和倾角我没有找到来源，所以没画。完整的 294 圈需要 NAIF 的 SPICE 星历（.bsp）；据我之前的测试，这里的 shell 只通 GitHub、npm、pip，没有测过 NAIF，所以可以由你上传文件，或指一个能下载的地方。',en:'The orbit-insertion burn on 2004-07-01 lasted 96 minutes, with a periapsis about 20,000 km above the cloud tops (JPL) and a deceleration of 622 m/s (Wikipedia). I found no source for the first orbit’s period, apoapsis or inclination, so it is not drawn. The full 294 orbits need NAIF’s SPICE ephemerides (.bsp); in my earlier tests the shell reached only GitHub, npm and pip and I have not tested NAIF, so you can upload a file or point me to a downloadable place.'}}
+ ],uranus:[
+  {id:'miranda',body:'miranda',col:0xa6a19a,st:'ref',a:129900,e:.0013,P:1.413479,i:4.34,om:0,w:0,ref:'uranus',n:{zh:'天卫一 · Miranda',en:'Miranda'}},
+  {id:'ariel',body:'ariel',col:0xbab9b4,st:'ref',a:190900,e:.0012,P:2.520379,i:.04,om:0,w:0,ref:'uranus',n:{zh:'天卫二 · Ariel',en:'Ariel'}},
+  {id:'umbriel',body:'umbriel',col:0x777875,st:'ref',a:266000,e:.0039,P:4.144176,i:.13,om:0,w:0,ref:'uranus',n:{zh:'天卫三 · Umbriel',en:'Umbriel'}},
+  {id:'titania',body:'titania',col:0xaaa8a2,st:'ref',a:436300,e:.0011,P:8.705867,i:.08,om:0,w:0,ref:'uranus',n:{zh:'天卫四 · Titania',en:'Titania'}},
+  {id:'oberon',body:'oberon',col:0x928a83,st:'ref',a:583500,e:.0014,P:13.463234,i:.07,om:0,w:0,ref:'uranus',n:{zh:'天卫五 · Oberon',en:'Oberon'}}
+ ],neptune:[
+ {id:'triton',body:'triton',col:0x81dcff,st:'ref',a:354760,e:.000016,P:5.876854,i:157.345,om:0,w:0,ref:'neptune',n:{zh:'海卫一 · Triton（逆行）',en:'Triton (retrograde)'}}
 ]};
 var orbObj={},orbSel=null;
 function orbEl(o,B){var a=o.a||Math.cbrt(B.GM*Math.pow(o.P*86400,2)/(4*Math.PI*Math.PI)),rp=o.rp||a*(1-o.e),e=o.e!=null?o.e:1-rp/a;
@@ -1745,24 +1904,35 @@ function buildOrbits(id){var B=BODIES[id],g=new THREE.Group(),lines={};
   g.userData.lines=lines;scene.add(g);return g}
 function orbInfo(o){var B=BODIES[BODY],U=UI[lang],h='<b>'+o.n[lang]+'</b> · '+U.orbSt[o.st]+'<br>';
   if(o.st!=='pend'){var e=orbEl(o,B),f=function(x){return Math.round(x).toLocaleString('en-US')+' km'},rs=function(x){return (x/B.R).toFixed(2)+' R'};
-    h+=U.orbK.a+' '+f(e.a)+' · '+U.orbK.e+' '+e.e.toFixed(3)+' · '+U.orbK.i+' '+o.i+'°<br>'+U.orbK.rp+' '+f(e.rp)+' ('+rs(e.rp)+') · '+U.orbK.ra+' '+f(e.ra)+' ('+rs(e.ra)+') · '+U.orbK.P+' '+e.P.toFixed(2)+' d<br>'}
-  return h+o.src[lang]}
+    h+=U.orbK.a+' '+f(e.a)+' · '+U.orbK.e+' '+Number(e.e.toFixed(6))+' · '+U.orbK.i+' '+o.i+'°<br>'+U.orbK.rp+' '+f(e.rp)+' ('+rs(e.rp)+') · '+U.orbK.ra+' '+f(e.ra)+' ('+rs(e.ra)+') · '+U.orbK.P+' '+Number(e.P.toFixed(7))+' d<br>'}
+  if(o.src)h+=o.src[lang];
+  if(o.ref){var ref=ORBIT_SOURCES[o.ref];h+='<p>'+U.orbRef+(ref.note?' '+ref.note[lang]:'')+'</p><a href="'+ref.url+'" target="_blank" rel="noopener">'+ref.title+'</a> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/fact_notes.html" target="_blank" rel="noopener">'+U.orbNotes+'</a>'}
+  if(o.i>90)h+='<p>'+U.orbRetro+'</p>';
+  if(o.body)h+='<p><a href="#'+o.body+'">'+U.orbBody+' → '+BODIES[o.body].n[lang]+'</a></p>';
+  return h+'<p>'+U.orbDots+'</p>'}
+function orbRadius(){return Math.max.apply(null,ORBITS[BODY].filter(function(o){return o.st!=='pend'}).map(function(o){return orbEl(o,BODIES[BODY]).ra/BODIES[BODY].R}))}
+function orbFitDistance(r){var half=camera.fov*.5*D2R;return r*1.12/Math.sin(Math.atan(Math.tan(half)*Math.min(W/H,1)))}
+function orbRange(){maxD=glOK&&ORBITS[BODY]&&$('lOrb').checked?Math.max(90,orbFitDistance(orbRadius())*1.25):(BODY==='uranus'?9.5:8);if(view.dist>maxD)view.dist=maxD}
 function orbitsUI(){var L=ORBITS[BODY],U=UI[lang],has=!!L&&glOK;$('orbGrp').hidden=!has;
   Object.keys(orbObj).forEach(function(k){orbObj[k].visible=false});
-  if(!has){maxD=8;if(view.dist>maxD)view.dist=maxD;return}
+  orbRange();
+  if(!has)return;
   if(!orbObj[BODY])orbObj[BODY]=buildOrbits(BODY);
-  var on=$('lOrb').checked;orbObj[BODY].visible=on;maxD=on?90:8;if(view.dist>maxD)view.dist=maxD;
+  orbObj[BODY].rotation.z=bodyTiltRad(BODY);
+  var on=$('lOrb').checked;orbObj[BODY].visible=on;$('orbAll').disabled=!on;
   if(!orbSel||!L.some(function(o){return o.id===orbSel}))orbSel=L[0].id;
   $('orbList').innerHTML=L.map(function(o){return '<button type="button" class="btn" data-o="'+o.id+'"'+(o.st==='pend'?'':' aria-pressed="'+(o.id===orbSel)+'"')+'>'+o.n[lang]+'<span class="tg">'+(o.st==='pend'?'PENDING':o.st==='sk'?'SKETCH':'REF')+'</span></button>'}).join('');
   var lines=orbObj[BODY].userData.lines;Object.keys(lines).forEach(function(k){lines[k].material.opacity=k===orbSel?1:.45});
   $('orbInfo').innerHTML=orbInfo(L.filter(function(o){return o.id===orbSel})[0]);
   document.querySelectorAll('#orbList button').forEach(function(b){b.addEventListener('click',function(){
     var id=b.getAttribute('data-o'),o=L.filter(function(x){return x.id===id})[0];orbSel=id;orbitsUI();
-    if(o.st!=='pend'&&on){var ra=orbEl(o,BODIES[BODY]).ra/BODIES[BODY].R;lock=false;flyTo(28,-35,Math.min(maxD,ra*1.12/(Math.tan(15*D2R)*Math.min(W/H,1.2))))}})});
+    if(o.st!=='pend'&&on){var ra=orbEl(o,BODIES[BODY]).ra/BODIES[BODY].R;lock=false;flyTo(28,-35,orbFitDistance(ra))}})});
 }
+$('orbAll').addEventListener('click',function(){if(!glOK||!ORBITS[BODY]||!$('lOrb').checked)return;lock=false;orbRange();flyTo(28,-35,orbFitDistance(orbRadius()))});
 $('lOrb').addEventListener('change',orbitsUI);
 function bodyUI(){
   var U=UI[lang];
+  canvas.setAttribute('aria-label',BODY==='moon'?U.canvasLabel:(lang==='zh'?'可旋转的三维模型：':'Rotatable 3D model: ')+BODIES[BODY].n[lang]);
   $('bodySw').innerHTML=BODY_ORDER.map(function(k){var B=BODIES[k];return '<button type="button" class="btn'+(B.yagni?' yagni':'')+'" data-b="'+k+'" aria-pressed="'+(k===BODY)+'">'+B.n[lang]+(B.tag?'<span class="tg">'+B.tag.toUpperCase()+'</span>':'')+'</button>'}).join('');
   var BN=BODIES[BODY],nh=[];if(BN.tag)nh.push('<b>'+BN.tag.toUpperCase()+'</b> · '+BN.note[lang]);if(BN.cp&&BN.cp!=='none')nh.push('<b>'+U.cpL+'</b> · <span class="cp '+BN.cp+'">'+U.cp[BN.cp]+'</span>'+(BN.cpn?' — '+BN.cpn[lang]:''));$('bodyNote').hidden=!nh.length;$('bodyNote').innerHTML=nh.join('<br>');
   document.querySelectorAll('#bodySw button:not([disabled])').forEach(function(b){b.addEventListener('click',function(){setBody(b.getAttribute('data-b'))})});
@@ -1770,6 +1940,7 @@ function bodyUI(){
   $('tabM').hidden=BODY!=='moon'&&!(BF[BODY]||[]).some(function(f){return f.t==='mission'});
   $('ab').textContent=U.ab;
   if(BODY!=='moon'){var BB=BODIES[BODY];$('phb').textContent=BB.obj?U[BB.warn]:BB.sky?U.phbSky:U.phb}
+  updateIllum();
   buildList();buildBodyInfo();buildSources();
   orbitsUI();
 }
@@ -1785,7 +1956,7 @@ function buildBodyInfo(){
     $('biTxt').innerHTML='<p>'+B.src[lang]+'</p><p>'+U.skyFw+'</p>';return}
   var F=[[B.R.toLocaleString('en-US')+' km',U.biR],[B.Rp===B.R?'—':B.Rp.toLocaleString('en-US')+' km',U.biP+(B.Rp===B.R?'':' · '+U.biF+' '+fl.toFixed(4))],[B.rot,U.biRot],[B.tilt,U.biTilt]];
   $('biFigs').innerHTML=F.map(function(f){return '<div class="fig"><div class="n" style="font-size:24px">'+f[0]+'</div><div class="l">'+f[1]+'</div></div>'}).join('');
-  $('biTxt').innerHTML='<p>'+B.src[lang]+'</p><p>'+(n?fmt(U.biFeat,{a:n}):U.biNone)+'</p><p>'+U.biFw+'</p>';
+  $('biTxt').innerHTML='<p>'+B.src[lang]+'</p><p>'+(n?fmt(U.biFeat,{a:n}):U.biNone)+'</p><p>'+(B.modelNote?B.modelNote[lang]:U.biFw)+'</p>';
 }
 window.addEventListener('hashchange',function(){var h=location.hash.replace('#','');setBody(BODIES[h]?h:'moon',true)});
 
@@ -1802,7 +1973,7 @@ function buildAudit(){
   $('aArchH').textContent=U.aArchH;$('audArch').innerHTML='<p>'+U.aArchP+'</p><p>'+U.aArchR+'</p>';
   $('aPolH').textContent=U.aPolH;$('audPol').innerHTML=U.aPol.map(function(x){return '<li>'+x+'</li>'}).join('');
   $('audLib').innerHTML='<tr>'+U.aLH.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+U.aLib.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r.slice(1).join('</td><td>')+'</td></tr>'}).join('');
-  var ST=['part','part','in','ph','part','part','ph','in','part','part','part','ph','part'];
+  var ST=['part','part','in','part','part','part','part','part','in','part','part','part','part','part','part','part'];
   $('audBodies').innerHTML='<tr>'+U.aBH.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+U.aBodies.map(function(r,i){return '<tr><th>'+r[0]+'</th><td>'+r.slice(1).join('</td><td>')+'</td><td>'+chip(ST[i])+'</td></tr>'}).join('');
   $('aDataH').textContent=U.aDataH;
   $('audData').innerHTML='<tr>'+U.aDH.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+U.aData.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');

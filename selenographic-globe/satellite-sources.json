@@ -1,0 +1,453 @@
+{
+  "project": "selenographic-globe",
+  "purpose": "Verified appearance-map assets and factual satellite metadata for thirteen integrated Saturnian, Uranian and Martian moon globe models; map longitude registration is not asserted.",
+  "generatedUtc": "2026-12-26T10:07:33.797Z",
+  "repository": {
+    "name": "nasa/NASA-3D-Resources",
+    "commit": "11ebb4ee043715aefbba6aeec8a61746fad67fa7",
+    "readme": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/README.md",
+    "readmeLicenceStatement": "The repository README describes its resources as free and without copyright and links NASA usage guidelines; keep source credit and do not imply instrument-mosaic provenance.",
+    "usageGuidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media"
+  },
+  "factSheetSources": {
+    "saturnian": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+    "uranian": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+    "method": "NASA/NSSDC Major Satellites tables: semi-major axis in 10^3 km, orbital period in days, inclination and eccentricity; radii table lists radius axes (km), and rotation column S denotes synchronous. Rotation periods below reuse the tabulated orbital period only where S is marked.",
+    "martian": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+    "martianMethod": "NASA/NSSDC Mars Fact Sheet, Satellites of Mars table: mean orbital distance from Mars centre, sidereal orbital/rotation periods, inclination relative to Mars equator (per fact_notes.html), eccentricity, and subplanetary/along-orbit/polar axis radii. JPL SSD satellite physical-parameter table supplies the Phobos and Deimos mean radii used for spherical display.",
+    "jplPhysicalParameters": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+  },
+  "assetCount": 13,
+  "assets": [
+    {
+      "bodyId": "mimas",
+      "name": "Mimas",
+      "primary": "Saturn",
+      "meanRadiusKm": 198.6667,
+      "listedPrincipalRadiiKm": [
+        208,
+        197,
+        191
+      ],
+      "meanRadiusMethod": "arithmetic mean of listed principal radii",
+      "orbit": {
+        "semiMajorAxisKm": 185520,
+        "periodDays": 0.9424218,
+        "inclinationDeg": 1.53,
+        "eccentricity": 0.0202,
+        "rotation": "synchronous (NASA/NSSDC flag S)",
+        "rotationPeriodDays": 0.9424218,
+        "rotationPeriodMethod": "equal to tabulated orbital period because the fact sheet marks synchronous rotation"
+      },
+      "texture": {
+        "file": "mimas.jpg",
+        "url": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Saturn%20-%20Mimas/Saturn%20-%20Mimas.jpg",
+        "bytes": 513028,
+        "dimensionsPx": [
+          1440,
+          720
+        ],
+        "format": "JPEG",
+        "sha256": "0836f8f98719dc1cb1ccc58b23d5f3e50cc3ba01d1a7f0535b4f7d11695a378b",
+        "classification": "NASA-3D-Resources visual texture; not represented here as a geodetically registered or current instrument mosaic"
+      },
+      "coordinateCaveat": "NASA-3D-Resources entry does not document longitude registration in the checked repository; keep feature labels disabled until independently calibrated. Rendered spin-axis alignment is simplified to the orbital normal; no measured obliquity is claimed."
+    },
+    {
+      "bodyId": "enceladus",
+      "name": "Enceladus",
+      "primary": "Saturn",
+      "meanRadiusKm": 252,
+      "listedPrincipalRadiiKm": [
+        257,
+        251,
+        248
+      ],
+      "meanRadiusMethod": "arithmetic mean of listed principal radii",
+      "orbit": {
+        "semiMajorAxisKm": 238020,
+        "periodDays": 1.370218,
+        "inclinationDeg": 0,
+        "eccentricity": 0.0045,
+        "rotation": "synchronous (NASA/NSSDC flag S)",
+        "rotationPeriodDays": 1.370218,
+        "rotationPeriodMethod": "equal to tabulated orbital period because the fact sheet marks synchronous rotation"
+      },
+      "texture": {
+        "file": "enceladus.jpg",
+        "url": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Saturn%20-%20Enceladus/Saturn%20-%20Enceladus.jpg",
+        "bytes": 472211,
+        "dimensionsPx": [
+          1440,
+          720
+        ],
+        "format": "JPEG",
+        "sha256": "4e16d38b98b788468e4f005b56d04282ccfe2f086eebfb1c0e5d20d8fd65ebef",
+        "classification": "NASA-3D-Resources visual texture; not represented here as a geodetically registered or current instrument mosaic"
+      },
+      "coordinateCaveat": "NASA-3D-Resources entry does not document longitude registration in the checked repository; keep feature labels disabled until independently calibrated. Rendered spin-axis alignment is simplified to the orbital normal; no measured obliquity is claimed."
+    },
+    {
+      "bodyId": "tethys",
+      "name": "Tethys",
+      "primary": "Saturn",
+      "meanRadiusKm": 530.6667,
+      "listedPrincipalRadiiKm": [
+        538,
+        528,
+        526
+      ],
+      "meanRadiusMethod": "arithmetic mean of listed principal radii",
+      "orbit": {
+        "semiMajorAxisKm": 294660,
+        "periodDays": 1.887802,
+        "inclinationDeg": 1.86,
+        "eccentricity": 0,
+        "rotation": "synchronous (NASA/NSSDC flag S)",
+        "rotationPeriodDays": 1.887802,
+        "rotationPeriodMethod": "equal to tabulated orbital period because the fact sheet marks synchronous rotation"
+      },
+      "texture": {
+        "file": "tethys.jpg",
+        "url": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Saturn%20-%20Tethys/Saturn%20-%20Tethys.jpg",
+        "bytes": 597139,
+        "dimensionsPx": [
+          1440,
+          720
+        ],
+        "format": "JPEG",
+        "sha256": "84f70e3fe6fa48661df4d973f78a540771e629ebbc68e032539d2e28e1d8eea1",
+        "classification": "NASA-3D-Resources visual texture; not represented here as a geodetically registered or current instrument mosaic"
+      },
+      "coordinateCaveat": "NASA-3D-Resources entry does not document longitude registration in the checked repository; keep feature labels disabled until independently calibrated. Rendered spin-axis alignment is simplified to the orbital normal; no measured obliquity is claimed."
+    },
+    {
+      "bodyId": "dione",
+      "name": "Dione",
+      "primary": "Saturn",
+      "meanRadiusKm": 561.3333,
+      "listedPrincipalRadiiKm": [
+        563,
+        561,
+        560
+      ],
+      "meanRadiusMethod": "arithmetic mean of listed principal radii",
+      "orbit": {
+        "semiMajorAxisKm": 377400,
+        "periodDays": 2.736915,
+        "inclinationDeg": 0.02,
+        "eccentricity": 0.0022,
+        "rotation": "synchronous (NASA/NSSDC flag S)",
+        "rotationPeriodDays": 2.736915,
+        "rotationPeriodMethod": "equal to tabulated orbital period because the fact sheet marks synchronous rotation"
+      },
+      "texture": {
+        "file": "dione.jpg",
+        "url": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Saturn%20-%20Dione/Saturn%20-%20Dione.jpg",
+        "bytes": 574654,
+        "dimensionsPx": [
+          1440,
+          720
+        ],
+        "format": "JPEG",
+        "sha256": "c55d228900524557b6aff323f4b9391fc9816433e213a24ccf348c9b4291f89e",
+        "classification": "NASA-3D-Resources visual texture; not represented here as a geodetically registered or current instrument mosaic"
+      },
+      "coordinateCaveat": "NASA-3D-Resources entry does not document longitude registration in the checked repository; keep feature labels disabled until independently calibrated. Rendered spin-axis alignment is simplified to the orbital normal; no measured obliquity is claimed."
+    },
+    {
+      "bodyId": "rhea",
+      "name": "Rhea",
+      "primary": "Saturn",
+      "meanRadiusKm": 763.3333,
+      "listedPrincipalRadiiKm": [
+        765,
+        763,
+        762
+      ],
+      "meanRadiusMethod": "arithmetic mean of listed principal radii",
+      "orbit": {
+        "semiMajorAxisKm": 527040,
+        "periodDays": 4.5175,
+        "inclinationDeg": 0.35,
+        "eccentricity": 0.001,
+        "rotation": "synchronous (NASA/NSSDC flag S)",
+        "rotationPeriodDays": 4.5175,
+        "rotationPeriodMethod": "equal to tabulated orbital period because the fact sheet marks synchronous rotation"
+      },
+      "texture": {
+        "file": "rhea.jpg",
+        "url": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Saturn%20-%20Rhea/Saturn%20-%20Rhea.jpg",
+        "bytes": 458149,
+        "dimensionsPx": [
+          1440,
+          720
+        ],
+        "format": "JPEG",
+        "sha256": "487f642639a3a4b2e8e21c2aaf9dc5cd010e5e4a91d2e6b6ff61aff97bc157ac",
+        "classification": "NASA-3D-Resources visual texture; not represented here as a geodetically registered or current instrument mosaic"
+      },
+      "coordinateCaveat": "NASA-3D-Resources entry does not document longitude registration in the checked repository; keep feature labels disabled until independently calibrated. Rendered spin-axis alignment is simplified to the orbital normal; no measured obliquity is claimed."
+    },
+    {
+      "bodyId": "iapetus",
+      "name": "Iapetus",
+      "primary": "Saturn",
+      "meanRadiusKm": 734.6667,
+      "listedPrincipalRadiiKm": [
+        746,
+        746,
+        712
+      ],
+      "meanRadiusMethod": "arithmetic mean of listed principal radii",
+      "orbit": {
+        "semiMajorAxisKm": 3560850,
+        "periodDays": 79.330183,
+        "inclinationDeg": 14.72,
+        "eccentricity": 0.0283,
+        "rotation": "synchronous (NASA/NSSDC flag S)",
+        "rotationPeriodDays": 79.330183,
+        "rotationPeriodMethod": "equal to tabulated orbital period because the fact sheet marks synchronous rotation"
+      },
+      "texture": {
+        "file": "iapetus.jpg",
+        "url": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Saturn%20-%20Iapetus/Saturn%20-%20Iapetus.jpg",
+        "bytes": 384551,
+        "dimensionsPx": [
+          1440,
+          720
+        ],
+        "format": "JPEG",
+        "sha256": "9acb66830defdeffcf7938976c737d772600d9bc808e8cf45829690e8d1c7405",
+        "classification": "NASA-3D-Resources visual texture; not represented here as a geodetically registered or current instrument mosaic"
+      },
+      "coordinateCaveat": "NASA-3D-Resources entry does not document longitude registration in the checked repository; keep feature labels disabled until independently calibrated. Rendered spin-axis alignment is simplified to the orbital normal; no measured obliquity is claimed."
+    },
+    {
+      "bodyId": "miranda",
+      "name": "Miranda",
+      "primary": "Uranus",
+      "meanRadiusKm": 235.7,
+      "listedPrincipalRadiiKm": [
+        240,
+        234.2,
+        232.9
+      ],
+      "meanRadiusMethod": "arithmetic mean of listed principal radii",
+      "orbit": {
+        "semiMajorAxisKm": 129900,
+        "periodDays": 1.413479,
+        "inclinationDeg": 4.34,
+        "eccentricity": 0.0013,
+        "rotation": "synchronous (NASA/NSSDC flag S)",
+        "rotationPeriodDays": 1.413479,
+        "rotationPeriodMethod": "equal to tabulated orbital period because the fact sheet marks synchronous rotation"
+      },
+      "texture": {
+        "file": "miranda.jpg",
+        "url": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Uranus%20-%20Miranda/Uranus%20-%20Miranda.jpg",
+        "bytes": 321268,
+        "dimensionsPx": [
+          1440,
+          720
+        ],
+        "format": "JPEG",
+        "sha256": "844b2deb88b8dbc93142bf5b85036ce7dd45db131e6251b4e6a95e179ae44c81",
+        "classification": "NASA-3D-Resources visual texture; not represented here as a geodetically registered or current instrument mosaic"
+      },
+      "coordinateCaveat": "NASA-3D-Resources entry does not document longitude registration in the checked repository; keep feature labels disabled until independently calibrated. Rendered spin-axis alignment is simplified to the orbital normal; no measured obliquity is claimed."
+    },
+    {
+      "bodyId": "ariel",
+      "name": "Ariel",
+      "primary": "Uranus",
+      "meanRadiusKm": 578.9,
+      "listedPrincipalRadiiKm": [
+        581.1,
+        577.9,
+        577.7
+      ],
+      "meanRadiusMethod": "arithmetic mean of listed principal radii",
+      "orbit": {
+        "semiMajorAxisKm": 190900,
+        "periodDays": 2.520379,
+        "inclinationDeg": 0.04,
+        "eccentricity": 0.0012,
+        "rotation": "synchronous (NASA/NSSDC flag S)",
+        "rotationPeriodDays": 2.520379,
+        "rotationPeriodMethod": "equal to tabulated orbital period because the fact sheet marks synchronous rotation"
+      },
+      "texture": {
+        "file": "ariel.jpg",
+        "url": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Uranus%20-%20Ariel/Uranus%20-%20Ariel.jpg",
+        "bytes": 254331,
+        "dimensionsPx": [
+          1440,
+          720
+        ],
+        "format": "JPEG",
+        "sha256": "fc0f8a59b5c29e44e4a3409e452f0427f5b53b8c9b41c89dc35d28babaae5cee",
+        "classification": "NASA-3D-Resources visual texture; not represented here as a geodetically registered or current instrument mosaic"
+      },
+      "coordinateCaveat": "NASA-3D-Resources entry does not document longitude registration in the checked repository; keep feature labels disabled until independently calibrated. Rendered spin-axis alignment is simplified to the orbital normal; no measured obliquity is claimed."
+    },
+    {
+      "bodyId": "umbriel",
+      "name": "Umbriel",
+      "primary": "Uranus",
+      "meanRadiusKm": 584.7,
+      "listedPrincipalRadiiKm": null,
+      "meanRadiusMethod": "NASA/NSSDC spherical radius",
+      "orbit": {
+        "semiMajorAxisKm": 266000,
+        "periodDays": 4.144176,
+        "inclinationDeg": 0.13,
+        "eccentricity": 0.0039,
+        "rotation": "synchronous (NASA/NSSDC flag S)",
+        "rotationPeriodDays": 4.144176,
+        "rotationPeriodMethod": "equal to tabulated orbital period because the fact sheet marks synchronous rotation"
+      },
+      "texture": {
+        "file": "umbriel.jpg",
+        "url": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Uranus%20-%20Umbriel/Uranus%20-%20Umbriel.jpg",
+        "bytes": 216661,
+        "dimensionsPx": [
+          1440,
+          720
+        ],
+        "format": "JPEG",
+        "sha256": "f1378bc2880bb0d4ddad50815083987aab38c9aae630cbd65465c6773495e511",
+        "classification": "NASA-3D-Resources visual texture; not represented here as a geodetically registered or current instrument mosaic"
+      },
+      "coordinateCaveat": "NASA-3D-Resources entry does not document longitude registration in the checked repository; keep feature labels disabled until independently calibrated. Rendered spin-axis alignment is simplified to the orbital normal; no measured obliquity is claimed."
+    },
+    {
+      "bodyId": "titania",
+      "name": "Titania",
+      "primary": "Uranus",
+      "meanRadiusKm": 788.9,
+      "listedPrincipalRadiiKm": null,
+      "meanRadiusMethod": "NASA/NSSDC spherical radius",
+      "orbit": {
+        "semiMajorAxisKm": 436300,
+        "periodDays": 8.705867,
+        "inclinationDeg": 0.08,
+        "eccentricity": 0.0011,
+        "rotation": "synchronous (NASA/NSSDC flag S)",
+        "rotationPeriodDays": 8.705867,
+        "rotationPeriodMethod": "equal to tabulated orbital period because the fact sheet marks synchronous rotation"
+      },
+      "texture": {
+        "file": "titania.jpg",
+        "url": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Uranus%20-%20Titania/Uranus%20-%20Titania.jpg",
+        "bytes": 284122,
+        "dimensionsPx": [
+          1440,
+          720
+        ],
+        "format": "JPEG",
+        "sha256": "087425752c8f5090965f5a4fac7d50a4c450563edd50b807bbc1d45ebeedd312",
+        "classification": "NASA-3D-Resources visual texture; not represented here as a geodetically registered or current instrument mosaic"
+      },
+      "coordinateCaveat": "NASA-3D-Resources entry does not document longitude registration in the checked repository; keep feature labels disabled until independently calibrated. Rendered spin-axis alignment is simplified to the orbital normal; no measured obliquity is claimed."
+    },
+    {
+      "bodyId": "oberon",
+      "name": "Oberon",
+      "primary": "Uranus",
+      "meanRadiusKm": 761.4,
+      "listedPrincipalRadiiKm": null,
+      "meanRadiusMethod": "NASA/NSSDC spherical radius",
+      "orbit": {
+        "semiMajorAxisKm": 583500,
+        "periodDays": 13.463234,
+        "inclinationDeg": 0.07,
+        "eccentricity": 0.0014,
+        "rotation": "synchronous (NASA/NSSDC flag S)",
+        "rotationPeriodDays": 13.463234,
+        "rotationPeriodMethod": "equal to tabulated orbital period because the fact sheet marks synchronous rotation"
+      },
+      "texture": {
+        "file": "oberon.jpg",
+        "url": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Uranus%20-%20Oberon/Uranus%20-%20Oberon.jpg",
+        "bytes": 51214,
+        "dimensionsPx": [
+          1440,
+          720
+        ],
+        "format": "JPEG",
+        "sha256": "ed29842e1b1fb96ee9626a62d4ee7bbf53756997ef33b1edda2dbead43383460",
+        "classification": "NASA-3D-Resources visual texture; not represented here as a geodetically registered or current instrument mosaic"
+      },
+      "coordinateCaveat": "NASA-3D-Resources entry does not document longitude registration in the checked repository; keep feature labels disabled until independently calibrated. Rendered spin-axis alignment is simplified to the orbital normal; no measured obliquity is claimed."
+    },
+    {
+      "bodyId": "phobos",
+      "name": "Phobos",
+      "primary": "Mars",
+      "meanRadiusKm": 11.08,
+      "listedPrincipalRadiiKm": [
+        13,
+        11.4,
+        9.1
+      ],
+      "meanRadiusMethod": "JPL SSD mean radius; NASA/NSSDC-listed principal axes are retained separately for context",
+      "orbit": {
+        "semiMajorAxisKm": 9378,
+        "periodDays": 0.31891,
+        "inclinationDeg": 1.08,
+        "eccentricity": 0.0151,
+        "rotation": "synchronous (NASA/NSSDC Mars Fact Sheet lists the sidereal rotation period equal to orbital period)",
+        "rotationPeriodDays": 0.31891,
+        "rotationPeriodMethod": "equal to the fact-sheet sidereal orbital period; table lists synchronous rotation"
+      },
+      "texture": {
+        "file": "phobos.jpg",
+        "url": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Mars%20-%20Phobos/Mars%20-%20Phobos.jpg",
+        "bytes": 601584,
+        "dimensionsPx": [
+          1440,
+          720
+        ],
+        "format": "JPEG",
+        "sha256": "8ec807b353eb28f44b5aa24b8a887935ee5563f5b63bde2430a9988220f71463",
+        "classification": "NASA-3D-Resources visual texture; not represented here as a geodetically registered or current instrument mosaic"
+      },
+      "coordinateCaveat": "NASA-3D-Resources entry does not document longitude registration; keep feature labels disabled until independently calibrated. Phobos and Deimos are irregular bodies rendered here as mean-radius spheres, not true shape meshes. Rendered spin-axis alignment is simplified to the orbital normal; no measured obliquity is claimed."
+    },
+    {
+      "bodyId": "deimos",
+      "name": "Deimos",
+      "primary": "Mars",
+      "meanRadiusKm": 6.2,
+      "listedPrincipalRadiiKm": [
+        7.8,
+        6,
+        5.1
+      ],
+      "meanRadiusMethod": "JPL SSD mean radius; NASA/NSSDC-listed principal axes are retained separately for context",
+      "orbit": {
+        "semiMajorAxisKm": 23459,
+        "periodDays": 1.26244,
+        "inclinationDeg": 1.79,
+        "eccentricity": 0.0005,
+        "rotation": "synchronous (NASA/NSSDC Mars Fact Sheet lists the sidereal rotation period equal to orbital period)",
+        "rotationPeriodDays": 1.26244,
+        "rotationPeriodMethod": "equal to the fact-sheet sidereal orbital period; table lists synchronous rotation"
+      },
+      "texture": {
+        "file": "deimos.jpg",
+        "url": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/Images%20and%20Textures/Mars%20-%20Deimos/Mars%20-%20Deimos.jpg",
+        "bytes": 480429,
+        "dimensionsPx": [
+          1440,
+          720
+        ],
+        "format": "JPEG",
+        "sha256": "204e89cc7dc128e9fa6ae5f14cc23dc7917a4a8ccab9feff1a9544d22b354dce",
+        "classification": "NASA-3D-Resources visual texture; not represented here as a geodetically registered or current instrument mosaic"
+      },
+      "coordinateCaveat": "NASA-3D-Resources entry does not document longitude registration; keep feature labels disabled until independently calibrated. Phobos and Deimos are irregular bodies rendered here as mean-radius spheres, not true shape meshes. Rendered spin-axis alignment is simplified to the orbital normal; no measured obliquity is claimed."
+    }
+  ]
+}
